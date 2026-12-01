@@ -1,0 +1,93 @@
+import { getSupabaseConfig } from './supabase-client.ts';
+import type { AuthSession } from './supabase-auth.ts';
+
+export type StrokePoint = readonly [number, number, number]; // [x(0..1000), y(0..1000), dtMs]
+
+export interface DrawingStroke {
+  readonly color: string;
+  readonly width: number;
+  readonly points: readonly StrokePoint[];
+}
+
+export interface QuestionDrawingRecord {
+  readonly questionId: number;
+  readonly strokes: readonly DrawingStroke[];
+  readonly updatedAt: string;
+}
+
+function isPoint(value: unknown): value is StrokePoint {
+  return Array.isArray(value) && value.length === 3
+    && value.every(n => typeof n === 'number' && Number.isFinite(n));
+}
+
+function isStroke(value: unknown): value is DrawingStroke {
+  if (!value || typeof value !== 'object') return false;
+  const s = value as Record<string, unknown>;
+  return typeof s.color === 'string' && typeof s.width === 'number'
+    && Array.isArray(s.points) && s.points.every(isPoint);
+}
+
+/** Kurumdaki soruların kayıtlı öğretmen çizimlerini getirir. */
+export async function fetchQuestionDrawings(
+  session: AuthSession,
+  questionIds?: readonly number[],
+): Promise<Record<number, QuestionDrawingRecord>> {
+  const config = getSupabaseConfig();
+  if (!config || !session.accessToken) return {};
+  try {
+    const res = await fetch(`${config.url}/rest/v1/rpc/get_question_drawings`, {
+      method: 'POST',
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${session.accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ p_question_ids: questionIds && questionIds.length > 0 ? questionIds : null }),
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return {};
+    const rows = (await res.json().catch(() => [])) as unknown;
+    if (!Array.isArray(rows)) return {};
+    const out: Record<number, QuestionDrawingRecord> = {};
+    for (const row of rows) {
+      if (!row || typeof row !== 'object') continue;
+      const r = row as Record<string, unknown>;
+      if (typeof r.question_id !== 'number' || !Array.isArray(r.strokes)) continue;
+      const strokes = r.strokes.filter(isStroke);
+      if (strokes.length === 0) continue;
+      out[r.question_id] = {
+        questionId: r.question_id,
+        strokes,
+        updatedAt: typeof r.updated_at === 'string' ? r.updated_at : '',
+      };
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+/** Öğretmenin soru üzerindeki zaman damgalı vektör çizimini kaydeder. */
+export async function saveQuestionDrawing(
+  session: AuthSession,
+  questionId: number,
+  strokes: readonly DrawingStroke[],
+): Promise<boolean> {
+  const config = getSupabaseConfig();
+  if (!config || !session.accessToken || !Number.isSafeInteger(questionId) || questionId <= 0) return false;
+  try {
+    const res = await fetch(`${config.url}/rest/v1/rpc/save_question_drawing`, {
+      method: 'POST',
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${session.accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ p_question_id: questionId, p_strokes: strokes }),
+      signal: AbortSignal.timeout(6000),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}

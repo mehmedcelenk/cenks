@@ -90,6 +90,7 @@ test('iki hesap açık oda listesinden ayrılmış rollerle katılır; duyuru ve
 
     page.once('dialog', dialog => dialog.accept());
     await page.locator('[data-action="close-room-globally"]').click();
+    await page.locator('[data-action="close-room-globally"]').click();
     await expect(studentPage.locator('#topRoomPill')).toContainText('Çevrim İçi', { timeout: 10000 });
     expect([...server.rooms.values()][0].closed).toBe(true);
   } finally {

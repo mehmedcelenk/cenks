@@ -1,46 +1,43 @@
 import { escapeHtml } from '../../shared/escape.ts';
 
-let toastContainer: HTMLElement | null = null;
+const activeByTitle = new Map<string, { el: HTMLElement; count: number; timer: ReturnType<typeof setTimeout> }>();
 
-function ensureToastContainer(): HTMLElement {
-  if (!toastContainer || !document.body.contains(toastContainer)) {
-    toastContainer = document.getElementById('roomToastContainer');
-    if (!toastContainer) {
-      toastContainer = document.createElement('div');
-      toastContainer.id = 'roomToastContainer';
-      toastContainer.className = 'room-toast-container';
-      document.body.appendChild(toastContainer);
-    }
-  }
-  return toastContainer;
-}
-
-export function showRoomToast(title: string, message: string, icon: string = '📢'): void {
+export function showRoomToast(title: string, message: string): void {
   if (typeof document === 'undefined') return;
+  let container = document.getElementById('roomToastContainer');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'roomToastContainer';
+    container.className = 'room-toast-container';
+    document.body.appendChild(container);
+  }
 
-  const container = ensureToastContainer();
-  const toast = document.createElement('div');
-  toast.className = 'room-toast-card';
-  toast.innerHTML = `
-    <div class="room-toast-icon">${icon}</div>
-    <div class="room-toast-content">
+  const existing = activeByTitle.get(title);
+  if (existing && existing.el.isConnected) {
+    clearTimeout(existing.timer);
+    existing.count += 1;
+    const msgEl = existing.el.querySelector('.room-toast-msg');
+    if (msgEl) msgEl.textContent = `${message} (+${existing.count - 1} kişi daha)`;
+    existing.timer = setTimeout(() => dismissToast(title, existing.el), 3800);
+    return;
+  }
+
+  const card = document.createElement('div');
+  card.className = 'room-toast-card';
+  card.innerHTML = `
+    <span class="room-toast-icon" aria-hidden="true">🔔</span>
+    <div>
       <div class="room-toast-title">${escapeHtml(title)}</div>
       <div class="room-toast-msg">${escapeHtml(message)}</div>
     </div>
   `;
+  container.appendChild(card);
+  const timer = setTimeout(() => dismissToast(title, card), 3800);
+  activeByTitle.set(title, { el: card, count: 1, timer });
+}
 
-  container.appendChild(toast);
-
-  if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-    try {
-      navigator.vibrate([80, 40, 80]);
-    } catch {}
-  }
-
-  setTimeout(() => {
-    toast.classList.add('hide');
-    setTimeout(() => {
-      toast.remove();
-    }, 280);
-  }, 4500);
+function dismissToast(title: string, card: HTMLElement): void {
+  activeByTitle.delete(title);
+  card.classList.add('hide');
+  setTimeout(() => card.remove(), 260);
 }

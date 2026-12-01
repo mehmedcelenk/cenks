@@ -9,23 +9,43 @@ import {
   leaveOrganization,
   setOrganizationMemberRole,
 } from '../../data/organization.ts';
-import { normalizeInviteCode, validateInviteCode } from '../../shared/entitlements.ts';
+import {
+  normalizeInviteCode,
+  validateInviteCode,
+  type OrganizationRole,
+} from '../../shared/entitlements.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { ensureFreshSession } from './cloud-sync.ts';
 import { getActiveSession, isStudyGeneration } from './study-session.ts';
-import type { OrganizationCardUiState } from './organization-card-view.ts';
+import type {
+  OrganizationCardUiState,
+  OrganizationMemberFilter,
+} from './organization-card-view.ts';
 
 let initialized = false;
 let hydrateFlight: { generation: number; promise: Promise<void> } | null = null;
 let copyResetTimer: ReturnType<typeof setTimeout> | null = null;
+let statusResetTimer: ReturnType<typeof setTimeout> | null = null;
 
-let uiState: OrganizationCardUiState = {
-  busy: false,
-  error: '',
-  copied: false,
-  members: [],
-  membersLoading: false,
-};
+function supportsNativeShare(): boolean {
+  return typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+}
+
+function createInitialUiState(): OrganizationCardUiState {
+  return {
+    busy: false,
+    error: '',
+    copied: false,
+    members: [],
+    membersLoading: false,
+    memberFilter: 'all',
+    confirmRoleChange: null,
+    statusMessage: '',
+    canShare: supportsNativeShare(),
+  };
+}
+
+let uiState: OrganizationCardUiState = createInitialUiState();
 
 export function getOrganizationCardState(): OrganizationCardUiState {
   return uiState;
@@ -36,12 +56,25 @@ function setUiState(patch: Partial<OrganizationCardUiState>, notify = true): voi
   if (notify) notifyStateChange('organization:changed');
 }
 
+function flashStatus(message: string): void {
+  if (statusResetTimer) clearTimeout(statusResetTimer);
+  setUiState({ statusMessage: message, error: '' });
+  statusResetTimer = setTimeout(() => {
+    statusResetTimer = null;
+    setUiState({ statusMessage: '' });
+  }, 2600);
+}
+
 function resetUiState(notify = true): void {
   if (copyResetTimer) {
     clearTimeout(copyResetTimer);
     copyResetTimer = null;
   }
-  uiState = { busy: false, error: '', copied: false, members: [], membersLoading: false };
+  if (statusResetTimer) {
+    clearTimeout(statusResetTimer);
+    statusResetTimer = null;
+  }
+  uiState = createInitialUiState();
   if (notify) notifyStateChange('organization:changed');
 }
 
@@ -68,7 +101,7 @@ export function consumePendingOrgInviteFromUrl(): string | null {
 async function loadOwnerMembers(generation: number): Promise<void> {
   if (state.organization?.role !== 'owner') {
     if (uiState.members.length > 0 || uiState.membersLoading) {
-      setUiState({ members: [], membersLoading: false });
+      setUiState({ members: [], membersLoading: false, confirmRoleChange: null });
     }
     return;
   }
@@ -126,14 +159,14 @@ export function hydrateOrganization(): Promise<void> {
   return promise;
 }
 
-async function handleToggleMemberRole(el: HTMLElement): Promise<void> {
+function parseRole(raw: string | undefined): OrganizationRole | null {
+  return raw === 'owner' || raw === 'teacher' || raw === 'student' ? raw : null;
+}
+
+async function applyMemberRoleChange(userId: string, nextRole: OrganizationRole): Promise<void> {
   if (uiState.busy || state.organization?.role !== 'owner') return;
-  const userId = el.dataset.userId || '';
-  const nextRole: 'teacher' | 'student' | null =
-    el.dataset.nextRole === 'teacher' ? 'teacher' : el.dataset.nextRole === 'student' ? 'student' : null;
-  if (!userId || !nextRole) return;
   const generation = state.studyGeneration;
-  setUiState({ busy: true, error: '' });
+  setUiState({ busy: true, error: '', confirmRoleChange: null });
   try {
     const session = await ensureFreshSession();
     if (!isStudyGeneration(generation)) return;
@@ -149,13 +182,23 @@ async function handleToggleMemberRole(el: HTMLElement): Promise<void> {
     }
     const nextMembers = uiState.members.map(m => (m.userId === userId ? { ...m, role: nextRole } : m));
     setUiState({ busy: false, members: nextMembers, error: '' });
+    flashStatus('Üye rolü güncellendi.');
+    if (session.user.id === userId) void hydrateOrganization();
   } catch {
     if (isStudyGeneration(generation)) setUiState({ busy: false, error: 'Üye rolü güncellenemedi.' });
   }
 }
 
+function handleRequestRoleChange(el: HTMLElement): void {
+  if (uiState.busy || state.organization?.role !== 'owner') return;
+  const userId = el.dataset.userId || '';
+  const nextRole = parseRole(el.dataset.nextRole);
+  if (!userId || !nextRole) return;
+  setUiState({ confirmRoleChange: { userId, nextRole }, error: '' });
+}
+
 async function handleLeaveOrganization(): Promise<void> {
-  if (uiState.busy || !state.organization || state.organization.role === 'owner') return;
+  if (uiState.busy || !state.organization) return;
   const generation = state.studyGeneration;
   setUiState({ busy: true, error: '' });
   try {
@@ -188,6 +231,7 @@ async function handleCopyInviteLink(): Promise<void> {
     await navigator.clipboard.writeText(url);
     if (copyResetTimer) clearTimeout(copyResetTimer);
     setUiState({ copied: true, error: '' });
+    flashStatus('Davet linki panoya kopyalandı.');
     copyResetTimer = setTimeout(() => {
       copyResetTimer = null;
       setUiState({ copied: false });
@@ -197,7 +241,29 @@ async function handleCopyInviteLink(): Promise<void> {
   }
 }
 
-/** Profildeki Kurum kartı aksiyonlarını ve davet linki dinleyicilerini başlatır. */
+async function handleShareInviteLink(): Promise<void> {
+  const code = state.organization?.inviteCode;
+  const orgName = state.organization?.name || 'Kurum';
+  if (!code || typeof window === 'undefined') return;
+  const url = buildOrganizationInviteUrl(code, window.location.origin);
+  if (supportsNativeShare()) {
+    try {
+      await navigator.share({ title: `${orgName} Davet Linki`, text: `${orgName} kurumuna katıl:`, url });
+      return;
+    } catch {
+      return;
+    }
+  }
+  await handleCopyInviteLink();
+}
+
+function handleFilterMembers(el: HTMLElement): void {
+  const raw = el.dataset.filter;
+  const filter: OrganizationMemberFilter = raw === 'staff' || raw === 'student' ? raw : 'all';
+  setUiState({ memberFilter: filter, confirmRoleChange: null });
+}
+
+/** Çevrim içi ekranındaki Kurum kartı aksiyonlarını ve davet linki dinleyicilerini başlatır. */
 export function initOrganizationController(): void {
   if (initialized) return;
   initialized = true;
@@ -210,8 +276,20 @@ export function initOrganizationController(): void {
   registerActions({
     'org-open-upgrade': (el) => showInstitutionalUpgradeNotice(el?.dataset.source === 'welcome' ? 'welcome' : 'profile'),
     'org-copy-link': () => { void handleCopyInviteLink(); },
+    'org-share-link': () => { void handleShareInviteLink(); },
     'org-leave': () => { void handleLeaveOrganization(); },
-    'org-toggle-member-role': (el) => { void handleToggleMemberRole(el); },
+    'org-filter-members': (el) => { handleFilterMembers(el); },
+    'org-toggle-member-role': (el) => {
+      const userId = el.dataset.userId || '';
+      const nextRole = parseRole(el.dataset.nextRole);
+      if (userId && nextRole) void applyMemberRoleChange(userId, nextRole);
+    },
+    'org-request-role-change': (el) => { handleRequestRoleChange(el); },
+    'org-confirm-role-change': () => {
+      const pending = uiState.confirmRoleChange;
+      if (pending) void applyMemberRoleChange(pending.userId, pending.nextRole);
+    },
+    'org-cancel-role-change': () => { setUiState({ confirmRoleChange: null }); },
   });
 
   void hydrateOrganization();

@@ -18,7 +18,7 @@ import {
   renderProfileReadOnlyHtml,
   type ProgramMode,
 } from './profile-screen-view.ts';
-import { hasValidCourses, renderProfileSetup, termsValid, SETUP_STEPS, type SetupContext } from './profile-setup.ts';
+import { hasValidCourses, renderProfileSetup, renderInlineProfileEditor, termsValid, SETUP_STEPS, type SetupContext } from './profile-setup.ts';
 
 function isProgramMode(value: string): value is ProgramMode {
   return PROGRAM_OPTIONS.some(opt => opt.id === value);
@@ -131,7 +131,7 @@ function renderProfileScreen(): void {
     selectedCount: count,
     selectedCredits: credits,
   };
-  screen.innerHTML = isEditMode ? renderProfileSetup(context(), setupStep, required) : renderProfileReadOnlyHtml(input);
+  screen.innerHTML = required ? renderProfileSetup(context(), setupStep, true) : renderProfileReadOnlyHtml(input, isEditMode ? renderInlineProfileEditor(context()) : '');
 }
 
 export function openProfileScreen(edit = false): void {
@@ -141,8 +141,7 @@ export function openProfileScreen(edit = false): void {
   document.getElementById('consoleMenuPopup')?.classList.remove('open');
   document.getElementById('btnMasterConsole')?.setAttribute('aria-expanded', 'false');
   isEditMode = edit;
-  if (edit) required = isAuthenticated() && (required || !hasActiveResponsibleCourses());
-  else required = false;
+  if (!edit) required = false;
   setupStep = 'program';
   resetDraftFromState();
   resetSubjects();
@@ -180,7 +179,7 @@ export function initProfileScreen(onSaved: () => void): void {
 
   if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return;
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
       if (document.body.classList.contains('profile-active')) {
         event.preventDefault();
         if (required) return;
@@ -212,7 +211,7 @@ export function initProfileScreen(onSaved: () => void): void {
     'close-profile-screen': () => closeProfileScreen(),
     'enter-profile-edit-mode': () => {
       isEditMode = true;
-      required = isAuthenticated() && !hasActiveResponsibleCourses();
+      required = false;
       setupStep = 'program';
       resetDraftFromState();
       resetSubjects();
@@ -274,7 +273,7 @@ export function initProfileScreen(onSaved: () => void): void {
     'save-responsible-courses': () => {
       const ctx = context();
       const steps = SETUP_STEPS.filter(step => step.isApplicable(ctx));
-      if (steps[steps.length - 1]?.id !== setupStep || !termsValid(ctx)) return;
+      if ((required && steps[steps.length - 1]?.id !== setupStep) || !termsValid(ctx)) return;
       const nextMap: Record<string, string[]> = {};
       for (const [prog, set] of Object.entries(draftByProgram)) {
         nextMap[prog] = Array.from(set);
@@ -289,8 +288,10 @@ export function initProfileScreen(onSaved: () => void): void {
       if (selectedEntry) saveSessionSnapshot(selectedEntry.subjectId);
       notifyStateChange('progress:changed', { delayMs: 250 });
       const action = pendingAction;
+      const wasRequired = required;
       required = false;
-      closeProfileScreen();
+      if (wasRequired) closeProfileScreen();
+      else { isEditMode = false; renderProfileScreen(); }
       onSavedCallback?.();
       action?.();
     },

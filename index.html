@@ -21,12 +21,8 @@
 
   <section class="profile-screen" id="profileScreen" aria-label="Profil ve ders ayarları" hidden></section>
 
-  <!-- Seri göstergesi ve ders seçimi üstte kalır. -->
+  <!-- Seri göstergesi üstte kalır; ders seçimi alt çubukta (yalnızca test ekranında) yer alır. -->
   <div class="top-center-badge-container">
-    <button type="button" class="top-center-pill" id="topCenterBadge" data-action="open-subject-drawer" title="Ders ve Konu Değiştir">
-      <span class="badge-icon" id="badgeEmoji">📖</span>
-      <span class="badge-text" id="badgeMainText">Türk Dili ve Ed.</span>
-    </button>
     <button type="button" class="top-streak-pill" id="topStreakPill" data-action="toggle-sky-rank-popover" aria-expanded="false" title="Arz • 0 yıldız">
       <span class="streak-icon" id="streakIconDisplay" aria-hidden="true"></span>
       <span class="streak-count" id="streakCountDisplay">0</span>
@@ -68,9 +64,13 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
       <span class="bottom-nav-label">Ana Sayfa</span>
     </button>
+    <button type="button" class="bottom-nav-subject" id="topCenterBadge" data-action="open-subject-drawer" title="Ders ve Konu Değiştir">
+      <span class="badge-icon" id="badgeEmoji">📖</span>
+      <span class="badge-text" id="badgeMainText">Türk Dili ve Ed.</span>
+    </button>
     <div class="top-unified-pill" id="topUnifiedPill">
-      <button type="button" class="btn-top-unified btn-top-unified-trigger" id="btnUnifiedTrigger" data-action="toggle-unified-dropdown" data-mode="all" title="Kayıtlar: Rövanş, Kayıtlı, Kurs ve Notlar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <button type="button" class="btn-top-unified btn-top-unified-trigger" id="btnUnifiedTrigger" data-action="toggle-unified-dropdown" data-mode="all" title="Kayıtlar: Rövanş, Kayıtlı ve Kurs">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span class="top-unified-label">Kayıtlar</span>
       </button>
     </div>
@@ -119,7 +119,7 @@
       <span class="bottom-nav-label">Seçenekler</span>
     </button>
   </div>
-    <button type="button" class="bottom-nav-collapse" id="btnDockCollapse" data-action="toggle-dock-collapse" title="Menüyü Gizle" aria-label="Menüyü Gizle" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button>
+    <button type="button" class="bottom-nav-collapse" id="btnDockCollapse" data-action="toggle-dock-collapse" title="Menüyü Aç / Kapat" aria-label="Menüyü Aç / Kapat" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg></button>
   </nav>
 
   <!-- ========================================================= -->
@@ -134,7 +134,7 @@
 
       <!-- RÖVANŞ / KİTAPLIK MODU AKTİFKEN GÖRÜNEN PASİF BİLGİ KARTI -->
       <div id="drawerLibraryActiveBanner" style="display:none;" class="drawer-library-banner">
-        <div class="library-banner-icon">⚔️</div>
+        <div class="library-banner-icon"><svg class="revans-flame" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
         <div class="library-banner-title">Rövanş Modu Aktif</div>
         <div class="library-banner-desc">
           Rövanş ve kaydedilen sorular tüm branşlardan karışık olarak sunulur. Bu moddayken branş ve konu seçimi kilitlidir.
@@ -146,6 +146,10 @@
 
       <!-- NORMAL SEÇİM GÖRÜNÜMÜ -->
       <div id="drawerNormalSelectorContainer">
+        <div class="question-source-toggle" role="group" aria-label="Soru türü" hidden>
+          <button type="button" data-question-source="original" aria-pressed="true">Çıkmış Sorular</button>
+          <button type="button" data-question-source="variants" aria-pressed="false">Oyunlaştırılmış Sorular</button>
+        </div>
         <!-- Dinamik Ders & Dönem Satırları -->
         <div class="drawer-subject-rows-container" id="drawerSubjectRowsContainer"></div>
 
@@ -153,7 +157,7 @@
         <div class="drawer-actions-row" id="drawerActionsRow">
           <button type="button" class="btn-drawer-action btn-add-subject" id="btnAddSubjectRow" data-action="add-subject-row" title="Yeni Ders Ekle">
             <span class="plus-icon">＋</span>
-            <span>Ders Ekle</span>
+            <span>Bir ders daha mı eklemek istiyorsun? Tıkla ve ekle</span>
           </button>
 
           <button type="button" class="btn-drawer-action btn-intersection-toggle" id="btnIntersectionToggle" data-action="toggle-intersection" title="Ortak Konular Kesişimi">
@@ -161,6 +165,10 @@
           </button>
           <input type="checkbox" id="chkIntersectionSwitch" data-action="toggle-intersection" data-action-event="change" style="display:none;">
         </div>
+        <label class="drawer-shuffle-row" for="chkShuffleSelected">
+          <span>Tüm seçtiklerimin sorularını karıştır</span>
+          <input type="checkbox" id="chkShuffleSelected" class="ios-switch-input" data-action="toggle-shuffle-selected" data-action-event="change">
+        </label>
 
         <!-- Konu Listesi / Çıkmış Sınavlar -->
         <div class="drawer-topics-section">
@@ -218,7 +226,12 @@
           <button type="button" class="btn-drawer-tab active" data-action="switch-room-tab" data-tab="feed" role="tab" aria-selected="true">Akış</button>
           <button type="button" class="btn-drawer-tab" data-action="switch-room-tab" data-tab="stats" role="tab" aria-selected="false">Katılımcılar</button>
         </div>
-        <button class="btn-room-close" data-action="close-teacher-drawer" aria-label="Paneli kapat">✕</button>
+        <div class="teacher-drawer-tools">
+          <button type="button" class="btn-room-tool" data-action="open-room-qr" title="Oturum QR Kodunu Göster">QR</button>
+          <button type="button" class="btn-room-tool" data-action="toggle-mini-room-qr" title="Köşeye Mini QR Sabitle">Mini</button>
+          <button type="button" class="btn-room-tool" id="btnRoomPushToggle" data-action="room-toggle-push" title="Arka plan bildirimleri">🔔</button>
+          <button class="btn-room-close" data-action="close-teacher-drawer" aria-label="Paneli kapat">✕</button>
+        </div>
       </div>
       <p class="room-connection-status" data-role="room-connection" role="status">Bağlanılıyor…</p>
       <p class="room-error" data-role="room-error" role="alert"></p>
@@ -234,6 +247,7 @@
         <button type="button" class="btn-send-announcement" data-action="send-broadcast-message">Gönder</button>
       </div>
       <div class="drawer-bottom-actions teacher-action-group">
+        <button type="button" class="btn-room-ctrl btn-room-tool" data-action="next-unsolved-question">Sıradaki Boş</button>
         <button type="button" class="btn-room-ctrl btn-leave-room" data-action="leave-current-room">Ayrıl</button>
         <button type="button" class="btn-room-ctrl btn-close-room" data-action="close-room-globally">Odayı bitir</button>
       </div>
@@ -250,6 +264,7 @@
         <p class="room-connection-status" data-role="room-connection" role="status">Bağlanılıyor…</p>
         <p class="room-error" data-role="room-error" role="alert"></p>
         <p id="studentRoomSummary"></p>
+        <div class="room-stats-list student-leaderboard-list" id="studentLeaderboardList"></div>
         <p class="room-announcement" data-role="room-announcement"></p>
         <button type="button" class="btn-leave-room" data-action="leave-current-room">Odadan ayrıl</button>
       </div>

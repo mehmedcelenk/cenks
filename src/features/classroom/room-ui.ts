@@ -1,4 +1,12 @@
 import { updateTeacherFeed, updateTeacherStats } from './teacher-view.ts';
+import { renderLeaderboardHtml } from './leaderboard-view.ts';
+import { consumePendingRoomJoinFromUrl, peekPendingRoomJoin, showRoomQrDialog, takePendingRoomJoin } from './room-qr.ts';
+import { closeMiniRoomQr, toggleMiniRoomQr } from './mini-qr.ts';
+import { focusRoomOnQuestion, jumpToNextUnsolvedQuestion, kickRoomMember, scrollToQuestionCard } from './room-actions.ts';
+import { toggleQuestionChoiceDist } from './choice-dist.ts';
+import { cycleQuestionDrawingReplay, toggleQuestionDrawEditor } from './question-drawing.ts';
+import { isAuthenticated, showAuthModal } from '../welcome/auth-modal.ts';
+import { disableRoomPushNotifications, enableRoomPushNotifications, isPushSubscribed } from './push-notifications.ts';
 import { registerActions } from '../../app/actions.ts';
 import { state as appState, store, notifyStateChange, onStateChange } from '../../app/state.ts';
 import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
@@ -12,6 +20,8 @@ import { initClassroomCardHook } from './card-hook.ts';
 let initialized = false;
 let lastMetrics = '';
 let actionError = '';
+let lastFocusedQuestionId: number | null = null;
+let closeConfirmArmed = false;
 
 function canManageRoom(room: RoomState): boolean {
   return room.isHost && canUseInstitutionalFeature(appState.organization, 'classroom_manage');
@@ -22,10 +32,38 @@ export function initRoomFeature(): void {
   initClassroomCardHook();
   if (initialized || typeof document === 'undefined') return;
   initialized = true;
+  consumePendingRoomJoinFromUrl();
   initFocusTracker();
   setupRoomEvents();
   onStateChange('organization:changed', () => renderRoom(roomService.getState()));
+  onStateChange('study:changed', () => { void tryAutoJoinPendingRoom(); });
   roomService.subscribe(renderRoom);
+  void tryAutoJoinPendingRoom();
+  void syncPushButtonState();
+}
+
+async function tryAutoJoinPendingRoom(): Promise<void> {
+  if (roomService.getState().roomId) return;
+  if (!peekPendingRoomJoin()) return;
+  if (!isAuthenticated()) {
+    showAuthModal('signin', 'Odaya katılmak için hesabınla giriş yap.');
+    return;
+  }
+  const pendingRoomId = takePendingRoomJoin();
+  if (!pendingRoomId) return;
+  try {
+    await roomService.joinRoom({ roomId: pendingRoomId });
+  } catch {
+    // Oda kapalı veya bağlantı hatası varsa sessizce bırak.
+  }
+}
+
+async function syncPushButtonState(): Promise<void> {
+  const btn = document.getElementById('btnRoomPushToggle');
+  if (!btn) return;
+  const active = await isPushSubscribed();
+  btn.classList.toggle('is-active', active);
+  btn.setAttribute('aria-pressed', String(active));
 }
 
 function renderRoom(state: RoomState): void {
@@ -50,13 +88,18 @@ function renderRoom(state: RoomState): void {
     store.setRoomQuestionStats(roomStats);
     notifyStateChange('filter:updated');
   }
-  if (!state.roomId || !managed) closeTeacherDrawer();
+  if (!state.roomId || !managed) { closeTeacherDrawer(); closeMiniRoomQr(); }
   if (!state.roomId || managed) closeStudentDrawer();
+  if (!state.isHost && state.focusQuestionId && state.focusQuestionId !== lastFocusedQuestionId) {
+    lastFocusedQuestionId = state.focusQuestionId;
+    scrollToQuestionCard(state.focusQuestionId);
+  }
+  if (!state.roomId) lastFocusedQuestionId = null;
   updateTopRoomPill(state);
   renderStatus(state);
   updateStudentDrawer(state);
   updateTeacherFeed(state);
-  updateTeacherStats(state);
+  updateTeacherStats(state, roomService.getPeerId(), managed);
 }
 
 function updateTopRoomPill(state: RoomState): void {
@@ -117,10 +160,13 @@ function updateStudentDrawer(state: RoomState): void {
   const title = document.getElementById('studentDrawerTitle');
   if (title) title.textContent = `${state.roomName} • ${state.userName}`;
   const summary = document.getElementById('studentRoomSummary');
-  const self = state.studentStats[roomService.getPeerId()];
+  const selfId = roomService.getPeerId();
+  const self = state.studentStats[selfId];
   if (summary) {
     summary.textContent = `${state.participantCount} kişi • ${self?.correctCount ?? 0} doğru • ${self?.incorrectCount ?? 0} yanlış`;
   }
+  const board = document.getElementById('studentLeaderboardList');
+  if (board) board.innerHTML = canManageRoom(state) ? '' : renderLeaderboardHtml(Object.values(state.studentStats), selfId);
 }
 
 export function toggleRoomDrawer(): void {
@@ -189,9 +235,33 @@ function setupRoomEvents(): void {
     'close-teacher-drawer': () => closeTeacherDrawer(),
     'close-student-drawer': () => closeStudentDrawer(),
     'switch-room-tab': el => switchTab(el.dataset.tab || 'feed'),
+    'open-room-qr': () => { const s = roomService.getState(); if (s.roomId) void showRoomQrDialog(s.roomId, s.roomName); },
+    'toggle-mini-room-qr': () => { const s = roomService.getState(); if (s.roomId) void toggleMiniRoomQr(s.roomId, s.roomName); },
+    'room-kick-member': el => { const uid = el.dataset.targetUserId; if (uid) return runRoomAction(el, () => kickRoomMember(uid)); },
+    'room-focus-question': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) return runRoomAction(el, () => focusRoomOnQuestion(qid)); },
+    'room-toggle-choice-dist': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) toggleQuestionChoiceDist(qid, el, roomService.getState()); },
+    'question-draw-toggle': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) toggleQuestionDrawEditor(qid, el); },
+    'question-draw-replay': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) cycleQuestionDrawingReplay(qid, el); },
+    'next-unsolved-question': () => { closeTeacherDrawer(); closeStudentDrawer(); jumpToNextUnsolvedQuestion(); },
+    'room-dismiss-feed': el => { const id = el.dataset.dismissId; if (id) roomService.dismissFeedItem(id); },
+    'room-clear-feed': () => roomService.clearAllFeedItems(),
+    'room-toggle-push': el => runRoomAction(el, async () => {
+      const active = await isPushSubscribed();
+      const res = active ? await disableRoomPushNotifications() : await enableRoomPushNotifications();
+      if (!res.ok) throw new Error(res.message);
+      await syncPushButtonState();
+    }),
     'send-broadcast-message': el => sendAnnouncement(el),
     'close-room-globally': el => {
-      if (!roomService.isHost() || !confirm('Odayı herkes için bitirmek istiyor musunuz?')) return;
+      if (!roomService.isHost()) return;
+      if (!closeConfirmArmed) {
+        closeConfirmArmed = true;
+        el.textContent = 'Emin misin? Tekrar bas';
+        setTimeout(() => { closeConfirmArmed = false; el.textContent = 'Odayı bitir'; }, 3500);
+        return;
+      }
+      closeConfirmArmed = false;
+      el.textContent = 'Odayı bitir';
       return runRoomAction(el, () => roomService.closeRoomGlobally());
     },
     'leave-current-room': el => runRoomAction(el, async () => {

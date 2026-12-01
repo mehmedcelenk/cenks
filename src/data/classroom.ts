@@ -1,5 +1,6 @@
 import { getSupabaseConfig } from './supabase-client.ts';
 import type { AuthSession } from './supabase-auth.ts';
+import { CLIENT_INFO_HEADER, clientInfoValue } from '../shared/app-build.ts';
 
 export interface RoomMember {
   userId: string;
@@ -9,15 +10,18 @@ export interface RoomMember {
   joinedAt: number;
   lastSeenAt: number;
   answers: Record<string, boolean>;
+  choices?: Record<string, string>;
+  stars?: number;
 }
 
-export type RoomEventType = 'JOIN' | 'LEAVE' | 'AWAY' | 'RETURN' | 'OFFLINE' | 'ONLINE';
+export type RoomEventType = 'JOIN' | 'LEAVE' | 'AWAY' | 'RETURN' | 'OFFLINE' | 'ONLINE' | 'STREAK';
 export interface RoomEvent {
   id: string;
   type: RoomEventType;
   userId: string;
   name: string;
   at: number;
+  streak?: number | null;
 }
 
 export interface RoomSnapshot {
@@ -27,6 +31,7 @@ export interface RoomSnapshot {
   closed: boolean;
   participantCount: number;
   sequence: number;
+  focusQuestionId?: number | null;
   announcement: { id: string; text: string } | null;
   members: RoomMember[];
   events: RoomEvent[];
@@ -40,7 +45,7 @@ export interface OpenRoom {
 }
 
 export type SnapshotRpc = 'create_room' | 'join_room' | 'resume_room' | 'update_room_member' | 'get_room_snapshot';
-export type ClassroomRpc = SnapshotRpc | 'list_open_rooms' | 'leave_room' | 'publish_room_announcement' | 'close_classroom_room';
+export type ClassroomRpc = SnapshotRpc | 'list_open_rooms' | 'leave_room' | 'publish_room_announcement' | 'close_classroom_room' | 'kick_room_member' | 'set_room_focus_question';
 export interface ClassroomRequestOptions { signal?: AbortSignal; keepalive?: boolean }
 
 export class ClassroomError extends Error {
@@ -59,6 +64,7 @@ const messages: Record<string, string> = {
   CONNECTION_REPLACED: 'Sınıf bağlantınız başka bir oturumla değiştirilmiş. Yeniden katılın.',
   FORBIDDEN: 'Bu sınıf işlemi için yetkiniz yok.',
   INVALID_INPUT: 'Oda bilgilerini kontrol edip yeniden deneyin.',
+  CLIENT_OUTDATED: 'Uygulama sürümünüz eski. Sayfayı yenileyin; düzelmezse tarayıcıyı kapatıp yeniden açın.',
 };
 
 function record(value: unknown): value is Record<string, unknown> {
@@ -77,11 +83,12 @@ function validMember(value: unknown): value is RoomMember {
       && Number.isSafeInteger(Number(qid)) && Number(qid) > 0 && typeof answer === 'boolean');
 }
 
-const eventTypes: readonly string[] = ['JOIN', 'LEAVE', 'AWAY', 'RETURN', 'OFFLINE', 'ONLINE'];
+const eventTypes: readonly string[] = ['JOIN', 'LEAVE', 'AWAY', 'RETURN', 'OFFLINE', 'ONLINE', 'STREAK'];
 function validEvent(value: unknown): value is RoomEvent {
   return record(value) && typeof value.id === 'string' && /^\d+$/.test(value.id)
     && typeof value.type === 'string' && eventTypes.includes(value.type)
-    && typeof value.userId === 'string' && typeof value.name === 'string' && validTime(value.at);
+    && typeof value.userId === 'string' && typeof value.name === 'string' && validTime(value.at)
+    && (value.streak === undefined || value.streak === null || (typeof value.streak === 'number' && Number.isInteger(value.streak)));
 }
 
 function validOpenRoom(value: unknown): value is OpenRoom {
@@ -134,6 +141,7 @@ export async function classroomRpc(
         apikey: config.anonKey,
         Authorization: `Bearer ${session.accessToken}`,
         'Content-Type': 'application/json',
+        [CLIENT_INFO_HEADER]: clientInfoValue(),
       },
       body: JSON.stringify(args),
       signal: controller.signal,

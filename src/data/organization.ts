@@ -33,6 +33,7 @@ const RPC_ERROR_MESSAGES: Readonly<Record<string, string>> = {
   ALREADY_IN_ORGANIZATION: 'Zaten bir kuruma bağlısınız.',
   INVITE_NOT_FOUND: 'Bu davet koduna ait bir kurum bulunamadı.',
   OWNER_CANNOT_LEAVE: 'Kurucu kendi kurumundan ayrılamaz.',
+  LAST_OWNER_REQUIRED: 'Kurumda en az bir kurucu bulunmalıdır.',
   NOT_IN_ORGANIZATION: 'Herhangi bir kuruma bağlı değilsiniz.',
   FORBIDDEN: 'Bu kurum işlemi için yetkiniz yok.',
   MEMBER_NOT_FOUND: 'Kurum üyesi bulunamadı.',
@@ -177,11 +178,11 @@ export async function fetchOrganizationMembers(
   return { data: parsed, error: null };
 }
 
-/** Kurucunun bir üyenin rolünü teacher veya student yapmasını sağlar. */
+/** Kurucunun bir üyenin rolünü owner, teacher veya student yapmasını sağlar. */
 export async function setOrganizationMemberRole(
   session: AuthSession,
   userId: string,
-  role: 'teacher' | 'student',
+  role: OrganizationRole,
 ): Promise<OrganizationResult<boolean>> {
   if (!userId) return { data: null, error: RPC_ERROR_MESSAGES.INVALID_INPUT };
   const res = await callOrganizationRpc(session, 'set_organization_member_role', {

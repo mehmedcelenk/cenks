@@ -1,12 +1,19 @@
 /* Profil ekranındaki Plan & Kurum kartı temel stilleri */
 .ps-org-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px;
-  border: 1px solid var(--paper-border);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--paper-bg) 82%, transparent);
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 32%, var(--paper-border));
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--brand-accent) 9%, var(--paper-bg)) 0%,
+    var(--paper-bg) 55%,
+    color-mix(in srgb, #f59e0b 6%, var(--paper-bg)) 100%
+  );
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .ps-org-actions,
@@ -45,15 +52,20 @@
 }
 
 .ps-org-badge.is-institutional {
-  border-color: transparent;
-  background: color-mix(in srgb, var(--brand-accent) 16%, transparent);
-  color: var(--brand-accent);
+  border-color: color-mix(in srgb, #f59e0b 45%, transparent);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), color-mix(in srgb, var(--brand-accent) 18%, transparent));
+  color: var(--paper-text);
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
 .ps-org-upgrade-btn {
-  height: 36px;
-  padding: 0 14px;
-  font-size: 12.5px;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-accent) 28%, transparent);
 }
 
 .ps-org-inactive-banner {
@@ -194,3 +206,53 @@
 .welcome-org-card button:hover { background: color-mix(in srgb, var(--brand-accent) 10%, transparent); }
 .welcome-org-card button:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
 @media print { .welcome-org-card { display: none !important; } }
+
+/* Çoklu öğretmen / kurucu UX: gözle tarama ve parmakla dokunma ergonomisi */
+.ps-org-invite-actions, .ps-org-member-actions, .ps-org-confirm-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ps-org-summary { display: flex; flex-wrap: wrap; gap: 6px; }
+.ps-org-summary-pill, .ps-org-member-role {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em;
+  background: color-mix(in srgb, var(--paper-border) 42%, transparent); color: var(--paper-text-muted);
+}
+.ps-org-summary-pill.is-role-owner, .ps-org-member-role.is-role-owner, .ps-org-role-val.is-role-owner {
+  background: color-mix(in srgb, var(--brand-accent) 16%, transparent); color: var(--brand-accent);
+}
+.ps-org-summary-pill.is-role-teacher, .ps-org-member-role.is-role-teacher, .ps-org-role-val.is-role-teacher {
+  background: color-mix(in srgb, #0f766e 15%, transparent); color: #0f766e;
+}
+.ps-org-role-val { padding: 1px 6px; border-radius: 6px; }
+.ps-org-filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.ps-org-filter-btn {
+  min-height: 44px; padding: 0 12px; border: 1px solid var(--paper-border); border-radius: 999px;
+  background: transparent; color: var(--paper-text-muted); font: inherit; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; touch-action: manipulation;
+}
+.ps-org-filter-btn.is-active {
+  border-color: var(--brand-accent); background: color-mix(in srgb, var(--brand-accent) 12%, transparent); color: var(--brand-accent);
+}
+.ps-org-member-row { flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--paper-border) 50%, transparent); }
+.ps-org-member-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.ps-org-action-btn { min-height: 44px; padding: 0 11px; font-size: 12.5px; }
+.ps-org-action-btn.is-subtle { color: var(--paper-text-muted); }
+.ps-org-confirm-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--brand-accent) 8%, var(--paper-bg));
+}
+.ps-org-confirm-text { font-size: 12.5px; font-weight: 700; color: var(--paper-text); }
+.ps-org-confirm-ok, .ps-org-confirm-cancel {
+  min-height: 44px; padding: 0 12px; border-radius: 9px; font: inherit; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; touch-action: manipulation;
+}
+.ps-org-confirm-ok { border: 0; background: var(--brand-accent); color: #fff; }
+.ps-org-confirm-cancel { border: 1px solid var(--paper-border); background: transparent; color: var(--paper-text); }
+.ps-org-status { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--brand-accent); }
+.ps-org-card button { touch-action: manipulation; transition: transform 0.1s ease, background-color 0.12s ease; }
+.ps-org-card button:active:not(:disabled) { transform: scale(0.98); }
+.ps-org-card button:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .ps-org-card button { transition: none; }
+  .ps-org-card button:active:not(:disabled) { transform: none; }
+}

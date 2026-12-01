@@ -27,6 +27,7 @@ export const StorageKeys = {
   MASCOT_ID: 'aol_mascot_id_v1',
   MASCOT_POS: 'aol_mascot_pos_v1',
   PENDING_ORG_INVITE: 'aol_pending_org_invite',
+  PENDING_ROOM_JOIN: 'aol_pending_room_join',
   STUDY_MODE: 'aol_study_mode_v1',
   DOCK_POSITION: 'aol_dock_position_v1',
   PROGRESS_PREFIX: 'aol_progress_v1:',

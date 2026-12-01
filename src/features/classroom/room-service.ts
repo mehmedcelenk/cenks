@@ -31,30 +31,28 @@ export class RoomService {
   private announcementId = '';
   private releaseTab: (() => void) | null = null;
   private storageFailed = false;
+  private dismissedEventIds = new Set<string>();
+  private clearedBeforeId = 0n;
+  private pendingStreak: number | null = null;
 
   constructor(private readonly autoPoll = true) {}
   getState(): RoomState { return this.state; }
   getPeerId(): string { return this.session?.userId ?? ''; }
   isHost(): boolean { return this.state.isHost; }
   subscribe(listener: (state: RoomState) => void): () => void {
-    this.listeners.add(listener);
-    listener(this.state);
+    this.listeners.add(listener); listener(this.state);
     return () => { this.listeners.delete(listener); };
   }
-
   async listOpenRooms(): Promise<OpenRoom[]> {
     const auth = await ensureFreshSession();
     if (!auth) throw new Error('Açık odaları görmek için oturum açın.');
     return fetchOpenRooms(auth);
   }
-
   async createRoom(name: string): Promise<void> {
     await this.connectWithRpc('create_room', (id, vis) => ({ p_name: name, p_connection_id: id, p_visible: vis }));
   }
   async joinRoom(target: { roomId?: string; name?: string }): Promise<void> {
-    await this.connectWithRpc('join_room', (id, vis) => ({
-      p_room_id: target.roomId ?? null, p_name: target.name ?? null, p_connection_id: id, p_visible: vis,
-    }));
+    await this.connectWithRpc('join_room', (id, vis) => ({ p_room_id: target.roomId ?? null, p_name: target.name ?? null, p_connection_id: id, p_visible: vis }));
   }
 
   private async connectWithRpc(
@@ -142,10 +140,13 @@ export class RoomService {
       session.sequence++;
       saveRoomSession(session);
       this.controller = new AbortController();
+      const sentStreak = this.pendingStreak;
+      this.pendingStreak = null;
       const snapshot = await fetchRoomSnapshot(auth, 'update_room_member', {
         ...this.args(session), p_sequence: session.sequence, p_visible: visible,
-        p_after_event: this.state.isHost ? this.eventCursor.toString() : null,
+        p_after_event: this.state.isHost || this.eventCursor > 0n ? this.eventCursor.toString() : null,
         p_answers: Object.fromEntries(Object.entries(sent).map(([id, p]) => [id, p.value])),
+        ...(sentStreak !== null ? { p_streak: sentStreak } : {}),
       }, { signal: this.controller.signal, keepalive });
       if (generation !== this.generation || getActiveSession()?.user.id !== session.userId) return;
       if (snapshot.closed) {
@@ -164,7 +165,7 @@ export class RoomService {
       this.eventBacklog = false;
       this.dirtyVisibility = false;
       const fatal = error instanceof ClassroomError &&
-        ['ROOM_CLOSED', 'ROOM_NOT_FOUND', 'CONNECTION_REPLACED', 'FORBIDDEN', 'AUTH_REQUIRED'].includes(error.code);
+        ['ROOM_CLOSED', 'ROOM_NOT_FOUND', 'CONNECTION_REPLACED', 'FORBIDDEN', 'AUTH_REQUIRED', 'CLIENT_OUTDATED'].includes(error.code);
       if (fatal) {
         this.disconnect();
         showRoomToast('Oturum bağlantısı', this.errorText(error));
@@ -183,6 +184,15 @@ export class RoomService {
 
   logStudentAnswer(questionId: number, isCorrect: boolean): void { this.recordAnswer(questionId, isCorrect); }
   revokeStudentAnswer(questionId: number): void { this.recordAnswer(questionId, null); }
+  recordStreak(streak: number): void { if (this.session && !this.state.isHost) this.pendingStreak = streak; }
+  dismissFeedItem(eventId: string): void {
+    this.dismissedEventIds.add(eventId);
+    this.state = { ...this.state, feedItems: this.state.feedItems.filter(item => item.id !== eventId) }; this.notify();
+  }
+  clearAllFeedItems(): void {
+    this.clearedBeforeId = this.eventCursor; this.dismissedEventIds.clear();
+    this.state = { ...this.state, feedItems: [] }; this.notify();
+  }
   private recordAnswer(questionId: number, value: boolean | null): void {
     const session = this.session;
     if (!session || getActiveSession()?.user.id !== session.userId || this.session !== session || this.state.isHost || !Number.isSafeInteger(questionId) || questionId < 1) return;
@@ -242,7 +252,7 @@ export class RoomService {
     this.failures = 0;
     this.dirtyVisibility = false;
     this.eventCursor = 0n;
-    this.eventBacklog = false;
+    this.eventBacklog = false; this.dismissedEventIds.clear(); this.clearedBeforeId = 0n; this.pendingStreak = null;
     this.announcementId = '';
     this.storageFailed = false; clearRoomSession(); this.state = emptyRoomState(); this.notify();
     if (auth && session?.userId === auth.user.id) {
@@ -251,7 +261,7 @@ export class RoomService {
   }
   private applySnapshot(snapshot: RoomSnapshot, initial = false): void {
     if (!this.session) return;
-    const merged = mergeSnapshotIntoState(this.state, snapshot, this.session.userId, this.eventCursor, this.announcementId, this.storageFailed, initial);
+    const merged = mergeSnapshotIntoState(this.state, snapshot, this.session.userId, this.eventCursor, this.announcementId, this.storageFailed, initial, this.dismissedEventIds, this.clearedBeforeId);
     this.state = merged.state; this.eventCursor = merged.eventCursor; this.announcementId = merged.announcementId;
     this.notify();
   }

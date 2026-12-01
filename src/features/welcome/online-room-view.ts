@@ -32,7 +32,7 @@ export function ensureOnlineRoomModal(): HTMLElement | null {
           <label class="online-room-input-label" for="onlineRoomNameInput">Oda adı</label>
           <div class="online-room-controls">
             <input id="onlineRoomNameInput" class="online-room-input" type="text" maxlength="24" autocomplete="off" placeholder="Örn: 12-A Matematik">
-            <div class="online-room-buttons">
+            <div class="online-room-buttons" id="onlineRoomButtons" hidden>
               <button type="button" class="online-room-btn is-secondary" id="btnOnlineCreateRoom" data-action="online-create-room">Kur</button>
               <button type="button" class="online-room-btn is-primary" id="btnOnlineJoinRoom" data-action="online-join-room">Katıl</button>
             </div>

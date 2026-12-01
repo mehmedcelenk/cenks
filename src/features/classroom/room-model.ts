@@ -7,7 +7,7 @@ import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
 
 export function emptyRoomState(): RoomState {
   return { roomId: null, roomName: '', userName: '', isHost: false, connection: 'idle',
-    error: null, participantCount: 0, studentStats: {}, feedItems: [], announcement: null };
+    error: null, participantCount: 0, focusQuestionId: null, studentStats: {}, feedItems: [], announcement: null };
 }
 
 export function snapshotToState(snapshot: RoomSnapshot, userId: string): RoomState {
@@ -17,19 +17,22 @@ export function snapshotToState(snapshot: RoomSnapshot, userId: string): RoomSta
   state.isHost = snapshot.hostId === userId;
   state.connection = 'connected';
   state.participantCount = snapshot.participantCount;
+  state.focusQuestionId = typeof snapshot.focusQuestionId === 'number' ? snapshot.focusQuestionId : null;
   state.announcement = snapshot.announcement;
   for (const member of snapshot.members) {
     if (member.userId === userId) state.userName = member.name;
     if (member.userId === snapshot.hostId) continue;
     const answers = member.answers;
     state.studentStats[member.userId] = { id: member.userId, name: member.name,
+      stars: typeof member.stars === 'number' && Number.isFinite(member.stars) ? member.stars : 0,
       joinedAt: member.joinedAt, lastSeenAt: member.lastSeenAt, isOnline: member.online,
-      visible: member.visible, answers,
+      visible: member.visible, answers, choices: member.choices,
       correctCount: Object.values(answers).filter(Boolean).length,
       incorrectCount: Object.values(answers).filter(v => !v).length };
   }
   state.feedItems = snapshot.events.map(event => ({ id: event.id, type: event.type,
-    studentId: event.userId, studentName: event.name, timestamp: event.at }));
+    studentId: event.userId, studentName: event.name, timestamp: event.at,
+    streak: typeof event.streak === 'number' ? event.streak : undefined }));
   return state;
 }
 
@@ -41,19 +44,29 @@ export function mergeSnapshotIntoState(
   announcementId: string,
   storageFailed: boolean,
   initial: boolean,
+  dismissedIds: ReadonlySet<string> = new Set(),
+  clearedBeforeId = 0n,
 ): { state: RoomState; eventCursor: bigint; announcementId: string } {
   const state = snapshotToState(snapshot, userId);
+  const keepItem = (id: string): boolean => !dismissedIds.has(id) && BigInt(id) > clearedBeforeId;
   if (!initial && state.isHost) {
     const combined = new Map([...previous.feedItems, ...state.feedItems].map(item => [item.id, item]));
-    state.feedItems = Array.from(combined.values()).slice(-100);
+    state.feedItems = Array.from(combined.values()).filter(item => keepItem(item.id)).slice(-100);
+  } else {
+    state.feedItems = state.feedItems.filter(item => keepItem(item.id));
   }
   if (storageFailed) state.error = 'Cihazda kayıt yapılamadı. Bu sayfayı kapatmadan bağlantınızı kontrol edin.';
   let nextCursor = cursor;
   for (const event of snapshot.events) {
     const id = BigInt(event.id);
-    if (!initial && id > nextCursor && state.isHost && event.userId !== snapshot.hostId
-      && canUseInstitutionalFeature(appState.organization, 'classroom_manage')) {
-      showRoomToast(roomEventLabels[event.type], event.name);
+    if (!initial && id > nextCursor) {
+      if (event.type === 'STREAK' && typeof event.streak === 'number') {
+        showRoomToast('🔥 Seri!', `${event.name} ${event.streak}'li seri yaptı!`);
+      } else if (state.isHost && event.userId !== snapshot.hostId
+        && event.type !== 'ONLINE' && event.type !== 'RETURN'
+        && canUseInstitutionalFeature(appState.organization, 'classroom_manage')) {
+        showRoomToast(roomEventLabels[event.type], event.name);
+      }
     }
     if (id > nextCursor) nextCursor = id;
   }
@@ -73,4 +86,5 @@ export function acknowledgeAnswers(current: PendingAnswers, sent: PendingAnswers
 export const roomEventLabels = {
   JOIN: 'Katıldı', LEAVE: 'Odadan ayrıldı', AWAY: 'Sayfadan ayrıldı',
   RETURN: 'Sayfaya döndü', OFFLINE: 'Bağlantısı kesildi', ONLINE: 'Yeniden bağlandı',
+  STREAK: 'Seri yaptı',
 } as const;

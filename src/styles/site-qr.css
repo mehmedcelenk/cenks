@@ -1,4 +1,6 @@
 .site-qr-dialog {
+  margin: auto;
+  inset: 0;
   width: min(540px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
   padding: 0;
@@ -13,7 +15,7 @@
 .site-qr-content { position: relative; padding: 28px; text-align: center; }
 .site-qr-content h2 { margin: 0 40px 8px; font-size: 24px; }
 .site-qr-content p { margin: 0 0 16px; color: var(--paper-text-muted); }
-.site-qr-content img { display: block; width: min(100%, 370px); height: auto; margin: auto; background: #fff; }
+.site-qr-content img, .room-qr-svg-wrap svg { display: block; width: min(100%, 370px); height: auto; margin: auto; background: #fff; border-radius: 10px; }
 .site-qr-content a { display: inline-block; margin-top: 14px; color: var(--brand-accent); overflow-wrap: anywhere; }
 .site-qr-close { position: absolute; top: 8px; right: 8px; min-width: 44px; min-height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 30px; cursor: pointer; }
 .site-qr-close:hover { background: rgba(125, 125, 125, 0.14); }
