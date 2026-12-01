@@ -33,6 +33,9 @@ export function renderLeaderboardHtml(
     const total = student.correctCount + student.incorrectCount;
     const dot = presenceDot(student);
     const isSelf = selfUserId && student.id === selfUserId;
+    const hostBtn = canKick && !isSelf
+      ? `<button type="button" class="btn-room-tool btn-host-toggle" data-action="room-toggle-host" data-target-user-id="${escapeHtml(student.id)}" data-next-host="${student.isHost ? 'false' : 'true'}">${student.isHost ? 'Hostluğu Al' : 'Host Yap'}</button>`
+      : '';
     const kickBtn = canKick && !isSelf
       ? `<button type="button" class="btn-kick-member" data-action="room-kick-member" data-target-user-id="${escapeHtml(student.id)}" title="Odadan çıkar" aria-label="${escapeHtml(student.name)} kişisini odadan çıkar">Çıkar</button>`
       : '';
@@ -53,6 +56,7 @@ export function renderLeaderboardHtml(
           <span class="stat-total" title="Toplam çözülen">${total} soru</span>
           <span class="stat-correct" title="Doğru sayısı">${student.correctCount} doğru</span>
           <span class="stat-incorrect" title="Yanlış sayısı">${student.incorrectCount} yanlış</span>
+          ${hostBtn}
           ${kickBtn}
         </div>
       </div>

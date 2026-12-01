@@ -15,6 +15,21 @@ export async function kickRoomMember(targetUserId: string): Promise<void> {
   showRoomToast('Katılımcı çıkarıldı', 'Üye odadan çıkarıldı.');
 }
 
+/** Bir hostun başka bir üyeyi host yapmasını veya hostluktan çıkarmasını sağlar. */
+export async function setRoomMemberHost(targetUserId: string, nextHost: boolean): Promise<void> {
+  const room = roomService.getState();
+  if (!room.roomId || !room.isHost || !targetUserId) return;
+  const auth = await ensureFreshSession();
+  if (!auth) throw new Error('Oturumunuz sona erdi.');
+  await classroomRpc(auth, 'set_room_member_host', {
+    p_room_id: room.roomId,
+    p_target_user_id: targetUserId,
+    p_is_host: nextHost,
+  });
+  await roomService.refresh();
+  showRoomToast(nextHost ? 'Host eklendi' : 'Hostluk kaldırıldı', nextHost ? 'Üye artık oda hostu.' : 'Üye katılımcı rolüne alındı.');
+}
+
 /** Öğretmenin odadaki herkesi belirli bir soruya odaklamasını sağlar. */
 export async function focusRoomOnQuestion(questionId: number): Promise<void> {
   const room = roomService.getState();

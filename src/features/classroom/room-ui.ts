@@ -2,7 +2,7 @@ import { updateTeacherFeed, updateTeacherStats } from './teacher-view.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import { consumePendingRoomJoinFromUrl, peekPendingRoomJoin, showRoomQrDialog, takePendingRoomJoin } from './room-qr.ts';
 import { closeMiniRoomQr, toggleMiniRoomQr } from './mini-qr.ts';
-import { focusRoomOnQuestion, jumpToNextUnsolvedQuestion, kickRoomMember, scrollToQuestionCard } from './room-actions.ts';
+import { focusRoomOnQuestion, jumpToNextUnsolvedQuestion, kickRoomMember, scrollToQuestionCard, setRoomMemberHost } from './room-actions.ts';
 import { toggleQuestionChoiceDist } from './choice-dist.ts';
 import { cycleQuestionDrawingReplay, toggleQuestionDrawEditor } from './question-drawing.ts';
 import { isAuthenticated, showAuthModal } from '../welcome/auth-modal.ts';
@@ -238,6 +238,7 @@ function setupRoomEvents(): void {
     'open-room-qr': () => { const s = roomService.getState(); if (s.roomId) void showRoomQrDialog(s.roomId, s.roomName); },
     'toggle-mini-room-qr': () => { const s = roomService.getState(); if (s.roomId) void toggleMiniRoomQr(s.roomId, s.roomName); },
     'room-kick-member': el => { const uid = el.dataset.targetUserId; if (uid) return runRoomAction(el, () => kickRoomMember(uid)); },
+    'room-toggle-host': el => { const uid = el.dataset.targetUserId; if (uid) return runRoomAction(el, () => setRoomMemberHost(uid, el.dataset.nextHost === 'true')); },
     'room-focus-question': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) return runRoomAction(el, () => focusRoomOnQuestion(qid)); },
     'room-toggle-choice-dist': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) toggleQuestionChoiceDist(qid, el, roomService.getState()); },
     'question-draw-toggle': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) toggleQuestionDrawEditor(qid, el); },

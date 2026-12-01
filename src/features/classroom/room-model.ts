@@ -26,6 +26,7 @@ export function snapshotToState(snapshot: RoomSnapshot, userId: string): RoomSta
     state.studentStats[member.userId] = { id: member.userId, name: member.name,
       stars: typeof member.stars === 'number' && Number.isFinite(member.stars) ? member.stars : 0,
       joinedAt: member.joinedAt, lastSeenAt: member.lastSeenAt, isOnline: member.online,
+      isHost: Boolean(member.isHost),
       visible: member.visible, answers, choices: member.choices,
       correctCount: Object.values(answers).filter(Boolean).length,
       incorrectCount: Object.values(answers).filter(v => !v).length };

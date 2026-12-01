@@ -17,10 +17,10 @@ import {
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { ensureFreshSession } from './cloud-sync.ts';
 import { getActiveSession, isStudyGeneration } from './study-session.ts';
-import type {
-  OrganizationCardUiState,
-  OrganizationMemberFilter,
-} from './organization-card-view.ts';
+import { fetchOrganizationJoinRequests } from '../../data/organization-requests.ts';
+import { showOrganizationQrDialog } from './organization-qr.ts';
+import { createOrgRequestHandlers } from './organization-requests-controller.ts';
+import type { OrganizationCardUiState, OrganizationMemberFilter } from './organization-card-view.ts';
 
 let initialized = false;
 let hydrateFlight: { generation: number; promise: Promise<void> } | null = null;
@@ -66,14 +66,8 @@ function flashStatus(message: string): void {
 }
 
 function resetUiState(notify = true): void {
-  if (copyResetTimer) {
-    clearTimeout(copyResetTimer);
-    copyResetTimer = null;
-  }
-  if (statusResetTimer) {
-    clearTimeout(statusResetTimer);
-    statusResetTimer = null;
-  }
+  if (copyResetTimer) { clearTimeout(copyResetTimer); copyResetTimer = null; }
+  if (statusResetTimer) { clearTimeout(statusResetTimer); statusResetTimer = null; }
   uiState = createInitialUiState();
   if (notify) notifyStateChange('organization:changed');
 }
@@ -108,10 +102,10 @@ async function loadOwnerMembers(generation: number): Promise<void> {
   setUiState({ membersLoading: true });
   const fresh = await ensureFreshSession();
   if (!fresh || !isStudyGeneration(generation) || state.organization?.role !== 'owner') return;
-  const res = await fetchOrganizationMembers(fresh);
+  const [res, reqs] = await Promise.all([fetchOrganizationMembers(fresh), fetchOrganizationJoinRequests(fresh)]);
   if (!isStudyGeneration(generation)) return;
-  if (res.data) setUiState({ members: res.data, membersLoading: false });
-  else setUiState({ membersLoading: false, error: res.error || '' });
+  if (res.data) setUiState({ members: res.data, joinRequests: reqs, membersLoading: false });
+  else setUiState({ membersLoading: false, joinRequests: reqs, error: res.error || '' });
 }
 
 /** Oturumdaki kullanıcının kurumunu yükler; bekleyen davet linki varsa otomatik katılır. */
@@ -273,24 +267,29 @@ export function initOrganizationController(): void {
     void hydrateOrganization();
   });
 
+  const reqHandlers = createOrgRequestHandlers({
+    getUiState: () => uiState,
+    setUiState,
+    flashStatus,
+    reloadMembers: () => { void loadOwnerMembers(state.studyGeneration); },
+  });
+
   registerActions({
     'org-open-upgrade': (el) => showInstitutionalUpgradeNotice(el?.dataset.source === 'welcome' ? 'welcome' : 'profile'),
     'org-copy-link': () => { void handleCopyInviteLink(); },
+    'org-show-qr': () => { const org = state.organization; if (org?.inviteCode && typeof window !== 'undefined') void showOrganizationQrDialog(org.name, buildOrganizationInviteUrl(org.inviteCode, window.location.origin)); },
     'org-share-link': () => { void handleShareInviteLink(); },
     'org-leave': () => { void handleLeaveOrganization(); },
     'org-filter-members': (el) => { handleFilterMembers(el); },
-    'org-toggle-member-role': (el) => {
-      const userId = el.dataset.userId || '';
-      const nextRole = parseRole(el.dataset.nextRole);
-      if (userId && nextRole) void applyMemberRoleChange(userId, nextRole);
-    },
+    'org-send-join-request': (el) => { void reqHandlers.sendJoinRequest(el.dataset.orgId || ''); },
+    'org-approve-request': (el) => { void reqHandlers.resolveJoinRequest(el.dataset.requestId || '', true); },
+    'org-reject-request': (el) => { void reqHandlers.resolveJoinRequest(el.dataset.requestId || '', false); },
+    'org-toggle-member-role': (el) => { const uid = el.dataset.userId || ''; const role = parseRole(el.dataset.nextRole); if (uid && role) void applyMemberRoleChange(uid, role); },
     'org-request-role-change': (el) => { handleRequestRoleChange(el); },
-    'org-confirm-role-change': () => {
-      const pending = uiState.confirmRoleChange;
-      if (pending) void applyMemberRoleChange(pending.userId, pending.nextRole);
-    },
+    'org-confirm-role-change': () => { const p = uiState.confirmRoleChange; if (p) void applyMemberRoleChange(p.userId, p.nextRole); },
     'org-cancel-role-change': () => { setUiState({ confirmRoleChange: null }); },
   });
 
+  reqHandlers.attachSearchInput();
   void hydrateOrganization();
 }

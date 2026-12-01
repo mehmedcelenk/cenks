@@ -1,4 +1,5 @@
 import type { OrganizationMemberItem } from '../../data/organization.ts';
+import type { OrganizationJoinRequestItem, OrganizationSearchItem } from '../../data/organization-requests.ts';
 import {
   isInstitutionalPlanActive,
   type OrganizationMembership,
@@ -23,6 +24,10 @@ export interface OrganizationCardUiState {
   readonly confirmRoleChange?: OrganizationRoleConfirm | null;
   readonly statusMessage?: string;
   readonly canShare?: boolean;
+  readonly joinRequests?: readonly OrganizationJoinRequestItem[];
+  readonly searchQuery?: string;
+  readonly searchResults?: readonly OrganizationSearchItem[];
+  readonly requestedOrgId?: string;
 }
 
 const ROLE_LABELS: Readonly<Record<OrganizationRole, string>> = {
@@ -31,10 +36,35 @@ const ROLE_LABELS: Readonly<Record<OrganizationRole, string>> = {
   student: 'Öğrenci',
 };
 
+export function renderOrgSearchResultsHtml(
+  results: readonly OrganizationSearchItem[],
+  requestedOrgId = '',
+  busy = false,
+): string {
+  if (results.length === 0) return '';
+  return results.map(org => {
+    const sent = requestedOrgId === org.id;
+    return `<li class="ps-org-member-row">
+      <span class="ps-org-member-name">${escapeHtml(org.name)}</span>
+      <button type="button" class="ps-link-btn ps-org-action-btn" data-action="org-send-join-request" data-org-id="${escapeHtml(org.id)}" ${busy || sent ? 'disabled' : ''}>${sent ? 'İstek Gönderildi ✓' : 'İstek Gönder'}</button>
+    </li>`;
+  }).join('');
+}
+
 function renderStudentTip(ui: OrganizationCardUiState): string {
   const errorHtml = ui.error ? `<p class="ps-org-error" role="alert">${escapeHtml(ui.error)}</p>` : '';
+  const statusHtml = ui.statusMessage
+    ? `<p class="ps-org-status" role="status" aria-live="polite">${escapeHtml(ui.statusMessage)}</p>`
+    : '';
+  const resultsHtml = renderOrgSearchResultsHtml(ui.searchResults ?? [], ui.requestedOrgId, ui.busy);
   return `
     <div class="online-org-tip" data-role="profile-org-section">
+      <div class="ps-org-join-box">
+        <label class="ps-section-label" for="orgSearchInput">KURUMA KATIL</label>
+        <input type="search" id="orgSearchInput" class="online-room-input" placeholder="Kurum adını yaz (en az 2 harf)..." value="${escapeHtml(ui.searchQuery ?? '')}" autocomplete="off" />
+        <ul class="ps-org-members-list" id="orgSearchResults">${resultsHtml}</ul>
+        ${statusHtml}
+      </div>
       <p class="online-org-tip-text">
         <strong>Biliyor musun?</strong> Okulun veya kursun kurumsal pakete geçtiğinde öğretmeninle canlı sınıfta aynı soruyu çözebilir, dijital tuvalde anlık takip yapabilirsin.
         <button type="button" class="online-org-tip-link" data-action="org-open-upgrade">İncele →</button>
@@ -155,8 +185,29 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
         <span class="ps-org-invite-text">${organization.role === 'owner' ? 'Öğretmen ve öğrencileri kurumuna davet et' : 'Öğrencilerini kuruma davet et'}</span>
         <div class="ps-org-invite-actions">
           <button type="button" class="ps-edit-name-btn ps-org-copy-btn" data-action="org-copy-link">${ui.copied ? 'Link Kopyalandı ✓' : 'Davet Linkini Kopyala'}</button>
+          <button type="button" class="ps-link-btn ps-org-share-btn" data-action="org-show-qr">QR Göster</button>
           ${shareBtn}
         </div>
+      </div>
+    `
+    : '';
+
+  const requests = ui.joinRequests ?? [];
+  const requestsSection = organization.role === 'owner' && requests.length > 0
+    ? `
+      <div class="ps-org-members-box">
+        <span class="ps-section-label">KATILIM İSTEKLERİ (${requests.length})</span>
+        <ul class="ps-org-members-list">
+          ${requests.map(req => `
+            <li class="ps-org-member-row">
+              <span class="ps-org-member-name">${escapeHtml(req.name)}</span>
+              <div class="ps-org-member-actions">
+                <button type="button" class="ps-org-confirm-ok" data-action="org-approve-request" data-request-id="${escapeHtml(req.id)}" ${disabledAttr}>Onayla</button>
+                <button type="button" class="ps-org-confirm-cancel" data-action="org-reject-request" data-request-id="${escapeHtml(req.id)}" ${disabledAttr}>Reddet</button>
+              </div>
+            </li>
+          `).join('')}
+        </ul>
       </div>
     `
     : '';
@@ -182,6 +233,7 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
         </div>
         ${inviteRow}
         ${statusHtml}
+        ${requestsSection}
         ${membersSection}
         ${errorHtml}
       </div>

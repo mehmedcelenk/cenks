@@ -21,3 +21,14 @@
 .site-qr-close:hover { background: rgba(125, 125, 125, 0.14); }
 .site-qr-close:focus-visible, .site-qr-content a:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
 @media print { .site-qr-dialog { display: none !important; } }
+
+/* Test görünümü kapalı: tam ekran EPUB okuma yüzeyi */
+body.full-width-reading .booklet-page {
+  max-width: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-inline: clamp(12px, 2.5vw, 32px) !important;
+}

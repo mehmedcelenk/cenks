@@ -18,6 +18,7 @@ export interface StudentStats {
   joinedAt: number;
   lastSeenAt: number;
   isOnline: boolean;
+  isHost?: boolean;
   visible: boolean;
   answers: Record<number, boolean>;
   choices?: Record<string, string>;
