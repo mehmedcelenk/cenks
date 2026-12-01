@@ -12,6 +12,8 @@ import {
   type SubjectMetric,
   type TermMetric,
 } from '../../shared/study-metrics.ts';
+import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
+import { renderInstitutionalCourseSummaryHtml } from './course-analytics-summary.ts';
 import { isAuthenticated } from './study-session.ts';
 import { renderGuestArena } from './guest-arena.ts';
 import { getSubjectsForProgram, initProfileScreen } from './profile-screen.ts';
@@ -284,14 +286,12 @@ export function renderArenaReport(allowBackgroundLoad = true): void {
     `;
   }
 
-  container.innerHTML = `
-    <div class="arena-report">
-      ${renderSkyRankStripHtml(state.waterStreak)}
-      ${renderTotalHeader(metrics, isAnalyzing)}
-      ${renderArenaCallout(metrics)}
-    </div>
-  `;
-
   const subjectsContainer = document.getElementById('welcomeArenaSubjects');
+  if (canUseInstitutionalFeature(state.organization, 'course_analytics') && state.organization) {
+    container.innerHTML = renderInstitutionalCourseSummaryHtml(state.organization, state.institutionStats);
+    if (subjectsContainer) subjectsContainer.innerHTML = '';
+    return;
+  }
+  container.innerHTML = `<div class="arena-report">${renderSkyRankStripHtml(state.waterStreak)}${renderTotalHeader(metrics, isAnalyzing)}${renderArenaCallout(metrics)}</div>`;
   if (subjectsContainer) subjectsContainer.innerHTML = listHtml;
 }
