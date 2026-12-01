@@ -14,7 +14,7 @@ export const ACCENT_COLORS: Record<string, { light: string; dark: string }> = {
 export const ACCENT_KEYS = ['blue', 'emerald', 'indigo', 'amber', 'rose', 'slate'];
 export let currentAccent = 'blue';
 
-export const zoomScales = ['12px', '13.5px', '15px', '17px', '19.5px', '22.5px', '26px'];
+export const zoomScales = ['12px', '13.5px', '15px', '17px', '19.5px', '22.5px', '26px', '30px', '35px', '40px', '45px', '50px'];
 
 let panX = 0;
 let panY = 0;

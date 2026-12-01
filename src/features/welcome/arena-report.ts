@@ -289,7 +289,7 @@ export function renderArenaReport(allowBackgroundLoad = true): void {
   const subjectsContainer = document.getElementById('welcomeArenaSubjects');
   if (canUseInstitutionalFeature(state.organization, 'course_analytics') && state.organization) {
     container.innerHTML = renderInstitutionalCourseSummaryHtml(state.organization, state.institutionStats);
-    if (subjectsContainer) subjectsContainer.innerHTML = listHtml;
+    if (subjectsContainer) subjectsContainer.innerHTML = '';
     return;
   }
   container.innerHTML = `<div class="arena-report">${renderSkyRankStripHtml(state.waterStreak)}${renderTotalHeader(metrics, isAnalyzing)}${renderArenaCallout(metrics)}</div>`;

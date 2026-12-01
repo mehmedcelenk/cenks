@@ -40,3 +40,9 @@ body.full-width-reading .booklet-page { padding-inline: clamp(12px, 2vw, 28px) !
 body.is-institutional-staff #waterStreakBadge,
 body.is-institutional-staff .water-streak-badge,
 body.is-institutional-staff #comboToastContainer { display: none !important; }
+body:not(.is-institutional-staff) #btnScreenPen { display: none !important; }
+.inst-home-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.screen-pen-overlay { position: fixed; inset: 0; z-index: 9995; touch-action: none; cursor: crosshair; }
+.screen-pen-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.screen-pen-radial { position: fixed; width: 200px; height: 200px; pointer-events: none; z-index: 9996; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35)); }
+@media print { .screen-pen-overlay { display: none !important; } }
