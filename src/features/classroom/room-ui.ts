@@ -55,7 +55,7 @@ async function tryAutoJoinPendingRoom(): Promise<void> {
   if (roomService.getState().roomId) return;
   if (!peekPendingRoomJoin()) return;
   if (!isAuthenticated()) {
-    showAuthModal('signin', 'Odaya katılmak için hesabınla giriş yap.');
+    showAuthModal('signin', 'Sınıfa katılmak için hesabınla giriş yap.');
     return;
   }
   const pendingRoomId = takePendingRoomJoin();
@@ -143,20 +143,20 @@ function updateTopRoomPill(state: RoomState): void {
       pill.title = state.error || fullDetail;
       pill.setAttribute('aria-label', `Sınıf: ${fullDetail}`);
     } else {
-      text.textContent = 'Çevrim İçi';
-      pill.title = 'Çevrim İçi Odalar';
-      pill.setAttribute('aria-label', 'Çevrim İçi Odalar');
+      text.textContent = 'Sınıf';
+      pill.title = 'Sınıf';
+      pill.setAttribute('aria-label', 'Sınıf');
     }
   }
 }
 
 function renderStatus(state: RoomState): void {
   const labels: Record<RoomState['connection'], string> = {
-    idle: 'Oda bağlantısı kapalı',
-    connecting: 'Odaya bağlanılıyor…',
+    idle: 'Sınıf bağlantısı kapalı',
+    connecting: 'Sınıfa bağlanılıyor…',
     connected: 'Bağlı',
     reconnecting: 'Bağlantı bekleniyor; kayıtlar bu cihazda korunuyor.',
-    error: 'Oda bağlantısı kurulamadı.',
+    error: 'Sınıf bağlantısı kurulamadı.',
   };
   document.querySelectorAll<HTMLElement>('[data-role="room-connection"]').forEach(el => {
     el.textContent = labels[state.connection];

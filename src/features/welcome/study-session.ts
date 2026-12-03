@@ -8,6 +8,7 @@ import { isResponsibleCoursesMap } from '../../data/progress-validation.ts';
 import { loadSavedChoices } from '../answers/storage.ts';
 import { loadSessionSnapshot } from '../booklet/resume.ts';
 import { readCachedOrganization, syncInstitutionalStaffBodyClass } from './organization-cache.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 
 function isAuthSession(value: unknown): value is AuthSession {
   if (!value || typeof value !== 'object') return false;
@@ -22,17 +23,18 @@ function storedSession(): AuthSession | null {
 }
 
 function hydrateProgress(): void {
-  loadSavedChoices();
-  const ids = (value: unknown): value is number[] => Array.isArray(value) && value.every(Number.isSafeInteger);
-  store.setStarredQuestionIds(readJson(StorageKeys.STARRED_QUESTIONS, ids, []), false);
-  store.setRematchQuestionIds(readJson(StorageKeys.REMATCH_QUESTIONS, ids, []), false);
-  store.setWaterStreak(Number(readString(StorageKeys.WATER_STREAK)) || 0, false);
-  store.setResponsibleCourses(readJson(StorageKeys.RESPONSIBLE_COURSES, isResponsibleCoursesMap, {}), false);
-  store.setMascotId(normalizeMascotId(readString(StorageKeys.MASCOT_ID)), false);
-  store.setProgramMode(loadSessionSnapshot()?.programMode ?? 'AOIHL');
   const cachedOrg = readCachedOrganization();
   store.setOrganization(cachedOrg);
   syncInstitutionalStaffBodyClass(cachedOrg);
+  const isStaff = isInstitutionalStaff(cachedOrg);
+  loadSavedChoices();
+  const ids = (value: unknown): value is number[] => Array.isArray(value) && value.every(Number.isSafeInteger);
+  store.setStarredQuestionIds(readJson(StorageKeys.STARRED_QUESTIONS, ids, []), false);
+  store.setRematchQuestionIds(isStaff ? [] : readJson(StorageKeys.REMATCH_QUESTIONS, ids, []), false);
+  store.setWaterStreak(isStaff ? 0 : Number(readString(StorageKeys.WATER_STREAK)) || 0, false);
+  store.setResponsibleCourses(isStaff ? {} : readJson(StorageKeys.RESPONSIBLE_COURSES, isResponsibleCoursesMap, {}), false);
+  store.setMascotId(normalizeMascotId(readString(StorageKeys.MASCOT_ID)), false);
+  store.setProgramMode(loadSessionSnapshot()?.programMode ?? 'AOIHL');
 }
 
 function activate(owner: ProgressOwner, force = false, ready = true): void {

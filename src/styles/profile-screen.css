@@ -121,6 +121,8 @@ body.profile-active #bookletZoomIndicator { display: none !important; }
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
 }
 .ps-stat-val { font-size: 20px; font-weight: 850; font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--paper-text); }
+.ps-stat-val-sm { font-size: 16px; }
+.ps-stat-val.is-accent, .ps-row-val.is-accent { color: var(--brand-accent); }
 .ps-stat-lbl { font-size: 11.5px; font-weight: 650; color: var(--paper-text-muted); }
 
 /* iOS Inset Grouped Listeler */
@@ -184,6 +186,15 @@ body.profile-active #bookletZoomIndicator { display: none !important; }
 .ps-inline-save-btn:active { transform: scale(.93); }
 .ps-inline-save-btn.is-saved { background: #10b981; }
 .ps-inline-save-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ps-inline-cancel-btn {
+  width: 36px; height: 36px; flex: none; padding: 0;
+  display: grid; place-items: center;
+  border: 1px solid color-mix(in srgb, var(--paper-text) 14%, transparent); border-radius: 10px;
+  background: transparent; color: var(--paper-text-muted);
+  transition: background-color .14s ease, color .14s ease;
+}
+.ps-inline-cancel-btn:hover { background: color-mix(in srgb, var(--paper-text) 8%, transparent); color: var(--paper-text); }
+.ps-inline-cancel-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
 .ps-row-edit .welcome-name-error { flex-basis: 100%; margin: 0; font-size: 12px; font-weight: 650; color: var(--danger-accent); }
 .ps-row-edit .welcome-name-error:empty { display: none; }
 

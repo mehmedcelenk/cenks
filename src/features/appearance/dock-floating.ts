@@ -1,9 +1,7 @@
-import { onStateChange, state } from '../../app/state.ts';
-import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
+import { onStateChange } from '../../app/state.ts';
 import {
   clearDockFreePosition,
   getDockFreeCoords,
-  isDockCollapsed,
   isDockFree,
   setDockFreePosition,
   setDockPosition,
@@ -32,9 +30,7 @@ let suppressTimer: number | null = null;
 let glideRaf: number | null = null;
 
 function canDragDock(): boolean {
-  if (isDockCollapsed()) return true;
-  if (canUseInstitutionalFeature(state.organization, 'canvas')) return true;
-  return typeof document !== 'undefined' && document.body.classList.contains('is-institutional-staff');
+  return typeof document !== 'undefined' && !document.body.classList.contains('auth-gate-active');
 }
 
 function stopGlide(): void {

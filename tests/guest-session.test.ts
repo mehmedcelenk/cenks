@@ -68,7 +68,7 @@ test('guest: no identity or network writes; reload and browser reopen restore lo
   scheduleCloudSync(1);
   await syncCloudProgress();
   assert.equal(await saveCloudProgress(), false);
-  await assert.rejects(new RoomService(false).joinRoom({ name: '12-A' }), /oturum açın/);
+  await assert.rejects(new RoomService(false).joinRoom({ name: '12-A' }), /giriş yapın/);
   await tick();
   assert.equal(networkCalls, 0);
   for (const reopenBrowser of [false, true]) {

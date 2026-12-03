@@ -5,20 +5,10 @@ import { registerActions } from '../../app/actions.ts';
 import { notifyStateChange, onStateChange, state, store } from '../../app/state.ts';
 import { getCourseCatalogBySubject, getCourseEntry } from '../../data/course-catalog.ts';
 import {
-  AOIHL_SUBJECTS,
-  AOO_SUBJECTS,
-  AOF_SUBJECTS,
-  TYT_SUBJECTS,
-  AYT_ALL_SUBJECTS,
-  YDT_SUBJECTS,
-  ILMIHAL_SUBJECTS,
-  GIRISIMCILIK_SUBJECTS,
+  AOIHL_SUBJECTS, AOO_SUBJECTS, AOF_SUBJECTS, TYT_SUBJECTS,
+  AYT_ALL_SUBJECTS, YDT_SUBJECTS, ILMIHAL_SUBJECTS, GIRISIMCILIK_SUBJECTS,
 } from '../../data/subjects.js';
-import {
-  PROGRAM_OPTIONS,
-  renderProfileReadOnlyHtml,
-  type ProgramMode,
-} from './profile-screen-view.ts';
+import { PROGRAM_OPTIONS, renderProfileReadOnlyHtml, type ProfileEditSection, type ProgramMode } from './profile-screen-view.ts';
 import { hasValidCourses, renderProfileSetup, renderInlineProfileEditor, termsValid, SETUP_STEPS, type SetupContext } from './profile-setup.ts';
 
 function isProgramMode(value: string): value is ProgramMode {
@@ -37,7 +27,7 @@ export function getSubjectsForProgram(mode: ProgramMode) {
 }
 
 let screenInitialized = false;
-let isEditMode = false;
+let editSection: ProfileEditSection = 'none';
 let draftProgram: ProgramMode = 'AOIHL';
 let draftByProgram: Record<string, Set<string>> = {};
 let setupStep = 'program';
@@ -111,28 +101,24 @@ function getSelectedSummary(mode: ProgramMode, selected: ReadonlySet<string>): {
 function renderProfileScreen(): void {
   const screen = getScreenEl();
   if (!screen) return;
-  const mode = isEditMode ? draftProgram : state.programMode;
-  const selectedSet = isEditMode ? getDraftSet(mode) : new Set(state.responsibleCourses[mode] ?? []);
+  const editingCourses = editSection === 'courses';
+  const mode = editingCourses ? draftProgram : state.programMode;
+  const selectedSet = editingCourses ? getDraftSet(mode) : new Set(state.responsibleCourses[mode] ?? []);
   const subjects = getSubjectsForProgram(mode);
   const { count, credits } = getSelectedSummary(mode, selectedSet);
   const countByProgram: Record<string, number> = {};
   for (const opt of PROGRAM_OPTIONS) {
-    countByProgram[opt.id] = isEditMode
+    countByProgram[opt.id] = editingCourses
       ? (draftByProgram[opt.id]?.size ?? 0)
       : (state.responsibleCourses[opt.id]?.length ?? 0);
   }
-
-  const input = {
-    isEditMode,
-    mode,
-    mascotId: state.mascotId,
-    subjects,
-    selectedSet,
-    countByProgram,
-    selectedCount: count,
-    selectedCredits: credits,
-  };
-  screen.innerHTML = required ? renderProfileSetup(context(), setupStep, true) : renderProfileReadOnlyHtml(input, isEditMode ? renderInlineProfileEditor(context()) : '');
+  const input = { editSection, mode, mascotId: state.mascotId, subjects, selectedSet, countByProgram, selectedCount: count, selectedCredits: credits };
+  screen.innerHTML = required ? renderProfileSetup(context(), setupStep, true) : renderProfileReadOnlyHtml(input, editingCourses ? renderInlineProfileEditor(context()) : '');
+  if (editSection === 'name') {
+    const inp = document.getElementById('profileDisplayNameInput') as HTMLInputElement | null;
+    inp?.focus();
+    inp?.select();
+  }
 }
 
 export function openProfileScreen(edit = false): void {
@@ -141,7 +127,7 @@ export function openProfileScreen(edit = false): void {
   document.dispatchEvent?.(new Event('profile-screen:opening'));
   document.getElementById('consoleMenuPopup')?.classList.remove('open');
   document.getElementById('btnMasterConsole')?.setAttribute('aria-expanded', 'false');
-  isEditMode = edit;
+  editSection = edit ? 'courses' : 'none';
   if (!edit) required = false;
   setupStep = 'program';
   resetDraftFromState();
@@ -153,16 +139,23 @@ export function openProfileScreen(edit = false): void {
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
+function openCourseEditor(): void {
+  editSection = 'courses';
+  required = false;
+  setupStep = 'program';
+  resetDraftFromState();
+  resetSubjects();
+  renderProfileScreen();
+}
+
 export function closeProfileScreen(): void {
   if (required && !hasActiveResponsibleCourses()) return;
   required = false;
   pendingAction = null;
-  isEditMode = false;
+  editSection = 'none';
   const screen = document.getElementById('profileScreen');
   if (screen) screen.hidden = true;
-  if (typeof document !== 'undefined') {
-    document.body.classList.remove('profile-active', 'setup-required-active');
-  }
+  if (typeof document !== 'undefined') document.body.classList.remove('profile-active', 'setup-required-active');
 }
 
 export function reconcileRequiredSetup(): void {
@@ -184,14 +177,17 @@ export function initProfileScreen(onSaved: () => void): void {
       if (document.body.classList.contains('profile-active')) {
         event.preventDefault();
         if (required) return;
-        if (isEditMode) {
-          isEditMode = false;
+        if (editSection !== 'none') {
+          editSection = 'none';
           resetDraftFromState();
           renderProfileScreen();
         } else {
           closeProfileScreen();
         }
       }
+    });
+    document.addEventListener('profile:name-saved', () => {
+      if (editSection === 'name') { editSection = 'none'; renderProfileScreen(); }
     });
   }
 
@@ -210,17 +206,12 @@ export function initProfileScreen(onSaved: () => void): void {
   registerActions({
     'open-profile-screen': (el) => openProfileScreen(el?.dataset.edit === 'true'),
     'close-profile-screen': () => closeProfileScreen(),
-    'enter-profile-edit-mode': () => {
-      isEditMode = true;
-      required = false;
-      setupStep = 'program';
-      resetDraftFromState();
-      resetSubjects();
-      renderProfileScreen();
-    },
+    'edit-profile-name': () => { editSection = 'name'; required = false; renderProfileScreen(); },
+    'edit-profile-courses': () => openCourseEditor(),
+    'enter-profile-edit-mode': () => openCourseEditor(),
     'cancel-profile-edit-mode': () => {
       if (required) return;
-      isEditMode = false;
+      editSection = 'none';
       resetDraftFromState();
       renderProfileScreen();
     },
@@ -292,7 +283,7 @@ export function initProfileScreen(onSaved: () => void): void {
       const wasRequired = required;
       required = false;
       if (wasRequired) closeProfileScreen();
-      else { isEditMode = false; renderProfileScreen(); }
+      else { editSection = 'none'; renderProfileScreen(); }
       onSavedCallback?.();
       action?.();
     },

@@ -85,7 +85,7 @@ export function acknowledgeAnswers(current: PendingAnswers, sent: PendingAnswers
 }
 
 export const roomEventLabels = {
-  JOIN: 'Katıldı', LEAVE: 'Odadan ayrıldı', AWAY: 'Sayfadan ayrıldı',
+  JOIN: 'Katıldı', LEAVE: 'Sınıftan ayrıldı', AWAY: 'Sayfadan ayrıldı',
   RETURN: 'Sayfaya döndü', OFFLINE: 'Bağlantısı kesildi', ONLINE: 'Yeniden bağlandı',
   STREAK: 'Seri yaptı',
 } as const;

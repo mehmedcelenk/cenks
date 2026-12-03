@@ -3,8 +3,8 @@ import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import type { FeedEventType, RoomFeedItem, RoomState } from './types.ts';
 
 const eventLabels: Record<FeedEventType, { text: string; icon: string; className: string }> = {
-  JOIN: { text: 'odaya katıldı', icon: '🟢', className: 'row-success' },
-  LEAVE: { text: 'odadan ayrıldı', icon: '⚪', className: 'row-warning' },
+  JOIN: { text: 'sınıfa katıldı', icon: '🟢', className: 'row-success' },
+  LEAVE: { text: 'sınıftan ayrıldı', icon: '⚪', className: 'row-warning' },
   AWAY: { text: 'sayfadan ayrıldı', icon: '🟠', className: 'row-warning' },
   RETURN: { text: 'sayfaya döndü', icon: '🟢', className: 'row-success' },
   OFFLINE: { text: 'bağlantısı kesildi', icon: '🔴', className: 'row-danger' },

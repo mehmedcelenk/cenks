@@ -45,7 +45,7 @@ export class RoomService {
   }
   async listOpenRooms(): Promise<OpenRoom[]> {
     const auth = await ensureFreshSession();
-    if (!auth) throw new Error('Açık odaları görmek için oturum açın.');
+    if (!auth) throw new Error('Açık sınıfları görmek için giriş yapın.');
     return fetchOpenRooms(auth);
   }
   async createRoom(name: string): Promise<void> {
@@ -68,7 +68,7 @@ export class RoomService {
     let releaseTab: (() => void) | undefined;
     try {
       const auth = await ensureFreshSession();
-      if (!auth || generation !== this.generation) throw new Error('Odaya girmek için oturum açın.');
+      if (!auth || generation !== this.generation) throw new Error('Sınıfa girmek için giriş yapın.');
       const lock = await claimClassroomTab(auth.user.id);
       releaseTab = lock.release;
       if (generation !== this.generation || getActiveSession()?.user.id !== auth.user.id) {
@@ -82,7 +82,7 @@ export class RoomService {
         void classroomRpc(auth, 'leave_room', { p_room_id: snapshot.roomId, p_connection_id: connectionId }).catch(() => {});
         throw new Error('Oturum değişti; odaya giriş iptal edildi.');
       }
-      if (snapshot.closed) throw new ClassroomError('ROOM_CLOSED', 'Bu oda sonlandırılmış.');
+      if (snapshot.closed) throw new ClassroomError('ROOM_CLOSED', 'Bu sınıf sonlandırılmış.');
       this.session = { userId: auth.user.id, connectionId, roomId: snapshot.roomId, roomName: snapshot.roomName, sequence: snapshot.sequence };
       this.releaseTab = releaseTab;
       this.pending = loadPendingAnswers(auth.user.id, snapshot.roomId);
@@ -151,7 +151,7 @@ export class RoomService {
       if (generation !== this.generation || getActiveSession()?.user.id !== session.userId) return;
       if (snapshot.closed) {
         this.disconnect();
-        showRoomToast('Oda sonlandırıldı', 'Bireysel çalışmaya devam edebilirsiniz.');
+        showRoomToast('Sınıf sonlandırıldı', 'Bireysel çalışmaya devam edebilirsiniz.');
         return;
       }
       this.pending = acknowledgeAnswers(this.pending, sent);
@@ -206,7 +206,7 @@ export class RoomService {
     await this.command('publish_room_announcement', { p_text: text.trim() });
   }
   async closeRoomGlobally(): Promise<void> {
-    if (!this.state.isHost) throw new Error('Yalnızca öğretmen odayı bitirebilir.');
+    if (!this.state.isHost) throw new Error('Yalnızca öğretmen sınıfı bitirebilir.');
     await this.command('close_classroom_room');
     this.disconnect();
   }
@@ -214,7 +214,7 @@ export class RoomService {
     while (this.flight) await this.flight;
     this.stopTimer();
     const session = this.session;
-    if (!session) throw new Error('Aktif oda bulunamadı.');
+    if (!session) throw new Error('Aktif sınıf bulunamadı.');
     const generation = this.generation;
     this.flight = (async () => {
       const auth = await ensureFreshSession();
@@ -232,7 +232,7 @@ export class RoomService {
     if (Object.keys(this.pending).length && this.storageFailed) {
       throw new Error('Cevaplar kaydedilemedi. Bağlantıyı düzeltip tekrar deneyin.');
     }
-    if (Object.keys(this.pending).length) showRoomToast('Gönderilemeyen cevaplar', 'Cevaplar bu cihazda saklandı; aynı odaya dönünce tekrar gönderilecek.');
+    if (Object.keys(this.pending).length) showRoomToast('Gönderilemeyen cevaplar', 'Cevaplar bu cihazda saklandı; aynı sınıfa dönünce tekrar gönderilecek.');
     this.disconnect();
     if (session && auth?.user.id === session.userId) {
       try { await classroomRpc(auth, 'leave_room', this.args(session), { keepalive: true }); }

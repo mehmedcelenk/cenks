@@ -1,5 +1,6 @@
 import { readJson, writeJson, writeString } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { choices, type Choice } from '../../data/question.ts';
 import { parseSavedChoicesValue } from '../../shared/saved-choices.ts';
 import type { AuthSession, UserProgressData } from '../../data/supabase-auth.ts';
@@ -182,7 +183,8 @@ export async function syncCloudProgress(): Promise<void> {
       store.setStarredQuestionIds(new Set(valid));
     }
   }
-  if (cloud.rematch && cloud.rematch.length > 0) {
+  const isStaff = isInstitutionalStaff(state.organization);
+  if (!isStaff && cloud.rematch && cloud.rematch.length > 0) {
     const valid = cloud.rematch.filter(Number.isSafeInteger);
     if (state.rematchQuestionIds.size === 0) {
       store.setRematchQuestionIds(new Set(valid));
@@ -201,7 +203,7 @@ export async function syncCloudProgress(): Promise<void> {
     }
     store.setEliminatedChoices(finalElim);
   }
-  if (cloud.responsibleCourses && typeof cloud.responsibleCourses === 'object') {
+  if (!isStaff && cloud.responsibleCourses && typeof cloud.responsibleCourses === 'object') {
     const merged: Record<string, string[]> = {};
     for (const [prog, list] of Object.entries(state.responsibleCourses)) {
       if (list.length > 0) merged[prog] = [...list];
@@ -213,7 +215,7 @@ export async function syncCloudProgress(): Promise<void> {
     }
     store.setResponsibleCourses(merged);
   }
-  if (typeof cloud.stars === 'number' && cloud.stars > state.waterStreak) {
+  if (!isStaff && typeof cloud.stars === 'number' && cloud.stars > state.waterStreak) {
     store.setWaterStreak(cloud.stars);
   }
   if (cloud.lastSession && typeof cloud.lastSession === 'object' && !readJson(StorageKeys.RESUME_STATE, (v): v is Record<string, unknown> => typeof v === 'object' && v !== null, null)) {
@@ -228,7 +230,7 @@ export async function syncCloudProgress(): Promise<void> {
 registerAuthSessionProvider({ ensureFreshSession, getActiveSession });
 
 onStateChange('answer:marked', payload => {
-  if (!payload || typeof payload !== 'object') return;
+  if (!payload || typeof payload !== 'object' || isInstitutionalStaff(state.organization)) return;
   const p = payload as { qid?: number; isCorrect?: boolean };
   if (p.isCorrect === false && typeof p.qid === 'number' && p.qid > 0) {
     const session = getActiveSession();

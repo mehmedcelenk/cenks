@@ -48,7 +48,7 @@ export function initOrgAutoJoin(): void {
       }
       leftOrgRoomIds.delete(created.roomId);
       await roomService.joinRoom({ roomId: created.roomId });
-      showRoomToast('Kurum oturumu başladı', 'Kurumdaki öğrenciler giriş yapınca otomatik katılacak.');
+      showRoomToast('Kurum sınıfı başladı', 'Kurumdaki öğrenciler giriş yapınca otomatik katılacak.');
     },
   });
   void tryAutoJoinOrgRoom();

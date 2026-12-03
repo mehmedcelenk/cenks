@@ -63,7 +63,7 @@ export async function showRoomQrDialog(roomId: string, roomName: string): Promis
     <div class="site-qr-content">
       <button type="button" class="site-qr-close" aria-label="Sınıf karekodunu kapat">×</button>
       <h2 id="room-qr-title">${escapeHtml(roomName)} — Sınıf QR</h2>
-      <p>Telefonunla okut, doğrudan katılımcı olarak odaya katıl</p>
+      <p>Telefonunla okut, doğrudan katılımcı olarak sınıfa katıl</p>
       <div class="room-qr-svg-wrap">${svgHtml}</div>
       <a href="${escapeHtml(joinUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(joinUrl)}</a>
     </div>

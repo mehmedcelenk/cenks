@@ -74,7 +74,7 @@
         <span class="top-unified-label">Kayıtlar</span>
       </button>
     </div>
-    <button type="button" class="top-room-pill" id="topRoomPill" data-action="welcome-open-online" title="Çevrim İçi Odalar">
+    <button type="button" class="top-room-pill" id="topRoomPill" data-action="welcome-open-online" title="Sınıf">
       <span class="room-nav-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span class="room-dot"></span>
@@ -217,7 +217,7 @@
   <!-- 6. SINIF OTURUMU & AYRILANLAR PANELLERİ                  -->
   <!-- ========================================================= -->
   <div class="teacher-drawer-overlay" id="teacherDrawerOverlay" style="display:none;">
-    <section class="teacher-drawer-card" aria-label="Öğretmen oda paneli">
+    <section class="teacher-drawer-card" aria-label="Öğretmen sınıf paneli">
       <div class="teacher-drawer-header">
         <div class="teacher-drawer-tabs" role="tablist" aria-label="Sınıf görünümü">
           <button type="button" class="btn-drawer-tab active" data-action="switch-room-tab" data-tab="feed" role="tab" aria-selected="true">Akış</button>
@@ -246,13 +246,13 @@
       <div class="drawer-bottom-actions teacher-action-group">
         <button type="button" class="btn-room-ctrl btn-room-tool" data-action="next-unsolved-question">Sıradaki Boş</button>
         <button type="button" class="btn-room-ctrl btn-leave-room" data-action="leave-current-room">Ayrıl</button>
-        <button type="button" class="btn-room-ctrl btn-close-room" data-action="close-room-globally">Odayı bitir</button>
+        <button type="button" class="btn-room-ctrl btn-close-room" data-action="close-room-globally">Sınıfı bitir</button>
       </div>
     </section>
   </div>
 
   <div class="student-drawer-overlay" id="studentDrawerOverlay" style="display:none;">
-    <section class="student-drawer-card" aria-label="Katılımcı oda paneli">
+    <section class="student-drawer-card" aria-label="Katılımcı sınıf paneli">
       <div class="student-drawer-header">
         <span class="student-drawer-title" id="studentDrawerTitle">Sınıf</span>
         <div class="teacher-drawer-tools">
@@ -266,7 +266,7 @@
         <p id="studentRoomSummary"></p>
         <div class="room-stats-list student-leaderboard-list" id="studentLeaderboardList"></div>
         <p class="room-announcement" data-role="room-announcement"></p>
-        <button type="button" class="btn-leave-room" data-action="leave-current-room">Odadan ayrıl</button>
+        <button type="button" class="btn-leave-room" data-action="leave-current-room">Sınıftan ayrıl</button>
       </div>
     </section>
   </div>

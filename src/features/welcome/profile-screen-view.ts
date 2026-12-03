@@ -27,8 +27,10 @@ export interface ProfileSubjectItem {
   readonly name: string;
 }
 
+export type ProfileEditSection = 'none' | 'name' | 'courses';
+
 export interface ProfileViewRenderInput {
-  readonly isEditMode: boolean;
+  readonly editSection: ProfileEditSection;
   readonly mode: ProgramMode;
   readonly mascotId: MascotId;
   readonly subjects: readonly ProfileSubjectItem[];
@@ -78,7 +80,7 @@ function renderHero(): string {
     ? `<h2 class="ps-hero-name" id="profileUserNameDisplay">Misafir</h2>`
     : (fullName
       ? `<h2 class="ps-hero-name" id="profileUserNameDisplay">${escapeHtml(fullName)}</h2>`
-      : `<button type="button" class="ps-hero-name is-placeholder" id="profileUserNameDisplay" data-action="enter-profile-edit-mode">Ad Soyad ekle</button>`);
+      : `<button type="button" class="ps-hero-name is-placeholder" id="profileUserNameDisplay" data-action="edit-profile-name">Ad Soyad ekle</button>`);
 
   const handleChip = username
     ? `<button type="button" class="ps-handle-chip" data-action="copy-profile-handle" data-handle="@${escapeHtml(username)}" title="Kullanıcı adını kopyala"><span>@${escapeHtml(username)}</span>${COPY_SVG}</button>`
@@ -97,7 +99,15 @@ function renderHero(): string {
   </section>`;
 }
 
-function renderStatsStrip(): string {
+function renderStatsStrip(mode: ProgramMode): string {
+  const org = state.organization && isInstitutionalPlanActive(state.organization) ? state.organization : null;
+  if (org && isInstitutionalStaff(org)) {
+    return `<section class="ps-stats-strip" aria-label="Kurumsal özet">
+      <div class="ps-stat-tile"><span class="ps-stat-val ps-stat-val-sm">${ROLE_LABELS[org.role]}</span><span class="ps-stat-lbl">Rol</span></div>
+      <div class="ps-stat-tile"><span class="ps-stat-val ps-stat-val-sm">${escapeHtml(getProgramLabel(mode))}</span><span class="ps-stat-lbl">Program</span></div>
+      <div class="ps-stat-tile"><span class="ps-stat-val ps-stat-val-sm is-accent">Aktif</span><span class="ps-stat-lbl">Kurum</span></div>
+    </section>`;
+  }
   const solved = Object.keys(state.userMarkedChoices).length;
   const starred = state.starredQuestionIds.size;
   const streak = state.waterStreak;
@@ -108,24 +118,45 @@ function renderStatsStrip(): string {
   </section>`;
 }
 
-function renderAccountGroup(isEditMode: boolean): string {
+function renderInstitutionGroup(): string {
+  const org = state.organization && isInstitutionalPlanActive(state.organization) ? state.organization : null;
+  if (!org || !isInstitutionalStaff(org)) return '';
+  return `<section class="ps-group" aria-label="Kurum ve sınıf yönetimi">
+    <h3 class="ps-group-title">Kurum &amp; Sınıf Yönetimi</h3>
+    <div class="ps-inset-card">
+      <button type="button" class="ps-row ps-row-btn" data-action="welcome-open-online">
+        <span class="ps-row-label">Canlı Sınıf &amp; Odalar</span>
+        <span class="ps-row-val is-accent">Yönet</span>
+        ${CHEVRON_SVG}
+      </button>
+      <div class="ps-row">
+        <span class="ps-row-label">Kurum</span>
+        <span class="ps-row-val">${escapeHtml(org.name)} · ${ROLE_LABELS[org.role]}</span>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderAccountGroup(editingName: boolean): string {
   const session = getActiveSession();
   const guest = isGuest() || !session;
   if (guest) return '';
   const fullName = extractEditableFullName(session.user.displayName, session.user.username);
   const username = session.user.username || '';
   const org = state.organization && isInstitutionalPlanActive(state.organization) ? state.organization : null;
+  const showOrgInAccount = Boolean(org && !isInstitutionalStaff(org));
 
-  const nameRow = isEditMode
+  const nameRow = editingName
     ? `<div class="ps-row ps-row-edit" id="displayNameEditor" data-inline="1">
         <label class="ps-row-label" for="profileDisplayNameInput">Ad Soyad</label>
         <div class="ps-row-input-wrap">
           <input id="profileDisplayNameInput" type="text" maxlength="60" autocomplete="name" class="ps-inline-input" placeholder="Adın Soyadın" value="${escapeHtml(fullName)}" aria-describedby="displayNameError">
           <button type="button" class="ps-inline-save-btn" id="btnProfileNameSave" data-action="welcome-save-name" aria-label="Adı kaydet" title="Kaydet"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <button type="button" class="ps-inline-cancel-btn" data-action="cancel-profile-edit-mode" aria-label="Vazgeç" title="Vazgeç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         </div>
         <p class="welcome-name-error" id="displayNameError" role="alert"></p>
       </div>`
-    : `<button type="button" class="ps-row ps-row-btn" data-action="enter-profile-edit-mode">
+    : `<button type="button" class="ps-row ps-row-btn" data-action="edit-profile-name">
         <span class="ps-row-label">Ad Soyad</span>
         <span class="ps-row-val ${fullName ? '' : 'is-muted'}">${escapeHtml(fullName || 'Eklenmedi')}</span>
         ${CHEVRON_SVG}
@@ -139,7 +170,7 @@ function renderAccountGroup(isEditMode: boolean): string {
       </button>`
     : '';
 
-  const orgRow = org
+  const orgRow = showOrgInAccount && org
     ? `<button type="button" class="ps-row ps-row-btn" data-action="welcome-open-online">
         <span class="ps-row-label">Kurum</span>
         <span class="ps-row-val">${escapeHtml(org.name)} · ${ROLE_LABELS[org.role]}</span>
@@ -183,21 +214,22 @@ function renderAppearanceGroup(): string {
 }
 
 function renderCoursesGroup(input: ProfileViewRenderInput, editor: string): string {
-  const { mode, subjects, selectedSet, selectedCount, selectedCredits, isEditMode } = input;
+  const { mode, subjects, selectedSet, selectedCount, selectedCredits, editSection } = input;
   const staff = isInstitutionalStaff(state.organization);
+  const groupTitle = staff ? 'Ders Havuzu' : 'Çalışma &amp; Dersler';
   const showCredits = mode === 'AOIHL' || mode === 'AOO' || mode === 'AOF';
   const allowedIds = new Set(subjects.map(s => s.id));
   const selectedEntries = resolveSelectedCourseEntries(Array.from(selectedSet), allowedIds);
   const summaryText = showCredits ? `${selectedCount} ders · ${selectedCredits} kredi` : `${selectedCount} ders`;
 
-  if (isEditMode) {
+  if (editSection === 'courses') {
     return `<section class="ps-group" aria-label="Çalışma ve dersler">
-      <h3 class="ps-group-title">Çalışma &amp; Dersler</h3>
+      <h3 class="ps-group-title">${groupTitle}</h3>
       <div class="ps-inset-card ps-card-padded">${editor}</div>
     </section>`;
   }
 
-  const headerRow = `<button type="button" class="ps-row ps-row-btn" data-action="enter-profile-edit-mode">
+  const headerRow = `<button type="button" class="ps-row ps-row-btn" data-action="edit-profile-courses">
     <span class="ps-row-label">Program</span>
     <span class="ps-row-val" id="profileActiveProgramLabel">${escapeHtml(getProgramLabel(mode))}</span>
     <span class="ps-row-subval" id="rpSelectionSummary">${escapeHtml(staff && selectedCount === 0 ? 'Tümü' : summaryText)}</span>
@@ -211,7 +243,7 @@ function renderCoursesGroup(input: ProfileViewRenderInput, editor: string): stri
     : (staff ? '' : `<p class="ps-empty-note">Sorumlu derslerini seçmek için dokun.</p>`);
 
   return `<section class="ps-group" aria-label="Çalışma ve dersler">
-    <h3 class="ps-group-title">Çalışma &amp; Dersler</h3>
+    <h3 class="ps-group-title">${groupTitle}</h3>
     <div class="ps-inset-card">${headerRow}${chipsBlock}</div>
   </section>`;
 }
@@ -235,23 +267,22 @@ function renderMascotGroup(activeMascot: MascotId): string {
 
 export function renderProfileReadOnlyHtml(input: ProfileViewRenderInput, editor = ''): string {
   const isAccount = !isGuest() && Boolean(getActiveSession());
-  const rightAction = input.isEditMode
-    ? '<button type="button" class="ps-edit-toggle-btn is-done" id="btnProfileEditMode" data-action="cancel-profile-edit-mode">Bitti</button>'
-    : '<button type="button" class="ps-edit-toggle-btn" id="btnProfileEditMode" data-action="enter-profile-edit-mode">Düzenle</button>';
+  const staff = isInstitutionalStaff(state.organization);
 
   return `
     <div class="ps-container">
       <header class="ps-topbar">
         <button type="button" class="ps-back-btn" id="btnCloseProfileScreen" data-action="close-profile-screen" aria-label="Geri" title="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <h1 class="ps-title">Profil</h1>
-        ${rightAction}
+        <h1 class="ps-title">${staff ? 'Kurumsal Profil' : 'Profil'}</h1>
+        <span></span>
       </header>
       ${renderHero()}
-      ${renderStatsStrip()}
-      ${renderAccountGroup(input.isEditMode)}
-      ${renderAppearanceGroup()}
-      ${renderCoursesGroup(input, editor)}
-      ${renderMascotGroup(input.mascotId)}
+      ${renderStatsStrip(input.mode)}
+      ${renderInstitutionGroup()}
+      ${renderAccountGroup(input.editSection === 'name')}
+      ${staff ? renderAppearanceGroup() : renderCoursesGroup(input, editor)}
+      ${staff ? renderCoursesGroup(input, editor) : renderAppearanceGroup()}
+      ${staff ? '' : renderMascotGroup(input.mascotId)}
       <section class="ps-group">
         <div class="ps-inset-card">
           ${isAccount

@@ -101,6 +101,7 @@ export async function saveDisplayName(): Promise<void> {
       if (typeof window !== 'undefined') window.setTimeout(() => button.classList.remove('is-saved'), 1500);
     }
     if (document.getElementById('displayNameEditor')?.dataset?.inline !== '1') closeDisplayNameEditor();
+    else document.dispatchEvent?.(new Event('profile:name-saved'));
   } finally { if (button) button.disabled = false; }
 }
 

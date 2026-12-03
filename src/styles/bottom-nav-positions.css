@@ -40,7 +40,7 @@ body:not(.auth-gate-active)[data-dock-free="true"] .bottom-navigation {
 body:not(.auth-gate-active)[data-dock-free="true"] .bottom-navigation.is-dock-dragging {
   box-shadow: 0 18px 42px rgba(15, 23, 42, 0.34), 0 0 0 2px color-mix(in srgb, var(--brand-accent) 28%, transparent);
 }
-body.is-institutional-staff:not(.auth-gate-active) #btnDockCollapse { cursor: grab; }
+body:not(.auth-gate-active) #btnDockCollapse { cursor: grab; }
 
 /* AssistiveTouch tarzı nötr cam aç-kapa topu */
 #btnDockCollapse {

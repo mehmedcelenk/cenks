@@ -49,7 +49,9 @@ export function initLibrary(): void {
 export function loadLibraryData(): void {
   const starred = readJson(StorageKeys.STARRED_QUESTIONS, isArray, []).filter(isSafeInteger);
   store.setStarredQuestionIds(starred, false);
-  const rematch = readJson(StorageKeys.REMATCH_QUESTIONS, isArray, []).filter(isSafeInteger);
+  const rematch = isInstitutionalStaff(state.organization)
+    ? []
+    : readJson(StorageKeys.REMATCH_QUESTIONS, isArray, []).filter(isSafeInteger);
   store.setRematchQuestionIds(rematch, false);
 
   updateLibraryBadgeUI();

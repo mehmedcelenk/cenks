@@ -12,7 +12,7 @@ export async function kickRoomMember(targetUserId: string): Promise<void> {
   if (!auth) throw new Error('Oturumunuz sona erdi.');
   await classroomRpc(auth, 'kick_room_member', { p_room_id: room.roomId, p_target_user_id: targetUserId });
   await roomService.refresh();
-  showRoomToast('Katılımcı çıkarıldı', 'Üye odadan çıkarıldı.');
+  showRoomToast('Katılımcı çıkarıldı', 'Üye sınıftan çıkarıldı.');
 }
 
 /** Bir hostun başka bir üyeyi host yapmasını veya hostluktan çıkarmasını sağlar. */
@@ -27,7 +27,7 @@ export async function setRoomMemberHost(targetUserId: string, nextHost: boolean)
     p_is_host: nextHost,
   });
   await roomService.refresh();
-  showRoomToast(nextHost ? 'Host eklendi' : 'Hostluk kaldırıldı', nextHost ? 'Üye artık oda hostu.' : 'Üye katılımcı rolüne alındı.');
+  showRoomToast(nextHost ? 'Host eklendi' : 'Hostluk kaldırıldı', nextHost ? 'Üye artık sınıf hostu.' : 'Üye katılımcı rolüne alındı.');
 }
 
 /** Öğretmenin odadaki herkesi belirli bir soruya odaklamasını sağlar. */
