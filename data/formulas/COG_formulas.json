@@ -1,0 +1,1764 @@
+[
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "Sıfırla Çarpım ve Toplam Ayrımı Kuralı",
+    "ifade": "x \\cdot 0 = 0 \\quad \\text{ve} \\quad x + 0 = x",
+    "ne_zaman_kullanilir": "Bir işlemin içinde sıfır rakamı yer aldığında sonucun nasıl değişeceğini belirlemek için kullanılır.",
+    "nasil_bulunur": "İşlem sembolüne bakılır; eğer çarpma ($\\cdot$) ise sonuç her zaman sıfırdır, toplama ($+$) ise sayı kendisini korur.",
+    "ornek": "5 ile 0'ı çarparsak sonuç 0 olur, ancak 5 ile 0'ı toplarsak sonuç yine 5 olur.",
+    "ipucu": "Çarpmadaki sıfırı 'yutan eleman', toplamadaki sıfırı 'etkisiz eleman' olarak hayal et.",
+    "id": "5dac316faedf70074ba5",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "x: Herhangi bir sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "Çarpımın Toplama Üzerine Dağılma Kuralı",
+    "ifade": "a \\times (b + c) = (a \\times b) + (a \\times c)",
+    "ne_zaman_kullanilir": "Bir sayıyı, iki sayının toplamıyla çarparken işlemi kolaylaştırmak veya zihinden hesap yapmak için kullanılır.",
+    "nasil_bulunur": "Parantez dışındaki sayıyı, parantez içindeki her bir sayıyla ayrı ayrı çarpıp sonuçları toplarsınız.",
+    "ornek": "5 \\times (10 + 2) = (5 \\times 10) + (5 \\times 2) = 50 + 10 = 60",
+    "ipucu": "Bu kural, büyük sayılarla çarpma işlemlerini daha küçük ve kolay çarpma işlemlerine bölmek için idealdir.",
+    "id": "e0e02716efd5bd7e11dc",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Çarpılan sayı",
+      "b: Toplanacak ilk sayı",
+      "c: Toplanacak ikinci sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "Ardışık Sayılar Toplamı Pratik Yöntemi",
+    "ifade": "\\frac{(n \\times (n + 1))}{2}",
+    "ne_zaman_kullanilir": "1'den başlayarak ardışık olarak artan sayıların toplamını hızlıca bulmak için kullanılır.",
+    "nasil_bulunur": "Son sayı ile kendisinin bir fazlası çarpılır ve sonuç ikiye bölünür.",
+    "ornek": "1'den 10'a kadar olan sayıların toplamı: (10 * 11) / 2 = 55",
+    "ipucu": "Bu yöntem, sayıları baştan ve sondan eşleştirerek aynı toplamları elde etme mantığına dayanır.",
+    "id": "e8d585059f47ed0a19e8",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Toplanacak olan son sayı (serinin 1'den başladığı varsayılır)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "9 ile Çarpma Parmak Tekniği",
+    "ifade": "10n - n",
+    "ne_zaman_kullanilir": "Bir sayıyı 9 ile çarparken hızlıca zihinden sonuç bulmak için kullanılır.",
+    "nasil_bulunur": "Her iki elin parmaklarını açın. Çarpacağınız sayı (n) kadar soldan sağa doğru parmak sayın ve o parmağı bükün. Bükülen parmağın solundaki açık parmak sayısı onlar basamağını, sağındaki açık parmak sayısı birler basamağını verir.",
+    "ornek": "9 x 4 işlemi için: Sol elden 4. parmağı (yüzük parmağı) bükün. Solunda 3 açık parmak (30), sağında 6 açık parmak (6) kalır. Sonuç 36'dır.",
+    "ipucu": "Bükülen parmak 'virgül' gibi çalışır; sol taraf onluk, sağ taraf birlik değerini gösterir.",
+    "id": "0d365a52701752ebe685",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: 1'den 9'a kadar olan çarpan"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "Sonu Beş ile Biten Sayıların Karesini Alma Tekniği",
+    "ifade": "(10n + 5)^2 = 100(n(n+1)) + 25",
+    "ne_zaman_kullanilir": "Bir sayının son rakamı 5 olduğunda ve bu sayının karesi hızlıca hesaplanmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Onlar basamağındaki sayı kendisinin bir fazlasıyla çarpılır ve sonucun yanına 25 yazılır.",
+    "ornek": "35'in karesi için n=3 olur. 3 * (3+1) = 12. Yanına 25 eklediğimizde sonuç 1225 olur.",
+    "ipucu": "Her zaman sonuç 25 ile biter; sadece önündeki kısmı bulman yeterlidir.",
+    "id": "a6e83d949ce28635cb4f",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: Sonu 5 ile biten sayının onlar basamağındaki rakam"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "11 ile İki Basamaklı Sayı Çarpma Kuralı",
+    "ifade": "11 \\times (10a + b) = 100a + 10(a+b) + b",
+    "ne_zaman_kullanilir": "İki basamaklı bir sayıyı 11 ile çarparken hızlı zihinden hesaplama yapmak istendiğinde kullanılır.",
+    "nasil_bulunur": "1. Sayının onlar basamağını (a) ve birler basamağını (b) belirle. 2. Bu iki rakamı yan yana yaz (a _ b). 3. Ortaya a ve b'nin toplamını (a+b) yerleştir. 4. Eğer a+b 10'dan büyükse, eldeyi sol tarafa (a'nın üzerine) ekle.",
+    "ornek": "24 x 11 işlemini yapalım. a=2, b=4. Ortaya 2+4=6 gelir. Sonuç 264'tür. 57 x 11 için: a=5, b=7. Ortaya 5+7=12 gelir. 2'yi ortaya, 1'i sola (5'in yanına) ekle. Sonuç 627'dir.",
+    "ipucu": "Rakamları 'kucakla' ve ortalarına toplamını koy. Toplam 10'u geçerse 'elde' var demektir, sol rakamı 1 artır.",
+    "id": "0663564bed707938a561",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "a: İki basamaklı sayının onlar basamağı",
+      "b: İki basamaklı sayının birler basamağı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "Dokuzdan Çıkarma Tamamlama Kuralı",
+    "ifade": "x + y = 9 \\implies x = 9 - y",
+    "ne_zaman_kullanilir": "Bir sayının dokuza tamamlayıcısını hızlıca bulmak veya çıkarma işlemlerinde onluk bozmayı kolaylaştırmak için kullanılır.",
+    "nasil_bulunur": "Verilen rakamı zihinden 9'a tamamlayan diğer rakam düşünülür.",
+    "ornek": "Sayımız 4 ise, 9'a tamamlamak için gereken sayı 5'tir.",
+    "ipucu": "Rakam çiftlerini (0-9, 1-8, 2-7, 3-6, 4-5) ezberlemek işlemi hızlandırır.",
+    "id": "17f74f35e6b56f2f57e0",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "x: Aranan sayı",
+      "y: Verilen sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "5 ile Çarpma İçin Yarım Katlama Tekniği",
+    "ifade": "n \\times 5 = \\frac{n \\times 10}{2}",
+    "ne_zaman_kullanilir": "Bir sayıyı 5 ile çarpmanız gerektiğinde, özellikle zihinden hızlı hesap yapmak istediğinizde kullanılır.",
+    "nasil_bulunur": "Sayıyı önce 10 ile çarpın (sonuna bir sıfır ekleyin), ardından elde edilen sonucu ikiye bölün.",
+    "ornek": "7 x 5 işlemini yapalım. Önce 7 x 10 = 70. Sonra 70 / 2 = 35. Sonuç 35'tir.",
+    "ipucu": "5 ile çarpmak, 10 ile çarpıp yarıya indirmekle aynıdır. Sonu çift sayı ile biten sayılarda bölme işlemi tam sayı verir; tek sayılarda ondalık veya kesirli sonuç çıkabilir.",
+    "id": "e7e2f7527e6c687a4d82",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: Çarpılacak tam sayı",
+      "10: Onluk basamak çarpanı",
+      "2: Bölme işlemi için kullanılan sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "5 ile Çarpma İçin Sıfır Ekleme ve Yarılama Kuralı",
+    "ifade": "n \\times 5 = \\frac{n \\times 10}{2}",
+    "ne_zaman_kullanilir": "Bir sayıyı 5 ile hızlıca çarpmak gerektiğinde, özellikle zihinden hesap yaparken.",
+    "nasil_bulunur": "Sayının sonuna bir sıfır ekleyerek 10 ile çarpılmış halini elde edin, ardından bu sayıyı ikiye bölün.",
+    "ornek": "48 x 5 işlemini yapalım. Önce 48'in sonuna 0 ekleyerek 480 elde ederiz. Sonra 480'i ikiye böleriz: 480 / 2 = 240. Sonuç 240'tır.",
+    "ipucu": "10 ile çarpmak sadece sıfır eklemektir, ikiye bölmek ise çoğu zaman kolaydır. Bu iki adım, doğrudan 5 ile çarpmaktan daha az hata payı bırakır.",
+    "id": "f4568331fe145e121b5f",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: Çarpılacak tam sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "6 ile Çarpma İçin Çift Sayı ve Üçlü Katlama Tekniği",
+    "ifade": "6 \\times n = 3 \\times (2n)",
+    "ne_zaman_kullanilir": "Bir sayıyı 6 ile çarpmak gerektiğinde, özellikle 6 çarpım tablosunu ezberlemekte zorlanan veya hızlı zihinden hesap yapmak isteyen öğrenciler için kullanılır.",
+    "nasil_bulunur": "Sayıyı önce 2 ile çarpın (yani iki katını alın), ardından çıkan sonucu 3 ile çarpın. Bu işlem, 6'nın 2 ve 3'ün çarpımı olması ($6 = 2 \\times 3$) prensibine dayanır.",
+    "ornek": "7 x 6 işlemini yapalım. Önce 7'nin iki katını alalım: 7 x 2 = 14. Sonra 14'ü 3 ile çarpalım: 14 x 3 = 42. Sonuç 42'dir.",
+    "ipucu": "Çift sayılarla çalışmak genellikle daha kolaydır. Önce sayıyı ikiye katlamak (toplama işlemi gibi düşünülebilir) zihinsel yükü azaltır, ardından 3 ile çarpmak daha küçük sayılarla yapılır.",
+    "id": "4e19da97798dccaf571d",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: Çarpılacak olan doğal sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "On Birlerin Toplamı Kaydırma Kuralı",
+    "ifade": "(10 + a) + (10 + b) = 20 + (a + b)",
+    "ne_zaman_kullanilir": "10 ile 19 arasındaki iki sayıyı zihinden hızlıca toplarken kullanılır.",
+    "nasil_bulunur": "Her iki sayıdaki onluklar toplanarak 20 sabitlenir, ardından kalan birlikler kendi arasında toplanıp sonuca eklenir.",
+    "ornek": "13 + 15 işlemi için; önce 10+10=20 bulunur, sonra 3+5=8 eklenerek sonuç 28 bulunur.",
+    "ipucu": "Önce 'yirmilik' grubu oluştur, sonra artan küçük parçaları ekle.",
+    "id": "1911715dd52aba0020df",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "a: İlk sayının birler basamağı",
+      "b: İkinci sayının birler basamağı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "İki Basamaklı Sayıları 4 ile Hızlı Çarpma Kuralı",
+    "ifade": "x \\times 4 = ((x \\times 2) \\times 2)",
+    "ne_zaman_kullanilir": "Bir sayıyı 4 ile çarparken büyük çarpım tablolarını hatırlamak yerine hızlıca sonuç almak istendiğinde kullanılır.",
+    "nasil_bulunur": "Sayı önce kendisiyle toplanır (veya 2 ile çarpılır), çıkan sonuç tekrar kendisiyle toplanır (veya tekrar 2 ile çarpılır).",
+    "ornek": "18 x 4 işlemi için; önce 18'in iki katı bulunur (36), sonra 36'nın iki katı alınır (72).",
+    "ipucu": "Dört katı bulmak, aslında iki kere iki katını almaktır.",
+    "id": "6f0d3f4133466d97aabd",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "x: Çarpılacak olan iki basamaklı sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik İşlemleri",
+    "ad": "9 ile Çarpma İçin Basamak Toplamı Kontrolü",
+    "ifade": "9 \\times n = 10n - n",
+    "ne_zaman_kullanilir": "Bir sayının 9 ile çarpımını zihinden hızlıca hesaplamak veya sonucun doğruluğunu kontrol etmek istendiğinde kullanılır.",
+    "nasil_bulunur": "Sayıyı 10 ile çarpıp (sonuna sıfır ekleyerek) elde edilen sonuçtan orijinal sayıyı çıkararak bulunur. Alternatif olarak, çarpımın basamakları toplamı 9'un katı olmalıdır.",
+    "ornek": "9 x 7 = 63. Kontrol: 6 + 3 = 9. Doğru.",
+    "ipucu": "Çarpımın basamaklarını topla; sonuç 9, 18, 27 gibi 9'un katı ise işlem doğrudur. Örneğin 9x7=63 ise 6+3=9 olmalıdır.",
+    "id": "54a570ddbde621feb5d9",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "n: 9 ile çarpılacak doğal sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hayat Bilgisi ve Çevre",
+    "ad": "Çevre Koruma Döngüsü Kuralı",
+    "ifade": "\\text{Azalt} \\rightarrow \\text{Yeniden Kullan} \\rightarrow \\text{Geri Dönüştür}",
+    "ne_zaman_kullanilir": "Günlük yaşamda atık oluşturulacak her durumda, özellikle alışveriş yaparken, su ve enerji kullanırken veya çöp atarken.",
+    "nasil_bulunur": "Bir ürün veya kaynak kullanmadan önce şu soruları sırasıyla sor: 1) Buna gerçekten ihtiyacım var mı? (Azalt) 2) Eski halini tekrar kullanabilir miyim? (Yeniden Kullan) 3) Hiçbir şekilde kullanamıyorsam, geri dönüşüme atabilir miyim? (Geri Dönüştür)",
+    "ornek": "Bir plastik şişe aldığınızda: 1) Tekrar kullanılabilir bir matara taşıyarak yeni şişe almayı azaltın. 2) Aldığınız şişeyi su içtikten sonra saksı olarak kullanın. 3) Artık kullanamayacak hale geldiğinde, temizleyip geri dönüşüm kutusuna atın.",
+    "ipucu": "Bu kuralın öncelik sırası önemlidir. En iyi çevre dostu davranış, atık oluşturmamaktır (Azalt). Geri dönüşüm son çaredir.",
+    "id": "d5b1b7ac08edc3be9590",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Azalt: Tüketimi minimuma indirmek",
+      "Yeniden Kullan: Ürünü aynı amaçla tekrar kullanmak",
+      "Geri Dönüştür: Malzemeyi yeni bir ürüne dönüştürmek"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hayat Bilgisi ve Çevre",
+    "ad": "Sıfır Atık Dengesi Formülü",
+    "ifade": "A_{toplam} = A_{evsel} + A_{okul} - (G_{geri\\_donusum} + G_{kompost})",
+    "ne_zaman_kullanilir": "Bir bireyin veya grubun günlük yaşamda çevrede bıraktığı net kirlilik miktarını hesaplamak ve azaltmak için kullanılır.",
+    "nasil_bulunur": "Üretilen tüm çöpler toplanır, ardından geri dönüşüm kutularına atılanlar ve komposta gönderilenler bu toplamdan çıkarılır.",
+    "ornek": "Evde 5 kg, okulda 3 kg çöp oluştu. Bunun 4 kg'ı kağıt-plastik olarak geri dönüştürüldü ve 2 kg'ı meyve kabuğu olarak kompost yapıldı. Net atık: (5+3) - (4+2) = 2 kg.",
+    "ipucu": "Sonuç ne kadar sıfıra yakınsa, doğaya verilen zarar o kadar azdır.",
+    "id": "eb25fda372e360d66caf",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "A_{toplam}: Toplam çevreye bırakılan atık miktarı",
+      "A_{evsel}: Evden çıkan toplam atık",
+      "A_{okul}: Okuldan çıkan toplam atık",
+      "G_{geri\\_donusum}: Geri dönüştürülen malzeme miktarı",
+      "G_{kompost}: Doğaya geri kazandırılan organik atık miktarı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hayat Bilgisi ve Çevre",
+    "ad": "Doğal Kaynak Tasarruf Endeksi",
+    "ifade": "T = \\frac{K_{toplam} - K_{harcanan}}{K_{toplam}} \\times 100",
+    "ne_zaman_kullanilir": "Bir evde veya okulda su, elektrik gibi doğal kaynakların ne kadarının tasarruf edildiğini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Toplam kaynaktan harcanan miktar çıkarılır, sonuç toplam kaynağa bölünür ve yüzdeyi bulmak için 100 ile çarpılır.",
+    "ornek": "Günlük 10 litre su hakkı olan bir öğrenci sadece 7 litresini kullandıysa; (10-7)/10 * 100 = %30 tasarruf sağlamıştır.",
+    "ipucu": "Sonuç ne kadar yüksek çıkarsa, çevreye verilen zarar o kadar azalmış demektir.",
+    "id": "0d7c01b5b6b808cc3686",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "T: Tasarruf Yüzdesi",
+      "K_toplam: Mevcut toplam kaynak miktarı",
+      "K_harcanan: Kullanılan kaynak miktarı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hayat Bilgisi ve Çevre",
+    "ad": "Geri Dönüşüm Kazanım Oranı",
+    "ifade": "K = \\frac{G}{T} \\times 100",
+    "ne_zaman_kullanilir": "Bir ev, okul veya sınıfın ne kadar atığını geri dönüştürdüğünü yüzde olarak hesaplamak ve çevre bilincini ölçmek için kullanılır.",
+    "nasil_bulunur": "Önce toplam atık miktarı (T) belirlenir. Ardından bu atıkların içinden geri dönüşüme gönderilen miktar (G) bulunur. G değeri T değerine bölünür ve sonuç 100 ile çarpılarak yüzde cinsinden kazanım oranı elde edilir.",
+    "ornek": "Bir sınıfta bir haftada toplam 20 kg atık oluşmuştur. Bu atıkların 5 kg'ı kağıt ve plastik olarak geri dönüşüm kutusuna atılmıştır. Geri dönüşüm kazanım oranı: (5 / 20) * 100 = %25'tir.",
+    "ipucu": "Pay (Geri dönüştürülen) her zaman Payda (Toplam) dan küçük veya eşit olmalıdır. Sonuç %100'ü geçemez. Hesaplamada birimlerin (kg, ton vb.) aynı olduğundan emin olun.",
+    "id": "d03c6ba1d7cf61b80bf0",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "K: Geri dönüşüm kazanım oranı (yüzde)",
+      "G: Geri dönüştürülen atık miktarı (kg)",
+      "T: Toplam atık miktarı (kg)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sosyal Bilgiler Giriş",
+    "ad": "Harita Üçlüsü Kuralı",
+    "ifade": "Harita = \\text{Çizim} + \\text{Ölçek} + \\text{Lejant}",
+    "ne_zaman_kullanilir": "Bir çizimin harita sayılıp sayılmayacağını belirlemek veya harita okuma becerilerini geliştirmek için kullanılır.",
+    "nasil_bulunur": "Harita okuma sorularında, verilen görselde bu üç temel unsurun (çizim, ölçek, lejant) bulunup bulunmadığı kontrol edilir.",
+    "ornek": "Bir öğrenci, evinin bulunduğu mahallenin kuşbakışı çizimini yapar, ancak ölçek ve lejant koymazsa bu çizim teknik olarak harita sayılmaz.",
+    "ipucu": "Harita olmadan yön bulamazsın, ama harita okumak için bu üçlüyü hatırla: Çizim, Ölçek, Lejant.",
+    "id": "78c0e98ec0de0ea38de0",
+    "subject": "COG",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Çizim: Yeryüzü şekillerinin kuşbakışı görünümü",
+      "Ölçek: Gerçek boyut ile harita boyutu arasındaki oran",
+      "Lejant: Harita üzerindeki sembollerin açıklaması"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Aralık Sayma Kuralı (Fencepost Error Önleme)",
+    "ifade": "n = b - a + 1",
+    "ne_zaman_kullanilir": "Belirli bir başlangıç ve bitiş sayısı arasındaki (dahil olmak üzere) tam sayıların kaç adet olduğunu bulmak için kullanılır.",
+    "nasil_bulunur": "Bitiş sayısından başlangıç sayısını çıkarın, çıkan sonuca 1 ekleyin. Bu, 'çit direği hatası'nı (fencepost error) önlemek için gereklidir; çünkü sadece çıkarma işlemi yapıldığında başlangıç noktası sayılmaz.",
+    "ornek": "15'ten 25'e kadar olan tam sayıların adedini bulalım. n = 25 - 15 + 1 = 11 sayıdır.",
+    "ipucu": "Küçük bir örnekle kontrol edin: 1'den 3'e kadar sayılar (1, 2, 3) 3 tanedir. 3-1=2 değil, 3-1+1=3 olmalıdır.",
+    "id": "4b2df8a8da788c5f01ea",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Başlangıç sayısı",
+      "b: Bitiş sayısı",
+      "n: Aralıktaki tam sayı adedi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Çarpma İşleminde Dağılma Özelliği (Dikdörtgen Modeli)",
+    "ifade": "a \\cdot (b + c) = (a \\cdot b) + (a \\cdot c)",
+    "ne_zaman_kullanilir": "İki basamaklı bir sayıyı tek basamaklı bir sayı ile çarparken, zihinden hesaplamayı kolaylaştırmak veya işlem hatasını azaltmak için kullanılır.",
+    "nasil_bulunur": "Çarpılacak iki basamaklı sayıyı, onluk ve birlik basamaklarına ayırın. Tek basamaklı çarpanı, bu iki parçanın her biriyle ayrı ayrı çarpın. Sonuçları toplayın.",
+    "ornek": "14 \\cdot 3 işlemini yapalım. 14 sayısını 10 + 4 olarak parçalayalım. (3 \\cdot 10) + (3 \\cdot 4) = 30 + 12 = 42.",
+    "ipucu": "Sayıyı 'parçala', 'ayrı ayrı çarp', 'topla' şeklinde üç adımlı bir strateji izleyin. Bu yöntem, dikdörtgen alan modelinin cebirsel karşılığıdır.",
+    "id": "d86cc785618bc4afaef6",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Çarpanlardan biri (genellikle tek basamaklı veya kolay çarpılan sayı)",
+      "b: Toplanacak sayıların ilki (genellikle onluk basamak)",
+      "c: Toplanacak sayıların ikincisi (genellikle birlik basamak)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Tam Sayıların Toplamı (Gauss Yöntemi)",
+    "ifade": "\\text{Toplam} = \\frac{(n \\times (n + 1))}{2}",
+    "ne_zaman_kullanilir": "1'den başlayarak belirli bir sayıya kadar olan tüm ardışık doğal sayıların toplamını hızlıca hesaplamak için kullanılır.",
+    "nasil_bulunur": "Son terim ile son terimin bir fazlası çarpılır ve sonuç ikiye bölünür.",
+    "ornek": "1'den 10'a kadar olan sayıların toplamı: (10 * 11) / 2 = 55",
+    "ipucu": "Bu yöntem, sayıların baştan ve sondan eşleştirildiğinde hep aynı toplamı vermesi mantığına dayanır.",
+    "id": "fc759f207c93fbd747fb",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Ardışık sayı dizisinin son terimi (1'den başladığı varsayılır)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Son Basamak Tahmin Kuralı (Birler Basamağı Kontrolü)",
+    "ifade": "x \\equiv a \\pmod{10} \\text{ ve } y \\equiv b \\pmod{10} \\implies x \\cdot y \\equiv (a \\cdot b) \\pmod{10}",
+    "ne_zaman_kullanilir": "Büyük sayıların çarpım sonucunun son basamağını hızlıca bulmak veya işlem hatasını kontrol etmek için kullanılır.",
+    "nasil_bulunur": "Çarpılan sayıların sadece birler basamakları alınır, bu iki rakam çarpılır ve çıkan sonucun birler basamağına bakılır.",
+    "ornek": "457 ile 83'ün çarpımının son basamağını bulalım: $7 \\times 3 = 21$. Son basamak 1'dir.",
+    "ipucu": "Sayının tamamıyla uğraşmak yerine sadece en sağdaki rakamlara odaklanın.",
+    "id": "8cd267db2f9481265552",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "x: Birinci sayı",
+      "y: İkinci sayı",
+      "a: Birinci sayının birler basamağı",
+      "b: İkinci sayının birler basamağı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Çarpma İşleminde 9 ile Çarpma Parmak Tekniği",
+    "ifade": "10n - n",
+    "ne_zaman_kullanilir": "Bir sayıyı 9 ile çarpmak gerektiğinde, özellikle zihinden hızlı sonuç bulmak istendiğinde kullanılır.",
+    "nasil_bulunur": "İki elinizi avuç içleri aşağı bakacak şekilde açın. 9 ile çarpılacak sayıya (n) kadar olan parmakları soldan sağa sayarak katlayın. Katlanan parmağın solundaki açık parmak sayısı onlar basamağını, sağındaki açık parmak sayısı birler basamağını verir.",
+    "ornek": "9 x 7 işleminde 7. parmağı katlayın. Solunda 6, sağında 3 parmak kalır. Sonuç 63'tür.",
+    "ipucu": "Her zaman 10 parmağınızın olduğunu varsayın. Örneğin 9x4 için 4. parmağı katlayın; solunda 3, sağında 6 parmak kalır, sonuç 36'dır.",
+    "id": "33f55532654d6a5fb533",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: 1'den 9'a kadar olan tam sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "11 ile Kısa Çarpım Metodu",
+    "ifade": "\\text{Sayı} \\times 11 = \\text{Basamakların toplamı araya yazılır}",
+    "ne_zaman_kullanilir": "İki basamaklı bir doğal sayıyı hızlıca 11 ile çarpmak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Sayının onlar ve birler basamağındaki rakamlar toplanır. Eğer toplam 10'dan küçükse bu toplam ortaya yazılır; eğer 10 veya daha büyükse elde olan sayı onlar basamağına eklenir.",
+    "ornek": "43 x 11 işlemi için: 4+3=7. 7'yi 4 ve 3'ün ortasına koy: 473.",
+    "ipucu": "Sayıyı ikiye ayır, toplamı ortaya yerleştir.",
+    "id": "cd6e632bfa6b1fca83f8",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "basamaklar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "11 ile Çarpma İçin Basamak Toplama Kuralı",
+    "ifade": "ab \\times 11 = a(a+b)b",
+    "ne_zaman_kullanilir": "Herhangi bir iki basamaklı doğal sayıyı 11 ile çarparken hızlı zihinden işlem yapmak için kullanılır.",
+    "nasil_bulunur": "1. Sayının ilk basamağını (a) sonucun en soluna yazın. 2. Sayının son basamağını (b) sonucun en sağına yazın. 3. İki basamağı toplayın (a+b). 4. Eğer toplam 9 veya daha küçükse, bu toplamı ortadaki basamağa yazın. 5. Eğer toplam 10 veya daha büyükse, toplamın birler basamağını ortaya yazın ve onlar basamağını (elde) en soldaki basamağa ekleyin.",
+    "ornek": "47 x 11 işlemini yapalım. a=4, b=7. 4 ve 7'yi uçlara koyarız: 4 _ 7. Ortaya 4+7=11 gelir. 11 iki basamaklı olduğu için 1'i ortaya (417 değil, 4[1]7 mantığıyla değil, 11'in 1'i elde, 1'i ortaya) yazıp 1'i sola ekleriz. 4+1=5. Sonuç: 517.",
+    "ipucu": "Basamakları 'kucakla' gibi düşün: Dıştaki basamaklar yerinde kalır, içteki basamaklar ortada birleşir. Toplam 10'u geçerse 'elde' sol tarafa kaçar.",
+    "id": "39ed1442832dc96f4974",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "a: İki basamaklı sayının onlar basamağı",
+      "b: İki basamaklı sayının birler basamağı",
+      "a+b: Ara basamağa gelecek toplam (10'dan büyükse elde alınır)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "İki Kare Farkı Hızlı Çarpım Tekniği",
+    "ifade": "(a - b)(a + b) = a^2 - b^2",
+    "ne_zaman_kullanilir": "Birbirine çok yakın iki sayının çarpımı hesaplanırken, eğer bu sayıların ortalaması bir tam sayı ise kullanılır.",
+    "nasil_bulunur": "Çarpılacak iki sayının tam ortasındaki sayı belirlenir (a). Ortadaki sayının, çarpanlardan ne kadar uzak olduğu bulunur (b). Ardından kareleri çıkarılır.",
+    "ornek": "14 x 16 işleminin sonucu: Ortanca sayı 15'tir. (15-1)(15+1) = 15^2 - 1^2 = 225 - 1 = 224",
+    "ipucu": "Örneğin 19 x 21 işlemini yaparken ortadaki sayı olan 20'yi baz alarak işlemi kolaylaştırın.",
+    "id": "115b15c228bc54ece9a9",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Büyük sayı",
+      "b: Küçük sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "5 ile Çarpma İçin Yarılama ve Sıfır Ekleme Tekniği",
+    "ifade": "n \\times 5 = \\frac{n}{2} \\times 10",
+    "ne_zaman_kullanilir": "Herhangi bir tam sayıyı 5 ile hızlıca çarpmak gerektiğinde, özellikle kalem kağıt hesabı yapmadan zihinden işlem yapmak istendiğinde kullanılır.",
+    "nasil_bulunur": "1. Çarpılacak sayıyı (n) ikiye bölün. 2. Elde edilen sonucu 10 ile çarpın (yani sonuna bir sıfır ekleyin veya virgülü bir basamak sağa kaydırın).",
+    "ornek": "48 x 5 işlemini yapalım. 48'in yarısı 24'tür. 24'ün sonuna 0 eklersek 240 elde ederiz. 48 x 5 = 240.",
+    "ipucu": "Sayı çift ise yarısı tam sayı çıkar, sonuna 0 eklersiniz. Sayı tek ise yarısı .5 ile biter, sonuna 0 eklediğinizde .50 olur veya virgülü kaydırarak tam sayı elde edersiniz (Örn: 7/2=3.5 -> 35).",
+    "id": "daf39bc2e0cacbf20d58",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: Çarpılacak tam sayı",
+      "n/2: Sayının yarısı (ondalık olabilir)",
+      "10: Basamak kaydırma çarpanı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Üçlü Ardışık Sayı Ortalaması Kuralı",
+    "ifade": "\\sum_{i=0}^{2} (n+i) = 3 \\times (n+1)",
+    "ne_zaman_kullanilir": "Ardışık üç tam sayının toplamını hızlıca hesaplamak veya toplamı verilen ardışık üç sayıyı bulmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Ardışık üç sayıda, birinci sayı ortadaki sayıdan 1 eksik, üçüncü sayı ise 1 fazladır. Toplandığında -1 ve +1 birbirini götürür, geriye 3 tane orta sayı kalır.",
+    "ornek": "14, 15 ve 16 sayılarının toplamı: 3 * 15 = 45",
+    "ipucu": "Toplamı doğrudan orta sayıya bölerek serinin merkezindeki sayıyı anında bulabilirsin.",
+    "id": "ea46e50d3305fdf8575d",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "n: İlk sayı",
+      "n+1: Orta sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "9 ile Bölünebilme Kuralı (Basamaklar Toplamı)",
+    "ifade": "\\text{Bir } n \\text{ sayısı 9 ile tam bölünür } \\iff S(n) \\equiv 0 \\pmod 9",
+    "ne_zaman_kullanilir": "Büyük bir sayının 9'a tam bölünüp bölünmediğini hızlıca kontrol etmek veya bölme işlemindeki kalanı bulmak için kullanılır.",
+    "nasil_bulunur": "Sayının tüm basamaklarındaki rakamlar toplanır. Eğer bu toplam 9'un katı ise (9, 18, 27, ...), sayı 9'a tam bölünür. Toplam tek basamaklı bir sayıya inene kadar basamaklar tekrar toplanabilir (dijital kök).",
+    "ornek": "4536 sayısı için: 4 + 5 + 3 + 6 = 18. 18, 9'un katı olduğu için 4536 sayısı 9'a tam bölünür.",
+    "ipucu": "Basamaklar toplamı 9 ise sayı 9'a bölünür. Toplam 9'dan büyükse, toplamın kendisi de 9'a bölünüyorsa sayı bölünür. Kalan, basamaklar toplamının 9'a bölümünden kalan ile aynıdır.",
+    "id": "06735d5c48192d31f8f1",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "n: İncelenen doğal sayı",
+      "S(n): n sayısının basamaklarındaki rakamların toplamı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Kare Sayıdan Bir Önceki Sayının Çarpımı Kuralı",
+    "ifade": "n^2 - 1 = (n-1)(n+1)",
+    "ne_zaman_kullanilir": "Bir sayının karesinden 1 çıkarılması gereken işlemlerde veya ardışık iki tek/çift sayının çarpımı hesaplanırken kullanılır.",
+    "nasil_bulunur": "Merkezdeki sayının karesi alınır ve sonuçtan 1 çıkarılır ya da merkezdeki sayının bir eksiği ile bir fazlası çarpılır.",
+    "ornek": "19 x 21 işlemini yapmak için ortadaki sayı olan 20'nin karesini alıp 1 çıkarırız: 20^2 - 1 = 400 - 1 = 399.",
+    "ipucu": "Ortadaki sayıyı bulup karesini alıp 1 eksiltmek, büyük sayıları çarpmaktan daha hızlıdır.",
+    "id": "ff225a414a5bb1db80b9",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Herhangi bir tam sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Sayıların Sonu Beş İle Bitenlerin Karesini Alma Tekniği",
+    "ifade": "(10n + 5)^2 = 100(n(n+1)) + 25",
+    "ne_zaman_kullanilir": "Birler basamağı 5 olan iki basamaklı veya daha büyük sayıların karesi hızlıca hesaplanmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Onlar basamağındaki rakam (n), kendisinin bir fazlasıyla (n+1) çarpılır ve sonucun yanına '25' eklenir.",
+    "ornek": "35'in karesi için n=3 olur. 3 * (3+1) = 12. Yanına 25 eklediğimizde sonuç 1225 olur.",
+    "ipucu": "Sonuç her zaman 25 ile biter; sadece önündeki kısmı bulmanız yeterlidir.",
+    "id": "6068fb0da19025575b24",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: Son basamağı 5 olan sayının onlar basamağındaki sayı değeri"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Çift Sayıların Toplamı Pratik Formülü",
+    "ifade": "T = n \\cdot (n + 1)",
+    "ne_zaman_kullanilir": "2'den başlayarak ardışık çift sayıların toplamını hızlıca hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Toplamı istenen son çift sayı ikiye bölünerek terim sayısı (n) bulunur, ardından bu sayı kendisinin bir fazlasıyla çarpılır.",
+    "ornek": "2+4+6+8+10 toplamında son sayı 10'dur. n = 10 / 2 = 5. Sonuç: 5 * (5 + 1) = 30.",
+    "ipucu": "Eğer seri 2'den başlamıyorsa, tüm serinin toplamından başlangıçtan önceki kısmın toplamı çıkarılmalıdır.",
+    "id": "2c018ba55b9d64a5148f",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "T: Toplam değer",
+      "n: Terim sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "11 ile Bölünebilme İçin Alternatif Basamak Farkı Kuralı",
+    "ifade": "a_n \\dots a_1 a_0 \\text{ sayısı } 11 \\text{'e bölünür } \\iff \\sum_{k=0}^{n} (-1)^k a_k \\equiv 0 \\pmod{11}",
+    "ne_zaman_kullanilir": "Büyük bir tam sayının 11'e tam bölünüp bölünmediğini hızlıca kontrol etmek istendiğinde kullanılır.",
+    "nasil_bulunur": "Sayının basamaklarını sağdan sola (birler basamağından başlayarak) sırasıyla + ve - işaretleriyle işaretleyin. Bu işaretli basamakların toplamını hesaplayın. Eğer bu toplam 11'in katıysa (0, 11, -11, 22 vb.), sayı 11'e tam bölünür.",
+    "ornek": "123456 sayısı için: 6 - 5 + 4 - 3 + 2 - 1 = 3. 3, 11'in katı olmadığı için 123456 sayısı 11'e bölünmez. 12342 sayısı için: 2 - 4 + 3 - 2 + 1 = 0. 0, 11'in katı olduğu için 12342 sayısı 11'e tam bölünür.",
+    "ipucu": "Sağdan sola giderken ilk basamağa (+), ikincisine (-), üçüncüsüne (+) şeklinde devam edin. Toplamın mutlak değeri 11'den küçükse ve 0 değilse sayı 11'e bölünmez.",
+    "id": "e3c228e13cbf1dce9ff7",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a_k: Sayının k. basamağı (a_0 birler basamağı, a_1 onlar basamağı, vb.)",
+      "n: Sayının basamak sayısı - 1"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Tek Sayıların Toplamı Formülü",
+    "ifade": "\\sum_{i=1}^{n} (2i-1) = n^2",
+    "ne_zaman_kullanilir": "1'den başlayarak ardışık tek sayıların toplamını hızlıca hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Toplamı istenen seride kaç tane terim olduğu belirlenir ve bu sayının karesi alınır.",
+    "ornek": "1 + 3 + 5 + 7 + 9 toplamında 5 adet terim vardır. Sonuç: 5^2 = 25 olur.",
+    "ipucu": "Tek sayıların toplamı her zaman bir tam kare sayıdır.",
+    "id": "07ea82189acc2057aac9",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Terim sayısı (toplanan ardışık tek sayıların miktarı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Sayıların Ortalamasından Toplama Geçiş Kuralı",
+    "ifade": "\\text{Toplam} = \\frac{\\text{İlk Terim} + \\text{Son Terim}}{2} \\times \\text{Terim Sayısı}",
+    "ne_zaman_kullanilir": "Belirli bir artış miktarına sahip ardışık sayı dizilerinin toplamını hızlıca hesaplamak için kullanılır.",
+    "nasil_bulunur": "Dizinin ortalama değeri (ilk ve son terimin toplamının yarısı) bulunur ve bu değer toplam terim sayısı ile çarpılır.",
+    "ornek": "3, 4, 5, 6, 7 sayılarının toplamı: ((3+7)/2) * 5 = 5 * 5 = 25",
+    "ipucu": "Eğer dizi ardışıksa, önce 'Terim Sayısı = ((Son - İlk) / Artış) + 1' formülüyle adet belirlenmelidir.",
+    "id": "82cba20e66194b542e23",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "İlk Terim: Dizideki başlangıç sayısı",
+      "Son Terim: Dizideki bitiş sayısı",
+      "Terim Sayısı: Dizide bulunan toplam sayı miktarı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Toplam Terim Sayısı Belirleme Kuralı",
+    "ifade": "\\text{Terim Sayısı} = \\frac{\\text{Son Terim} - \\text{İlk Terim}}{\\text{Artış Miktarı}} + 1",
+    "ne_zaman_kullanilir": "Belirli bir artış miktarıyla ilerleyen ardışık sayı dizilerinde toplam kaç tane sayı olduğunu bulmak için kullanılır.",
+    "nasil_bulunur": "Dizinin son teriminden ilk terimi çıkarıp, çıkan sonucu ortak artış miktarına bölerek sonucuna 1 eklenir.",
+    "ornek": "5, 8, 11, ..., 32 dizisinde kaç terim vardır? (32-5)/3 + 1 = 27/3 + 1 = 10",
+    "ipucu": "En sondaki sayıyı dahil etmek için her zaman '+1' eklemeyi unutmayın.",
+    "id": "0c461d4d086ca88978f3",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "Son Terim",
+      "İlk Terim",
+      "Artış Miktarı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "15 ile Çarpma İçin Yarılama ve Sıfır Ekleme Tekniği",
+    "ifade": "n \\times 15 = (n \\times 10) + (n \\times 5) = (n \\times 10) + \\frac{n \\times 10}{2}",
+    "ne_zaman_kullanilir": "Bir tam sayıyı 15 ile hızlıca çarpmak gerektiğinde, özellikle zihinden hesap yaparken.",
+    "nasil_bulunur": "Sayıyı önce 10 ile çarpın (sonuna 0 ekleyin). Elde edilen sayıyı ikiye bölün. Bu iki sonucu toplayın.",
+    "ornek": "24 x 15 işlemini yapalım. 24 x 10 = 240. 240'ın yarısı 120. 240 + 120 = 360.",
+    "ipucu": "15, 10 ve 5'in toplamıdır. 5, 10'un yarısı olduğu için, sayının 10 katının yarısını alıp kendisiyle toplamak yeterlidir.",
+    "id": "d618be1ac3af52d459d6",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: Çarpılacak tam sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Üç Sayının Çarpımının Katlanabilirliği Kuralı",
+    "ifade": "n \\cdot (n+1) \\cdot (n+2) = 6k",
+    "ne_zaman_kullanilir": "Ardışık üç tam sayının çarpımının hangi sayılara kesinlikle bölündüğünü belirlemek veya büyük çarpımların bölünebilirliğini kontrol etmek için kullanılır.",
+    "nasil_bulunur": "Herhangi üç ardışık sayıdan en az biri mutlaka çifttir (2'ye bölünür) ve her üç sayıdan tam olarak biri mutlaka 3'ün katıdır. Hem 2 hem de 3'e bölünen bir sayı aynı zamanda 6'ya da bölünmek zorundadır.",
+    "ornek": "Ardışık 4, 5 ve 6 sayılarının çarpımı: 4 * 5 * 6 = 120. 120 sayısı 6'ya tam bölünür (120 / 6 = 20).",
+    "ipucu": "Ardışık üç sayı seçtiğinde, içinde mutlaka bir 'çift' ve bir '3' saklıdır; bu ikisinin çarpımı seni hep 6'nın katlarına götürür.",
+    "id": "e22b84e8668e2903d915",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "n: Başlangıçtaki ardışık tam sayı",
+      "k: Sonucun 6'ya bölümünden elde edilen tamsayı kat"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "9 ile Bölünebilme İçin Basamakları Tekrar Toplama (Dijital Kök) Kuralı",
+    "ifade": "n \\equiv S(n) \\pmod 9",
+    "ne_zaman_kullanilir": "Büyük sayıların 9'a tam bölünüp bölünmediğini hızlıca kontrol etmek veya bölme işleminde kalanı bulmak için kullanılır. Özellikle basamaklar toplamı 9'dan büyük olduğunda, sonucu tek basamaklı hale getirmek (dijital kök) için tercih edilir.",
+    "nasil_bulunur": "Sayının basamaklarını topla. Eğer sonuç 9 veya daha büyükse, bu sonucun basamaklarını tekrar topla. Sonuç 9 ise sayı 9'a tam bölünür. Sonuç 9'dan küçükse, bu sayı bölme işlemindeki kalana eşittir.",
+    "ornek": "Sayı: 5841. Basamaklar toplamı: 5+8+4+1 = 18. 18'in basamakları toplamı: 1+8 = 9. Sonuç 9 olduğu için 5841 sayısı 9'a tam bölünür.",
+    "ipucu": "Basamakları toplarken 9'a ulaşan grupları (örneğin 4+5, 2+7, 1+8) doğrudan 9 olarak sayıp atlayabilirsiniz; bu işlemi hızlandırır.",
+    "id": "087ebe850290e29b784b",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "n: İncelenecek doğal sayı",
+      "S(n): n sayısının basamakları toplamı",
+      "S(S(n)): S(n) sayısının basamakları toplamı (Tekrarlanan işlem)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "12 ile Çarpma İçin Basamak Kaydırma ve Toplama Tekniği",
+    "ifade": "n \\times 12 = (n \\times 10) + (n \\times 2)",
+    "ne_zaman_kullanilir": "Bir tam sayıyı 12 ile zihinden hızlıca çarpmak gerektiğinde kullanılır. Özellikle 10 ile çarpmanın kolaylığı ve 2 ile çarpmanın basitliği birleştirilerek işlem yükü azaltılır.",
+    "nasil_bulunur": "Sayıyı 10 ile çarpın (sonuna bir sıfır ekleyin). Aynı sayıyı 2 ile çarpın. Elde edilen iki sonucu toplayın.",
+    "ornek": "45 x 12 işlemini yapalım. 45 x 10 = 450. 45 x 2 = 90. 450 + 90 = 540.",
+    "ipucu": "12'yi '10 + 2' olarak düşünmek, dağılma özelliğini zihinsel olarak uygulamayı kolaylaştırır. Sayı büyükse, 2 ile çarpma adımını sağdan sola doğru basamak basamak yapabilirsiniz.",
+    "id": "f99f46c64becf0d678cb",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: Çarpılacak tam sayı",
+      "12: Sabit çarpan"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "99 ile Çarpma İçin Basamak Kaydırma ve Çıkarma Tekniği",
+    "ifade": "n \\times 99 = n \\times (100 - 1) = 100n - n",
+    "ne_zaman_kullanilir": "Bir tam sayının 99 ile çarpılması gerektiğinde, özellikle zihinden hızlı hesap yapmak istendiğinde kullanılır.",
+    "nasil_bulunur": "1. Çarpılacak sayının (n) sonuna iki adet sıfır ekleyerek 100n sayısını elde et. 2. Elde edilen bu sayıdan orijinal sayıyı (n) çıkar. Sonuç, n x 99 işleminin cevabıdır.",
+    "ornek": "45 x 99 işlemini yapalım. 45'in sonuna iki sıfır ekleyerek 4500 elde ederiz. 4500'den 45'i çıkarırız: 4500 - 45 = 4455. Sonuç 4455'tir.",
+    "ipucu": "99 sayısı 100'e çok yakındır. Bu nedenle '100 ile çarpıp bir kez çıkarmak' mantığı, uzun çarpma işlemlerinden çok daha hızlıdır. Sayı büyüdükçe bu yöntem daha da avantajlı hale gelir.",
+    "id": "a1f8391f6a8811fc8f4e",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: 99 ile çarpılacak tam sayı",
+      "100n: n sayısının iki basamak sonuna sıfır eklenmiş hali",
+      "n: Orijinal sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Sayıların Küp Toplamı İlişkisi",
+    "ifade": "\\sum_{i=1}^{n} i^3 = \\left( \\frac{n(n+1)}{2} \\right)^2",
+    "ne_zaman_kullanilir": "1'den başlayarak n'inci terime kadar olan ardışık doğal sayıların küplerinin toplamını hızlıca hesaplamak için kullanılır.",
+    "nasil_bulunur": "İlk n doğal sayının toplamının karesi alınarak bulunur.",
+    "ornek": "1'den 3'e kadar olan sayıların küpleri toplamı: 1³ + 2³ + 3³ = 1 + 8 + 27 = 36. Formülle: ((3 * 4) / 2)² = 6² = 36.",
+    "ipucu": "Bu toplamın sonucu, her zaman ilk n doğal sayının toplamının karesine eşittir.",
+    "id": "0dd73381dbcae523efdb",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Son terimin değeri (pozitif tam sayı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "25 ile Çarpma İçin Dörtte Bir Alma ve Sıfır Ekleme Tekniği",
+    "ifade": "n \\times 25 = \\frac{n}{4} \\times 100",
+    "ne_zaman_kullanilir": "Bir sayıyı 25 ile çarpmanız gerektiğinde ve o sayı 4'ün katı ise (örneğin 12, 20, 36, 100 gibi) zihinden hızlı işlem yapmak için kullanılır.",
+    "nasil_bulunur": "1. Çarpılacak sayıyı (n) 4'e bölün. 2. Bulduğunuz sonucu yanına iki sıfır ekleyin (veya 100 ile çarpın).",
+    "ornek": "16 x 25 işlemini yapalım. 16'yı 4'e bölersek 4 elde ederiz. 4'ün yanına iki sıfır eklersek 400 sonucunu buluruz. (16 x 25 = 400)",
+    "ipucu": "25, 100'ün dörtte biridir. Bu nedenle 25 ile çarpmak, sayıyı 4'e bölüp 100 ile çarpmakla aynıdır. Sayı 4'e bölünmüyorsa, en yakın 4 katına yuvarlayıp farkı düzeltme yöntemi de uygulanabilir ancak bu teknik tam bölünen sayılar için en hızlıdır.",
+    "id": "9720b9248b6fc143c74e",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: 4'e tam bölünebilen bir tam sayı",
+      "n/4: n sayısının dörtte biri",
+      "100: Sonuca iki sıfır eklemeyi temsil eden çarpan"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Sayıların Çarpımında Orta Sayı Yaklaşımı",
+    "ifade": "(n-1) \\cdot n \\cdot (n+1) = n^3 - n",
+    "ne_zaman_kullanilir": "Ardışık üç tam sayının çarpımını hızlıca hesaplamak veya bu çarpımın sonucundan sayıları bulmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Ortanca sayının kübü alınır ve ardından kendisi çıkarılır.",
+    "ornek": "4, 5 ve 6 sayılarının çarpımı için n=5 seçilir. $5^3 - 5 = 125 - 5 = 120$. Gerçekten de $4 \\times 5 \\times 6 = 120$'dir.",
+    "ipucu": "Bu yöntem özellikle $n$ değerinin karesi kolay bilinen sayılar olduğu durumlarda zihinden işlem yapmayı hızlandırır.",
+    "id": "91dfc492135457925dc2",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Ardışık üç sayının ortadaki sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Sayıların Çarpımında 'Orta Sayı' Kare Farkı Dönüşümü",
+    "ifade": "(n-1) \\cdot (n+1) = n^2 - 1",
+    "ne_zaman_kullanilir": "Aralarında 2 fark olan (bir sayı atlayarak giden) iki sayının çarpımı hesaplanırken kullanılır.",
+    "nasil_bulunur": "İki sayının ortasındaki sayı belirlenir, bu sayının karesi alınır ve sonuçtan 1 çıkarılır.",
+    "ornek": "19 ve 21 sayılarının çarpımı için ortadaki sayı 20'dir. $20^2 - 1 = 400 - 1 = 399$.",
+    "ipucu": "Bu yöntem özellikle büyük sayıların çarpımını zihinden yapmayı kolaylaştırır çünkü kare almak, karmaşık çarpmadan daha hızlıdır.",
+    "id": "b1051e0973e995f5a10d",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Ardışık iki tek veya iki çift sayı arasındaki ortak merkez sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "12 ile Çarpma İçin '10 + 2' Ayrıştırma ve Basamak Toplama Tekniği",
+    "ifade": "n \\times 12 = n \\times (10 + 2) = (n \\times 10) + (n \\times 2)",
+    "ne_zaman_kullanilir": "Bir tam sayıyı 12 ile hızlıca çarpmak gerektiğinde, özellikle zihinden hesap yaparken veya kağıt üzerinde uzun çarpma işlemini kısaltmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Sayıyı 10 ile çarpmak için sonuna bir sıfır ekleyin (veya basamakları bir sola kaydırın). Aynı sayıyı 2 ile çarparak iki katını bulun. Son olarak bu iki sonucu toplayın.",
+    "ornek": "45 x 12 işlemini yapalım. 1) 45 x 10 = 450. 2) 45 x 2 = 90. 3) 450 + 90 = 540. Sonuç 540'tır.",
+    "ipucu": "12 sayısı 10 ve 2'nin toplamıdır. 10 ile çarpmak çok kolaydır (sadece sıfır ekleme), 2 ile çarpmak da sayıyı iki katına çıkarmaktır. Bu iki basit işlemi birleştirerek karmaşık görünen 12 ile çarpmayı iki adımda bitirebilirsiniz.",
+    "id": "9474da8a5809d1295b0d",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: Çarpılacak tam sayı",
+      "12: Sabit çarpan"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Sayıların Toplamında Orta Sayı Çarpanı Kuralı",
+    "ifade": "\\text{Toplam} = \\frac{\\text{İlk Terim} + \\text{Son Terim}}{2} \\times \\text{Terim Sayısı}",
+    "ne_zaman_kullanilir": "Belirli bir artış miktarına sahip ardışık sayı dizilerinin toplamını hızlıca hesaplamak için kullanılır.",
+    "nasil_bulunur": "Serinin ortalama değeri (ilk ve son terimin toplamının yarısı) bulunur ve bu değer toplam terim sayısı ile çarpılır.",
+    "ornek": "5'ten 15'e kadar olan ardışık tam sayıların toplamı: ((5+15)/2) * 11 = 10 * 11 = 110",
+    "ipucu": "Eğer terim sayısı tek ise, sonuç doğrudan orta terim ile terim sayısının çarpımına eşittir.",
+    "id": "38b4d31d7cbe14b1685e",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "İlk Terim: Serideki başlangıç sayısı",
+      "Son Terim: Serideki bitiş sayısı",
+      "Terim Sayısı: Seride bulunan toplam sayı miktarı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Sayıların Toplamında Sınır Değerleri Kullanma Kuralı",
+    "ifade": "\\text{Toplam} = \\frac{(\\text{İlk Terim} + \\text{Son Terim}) \\times \\text{Terim Sayısı}}{2}",
+    "ne_zaman_kullanilir": "Belirli bir artış miktarına sahip ardışık sayı dizilerinin toplamını hızlıca hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Dizinin ilk sayısı ile son sayısı toplanır, çıkan sonuç terim sayısıyla çarpılır ve elde edilen değer ikiye bölünür.",
+    "ornek": "5'ten 15'e kadar olan ardışık sayıların toplamı: ((5+15)*11)/2 = 110",
+    "ipucu": "Önce terim sayısını bulmayı unutmayın: ((Son Terim - İlk Terim) / Artış Miktarı) + 1",
+    "id": "8d6a1e41e324a63d246b",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "İlk Terim",
+      "Son Terim",
+      "Terim Sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "99 ile Çarpma İçin '100 - 1' Ayrıştırma ve Çıkarma Tekniği",
+    "ifade": "n \\times 99 = n \\times (100 - 1) = 100n - n",
+    "ne_zaman_kullanilir": "Bir tam sayıyı 99 ile çarpmak gerektiğinde, özellikle zihinden hızlı hesap yapmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Sayıyı 100 ile çarpın (sonuna iki sıfır ekleyin), ardından elde edilen sayıdan orijinal sayıyı çıkarın.",
+    "ornek": "45 x 99 işlemini yapalım. 45 x 100 = 4500. 4500 - 45 = 4455.",
+    "ipucu": "99 sayısı 100'e çok yakındır. 100 ile çarpmak kolaydır, sadece orijinal sayıyı bir kez daha çıkarmak yeterlidir.",
+    "id": "f8043bb52cf3bcca56e8",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: 99 ile çarpılacak tam sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Sayıların Toplamında Sabit Artışlı Seri Formülü",
+    "ifade": "\\text{Toplam} = \\frac{(\\text{İlk Terim} + \\text{Son Terim}) \\times \\text{Terim Sayısı}}{2}",
+    "ne_zaman_kullanilir": "Belirli bir artış miktarına sahip olan ardışık sayı dizilerinin toplamını hızlıca hesaplamak için kullanılır.",
+    "nasil_bulunur": "Dizinin ilk ve son terimi toplanır, çıkan sonuç dizi içindeki toplam eleman sayısı ile çarpılır ve elde edilen değer ikiye bölünür.",
+    "ornek": "3'ten başlayıp 4'er 4'er artarak 19'a kadar giden sayıların toplamı: İlk=3, Son=19, Terim Sayısı=5. ((3+19)*5)/2 = 55",
+    "ipucu": "Bu yöntem sadece farkları sabit olan (aritmetik) dizilerde çalışır; örneğin 3, 7, 11... gibi her adımda 4 artan serilerde de geçerlidir.",
+    "id": "f5d0bb8dccd9d2ec6d75",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "İlk Terim",
+      "Son Terim",
+      "Terim Sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "101 ile Çarpma İçin Basamak Kaydırma ve Toplama Tekniği",
+    "ifade": "n \\times 101 = n \\times (100 + 1) = 100n + n",
+    "ne_zaman_kullanilir": "Bir sayıyı 101 ile çarpmak gerektiğinde, özellikle zihinden hızlı hesap yapmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Sayının sonuna iki sıfır ekleyerek 100 ile çarpılmış halini elde edin, ardından orijinal sayıyı bu sonuca ekleyin. Alternatif olarak, sayıyı iki kez yan yana yazarak (eğer sayı 2 basamaklıysa veya daha kısa ise) sonucu bulabilirsiniz; ancak genel kural '100 ile çarp + kendisini ekle' şeklindedir.",
+    "ornek": "45 x 101 işlemini yapalım. 45 x 100 = 4500. 4500 + 45 = 4545. Sonuç 4545'tir.",
+    "ipucu": "101 sayısı 100 + 1 olarak düşünülebilir. Bu nedenle çarpma işlemi, sayının 100 katını alıp kendisini eklemeye dönüşür. 2 basamaklı sayılar için (örn: 23 x 101), sonucu '2323' gibi yan yana yazmak pratik bir kısayoldur.",
+    "id": "4f24dd6277cce5b67da9",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: Çarpılacak herhangi bir tam sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Sayıların Çarpımında 'n(n+1)' Genellemesi",
+    "ifade": "P = n \\cdot (n + 1)",
+    "ne_zaman_kullanilir": "İki ardışık doğal sayının çarpımını hesaplamak veya bu yapıdaki denklemleri çözmek için kullanılır.",
+    "nasil_bulunur": "Küçük olan sayı belirlenir ve kendisinin bir fazlasıyla çarpılır.",
+    "ornek": "7 ve 8 ardışık sayıları için: 7 * (7 + 1) = 7 * 8 = 56",
+    "ipucu": "Bu sonuç her zaman çift bir sayıdır çünkü iki ardışık sayıdan biri mutlaka çifttir.",
+    "id": "248349ae97b998d1a136",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "P: İki ardışık sayının çarpımı",
+      "n: Küçük olan sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Sayıların Toplamında Ortanca Sayı ve Terim Sayısı İlişkisi",
+    "ifade": "\\text{Toplam} = \\frac{(\\text{İlk Terim} + \\text{Son Terim})}{2} \\times \\text{Terim Sayısı}",
+    "ne_zaman_kullanilir": "Belirli bir artış miktarına sahip ardışık sayı dizilerinin toplamını hızlıca hesaplamak için kullanılır.",
+    "nasil_bulunur": "Dizinin ilk ve son terimi toplanıp ikiye bölünerek ortalama değer bulunur, ardından bu değer toplam terim sayısı ile çarpılır.",
+    "ornek": "5'ten 15'e kadar olan ardışık tam sayıların toplamı: ((5+15)/2) * 11 = 10 * 11 = 110",
+    "ipucu": "Eğer terim sayısı tek ise, parantez içindeki işlemin sonucu doğrudan dizinin tam ortasındaki sayıya eşittir.",
+    "id": "9e748e89b9100799ab37",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "İlk Terim",
+      "Son Terim",
+      "Terim Sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Sayıların Toplamında İlk ve Son Terim Dengesi",
+    "ifade": "\\text{Toplam} = \\frac{(\\text{İlk Terim} + \\text{Son Terim}) \\times \\text{Terim Sayısı}}{2}",
+    "ne_zaman_kullanilir": "Belirli bir artış miktarına sahip ardışık sayı dizilerinin toplamını hızlıca hesaplamak için kullanılır.",
+    "nasil_bulunur": "Dizinin ilk terimi ile son terimi toplanır, çıkan sonuç toplam terim sayısı ile çarpılır ve elde edilen değer ikiye bölünür.",
+    "ornek": "5'ten 15'e kadar olan ardışık tam sayıların toplamı: ((5 + 15) * 11) / 2 = (20 * 11) / 2 = 110",
+    "ipucu": "Bu yöntem aslında Gauss yöntemiyle aynı mantığa dayanır ancak herhangi bir başlangıç sayısından başlayan seriler için daha genel bir uygulama sunar.",
+    "id": "13c08f44763255b973c6",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "İlk Terim",
+      "Son Terim",
+      "Terim Sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Sayıların Çarpımında n-1 ve n+1 Simetrisi",
+    "ifade": "(n-1) \\cdot (n+1) = n^2 - 1",
+    "ne_zaman_kullanilir": "Aralarında bir sayı fark olan iki sayının çarpımı hesaplanırken kullanılır.",
+    "nasil_bulunur": "Ortadaki sayının karesi alınır ve sonuçtan 1 çıkarılır.",
+    "ornek": "14 ile 16'nın çarpımı için ortadaki sayı 15'tir. $15^2 - 1 = 225 - 1 = 224$.",
+    "ipucu": "Bu yöntem özellikle karelerini bildiğiniz sayıların hemen yanındaki sayıları çarpmak için çok hızlıdır.",
+    "id": "dced5a1b0afd04625904",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Merkezdeki sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "Ardışık Sayıların Toplamında 'Ortalama x Adet' Kısayolu",
+    "ifade": "\\text{Toplam} = \\frac{(\\text{İlk Terim} + \\text{Son Terim})}{2} \\times \\text{Terim Sayısı}",
+    "ne_zaman_kullanilir": "Belirli bir artış miktarına sahip ardışık sayı dizilerinin toplamını hızlıca hesaplamak için kullanılır.",
+    "nasil_bulunur": "Dizinin ilk ve son terimi toplanıp ikiye bölünerek ortalama değer bulunur, ardından bu değer dizi içindeki toplam terim sayısı ile çarpılır.",
+    "ornek": "5'ten 15'e kadar olan ardışık tam sayıların toplamı: ((5+15)/2) * 11 = 10 * 11 = 110",
+    "ipucu": "Eğer terim sayısı tek ise, ortadaki sayı doğrudan ortalamadır; çift ise ortalamayı bulmak için uç noktaları toplamak en güvenli yoldur.",
+    "id": "cadc128525924d4b68f6",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "İlk Terim",
+      "Son Terim",
+      "Terim Sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar ve İşlemler",
+    "ad": "11 ile Bölünebilme İçin Basamakları Gruplama ve Fark Alma Tekniği",
+    "ifade": "N \\equiv \\sum_{i=0}^{k} (-1)^i d_i \\pmod{11}",
+    "ne_zaman_kullanilir": "Büyük bir tam sayının 11'e tam bölünüp bölünmediğini hızlıca kontrol etmek gerektiğinde kullanılır. Standart 'tek ve çift basamaklar toplamı farkı' kuralının daha sistematik ve hata yapmaya açık olmayan bir uygulamasıdır.",
+    "nasil_bulunur": "Sayının basamaklarını sağdan sola (birler basamağından başlayarak) sıralayın. Birler basamağını pozitif, onlar basamağını negatif, yüzler basamağını pozitif, binler basamağını negatif şeklinde işaretleyerek tüm basamakları toplayın. Elde edilen toplam 11'in katıysa (veya 0 ise) sayı 11'e tam bölünür.",
+    "ornek": "1234 sayısını inceleyelim. Sağdan sola: 4 (+), 3 (-), 2 (+), 1 (-). Toplam: 4 - 3 + 2 - 1 = 2. 2, 11'in katı olmadığı için 1234, 11'e tam bölünmez. 121 sayısını inceleyelim: 1 (+), 2 (-), 1 (+). Toplam: 1 - 2 + 1 = 0. 0, 11'in katı olduğu için 121, 11'e tam bölünür.",
+    "ipucu": "İşaretleri (+, -, +, - ...) sağdan sola doğru uygularken karışıklığı önlemek için basamakların altına küçük işaretler yazabilirsiniz. Toplam negatif çıkarsa, mutlak değerine bakın veya 11 ekleyerek pozitif yapın; sonuç yine 11'in katı olmalıdır.",
+    "id": "891ae4abf70cac5d58a3",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "N: İncelenecek tam sayı",
+      "d_i: Sayının i. basamağı (d_0 birler basamağı, d_1 onlar basamağı vb.)",
+      "k: En yüksek basamak indeksi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Oran ve Orantı",
+    "ad": "Bileşik Orantı Dengesi",
+    "ifade": "\\frac{x_{1} \\cdot z_{1}}{y_{1}} = \\frac{x_{2} \\cdot z_{2}}{y_{2}}",
+    "ne_zaman_kullanilir": "İşçi sayısı, çalışma süresi ve tamamlanan iş miktarının aynı anda değiştiği bileşik orantı problemlerinde kullanılır.",
+    "nasil_bulunur": "Doğru orantılı olan değişkenler pay kısmına, ters orantılı olanlar payda kısmına yazılarak iki durum birbirine eşitlenir.",
+    "ornek": "5 işçi 4 günde 20 parça ürün yapıyorsa, 8 işçi 3 günde kaç parça ürün yapar? x=işçi, y=ürün, z=gün ise: (5 * 4) / 20 = (8 * 3) / y => 20/20 = 24/y => y = 24.",
+    "ipucu": "Kapasiteyi artıran unsurlar (işçi, makine) ile zaman çarpılırsa toplam üretim kapasitesi bulunur; bu değer iş miktarıyla oranlanır.",
+    "id": "6a142992656e46291cb7",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "x: İşçi sayısı / Kapasite",
+      "y: İş miktarı / Ürün",
+      "z: Zaman / Süre"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Oran ve Orantı",
+    "ad": "İçler-Dışlar Çarpımı Kuralı",
+    "ifade": "a \\cdot d = b \\cdot c",
+    "ne_zaman_kullanilir": "İki oranın eşit olduğu (orantı kurulduğu) durumlarda, bilinmeyen bir terimi bulmak veya orantının doğruluğunu kontrol etmek için kullanılır.",
+    "nasil_bulunur": "Orantıdaki çapraz terimler çarpılır. Yani, birinci oranın payı ile ikinci oranın paydası çarpılır; birinci oranın paydası ile ikinci oranın payı çarpılır. Bu iki çarpım birbirine eşit olmalıdır.",
+    "ornek": "3/4 = x/12 orantısında, 3 * 12 = 4 * x olur. 36 = 4x ise x = 9 bulunur.",
+    "ipucu": "Terimleri 'X' harfi şeklinde düşünün. X'in sol üst ve sağ alt köşelerindeki sayılar (dışlar) çarpılır, sağ üst ve sol alt köşelerindeki sayılar (içler) çarpılır. İçler çarpımı = Dışlar çarpımı.",
+    "id": "c696bd09db25ebdae20b",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Birinci oranın payı (dış terim)",
+      "b: Birinci oranın paydası (iç terim)",
+      "c: İkinci oranın payı (iç terim)",
+      "d: İkinci oranın paydası (dış terim)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Oran ve Orantı",
+    "ad": "Ters Orantı Sabiti İlişkisi",
+    "ifade": "x \\cdot y = k",
+    "ne_zaman_kullanilir": "İki çokluktan biri artarken diğerinin aynı oranda azaldığı ters orantı problemlerinde kullanılır.",
+    "nasil_bulunur": "Verilen iki değerin çarpımı yapılarak sabit sayı (k) bulunur; ardından bilinmeyen değer bu sabite bölünerek hesaplanır.",
+    "ornek": "Bir işi 4 işçi 10 günde bitiriyorsa, 8 işçi kaç günde bitirir? x=4, y=10 ise k=40'tır. Yeni durumda 8 * z = 40 olduğundan z=5 gündür.",
+    "ipucu": "Doğru orantıda bölme işlemi yapılırken, ters orantıda her zaman çarpım sonucu sabit kalır.",
+    "id": "29ccbdfff8fe081b7c59",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "x: Birinci değişken",
+      "y: İkinci değişken",
+      "k: Orantı sabiti"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Oran ve Orantı",
+    "ad": "Orantı Sabiti (k) Yöntemi",
+    "ifade": "a = k \\cdot x \\quad \\text{ve} \\quad b = k \\cdot y \\implies \\frac{a}{x} = \\frac{b}{y} = k",
+    "ne_zaman_kullanilir": "İki veya daha fazla değişkenin birbirine doğru orantılı olduğu durumlarda, değişkenlerin değerlerini bulmak veya toplam/fark ilişkilerini çözmek için kullanılır.",
+    "nasil_bulunur": "1. Orantı verilen iki sayıyı (veya ifadeyi) ortak bir 'k' çarpanı cinsinden yazın (örn: a=3k, b=5k). 2. Verilen toplam, fark veya başka bir bağıntıyı kullanarak k'yı bulun. 3. Bulunan k değerini yerine koyarak a ve b'yi hesaplayın.",
+    "ornek": "a/b = 3/5 ve a+b=24 ise a ve b kaçtır? Çözüm: a=3k, b=5k olsun. 3k+5k=24 => 8k=24 => k=3. a=3*3=9, b=5*3=15.",
+    "ipucu": "Orantı verilen sayıları doğrudan çarpmak yerine, onları 'k' cinsinden ifade etmek, özellikle toplam veya fark verildiğinde işlem hatasını azaltır ve zihinsel hesaplamayı hızlandırır.",
+    "id": "0888661b7d10a866993c",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "a, b: Orantılı büyüklükler",
+      "x, y: Orantılı büyüklükler",
+      "k: Orantı sabiti (değişmeyen oran)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Rasyonel Sayılar",
+    "ad": "Payda Eşitleme Kuralı",
+    "ifade": "\\frac{a}{b} \\pm \\frac{c}{d} = \\frac{a \\cdot d \\pm c \\cdot b}{b \\cdot d}",
+    "ne_zaman_kullanilir": "Paydaları farklı olan iki rasyonel sayıyı toplamak veya çıkarmak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Paydaları eşitlemek için her iki kesrin paydasını çarparak ortak payda bulunur. Her kesrin payı, kendi paydası dışındaki diğer payda ile çarpılır. İşaret (+ veya -) paylar arasındaki işlemi belirler.",
+    "ornek": "\\frac{1}{2} + \\frac{1}{3} = \\frac{1 \\cdot 3 + 1 \\cdot 2}{2 \\cdot 3} = \\frac{3 + 2}{6} = \\frac{5}{6}",
+    "ipucu": "Paydaları çarpıp ortak payda yaparken, payları da 'çapraz' çarpma mantığıyla (birinci payı ikinci payda ile, ikinci payı birinci payda ile) çarpmayı unutmayın.",
+    "id": "2a2055c70386feb3c7fd",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Birinci kesrin payı",
+      "b: Birinci kesrin paydası",
+      "c: İkinci kesrin payı",
+      "d: İkinci kesrin paydası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Rasyonel Sayılar",
+    "ad": "Ters Çarpım Dönüşümü",
+    "ifade": "\\frac{\\frac{a}{b}}{\\frac{c}{d}} = \\frac{a}{b} \\cdot \\frac{d}{c}",
+    "ne_zaman_kullanilir": "İki rasyonel sayının birbirine bölümü işlemi yapıldığında kullanılır.",
+    "nasil_bulunur": "Birinci kesir aynen yazılır, bölme işareti çarpma işlemine dönüştürülür ve ikinci kesrin pay ile paydası yer değiştirilerek ters çevrilir.",
+    "ornek": "\\frac{\\frac{2}{3}}{\\frac{5}{7}} = \\frac{2}{3} \\cdot \\frac{7}{5} = \\frac{14}{15}",
+    "ipucu": "Üsttekini tut, alttakini ters çevir ve çarp.",
+    "id": "e439febdfc496cdb7fd2",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Üstteki kesrin payı",
+      "b: Üstteki kesrin paydası",
+      "c: Alttaki kesrin payı",
+      "d: Alttaki kesrin paydası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Rasyonel Sayılar",
+    "ad": "Çapraz Sadeleştirme Kontrolü",
+    "ifade": "\\frac{a}{b} \\cdot \\frac{c}{d} = \\frac{a \\cdot c}{b \\cdot d}",
+    "ne_zaman_kullanilir": "İki rasyonel sayı çarpılırken işlem kolaylığı sağlamak ve sonuçtaki sadeleştirmeyi önceden yapmak için kullanılır.",
+    "nasil_bulunur": "Birinci kesrin payı ile ikinci kesrin paydasının veya birinci kesrin paydasının ikinci kesrin payının ortak böleni olup olmadığına bakılarak uygulanır.",
+    "ornek": "15/8 ile 4/5'i çarparken; 15 ile 5 sadeleşir (3 ve 1 kalır), 4 ile 8 sadeleşir (1 ve 2 kalır). Sonuç: (3*1)/(2*1) = 3/2 olur.",
+    "ipucu": "Sayıları çarpmadan önce 'çapraz' eşleşmelere bakmak, çok büyük sayılarla uğraşmanızı engeller.",
+    "id": "1dc3088882e88ec57c82",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Birinci rasyonel sayının payı",
+      "b: Birinci rasyonel sayının paydası",
+      "c: İkinci rasyonel sayının payı",
+      "d: İkinci rasyonel sayının paydası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Rasyonel Sayılar",
+    "ad": "Birim Kesir Karşılaştırma Pratiği",
+    "ifade": "\\frac{1}{a} > \\frac{1}{b} \\iff a < b \\quad (a, b > 0)",
+    "ne_zaman_kullanilir": "Payları eşit ve pozitif olan iki birim kesrin büyüklük sıralaması yapılırken kullanılır.",
+    "nasil_bulunur": "Paylar aynı olduğunda, sayı doğrusundaki parçaların büyüklüğüne bakılır; payda büyüdükçe bütünün bölündüğü parça küçülür.",
+    "ornek": "1/4 ile 1/8'i karşılaştırırken; 4 < 8 olduğu için 1/4 > 1/8 sonucuna ulaşılır.",
+    "ipucu": "Pasta örneğini düşün: Pastayı ne kadar çok kişiye bölersen (payda artarsa), kişi başına düşen dilim o kadar küçülür.",
+    "id": "de87a15303953280c22d",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Birinci rasyonel sayının paydası",
+      "b: İkinci rasyonel sayının paydası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Rasyonel Sayılar",
+    "ad": "Negatif Üs Dönüşüm Kuralı",
+    "ifade": "a^{-n} = \\frac{1}{a^n}",
+    "ne_zaman_kullanilir": "Rasyonel sayıların negatif üslü ifadelerinin pozitif üslü kesirli ifadelerine dönüştürülmesi gerektiğinde veya negatif üslü sayılarla işlem yapılırken.",
+    "nasil_bulunur": "Taban sayıyı payda olarak alıp, üssün mutlak değerini (pozitif halini) bu tabanın kuvveti olarak yazın. Yani, negatif üs, sayıyı ters çevirerek (payda yaparak) pozitif üsse dönüştürür.",
+    "ornek": "$5^{-2}$ ifadesini pozitif üslü olarak yazalım. Kurala göre $5^{-2} = \\frac{1}{5^2} = \\frac{1}{25}$ olur.",
+    "ipucu": "Negatif üs, 'ters çevir' demektir. Üssün işareti değişince, sayı paydanın altına geçer. Örneğin, $2^{-3}$ demek, $1$ bölü $2^3$ demektir.",
+    "id": "c1887e01b087bffafdf1",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Sıfırdan farklı bir rasyonel sayı (taban)",
+      "n: Pozitif bir tam sayı (üs)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Rasyonel Sayılar",
+    "ad": "Sayı Doğrusu Bölünme Oranı Metodu",
+    "ifade": "\\text{Nokta Konumu} = \\frac{a}{b} \\implies b \\text{ eşit parçaya böl, } a\\text{. parçayı seç}",
+    "ne_zaman_kullanilir": "Bir rasyonel sayının sayı doğrusu üzerindeki yerini hızlıca belirlemek ve görselleştirmek için kullanılır.",
+    "nasil_bulunur": "Önce paydadaki sayı kadar sıfır ile bir arasındaki mesafe eşit parçalara ayrılır, ardından paydaki sayı kadar ileri gidilerek nokta işaretlenir.",
+    "ornek": "3/4 sayısı için 0 ile 1 arasını 4 eş parçaya böl ve 3. çizgiyi işaretle.",
+    "ipucu": "Paydanın 'dilimleyici', payın ise 'sayıcı' olduğunu hayal et.",
+    "id": "9316c4df90ee9f482e95",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Pay (Kaçıncı parça olduğu)",
+      "b: Payda (Toplam parça sayısı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Rasyonel Sayılar",
+    "ad": "Aralık Ortalama Yöntemi",
+    "ifade": "\\frac{a}{b} < x < \\frac{c}{d} \\implies x = \\frac{a \\cdot d + c \\cdot b}{2 \\cdot b \\cdot d}",
+    "ne_zaman_kullanilir": "İki rasyonel sayı arasında sonsuz sayıda rasyonel sayı olduğunu göstermek veya aralarında spesifik bir rasyonel sayı bulmak istendiğinde kullanılır.",
+    "nasil_bulunur": "İki kesrin paylarını çapraz olarak çarpıp toplayın, paydaları çarpıp 2 ile çarpın. Elde edilen kesir, orijinal iki kesrin tam ortasında yer alır.",
+    "ornek": "1/2 ve 1/3 arasında bir sayı bulmak için: Paylar 1 ve 1, Paydalar 2 ve 3. Formül: (1*3 + 1*2) / (2*2*3) = 5/12. 5/12, 1/3 (4/12) ile 1/2 (6/12) arasındadır.",
+    "ipucu": "Paydaları eşitlemeye gerek kalmadan, sadece çarpma ve toplama işlemiyle hızlıca ara değer bulabilirsiniz. Sonucu sadeleştirmeyi unutmayın.",
+    "id": "096490c165bce29360be",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "a/b: Küçük rasyonel sayı",
+      "c/d: Büyük rasyonel sayı",
+      "x: İki sayı arasında bulunan yeni rasyonel sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Rasyonel Sayılar",
+    "ad": "Ardışık Pay-Payda Fark Dengesi",
+    "ifade": "\\frac{a}{b} - \\frac{a+1}{b+1} = \\frac{b-a}{b(b+1)}",
+    "ne_zaman_kullanilir": "Pay ve paydası ardışık olarak artan iki rasyonel sayının farkını hızlıca hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "İki kesrin payları arasındaki fark ile paydaları arasındaki fark eşit olduğunda (bu durumda 1) uygulanır.",
+    "ornek": "1/2 ile 2/3'ün farkını bulalım: a=1, b=2. Sonuç: (2-1)/(2*(2+1)) = 1/6",
+    "ipucu": "Sonuç her zaman pozitif çıkar eğer b > a ise; pay kısmına sadece payda ile payın farkı yazılır.",
+    "id": "04132d6304708ed4bd24",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Birinci rasyonel sayının payı",
+      "b: Birinci rasyonel sayının paydası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Rasyonel Sayılar",
+    "ad": "Payda Farkı Sabit Kuralı",
+    "ifade": "\\text{Eğer } b - a = d - c \\text{ ise, } \\frac{a}{b} < \\frac{c}{d} \\iff a < c",
+    "ne_zaman_kullanilir": "Paydaları farklı olan iki pozitif rasyonel sayıyı karşılaştırırken, paydalar ile paylar arasındaki farkın (payda - pay) her iki kesirde de eşit olduğu durumlarda kullanılır. Bu kural, payda eşitleme veya ondalık çevirme gibi daha uzun işlemleri gerektirmeden hızlı karşılaştırma sağlar.",
+    "nasil_bulunur": "Her iki kesir için 'Payda - Pay' işlemini yapın. Eğer sonuçlar eşitse, kesirler arasındaki büyüklük ilişkisi doğrudan payların büyüklük ilişkisiyle aynıdır. Yani payı büyük olan kesir daha büyüktür.",
+    "ornek": "3/5 ve 7/9 kesirlerini karşılaştıralım. 1. kesir için fark: 5 - 3 = 2. 2. kesir için fark: 9 - 7 = 2. Farklar eşit olduğu için paylara bakılır. 3 < 7 olduğundan 3/5 < 7/9 sonucuna ulaşılır.",
+    "ipucu": "Bu kural sadece pozitif rasyonel sayılar ve 'Payda - Pay' farkı eşit olduğunda geçerlidir. Negatif sayılarda veya fark eşit olmadığında bu kuralı kullanmayın.",
+    "id": "9d15e1847474f800b858",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Birinci kesrin payı",
+      "b: Birinci kesrin paydası",
+      "c: İkinci kesrin payı",
+      "d: İkinci kesrin paydası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Rasyonel Sayılar",
+    "ad": "Merdiven Toplamı Hızlandırıcısı",
+    "ifade": "\\sum_{n=1}^{k} \\frac{1}{n(n+1)} = 1 - \\frac{1}{k+1}",
+    "ne_zaman_kullanilir": "Ardışık iki doğal sayının çarpımı paydada olan rasyonel sayıların toplamı istendiğinde kullanılır.",
+    "nasil_bulunur": "Her bir terim $\\frac{1}{n} - \\frac{1}{n+1}$ şeklinde yazılarak ara terimlerin birbirini götürmesi sağlanır.",
+    "ornek": "1/(1*2) + 1/(2*3) + 1/(3*4) işleminin sonucu 1 - 1/4 = 3/4'tür.",
+    "ipucu": "Payda çarpım durumundaysa ve sayılar arasında 1 fark varsa bu kısa yolu kullan.",
+    "id": "d8d60f220cb9a88bccc8",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "n: terim sırası",
+      "k: son terimin başlangıç sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Rasyonel Sayılar",
+    "ad": "Karmaşık Kesir Basamak Kaydırma Analizi",
+    "ifade": "\\frac{\\frac{a}{b}}{\\frac{c}{d}} = \\frac{a \\cdot d}{b \\cdot c}",
+    "ne_zaman_kullanilir": "İç içe geçmiş rasyonel ifadelerin (merdiven tipi kesirlerin) en sade haline getirilmesi gerektiğinde kullanılır.",
+    "nasil_bulunur": "En üstteki sayı ile en alttaki sayı çarpılıp paya yazılır; ortada kalan iki sayı çarpılıp paydaya yazılır.",
+    "ornek": "1/2 bölü 3/4 işleminde; 1 ve 4 dıştadır (1*4=4), 2 ve 3 içtedir (2*3=6). Sonuç 4/6 yani 2/3 olur.",
+    "ipucu": "Dıştaki uçlar yukarıya, içteki komşular aşağıya gider.",
+    "id": "d10bfbcb3fd0ab4f5d79",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Ana payın payı",
+      "b: Ana payın paydası",
+      "c: Ana paydanın payı",
+      "d: Ana paydanın paydası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çarpanlar ve Katlar",
+    "ad": "Ardışık Tam Sayıların EKOK-EBOB İlişkisi",
+    "ifade": "\\text{EKOK}(n, n+1) = n \\cdot (n+1)",
+    "ne_zaman_kullanilir": "Birbirini takip eden iki tam sayının en küçük ortak katını bulmak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Sayılar ardışık olduğu için aralarında asaldır; bu nedenle EKOK değerleri doğrudan çarpımlarına eşittir.",
+    "ornek": "7 ve 8 ardışık sayılardır. EKOK(7, 8) = 7 * 8 = 56 olur.",
+    "ipucu": "Ardışık sayılar her zaman aralarında asal olduğu için EBOB'ları 1, EKOK'ları ise çarpımlarıdır.",
+    "id": "b94a65eeb1cc9ca86214",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "n: Herhangi bir pozitif tam sayı",
+      "n+1: n'den sonra gelen ardışık tam sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çarpanlar ve Katlar",
+    "ad": "Sayıların Çarpımı ile EBOB-EKOK Dengesi",
+    "ifade": "a \\cdot b = \\text{EBOB}(a, b) \\cdot \\text{EKOK}(a, b)",
+    "ne_zaman_kullanilir": "İki sayının çarpımı biliniyorsa ve bu sayılardan birinin EBOB'u veya EKOK'u verilip diğeri istendiğinde kullanılır.",
+    "nasil_bulunur": "Verilen iki sayının çarpımını, bildiğiniz ortak bölenine veya ortak katına bölerek bilinmeyen değere ulaşırsınız.",
+    "ornek": "12 ve 18 sayılarının EBOB'u 6'dır. EKOK'unu bulmak için: (12 * 18) / 6 = 36.",
+    "ipucu": "Bu kural sadece iki sayı için geçerlidir; üç veya daha fazla sayıya genişletilemez.",
+    "id": "3d81de5b4571fb6a411e",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Birinci pozitif tam sayı",
+      "b: İkinci pozitif tam sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çarpanlar ve Katlar",
+    "ad": "EBOB-EKOK Çarpım Kuralı",
+    "ifade": "EBOB(a, b) \\cdot EKOK(a, b) = a \\cdot b",
+    "ne_zaman_kullanilir": "İki sayının EBOB veya EKOK değerlerinden biri biliniyorsa, diğerini bulmak için veya iki sayının çarpımının EBOB ve EKOK çarpımına eşit olduğunu doğrulamak için kullanılır.",
+    "nasil_bulunur": "1. İki sayının EBOB ve EKOK değerlerini belirleyin. 2. Bu iki değeri çarpın. 3. Sonucun, orijinal iki sayının çarpımına eşit olup olmadığını kontrol edin veya bilinmeyen bir değeri (örneğin EKOK'u) bulmak için denklemi düzenleyin: EKOK(a,b) = (a*b) / EBOB(a,b).",
+    "ornek": "a=12, b=18 olsun. EBOB(12,18)=6, EKOK(12,18)=36'dır. Kurala göre: 6 * 36 = 216 ve 12 * 18 = 216. Eşitlik sağlanır.",
+    "ipucu": "Bu kural sadece iki sayı için geçerlidir. Üç veya daha fazla sayı için doğrudan uygulanamaz. Sayılar aralarında asal ise EBOB 1'dir ve EKOK doğrudan sayıların çarpımına eşittir.",
+    "id": "668132e16a097cd71fbd",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Birinci doğal sayı",
+      "b: İkinci doğal sayı",
+      "EBOB(a, b): a ve b sayılarının En Büyük Ortak Böleni",
+      "EKOK(a, b): a ve b sayılarının En Küçük Ortak Katı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çarpanlar ve Katlar",
+    "ad": "Asal Çarpanlara Ayırma ile EBOB-EKOK Hesaplama Yöntemi",
+    "ifade": "\\text{EBOB}(a,b) = \\prod p_i^{\\min(e_{a,i}, e_{b,i})}, \\quad \\text{EKOK}(a,b) = \\prod p_i^{\\max(e_{a,i}, e_{b,i})}",
+    "ne_zaman_kullanilir": "İki veya daha fazla sayının En Büyük Ortak Böleni (EBOB) ve En Küçük Ortak Katı (EKOK) bulunurken, özellikle sayılar büyük olduğunda veya çarpanlara ayırma yöntemi kullanılması gerektiğinde.",
+    "nasil_bulunur": "1. Sayıları asal çarpanlarına ayırın. 2. EBOB için: Ortak olan tüm asal çarpanların en küçük üslü hallerini çarpın. 3. EKOK için: Tüm asal çarpanların (ortak olsun veya olmasın) en büyük üslü hallerini çarpın.",
+    "ornek": "a=12 (2^2 * 3^1), b=18 (2^1 * 3^2). EBOB: 2^min(2,1) * 3^min(1,2) = 2^1 * 3^1 = 6. EKOK: 2^max(2,1) * 3^max(1,2) = 2^2 * 3^2 = 36.",
+    "ipucu": "EBOB için 'Küçükleri Al' (min), EKOK için 'Büyükleri Al' (max) kuralını hatırla. Üssü olmayan asal çarpan için üs 0'dır.",
+    "id": "053a4e68d216dfa4b5e8",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "a, b: Hesaplanacak iki doğal sayı",
+      "p_i: a ve b sayılarının ortak veya farklı asal çarpanları",
+      "e_{a,i}: a sayısının p_i asal çarpanının üssü",
+      "e_{b,i}: b sayısının p_i asal çarpanının üssü"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çarpanlar ve Katlar",
+    "ad": "EBOB-EKOK Çarpımının Asal Çarpanlar Toplamı ile İspatı",
+    "ifade": "EBOB(a,b) \\cdot EKOK(a,b) = a \\cdot b",
+    "ne_zaman_kullanilir": "İki sayının EBOB ve EKOK değerlerinden biri biliniyorsa diğerini bulmak veya iki sayının çarpımının EBOB ve EKOK çarpımına eşit olduğunu doğrulamak için kullanılır.",
+    "nasil_bulunur": "Sayıların asal çarpanlarına ayrılıp ortak ve farklı asal çarpanların üsleri incelenerek, EBOB'un ortak asal çarpanların en küçük üslü hali, EKOK'un ise tüm asal çarpanların en büyük üslü hali olduğu gösterilir. Bu iki değerin çarpımı alındığında, her asal çarpanın toplam üssü, sayıların çarpımındaki üslerle aynı olur.",
+    "ornek": "a=12, b=18 olsun. EBOB(12,18)=6, EKOK(12,18)=36'dır. 6*36=216 ve 12*18=216 olduğundan kural sağlanır.",
+    "ipucu": "EBOB ve EKOK'u ayrı ayrı hesaplamak yerine, biri biliniyorsa diğerini bulmak için bu kuralı kullanmak işlem hatasını azaltır.",
+    "id": "cf91d5be50f1175291c1",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Birinci pozitif tam sayı",
+      "b: İkinci pozitif tam sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çarpanlar ve Katlar",
+    "ad": "Aralarında Asal Sayıların Ortak Kat Kontrolü",
+    "ifade": "\\text{EKOK}(a, b) = a \\cdot b \\iff \\text{EBOB}(a, b) = 1",
+    "ne_zaman_kullanilir": "İki sayının aralarında asal olup olmadığını kontrol etmek veya aralarında asal oldukları bilinen iki sayının en küçük ortak katını hızlıca bulmak için kullanılır.",
+    "nasil_bulunur": "Sayıların ortak bölenlerine bakılır; eğer tek ortak bölen 1 ise, bu sayılar aralarında asaldır ve EKOK'ları doğrudan çarpımlarına eşittir.",
+    "ornek": "8 ve 9 sayılarını ele alalım. Ortak bölenleri sadece 1'dir. Bu yüzden EKOK(8, 9) = 8 * 9 = 72 olur.",
+    "ipucu": "Sayılar ardışık olduğunda her zaman aralarında asaldırlar, dolayısıyla direkt çarpabilirsin.",
+    "id": "ead8c435e637be018b39",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Birinci pozitif tam sayı",
+      "b: İkinci pozitif tam sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çarpanlar ve Katlar",
+    "ad": "EBOB-EKOK Çarpımının Asal Çarpanlar Toplamı ile İspatı",
+    "ifade": "\\text{EBOB}(a,b) \\cdot \\text{EKOK}(a,b) = a \\cdot b",
+    "ne_zaman_kullanilir": "İki sayının EBOB ve EKOK değerlerinden biri biliniyorsa diğerini hızlıca bulmak veya iki sayının çarpımının EBOB ve EKOK çarpımına eşit olduğunu doğrulamak için kullanılır.",
+    "nasil_bulunur": "Sayıların asal çarpanlarına ayrılmış halleri üzerinden, ortak asal çarpanların en küçük üsleri EBOB'u, tüm asal çarpanların en büyük üsleri EKOK'u verir. Bu iki değerin çarpımı, sayıların kendilerinin çarpımına eşittir.",
+    "ornek": "a=12, b=18 için EBOB(12,18)=6, EKOK(12,18)=36'dır. 6*36=216 ve 12*18=216 olduğundan kural sağlanır.",
+    "ipucu": "Bu kural sadece iki sayı için geçerlidir. Üç veya daha fazla sayı için EBOB ve EKOK çarpımı, sayıların çarpımına eşit değildir.",
+    "id": "c38a3872ca281159243b",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Birinci pozitif tam sayı",
+      "b: İkinci pozitif tam sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Mantık ve Kümeler",
+    "ad": "Kümeler Arası Ayrık Toplam Kuralı",
+    "ifade": "n(A \\cup B) = n(A) + n(B) - n(A \\cap B)",
+    "ne_zaman_kullanilir": "İki kümenin birleşimindeki toplam eleman sayısını bulmak istediğinizde, ancak her iki kümenin ortak elemanlarını (kesişim) iki kez saymamak için düzeltme yapmanız gerektiğinde kullanılır.",
+    "nasil_bulunur": "A kümesinin eleman sayısı ile B kümesinin eleman sayısını toplayın. Bu toplamda, her iki kümede de bulunan ortak elemanlar iki kez sayılmış olur. Bu yüzden, kesişim kümesinin eleman sayısını toplamdan çıkarın.",
+    "ornek": "Bir sınıfta 20 öğrenci Matematik, 15 öğrenci Fizik dersini seviyor. Her iki dersi de seven 5 öğrenci varsa, en az birini seven kaç öğrenci vardır? n(A \\cup B) = 20 + 15 - 5 = 30.",
+    "ipucu": "Venn şeması çizerek düşünün: İki daireyi üst üste getirin. Ortadaki kesişim bölgesi her iki dairede de olduğu için, sadece A ve B'yi toplarsanız ortayı iki kez saymış olursunuz. Bir kez çıkarmak, ortayı tek seferlik saymanızı sağlar.",
+    "id": "a7607d499c0a9871662e",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "n(A \\cup B): A ve B kümelerinin birleşiminin eleman sayısı",
+      "n(A): A kümesinin eleman sayısı",
+      "n(B): B kümesinin eleman sayısı",
+      "n(A \\cap B): A ve B kümelerinin kesişiminin eleman sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Mantık ve Kümeler",
+    "ad": "Küme Birleşimleri Sayısal Dengesi",
+    "ifade": "s(A \\cup B) = s(A) + s(B) - s(A \\cap B)",
+    "ne_zaman_kullanilir": "İki kümenin toplam eleman sayısı bilinirken ortak olanların çıkarılması gerektiğinde veya birleşim kümesinin eleman sayısını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Her iki kümedeki tüm elemanlar toplanır ve mükerrer sayım yapılan kesişim bölgesi bir kez çıkarılır.",
+    "ornek": "A kümesi 10, B kümesi 8 elemanlıdır. Ortak eleman sayısı 3 ise birleşim kaç olur? 10+8-3=15",
+    "ipucu": "Venn şeması çizerek orta kısmı sadece bir kez saydığınızdan emin olun.",
+    "id": "ed19de9e27aa0a4d8ae0",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "s(A \\cup B): A ve B kümelerinin birleşiminin eleman sayısı",
+      "s(A): A kümesinin eleman sayısı",
+      "s(B): B kümesinin eleman sayısı",
+      "s(A \\cap B): A ve B kümelerinin kesişiminin eleman sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Mantık ve Kümeler",
+    "ad": "Önerme-Küme Karşılık Dönüşümü İlkesi",
+    "ifade": "\\text{p} \\lor \\text{q} \\iff A \\cup B, \\quad \\text{p} \\land \\text{q} \\iff A \\cap B, \\quad \\neg\\text{p} \\iff A^c",
+    "ne_zaman_kullanilir": "Mantıksal bağlaçların küme işlemleriyle olan izomorfizmini kullanarak karmaşık mantık sorularını Venn şemasına dökmek veya küme problemlerini önermelerle basitleştirmek için kullanılır.",
+    "nasil_bulunur": "Veya ($\\lor$) operatörü kapsayıcı olduğu için birleşime, Ve ($\\land$) operatörü kısıtlayıcı olduğu için kesişime, değil ($\\neg$) ise evrensel kümenin dışındakilere karşılık gelir.",
+    "ornek": "p $\\lor$ q önermesinin doğruluk kümesi, p'nin doğruluk kümesi A ile q'nun doğruluk kümesi B'nin birleşimidir.",
+    "ipucu": "'Veya'yı genişleme (birleşim), 'Ve'yi daraltma (kesişim) olarak kodla.",
+    "id": "6a42dfe2344b65bb2ecf",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "p, q: Önermeler",
+      "A, B: Kümeler",
+      "\\cup: Birleşim",
+      "\\cap: Kesişim",
+      "\\neg: Değilleme",
+      "A^c: Tümleyen"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Fonksiyonun Tanım Kümesindeki Sıfır Noktası Kontrolü",
+    "ifade": "f(x) \\text{ tanımlı ise } x \\in D_f \\text{ ve } f(x) \\in \\mathbb{R}",
+    "ne_zaman_kullanilir": "Bir fonksiyonun belirli bir noktada tanımlı olup olmadığını kontrol etmek veya tanım kümesinin sınırlarını belirlemek için kullanılır.",
+    "nasil_bulunur": "Fonksiyonun cebirsel ifadesindeki payda sıfır olmamalı, karekök içi negatif olmamalı ve logaritma tabanı/argümanı kurallara uygun olmalıdır. Bu kısıtlamaları sağlayan x değerleri tanım kümesindedir.",
+    "ornek": "f(x) = \\frac{1}{x-2} fonksiyonu için x=2'de tanımlı değildir çünkü payda sıfır olur.",
+    "ipucu": "Tanım kümesini bulurken 'yasaklı' değerleri (payda=0, kök<0, log<=0) bulup, tüm reel sayılardan çıkarın.",
+    "id": "bd40edeb8dc59ca7bdb7",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "f",
+      "x",
+      "D_f"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Bileşke Fonksiyonların Değişme Özelliği Yokluğu Kriteri",
+    "ifade": "(f \\circ g)(x) \\neq (g \\circ f)(x)",
+    "ne_zaman_kullanilir": "İki farklı fonksiyonun bileşkesinin sırasının sonucu değiştirip değiştirmediğini kontrol ederken kullanılır.",
+    "nasil_bulunur": "Önce $f(g(x))$ hesaplanır, ardından $g(f(x))$ hesaplanır ve sonuçlar karşılaştırılır.",
+    "ornek": "f(x)=2x, g(x)=x+1 ise; (f o g)(x)=2(x+1)=2x+2 iken (g o f)(x)=2x+1 olur.",
+    "ipucu": "Bileşke işleminde 'sağdan sola' değil, 'içeriden dışarıya' doğru işlem yapılır; sıra değişirse sonuç genellikle değişir.",
+    "id": "11e79fd00b826777faba",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "f: x'ten y'ye tanımlı fonksiyon",
+      "g: y'den z'ye tanımlı fonksiyon",
+      "x: bağımsız değişken"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Tek Fonksiyonluk (Injectivity) İçin Türev İşaret Değişimi Kriteri",
+    "ifade": "f'(x) \\ge 0 \\text{ veya } f'(x) \\le 0 \\quad \\forall x \\in D_f \\implies f \\text{ tek fonksiyondur}",
+    "ne_zaman_kullanilir": "Bir fonksiyonun birebir (injective) olup olmadığını, yani farklı girdilerin farklı çıktılar üretip üretmediğini kontrol etmek için kullanılır. Özellikle polinom, üstel veya logaritmik gibi türevlenebilir fonksiyonlarda pratik bir yöntemdir.",
+    "nasil_bulunur": "1. Fonksiyonun türevi f'(x) hesaplanır. 2. Türevin tanım kümesindeki işareti incelenir. 3. Eğer türev her yerde negatif veya sıfır ise (veya her yerde pozitif veya sıfır ise) ve türevin sıfır olduğu noktalar izole ise, fonksiyon monoton artan veya azalandır ve dolayısıyla tek fonksiyondur.",
+    "ornek": "f(x) = x^3 fonksiyonu için f'(x) = 3x^2'dir. 3x^2 her x için >= 0'dır ve sadece x=0'da sıfırdır. İşaret değişmediği için f(x)=x^3 tek fonksiyondur. Ancak f(x)=x^2 için f'(x)=2x'dir; x<0'da negatif, x>0'da pozitiftir. İşaret değiştiği için tek fonksiyon değildir (f(-1)=f(1)=1).",
+    "ipucu": "Türevin işareti değişmiyorsa (hep + veya hep -), fonksiyon 'geri dönüş' yapmaz, bu da tek fonksiyonluk için güçlü bir kanıttır. Türevin sıfır olduğu noktalar (örneğin x^3'te x=0) tek fonksiyonluğu bozmaz, ancak türevin işaret değiştirmesi (maksimum/minimum noktaları) tek fonksiyonluğu bozar.",
+    "id": "75bba01084d23f9d7676",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "f: Fonksiyon",
+      "f': f'nin türevi",
+      "D_f: Fonksiyonun tanım kümesi",
+      "x: Tanım kümesindeki bir eleman"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Fonksiyon Grafiğinin Simetri Eksenini Bulma Kuralı",
+    "ifade": "f(a+x) = f(a-x) \\iff x=a \\text{ doğrusu simetri eksenidir}",
+    "ne_zaman_kullanilir": "Bir fonksiyonun grafiğinin dikey bir doğruya göre simetrik olup olmadığını kontrol etmek veya simetri ekseninin denklemini bulmak için kullanılır.",
+    "nasil_bulunur": "Fonksiyonun tanım kümesindeki herhangi bir x değeri için, a noktasından eşit uzaklıktaki (a+x) ve (a-x) noktalarındaki fonksiyon değerlerinin birbirine eşit olup olmadığı kontrol edilir. Eşitlik sağlanıyorsa, x=a doğrusu simetri eksenidir.",
+    "ornek": "f(x) = (x-2)^2 fonksiyonu için a=2 seçelim. f(2+x) = ((2+x)-2)^2 = x^2 ve f(2-x) = ((2-x)-2)^2 = (-x)^2 = x^2. Eşitlik sağlandığı için x=2 doğrusu simetri eksenidir.",
+    "ipucu": "Parabolik fonksiyonlarda (ikinci dereceden) tepe noktasının x koordinatı simetri eksenidir. Bu kural, daha karmaşık fonksiyonlarda (örneğin mutlak değer veya rasyonel fonksiyonlar) simetriyi doğrulamak için genelleştirilmiş bir yöntemdir.",
+    "id": "a43fc3f0f3b76a125dfe",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "f",
+      "x",
+      "a"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Ters Fonksiyon Grafik Yansıma İlkesi",
+    "ifade": "f(x) \\leftrightarrow f^{-1}(x) \\implies y = x",
+    "ne_zaman_kullanilir": "Bir fonksiyonun tersinin grafiğini çizmek veya grafik üzerinden ters değerlerini okumak istendiğinde kullanılır.",
+    "nasil_bulunur": "Orijinal fonksiyon üzerindeki her $(a, b)$ noktası, $y=x$ doğrusuna göre simetrik olan $(b, a)$ noktasına dönüştürülerek bulunur.",
+    "ornek": "f(x) fonksiyonu (2, 5) noktasından geçiyorsa, f^{-1}(x) fonksiyonu mutlaka (5, 2) noktasından geçer.",
+    "ipucu": "Grafik üzerinde x ve y eksenlerinin yer değiştirdiğini hayal et; nokta koordinatlarını takasla.",
+    "id": "be563ab384e5e09d1f67",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "f(x): Orijinal fonksiyon",
+      "f^{-1}(x): Ters fonksiyon",
+      "y=x: Birinci açıortay doğrusu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Fonksiyonun Sabit Olma Koşulu (Türev Sıfır Kuralı)",
+    "ifade": "f'(x) = 0 \\quad \\forall x \\in I \\implies f(x) = c",
+    "ne_zaman_kullanilir": "Bir fonksiyonun belirli bir aralıkta sabit olup olmadığını kontrol etmek veya türevi sıfır olan bir fonksiyonun genel formunu bulmak için kullanılır.",
+    "nasil_bulunur": "Fonksiyonun türevini alıp, bu türevin ilgili aralıktaki her nokta için sıfıra eşit olup olmadığını kontrol edilir. Eğer türev her yerde sıfırsa, fonksiyon o aralıkta sabittir.",
+    "ornek": "f(x) = 5x - 5x + 3 fonksiyonu için f'(x) = 5 - 5 = 0'dır. Bu nedenle f(x) her x için 3'e eşittir (sabit fonksiyondur).",
+    "ipucu": "Türev, değişim hızını gösterir. Değişim hızı her yerde sıfır ise, değer hiç değişmez; yani sabittir.",
+    "id": "a98bf30b1dec00be5c13",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "f(x): Fonksiyon",
+      "f'(x): Fonksiyonun türevi",
+      "I: Tanım kümesindeki açık aralık",
+      "c: Sabit sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Doğrusal Fonksiyonlarda Eğim ve Kesim Noktası İlişkisi",
+    "ifade": "f(x) = mx + n \\implies m = \\frac{f(x_2) - f(x_1)}{x_2 - x_1}",
+    "ne_zaman_kullanilir": "Bir fonksiyonun doğrusal olduğu bilindiğinde ve iki nokta verildiğinde eğimin hesaplanması veya fonksiyon denklemine ulaşılması istendiğinde kullanılır.",
+    "nasil_bulunur": "İki farklı noktanın ordinat farkının, apsis farkına bölünmesiyle bulunur.",
+    "ornek": "f(1)=5 ve f(3)=11 ise; m = (11-5)/(3-1) = 6/2 = 3 olur.",
+    "ipucu": "Eğim pozitifse grafik sağa yatık yükselir, negatifse sağa yatık alçalır.",
+    "id": "acf317238699dc58c857",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "m: Eğimi temsil eder",
+      "n: y eksenini kestiği noktayı temsil eder",
+      "x1, x2: Farklı iki girdi değeri",
+      "f(x1), f(x2): Bu girdilere karşılık gelen çıktı değerleri"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Fonksiyonun Görüntü Kümesini Bulma (Ters Fonksiyon Yöntemi)",
+    "ifade": "y = f(x) \\implies x = f^{-1}(y) \\implies \\text{Görüntü Kümesi} = \\{ y \\in \\mathbb{R} \\mid f^{-1}(y) \\text{ tanımlıdır} \\}",
+    "ne_zaman_kullanilir": "Bir fonksiyonun görüntü kümesini (range) doğrudan grafikten okumak zor olduğunda veya cebirsel olarak bulmak istendiğinde kullanılır. Özellikle rasyonel, köklü veya kareli fonksiyonlarda etkilidir.",
+    "nasil_bulunur": "1. Fonksiyon denklemini y = f(x) olarak yazın. 2. x'i y cinsinden çekerek x = g(y) ifadesini elde edin (yani ters fonksiyonu bulun). 3. Elde edilen x = g(y) ifadesinin tanımlı olduğu y değerlerini bulun. Bu y değerleri kümesi, orijinal fonksiyonun görüntü kümesidir.",
+    "ornek": "f(x) = \\frac{2x+1}{x-3} fonksiyonunun görüntü kümesini bulalım. y = \\frac{2x+1}{x-3} \\implies y(x-3) = 2x+1 \\implies xy - 3y = 2x + 1 \\implies xy - 2x = 3y + 1 \\implies x(y-2) = 3y+1 \\implies x = \\frac{3y+1}{y-2}. x'in tanımlı olması için payda sıfır olmamalıdır: y - 2 \\neq 0 \\implies y \\neq 2. Görüntü kümesi \\mathbb{R} \\setminus \\{2\\} olur.",
+    "ipucu": "Ters fonksiyonu bulurken paydada sıfır olmaması veya kök içinde negatif olmaması gibi kısıtlamaları kontrol etmeyi unutmayın. Bu kısıtlamalar doğrudan görüntü kümesini belirler.",
+    "id": "bb08b611ee44b50a414f",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "y",
+      "x",
+      "f^{-1}",
+      "\\mathbb{R}"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Rasyonel Fonksiyonlarda Düşey Asimptot Belirleme Kuralı",
+    "ifade": "f(x) = \\frac{P(x)}{Q(x)} \\implies Q(a)=0 \\text{ ve } P(a) \\neq 0 \\text{ ise } x=a \\text{ düşey asimptottur.}",
+    "ne_zaman_kullanilir": "Bir rasyonel fonksiyonun grafiğinde hangi dikey doğrulara yaklaştığını ancak asla dokunmadığını belirlemek için kullanılır.",
+    "nasil_bulunur": "Paydanın kökleri bulunur; bu köklerden payı da sıfır yapmayanlar düşey asimptot olarak belirlenir.",
+    "ornek": "f(x) = 1/(x-3) fonksiyonunda x=3 paydayı sıfır yapar, pay ise 1'dir. Dolayısıyla x=3 düşey asimptottur.",
+    "ipucu": "Eğer hem pay hem payda aynı noktada sıfır oluyorsa orada asimptot değil, 'boşluk' (hole) vardır.",
+    "id": "a582995d1956f5db8e0c",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "P(x): Pay kısmındaki polinom",
+      "Q(x): Payda kısmındaki polinom",
+      "a: Paydayı sıfır yapan değer"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Mutlak Değerli Fonksiyonlarda Köşe Noktası ve Simetri Kuralı",
+    "ifade": "f(x) = a|x-h| + k \\implies \\text{Köşe: } (h, k), \\text{ Simetri Ekseni: } x = h",
+    "ne_zaman_kullanilir": "Mutlak değer içeren doğrusal fonksiyonların (V grafiği) en küçük/en büyük değerini, simetri eksenini veya grafik üzerindeki kritik noktayı hızlıca belirlemek için kullanılır.",
+    "nasil_bulunur": "Fonksiyon $f(x) = a|x-h| + k$ formuna getirilir. Mutlak değerin içindeki ifadeyi sıfır yapan $x$ değeri ($x=h$), köşenin x koordinatıdır. Bu $x$ değeri fonksiyonda yerine konulduğunda elde edilen $y$ değeri ($y=k$), köşenin y koordinatıdır. Grafik, $x=h$ doğrusuna göre simetriktir.",
+    "ornek": "$f(x) = 2|x-3| - 5$ fonksiyonu için köşe noktası $(3, -5)$'tir. Simetri ekseni $x=3$ doğrusudur. $x=3$ için $f(3) = 2|0| - 5 = -5$.",
+    "ipucu": "Mutlak değer ifadesi her zaman negatif olamaz; bu nedenle $|x-h|$ ifadesi $x=h$ noktasında minimum (0) değerini alır. Bu nokta, V şeklinin tepe noktasıdır. $a$ katsayısı negatifse tepe noktası maksimum değerdir.",
+    "id": "777147dfd86a85941436",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Eğim katsayısı (a > 0 ise yukarı, a < 0 ise aşağı bakan V şekli)",
+      "h: Köşe noktasının x koordinatı (yatay öteleme)",
+      "k: Köşe noktasının y koordinatı (dikey öteleme)",
+      "x: Bağımsız değişken"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Problem Çözme Stratejileri",
+    "ad": "Tersine Mühendislik Denklem Kurulumu",
+    "ifade": "X_{başlangıç} = X_{sonuç} \\pm \\Delta X_{değişim}",
+    "ne_zaman_kullanilir": "Problemin sonunda bir sonuç verilip, başlangıçtaki değer sorulduğunda ve işlemler ardışık olarak gerçekleştiğinde kullanılır.",
+    "nasil_bulunur": "Sonuçtan başlanarak yapılan tüm işlemler tersine çevrilir (toplama yerine çıkarma, çarpma yerine bölme yapılır).",
+    "ornek": "Bir sayı 3 ile çarpılıp 5 eklendiğinde sonuç 20 oluyorsa, başlangıç sayısı kaçtır? (20 - 5) / 3 = 5",
+    "ipucu": "Ok yönünü tersten takip et; her adımda işlemin zıttını uygula.",
+    "id": "c584c758448cd9b70162",
+    "subject": "COG",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "X_{başlangıç}: Aranan ilk durum değeri",
+      "X_{sonuç}: Verilen son durum değeri",
+      "\\Delta X_{değişim}: İşlemler sırasında gerçekleşen toplam değişim miktarı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Limit ve Süreklilik",
+    "ad": "Süreklilik Kontrol Zinciri",
+    "ifade": "\\lim_{x \\to a} f(x) = f(a)",
+    "ne_zaman_kullanilir": "Bir fonksiyonun belirli bir noktada sürekli olup olmadığını belirlemek için kullanılır.",
+    "nasil_bulunur": "Önce sağdan ve soldan limitlerin eşitliği kontrol edilir, ardından çıkan sonuç ile fonksiyonun o noktadaki görüntü değerinin aynı olup olmadığına bakılır.",
+    "ornek": "f(x) = x+1 fonksiyonunun x=2 noktasındaki sürekliliği: lim(x->2)(x+1)=3 ve f(2)=3. Eşit oldukları için süreklidir.",
+    "ipucu": "Üçlü onay mekanizmasıdır: Sol limit = Sağ limit = Görüntü değeri.",
+    "id": "abb64b6bc45c8f92bd1a",
+    "subject": "COG",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "f(x): Fonksiyon",
+      "a: İncelenen nokta",
+      "lim: Limit değeri"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Limit ve Süreklilik",
+    "ad": "Logaritmik Eşdeğerlik Kuralı",
+    "ifade": "\\lim_{x \\to 0} \\frac{\\ln(1+ax)}{bx} = \\frac{a}{b}",
+    "ne_zaman_kullanilir": "x'in 0'a yaklaştığı limitlerde, payda ln(1+u) formunda bir ifade ve payda x'in lineer bir katı olduğunda belirsizlik (0/0) gidermek için kullanılır.",
+    "nasil_bulunur": "Taylor serisi açılımı ln(1+u) ≈ u (u→0 için) veya L'Hopital kuralı uygulanarak türevler alındığında elde edilir.",
+    "ornek": "\\lim_{x \\to 0} \\frac{\\ln(1+5x)}{2x} = \\frac{5}{2}",
+    "ipucu": "ln(1+u) ifadesindeki u'nun katsayısı ile paydadaki x'in katsayısını doğrudan oranlayarak sonucu bulabilirsiniz. ln(1+u) ~ u eşdeğerliğini hatırlayın.",
+    "id": "640c6ab90d49776c63e1",
+    "subject": "COG",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "x: Sıfıra yaklaşan değişken",
+      "a: Logaritma içindeki lineer katsayı",
+      "b: Paydadaki lineer katsayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  }
+]

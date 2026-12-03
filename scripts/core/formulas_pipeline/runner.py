@@ -3,7 +3,9 @@ import json
 import logging
 from difflib import SequenceMatcher
 
-from .evren import MODELS, request
+from requests.exceptions import RequestException
+
+from .evren import MODELS, rate_limited, request
 from .storage import ROOT, read, write
 from .validation import normalized, validate
 
@@ -15,6 +17,16 @@ PILOT = {
     'TDE': 'sert ünsüzler, ünlü ve ünsüz uyumları',
     'TAR': 'tarih sıralamaları ve ezber teknikleri',
 }
+
+
+def request_model(client, model, prompt, exclude=None):
+    try:
+        return request(client, model, prompt), model
+    except (RuntimeError, TimeoutError, RequestException) as exc:
+        fallback = MODELS[2]
+        if not rate_limited(exc) or fallback in (model, exclude):
+            raise
+        return request(client, fallback, prompt), fallback
 
 
 def near_duplicate(item, existing):
@@ -33,6 +45,48 @@ def save(path, value, dry):
         write(path, value)
 
 
+def normalize_curriculum(response):
+    if isinstance(response, dict):
+        for key in ('topics', 'konular', 'mufredat', 'müfredat'):
+            if key in response:
+                result = normalize_curriculum(response[key])
+                if result:
+                    return result
+        return None
+    if not isinstance(response, list) or not response:
+        return None
+    result = []
+    for topic in response:
+        if not isinstance(topic, dict):
+            return None
+        level, grade, name = (topic.get(key) for key in ('seviye', 'sinif', 'konu'))
+        if (not isinstance(level, str) or level.strip() not in ('ilkokul', 'ortaokul', 'lise', 'yks')
+                or not isinstance(grade, (str, int)) or isinstance(grade, bool)
+                or not str(grade).strip() or not isinstance(name, str) or not name.strip()):
+            return None
+        result.append({**topic, 'seviye': level.strip(), 'sinif': str(grade).strip(), 'konu': name.strip()})
+    return result
+
+
+def generate_curriculum(client, subject, scope):
+    prompt = (f'{subject} için {scope} kapsamındaki müfredatı sınıf ve konu düzeyinde listele. '
+              'Yalnız JSON dizisi döndür: [{"seviye":"lise","sinif":"9", "konu":"..."}]. '
+              'seviye sadece ilkokul, ortaokul, lise veya yks olsun; aynı konu bir kez geçsin.')
+    for model in MODELS[:3]:
+        try:
+            curriculum = normalize_curriculum(request(client, model, prompt))
+        except json.JSONDecodeError:
+            curriculum = None
+        except (RuntimeError, TimeoutError, RequestException) as exc:
+            if not rate_limited(exc):
+                raise
+            curriculum = None
+        if curriculum:
+            return curriculum
+        logger.warning('Müfredat haritası %s modeliyle üretilemedi; sonraki deneme değerlendiriliyor.', model)
+    raise ValueError('Müfredat haritası üç denemede boş veya geçersiz geldi.')
+
+
 def run_subject(client, subject, limit, pilot, dry):
     catalog_path = ROOT / f'{subject}_formulas.json'
     map_path = ROOT / '_curriculum_map' / f'{subject}.json'
@@ -46,16 +100,7 @@ def run_subject(client, subject, limit, pilot, dry):
     catalog = read(catalog_path, [])
     curriculum = read(map_path, None)
     if curriculum is None:
-        curriculum = request(client, MODELS[0],
-            f'{subject} için {scope} kapsamındaki müfredatı sınıf ve konu düzeyinde listele. '
-            'Yalnız JSON dizisi döndür: [{"seviye":"lise","sinif":"9", "konu":"..."}]. '
-            'seviye sadece ilkokul, ortaokul, lise veya yks olsun; aynı konu bir kez geçsin.')
-        if not isinstance(curriculum, list) or not curriculum:
-            raise ValueError('Müfredat haritası boş veya geçersiz.')
-        if any(not isinstance(t, dict) or t.get('seviye') not in ('ilkokul', 'ortaokul', 'lise', 'yks')
-               or not isinstance(t.get('konu'), str) or not t['konu'].strip()
-               or not isinstance(t.get('sinif'), str) or not t['sinif'].strip() for t in curriculum):
-            raise ValueError('Müfredat haritası alanları geçersiz.')
+        curriculum = generate_curriculum(client, subject, scope)
         save(map_path, curriculum, dry)
     incomplete = state.setdefault('incomplete_topics', {})
     added = 0
@@ -79,7 +124,13 @@ def run_subject(client, subject, limit, pilot, dry):
                       'sayisal_kontroller alanında [{"sol":"2*3", "sag":"6"}] gibi '
                       'formüle bağlı gerçek aritmetik örnekler ver. Marka veya oyun adı kullanma. '
                       'Bu konuda zaten üretilmiş adlar (bunları tekrarlama): ' + json.dumps(names, ensure_ascii=False))
-            response = request(client, producer, prompt)
+            try:
+                response, producer = request_model(client, producer, prompt)
+            except json.JSONDecodeError:
+                incomplete[key] = 'Aday yanıtı beş denemede de ayrıştırılamadı.'
+                logger.warning('%s: aday reddedildi: %s', key, incomplete[key])
+                save(state_path, state, dry)
+                break
             if not isinstance(response, dict) or 'kayit' not in response:
                 raise ValueError('Aday yanıtında kayit alanı gerekli.')
             raw = response['kayit']
@@ -94,12 +145,18 @@ def run_subject(client, subject, limit, pilot, dry):
             if item and near_duplicate(item, catalog):
                 reason = 'mevcut kayıtla ad ve ifade bakımından tekrar'
             elif item:
-                verdict = request(client, MODELS[1 - index % 2],
-                    'Bu kaydı bağımsız ve titizlikle denetle: bilimsel doğruluk, örnek, '
-                    'seviye, LaTeX ve ezber tekniğinin güvenilirliği. Sayısal örneklerin '
-                    'formülle gerçekten ilişkili olduğunu da kontrol et. Yalnız JSON döndür: '
-                    '{"dogru":true veya false,"gerekce":"..."}. Kayıt: '
-                    + json.dumps(raw, ensure_ascii=False))
+                try:
+                    verdict, _ = request_model(client, MODELS[1 - index % 2],
+                        'Bu kaydı bağımsız ve titizlikle denetle: bilimsel doğruluk, örnek, '
+                        'seviye, LaTeX ve ezber tekniğinin güvenilirliği. Sayısal örneklerin '
+                        'formülle gerçekten ilişkili olduğunu da kontrol et. Yalnız JSON döndür: '
+                        '{"dogru":true veya false,"gerekce":"..."}. Kayıt: '
+                        + json.dumps(raw, ensure_ascii=False), exclude=producer)
+                except json.JSONDecodeError:
+                    incomplete[key] = 'Doğrulayıcı yanıtı beş denemede de ayrıştırılamadı.'
+                    logger.warning('%s: aday reddedildi: %s', key, incomplete[key])
+                    save(state_path, state, dry)
+                    break
                 reason = ('bağımsız doğrulayıcı: ' + str(verdict.get('gerekce', 'gerekçe yok'))
                           if isinstance(verdict, dict) else 'bağımsız doğrulayıcı yanıtı geçersiz')
                 if isinstance(verdict, dict) and verdict.get('dogru') is True and isinstance(verdict.get('gerekce'), str) and verdict['gerekce'].strip():

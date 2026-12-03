@@ -1,0 +1,130 @@
+[
+  {
+    "id": "gen_80179_1",
+    "parent_question_id": 80179,
+    "subject": "AOO_MAT",
+    "tema": "duz",
+    "soru": "[5, -7, 10, 2, 6, 8] tam sayılarından kaç tanesi 2 değerinden küçüktür?",
+    "secenekler": {
+      "A": "5",
+      "B": "4",
+      "C": "2",
+      "D": "1"
+    },
+    "dogru_cevap": "D",
+    "varyant_tohumu": 20261129,
+    "source": "evren:80179"
+  },
+  {
+    "id": "gen_80348_1",
+    "parent_question_id": 80348,
+    "subject": "AOO_MAT",
+    "tema": "duz",
+    "soru": "Bir bahçedeki erik ağaçlarının sayısı, kayısı ağaçlarının sayısının 3 katından 40 fazladır. Bu bahçede 139 tane erik ağacı olduğuna göre, kaç tane kayısı ağacı vardır?",
+    "secenekler": {
+      "A": "33",
+      "B": "297",
+      "C": "24",
+      "D": "59"
+    },
+    "dogru_cevap": "A",
+    "varyant_tohumu": 20261129,
+    "source": "evren:80348"
+  },
+  {
+    "id": "gen_80441_1",
+    "parent_question_id": 80441,
+    "subject": "AOO_MAT",
+    "tema": "duz",
+    "soru": "Bir otobüste 60 yolcu vardır. Bu otobüsten 12 erkek yolcu indiğinde erkek ve kadın yolcu sayıları eşit oluyor. Buna göre, bu otobüsteki kadın yolcu sayısı kaçtır?",
+    "secenekler": {
+      "A": "36",
+      "B": "48",
+      "C": "24",
+      "D": "30"
+    },
+    "dogru_cevap": "C",
+    "varyant_tohumu": 20261129,
+    "source": "evren:80441"
+  },
+  {
+    "id": "gen_80709_1",
+    "parent_question_id": 80709,
+    "subject": "AOO_MAT",
+    "tema": "duz",
+    "soru": "5/15 : 7/10 işleminin sonucu kaçtır?",
+    "secenekler": {
+      "A": "10/21",
+      "B": "30/7",
+      "C": "7/30",
+      "D": "21/10"
+    },
+    "dogru_cevap": "A",
+    "varyant_tohumu": 20261129,
+    "source": "evren:80709"
+  },
+  {
+    "id": "gen_80810_1",
+    "parent_question_id": 80810,
+    "subject": "AOO_MAT",
+    "tema": "duz",
+    "soru": "3^2 · (16 - 7) işleminin sonucu kaçtır?",
+    "secenekler": {
+      "A": "81",
+      "B": "54",
+      "C": "137",
+      "D": "18"
+    },
+    "dogru_cevap": "A",
+    "varyant_tohumu": 20261129,
+    "source": "evren:80810"
+  },
+  {
+    "id": "gen_80863_1",
+    "parent_question_id": 80863,
+    "subject": "AOO_MAT",
+    "tema": "duz",
+    "soru": "26 soruluk bir sınavda her bir doğru cevap için +5 puan ve her bir yanlış cevap için -1 puan verilmektedir. Bu sınavdaki tüm soruları cevaplayan bir öğrencinin 8 tane yanlış cevabı olduğuna göre, bu öğrencinin sınavdan aldığı toplam puan kaçtır?",
+    "secenekler": {
+      "A": "82",
+      "B": "98",
+      "C": "122",
+      "D": "90"
+    },
+    "dogru_cevap": "A",
+    "varyant_tohumu": 20261129,
+    "source": "evren:80863"
+  },
+  {
+    "id": "gen_80960_1",
+    "parent_question_id": 80960,
+    "subject": "AOO_MAT",
+    "tema": "duz",
+    "soru": "Ayrıt uzunlukları 10 birim, 2 birim ve 2 birim olan bir dikdörtgenler prizmasının içine, boşluk kalmayacak biçimde kaç tane birimküp yerleştirilebilir?",
+    "secenekler": {
+      "A": "14",
+      "B": "40",
+      "C": "50",
+      "D": "22"
+    },
+    "dogru_cevap": "B",
+    "varyant_tohumu": 20261129,
+    "source": "evren:80960"
+  },
+  {
+    "id": "gen_81051_1",
+    "parent_question_id": 81051,
+    "subject": "AOO_MAT",
+    "tema": "duz",
+    "soru": "İlk terimi 2 ve ortak farkı 9 olan aritmetik dizinin 39. terimi kaçtır?",
+    "secenekler": {
+      "A": "344",
+      "B": "87",
+      "C": "362",
+      "D": "353"
+    },
+    "dogru_cevap": "A",
+    "varyant_tohumu": 20261129,
+    "source": "evren:81051"
+  }
+]

@@ -1,10 +1,10 @@
-import { onStateChange, state, type AnswerMarkedPayload } from '../../app/state.ts';
+import { onStateChange, state, findQuestionById, type AnswerMarkedPayload } from '../../app/state.ts';
 import { getCourseEntry } from '../../data/course-catalog.ts';
 import { computeQuestionStarReward, formatStars, getSkyRank, renderSkyIconSvg } from '../../shared/sky-rank.ts';
-import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { recordAnswerForCombo, resetComboState, showComboToast } from './combo-toast.ts';
 import { addStreakPoints, updateStreakUI } from './streak.ts';
-import { initSkyRankPopover } from './sky-rank-popover.ts';
+import { closeSkyRankPopover, initSkyRankPopover } from './sky-rank-popover.ts';
 import { launchStarsToBank } from './star-flight.ts';
 
 let initialized = false;
@@ -18,7 +18,7 @@ function isAnswerMarkedPayload(value: unknown): value is AnswerMarkedPayload {
 }
 
 function resolveQuestionCredit(qid: number): number | undefined {
-  const q = state.allData.find(item => item.id === qid);
+  const q = findQuestionById(qid);
   if (!q) return undefined;
   if (typeof q.kredi === 'number' && Number.isFinite(q.kredi) && q.kredi > 0) return q.kredi;
   return getCourseEntry(q.ders)?.kredi;
@@ -29,8 +29,15 @@ export function initGamification(): void {
   initialized = true;
   initSkyRankPopover();
   const syncStaffClass = () => {
+    const staff = isInstitutionalStaff(state.organization);
     if (typeof document !== 'undefined') {
-      document.body.classList.toggle('is-institutional-staff', canUseInstitutionalFeature(state.organization, 'course_analytics'));
+      document.body.classList.toggle('is-institutional-staff', staff);
+    }
+    if (staff) {
+      resetComboState();
+      closeSkyRankPopover();
+    } else {
+      updateStreakUI();
     }
   };
   syncStaffClass();
@@ -38,12 +45,12 @@ export function initGamification(): void {
   onStateChange('study:changed', () => { resetComboState(); updateStreakUI(); });
 
   onStateChange('answer:marked', (payload) => {
-    if (!isAnswerMarkedPayload(payload) || payload.isReview || canUseInstitutionalFeature(state.organization, 'course_analytics')) return;
+    if (!isAnswerMarkedPayload(payload) || payload.isReview || isInstitutionalStaff(state.organization)) return;
     recordAnswerForCombo(payload.isCorrect);
   }, 10);
 
   onStateChange('answer:marked', (payload) => {
-    if (!isAnswerMarkedPayload(payload) || !payload.isCorrect || payload.isReview || canUseInstitutionalFeature(state.organization, 'course_analytics')) return;
+    if (!isAnswerMarkedPayload(payload) || !payload.isCorrect || payload.isReview || isInstitutionalStaff(state.organization)) return;
     const wasRematch = state.rematchQuestionIds.has(payload.qid);
     const earned = computeQuestionStarReward(resolveQuestionCredit(payload.qid), wasRematch);
     const prevLayer = getSkyRank(state.waterStreak).layer;

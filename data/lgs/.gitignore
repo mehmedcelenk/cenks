@@ -1,0 +1,9 @@
+# Keep MEB source copies and OCR transcripts local; publish only original generated items.
+/source_pdfs/*.pdf
+/ocr_pages/
+/references/
+/logs/
+/candidates.jsonl
+/rejected.jsonl
+/generated/*.last-response.txt
+/generated/.*.lock

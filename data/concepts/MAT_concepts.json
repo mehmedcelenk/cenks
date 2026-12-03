@@ -6701,5 +6701,2354 @@
       "pozitif tam sayı çarpanlarının",
       "pozitif tam sayı çarpan"
     ]
+  },
+  {
+    "id": "mat_496353583f9d96fc",
+    "base_id": "mat_496353583f9d96fc",
+    "term": "EKOK",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki veya daha fazla sayının ortak katlarının en küçüğüdür.\n💡 İpucu: EKOK, ortak katların en küçüğüdür; EBOB ile karıştırma.",
+    "baglam_farki": null,
+    "pattern": "\\bEKOK\\b",
+    "aliases": [
+      "en küçük ortak kat"
+    ]
+  },
+  {
+    "id": "mat_fcddaaa2a8f1065a",
+    "base_id": "mat_fcddaaa2a8f1065a",
+    "term": "asal bölen",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir sayıyı tam bölen asal sayılardır.\n💡 İpucu: Sayıyı asal çarpanlarına ayırıp farklı asal çarpanları say.",
+    "baglam_farki": null,
+    "pattern": "\\basal bölen\\w*\\b",
+    "aliases": [
+      "asal çarpan"
+    ]
+  },
+  {
+    "id": "mat_0fb8ca36276af000",
+    "base_id": "mat_0fb8ca36276af000",
+    "term": "ardışık tam sayılar",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Birbirini takip eden, aralarındaki fark 1 olan tam sayılardır.\n💡 İpucu: Ardışık sayıları n, n+1, n+2... şeklinde yaz.",
+    "baglam_farki": null,
+    "pattern": "\\bardışık tam sayılar\\b",
+    "aliases": [
+      "ardışık sayılar"
+    ]
+  },
+  {
+    "id": "mat_aecf3d89dffe2857",
+    "base_id": "mat_aecf3d89dffe2857",
+    "term": "bölüm",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir bölme işleminde bölenin bölünen içinde kaç kez bulunduğunu gösteren sonuçtur.\n💡 İpucu: Bölünen = bölen × bölüm + kalan bağıntısını kullan.",
+    "baglam_farki": null,
+    "pattern": "\\bbölüm\\b",
+    "aliases": [
+      "bölüm"
+    ]
+  },
+  {
+    "id": "mat_095168c8f4b81cde",
+    "base_id": "mat_095168c8f4b81cde",
+    "term": "kalan",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir bölme işleminde bölümden sonra artan sayıdır; kalan her zaman bölenden küçüktür.\n💡 İpucu: Kalan < bölen kuralını unutma.",
+    "baglam_farki": null,
+    "pattern": "\\bkalan\\b",
+    "aliases": [
+      "kalan"
+    ]
+  },
+  {
+    "id": "mat_3ba3649b24712247",
+    "base_id": "mat_3ba3649b24712247",
+    "term": "gerçel sayı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Rasyonel ve irrasyonel sayıların tümünü kapsayan, sayı doğrusu üzerinde gösterilebilen tüm sayılardır.\n💡 İpucu: Gerçel sayıda işaret belirsizse pozitif, sıfır ve negatif durumlarını ayrı ayrı kontrol et.",
+    "baglam_farki": null,
+    "pattern": "\\bgerçel\\s+sayı\\b",
+    "aliases": [
+      "reel sayı",
+      "gerçel sayıları",
+      "gerçel sayılar"
+    ]
+  },
+  {
+    "id": "mat_6ef2255d9cdceecc",
+    "base_id": "mat_6ef2255d9cdceecc",
+    "term": "aralık",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki sayı arasında kalan değerler topluluğudur; uçlar dahilse [ ], dahil değilse ( ) ile gösterilir.\n💡 İpucu: (a, b) uçlar hariç, [a, b] uçlar dahildir; eşitsizlikteki eşitlik var mı yok mu diye kontrol et.",
+    "baglam_farki": null,
+    "pattern": "\\baralık(ları)?\\b",
+    "aliases": [
+      "en geniş aralık",
+      "aralığı"
+    ]
+  },
+  {
+    "id": "mat_508f73ec00524a77",
+    "base_id": "mat_508f73ec00524a77",
+    "term": "sıralama",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sayıları küçükten büyüğe ya da büyükten küçüğe dizme işlemidir.\n💡 İpucu: İşareti belirsiz sayıları sıralarken önce işaretini belirle, sonra büyüklüklerini karşılaştır.",
+    "baglam_farki": null,
+    "pattern": "\\bsıralanışı\\b",
+    "aliases": [
+      "doğru sıralanışı",
+      "sıralama"
+    ]
+  },
+  {
+    "id": "mat_fbfbac7bf72ced66",
+    "base_id": "mat_fbfbac7bf72ced66",
+    "term": "tam bölünme",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir bölme işleminde kalanın sıfır olması, yani sayının diğerine kalansız bölünebilmesidir.\n💡 İpucu: Bölünebilme kurallarını kullan; örneğin 4'e bölünme için son iki rakamın, 9'a bölünme için rakamlar toplamının 9'un katı olması gerekir.",
+    "baglam_farki": null,
+    "pattern": "\\btam\\s+bölün(üyorsa|mektedir|müyorsa|ür)\\b",
+    "aliases": [
+      "tam bölünüyorsa",
+      "tam bölünmüyorsa",
+      "tam bölünmektedir"
+    ]
+  },
+  {
+    "id": "mat_10b5a75628667ca3",
+    "base_id": "mat_10b5a75628667ca3",
+    "term": "pozitif tam sayı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sıfır ve negatifleri içermeyen, 1'den başlayan tam sayılardır: 1, 2, 3, ...\n💡 İpucu: Pozitif tam sayı arandığında çözümün 1 veya daha büyük tam sayı olduğunu unutma.",
+    "baglam_farki": null,
+    "pattern": "\\bpozitif\\s+tam\\s+sayı(lar)?\\b",
+    "aliases": [
+      "pozitif tam sayılar",
+      "pozitif tam sayı"
+    ]
+  },
+  {
+    "id": "mat_6293da9aab8800fd",
+    "base_id": "mat_6293da9aab8800fd",
+    "term": "doğal sayı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Saymaya başlangıç olan 0, 1, 2, 3, ... sayılarıdır.\n💡 İpucu: Doğal sayı sıfır olabilir; pozitiflik isteniyorsa bunu ayrıca kontrol et.",
+    "baglam_farki": null,
+    "pattern": "\\bdoğal\\s+sayı(sının|ları)?\\b",
+    "aliases": [
+      "doğal sayıları",
+      "doğal sayısının",
+      "doğal sayı"
+    ]
+  },
+  {
+    "id": "mat_9ac8ba34cccae72e",
+    "base_id": "mat_9ac8ba34cccae72e",
+    "term": "çarpım",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki ya da daha fazla sayının çarpma işlemi sonucudur.\n💡 İpucu: Çarpımın işareti, çarpanların işaret sayısına bağlıdır; tek sayıda negatif çarpan varsa sonuç negatiftir.",
+    "baglam_farki": null,
+    "pattern": "\\bçarpım(ı)?\\b",
+    "aliases": [
+      "çarpımı",
+      "çarpımları"
+    ]
+  },
+  {
+    "id": "mat_bbff3cc448527184",
+    "base_id": "mat_bbff3cc448527184",
+    "term": "toplam",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki ya da daha fazla sayının toplanması sonucu elde edilen değerdir.\n💡 İpucu: Ardışık sayıların toplamını, terim sayısı ile ilk ve son terimin ortalamasını çarparak hızlıca bul.",
+    "baglam_farki": null,
+    "pattern": "\\btoplam(ı)?\\b",
+    "aliases": [
+      "toplamı",
+      "toplamları"
+    ]
+  },
+  {
+    "id": "mat_8c9fd5b157284547",
+    "base_id": "mat_8c9fd5b157284547",
+    "term": "dairesel düzen",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elemanların bir çember üzerinde sıralanmış hâlidir; son elemandan sonra başa dönülür.\n💡 İpucu: Dairesel düzende ilerlerken sayıyı eleman sayısına böl, kalan kadar adım at.",
+    "baglam_farki": null,
+    "pattern": "\\bdairesel\\s+düzen\\b",
+    "aliases": [
+      "dairesel",
+      "çembersel düzen"
+    ]
+  },
+  {
+    "id": "mat_14939eb20b2da105",
+    "base_id": "mat_14939eb20b2da105",
+    "term": "Bölme İşleminde Kalan",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir sayıyı diğerine böldüğümüzde tam bölünmeyen artan kısımdır. Bölünen = Bölen × Bölüm + Kalan bağıntısı geçerlidir.\n💡 İpucu: Kalan, bölen sayıdan daima küçüktür.",
+    "baglam_farki": null,
+    "pattern": "\\bb[öo]l[üu]m[üu]nden kalan\\b",
+    "aliases": [
+      "kalan",
+      "bölme kalanı"
+    ]
+  },
+  {
+    "id": "mat_bed56813992fbd0b",
+    "base_id": "mat_bed56813992fbd0b",
+    "term": "Bileşik Önermenin Doğruluğu",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "p ⇒ q önermesi, yalnız p doğru ve q yanlışken yanlıştır; diğer tüm durumlarda doğrudur. p ∧ q ise ancak ikisi de doğruysa doğrudur.\\n\n💡 İpucu: (p ⇒ q)' = p ∧ q' olduğunu hatırla; koşul önermesinin olumsuzu böyle açılır.",
+    "baglam_farki": null,
+    "pattern": "önermesi (doğru|yanl[ıi][şs])|doğru oldu[ğg]u|yanl[ıi][şs] oldu[ğg]u",
+    "aliases": [
+      "önermenin doğruluk değeri"
+    ]
+  },
+  {
+    "id": "mat_860a304014b6419a",
+    "base_id": "mat_860a304014b6419a",
+    "term": "Ortakesişim Kümesi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Soruda tanımlanan özel bir küme türüdür: A ∩ B = A ∩ {0, 2, 4, 6, 8} eşitliğini sağlayan A kümesine B'nin ortakesişim kümesi denir.\\n\n💡 İpucu: Bu tanım soruya özgüdür; verilen eşitliği sağlayan A'ları sayarken çift rakamların rolüne dikkat et.",
+    "baglam_farki": null,
+    "pattern": "ortakesişim kümesi",
+    "aliases": [
+      "ortakesişim"
+    ]
+  },
+  {
+    "id": "mat_32d7ab5f88ca1e87",
+    "base_id": "mat_32d7ab5f88ca1e87",
+    "term": "Geniş Küme",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Soruda tanımlanan özel küme türüdür: Elemanları pozitif tam sayı olan bir kümenin eleman sayısı, en küçük elemanının değerinden bir fazlaysa bu kümeye geniş küme denir.\\n\n💡 İpucu: En küçük elemanı m olan geniş kümenin eleman sayısı m + 1'dir; elemanlar m'den büyük olamaz.",
+    "baglam_farki": null,
+    "pattern": "geniş küme",
+    "aliases": [
+      "geniş kümeler"
+    ]
+  },
+  {
+    "id": "mat_680b84927aedd575",
+    "base_id": "mat_680b84927aedd575",
+    "term": "Dik Koordinat Düzlemi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yatay x ekseni ile düşey y ekseninin dik kesişmesiyle oluşan, noktaların (x, y) ikilileriyle gösterildiği düzlemdir.\\n\n💡 İpucu: Kartezyen çarpım kümeleri bu düzlemde noktalar olarak grafiklenir; yatay eksen ilk bileşeni verir.",
+    "baglam_farki": null,
+    "pattern": "dik koordinat düzlemi|koordinat düzlemi",
+    "aliases": [
+      "koordinat sistemi"
+    ]
+  },
+  {
+    "id": "mat_b3a9615c1b47dd0a",
+    "base_id": "mat_b3a9615c1b47dd0a",
+    "term": "tam bölme",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir sayının başka bir sayıya bölümünün kalan bırakmadan, yani kalansız olmasıdır.\n💡 İpucu: 12, 3'e tam bölünür çünkü 12 = 3·4'tür.",
+    "baglam_farki": null,
+    "pattern": "\\btam böl\\w*",
+    "aliases": [
+      "tam bölünür",
+      "tam bölünmektedir",
+      "tam böler"
+    ]
+  },
+  {
+    "id": "mat_7c5c4d2ed1a98234",
+    "base_id": "mat_7c5c4d2ed1a98234",
+    "term": "önerme",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Doğru ya da yanlış olarak kesin bir yargı bildiren ifadedir.\n💡 İpucu: Soru cümleleri önerme değildir.",
+    "baglam_farki": null,
+    "pattern": "\\bönerme\\w*",
+    "aliases": [
+      "önermeler",
+      "önermesi"
+    ]
+  },
+  {
+    "id": "mat_8ef8020e2561ad4c",
+    "base_id": "mat_8ef8020e2561ad4c",
+    "term": "aksine örnek",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir önermenin yanlış olduğunu göstermek için koşulları sağlayıp sonucu sağlamayan tek bir örnektir.\n💡 İpucu: Bir önermeyi çürütmek için tek örnek yeterlidir.",
+    "baglam_farki": null,
+    "pattern": "\\baksine örnek\\b",
+    "aliases": [
+      "karşı örnek",
+      "çürütücü örnek"
+    ]
+  },
+  {
+    "id": "mat_3ce4d9f26b7f3b44",
+    "base_id": "mat_3ce4d9f26b7f3b44",
+    "term": "karekök",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Karesi verilen sayıya eşit olan negatif olmayan sayıdır.\n💡 İpucu: √9 = 3'tür çünkü 3² = 9'dur.",
+    "baglam_farki": null,
+    "pattern": "\\bsqrt\\b|\\bkarekök\\b",
+    "aliases": [
+      "kare kök",
+      "√"
+    ]
+  },
+  {
+    "id": "mat_94ec63b5dff154ea",
+    "base_id": "mat_94ec63b5dff154ea",
+    "term": "basamak",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir sayıdaki rakamların bulunduğu konumdur; birler, onlar, yüzler gibi.\n💡 İpucu: 345 üç basamaklıdır; 3 yüzler basamağındadır.",
+    "baglam_farki": null,
+    "pattern": "\\bbasamak\\w*",
+    "aliases": [
+      "basamaklı",
+      "basamağı"
+    ]
+  },
+  {
+    "id": "mat_76051ea7e6dab1c9",
+    "base_id": "mat_76051ea7e6dab1c9",
+    "term": "Parabol",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İkinci dereceden bir fonksiyonun grafiği olan U veya ters U biçimindeki eğridir.\n💡 İpucu: x²'nin katsayısı pozitifse kollar yukarı, negatifse aşağı bakar.",
+    "baglam_farki": null,
+    "pattern": "\\bparabol\\b",
+    "aliases": [
+      "parabol"
+    ]
+  },
+  {
+    "id": "mat_5ac5bb327f38e7fd",
+    "base_id": "mat_5ac5bb327f38e7fd",
+    "term": "Tepe Noktası",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Parabolün en yüksek veya en düşük noktasıdır; fonksiyonun en büyük ya da en küçük değerini aldığı yerdir.\n💡 İpucu: Tepe noktasının x değeri -b/(2a) formülüyle bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\btepe noktası\\b",
+    "aliases": [
+      "tepe noktası"
+    ]
+  },
+  {
+    "id": "mat_8f1e2267d2b189b0",
+    "base_id": "mat_8f1e2267d2b189b0",
+    "term": "x-Eksenine Teğet",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Parabolün x-eksenine yalnızca bir noktada değmesi, yani denklemin çift katlı tek kökünün olmasıdır.\n💡 İpucu: Teğetse diskriminant (Δ) sıfırdır; grafik eksene değip geri döner.",
+    "baglam_farki": null,
+    "pattern": "\\bx-eksenine teğet\\b",
+    "aliases": [
+      "x-eksenine teğet",
+      "x eksenine teğet"
+    ]
+  },
+  {
+    "id": "mat_661559c3f0bb1470",
+    "base_id": "mat_661559c3f0bb1470",
+    "term": "Fonksiyon Grafiği",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir fonksiyonun tüm (x, f(x)) noktalarının koordinat düzleminde oluşturduğu şekildir.\n💡 İpucu: Grafikte bir x değerine karşılık yalnızca bir y değeri varsa bu bir fonksiyondur.",
+    "baglam_farki": null,
+    "pattern": "\\bfonksiyon(unun)? grafiği\\b",
+    "aliases": [
+      "fonksiyon grafiği"
+    ]
+  },
+  {
+    "id": "mat_6c7a9248e40ab27b",
+    "base_id": "mat_6c7a9248e40ab27b",
+    "term": "simetri ekseni",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şekli iki eş parçaya ayıran ve katlandığında parçaların üst üste geldiği doğru.\n💡 İpucu: Parabolde tepe noktasından geçen dikey doğrudur.",
+    "baglam_farki": null,
+    "pattern": "\\bsimetri ekseni\\b",
+    "aliases": [
+      "simetri eksenleri"
+    ]
+  },
+  {
+    "id": "mat_26c877ab3cbe476a",
+    "base_id": "mat_26c877ab3cbe476a",
+    "term": "x-eksenini kesme noktaları",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir grafiğin yatay ekseni kestiği noktalar; bu noktalarda fonksiyonun değeri sıfırdır.\n💡 İpucu: Kökler arası uzaklık, iki kesişim noktasının apsisleri farkıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bx-eksenini kestiği noktalar\\b",
+    "aliases": [
+      "x eksenini kesme noktaları"
+    ]
+  },
+  {
+    "id": "mat_8e029254154bc7f5",
+    "base_id": "mat_8e029254154bc7f5",
+    "term": "baş katsayı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir polinomda en yüksek dereceli terimin önündeki katsayı.\n💡 İpucu: Polinomun uç davranışını ve çarpan biçimini belirler.",
+    "baglam_farki": null,
+    "pattern": "\\bbaş katsayısı\\b",
+    "aliases": [
+      "en yüksek dereceli teriminin katsayısı"
+    ]
+  },
+  {
+    "id": "mat_6cdf8211ed020921",
+    "base_id": "mat_6cdf8211ed020921",
+    "term": "kalan teoremi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir P(x) polinomunun (x-a) ile bölümünden kalanın P(a) olduğunu söyleyen teorem.\n💡 İpucu: Bölen x-1 ise kalan P(1)'dir.",
+    "baglam_farki": null,
+    "pattern": "\\bbölündüğünde kalan\\b",
+    "aliases": []
+  },
+  {
+    "id": "mat_b9779f6639a56134",
+    "base_id": "mat_b9779f6639a56134",
+    "term": "çift katlı kök",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir polinomun çarpanında üssü çift olan ve grafiğin eksene teğet geçtiği kök.\n💡 İpucu: Yalnızca bir kök varsa ifade tam kare biçimindedir.",
+    "baglam_farki": null,
+    "pattern": "\\byalnızca bir kökü\\b",
+    "aliases": [
+      "tek kökü"
+    ]
+  },
+  {
+    "id": "mat_db42328112177c2d",
+    "base_id": "mat_db42328112177c2d",
+    "term": "alan",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir yüzeyin kapladığı iki boyutlu bölgenin ölçüsü.\n💡 İpucu: Karede alan kenarın karesidir.",
+    "baglam_farki": null,
+    "pattern": "\\balanı\\b",
+    "aliases": [
+      "alan"
+    ]
+  },
+  {
+    "id": "mat_595d98c8d3d0d99e",
+    "base_id": "mat_595d98c8d3d0d99e",
+    "term": "birler basamağı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir doğal sayının en sağdaki rakamının bulunduğu basamak.\n💡 İpucu: 47 sayısında birler basamağı 7'dir.",
+    "baglam_farki": null,
+    "pattern": "\\bbirler\\s+basamağı\\b",
+    "aliases": []
+  },
+  {
+    "id": "mat_b18076f253b55afe",
+    "base_id": "mat_b18076f253b55afe",
+    "term": "iki basamaklı doğal sayılar",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "10 ile 99 arasındaki doğal sayılar.\n💡 İpucu: En küçüğü 10, en büyüğü 99'dur.",
+    "baglam_farki": null,
+    "pattern": "\\biki\\s+basamaklı\\s+doğal\\s+sayılar\\b",
+    "aliases": []
+  },
+  {
+    "id": "mat_fe46aa9b3eb7f3c7",
+    "base_id": "mat_fe46aa9b3eb7f3c7",
+    "term": "fonksiyon grafiğinin ötelenmesi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "f(x)+a ifadesi grafiği y ekseni boyunca a birim kaydırır.\n💡 İpucu: a pozitifse grafik yukarı kayar.",
+    "baglam_farki": null,
+    "pattern": "\\bf\\(x\\)\\s*\\+\\s*a\\b",
+    "aliases": [
+      "düşey öteleme"
+    ]
+  },
+  {
+    "id": "mat_a00b52e83f318149",
+    "base_id": "mat_a00b52e83f318149",
+    "term": "palindrom sözcük",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Soldan sağa ve sağdan sola aynı şekilde okunan sözcüktür.\n💡 İpucu: NEDEN, KİTAP gibi örneklerle kontrol et; ortadaki harf serbest, dıştakiler simetriktir.",
+    "baglam_farki": null,
+    "pattern": "\\bpalindrom\\b",
+    "aliases": [
+      "palindrom sözcük",
+      "palindrom"
+    ]
+  },
+  {
+    "id": "mat_7eaf671b4b63e02d",
+    "base_id": "mat_7eaf671b4b63e02d",
+    "term": "kökler toplamı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İkinci dereceden denklemde köklerin toplamı −b/a'ya eşittir.\n💡 İpucu: Kökler çarpımı c/a'dır; ikisini karıştırma.",
+    "baglam_farki": null,
+    "pattern": "\\bkökler\\s+toplam[ıi]\\b",
+    "aliases": [
+      "kökler toplamı"
+    ]
+  },
+  {
+    "id": "mat_e2441c5a7db433fe",
+    "base_id": "mat_e2441c5a7db433fe",
+    "term": "kökler çarpımı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İkinci dereceden denklemde köklerin çarpımı c/a'ya eşittir.\n💡 İpucu: Toplam −b/a, çarpım c/a; işaretlere dikkat.",
+    "baglam_farki": null,
+    "pattern": "\\bkökler\\s+çarp[ıi]m[ıi]\\b",
+    "aliases": [
+      "kökler çarpımı"
+    ]
+  },
+  {
+    "id": "mat_c37db8eb10e65188",
+    "base_id": "mat_c37db8eb10e65188",
+    "term": "çözüm kümesinin eleman sayısı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir denklemi sağlayan farklı değerlerin kaç tane olduğunu belirtir.\n💡 İpucu: Eleman sayısı 1 ise denklemin tek (çift) kökü vardır, yani diskriminant sıfırdır.",
+    "baglam_farki": null,
+    "pattern": "\\bçözüm\\s+kümesinin\\s+eleman\\s+say[ıi]s[ıi]\\b",
+    "aliases": [
+      "çözüm kümesinin eleman sayısı"
+    ]
+  },
+  {
+    "id": "mat_cef8e6dc65b837de",
+    "base_id": "mat_cef8e6dc65b837de",
+    "term": "pozitif gerçel sayı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sıfırdan büyük olan gerçel sayılardır.\n💡 İpucu: Pozitif denince sıfır hariç tutulur.",
+    "baglam_farki": null,
+    "pattern": "\\bpozitif ger[çc]el say[ıi]lar?\\b",
+    "aliases": [
+      "pozitif gerçel sayılar"
+    ]
+  },
+  {
+    "id": "mat_666aa8b124c4decb",
+    "base_id": "mat_666aa8b124c4decb",
+    "term": "diskriminant",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İkinci dereceden denklemde Δ = b² - 4ac olarak hesaplanan değerdir; köklerin niteliğini belirler.\n💡 İpucu: Δ > 0 ise iki farklı gerçek kök, Δ = 0 ise çift kat kök vardır.",
+    "baglam_farki": null,
+    "pattern": "\\bdiskriminant[ıi]?\\b",
+    "aliases": [
+      "delta",
+      "Δ"
+    ]
+  },
+  {
+    "id": "mat_70571128493fcaa5",
+    "base_id": "mat_70571128493fcaa5",
+    "term": "eşitsizlik sistemi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aynı anda sağlanması gereken birden fazla eşitsizliğin oluşturduğu yapıdır.\n💡 İpucu: Çözüm, tüm eşitsizliklerin çözüm kümelerinin kesişimidir.",
+    "baglam_farki": null,
+    "pattern": "\\be[şs]itsizlik sistemi\\b",
+    "aliases": [
+      "eşitsizlikler sistemi"
+    ]
+  },
+  {
+    "id": "mat_bfa6c53758a4cf5c",
+    "base_id": "mat_bfa6c53758a4cf5c",
+    "term": "tanım kümesi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fonksiyonun girdi değerlerini (x'leri) alabileceği tüm değerlerin kümesidir.\n💡 İpucu: Kesirli fonksiyonda payda sıfır yapan değerler tanım kümesinden çıkarılır.",
+    "baglam_farki": null,
+    "pattern": "\\btan[ıi]m k[üu]meler?i\\b",
+    "aliases": [
+      "tanım kümeleri"
+    ]
+  },
+  {
+    "id": "mat_96a5a432a5fe9afb",
+    "base_id": "mat_96a5a432a5fe9afb",
+    "term": "sinüs",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir dik üçgende bir açının karşı dik kenarının hipotenüse oranıdır.\n💡 İpucu: sinüs değeri -1 ile 1 arasındadır.",
+    "baglam_farki": null,
+    "pattern": "\\bsin\\b",
+    "aliases": [
+      "sin"
+    ]
+  },
+  {
+    "id": "mat_54d1942e1478aeb8",
+    "base_id": "mat_54d1942e1478aeb8",
+    "term": "kosinüs",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir dik üçgende bir açının komşu dik kenarının hipotenüse oranıdır.\n💡 İpucu: cos²x + sin²x = 1 özdeşliği sık kullanılır.",
+    "baglam_farki": null,
+    "pattern": "\\bcos\\b",
+    "aliases": [
+      "cos"
+    ]
+  },
+  {
+    "id": "mat_9d4e020f0561c629",
+    "base_id": "mat_9d4e020f0561c629",
+    "term": "kotanjant",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tanjantın çarpmaya göre tersidir; komşu dik kenarın karşı dik kenara oranıdır.\n💡 İpucu: cot x = 1 / tan x.",
+    "baglam_farki": null,
+    "pattern": "\\bcot\\b",
+    "aliases": [
+      "cot"
+    ]
+  },
+  {
+    "id": "mat_7638d9574b336afe",
+    "base_id": "mat_7638d9574b336afe",
+    "term": "sekant",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kosinüsün çarpmaya göre tersidir.\n💡 İpucu: sec x = 1 / cos x.",
+    "baglam_farki": null,
+    "pattern": "\\bsec\\b",
+    "aliases": [
+      "sec"
+    ]
+  },
+  {
+    "id": "mat_4b706b059d3e965d",
+    "base_id": "mat_4b706b059d3e965d",
+    "term": "kosekant",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sinüsün çarpmaya göre tersidir.\n💡 İpucu: csc x = 1 / sin x.",
+    "baglam_farki": null,
+    "pattern": "\\bcsc\\b",
+    "aliases": [
+      "csc"
+    ]
+  },
+  {
+    "id": "mat_09431551ed6add0e",
+    "base_id": "mat_09431551ed6add0e",
+    "term": "dar açı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ölçüsü 0° ile 90° arasında olan açıdır.\n💡 İpucu: Dar açılı üçgende tüm iç açılar 90°'den küçüktür.",
+    "baglam_farki": null,
+    "pattern": "\\bdar\\s+açılı\\b",
+    "aliases": [
+      "dar açı"
+    ]
+  },
+  {
+    "id": "mat_7028c4a3e3b4bac6",
+    "base_id": "mat_7028c4a3e3b4bac6",
+    "term": "Pozitif Yönlü Açı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Açı başlangıç kenarı x-ekseninin pozitif yönünde olmak üzere, saat yönünün tersine doğru ölçülen açıdır.\n💡 İpucu: Trigonometride açılar varsayılan olarak pozitif yönlü (saat yönü tersine) alınır.",
+    "baglam_farki": null,
+    "pattern": "\\bpozitif\\s*yönlü\\s*(açı|\\$?\\\\theta\\$?)\\b",
+    "aliases": [
+      "pozitif yönlü açı"
+    ]
+  },
+  {
+    "id": "mat_7afb8274cc63a6fe",
+    "base_id": "mat_7afb8274cc63a6fe",
+    "term": "Paralelkenarın Alanı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Paralelkenarın alanı, komşu iki kenar uzunluğu ile bu kenarlar arasındaki açının sinüsünün çarpımına eşittir: A = a·b·sin(x).\n💡 İpucu: Açı ve kenar uzunlukları verildiğinde bu formül paralelkenarın alanını hızlıca verir.",
+    "baglam_farki": null,
+    "pattern": "\\bparalelkenar(ın|ın\\s*alanı)?\\s*alanı\\b",
+    "aliases": [
+      "paralelkenarın alanı",
+      "paralelkenar alanı"
+    ]
+  },
+  {
+    "id": "mat_5ca6aee53ef67600",
+    "base_id": "mat_5ca6aee53ef67600",
+    "term": "Yarım Çember",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir çemberin çapı üzerinde kalan yarısıdır; merkez açısı 180 derecedir.\n💡 İpucu: Yarım çember üzerindeki herhangi bir noktanın çapın uçlarına bağlanmasıyla oluşan açı 90 derecedir (Thales).",
+    "baglam_farki": null,
+    "pattern": "\\byarım\\s*çember\\b",
+    "aliases": [
+      "yarım çember",
+      "yarımçember"
+    ]
+  },
+  {
+    "id": "mat_bf873fec36769f48",
+    "base_id": "mat_bf873fec36769f48",
+    "term": "Trigonometrik Fonksiyonların İşareti",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir açının hangi bölgede olduğuna göre sinüs, kosinüs, tanjant ve kotanjantın pozitif ya da negatif olmasıdır.\n💡 İpucu: 'All Students Take Coffee' sırasıyla I, II, III, IV. bölgede pozitif olan fonksiyonları verir (hepsi, sinüs, tanjant, kosinüs).",
+    "baglam_farki": null,
+    "pattern": "işaretleri",
+    "aliases": [
+      "trigonometrik işaret",
+      "bölgeye göre işaret"
+    ]
+  },
+  {
+    "id": "mat_bb9cbee7d814084e",
+    "base_id": "mat_bb9cbee7d814084e",
+    "term": "Kosinüs Teoremi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir üçgende bir kenarın karesini diğer iki kenar ve aralarındaki açıyla ilişkilendiren bağıntıdır: a² = b² + c² − 2bc·cos A.\n💡 İpucu: Açı 90° ise kosinüs terimi sıfırlanır ve bağıntı Pisagor teoremine dönüşür.",
+    "baglam_farki": null,
+    "pattern": "\\b2a\\^2\\s*=\\s*2b\\^2",
+    "aliases": [
+      "cosinüs teoremi",
+      "kosinüs kuralı"
+    ]
+  },
+  {
+    "id": "mat_d3247ca619e6556b",
+    "base_id": "mat_d3247ca619e6556b",
+    "term": "Yarım Açı Formülü",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir açının iki katının trigonometrik değerini o açının değerleriyle veren bağıntılardır; örneğin sin 2α = 2 sin α cos α.\n💡 İpucu: 44° = 2·22° gibi çift açılar sorularda sık gizlenir; ifadeyi yarım açıya çevirip sadeleştir.",
+    "baglam_farki": null,
+    "pattern": "\\bsin\\(2[2-9]\\^\\{\\\\circ\\}\\)",
+    "aliases": [
+      "yarım açı",
+      "iki kat açı formülü"
+    ]
+  },
+  {
+    "id": "mat_1d849fb8029215ba",
+    "base_id": "mat_1d849fb8029215ba",
+    "term": "logaritma",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir sayının başka bir tabana göre hangi kuvvet olduğunu veren işlemdir; log_a b, a'nın kaçıncı kuvvetinin b ettiğini söyler.\n💡 İpucu: log_a b = c ise a^c = b olur.",
+    "baglam_farki": null,
+    "pattern": "\\blog_?\\{?[a-z0-9()\\/\\^]*\\}?",
+    "aliases": [
+      "logaritma",
+      "log",
+      "ln"
+    ]
+  },
+  {
+    "id": "mat_7b10d319fbad1477",
+    "base_id": "mat_7b10d319fbad1477",
+    "term": "tam kısım",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir ondalıklı sayının virgülden önceki, sayıyı geçmeyen tam sayı bölümüdür.\n💡 İpucu: Negatif sayılarda dikkat: -1,20'nin tam kısmı -2 değil -1'dir (bu soruda öyle kullanılmış).",
+    "baglam_farki": null,
+    "pattern": "\\btam\\s+k[ıi]sm[ıi]\\b",
+    "aliases": [
+      "tam kısım"
+    ]
+  },
+  {
+    "id": "mat_d79ede81cf3ed527",
+    "base_id": "mat_d79ede81cf3ed527",
+    "term": "Dizi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sayıların belirli bir kurala göre sıralanmış listesidir; her sıradaki sayıya terim denir.\n💡 İpucu: (aₙ) yazımı bir diziyi gösterir, aₙ ise dizinin n. terimidir.",
+    "baglam_farki": null,
+    "pattern": "\\bdi[zc]i(sı|si|nin|nin|si)?\\b",
+    "aliases": [
+      "dizisi",
+      "dizinin"
+    ]
+  },
+  {
+    "id": "mat_183d23cbec49b90f",
+    "base_id": "mat_183d23cbec49b90f",
+    "term": "Aritmetik Dizi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Art arda gelen terimleri arasındaki fark sabit olan dizidir; bu sabit farka ortak fark denir.\n💡 İpucu: aₙ = a₁ + (n−1)·r formülüyle istenen terim hızla bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\baritmetik dizi(si|sinin|sinde)?\\b",
+    "aliases": [
+      "aritmetik dizisi",
+      "aritmetik dizinin"
+    ]
+  },
+  {
+    "id": "mat_7fcb7c7e3167509d",
+    "base_id": "mat_7fcb7c7e3167509d",
+    "term": "Geometrik Dizi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Art arda gelen terimleri arasındaki oranı sabit olan dizidir; bu sabit orana ortak çarpan denir.\n💡 İpucu: bₙ = b₁ · rⁿ⁻¹ formülü kullanılır; ortak çarpan r ile gösterilir.",
+    "baglam_farki": null,
+    "pattern": "\\bgeometrik dizi(si|sinin|sinde)?\\b",
+    "aliases": [
+      "geometrik dizisi",
+      "geometrik dizinin"
+    ]
+  },
+  {
+    "id": "mat_143a28a29118b08f",
+    "base_id": "mat_143a28a29118b08f",
+    "term": "Ortak Fark",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aritmetik dizide art arda gelen iki terim arasındaki sabit farktır.\n💡 İpucu: aₙ₊₁ − aₙ = r olduğundan a₃₀ − a₂₅ = 5r gibi ifadeler kolayca sadeleşir.",
+    "baglam_farki": null,
+    "pattern": "\\bortak fark(ı|ının|ında)?\\b",
+    "aliases": [
+      "aritmetik dizinin farkı"
+    ]
+  },
+  {
+    "id": "mat_feaca442a780b132",
+    "base_id": "mat_feaca442a780b132",
+    "term": "Ortak Çarpan",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Geometrik dizide art arda gelen iki terimin sabit oranıdır; her terim bir öncekine bu sayıyla çarpılarak elde edilir.\n💡 İpucu: bₙ₊₁ / bₙ = r olduğundan b₇ = b₁ · r⁶ hızlı hesaplanır.",
+    "baglam_farki": null,
+    "pattern": "\\bortak çarpan(ı|ının|ında)?\\b",
+    "aliases": [
+      "geometrik dizinin çarpanı"
+    ]
+  },
+  {
+    "id": "mat_55ea09e5715d0a8d",
+    "base_id": "mat_55ea09e5715d0a8d",
+    "term": "Limit",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir fonksiyonun, değişkeni bir noktaya yaklaşırken yaklaştığı değerdir.\n💡 İpucu: x → 2 ifadesi 'x, 2'ye yaklaşırken' demektir; limit fonksiyonun o noktadaki değerine her zaman eşit olmak zorunda değildir.",
+    "baglam_farki": null,
+    "pattern": "\\blimit(inin|inin değeri|leri)?\\b",
+    "aliases": [
+      "lim",
+      "limiti",
+      "limitinin"
+    ]
+  },
+  {
+    "id": "mat_f4a280f7ea8442b9",
+    "base_id": "mat_f4a280f7ea8442b9",
+    "term": "Süreklilik",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir fonksiyonun, bir noktada limitinin var olması ve o noktadaki değerine eşit olması durumudur.\n💡 İpucu: Parçalı fonksiyonlarda süreklilik için parça birleşim noktalarında soldan ve sağdan limitler fonksiyon değerine eşit olmalıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bsürekli(lik|dir|olduğu|olmadığı|olan)?\\b",
+    "aliases": [
+      "süreklidir",
+      "sürekli değil",
+      "süreksizlik"
+    ]
+  },
+  {
+    "id": "mat_c803e4b617c69f71",
+    "base_id": "mat_c803e4b617c69f71",
+    "term": "Parçalı Fonksiyon",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tanım kümesinin farklı aralıklarında farklı kurallarla tanımlanan fonksiyondur.\n💡 İpucu: Soruda \\begin{cases} yazımı görülen fonksiyonlar parçalıdır; birleşim noktalarında iki kuralın değeri eşitlenir.",
+    "baglam_farki": null,
+    "pattern": "\\bbegin\\{cases\\}|\\bparçalı fonksiyon\\b",
+    "aliases": [
+      "parçalı tanımlı fonksiyon"
+    ]
+  },
+  {
+    "id": "mat_efe2763d5c1d070a",
+    "base_id": "mat_efe2763d5c1d070a",
+    "term": "Üstel Fonksiyon",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Değişkenin üs olarak bulunduğu f(x) = aˣ biçimindeki fonksiyondur.\n💡 İpucu: e^f(x) gibi ifadelerde önce f(x)'i sadeleştirip sonra üsse almak işi kolaylaştırır.",
+    "baglam_farki": null,
+    "pattern": "\\b3\\^x\\b|\\büstel fonksiyon\\b",
+    "aliases": [
+      "3^x",
+      "e^x"
+    ]
+  },
+  {
+    "id": "mat_5b412b0d314f4793",
+    "base_id": "mat_5b412b0d314f4793",
+    "term": "Türev",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir fonksiyonun bir noktadaki anlık değişim hızıdır; grafikte o noktaya çizilen teğetin eğimini verir.\n💡 İpucu: Türevi pozitif olan aralıkta fonksiyon artar, negatif olan aralıkta azalır.",
+    "baglam_farki": null,
+    "pattern": "\\btürev(ine|i)?\\b",
+    "aliases": [
+      "türevi",
+      "türevine",
+      "türevlenebilir"
+    ]
+  },
+  {
+    "id": "mat_cb566e763a85827e",
+    "base_id": "mat_cb566e763a85827e",
+    "term": "Teğet Doğru",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir eğriye yalnızca bir noktadan dokunan ve o noktada eğrinin eğimiyle aynı eğime sahip olan doğrudur.\n💡 İpucu: Teğetin eğimi, eğrinin o noktadaki türevine eşittir.",
+    "baglam_farki": null,
+    "pattern": "\\bteğet olan doğrunun\\b",
+    "aliases": [
+      "teğet doğru",
+      "teğet"
+    ]
+  },
+  {
+    "id": "mat_4e9607537b0d6719",
+    "base_id": "mat_4e9607537b0d6719",
+    "term": "Bileşke Fonksiyon Türevi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İç içe iki fonksiyonun türevinin, zincir kuralıyla alınmış halidir.\n💡 İpucu: Önce dıştaki fonksiyon türevlenir, sonra içteki fonksiyonun türeviyle çarpılır.",
+    "baglam_farki": null,
+    "pattern": "\\(g \\\\circ f\\)'\\(x\\)",
+    "aliases": [
+      "bileşke türevi"
+    ]
+  },
+  {
+    "id": "mat_7ac837384f9f8b99",
+    "base_id": "mat_7ac837384f9f8b99",
+    "term": "Türevlenebilirlik",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir fonksiyonun tanım kümesindeki her noktada türevinin var olmasıdır.\n💡 İpucu: Türevlenebilir bir fonksiyon aynı zamanda süreklidir; tersi her zaman doğru değildir.",
+    "baglam_farki": null,
+    "pattern": "\\btürevlenebilir\\b",
+    "aliases": [
+      "türevlenebilir fonksiyon"
+    ]
+  },
+  {
+    "id": "mat_d9f65d68cf6964fd",
+    "base_id": "mat_d9f65d68cf6964fd",
+    "term": "En Büyük - En Küçük Değer (Optimizasyon)",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir büyüklüğün, verilen koşullar altında alabileceği en büyük (veya en küçük) değeri bulma işlemidir.\n💡 İpucu: Gelir fonksiyonu yazılıp türevi sıfıra eşitlenerek en büyük değer noktası bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\ben fazla (olması|ulaşabilmektedir)\\b",
+    "aliases": [
+      "maksimum değer",
+      "en büyük değer",
+      "optimizasyon"
+    ]
+  },
+  {
+    "id": "mat_985bec0833277e18",
+    "base_id": "mat_985bec0833277e18",
+    "term": "Apsis",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir noktanın dik koordinat düzlemindeki yatay (x) bileşenidir.\n💡 İpucu: Apsis x eksenine, ordinat y eksenine aittir.",
+    "baglam_farki": null,
+    "pattern": "\\bapsisli\\b",
+    "aliases": [
+      "apsis",
+      "x koordinatı"
+    ]
+  },
+  {
+    "id": "mat_080a617e57719b76",
+    "base_id": "mat_080a617e57719b76",
+    "term": "Kök (Karekök ve Küpkök)",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir sayının hangi sayının kuvveti olduğunu bulmayı sağlayan işlemdir; √x karekökü, ∛x küpkökü gösterir.\n💡 İpucu: Limit sorularında köklü ifadeler eşlenikle çarpılarak sadeleştirilir.",
+    "baglam_farki": null,
+    "pattern": "\\bsqrt|\\\\sqrt\\b",
+    "aliases": [
+      "karekök",
+      "küpkök",
+      "kök"
+    ]
+  },
+  {
+    "id": "mat_674045c6a2d03fa9",
+    "base_id": "mat_674045c6a2d03fa9",
+    "term": "Yerel Ekstremum",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir fonksiyonun küçük bir çevresinde en büyük (yerel maksimum) ya da en küçük (yerel minimum) olduğu noktadır.\n💡 İpucu: Yerel ekstremum noktasında türev sıfırdır.",
+    "baglam_farki": null,
+    "pattern": "\\byerel\\s+ekstremum(?:u|ları)?\\b",
+    "aliases": [
+      "yerel ekstremum",
+      "yerel maksimum",
+      "yerel minimum",
+      "yerel ekstremumu"
+    ]
+  },
+  {
+    "id": "mat_95a123cd539ba2ef",
+    "base_id": "mat_95a123cd539ba2ef",
+    "term": "teğet doğrusu",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir eğriye yalnızca bir noktada dokunan ve o noktadaki eğimi veren doğrudur.\n💡 İpucu: Teğetin eğimi, değme noktasındaki türev değerine eşittir.",
+    "baglam_farki": null,
+    "pattern": "\\bteğet doğrusu\\b",
+    "aliases": [
+      "teğet",
+      "teğet doğru"
+    ]
+  },
+  {
+    "id": "mat_fb81c93574cbf7dc",
+    "base_id": "mat_fb81c93574cbf7dc",
+    "term": "yerel minimum",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fonksiyonun bir noktanın yakınındaki tüm değerlerden küçük veya eşit olduğu değerdir.\n💡 İpucu: Türev eksi'den artı'ya geçerse yerel minimum oluşur.",
+    "baglam_farki": null,
+    "pattern": "\\byerel minimum\\b",
+    "aliases": [
+      "yerel min"
+    ]
+  },
+  {
+    "id": "mat_5c6b77b78fd0d563",
+    "base_id": "mat_5c6b77b78fd0d563",
+    "term": "sürekli fonksiyon",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Grafiği kopukluk veya atlama göstermeyen, her noktada kesintisiz olan fonksiyondur.\n💡 İpucu: Grafikte kalem kaldırmadan çizilebiliyorsa fonksiyon süreklidir.",
+    "baglam_farki": null,
+    "pattern": "\\bsürekli\\b",
+    "aliases": [
+      "süreklilik"
+    ]
+  },
+  {
+    "id": "mat_24748defa849ad6a",
+    "base_id": "mat_24748defa849ad6a",
+    "term": "artan fonksiyon",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Değişken arttıkça değeri de artan fonksiyondur.\n💡 İpucu: Artan fonksiyonda türev pozitiftir.",
+    "baglam_farki": null,
+    "pattern": "\\bartan\\b",
+    "aliases": [
+      "artış"
+    ]
+  },
+  {
+    "id": "mat_57fcfe6e415348ea",
+    "base_id": "mat_57fcfe6e415348ea",
+    "term": "eğri",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Düzlemde düz bir çizgi olmayan, kıvrımlı ya da parabol gibi şekilli noktalar kümesidir.\n💡 İpucu: Parabol ve benzeri grafikler eğri olarak adlandırılır.",
+    "baglam_farki": null,
+    "pattern": "\\beğrisi\\b",
+    "aliases": [
+      "eğri"
+    ]
+  },
+  {
+    "id": "mat_09901fe5ebccba6f",
+    "base_id": "mat_09901fe5ebccba6f",
+    "term": "düzgün altıgen",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Altı kenarının uzunluğu ve altı iç açısı da eşit olan çokgendir; her iç açısı 120 derecedir.\n💡 İpucu: Düzgün altıgenin bir iç açısı 120°, dış açısı 60°'dir.",
+    "baglam_farki": null,
+    "pattern": "\\bdüzgün\\s+altıgen\\b",
+    "aliases": [
+      "düzgün altıgeni",
+      "düzgün altıgenin"
+    ]
+  },
+  {
+    "id": "mat_0bf3db501e3844d8",
+    "base_id": "mat_0bf3db501e3844d8",
+    "term": "dik üçgen",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir iç açısı 90 derece olan üçgendir; dik açının karşısındaki kenara hipotenüs denir.\n💡 İpucu: Dik üçgende Pisagor bağıntısı geçerlidir: a² + b² = c².",
+    "baglam_farki": null,
+    "pattern": "\\bdik\\s+üçgen\\b",
+    "aliases": [
+      "dik üçgeni",
+      "dik üçgenin"
+    ]
+  },
+  {
+    "id": "mat_a9de9bb401948320",
+    "base_id": "mat_a9de9bb401948320",
+    "term": "yarıçap",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir çemberin merkezinden çember üzerindeki herhangi bir noktaya olan uzaklıktır.\n💡 İpucu: Çemberin çevresi 2πr, alanı πr²'dir.",
+    "baglam_farki": null,
+    "pattern": "\\byarıçap(lı)?\\b",
+    "aliases": [
+      "yarıçaplı",
+      "yarıçapı"
+    ]
+  },
+  {
+    "id": "mat_41458fc288dd4542",
+    "base_id": "mat_41458fc288dd4542",
+    "term": "doğru orantılı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki nicelikten biri artarken diğeri de aynı oranda artıyorsa bu nicelikler doğru orantılıdır.\n💡 İpucu: Doğru orantıda oran sabittir: a/b = k.",
+    "baglam_farki": null,
+    "pattern": "\\bdoğru\\s+orantılı\\b",
+    "aliases": [
+      "doğru orantı"
+    ]
+  },
+  {
+    "id": "mat_e0712a364d5b3e7c",
+    "base_id": "mat_e0712a364d5b3e7c",
+    "term": "paralel",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aynı düzlemde kesişmeyen doğruların birbirine göre durumudur.\n💡 İpucu: Paralel doğrular arasında oluşan ters, iç ve dış açılar eşittir.",
+    "baglam_farki": null,
+    "pattern": "\\bparalel\\b",
+    "aliases": [
+      "paralelliği"
+    ]
+  },
+  {
+    "id": "mat_7577fe0b2775d9d6",
+    "base_id": "mat_7577fe0b2775d9d6",
+    "term": "açı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Başlangıç noktaları ortak iki ışının oluşturduğu açıklıktır; derece cinsinden ölçülür.\n💡 İpucu: Bir üçgenin iç açıları toplamı 180°'dir.",
+    "baglam_farki": null,
+    "pattern": "\\baçı\\b",
+    "aliases": [
+      "açısı",
+      "açılar",
+      "açıların"
+    ]
+  },
+  {
+    "id": "mat_931601027d85cbf1",
+    "base_id": "mat_931601027d85cbf1",
+    "term": "düzlem",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Her yönde sonsuza uzanan düz yüzeydir; iki boyutludur.\n💡 İpucu: Düzlemde noktalar ve doğrular iki koordinatla ifade edilir.",
+    "baglam_farki": null,
+    "pattern": "\\bdüzlem(de)?\\b",
+    "aliases": [
+      "düzlemi",
+      "düzlemin"
+    ]
+  },
+  {
+    "id": "mat_f2c1aeaca24ec4e7",
+    "base_id": "mat_f2c1aeaca24ec4e7",
+    "term": "Çember",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir merkez noktaya eşit uzaklıktaki noktaların oluşturduğu kapalı eğridir; merkezle çevresindeki herhangi bir nokta arasındaki uzaklık yarıçaptır.\n💡 İpucu: x² + y² + Dx + Ey + F = 0 denklemi çember belirtir; merkez (-D/2, -E/2), yarıçap √(D²/4 + E²/4 - F) olur.",
+    "baglam_farki": null,
+    "pattern": "\\bçember(in|i|i(n|nin)|e|in)?\\b",
+    "aliases": [
+      "daire çizgisi"
+    ]
+  },
+  {
+    "id": "mat_5ecca7c1d161efad",
+    "base_id": "mat_5ecca7c1d161efad",
+    "term": "Doğru",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki noktadan geçen, sonsuza kadar uzayan, kalınlığı olmayan en kısa yoldur; y = mx + n biçiminde denklemle gösterilir.\n💡 İpucu: y = mx doğrusu orijinden geçer; m eğim (katsayı) doğrunun dikliği hakkında bilgi verir.",
+    "baglam_farki": null,
+    "pattern": "\\bdoğru(su|si)?\\b",
+    "aliases": [
+      "çizgi"
+    ]
+  },
+  {
+    "id": "mat_024885291f896d2b",
+    "base_id": "mat_024885291f896d2b",
+    "term": "Teğet",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir doğru ya da çemberin, bir çembere ya da eksene yalnızca tek bir noktada dokunmasıdır.\n💡 İpucu: Doğru çembere teğetse merkezle doğru arasındaki uzaklık yarıçapa eşittir.",
+    "baglam_farki": null,
+    "pattern": "\\bteğet(lik)?\\b",
+    "aliases": [
+      "teğetlik"
+    ]
+  },
+  {
+    "id": "mat_39eae5513326a705",
+    "base_id": "mat_39eae5513326a705",
+    "term": "Döndürme dönüşümü",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şeklin, belirlenen bir nokta (dönüş merkezi) etrafında belirli bir açı kadar çevrilmesidir; şeklin boyutları değişmez, yalnızca konumu değişir.\n💡 İpucu: Saat yönünün tersine döndürme pozitif, saat yönünde döndürme negatif yönde sayılır.",
+    "baglam_farki": null,
+    "pattern": "\\bdöndür(ül|ülerek|me|me(ler|si)|mesi|mesi uygulanıyor|dükten|dürüldüğünde|ürülürse|ürme)\\b",
+    "aliases": [
+      "rotasyon",
+      "dönme hareketi"
+    ]
+  },
+  {
+    "id": "mat_8e3afb99df65b373",
+    "base_id": "mat_8e3afb99df65b373",
+    "term": "Simetri",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şeklin bir doğruya göre aynalanmasıdır; şeklin her noktası, doğruya eşit uzaklıktaki karşı noktaya geçer.\n💡 İpucu: y-eksenine göre simetrikte x işaret değiştirir, x-eksenine göre simetrikte y işaret değiştirir.",
+    "baglam_farki": null,
+    "pattern": "\\bsimetri(k|ği|ği alındıktan|kleri)?\\b",
+    "aliases": [
+      "yansıma",
+      "aksis"
+    ]
+  },
+  {
+    "id": "mat_6159b638f24d82f3",
+    "base_id": "mat_6159b638f24d82f3",
+    "term": "Bölge",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şeklin veya şekillerin içinde kalan, sınırlarla çevrili yüzey parçasıdır.\n💡 İpucu: İki şeklin ortak bölgesi, her ikisinin de içinde kalan kısımdır.",
+    "baglam_farki": null,
+    "pattern": "\\bbölge(si|sinin|de|sinde)?\\b",
+    "aliases": [
+      "alan",
+      "kısmi bölge"
+    ]
+  },
+  {
+    "id": "mat_08d3d74f0a2e65d7",
+    "base_id": "mat_08d3d74f0a2e65d7",
+    "term": "Levha",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir yüzey üzerine yazı veya şekil çizilmiş, genellikle duvara asılan düz plakadır.\n💡 İpucu: Soruda levha bir üçgen biçiminde verilir; dönüşümler levhaya uygulanır.",
+    "baglam_farki": null,
+    "pattern": "\\blevha(sı|sı(n|nın))?\\b",
+    "aliases": [
+      "tabela",
+      "işaret"
+    ]
+  },
+  {
+    "id": "mat_0ac92d7c148369fa",
+    "base_id": "mat_0ac92d7c148369fa",
+    "term": "noktanın noktaya göre simetrisi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir noktanın başka bir noktaya göre simetriği, o iki noktanın orta noktasının simetri merkezi olmasıyla bulunur.\n💡 İpucu: Orta nokta formülünü iki kez kullanmak yeterlidir.",
+    "baglam_farki": null,
+    "pattern": "\\bnoktasına göre simetri\\w*\\b",
+    "aliases": [
+      "bir noktaya göre simetri",
+      "noktasal simetri"
+    ]
+  },
+  {
+    "id": "mat_dd299b2e44bad230",
+    "base_id": "mat_dd299b2e44bad230",
+    "term": "dik dairesel koni",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tabanı daire olan ve tepe noktasının taban merkezinin üzerinde bulunduğu konidir; hacmi taban alanı ile yüksekliğin çarpımının üçte biridir.\n💡 İpucu: Hacim = (1/3)·π·r²·h formülünü ezberle.",
+    "baglam_farki": null,
+    "pattern": "\\bdik dairesel koni\\w*\\b",
+    "aliases": [
+      "dik koni",
+      "dairesel koni"
+    ]
+  },
+  {
+    "id": "mat_f322654d309d45b4",
+    "base_id": "mat_f322654d309d45b4",
+    "term": "yarım küre",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kürenin bir düzlemle iki eşit parçaya bölünmesiyle oluşan yarım parçadır.\n💡 İpucu: Yarım kürenin hacmi tam kürenin yarısıdır.",
+    "baglam_farki": null,
+    "pattern": "\\byarım küre\\b",
+    "aliases": [
+      "yarımküre"
+    ]
+  },
+  {
+    "id": "mat_8d88921d93116a29",
+    "base_id": "mat_8d88921d93116a29",
+    "term": "çeyrek daire",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir dairenin merkez açısı 90° olan dilimidir; alanı tam dairenin dörtte biridir.\n💡 İpucu: Çeyrek dairenin yay uzunluğu çevrenin dörtte biridir.",
+    "baglam_farki": null,
+    "pattern": "\\bçeyrek daire\\b",
+    "aliases": [
+      "daire dilimi"
+    ]
+  },
+  {
+    "id": "mat_eaed7e0fdd310911",
+    "base_id": "mat_eaed7e0fdd310911",
+    "term": "taşma",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kabın içine cisim konulduğunda hacmi kadar suyun dışarı çıkmasıdır; taşan suyun hacmi, batan cismin hacmine eşittir.\n💡 İpucu: Taşan hacim = batan cismin hacmi.",
+    "baglam_farki": null,
+    "pattern": "\\btaşma\\w*\\b",
+    "aliases": [
+      "taşan",
+      "taşmaktadır"
+    ]
+  },
+  {
+    "id": "mat_fb66486eab84fc38",
+    "base_id": "mat_fb66486eab84fc38",
+    "term": "Permütasyon",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "n nesneden r tanesini sıraya dizerek seçme işlemidir; P(n, r) = n!/(n-r)! formülüyle hesaplanır.\n💡 İpucu: Sıra önemliyse permütasyon, değilse kombinasyon kullanılır.",
+    "baglam_farki": null,
+    "pattern": "\\bP\\s*\\(\\s*n\\s*,\\s*\\d+\\s*\\)|\\bpermütasyon\\b",
+    "aliases": [
+      "sıralama",
+      "P(n, r)"
+    ]
+  },
+  {
+    "id": "mat_d8389da534d63a91",
+    "base_id": "mat_d8389da534d63a91",
+    "term": "yan yüz yüksekliği",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Düzgün piramit veya düzgün dört yüzlüde, bir yan yüzün taban kenarına ait yüksekliğidir. Taban kenarının yarısı ile cismin yüksekliğiyle dik üçgen oluşturur.\n💡 İpucu: Düzgün dört yüzlüde yan yüz eşkenar üçgendir; yan yüz yüksekliği a·√3/2 formülüyle bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\byan\\s+yüz\\s+yüksekli[ğg]i\\b",
+    "aliases": [
+      "yan yüz yüksekliğinin"
+    ]
+  },
+  {
+    "id": "mat_d3ba107ea5700abc",
+    "base_id": "mat_d3ba107ea5700abc",
+    "term": "bölümünden kalan",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir polinomun x - a ile bölümünden kalan, polinomda x yerine a yazılarak bulunur.\n💡 İpucu: Bölen x - a ise x = a yaz; kalan P(a) olur.",
+    "baglam_farki": null,
+    "pattern": "\\bbölümünden\\s+kalan\\b",
+    "aliases": [
+      "kalan bulma"
+    ]
+  },
+  {
+    "id": "mat_3c9ce07879421535",
+    "base_id": "mat_3c9ce07879421535",
+    "term": "Sanal Birim (i)",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "i² = −1 olan sayıdır; a + bi biçimindeki karmaşık sayıların sanal kısmını oluşturur.\n💡 İpucu: i'nin kuvvetleri döngüsel gider: i, −1, −i, 1, i, −1, ...",
+    "baglam_farki": null,
+    "pattern": "\\b[0-9]+\\s*\\+\\s*[0-9]+i\\b|\\b[0-9]+\\s*-\\s*[0-9]+i\\b|\\bi\\b",
+    "aliases": [
+      "i sayısı",
+      "sanal sayı"
+    ]
+  },
+  {
+    "id": "mat_0dfb06375914fa78",
+    "base_id": "mat_0dfb06375914fa78",
+    "term": "Kök (Radikal) Sayı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kök derecesi ve kök içi olmak üzere iki kısımdan oluşan sayıdır.\n💡 İpucu: Karşılaştırmada kökleri aynı dereceye getirip kök içlerini karşılaştır.",
+    "baglam_farki": null,
+    "pattern": "\\bsqrt(?:\\[\\d+\\])?\\s*\\{[^}]+\\}",
+    "aliases": [
+      "köklü sayı",
+      "radikal"
+    ]
+  },
+  {
+    "id": "mat_a757a340bf1c892a",
+    "base_id": "mat_a757a340bf1c892a",
+    "term": "Çarpma İşlemine Göre Ters",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir sayıyla çarpımı 1 olan sayıdır; a'nın çarpma tersi 1/a'dır.\n💡 İpucu: 0 dışındaki her sayının çarpma tersi vardır.",
+    "baglam_farki": null,
+    "pattern": "\\bçarpma işlemine göre ters(?:i|inin)?\\b",
+    "aliases": [
+      "çarpma tersi",
+      "çarpımsal ters"
+    ]
+  },
+  {
+    "id": "mat_3f06d01a5b76d2a1",
+    "base_id": "mat_3f06d01a5b76d2a1",
+    "term": "iç açıortay",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir üçgende bir köşedeki iç açıyı iki eşit parçaya bölen doğru parçasıdır.\n💡 İpucu: İç açıortay, karşı kenarı komşu kenarların uzunlukları oranında böler.",
+    "baglam_farki": null,
+    "pattern": "\\biç açıortay\\b",
+    "aliases": [
+      "iç açıortayı",
+      "iç açıortaydır"
+    ]
+  },
+  {
+    "id": "mat_5844186c85e91fda",
+    "base_id": "mat_5844186c85e91fda",
+    "term": "koşul bağlacı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "\"p ise q\" biçiminde kurulan ve p doğruyken q'nun da doğru olmasını gerektiren mantık bağlacıdır.\n💡 İpucu: Algoritmalarda \"eğer ... ise ...\" koşullu komutlarını ifade eder.",
+    "baglam_farki": null,
+    "pattern": "\\bİse\\b",
+    "aliases": [
+      "ise bağlacı",
+      "koşul bağlacı"
+    ]
+  },
+  {
+    "id": "mat_f67b29f7bdcee1cf",
+    "base_id": "mat_f67b29f7bdcee1cf",
+    "term": "alt çeyrek",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sıralanmış bir veri grubunun alt yarısının ortanca değeridir.\n💡 İpucu: Verinin %25'inin altında kaldığı değeri gösterir.",
+    "baglam_farki": null,
+    "pattern": "\\bAlt\\s+çeyrek\\b",
+    "aliases": [
+      "alt çeyrek değeri",
+      "Q1"
+    ]
+  },
+  {
+    "id": "mat_d5a1d6e996aaae12",
+    "base_id": "mat_d5a1d6e996aaae12",
+    "term": "üst çeyrek",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sıralanmış bir veri grubunun üst yarısının ortanca değeridir.\n💡 İpucu: Verinin %75'inin altında kaldığı değeri gösterir.",
+    "baglam_farki": null,
+    "pattern": "\\bÜst\\s+çeyrek\\b",
+    "aliases": [
+      "üst çeyrek değeri",
+      "Q3"
+    ]
+  },
+  {
+    "id": "mat_b8dd71ecf2bcb833",
+    "base_id": "mat_b8dd71ecf2bcb833",
+    "term": "iki yönlü tablo",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki farklı değişkenin kategorilerini satır ve sütunlarda göstererek verileri özetleyen tablodur.\n💡 İpucu: Satır ve sütun toplamlarını kontrol ederek eksik verileri bulabilirsin.",
+    "baglam_farki": null,
+    "pattern": "\\biki\\s+yönlü\\s+tablo\\b",
+    "aliases": [
+      "iki yönlü tablo"
+    ]
+  },
+  {
+    "id": "mat_af27f04832b6786e",
+    "base_id": "mat_af27f04832b6786e",
+    "term": "üçsel sayı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "9 katı yalnızca 3 rakamlarından oluşan bir sayıya eşit olan doğal sayıya denir.\n💡 İpucu: 9·n = 33...3 biçimindeki sayıları düşün; en küçüğü 9·37 = 333'tür.",
+    "baglam_farki": null,
+    "pattern": "\\büçsel\\s+sayı\\b",
+    "aliases": [
+      "üçsel sayılar"
+    ]
+  },
+  {
+    "id": "mat_0820af18310cd1ab",
+    "base_id": "mat_0820af18310cd1ab",
+    "term": "rakamsal genişlik",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Rakamları farklı bir doğal sayıda en büyük rakam ile en küçük rakam arasındaki farka denir.\n💡 İpucu: 8 genişlik için rakam çiftleri (0,8) veya (1,9) olur; sayı üç basamaklı ve rakamları farklı olmalı.",
+    "baglam_farki": null,
+    "pattern": "\\brakamsal\\s+genişli\\w*\\b",
+    "aliases": [
+      "rakamsal genişliği"
+    ]
+  },
+  {
+    "id": "mat_b285d00e2840ff5b",
+    "base_id": "mat_b285d00e2840ff5b",
+    "term": "bitişik sayı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Onlar basamağındaki rakamın karesi, birler ve yüzler basamağındaki rakamların yan yana yazılmasıyla oluşan üç basamaklı doğal sayıya denir.\n💡 İpucu: Onlar rakamı 0–3 arasında olmalı; karesi iki basamaklıysa birler ve yüzler rakamı olarak okunur.",
+    "baglam_farki": null,
+    "pattern": "\\bbitişik\\s+sayı\\w*\\b",
+    "aliases": [
+      "bitişik sayılar"
+    ]
+  },
+  {
+    "id": "mat_5156158c330804d9",
+    "base_id": "mat_5156158c330804d9",
+    "term": "Fahrenheit-Celsius dönüşümü",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki sıcaklık ölçeği arasındaki geçişi sağlayan bağıntıdır; F = (9/5)·C + 32 ile hesaplanır.\n💡 İpucu: Yanlış kaydedilen değeri bulmak için doğru ortalamayla farkı karşılaştır.",
+    "baglam_farki": null,
+    "pattern": "\\bFahrenheit\\b|\\bCelsius\\b",
+    "aliases": [
+      "°F",
+      "°C",
+      "sıcaklık dönüşümü"
+    ]
+  },
+  {
+    "id": "mat_ac6ace1c6003abaa",
+    "base_id": "mat_ac6ace1c6003abaa",
+    "term": "ardışık tek sayılar",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aralarında 2 fark bulunan tek sayılardır; örneğin 13 ile 15 gibi.\n💡 İpucu: İki basamaklı ardışık tek sayılarda onlar ve birler basamağı ilişkisini yaz.",
+    "baglam_farki": null,
+    "pattern": "\\bardışık tek\\b",
+    "aliases": [
+      "ardışık tek doğal sayı"
+    ]
+  },
+  {
+    "id": "mat_a9421164d7933df7",
+    "base_id": "mat_a9421164d7933df7",
+    "term": "Fahrenheit",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sıcaklık ölçmede kullanılan bir birimdir; su 32 °F'de donar, 212 °F'de kaynar.\n💡 İpucu: Celsius'tan çevirmek için F = 9/5·C + 32 formülünü kullan.",
+    "baglam_farki": null,
+    "pattern": "\\bFahrenheit\\b",
+    "aliases": [
+      "°F"
+    ]
+  },
+  {
+    "id": "mat_f05ca418eaf93a42",
+    "base_id": "mat_f05ca418eaf93a42",
+    "term": "Celsius",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sıcaklık ölçmede kullanılan bir birimdir; su 0 °C'de donar, 100 °C'de kaynar.\n💡 İpucu: Günlük hayatta ve bilimde en yaygın kullanılan sıcaklık birimidir.",
+    "baglam_farki": null,
+    "pattern": "\\bCelsius\\b",
+    "aliases": [
+      "°C",
+      "santigrat"
+    ]
+  },
+  {
+    "id": "mat_13003324d66fc352",
+    "base_id": "mat_13003324d66fc352",
+    "term": "pozitif",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sıfırdan büyük olan sayıları belirten ifadedir.\n💡 İpucu: Pozitif sayılar sayı doğrusunda sıfırın sağında yer alır.",
+    "baglam_farki": null,
+    "pattern": "\\bpozitif\\b",
+    "aliases": [
+      "artı"
+    ]
+  },
+  {
+    "id": "mat_a291204c4312011d",
+    "base_id": "mat_a291204c4312011d",
+    "term": "ortalama",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir veri grubundaki tüm değerlerin toplamının değer sayısına bölünmesiyle bulunan değerdir.\n💡 İpucu: Ortalama, verilerin dengelendiği orta noktayı gösterir.",
+    "baglam_farki": null,
+    "pattern": "\\bortalama\\b",
+    "aliases": [
+      "aritmetik ortalama"
+    ]
+  },
+  {
+    "id": "mat_45a13d79bbcc310e",
+    "base_id": "mat_45a13d79bbcc310e",
+    "term": "tekrar",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kelime veya ifadenin art arda birden çok kez yazılması veya söylenmesidir.\n💡 İpucu: Tekrarlı dizilerde belirli bir harfin sayısı, döngü uzunluğuna göre hesaplanır.",
+    "baglam_farki": null,
+    "pattern": "\\btekrar\\b",
+    "aliases": []
+  },
+  {
+    "id": "mat_9bab966cf296d9ef",
+    "base_id": "mat_9bab966cf296d9ef",
+    "term": "Tek Sayı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "2 ile bölündüğünde kalanı 1 olan tam sayıdır; ...3, -1, 1, 3, 5... gibi sayılardır. İki tek sayının toplamı çift, iki tek sayının çarpımı tektir.\n💡 İpucu: Tek/çift sorularında sayıları 2k+1 (tek) veya 2k (çift) biçiminde yazıp toplam-çarpım kurallarını uygula.",
+    "baglam_farki": null,
+    "pattern": "\\btek sayı(?:dır|dır|lar)?\\b",
+    "aliases": [
+      "tek sayı"
+    ]
+  },
+  {
+    "id": "mat_0097f9ff9264274b",
+    "base_id": "mat_0097f9ff9264274b",
+    "term": "Fonksiyon Grafiği Yorumlama",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Verilen grafik parçalarından fonksiyonların değerleri, artış-azalış yönleri ve kesişimleri hakkında sonuç çıkarmaktır.\n💡 İpucu: Grafikte hangi fonksiyon üstte/altta ise o noktada değeri büyüktür; f(a) < g(a) ise f'nin grafiği o noktada daha aşağıdadır.",
+    "baglam_farki": null,
+    "pattern": "\\bgrafiklerinin (?:bir kısmı|eksik kısımları)\\b",
+    "aliases": [
+      "grafik yorumlama"
+    ]
+  },
+  {
+    "id": "mat_c412504a2c5f0236",
+    "base_id": "mat_c412504a2c5f0236",
+    "term": "Saat Yönü / Saat Yönünün Tersi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Saat ibresinin döndüğü yön saat yönü, tersi ise saat yönünün tersidir; daire üzerinde dönüş yönünü belirtir.\n💡 İpucu: Dairesel düğme sorularında tam tur 360°'dir; 8 çizgili butonda her adım 360°/8 = 45°'dir.",
+    "baglam_farki": null,
+    "pattern": "\\bsaat yön(?:ü|ünde|ünün tersinde)\\b",
+    "aliases": [
+      "saat yönü",
+      "saat yönünün tersi"
+    ]
+  },
+  {
+    "id": "mat_0140ff40d25ea44e",
+    "base_id": "mat_0140ff40d25ea44e",
+    "term": "İndirim Problemi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ürün fiyatının belirli bir miktar veya oranla düşürülmesidir; indirim sonrası ödenen tutar, eski fiyattan indirim miktarı çıkarılarak bulunur.\n💡 İpucu: İndirimli toplam = eski toplam + yeni ürün fiyatı − (indirim uygulanan ürün sayısı × indirim miktarı) eşitliğini kur.",
+    "baglam_farki": null,
+    "pattern": "\\bindirim(?:le|yle)?\\b",
+    "aliases": [
+      "indirim",
+      "kampanya"
+    ]
+  },
+  {
+    "id": "mat_762741c259b4f4a4",
+    "base_id": "mat_762741c259b4f4a4",
+    "term": "Kalite Kontrol / Seçkisiz Seçim",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ürünlerden rastgele örnekler seçilerek hatalı (defolu) olup olmadığının incelenmesidir; olasılık hesabında kombinasyonla seçim yapılır.\n💡 İpucu: 'Rastgele 2 tanesi seçiliyor' ifadesi C(n, 2) ile seçim yapılacağını gösterir; defolu sayısını x diyeip olasılık eşitliği kur.",
+    "baglam_farki": null,
+    "pattern": "\\bkalite kontrolü\\b",
+    "aliases": [
+      "kalite kontrol",
+      "rastgele seçim"
+    ]
+  },
+  {
+    "id": "mat_fe476971fcf1b8bb",
+    "base_id": "mat_fe476971fcf1b8bb",
+    "term": "Şerit Değiştirme / Ağ Akışı Problemi",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Belirli bölmeler (şeritler) arasında geçiş yapan öğelerin sayısının korunumuyla başlangıç değerlerini bulma problemidir.\n💡 İpucu: Her şeridin son sayısı = başlangıç + gelen − giden eşitliğini kur; toplam araç sayısı sabit kalır.",
+    "baglam_farki": null,
+    "pattern": "\\bşerit değiştirmiştir\\b",
+    "aliases": [
+      "şerit değiştirme",
+      "geçiş problemi"
+    ]
+  },
+  {
+    "id": "mat_24ec11480dcc7086",
+    "base_id": "mat_24ec11480dcc7086",
+    "term": "İkizkenar üçgen",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki kenarının uzunluğu eşit olan üçgendir. Bu eşit kenarların karşısındaki açılar da birbirine eşittir.\n💡 İpucu: İkizkenarda taban açıları eşittir; tepe açı biliniyorsa taban açı = (180 − tepe açı) ÷ 2.",
+    "baglam_farki": null,
+    "pattern": "\\bikizkenar\\s*[üu]çgen\\w*",
+    "aliases": [
+      "ikizkenar üçgeni"
+    ]
+  },
+  {
+    "id": "mat_b1310cd67a86723d",
+    "base_id": "mat_b1310cd67a86723d",
+    "term": "Katlama",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şeklin bir doğru boyunca iki yarıya bölünüp üst üste getirilmesidir. Katlanan parçaların uzunlukları ve açıları eşitliğini korur.\n💡 İpucu: Katlama çizgisi bir simetri ekseni gibi davranır; katlanan kenarlar birbirine eş olur.",
+    "baglam_farki": null,
+    "pattern": "\\bkatlan\\w*",
+    "aliases": [
+      "katlanması",
+      "katlama çizgisi"
+    ]
+  },
+  {
+    "id": "mat_d164d08bd4218f17",
+    "base_id": "mat_d164d08bd4218f17",
+    "term": "Saat yönü",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir dönüşün saat ibresinin hareket yönünde, yani yukarıdan sağa doğru yapılmasıdır. Tersi yönüne saat yönünün tersi denir.\n💡 İpucu: Saat yönünde dönüş açıları toplanırken yön işaretine dikkat et.",
+    "baglam_farki": null,
+    "pattern": "\\bsaat\\s*y[öo]n[üu]nde\\w*",
+    "aliases": [
+      "saat yönünde dönme",
+      "saat yönü yönünde"
+    ]
+  },
+  {
+    "id": "mat_aca35cd802954380",
+    "base_id": "mat_aca35cd802954380",
+    "term": "Hipotenüs",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Dik üçgende 90 derecelik açının karşısındaki, en uzun kenardır.\n💡 İpucu: Hipotenüs dik üçgende dik açıya bakan kenardır; Pisagor teoreminde kullanılır.",
+    "baglam_farki": null,
+    "pattern": "\\bhipotenüs(?:leri|leri)?\\b",
+    "aliases": [
+      "hipotenüsleri"
+    ]
+  },
+  {
+    "id": "mat_ad0dab32d5fcdf81",
+    "base_id": "mat_ad0dab32d5fcdf81",
+    "term": "Doğrusal",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aynı doğru üzerinde bulunan noktalara denir.\n💡 İpucu: Üç nokta doğrusalsa aradaki nokta, uçlardaki iki noktayı birleştiren doğrunun üzerindedir.",
+    "baglam_farki": null,
+    "pattern": "\\bdoğrusal\\b",
+    "aliases": [
+      "doğrusal noktalar"
+    ]
+  },
+  {
+    "id": "mat_df28b1ec6e6df3cb",
+    "base_id": "mat_df28b1ec6e6df3cb",
+    "term": "Çokgen",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "En az üç kenarı olan kapalı düzlemsel şekle denir.\n💡 İpucu: n kenarlı çokgenin iç açıları toplamı (n-2)·180 derecedir.",
+    "baglam_farki": null,
+    "pattern": "\\bçokgen\\s+sembolünün\\b",
+    "aliases": [
+      "çokgen"
+    ]
+  },
+  {
+    "id": "mat_0e86fab19bb4189c",
+    "base_id": "mat_0e86fab19bb4189c",
+    "term": "Ardışık tam sayı",
+    "subject": "MAT",
+    "ders": "MAT",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ard arda gelen, aralarındaki fark 1 olan tam sayılardır.\n💡 İpucu: n tane ardışık tam sayı n, n+1, n+2, ... biçiminde yazılır.",
+    "baglam_farki": null,
+    "pattern": "\\bardışık\\s+tam\\s+sayı\\b",
+    "aliases": [
+      "ardışık sayılar"
+    ]
   }
 ]

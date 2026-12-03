@@ -68,3 +68,24 @@ export function canUseInstitutionalFeature(
   if (!org || org.role === 'student') return false;
   return org.role === 'owner' || org.role === 'teacher';
 }
+
+/** Aktif kurumsal plandaki yönetici veya öğretmen personel hesabı olup olmadığını döner. */
+export function isInstitutionalStaff(
+  org: OrganizationMembership | null,
+  now: Date = new Date(),
+): boolean {
+  return canUseInstitutionalFeature(org, 'course_analytics', now);
+}
+
+/** Önbellekten okunan verinin geçerli bir OrganizationMembership olup olmadığını doğrular. */
+export function isOrganizationMembership(value: unknown): value is OrganizationMembership {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Partial<OrganizationMembership>;
+  return typeof candidate.id === 'string' && candidate.id.length > 0
+    && typeof candidate.name === 'string' && candidate.name.length > 0
+    && typeof candidate.inviteCode === 'string'
+    && (candidate.plan === 'free' || candidate.plan === 'institutional')
+    && (candidate.planExpiresAt === null || typeof candidate.planExpiresAt === 'string')
+    && (candidate.role === 'owner' || candidate.role === 'teacher' || candidate.role === 'student')
+    && typeof candidate.joinedAt === 'string';
+}

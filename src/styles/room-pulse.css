@@ -1,0 +1,132 @@
+/* Sessiz Sınıf Nabzı — Öğrenci alt hapı & Öğretmen üst-sağ bildirim sayacı */
+.student-pulse-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(74px + var(--safe-bottom));
+  transform: translateX(-50%);
+  z-index: 1450;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 9999px;
+  border: 1px solid var(--hud-border);
+  background: color-mix(in srgb, var(--hud-bg) 88%, transparent);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Botbar gizliyken veya üstte/yandayken altta nefes alan konuma iner */
+body:is([data-dock-collapsed="true"], [data-dock-position="top"], [data-dock-position="left"], [data-dock-position="right"]) .student-pulse-bar {
+  bottom: calc(14px + var(--safe-bottom));
+}
+body:is(.auth-gate-active, .welcome-active, .profile-active, .online-screen-active) .student-pulse-bar,
+body:is(.auth-gate-active, .welcome-active, .profile-active, .online-screen-active) .host-pulse-pill {
+  display: none !important;
+}
+
+.student-pulse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--paper-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+}
+.student-pulse-btn:hover { background: color-mix(in srgb, var(--paper-text) 8%, transparent); }
+.student-pulse-btn:active { transform: scale(0.95); }
+.student-pulse-btn:disabled { opacity: 0.6; cursor: default; }
+.student-pulse-btn.is-sent { background: color-mix(in srgb, #10b981 18%, transparent); color: #10b981; }
+
+.spulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+.student-pulse-btn.is-missed .spulse-dot { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.55); }
+.student-pulse-btn.is-confused .spulse-dot { background: #f43f5e; box-shadow: 0 0 6px rgba(244, 63, 94, 0.55); }
+
+.host-pulse-pill {
+  position: fixed;
+  top: calc(14px + var(--safe-top));
+  right: 14px;
+  z-index: 1550;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 9999px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: color-mix(in srgb, var(--hud-bg) 94%, transparent);
+  color: var(--paper-text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.host-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #f59e0b;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65);
+  animation: hostPulseWave 1.8s ease-out infinite;
+}
+.host-pulse-pill.is-bump { animation: hostPulseBump 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+@keyframes hostPulseWave {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); }
+  70% { box-shadow: 0 0 0 9px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+@keyframes hostPulseBump {
+  0% { transform: scale(0.92); }
+  55% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .host-pulse-dot, .host-pulse-pill.is-bump { animation: none; }
+}
+.live-draw-badge {
+  position: fixed;
+  top: calc(12px + var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9996;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  background: color-mix(in srgb, var(--hud-bg) 94%, transparent);
+  color: var(--paper-text);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.live-draw-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #ef4444;
+  animation: hostPulseWave 1.5s ease-out infinite;
+}
+@media print { .student-pulse-bar, .host-pulse-pill, .live-draw-badge { display: none !important; } }

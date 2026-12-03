@@ -69,8 +69,6 @@
 .console-nav-action[hidden],
 .profile-edit-name-btn[hidden],
 #displayNameEditor:not([hidden]) ~ .profile-edit-name-btn,
-body.welcome-active [data-action="cycle-column-count"],
-body.welcome-active [data-action="cycle-zoom-level"],
 body.welcome-active [data-action="toggle-xray-sound"],
 body:not(.in-room) .console-nav-leave-room {
   display: none !important;

@@ -1,11 +1,11 @@
-/* Hoca & Öğrenci Ortak Drawer Stilleri */
+/* Hoca & Öğrenci Ortak Sınıf Paneli Stilleri (modern cam & nefes alan hiyerarşi) */
 .teacher-drawer-overlay,
 .student-drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   z-index: 10000;
   display: flex;
   align-items: center;
@@ -15,59 +15,68 @@
 
 .teacher-drawer-card,
 .student-drawer-card {
-  background: var(--paper-bg);
-  border: 1px solid var(--paper-border);
-  border-radius: 16px;
+  background: rgba(20, 20, 24, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
   width: 100%;
-  padding: 18px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+body:not(.dark-mode) .teacher-drawer-card,
+body:not(.dark-mode) .student-drawer-card {
+  background: rgba(250, 250, 252, 0.88);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .teacher-drawer-card { max-width: 520px; max-height: min(680px, 90vh); overflow-y: auto; }
-.student-drawer-card { max-width: 360px; }
+.student-drawer-card { max-width: 380px; }
 
 .teacher-drawer-header,
 .student-drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--paper-border);
-  margin-bottom: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--paper-border) 70%, transparent);
+  margin-bottom: 14px;
 }
 
 .student-drawer-title {
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
   color: var(--paper-text);
 }
 
 .teacher-drawer-tabs {
   display: flex;
-  gap: 6px;
-  background: rgba(125, 125, 125, 0.08);
+  gap: 4px;
+  background: color-mix(in srgb, var(--paper-text) 8%, transparent);
   padding: 3px;
-  border-radius: 8px;
+  border-radius: 9999px;
 }
 
 .btn-drawer-tab {
   background: transparent;
   border: none;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 750;
   color: var(--paper-text-muted);
-  padding: 5px 12px;
-  border-radius: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.16s ease;
 }
 
 .btn-drawer-tab.active {
   background: var(--paper-bg);
   color: var(--paper-text);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
 }
 
 /* Akış & İstatistik Listesi */

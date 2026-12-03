@@ -29,7 +29,8 @@ export function updateBookletQuestions() {
   const isTde = state.currentSubject === 'TDE' || Array.from(state.selectedCourses).some(c => c.includes('EDEBİYAT') || c.includes('TÜRK DİLİ'));
   const validTopicKeys = isTde ? new Set(getAggregatedTopics().map(t => t.key)) : null;
 
-  const filtered = state.allData.filter(q => {
+  const pool = state.questionSourceMode === 'variants' ? state.variantData : state.allData;
+  const filtered = pool.filter(q => {
     if (state.selectedCourses.size > 0) {
       if (!state.selectedCourses.has(q.ders)) return false;
     } else if (state.currentSubject) {
@@ -50,7 +51,13 @@ export function updateBookletQuestions() {
     return true;
   });
 
-  if (state.selectedExamPeriod) {
+  const shuffleChecked = typeof document !== 'undefined' && Boolean(document.getElementById('chkShuffleSelected')?.checked);
+  if (shuffleChecked) {
+    for (let i = filtered.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+    }
+  } else if (state.selectedExamPeriod) {
     filtered.sort((a, b) => {
       const noA = Number(a.soru_no || 0);
       const noB = Number(b.soru_no || 0);
@@ -78,7 +85,7 @@ export function updateTopBadge(customTitle) {
   const badgeBtn = document.getElementById('topCenterBadge');
 
   if (state.isLibraryMode) {
-    if (emojiEl) emojiEl.textContent = state.libraryTab === 'rematch' ? '⚔️' : '🔖';
+    if (emojiEl) emojiEl.textContent = state.libraryTab === 'rematch' ? '🔥' : '🔖';
     if (textEl) textEl.textContent = state.libraryTab === 'rematch' ? 'Rövanşlar' : 'Kaydedilenler';
     if (badgeBtn) {
       badgeBtn.title = state.libraryTab === 'rematch' ? 'Rövanşlar (Tüm Dersler)' : 'Kaydedilen Sorular';

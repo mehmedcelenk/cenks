@@ -27,6 +27,7 @@ export const StorageKeys = {
   MASCOT_ID: 'aol_mascot_id_v1',
   MASCOT_POS: 'aol_mascot_pos_v1',
   PENDING_ORG_INVITE: 'aol_pending_org_invite',
+  ORGANIZATION_CACHE: 'aol_organization_cache_v1',
   PENDING_ROOM_JOIN: 'aol_pending_room_join',
   BOOKLET_VIEW: 'aol_booklet_view_v1',
   STUDY_MODE: 'aol_study_mode_v1',
@@ -50,6 +51,7 @@ export const progressKeys: ReadonlySet<StorageKey> = new Set([
   StorageKeys.WATER_STREAK, StorageKeys.LAST_STREAK_DATE, StorageKeys.RESUME_STATE,
   StorageKeys.ELIMINATED_CHOICES, StorageKeys.ELIMINATED_WRONG_CHOICES,
   StorageKeys.RESPONSIBLE_COURSES, StorageKeys.MASCOT_ID,
+  StorageKeys.ORGANIZATION_CACHE,
 ]);
 
 export function progressStorageKey(key: StorageKey, owner: ProgressOwner): string {

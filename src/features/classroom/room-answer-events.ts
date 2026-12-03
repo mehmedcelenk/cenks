@@ -24,13 +24,21 @@ function isAnswerRevokedPayload(value: unknown): value is AnswerRevokedPayload {
 export function initRoomAnswerEvents(): void {
   if (initialized) return;
   initialized = true;
+  const resetStreak = () => { currentStreak = 0; };
+  onStateChange('study:changed', resetStreak);
+  onStateChange('auth:signout', resetStreak);
+  roomService.subscribe(room => { if (!room.roomId) currentStreak = 0; });
+
   onStateChange('answer:marked', (payload) => {
     if (!isAnswerMarkedPayload(payload)) return;
-    if (payload.isCorrect) {
-      currentStreak += 1;
-      if (STREAK_MILESTONES.has(currentStreak)) roomService.recordStreak(currentStreak);
-    } else {
-      currentStreak = 0;
+    if (!roomService.getState().roomId) return;
+    if (!payload.isReview) {
+      if (payload.isCorrect) {
+        currentStreak += 1;
+        if (STREAK_MILESTONES.has(currentStreak)) roomService.recordStreak(currentStreak);
+      } else {
+        currentStreak = 0;
+      }
     }
     roomService.logStudentAnswer(payload.qid, payload.isCorrect);
   }, 20);

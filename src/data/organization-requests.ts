@@ -16,18 +16,22 @@ export interface OrganizationJoinRequestItem {
 async function callRpc(session: AuthSession, rpc: string, body: Record<string, unknown>): Promise<unknown> {
   const config = getSupabaseConfig();
   if (!config || !session.accessToken) return null;
-  const res = await fetch(`${config.url}/rest/v1/rpc/${rpc}`, {
-    method: 'POST',
-    headers: {
-      apikey: config.anonKey,
-      Authorization: `Bearer ${session.accessToken}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(6000),
-  });
-  if (!res.ok) return null;
-  return res.status === 204 ? true : res.json().catch(() => null);
+  try {
+    const res = await fetch(`${config.url}/rest/v1/rpc/${rpc}`, {
+      method: 'POST',
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${session.accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return null;
+    return res.status === 204 ? true : res.json().catch(() => null);
+  } catch {
+    return null;
+  }
 }
 
 /** Kayıtlı kurumları isimle arar (en fazla 8 sonuç). */

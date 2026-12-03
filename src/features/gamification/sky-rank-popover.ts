@@ -1,5 +1,6 @@
 import { registerActions } from '../../app/actions.ts';
 import { state } from '../../app/state.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { formatStars, getSkyRank, renderSkyIconSvg, renderWhiteStarSvg, SKY_TIERS } from '../../shared/sky-rank.ts';
 
@@ -68,6 +69,7 @@ function renderSkyRankCard(): void {
 }
 
 export function openSkyRankPopover(): void {
+  if (isInstitutionalStaff(state.organization)) return;
   const overlay = getOverlay();
   if (!overlay) return;
   renderSkyRankCard();

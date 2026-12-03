@@ -26,6 +26,15 @@ export function renderDrawerTopics() {
     return;
   }
 
+  if (state.questionSourceMode === 'variants' && state.variantData.length === 0) {
+    const tabsContainer = document.getElementById('drawerViewModeTabs');
+    if (tabsContainer) tabsContainer.style.display = 'none';
+    if (headerLbl) headerLbl.textContent = 'Oyunlaştırılmış Sorular';
+    if (allBtn) { allBtn.style.display = 'none'; allBtn.onclick = null; }
+    if (container) container.innerHTML = '<div class="variant-empty">Bu ders için oyunlaştırılmış soru bulunamadı. Çıkmış Sorular moduna dönün veya MAT/FIZ gibi desteklenen bir ders seçin.</div>';
+    return;
+  }
+  if (allBtn) allBtn.style.display = '';
   const isTde = state.currentSubject === 'TDE' || Array.from(state.selectedCourses).some(c => c.includes('EDEBİYAT') || c.includes('TÜRK DİLİ'));
 
   const tabsContainer = document.getElementById('drawerViewModeTabs');

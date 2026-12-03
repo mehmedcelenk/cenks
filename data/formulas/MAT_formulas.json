@@ -590,5 +590,1315 @@
       "AB, AC üçgenin iki kenarı"
     ],
     "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgende alan",
+    "ad": "Kenarortay Alan Eşitliği Kuralı",
+    "ifade": "A(\\triangle ABD) = A(\\triangle ADC) = \\frac{1}{2} A(\\triangle ABC)",
+    "ne_zaman_kullanilir": "Bir üçgenin bir kenarına ait kenarortay çizildiğinde, oluşan iki küçük üçgenin alanlarının eşit olduğunu ve her birinin ana üçgenin alanının yarısına eşit olduğunu hızlıca belirlemek için kullanılır.",
+    "nasil_bulunur": "Kenarortay, köşeyi karşı kenarın orta noktasına bağlar. Bu durumda iki küçük üçgenin tabanları eşit (BD = DC) ve yükseklikleri ortaktır (A köşesinden BC'ye indirilen dikme). Eşit taban ve eşit yükseklik, eşit alan demektir.",
+    "ornek": "ABC üçgeninin alanı 24 birimkare ise ve AD kenarortay ise, ABD üçgeninin alanı 12 birimkaredir.",
+    "ipucu": "Kenarortay gördüğünde 'Alanı ikiye böler' kuralını hatırla. Üç kenarortayın kesişimi (ağırlık merkezi) üçgeni 6 eşit alanlı parçaya böler.",
+    "id": "b95c1c86b90ad89984ed",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "A(\\triangle ABC): ABC üçgeninin toplam alanı",
+      "A(\\triangle ABD): ABD üçgeninin alanı",
+      "A(\\triangle ADC): ADC üçgeninin alanı",
+      "D: BC kenarının orta noktası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgende alan",
+    "ad": "İki Kenar ve Aralarındaki Açı ile Alan Formülü",
+    "ifade": "A = \\frac{1}{2} \\cdot a \\cdot b \\cdot \\sin(C)",
+    "ne_zaman_kullanilir": "Üçgenin iki kenar uzunluğu ve bu kenarların arasındaki açının ölçüsü bilindiğinde kullanılır. Yüksekliği doğrudan bulmanın zor olduğu durumlarda pratik bir yöntemdir.",
+    "nasil_bulunur": "Bilinen iki kenar uzunluğu çarpılır, aralarındaki açının sinüs değeri bulunur ve sonuç 2'ye bölünür.",
+    "ornek": "a=6, b=8 ve C=30° olan bir üçgenin alanı: A = 0.5 * 6 * 8 * sin(30°) = 0.5 * 48 * 0.5 = 12 birimkare.",
+    "ipucu": "Açı 90 derece ise sin(90)=1 olur ve formül dik üçgen alan formülüne (1/2 * taban * yükseklik) dönüşür. Açı 30, 45 veya 60 derece ise sinüs değerlerini ezberlemek işlemi hızlandırır.",
+    "id": "67f61bb32532da07cfa5",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "A: Üçgenin alanı",
+      "a: Bir kenarın uzunluğu",
+      "b: Diğer kenarın uzunluğu",
+      "C: a ve b kenarları arasındaki açı (radyan veya derece)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzer Üçgenlerde Alanlar Oranı Karesi Kuralı",
+    "ifade": "\\frac{A_1}{A_2} = \\left( \\frac{a_1}{a_2} \\right)^2",
+    "ne_zaman_kullanilir": "İki üçgenin benzer olduğu bilindiğinde ve kenar uzunlukları oranı verildiğinde, bu üçgenlerin alanları arasındaki oranı hızlıca bulmak için kullanılır.",
+    "nasil_bulunur": "1. İki üçgenin benzer olduğunu doğrula. 2. Karşılıklı gelen herhangi bir çift kenarın uzunluklarını belirle. 3. Bu kenarların oranını (benzerlik oranı k) hesapla. 4. Alanlar oranı, bu oranın karesine (k^2) eşittir.",
+    "ornek": "Benzerlik oranı 1/3 olan iki üçgenin alanları oranı (1/3)^2 = 1/9'dur.",
+    "ipucu": "Kenarlar doğrusal (1. dereceden) büyüme gösterirken, alanlar iki boyutlu olduğu için karesel (2. dereceden) büyüme gösterir. 'Kenar 2 katına çıkarsa, alan 4 katına çıkar' mantığını hatırla.",
+    "id": "bc3b9105c1056956ca3d",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "A_1: Birinci üçgenin alanı",
+      "A_2: İkinci üçgenin alanı",
+      "a_1: Birinci üçgenin bir kenar uzunluğu",
+      "a_2: İkinci üçgenin a_1'e karşılık gelen kenar uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Temel Benzerlik Teoreminde Ters Orantı Kontrolü",
+    "ifade": "\\frac{AD}{DB} = \\frac{AE}{EC} \\iff AD \\cdot EC = AE \\cdot DB",
+    "ne_zaman_kullanilir": "Bir üçgende DE // BC verildiğinde veya paralelliği kanıtlamak için kenar parçaları arasındaki oranı hızlıca doğrulamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Temel benzerlik teoremindeki oran eşitliğinin her iki tarafı içler dışlar çarpımı yapılarak elde edilir; böylece kesirli işlem yerine çarpım karşılaştırması yapılır.",
+    "ornek": "AD=4, DB=6, AE=6, EC=9 ise 4·9=36 ve 6·6=36 olduğundan oranlar eşittir ve DE // BC olur.",
+    "ipucu": "Çapraz çarpımlar eşitse paralellik vardır; eşit değilse DE ile BC paralel değildir. Oranları yazarken aynı köşeden başlayan parçaları aynı tarafa koy.",
+    "id": "1a54e6572e337459cd50",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "AD",
+      "DB",
+      "AE",
+      "EC"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Paralel Kesitlerde Orta Nokta Çarpanı",
+    "ifade": "\\frac{AD}{DB}=\\frac{AE}{EC}=\\frac{DE}{BC}",
+    "ne_zaman_kullanilir": "Bir üçgende bir kenara paralel çizilen doğru diğer iki kenarı kestiğinde, kesilen parçaların oranı ile paralel kesitin tabana oranını hızlıca kurmak için kullanılır.",
+    "nasil_bulunur": "Temel benzerlik teoreminde küçük üçgen ile büyük üçgen benzerdir; bu yüzden karşılıklı kenarların oranı eşittir. Paralel doğru, iki yan kenarı aynı oranda böler ve paralel kesit tabana aynı oranla benzer.",
+    "ornek": "AD=2, DB=4, AE=3, EC=6 ise oranlar 2/4=3/6=1/2 olur; DE/BC de 1/2'dir.",
+    "ipucu": "Paralel çizgiyi 'aynı oranı taşıyan makas' gibi düşün: yan kenarları aynı oranda keser, kesit de tabana aynı oranda benzer.",
+    "id": "bf2b10714d7807206b31",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "AD",
+      "DB",
+      "AE",
+      "EC",
+      "DE",
+      "BC"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzerlik Oranının Karekökü ile Uzunluk Bulma Kuralı",
+    "ifade": "k = \\sqrt{\\frac{A_1}{A_2}}",
+    "ne_zaman_kullanilir": "İki benzer üçgenin veya çokgenin alanları biliniyor ancak kenar uzunlukları oranı (benzerlik oranı) isteniyorsa kullanılır.",
+    "nasil_bulunur": "Alanların oranını hesaplayın, ardından bu oranın karekökünü alarak benzerlik oranını (k) bulun. Bulunan k değeri, karşılıklı kenar uzunluklarının oranına eşittir.",
+    "ornek": "Alanları 16 cm² ve 64 cm² olan iki benzer üçgenin benzerlik oranı k = \\sqrt{16/64} = \\sqrt{1/4} = 1/2'dir. Yani küçük üçgenin kenarları büyük üçgenin kenarlarının yarısıdır.",
+    "ipucu": "Alan oranı kareli olduğu için, uzunluk oranını bulmak için her zaman karekök alınmalıdır. Tersine, uzunluk oranı biliniyorsa alan oranı için kare alınır.",
+    "id": "57a971c1b658194757ea",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "k: Benzerlik oranı (uzunluklar oranı)",
+      "A_1: Birinci benzer şeklin alanı",
+      "A_2: İkinci benzer şeklin alanı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzer Üçgenlerde Açıortay Uzunlukları Oranı",
+    "ifade": "\\frac{l_1}{l_2} = k",
+    "ne_zaman_kullanilir": "İki üçgenin benzer olduğu bilindiğinde ve bu üçgenlerdeki karşılık gelen açıortayların uzunluklarından biri veya benzerlik oranı verildiğinde, diğer açıortay uzunluğunu veya benzerlik oranını bulmak için kullanılır.",
+    "nasil_bulunur": "Benzer üçgenlerde tüm karşılık gelen doğru parçaları (kenarlar, yükseklikler, kenarortaylar, açıortaylar) benzerlik oranı ile orantılıdır. Bu nedenle, açıortayların oranı da benzerlik oranına eşittir. Verilen iki açıortay uzunluğu bölünerek benzerlik oranı bulunur veya benzerlik oranı ile bir açıortay çarpılarak diğeri bulunur.",
+    "ornek": "ABC ve DEF üçgenleri benzerdir ve benzerlik oranı k=3'tür. ABC üçgenindeki A açısının açıortayı 6 cm ise, DEF üçgenindeki D açısının açıortayı kaç cm'dir?",
+    "ipucu": "Alan oranı karesi, hacim oranı küpü iken; uzunluklar (kenar, yükseklik, açıortay, kenarortay) doğrudan benzerlik oranı (k) ile orantılıdır. Açıortay da bir uzunluktur, karesini almayın.",
+    "id": "771f8852c35971e84887",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "l_1: Birinci üçgendeki açıortay uzunluğu",
+      "l_2: İkinci üçgendeki karşılık gelen açıortay uzunluğu",
+      "k: Benzerlik oranı (k = \\frac{a_1}{a_2})"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Temel Benzerlikte Çapraz Çarpım Köprüsü",
+    "ifade": "\\frac{AD}{DB}=\\frac{AE}{EC}\\;\\Longleftrightarrow\\;AD\\cdot EC=AE\\cdot DB",
+    "ne_zaman_kullanilir": "Bir üçgende DE // BC olacak şekilde D, AB üzerinde ve E, AC üzerinde alındığında, kenarlar üzerindeki parça uzunlukları arasındaki oranı hızlıca kurmak veya verilen üç uzunluktan dördüncüsünü bulmak için kullanılır.",
+    "nasil_bulunur": "Temel benzerlik teoreminden gelen AD/DB = AE/EC eşitliğinde paydalar çapraz çarpılır: AD ile EC bir köprü kurar, AE ile DB diğer köprüyü kurar. Böylece oran yerine tek bir çarpım eşitliği elde edilir; bilinmeyen yalnız bırakılarak çözülür.",
+    "ornek": "DE // BC, AD = 4, DB = 6, AE = 8 ise EC = x bulunur: 4/6 = 8/x → 4x = 48 → x = 12.",
+    "ipucu": "Köprü kuralı: 'Aynı harfin yanındakiyle değil, karşısındakiyle çarp.' Yani AD'nin karşısı EC, AE'nin karşısı DB gelir; çaprazdaki çarpımlar eşitlenir.",
+    "id": "d94ef968abb8648c0626",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "AD",
+      "DB",
+      "AE",
+      "EC"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzer Üçgenlerde Yükseklikler Oranı Kuralı",
+    "ifade": "\\frac{h_1}{h_2} = \\frac{a_1}{a_2} = k",
+    "ne_zaman_kullanilir": "İki benzer üçgenin karşılık gelen kenarlarına ait yükseklikleri veya benzerlik oranı bilindiğinde, diğer yükseklikleri veya kenar uzunluklarını bulmak için kullanılır.",
+    "nasil_bulunur": "Benzer üçgenlerde karşılık gelen yüksekliklerin oranı, karşılık gelen kenarların oranına (benzerlik oranına) eşittir. Bu oran sabittir.",
+    "ornek": "ABC ve DEF üçgenleri benzerdir. ABC'nin BC kenarına ait yükseklik 6 cm, DEF'nin EF kenarına ait yükseklik 9 cm ise, benzerlik oranı k = 6/9 = 2/3'tür. Eğer BC = 8 cm ise, EF = 8 / (2/3) = 12 cm olur.",
+    "ipucu": "Alan oranı karesi kuralını hatırla: Alanlar oranı k^2 ise, uzunluklar (kenar, yükseklik, açıortay, kenarortay) oranı k'dır. Yükseklik de bir uzunluktur.",
+    "id": "842262bee2b554972e47",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "h_1: Birinci üçgenin bir kenarına ait yükseklik",
+      "h_2: İkinci üçgenin karşılık gelen kenarına ait yükseklik",
+      "a_1: Birinci üçgenin o kenar uzunluğu",
+      "a_2: İkinci üçgenin karşılık gelen kenar uzunluğu",
+      "k: Benzerlik oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Temel Benzerlikte Paralel Kesit Bölme Toplamı",
+    "ifade": "\\frac{AD}{DB}=\\frac{AE}{EC}\\quad\\Longleftrightarrow\\quad \\frac{AD}{AB}=\\frac{AE}{AC}=\\frac{DE}{BC}",
+    "ne_zaman_kullanilir": "Bir üçgende bir kenara paralel çizilen doğru diğer iki kenarı kestiğinde, paralel doğrunun ayırdığı parçalar ile tüm kenarlar arasındaki oranı tek adımda kurmak için kullanılır.",
+    "nasil_bulunur": "Temel benzerlik teoreminde paralel kesit, üçgenin iki kenarını orantılı biçimde böler. Parça/parça oranı, parça/bütün oranına eşitlenir; bu eşitlikte bütün kenar, iki parçanın toplamı olarak yazılır. Böylece hem iç bölme oranı hem de küçük üçgenin büyük üçgene benzerlik oranı aynı ifadede elde edilir.",
+    "ornek": "ABC üçgeninde DE ∥ BC, AD=4, DB=6, AE=6, EC=9 olsun. O zaman AD/DB=4/6=2/3 ve AE/EC=6/9=2/3; ayrıca AD/AB=4/10=2/5 ve AE/AC=6/15=2/5 olur. DE/BC de 2/5'e eşittir.",
+    "ipucu": "Paralel kesitin oluşturduğu küçük üçgen ile büyük üçgen benzerdir; bu yüzden 'parça/parça = parça/bütün' yazarken bütün kenarı parçaların toplamı olarak düşün.",
+    "id": "2b0c6cde8c8bbb4f20bf",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "AD",
+      "DB",
+      "AE",
+      "EC",
+      "AB",
+      "AC",
+      "DE",
+      "BC"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzer Üçgenlerde Kenarortay Uzunlukları Oranı",
+    "ifade": "\\frac{v_a}{v'_a} = \\frac{b}{b'} = \\frac{c}{c'} = k",
+    "ne_zaman_kullanilir": "İki üçgenin benzer olduğu bilindiğinde ve bu üçgenlerden birindeki kenarortay uzunluğu verilip diğerindeki karşılık gelen kenarortay uzunluğu sorulduğunda veya benzerlik oranı kenarortaylar üzerinden hesaplanmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Benzerlik oranı (k), üçgenlerin karşılıklı kenar uzunluklarının oranına eşittir. Benzerlik teoremlerine göre, benzer üçgenlerde karşılıklı kenarortayların uzunlukları da bu benzerlik oranına eşittir. Yani kenarortaylar da diğer tüm karşılıklı doğru parçaları (kenar, yükseklik, açıortay vb.) gibi k ile çarpılır.",
+    "ornek": "ABC üçgeni ile A'B'C' üçgeni benzerdir ve benzerlik oranı k=2'dir. ABC üçgenindeki A köşesine ait kenarortay 5 cm ise, A'B'C' üçgenindeki karşılık gelen kenarortay 10 cm'dir.",
+    "ipucu": "Kenarortay, yükseklik ve açıortay gibi 'iç doğru parçaları' benzerlik oranını korur. Sadece alan oranı k^2, hacim oranı k^3 olur. Uzunluklar her zaman k ile orantılıdır.",
+    "id": "07fe2f0b9bb5f6c1e9d2",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "v_a: Birinci üçgendeki A köşesinden inen kenarortay uzunluğu",
+      "v'_a: Benzer ikinci üçgendeki A' köşesinden inen kenarortay uzunluğu",
+      "b, b': A köşesine komşu kenarlar (veya oranı alınan diğer kenar çiftleri)",
+      "c, c': A köşesine komşu diğer kenarlar",
+      "k: Benzerlik oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Temel Benzerlikte Paralel Kesitin Üst Parçayı Kendi Oranıyla Ölçme Kuralı",
+    "ifade": "\\frac{AD}{DB}=\\frac{AE}{EC}=\\frac{DE}{BC}",
+    "ne_zaman_kullanilir": "Bir üçgende bir kenara paralel çizilen doğru diğer iki kenarı kesiyorsa, kesilen kenar parçalarının oranı ile paralel kesitin tabana oranını aynı anda kontrol etmek veya bilinmeyen bir parçayı bulmak için kullanılır.",
+    "nasil_bulunur": "Paralel doğrunun oluşturduğu küçük üçgen ile büyük üçgen benzerdir. Benzerlik oranı, küçük üçgenin kenarlarının büyük üçgenin karşılık gelen kenarlarına oranıdır. Bu oran, kesilen kenarlardaki üst parçanın tüm kenara oranına da eşittir; ancak pratikte üst parça ile alt parça oranı doğrudan yazılarak çapraz çarpım yapılır.",
+    "ornek": "ABC üçgeninde DE ∥ BC, AD=4, DB=6, AE=6 ise EC kaçtır? AD/DB = AE/EC → 4/6 = 6/EC → 4·EC = 36 → EC=9. Kontrol: DE/BC = AD/AB = 4/10 = 2/5; AE/AC = 6/15 = 2/5, tutarlı.",
+    "ipucu": "Paralel çizgiyi gördüğünde önce 'üst/alt = üst/alt' yaz; sonra paralel kenarı tabana oranlayarak aynı sonucu doğrula. Oranlarda aynı yöndeki parçaları eşleştir, çapraz eşleştirme yapma.",
+    "id": "2d3e653f7ee39e25722c",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "AD",
+      "DB",
+      "AE",
+      "EC",
+      "DE",
+      "BC"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzer Üçgenlerde Çevreler Oranı Kuralı",
+    "ifade": "\\frac{\\mathcal{C}_1}{\\mathcal{C}_2} = k",
+    "ne_zaman_kullanilir": "İki üçgenin benzer olduğu bilindiğinde ve çevrelerinden biri veya benzerlik oranı verildiğinde diğer çevreyi bulmak için kullanılır.",
+    "nasil_bulunur": "Benzerlik oranı k ise, çevreler oranı da doğrudan k'ya eşittir. Alanlar oranının kare olmasıyla karıştırılmamalıdır; çevreler bir boyutlu olduğu için oran doğrusaldır.",
+    "ornek": "Benzerlik oranı 3 olan iki üçgenden ilkinin çevresi 15 cm ise, ikincinin çevresi 15/3 = 5 cm'dir.",
+    "ipucu": "Alan oranı k^2 iken, çevre oranı sadece k'dır. 'Çevre' kelimesindeki 'Ç' harfi 'Çizgi' (1 boyut) ile ilişkilendirilebilir, alan ise 'Alan' (2 boyut) ile kare ile ilişkilendirilir.",
+    "id": "c1d99467797e6eade6d1",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\mathcal{C}_1: Birinci üçgenin çevresi",
+      "\\mathcal{C}_2: İkinci üçgenin çevresi",
+      "k: Benzerlik oranı (kenar uzunlukları oranı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Temel Benzerlikte Paralel Kesitin Alt Parçayı Tamamlama Kuralı",
+    "ifade": "\\frac{AE}{EC}=\\frac{AD}{DB}\\;\\Rightarrow\\; EC=\\frac{AE\\cdot DB}{AD}",
+    "ne_zaman_kullanilir": "Bir üçgende DE ∥ BC olacak şekilde D, AB üzerinde ve E, AC üzerinde alındığında; AE, AD ve DB biliniyorken EC uzunluğu isteniyorsa veya EC üzerinden oran kurulup bilinmeyen alt parça aranıyorsa kullanılır.",
+    "nasil_bulunur": "Temel benzerlik teoreminden AE/EC = AD/DB yazılır. EC yalnız bırakılırken içler-dışlar çarpımı yapılır: AE·DB = EC·AD, dolayısıyla EC = AE·DB/AD elde edilir. Aynı eşitlikten AD, DB veya AE de çekilebilir.",
+    "ornek": "DE ∥ BC, AE = 4, AD = 6, DB = 9 ise EC = (4·9)/6 = 6 bulunur. Kontrol: AE/EC = 4/6 = 2/3 ve AD/DB = 6/9 = 2/3 eşittir.",
+    "ipucu": "Paralel kesit, iki kenarı aynı oranda böler; bu yüzden üst parçaların oranı alt parçaların oranına eşittir. Bilinmeyen alt parçayı bulurken çaprazdaki çarpımı kendi üstündeki parçaya böl.",
+    "id": "842b6e6b98dbb712f7d3",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "AE",
+      "EC",
+      "AD",
+      "DB"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzer Üçgenlerde Medyan (Kenarortay) Oranı Kuralı",
+    "ifade": "\\frac{m_a}{m'_a} = \\frac{b}{b'} = k",
+    "ne_zaman_kullanilir": "İki üçgenin benzer olduğu bilindiğinde ve bu üçgenlerden birindeki kenarortay uzunluğu veya benzerlik oranı verildiğinde, diğer üçgendeki karşılık gelen kenarortay uzunluğunu bulmak için kullanılır.",
+    "nasil_bulunur": "Benzerlik oranı (k) biliniyorsa, bir üçgendeki kenarortay uzunluğu k ile çarpılarak diğer üçgendeki karşılık gelen kenarortay bulunur. Eğer kenarortaylar biliniyorsa, oranları alınarak benzerlik oranı (k) elde edilir.",
+    "ornek": "ABC üçgeni ile A'B'C' üçgeni benzerdir ve benzerlik oranı k=2'dir. ABC üçgenindeki A köşesinden inen kenarortay 5 cm ise, A'B'C' üçgenindeki karşılık gelen kenarortay 10 cm'dir.",
+    "ipucu": "Kenarortaylar, üçgenin iç yapısını belirleyen önemli doğru parçalarıdır. Benzerlikte sadece kenarlar değil, üçgenin içindeki tüm karşılık gelen doğru parçaları (yükseklik, açıortay, kenarortay) aynı oranla büyür veya küçülür.",
+    "id": "50f85978f36313dd5e6b",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "m_a: Birinci üçgendeki A köşesinden inen kenarortay uzunluğu",
+      "m'_a: Benzer ikinci üçgendeki karşılık gelen kenarortay uzunluğu",
+      "b: Birinci üçgendeki A köşesine komşu olan kenarlardan biri (veya oranı alınan herhangi bir karşılık gelen kenar)",
+      "b': İkinci üçgendeki b kenarına karşılık gelen kenar",
+      "k: Benzerlik oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Temel Benzerlikte Paralel Kesitin Kendi Uzunluğunu Verme Kuralı",
+    "ifade": "\\frac{DE}{BC} = \\frac{AD}{AB} = \\frac{AE}{AC}",
+    "ne_zaman_kullanilir": "Bir üçgende tabana paralel bir doğru çizildiğinde, paralel kesitin uzunluğu ile taban uzunluğu arasındaki oranı bulmak veya bilinmeyen bir kenarı hesaplamak için kullanılır.",
+    "nasil_bulunur": "Temel benzerlik teoreminde paralel kesit, üstteki küçük üçgeni alttaki büyük üçgene benzer yapar. Benzerlik oranı, üst yan kenarın tam yan kenara oranıdır. Bu oran, paralel kesitin tabana oranına eşittir. Yani DE/BC = AD/AB = AE/AC yazılır.",
+    "ornek": "Bir üçgende AB = 12 cm, AD = 4 cm ve BC = 15 cm ise DE/15 = 4/12 olur; buradan DE = 5 cm bulunur.",
+    "ipucu": "Paralel kesit tabana ne kadar yakınsa oran 1'e o kadar yaklaşır; tepeye ne kadar yakınsa oran 0'a o kadar yaklaşır. Oranı daima 'küçük üçgen / büyük üçgen' yönünde kur.",
+    "id": "d2dddeb601efe26ea8e3",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "DE: paralel kesitin uzunluğu",
+      "BC: taban kenar uzunluğu",
+      "AD: üst yan kenar parçası",
+      "AB: tam yan kenar",
+      "AE: diğer üst yan kenar parçası",
+      "AC: diğer tam yan kenar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzer Üçgenlerde Açıortay Uzunlukları Oranı Kuralı",
+    "ifade": "\\frac{w_a}{w'_a} = \\frac{a}{a'} = k",
+    "ne_zaman_kullanilir": "İki üçgenin benzer olduğu bilindiğinde ve bu üçgenlerden birindeki açıortay uzunluğu veya benzerlik oranı verildiğinde, diğer üçgendeki karşılık gelen açıortay uzunluğunu bulmak için kullanılır.",
+    "nasil_bulunur": "Benzerlik oranı (k) biliniyorsa, bilinen açıortay uzunluğu k ile çarpılarak veya bölünerek diğer açıortay bulunur. Eğer açıortaylar ve karşılık gelen kenarlar biliniyorsa, oranlar eşitlenerek bilinmeyen değer çekilir.",
+    "ornek": "ABC üçgeni ile A'B'C' üçgeni benzerdir ve benzerlik oranı k=2'dir. ABC üçgenindeki A köşesinden çizilen açıortay 5 cm ise, A'B'C' üçgenindeki karşılık gelen açıortay 10 cm'dir.",
+    "ipucu": "Açıortay, kenarortay ve yükseklik gibi tüm 'iç çizgiler' benzerlik oranı ile doğru orantılıdır. Sadece alan oranı kare, hacim oranı küp olur; uzunluklar her zaman k ile orantılıdır.",
+    "id": "dd535f4f959095e6a27e",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "w_a: Birinci üçgendeki A köşesinden çizilen açıortay uzunluğu",
+      "w'_a: İkinci (benzer) üçgendeki karşılık gelen A' köşesinden çizilen açıortay uzunluğu",
+      "a: Birinci üçgendeki A köşesinin karşısındaki kenar uzunluğu",
+      "a': İkinci üçgendeki A' köşesinin karşısındaki kenar uzunluğu",
+      "k: Benzerlik oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Temel Benzerlikte Paralel Kesitin Orta Noktaya Göre Simetrik Uzunluk Kuralı",
+    "ifade": "\\frac{DE}{BC}=\\frac{AD}{AB}=\\frac{AE}{AC}=k \\quad\\Rightarrow\\quad DE=k\\cdot BC,\\quad \\frac{AD}{DB}=\\frac{k}{1-k}",
+    "ne_zaman_kullanilir": "Bir üçgende tabana paralel bir doğru çizildiğinde, üstteki küçük üçgenin kenarları ile alttaki yamuğun parçaları arasında oran kurulurken; özellikle 'üst parça / alt parça' oranı isteniyorsa ve sadece benzerlik oranı biliniyorsa kullanılır.",
+    "nasil_bulunur": "Temel benzerlik teoreminden AD/AB = AE/AC = DE/BC = k yazılır. AB = AD + DB olduğundan AD/(AD+DB) = k eşitliği düzenlenerek AD/DB = k/(1-k) elde edilir. Böylece üst parçanın alt parçaya oranı doğrudan k cinsinden bulunur.",
+    "ornek": "Bir ABC üçgeninde DE ∥ BC, AD/AB = 2/5 (k=2/5). O zaman AD/DB = (2/5)/(1-2/5) = (2/5)/(3/5) = 2/3 olur. Yani üst parça 2 birim ise alt parça 3 birimdir.",
+    "ipucu": "k'yı 'üstün tama oranı' olarak düşün; üst/alt oranı için k'yı (1-k)'ya böl. k=1/2 ise üst ve alt parçalar eşit olur; k küçüldükçe üst parça alt parçaya göre küçülür.",
+    "id": "dc2eebb6d39691d5202b",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "DE: BC kenarına paralel kesitin uzunluğu",
+      "BC: üçgenin taban kenarı",
+      "AD: A köşesinden paralel kesite kadar üst parça",
+      "AB: A köşesinden B köşesine tam kenar",
+      "AE: A köşesinden paralel kesite kadar diğer üst parça",
+      "AC: A köşesinden C köşesine tam kenar",
+      "k: benzerlik oranı (0<k<1)",
+      "DB: paralel kesitin altında kalan parça"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzer Üçgenlerde Dış Teğet Çember Yarıçapları Oranı Kuralı",
+    "ifade": "\\frac{r_1}{r_2} = \\frac{a_1}{a_2} = k",
+    "ne_zaman_kullanilir": "İki üçgenin benzer olduğu bilindiğinde ve bu üçgenlerden birinin dış teğet çember yarıçapı veya kenar uzunluklarından biri verildiğinde, diğer üçgenin karşılık gelen dış teğet çember yarıçapını veya kenarını bulmak için kullanılır.",
+    "nasil_bulunur": "Benzerlik oranı k, karşılık gelen kenarların oranı (a_1/a_2) olarak hesaplanır. Dış teğet çember yarıçapları da bu benzerlik oranı ile doğru orantılıdır. Yani r_1/r_2 = k eşitliği kurulur. Bilinmeyen dış teğet çember yarıçapı, bilinen yarıçap ile benzerlik oranının çarpımı veya bölümü ile bulunur.",
+    "ornek": "ABC üçgeni ile DEF üçgeni benzerdir. ABC üçgeninin BC kenarı 6 cm, DEF üçgeninin EF kenarı 9 cm'dir. ABC üçgeninin A köşesine ait dış teğet çember yarıçapı (r_a) 4 cm ise, DEF üçgeninin D köşesine ait dış teğet çember yarıçapı (r_d) kaç cm'dir?",
+    "ipucu": "İç teğet çember (r) ve çevrel çember (R) yarıçapları da benzerlik oranı ile doğru orantılıdır. Dış teğet çember (r_a, r_b, r_c) yarıçapları için de aynı kural geçerlidir. Alan oranı k^2 iken, tüm uzunluklar (kenar, yükseklik, açıortay, medyan, iç/dış/çevrel çember yarıçapları) k ile orantılıdır.",
+    "id": "6fbec9a6c47d5ddf4504",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "r_1: Birinci üçgenin dış teğet çember (excircle) yarıçapı",
+      "r_2: İkinci üçgenin dış teğet çember yarıçapı",
+      "a_1: Birinci üçgenin bir kenar uzunluğu",
+      "a_2: İkinci üçgenin karşılık gelen kenar uzunluğu",
+      "k: Benzerlik oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzer Üçgenlerde İç Teğet Çember Yarıçapları Oranı Kuralı",
+    "ifade": "r_1 / r_2 = k",
+    "ne_zaman_kullanilir": "İki üçgenin benzer olduğu bilindiğinde ve bu üçgenlerin iç teğet çember yarıçaplarından biri veya benzerlik oranı verildiğinde, diğer yarıçapı veya oranı bulmak için kullanılır.",
+    "nasil_bulunur": "Benzer üçgenlerde tüm doğrusal ölçüler (kenar, yükseklik, kenarortay, açıortay, iç teğet yarıçapı, dış teğet yarıçapı) benzerlik oranı ile doğru orantılıdır. Bu nedenle, iç teğet çember yarıçaplarının oranı, benzerlik oranına eşittir.",
+    "ornek": "Kenar uzunlukları oranı 3 olan iki benzer üçgenden ilkinin iç teğet yarıçapı 4 cm ise, ikincisinin iç teğet yarıçapı 4 * 3 = 12 cm'dir.",
+    "ipucu": "Alan oranı k^2 iken, uzunluk ve yarıçap oranları k'dır. İç teğet yarıçapı da bir uzunluk ölçüsüdür.",
+    "id": "666e2f5b08ed3155e77e",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "r_1: Birinci üçgenin iç teğet çember yarıçapı",
+      "r_2: İkinci üçgenin iç teğet çember yarıçapı",
+      "k: Benzerlik oranı (kenar uzunlukları oranı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Temel Benzerlikte Paralel Kesitin Üst-Alt Oranını Çaprazlama Kuralı",
+    "ifade": "\\frac{AD}{DB}=\\frac{AE}{EC}\\;\\Longleftrightarrow\\;AD\\cdot EC=AE\\cdot DB",
+    "ne_zaman_kullanilir": "Bir üçgende DE // BC olacak şekilde D ∈ AB ve E ∈ AC alındığında, paralel kesitin kenarları böldüğü parçalar arasındaki oranı doğrulamak veya bilinmeyen bir parçayı bulmak için kullanılır.",
+    "nasil_bulunur": "Temel benzerlik teoreminden ADE ~ ABC yazılır; AD/AB = AE/AC eşitliğinde AB = AD + DB ve AC = AE + EC yazılıp sadeleştirilirse AD/DB = AE/EC elde edilir. Bu eşitlik çapraz çarpımla AD·EC = AE·DB biçimine getirilir.",
+    "ornek": "ABC üçgeninde DE // BC, AD = 4, DB = 6, AE = 6 ise EC = ? Çaprazlama: 4·EC = 6·6 → EC = 9. Kontrol: AD/DB = 4/6 = 2/3 ve AE/EC = 6/9 = 2/3.",
+    "ipucu": "Paralel çizgi iki kenarı bölüyorsa 'aynı kenar üzerindeki parçaların oranı, diğer kenardaki karşılık gelen parçaların oranına eşittir' diye ezberle; çapraz çarpımda çaprazdaki parçalar birbiriyle çarpılır.",
+    "id": "f13cb94ff9b6911d5d5c",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "AD",
+      "DB",
+      "AE",
+      "EC"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzer Üçgenlerde Ağırlık Merkezi (Ağır Merkez) Konum Oranı Kuralı",
+    "ifade": "AG = \\frac{2}{3} m_a",
+    "ne_zaman_kullanilir": "Benzer üçgenlerde kenarortay uzunlukları verildiğinde veya ağırlık merkezinin kenarortay üzerindeki konumunun belirlenmesi gerektiğinde kullanılır. Özellikle benzerlik oranı ile ağırlık merkezi parçaları arasındaki ilişkiyi kurmak için idealdir.",
+    "nasil_bulunur": "Benzer üçgenlerde tüm doğrusal ölçüler (kenar, yükseklik, açıortay, kenarortay) benzerlik oranı (k) ile çarpılır. Ağırlık merkezi, kenarortayı köşeden itibaren 2:1 oranında böler. Bu nedenle, büyük üçgendeki kenarortayın 2/3'ü ağırlık merkezine olan uzaklıktır. Küçük üçgendeki karşılık gelen parça da aynı oranla bulunur.",
+    "ornek": "ABC üçgeni ile DEF üçgeni benzerdir ve benzerlik oranı k=2'dir. ABC üçgeninde A köşesinden çizilen kenarortay m_a = 12 cm ise, DEF üçgenindeki karşılık gelen kenarortay m_d = 6 cm olur. ABC'de ağırlık merkezine uzaklık AG = (2/3)*12 = 8 cm iken, DEF'de DG = (2/3)*6 = 4 cm olur. Oran 8/4 = 2 = k'dır.",
+    "ipucu": "Ağırlık merkezi her zaman kenarortayın köşeye yakın olan 2/3'lük kısmındadır. '2 köşeye, 1 tabana' kuralını hatırla. Benzerlik oranı k ise, AG uzunlukları da k oranında değişir.",
+    "id": "94329b059a3017fa04ff",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "AG: A köşesinden ağırlık merkezine (G) olan uzaklık",
+      "m_a: A köşesinden karşı kenara çizilen kenarortayın (medyan) uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Temel Benzerlikte Paralel Kesitin Üst Parçayı Kendi Oranıyla Ölçme Kuralı (Ters Çevirme Kontrolü)",
+    "ifade": "\\frac{AD}{DB}=\\frac{AE}{EC}\\;\\Longleftrightarrow\\;\\frac{DB}{AD}=\\frac{EC}{AE}",
+    "ne_zaman_kullanilir": "Temel benzerlik teoreminde paralel bir doğru iki kenarı kesiyorsa ve verilen oranların ters çevrilip çevrilemeyeceğini hızlıca kontrol etmek veya bilinmeyen parçayı ters oranla bulmak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Temel benzerlik teoreminden AD/DB = AE/EC yazılır. Her iki tarafın çarpmaya göre tersi alınır: DB/AD = EC/AE. Böylece üst parçalar alt parçalara değil, alt parçalar üst parçalara oranlanmış olur; eşitlik korunur.",
+    "ornek": "AD=4, DB=6, AE=8 ise EC'yi bul: 4/6=8/EC → EC=12. Ters çevir: 6/4=EC/8 → EC=12. Aynı sonuç.",
+    "ipucu": "Oranı ters çevirince eşitlik bozulmaz; sadece 'üst/alt' yerine 'alt/üst' yazmış olursun. Bilinmeyen alt parçadaysa ters çevirmek işlemi kısaltır.",
+    "id": "668ade1bf7373c9ce533",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "AD",
+      "DB",
+      "AE",
+      "EC"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzer Üçgenlerde Dış Teğet Çember (Excircle) Yarıçapları Oranı Kuralı",
+    "ifade": "\\frac{r_a'}{r_a} = \\frac{r_b'}{r_b} = \\frac{r_c'}{r_c} = k",
+    "ne_zaman_kullanilir": "İki benzer üçgen verildiğinde, bunların dış teğet çember yarıçapları arasındaki ilişkiyi bulmak veya bir üçgenin dış teğet çember yarıçapını diğerine göre hesaplamak için kullanılır.",
+    "nasil_bulunur": "Benzerlik oranı k biliniyorsa, küçük üçgenin dış teğet çember yarıçapı k ile çarpılarak büyük üçgenin karşılık gelen dış teğet çember yarıçapı bulunur. Tersine, büyük üçgenin yarıçapı k'ya bölünerek küçük üçgenin yarıçapı elde edilir.",
+    "ornek": "Benzerlik oranı k=3 olan iki üçgenin küçük olanının A köşesine ait dış teğet çember yarıçapı r_a=4 cm ise, büyük üçgenin A köşesine ait dış teğet çember yarıçapı r_a' = 4 * 3 = 12 cm olur.",
+    "ipucu": "Dış teğet çember yarıçapları da iç teğet çember yarıçapları gibi benzerlik oranı ile doğru orantılıdır. Alan oranı k^2 iken, uzunluk ve yarıçap oranları k'dır.",
+    "id": "75f9d400b349d4ae3750",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "r_a, r_b, r_c: Küçük üçgenin dış teğet çember yarıçapları",
+      "r_a', r_b', r_c': Büyük üçgenin dış teğet çember yarıçapları",
+      "k: Benzerlik oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Temel Benzerlikte Paralel Kesitin Üst Parçayı Kendi Oranıyla Ölçme Kuralı (Ters Çevirme Kontrolü)",
+    "ifade": "\\frac{AD}{DB}=\\frac{AE}{EC}\\iff \\frac{DB}{AD}=\\frac{EC}{AE}",
+    "ne_zaman_kullanilir": "Temel benzerlik teoreminde paralel bir kesit, iki kenarı böldüğünde oranların ters çevrilerek de eşit kalıp kalmadığını hızlıca kontrol etmek veya bilinmeyen bir parçayı ters oranla bulmak için kullanılır.",
+    "nasil_bulunur": "Temel benzerlik teoreminden AD/DB = AE/EC yazılır. Her iki tarafın çarpmaya göre tersi alınır: DB/AD = EC/AE. Böylece üst parçalar alt parçalara değil, alt parçalar üst parçalara oranlanmış olur; eşitlik bozulmaz.",
+    "ornek": "Bir üçgende DE ∥ BC, AD=4, DB=6, AE=8 ise EC'yi bulmak için ters oran kullanılır: DB/AD = EC/AE → 6/4 = EC/8 → EC=12. Kontrol: AD/DB=4/6=2/3 ve AE/EC=8/12=2/3 eşittir.",
+    "ipucu": "Oranı ters çevirdiğinde eşitlik yön değiştirmez; sadece pay ile payda yer değiştirir. Bilinmeyen alt parçayı bulurken ters oranı doğrudan yazabilirsin.",
+    "id": "13f7a79ffcc75e3d259c",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "AD",
+      "DB",
+      "AE",
+      "EC"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgenlerde temel kavramlar ve açı özellikleri",
+    "ad": "İç Açıortayın Böldüğü Açıların Toplamı Kuralı",
+    "ifade": "\\angle A \\text{ açıortayı } \\angle A \\text{ açısını iki eşit parçaya böler: } \\angle BAD = \\angle DAC = \\frac{\\angle A}{2}",
+    "ne_zaman_kullanilir": "Bir üçgende bir iç açıortay verildiğinde ve açıortayın oluşturduğu iki küçük açıdan biri bilindiğinde diğerini veya büyük açıyı bulmak için kullanılır.",
+    "nasil_bulunur": "Açıortay tanımı gereği böldüğü açılar eşittir. Bilinen küçük açı 2 ile çarpılarak büyük açı, büyük açı 2'ye bölünerek küçük açı bulunur.",
+    "ornek": "Bir üçgende A açısının açıortayı çizilmiş ve \\angle BAD = 35° ise \\angle A = 2 × 35° = 70° olur.",
+    "ipucu": "Açıortayın böldüğü iki açıya aynı harf sembolüyle (örneğin x ve x) işaret koymak denklem kurmayı kolaylaştırır.",
+    "id": "7d63be3eb5bc29041047",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\angle A",
+      "\\angle BAD",
+      "\\angle DAC"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgenlerde temel kavramlar ve açı özellikleri",
+    "ad": "Dış Açıortayların Kesişim Açısı Formülü",
+    "ifade": "\\angle BIC = 90^\\circ - \\frac{\\angle A}{2}",
+    "ne_zaman_kullanilir": "Bir üçgenin iki köşesinden çizilen dış açıortayların kesişim noktasında oluşan açının, üçüncü köşedeki iç açı cinsinden bulunması gerektiğinde kullanılır.",
+    "nasil_bulunur": "Üçgenin üçüncü köşesindeki iç açının yarısı 90 dereceden çıkarılır. Örneğin, A açısı biliniyorsa, B ve C dış açıortaylarının kesişim açısı 90 - (A/2) olur.",
+    "ornek": "ABC üçgeninde m(\\angle A) = 40^\\circ ise, B ve C köşelerinden çizilen dış açıortayların kesişim noktası I olsun. m(\\angle BIC) = 90^\\circ - \\frac{40^\\circ}{2} = 90^\\circ - 20^\\circ = 70^\\circ olur.",
+    "ipucu": "İç açıortayların kesişim açısı (90 + A/2) ile dış açıortayların kesişim açısı (90 - A/2) birbirini 180 dereceye tamamlar. 'İç artar, dış azalır' şeklinde ezberlenebilir.",
+    "id": "65f8e3dff70b8a7af6b2",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\angle BIC: B ve C köşelerinden çizilen dış açıortayların kesiştiği noktada oluşan açı",
+      "\\angle A: Üçgenin A köşesindeki iç açı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Mutlak Fark Alt Sınırı Kuralı",
+    "ifade": "|a - b| < c < a + b",
+    "ne_zaman_kullanilir": "İki kenar uzunluğu bilinen bir üçgenin üçüncü kenarının alabileceği değer aralığını belirlemek veya verilen üç kenarın bir üçgen oluşturup oluşturmadığını hızlıca kontrol etmek için kullanılır.",
+    "nasil_bulunur": "Bilinen iki kenarın mutlak farkı, üçüncü kenarın alt sınırını; bu iki kenarın toplamı ise üst sınırını verir. Üçgenin oluşması için üçüncü kenar bu iki değer arasında (sınırlar hariç) olmalıdır.",
+    "ornek": "Kenarları 5 ve 8 olan bir üçgenin üçüncü kenarı x ise; |5-8| < x < 5+8 => 3 < x < 13 aralığında olmalıdır.",
+    "ipucu": "Üçgen eşitsizliğinin 'iki kenar toplamı üçüncüden büyük' kuralının, 'iki kenar farkı üçüncüden küçük' şeklinde ifade edilmiş halidir. Genellikle 'Toplamdan küçük, Farktan büyük' olarak ezberlenir.",
+    "id": "5ceff7f03b69354370c8",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Birinci kenar uzunluğu",
+      "b: İkinci kenar uzunluğu",
+      "c: Üçüncü kenar uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Kenar Sıkıştırma Sınır Analizi",
+    "ifade": "|a - b| < c < a + b",
+    "ne_zaman_kullanilir": "Bir üçgenin iki kenarı verildiğinde, üçüncü kenarın alabileceği tüm reel sayı değerlerini belirlemek için kullanılır.",
+    "nasil_bulunur": "Verilen iki kenarın mutlak farkı alt sınır, toplamı ise üst sınır olarak belirlenir; üçüncü kenar bu iki değer arasında yer almalıdır.",
+    "ornek": "Kenarları 5 cm ve 8 cm olan bir üçgenin üçüncü kenarı x olsun. |8-5| < x < 8+5 yani 3 < x < 13 olur.",
+    "ipucu": "Üçüncü kenar asla iki kenarın toplamına eşit veya ondan büyük olamaz, aynı şekilde farkına eşit veya ondan küçük olamaz.",
+    "id": "7f5d7ef45014e6bdb4ff",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Bilinen birinci kenar uzunluğu",
+      "b: Bilinen ikinci kenar uzunluğu",
+      "c: Uzunluğu bilinmeyen üçüncü kenar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Üçgen Oluşum Aralığı Kuralı",
+    "ifade": "a \\in (|b-c|, b+c)",
+    "ne_zaman_kullanilir": "İki kenar uzunluğu bilinen bir üçgenin üçüncü kenarının alabileceği değer aralığını belirlemek için kullanılır.",
+    "nasil_bulunur": "Bilinen iki kenarın mutlak farkı alt sınır, toplamı üst sınır olarak alınır. Üçüncü kenar bu iki değer arasında (açık aralıkta) olmalıdır.",
+    "ornek": "b=5, c=8 ise a'nın alabileceği değerler: |5-8| < a < 5+8 => 3 < a < 13.",
+    "ipucu": "Alt sınır için 'fark', üst sınır için 'toplam' kelimesini hatırlayın. Eşitlik durumu (dejenere üçgen) genellikle kabul edilmez, bu yüzden aralık açıktır.",
+    "id": "d65948cf785151e6e879",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Bilinmeyen kenar uzunluğu",
+      "b: Bilinen kenar uzunluğu",
+      "c: Bilinen kenar uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Çevre-Kenar İlişkisi Sınırı",
+    "ifade": "a < \\frac{\\text{Çevre}}{2}",
+    "ne_zaman_kullanilir": "Bir üçgenin çevresi verildiğinde, herhangi bir kenarın alabileceği maksimum tamsayı değerini bulmak veya verilen bir kenarın o çevreyle üçgen oluşturup oluşturamayacağını kontrol etmek için kullanılır.",
+    "nasil_bulunur": "Üçgen eşitsizliğine göre iki kenarın toplamı üçüncüden büyük olduğundan ($b+c > a$), her iki tarafa $a$ eklenirse $a+b+c > 2a$ olur. Buradan Çevre $> 2a$, yani $a < \text{Çevre}/2$ elde edilir.",
+    "ornek": "Çevresi 15 cm olan bir üçgenin en uzun kenarı en fazla kaç cm olabilir? $a < 15/2 \\implies a < 7.5$. En büyük tamsayı değeri 7'dir.",
+    "ipucu": "Bir kenar, toplam çevrenin yarısına eşit veya ondan büyük olursa üçgen kapanmaz, düz bir çizgiye dönüşür veya uçlar birleşmez.",
+    "id": "9721dc4f94b01bd9f3e1",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Herhangi bir kenar uzunluğu",
+      "Çevre: Üçgenin tüm kenarlarının toplamı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Kenar Ortalaması Karşılaştırma Filtresi",
+    "ifade": "|a - b| < c < a + b",
+    "ne_zaman_kullanilir": "İki kenarı verilen bir üçgende, üçüncü kenarın alabileceği tüm tamsayı değerlerini veya genel aralığını belirlemek için kullanılır.",
+    "nasil_bulunur": "Verilen iki kenarın farkının mutlak değeri alt sınır, toplamı ise üst sınır olarak belirlenir; bilinmeyen kenar bu iki değer arasında yer almalıdır.",
+    "ornek": "Kenarları 5 cm ve 8 cm olan bir üçgenin üçüncü kenarı x olsun. |8-5| < x < 8+5 yani 3 < x < 13 olur.",
+    "ipucu": "Üçüncü kenar asla diğer ikisinin toplamına eşit veya ondan büyük olamaz, aynı şekilde farkına eşit veya ondan küçük olamaz.",
+    "id": "46ec8096da6a2ad5980c",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Birinci kenar uzunluğu",
+      "b: İkinci kenar uzunluğu",
+      "c: Bilinmeyen üçüncü kenar uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Kenar Toplamı Kritik Eşik Kontrolü",
+    "ifade": "|a - b| < c < a + b",
+    "ne_zaman_kullanilir": "Bir üçgenin iki kenarı verildiğinde, üçüncü kenarın alabileceği tüm tam sayı veya reel sayı değerlerini belirlemek için kullanılır.",
+    "nasil_bulunur": "Verilen iki kenarın farkının mutlak değeri alt sınır, toplamı ise üst sınır olarak belirlenir; bilinmeyen kenar bu iki değer arasında yer almalıdır.",
+    "ornek": "Kenarları 5 cm ve 8 cm olan bir üçgenin üçüncü kenarı x olsun. |8-5| < x < 8+5 yani 3 < x < 13 olur.",
+    "ipucu": "Üçüncü kenar asla diğer ikisinin toplamına eşit veya ondan büyük olamaz; aynı şekilde farkına eşit veya ondan küçük olamaz.",
+    "id": "ba465f2a3bced5cffb67",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Bilinen birinci kenar uzunluğu",
+      "b: Bilinen ikinci kenar uzunluğu",
+      "c: Bilinmeyen üçüncü kenar uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Kenar Oran Dengesi Denetimi",
+    "ifade": "\\frac{a+b}{c} > 1 \\text{ ve } \\frac{|a-b|}{c} < 1",
+    "ne_zaman_kullanilir": "Verilen iki kenarın toplamının ve farkının üçüncü kenarla olan oranını kontrol ederek üçgenin çizilebilirliğini hızlıca doğrulamak için kullanılır.",
+    "nasil_bulunur": "Bilinen iki kenarın toplamı ile farkı ayrı ayrı hesaplanır ve bu değerlerin bilinmeyen veya test edilen üçüncü kenara bölünmesiyle elde edilir.",
+    "ornek": "Kenarları 5, 8 ve 10 olan bir üçgen için: (5+8)/10 = 1.3 (>1) ve |5-8|/10 = 0.3 (<1). Koşullar sağlandığı için çizilebilir.",
+    "ipucu": "Eğer oranlardan biri bile sınır değerini (1) sağlamıyorsa, o kenarlarla kapalı bir üçgen oluşturulamaz.",
+    "id": "ba029245440f4a0b1418",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Birinci kenar uzunluğu",
+      "b: İkinci kenar uzunluğu",
+      "c: Üçüncü (test edilen) kenar uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Kenar Çevrelenme Sınırı Metodu",
+    "ifade": "|a - b| < c < a + b",
+    "ne_zaman_kullanilir": "Bir üçgenin iki kenarı verildiğinde, üçüncü kenarın alabileceği tüm reel sayısal aralıkların belirlenmesi gerektiğinde kullanılır.",
+    "nasil_bulunur": "Verilen iki kenarın mutlak farkı alt sınır, toplamı ise üst sınır olarak belirlenir; bilinmeyen kenar bu iki değer arasında yer almalıdır.",
+    "ornek": "Kenarları 5 cm ve 8 cm olan bir üçgenin üçüncü kenarı x olsun. |8-5| < x < 8+5 yani 3 < x < 13 olur.",
+    "ipucu": "Üçüncü kenar asla iki kenarın toplamına eşit veya ondan büyük olamaz, aynı şekilde farkına eşit veya ondan küçük olamaz.",
+    "id": "920f962e8ae4726a1d45",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Bilinen birinci kenar uzunluğu",
+      "b: Bilinen ikinci kenar uzunluğu",
+      "c: Bilinmeyen üçüncü kenarın alabileceği değerler"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Kenar Tamamlayıcı Aralık Yöntemi",
+    "ifade": "|a - b| < c < a + b",
+    "ne_zaman_kullanilir": "Bir üçgenin iki kenarı verildiğinde, üçüncü kenarın alabileceği tüm olası değer aralıklarını belirlemek için kullanılır.",
+    "nasil_bulunur": "Verilen iki kenarın farkının mutlak değeri alt sınır, toplamları ise üst sınır olarak belirlenir.",
+    "ornek": "Kenarları 5 cm ve 8 cm olan bir üçgenin üçüncü kenarı x olsun. |8-5| < x < 8+5 yani 3 < x < 13 olur.",
+    "ipucu": "Üçüncü kenar asla iki kenarın toplamına eşit veya ondan büyük olamaz; aynı şekilde farkına eşit veya ondan küçük olamaz.",
+    "id": "3e04f6d99e0f303e7703",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Bilinen birinci kenar uzunluğu",
+      "b: Bilinen ikinci kenar uzunluğu",
+      "c: Uzunluğu bilinmeyen üçüncü kenar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Kenar Toplamı - Çevre Korelasyonu",
+    "ifade": "a < \\frac{\\text{Çevre}}{2}",
+    "ne_zaman_kullanilir": "Bir üçgenin çevre uzunluğu verildiğinde, herhangi bir kenarın alabileceği maksimum tamsayı değerini hızlıca belirlemek için kullanılır.",
+    "nasil_bulunur": "Üçgen eşitsizliğine göre iki kenarın toplamı üçüncüden büyük olduğundan ($b+c > a$), her iki tarafa $a$ eklenirse $a+b+c > 2a$ olur. Buradan $\\text{Çevre} > 2a$ elde edilir.",
+    "ornek": "Çevresi 15 cm olan bir üçgenin en uzun kenarı en fazla kaç cm olabilir? $15 / 2 = 7.5$. Kenar $< 7.5$ olmalı, yani max 7 cm.",
+    "ipucu": "Herhangi bir kenar, çevrenin yarısından küçük olmak zorundadır. Eğer kenar çevrenin yarısına eşit veya büyükse üçgen oluşmaz.",
+    "id": "ce8fc4134c0977936b0d",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Herhangi bir kenar uzunluğu",
+      "Çevre: Üçgenin tüm kenarlarının toplamı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Kenar Sıkışma Penceresi Tekniği",
+    "ifade": "|a - b| < c < a + b",
+    "ne_zaman_kullanilir": "Bir üçgenin iki kenarı verildiğinde, üçüncü kenarın alabileceği tüm tamsayı veya reel değer aralıklarını hızlıca belirlemek için kullanılır.",
+    "nasil_bulunur": "Verilen iki kenarın farkının mutlak değeri alt sınır, toplamı ise üst sınır olarak belirlenir; bilinmeyen kenar bu iki değer arasında 'sıkıştırılır'.",
+    "ornek": "Kenarları 5 cm ve 8 cm olan bir üçgenin üçüncü kenarı x olsun. |8-5| < x < 8+5 yani 3 < x < 13 olur.",
+    "ipucu": "Fark ile Toplam arasındaki pencereyi aç, cevabı içine hapset.",
+    "id": "3aa4f95bd1b27080063a",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "a: Bilinen 1. kenar",
+      "b: Bilinen 2. kenar",
+      "c: Bilinmeyen 3. kenar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Üçgen Oluşum Eşdeğerlik Testi",
+    "ifade": "a, b, c > 0 \\text{ ve } a+b>c \\iff a,b,c \\text{ bir üçgenin kenarlarıdır}",
+    "ne_zaman_kullanilir": "Verilen üç pozitif sayının bir üçgen oluşturup oluşturmadığını hızlıca kontrol etmek için kullanılır. Genellikle en büyük kenarın diğer ikisinin toplamından küçük olup olmadığına bakılır.",
+    "nasil_bulunur": "1. Verilen kenar uzunluklarını küçükten büyüğe sıralayın (a ≤ b ≤ c olsun). 2. Sadece en büyük kenar (c) ile diğer iki kenarın toplamını (a+b) karşılaştırın. 3. Eğer a + b > c ise üçgen oluşur, aksi halde oluşmaz.",
+    "ornek": "Kenarlar 3, 4, 8 olsun. En büyük kenar 8'dir. Diğer ikisinin toplamı 3+4=7'dir. 7 > 8 yanlış olduğu için bu kenarlarla üçgen çizilemez.",
+    "ipucu": "Diğer iki eşitsizliği (a+c>b ve b+c>a) kontrol etmenize gerek yoktur; çünkü c en büyük kenar ise bu iki eşitsizlik otomatik olarak sağlanır. Sadece 'en büyük kenar < diğer ikisinin toplamı' kontrolü yeterlidir.",
+    "id": "4e5918296fa056a037fc",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a",
+      "b",
+      "c"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Kenar Toplamı Yarım Çevre Bariyeri",
+    "ifade": "a < \\frac{\\text{Çevre}}{2}",
+    "ne_zaman_kullanilir": "Bir üçgende verilen çevre uzunluğu üzerinden herhangi bir kenarın alabileceği maksimum tamsayı değerini hızlıca belirlemek için kullanılır.",
+    "nasil_bulunur": "Üçgen eşitsizliğine göre iki kenarın toplamı üçüncüden büyük olduğundan ($b+c > a$), her iki tarafa $a$ eklenirse $a+b+c > 2a$ olur. Buradan $\\text{Çevre} > 2a$ yani $a < \\text{Çevre}/2$ elde edilir.",
+    "ornek": "Çevresi 20 cm olan bir üçgenin en uzun kenarı en fazla kaç cm olabilir? $a < 20/2 \\implies a < 10$. En büyük tamsayı değeri 9'dur.",
+    "ipucu": "Eğer bir kenar çevrenin yarısına eşit veya ondan büyükse, diğer iki kenarın toplamı bu kenarı geçemeyeceği için üçgen oluşmaz.",
+    "id": "247de4ba554f22595735",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Herhangi bir kenar uzunluğu",
+      "Çevre: Üçgenin tüm kenarlarının toplamı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Yarım Çevre Dominans Kriteri",
+    "ifade": "a < \\frac{P}{2}",
+    "ne_zaman_kullanilir": "Bir üçgenin çizilebilir olup olmadığını kontrol ederken veya çevre verildiğinde herhangi bir kenarın alabileceği maksimum tamsayı değerini bulurken kullanılır.",
+    "nasil_bulunur": "Üçgen eşitsizliğine göre iki kenarın toplamı üçüncüden büyük olmalıdır (b+c > a). Çevre P = a+b+c olduğundan, b+c = P-a yazılırsa; P-a > a ifadesinden 2a < P yani a < P/2 sonucuna ulaşılır.",
+    "ornek": "Çevresi 15 cm olan bir üçgende en uzun kenarı 8 cm olan bir üçgen çizilemez çünkü 8 < 15/2 (7.5) şartı sağlanmaz.",
+    "ipucu": "Herhangi bir kenar, toplam çevrenin yarısına eşit veya ondan büyük olursa üçgen oluşmaz; çünkü o kenar diğer ikisinin toplamını yutar.",
+    "id": "9f9b97811a273bbbbabb",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Herhangi bir kenar uzunluğu",
+      "P: Üçgenin çevresi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Üçgen Alanı Pozitiflik Testi",
+    "ifade": "16A^2 = (a+b+c)(-a+b+c)(a-b+c)(a+b-c) > 0",
+    "ne_zaman_kullanilir": "Verilen üç kenar uzunluğunun gerçek bir üçgen oluşturup oluşturmadığını, özellikle kenarların çok yakın değerlerde olduğu veya tam sayı olmadığı durumlarda kesin olarak kontrol etmek için kullanılır.",
+    "nasil_bulunur": "Heron formülünden türetilmiştir. Bir üçgenin var olması için alanının reel ve pozitif bir sayı olması gerekir. Heron formülünde kök içindeki ifade (16A^2) pozitif olmalıdır. Bu ifade, üçgen eşitsizliklerinin (a+b>c, a+c>b, b+c>a) ve kenarların pozitif olmasının (a+b+c>0) birleşimidir.",
+    "ornek": "Kenarlar a=3, b=4, c=5 olsun. 16A^2 = (3+4+5)(-3+4+5)(3-4+5)(3+4-5) = (12)(6)(4)(2) = 576 > 0. Alan A = sqrt(576)/4 = 6. Sonuç pozitif olduğu için üçgen oluşur.",
+    "ipucu": "Bu yöntem, standart üçgen eşitsizliği kontrolünden daha güçlüdür çünkü sadece eşitsizlikleri değil, aynı zamanda 'dejenere' (alanı 0 olan, yani düz çizgiye dönüşen) durumları da dışlar. Eşitlik durumunda (16A^2 = 0) üçgen oluşmaz, düz bir doğru parçası oluşur.",
+    "id": "aa24ccaef1dfad210aef",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a, b, c: Üçgenin kenar uzunlukları",
+      "A: Üçgenin alanı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgen eşitsizliği ve üçgen çizim koşulları",
+    "ad": "Kenar Toplamı Kat Sayısı Doğrulaması",
+    "ifade": "|a - b| < c < a + b",
+    "ne_zaman_kullanilir": "İki kenarı verilen bir üçgenin üçüncü kenarının alabileceği tüm tamsayı değerlerini veya aralığını belirlemek için kullanılır.",
+    "nasil_bulunur": "Verilen iki kenarın farkının mutlak değeri alt sınır, toplamı ise üst sınır olarak belirlenir; bilinmeyen kenar bu iki değer arasında yer almalıdır.",
+    "ornek": "Kenarları 5 cm ve 8 cm olan bir üçgenin üçüncü kenarı x olsun. |8-5| < x < 8+5 yani 3 < x < 13 olur.",
+    "ipucu": "Üçüncü kenar asla iki kenarın toplamına eşit veya ondan büyük olamaz, aynı şekilde farkına eşit veya ondan küçük olamaz.",
+    "id": "727c1c91559853543831",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Birinci kenar uzunluğu",
+      "b: İkinci kenar uzunluğu",
+      "c: Bilinmeyen üçüncü kenar uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Dik üçgende Pisagor teoremi",
+    "ad": "Hipotenüs Kare Farkı İlişkisi",
+    "ifade": "c^2 - a^2 = b^2",
+    "ne_zaman_kullanilir": "Hipotenüs ve bir dik kenar verildiğinde, diğer dik kenarı bulmak için kullanılır.",
+    "nasil_bulunur": "Standart $a^2 + b^2 = c^2$ formülünde bilinmeyen dik kenarı yalnız bırakarak elde edilir.",
+    "ornek": "Hipotenüsü 13 cm, bir kenarı 5 cm olan üçgenin diğer kenarı: $13^2 - 5^2 = 169 - 25 = 144$, $\\sqrt{144} = 12$.",
+    "ipucu": "İki kare farkı özdeşliği $(c-a)(c+a)$ şeklinde açılarak işlem kolaylığı sağlanabilir.",
+    "id": "bbc850f81c79db70209d",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "c: Hipotenüs uzunluğu",
+      "a: Bir dik kenarın uzunluğu",
+      "b: Diğer dik kenarın uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Dik üçgende Pisagor teoremi",
+    "ad": "Yükseklik ve Alan Bağlantısı",
+    "ifade": "h = \\frac{a \\cdot b}{c}",
+    "ne_zaman_kullanilir": "Dik üçgenin dik kenarları ve hipotenüsü bilindiğinde, hipotenüse ait yüksekliği hızlıca bulmak için kullanılır.",
+    "nasil_bulunur": "Dik üçgenin alanı iki farklı yolla ifade edilebilir: 1) Dik kenarlar üzerinden: Alan = (a*b)/2, 2) Hipotenüs ve yükseklik üzerinden: Alan = (c*h)/2. Bu iki ifade eşitlenerek (a*b)/2 = (c*h)/2 elde edilir. Her iki tarafı 2 ile çarpıp c'ye bölerek h = (a*b)/c formülü türetilir.",
+    "ornek": "Dik kenarları 3 ve 4, hipotenüsü 5 olan bir üçgende yükseklik h = (3*4)/5 = 12/5 = 2.4 birimdir.",
+    "ipucu": "Alan formülündeki çarpımın (a*b) hipotenüse bölünmesi olarak hatırla. 'Alan çarpımı bölü hipotenüs' şeklinde ezberlenebilir.",
+    "id": "94d2f95d663bbc5d899f",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "h: Hipotenüse ait yükseklik",
+      "a: Bir dik kenar",
+      "b: Diğer dik kenar",
+      "c: Hipotenüs"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Dik üçgende Pisagor teoremi",
+    "ad": "Kenar Toplam-Fark Kareleme Yöntemi",
+    "ifade": "c^2 = \\frac{(a+b)^2 + (a-b)^2}{2}",
+    "ne_zaman_kullanilir": "Dik kenarların toplamı ve farkı verildiğinde veya bu değerlerin hesaplanması daha kolay olduğunda hipotenüsü bulmak için kullanılır.",
+    "nasil_bulunur": "Standart $a^2 + b^2 = c^2$ formülü, cebirsel özdeşlik olan $(a+b)^2 + (a-b)^2 = 2(a^2 + b^2)$ ifadesiyle ilişkilendirilerek türetilmiştir.",
+    "ornek": "Dik kenarları 3 ve 4 olan bir üçgen için: $((3+4)^2 + (3-4)^2)/2 = (7^2 + (-1)^2)/2 = (49+1)/2 = 50/2 = 25$. Buradan $c=5$ bulunur.",
+    "ipucu": "Kare almak yerine önce toplama ve çıkarma işlemlerini yapıp sonuçların karelerini alarak işlem yükünü azaltabilirsiniz.",
+    "id": "eddf92aeda39a7d24290",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Birinci dik kenar",
+      "b: İkinci dik kenar",
+      "c: Hipotenüs"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Özel dik üçgenler (30-60-90 ve 45-45-90)",
+    "ad": "Köşe Açısı Katlama Sabiti",
+    "ifade": "\\begin{cases} 30^\\circ \\to x, 60^\\circ \\to x\\sqrt{3}, 90^\\circ \\to 2x \\\\ 45^\\circ \\to x, 45^\\circ \\to x, 90^\\circ \\to x\\sqrt{2} \\end{cases}",
+    "ne_zaman_kullanilir": "Dik üçgende açılar verildiğinde, sadece bir kenar uzunluğu bilinirken diğerlerini hızlıca bulmak için kullanılır.",
+    "nasil_bulunur": "Her zaman en küçük açıya karşılık gelen kenarı 'birim' (x) kabul et; ardından karşıdaki açının büyüklüğüne göre çarpanı uygula (30'un iki katı olan 60 için $\\sqrt{3}$, hipotenüs için her zaman 2 veya $\\sqrt{2}$).",
+    "ornek": "Bir 30-60-90 üçgeninde 30 derecenin karşısı 5 cm ise, hipotenüs 10 cm, 60 derecenin karşısı 5√3 cm olur.",
+    "ipucu": "Sayısal değerleri yerleştirmeden önce kenarları x, x√3, 2x şeklinde harflendirirsen işlem hatası yapmazsın.",
+    "id": "f4edd95c098828e22b06",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "x: En kısa kenarın uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Özel dik üçgenler (30-60-90 ve 45-45-90)",
+    "ad": "Açısal Katsayı Zinciri Metodu",
+    "ifade": "\\begin{cases} 45\\text{-}45\\text{-}90 \\implies a : a : a\\sqrt{2} \\\\ 30\\text{-}60\\text{-}90 \\implies a : a\\sqrt{3} : 2a \\end{cases}",
+    "ne_zaman_kullanilir": "Dik üçgende açılar verildiğinde, sadece bir kenar uzunluğu bilinirken diğer kenarları hızlıca hesaplamak için kullanılır.",
+    "nasil_bulunur": "Her zaman en kısa kenarı 'birim' (a) kabul et. 45 derecelik üçgende hipotenüsü $\\sqrt{2}$ ile çarp; 30-60-90 üçgeninde ise karşıdaki kenarı $\\sqrt{3}$ ile, hipotenüsü ise doğrudan 2 ile çarp.",
+    "ornek": "Bir 30-60-90 üçgeninde 30 derece karşısındaki kenar 5 cm ise; 60 derece karşısı $5\\sqrt{3}$ cm, hipotenüs ise $5 \\times 2 = 10$ cm olur.",
+    "ipucu": "Sayıların büyüme sırası açıların büyüme sırasıyla aynıdır: $30^\\circ < 60^\\circ < 90^\\circ$ ise $a < a\\sqrt{3} < 2a$.",
+    "id": "0bb7bf6d8198d932353c",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "a: En kısa kenarın uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgende açıortay, kenarortay ve yükseklik",
+    "ad": "Açıortay Teoremi Oran Kuralı",
+    "ifade": "\\frac{|AB|}{|AC|} = \\frac{|BD|}{|DC|}",
+    "ne_zaman_kullanilir": "Bir üçgende bir köşeden karşı kenara çizilen açıortayın, karşı kenarı komşu kenarların uzunlukları oranında böldüğünü göstermek veya kenar parçalarının uzunluklarını bulmak için kullanılır.",
+    "nasil_bulunur": "Açıortayın köşeden karşı kenara kadar olan parçası, karşı kenarı iki parçaya böler. Bu parçaların uzunlukları oranı, açıortayın köşeye bitişik iki kenarın uzunlukları oranına eşittir.",
+    "ornek": "ABC üçgeninde |AB| = 6 cm, |AC| = 9 cm ve AD açıortaydır. |BC| = 10 cm ise |BD| ve |DC| uzunluklarını bulunuz.",
+    "ipucu": "Oran kurarken 'Yukarı-Yukarı / Aşağı-Aşağı' mantığıyla hareket edin: Sol kenar/Sağ kenar = Sol parça/Sağ parça. Çapraz kontrol yaparken sol kenarın karşısına sol parçayı, sağ kenarın karşısına sağ parçayı yazmayı unutmayın.",
+    "id": "d1b3e1f9aeabd168d13b",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "ABC üçgeni",
+      "AD açıortay",
+      "D noktası BC kenarı üzerinde"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgende alan",
+    "ad": "Yüksekliklerin Tersleri Toplamı Yöntemi",
+    "ifade": "\\frac{1}{h_a} + \\frac{1}{h_b} + \\frac{1}{h_c} = \\frac{1}{r}",
+    "ne_zaman_kullanilir": "Bir üçgenin her üç yüksekliği verildiğinde alanı bulmak veya iç teğet çemberin yarıçapını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Alan formülü olan S = (a * h_a) / 2 ifadesinden yola çıkarak kenarlar r cinsinden yazılır ve çevre uzunluğuyla ilişkilendirilir.",
+    "ornek": "Yükseklikleri 3, 4 ve 6 birim olan bir üçgenin iç teğet çemberinin yarıçapı kaçtır? 1/3 + 1/4 + 1/6 = (4+3+2)/12 = 9/12 = 3/4. O halde 1/r = 3/4 ise r = 4/3 birimdir.",
+    "ipucu": "Bu yöntemle önce 'r' bulunur, ardından Heron formülü veya benzeriyle alan hesaplanabilir ya da doğrudan kenarlara geçiş yapılabilir.",
+    "id": "e26bd9aa08062ff1efb2",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "h_a: a kenarına ait yükseklik",
+      "h_b: b kenarına ait yükseklik",
+      "h_c: c kenarına ait yükseklik",
+      "r: İç teğet çemberin yarıçapı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgende alan",
+    "ad": "Çevrel Çember Yarıçapı ile Alan İlişkisi",
+    "ifade": "A = \\frac{a \\cdot b \\cdot c}{4R}",
+    "ne_zaman_kullanilir": "Bir üçgenin her üç kenar uzunluğu biliniyorsa ve çevrel çemberin yarıçapı soruluyorsa veya verildiğinde alan hesaplanacaksa kullanılır.",
+    "nasil_bulunur": "Sinüs teoremi olan a/sin(A) = 2R ifadesi ile standart alan formülü olan A = 1/2 * b * c * sin(A) birleştirilerek türetilir.",
+    "ornek": "Kenarları 6, 8 ve 10 birim olan bir dik üçgenin çevrel çember yarıçapı R=5 birimdir. Alan = (6*8*10)/(4*5) = 480/20 = 24 birimkare.",
+    "ipucu": "Eğer soru içerisinde 'çevrel çember' ibaresi geçiyor ve kenarlar verilmişse ilk akla gelmesi gereken yöntemdir.",
+    "id": "293f49d996ab9893cb1d",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "A: Üçgenin alanı",
+      "a, b, c: Üçgenin kenar uzunlukları",
+      "R: Üçgenin çevrel çemberinin yarıçapı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgende alan",
+    "ad": "İç Teğet Çember Yarıçapı ve Yarı Çevre Formülü",
+    "ifade": "A = u \\cdot r",
+    "ne_zaman_kullanilir": "Bir üçgenin kenar uzunlukları ve iç teğet çemberinin yarıçapı verildiğinde veya bu değerlerden biri aranırken kullanılır.",
+    "nasil_bulunur": "Önce üçgenin çevresi hesaplanıp ikiye bölünerek yarı çevre (u) bulunur, ardından bu değer iç teğet çemberin yarıçapı (r) ile çarpılır.",
+    "ornek": "Kenarları 3, 4 ve 5 birim olan bir dik üçgenin iç teğet çember yarıçapı 1 birimdir. Yarı çevre u = (3+4+5)/2 = 6. Alan A = 6 * 1 = 6 birimkare.",
+    "ipucu": "Eğer soru size 'iç teğet çember' diyorsa ve yükseklik verilmemişse aklınıza ilk gelmesi gereken yöntem budur.",
+    "id": "5ad1a75fc31d8924eacc",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "A: Üçgenin alanı",
+      "u: Yarı çevre ((a+b+c)/2)",
+      "r: İç teğet çemberin yarıçapı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgende alan",
+    "ad": "Dikgenle Sınırlanmış Dik Üçgen Alan Pratiği",
+    "ifade": "\\text{Alan} = \\frac{1}{2} \\cdot a \\cdot b",
+    "ne_zaman_kullanilir": "Bir üçgenin iki kenarı birbirine dik olduğunda kullanılır.",
+    "nasil_bulunur": "Birbirine dik olan iki kenarın çarpımı alınır ve sonuç ikiye bölünür.",
+    "ornek": "Dik kenarları 6 cm ve 8 cm olan bir dik üçgenin alanı: (6 * 8) / 2 = 24 cm²",
+    "ipucu": "Hipotenüs uzunluğu bu hesaplama için gerekli değildir; sadece dik kenarlara odaklanın.",
+    "id": "bcb23b38ede1d50f8d9d",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Bir dik kenarın uzunluğu",
+      "b: Diğer dik kenarın uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Benzer Üçgenlerde Dış Teğet Çember (Excircle) Yarıçapları Oranı Kuralı",
+    "ifade": "r_a' = k \\cdot r_a",
+    "ne_zaman_kullanilir": "İki benzer üçgen verildiğinde, birinin dış teğet çember yarıçapı biliniyorsa diğerinin dış teğet çember yarıçapını hızlıca bulmak için kullanılır.",
+    "nasil_bulunur": "Benzerlik oranı k belirlendikten sonra, orijinal üçgenin ilgili dış teğet çember yarıçapı (r_a) k ile çarpılarak benzer üçgenin dış teğet çember yarıçapı (r_a') elde edilir.",
+    "ornek": "ABC üçgeni ile A'B'C' üçgeni benzerdir ve benzerlik oranı k=2'dir. ABC üçgeninin A köşesine ait dış teğet çember yarıçapı r_a = 5 cm ise, A'B'C' üçgeninin A' köşesine ait dış teğet çember yarıçapı r_a' = 2 * 5 = 10 cm olur.",
+    "ipucu": "Dış teğet çember yarıçapları da diğer tüm uzunluklar gibi benzerlik oranı ile doğru orantılıdır. İç teğet çember yarıçapı (r) için de aynı kural geçerlidir (r' = k*r).",
+    "id": "ba6d301c02125ae0d9da",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "r_a: Orijinal üçgenin A köşesine karşılık gelen dış teğet çember yarıçapı",
+      "r_a': Benzer üçgenin A köşesine karşılık gelen dış teğet çember yarıçapı",
+      "k: Benzerlik oranı (k = a'/a = b'/b = c'/c)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Benzerlik ve temel benzerlik teoremleri",
+    "ad": "Kelebek Benzerliğinde Karşılıklı Kenarların Çarpım Dengesi",
+    "ifade": "\\frac{a}{b} = \\frac{c}{d} \\implies a \\cdot d = b \\cdot c",
+    "ne_zaman_kullanilir": "İki paralel doğrunun iki kesenle oluşturduğu 'kelebek' şeklindeki benzer üçgenlerde, karşılıklı kenar uzunluklarını bulmak için kullanılır.",
+    "nasil_bulunur": "Paralel doğrular arasındaki iç ters açıların eşitliğiten yola çıkarak kurulan benzerlik oranlarının çapraz çarpımıyla bulunur.",
+    "ornek": "Üst taban 4 cm, alt taban 8 cm ise ve sol üst kol 3 cm ise, sol alt kol x kaçtır? 4/8 = 3/x => 4x = 24 => x = 6.",
+    "ipucu": "Kelebeğin kanat uçlarını değil, gövdedeki düğüm noktasından çıkan kolları eşleştirin.",
+    "id": "0caf50ee470bf4df1440",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Üstteki üçgenin tabanı",
+      "b: Alttaki üçgenin tabanı",
+      "c: Sol yan kenarın üst parçası",
+      "d: Sol yan kenarın alt parçası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çokgenler ve düzgün çokgenler",
+    "ad": "Dış Açıların Toplamı Sabitliği",
+    "ifade": "\\sum_{i=1}^{n} \\alpha_i = 360^\\circ",
+    "ne_zaman_kullanilir": "Düzgün olmayan (genel) çokgenlerin dış açıları toplamını bulmak veya bir çokgenin dış açıları verildiğinde kenar sayısını tahmin etmek için kullanılır. Düzgün çokgenlerde tek bir dış açıyı bulmak için de hızlı bir yoldur.",
+    "nasil_bulunur": "Herhangi bir konveks çokgenin dış açıları toplamı her zaman 360 derecedir. Düzgün bir çokgen için tüm dış açılar eşit olduğundan, tek bir dış açı \\alpha = 360^\\circ / n formülüyle bulunur. İç açı \\beta ise \\beta = 180^\\circ - \\alpha formülüyle elde edilir.",
+    "ornek": "Düzgün bir sekizgenin (n=8) bir iç açısını bulalım. Önce dış açıyı buluruz: 360 / 8 = 45 derece. Sonra iç açıyı buluruz: 180 - 45 = 135 derece.",
+    "ipucu": "İç açılar toplamı (n-2)*180 formülünü ezberlemek yerine, dış açılar toplamının her zaman 360 olduğunu hatırlamak daha pratiktir. Özellikle düzgün çokgenlerde iç açıyı bulmak için: 1) 360'ı kenar sayısına böl (dış açıyı bul), 2) 180'den çıkar (iç açıyı bul).",
+    "id": "07ca9b6d60e2492c21be",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "n: Çokgenin kenar sayısı",
+      "\\alpha_i: i. köşedeki dış açı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çokgenler ve düzgün çokgenler",
+    "ad": "Düzgün Çokgenin Alanı (Yarı Çevre ve Apotem)",
+    "ifade": "A = \\frac{1}{2} \\cdot P \\cdot a",
+    "ne_zaman_kullanilir": "Düzgün çokgenin kenar uzunluğu ve apotemi (veya çevresi ve apotemi) bilindiğinde alanı hızlıca hesaplamak için kullanılır. Özellikle kenar sayısı fazla olan düzgün çokgenlerde üçgenlere ayırma yöntemine göre daha pratiktir.",
+    "nasil_bulunur": "Düzgün çokgenin merkezinden kenarların orta noktalarına indirilen dikmeler (apotemler), çokgeni n adet ikizkenar üçgene böler. Her bir üçgenin tabanı kenar uzunluğu (s), yüksekliği apotemdir (a). Toplam alan, n * (1/2 * s * a) = 1/2 * (n*s) * a = 1/2 * P * a formülüne ulaşır.",
+    "ornek": "Kenar uzunluğu 6 cm olan düzgün altıgenin apotemi 3√3 cm ise, çevresi P = 6 * 6 = 36 cm'dir. Alan A = 1/2 * 36 * 3√3 = 54√3 cm² olur.",
+    "ipucu": "Formülü 'Üçgen Alanı' formülüyle (Taban x Yükseklik / 2) ilişkilendir. Burada 'Taban' yerine tüm çevre (P), 'Yükseklik' yerine apotem (a) gelir. Apotem, merkezin kenara olan en kısa uzaklığıdır.",
+    "id": "f5320962bc65fbbf54c2",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "A: Düzgün çokgenin alanı",
+      "P: Düzgün çokgenin çevresi",
+      "a: Apotem (Merkezden bir kenara indirilen dikme uzunluğu)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çokgenler ve düzgün çokgenler",
+    "ad": "Köşegen Sayısı Genel Formülü",
+    "ifade": "K = \\frac{n(n-3)}{2}",
+    "ne_zaman_kullanilir": "Bir çokgende çizilebilecek toplam farklı köşegen sayısını hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Her köşeden kendisi ve komşu iki köşesi hariç (n-3) tane köşegene gidilebilir. n köşe olduğu için çarpım n(n-3) olur ancak her köşegen iki kez sayıldığı için sonuç 2'ye bölünür.",
+    "ornek": "Altıgenin (n=6) kaç köşegeni vardır? K = 6*(6-3)/2 = 6*3/2 = 9.",
+    "ipucu": "Üçgende (n=3) formülü uygularsanız sonucun 0 çıktığını görürsünüz, bu da üçgende köşegen olmadığını doğrular.",
+    "id": "22d9cca019ebbe53168c",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "K: Toplam köşegen sayısı",
+      "n: Çokgenin kenar sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çokgenler ve düzgün çokgenler",
+    "ad": "Bir Köşeden Çizilen Köşegen Sayısı",
+    "ifade": "n - 3",
+    "ne_zaman_kullanilir": "Bir çokgende sadece seçili olan tek bir köşeden diğer köşelere kaç tane köşegen çizilebileceğini bulmak için kullanılır.",
+    "nasil_bulunur": "Kenar sayısından, köşegenin çizilemeyeceği üç nokta (köşenin kendisi ve komşu iki köşe) çıkarılarak bulunur.",
+    "ornek": "Altıgen (n=6) için bir köşeden çizilen köşegen sayısı: 6 - 3 = 3'tür.",
+    "ipucu": "Kendine ve hemen yanındaki iki arkadaşına çizgi çekemezsin!",
+    "id": "42fe1817db12d8da8aa1",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Çokgenin kenar sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çokgenler ve düzgün çokgenler",
+    "ad": "Düzgün Çokgenin İç Açısı ve Kenar Sayısı İlişkisi",
+    "ifade": "n = \\frac{360^\\circ}{180^\\circ - \\alpha}",
+    "ne_zaman_kullanilir": "Düzgün bir çokgenin bir iç açısının ölçüsü biliniyor ve bu çokgenin kaç kenarlı olduğu (kenar sayısı) sorulduğunda kullanılır.",
+    "nasil_bulunur": "Düzgün çokgenin bir dış açısı, 180 dereceden iç açı çıkarılarak bulunur (180 - \\alpha). Düzgün çokgenlerin dış açıları toplamı her zaman 360 derece olduğundan, 360 dereceyi tek bir dış açıya bölerek kenar sayısı (n) elde edilir.",
+    "ornek": "Bir düzgün çokgenin bir iç açısı 140 derece ise kenar sayısı kaçtır? Çözüm: Dış açı = 180 - 140 = 40 derece. n = 360 / 40 = 9. Çokgen düzgün dokuzgendir.",
+    "ipucu": "İç açı ne kadar büyükse, çokgen o kadar 'yuvarlak' ve kenar sayısı o kadar fazladır. İç açı 180'e yaklaştıkça n sonsuza gider (daire). İç açı 60 ise n=3 (üçgen), 90 ise n=4 (kare) olduğunu hatırlayarak kontrol edebilirsin.",
+    "id": "d2f0447dd24bd00084e3",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Çokgenin kenar sayısı (pozitif tam sayı, n \\ge 3)",
+      "\\alpha: Düzgün çokgenin bir iç açısının ölçüsü (derece cinsinden)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çokgenler ve düzgün çokgenler",
+    "ad": "İç ve Dış Açı Oranı Kuralı",
+    "ifade": "\\frac{\\text{İç Açı}}{\\text{Dış Açı}} = \\frac{n-2}{2}",
+    "ne_zaman_kullanilir": "Düzgün bir çokgende iç açının dış açıya oranlandığı veya bu oran verilerek kenar sayısının sorulduğu problemlerde kullanılır.",
+    "nasil_bulunur": "İç açı formülü olan $\\frac{(n-2)180}{n}$ ifadesinin, dış açı formülü olan $\\frac{360}{n}$ ifadesine bölünmesiyle elde edilir.",
+    "ornek": "Kenar sayısı 6 olan düzgün bir altıgende iç açının dış açıya oranı nedir? n=6 için (6-2)/2 = 4/2 = 2'dir.",
+    "ipucu": "Kenar sayısı arttıkça pay büyüyeceği için iç açının dış açıya oranı da artar.",
+    "id": "5e33de2028922a3ad6a1",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Kenar sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çokgenler ve düzgün çokgenler",
+    "ad": "Çokgenin İç Açılar Toplamı",
+    "ifade": "S = (n - 2) \\cdot 180^\\circ",
+    "ne_zaman_kullanilir": "Herhangi bir konveks çokgenin tüm iç açılarının toplamını hesaplamak veya iç açı toplamı biliniyorsa kenar sayısını bulmak için kullanılır.",
+    "nasil_bulunur": "Çokgenin bir köşesinden diğer köşelere köşegenler çizilerek çokgen (n-2) adet üçgene ayrılır. Her üçgenin iç açıları toplamı 180 derece olduğundan, çokgenin iç açıları toplamı (n-2) ile 180'in çarpımına eşittir.",
+    "ornek": "Bir beşgenin (n=5) iç açılar toplamı: S = (5 - 2) * 180 = 3 * 180 = 540 derecedir.",
+    "ipucu": "Kenar sayısından 2 çıkarıp 180 ile çarp. Üçgen için (3-2)*180=180, Dörtgen için (4-2)*180=360 olduğunu hatırla.",
+    "id": "d918e3d8630d5363ea5a",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "S: Çokgenin iç açılarının toplamı (derece cinsinden)",
+      "n: Çokgenin kenar sayısı (veya köşe sayısı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çokgenler ve düzgün çokgenler",
+    "ad": "Ardışık Köşeler Arası Uzaklık Formülü",
+    "ifade": "d = 2R \\sin\\left(\\frac{180^\\circ}{n}\\right)",
+    "ne_zaman_kullanilir": "Düzgün bir çokgenin çevrel çember yarıçapı verildiğinde kenar uzunluğunu bulmak veya tersi durumlar için kullanılır.",
+    "nasil_bulunur": "Merkezden iki komşu köşeye çizilen yarıçaplarla oluşan ikizkenar üçgende, tepe açının ($360/n$) yarısının alınmasıyla elde edilen dik üçgendeki sinüs bağıntısından türetilir.",
+    "ornek": "Çevrel çember yarıçapı $R=10$ cm olan düzgün bir altgenin ($n=6$) kenar uzunluğu nedir? $\\sin(180/6) = \\sin(30) = 0.5$. Sonuç: $2 * 10 * 0.5 = 10$ cm.",
+    "ipucu": "Bu formül aslında merkezdeki dilimin taban uzunluğunu hesaplayan trigonometrik bir sadeleştirmedir.",
+    "id": "8fad4f3fadceaccc3d89",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "d: İki ardışık köşe arasındaki kenar uzunluğu",
+      "R: Çokgenin çevrel çemberinin yarıçapı",
+      "n: Kenar sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çokgenler ve düzgün çokgenler",
+    "ad": "Düzenli Çokgende Merkezden Köşeye Uzaklık ve Kenar İlişkisi",
+    "ifade": "a = 2R \\sin\\left(\\frac{180^\\circ}{n}\\right)",
+    "ne_zaman_kullanilir": "Düzgün bir çokgenin merkezinden köşesine olan uzaklık verildiğinde kenar uzunluğunu bulmak veya tersi durumlar için kullanılır.",
+    "nasil_bulunur": "Merkez ile iki ardışık köşe arasında oluşan ikizkenar üçgende, tepe açının ($360/n$) yarısı alınarak dik üçgen üzerinden sinüs fonksiyonu uygulanır.",
+    "ornek": "Kenar sayısı n=6 (düzgün altıgen) ve R=5 cm ise; a = 2 * 5 * sin(180/6) = 10 * sin(30) = 10 * 0.5 = 5 cm.",
+    "ipucu": "Bu formül aslında çokgenin içine çizilebilen çevrel çemberle olan ilişkisini belirler.",
+    "id": "c897df3ab4313e71707b",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Bir kenar uzunluğu",
+      "R: Çevrel çemberin yarıçapı (merkezden köşeye uzaklık)",
+      "n: Kenar sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çokgenler ve düzgün çokgenler",
+    "ad": "Çokgenin İç Açılar Toplamı ve Kenar Sayısı İlişkisi",
+    "ifade": "S = (n - 2) \\cdot 180^\\circ",
+    "ne_zaman_kullanilir": "Herhangi bir konveks çokgenin tüm iç açılarının toplamını bulmak veya iç açılar toplamı biliniyorsa kenar sayısını belirlemek için kullanılır.",
+    "nasil_bulunur": "Çokgenin bir köşesinden diğer köşelere çizilen köşegenlerle çokgen (n-2) adet üçgene ayrılır. Her üçgenin iç açılar toplamı 180 derece olduğundan, toplam açı (n-2) ile 180'in çarpımına eşittir.",
+    "ornek": "Bir beşgenin (n=5) iç açılar toplamı: S = (5 - 2) * 180 = 3 * 180 = 540 derecedir.",
+    "ipucu": "Kenar sayısından 2 çıkarıp 180 ile çarp. Üçgen için n=3 ise (3-2)*180=180, dörtgen için n=4 ise (4-2)*180=360 olur. Mantığı hatırlamak için 'Her kenar eklediğinde 180 derece artar' kuralını düşün.",
+    "id": "cedeb17d679aa31dc50e",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "S: Çokgenin iç açılar toplamı (derece cinsinden)",
+      "n: Çokgenin kenar sayısı (veya köşe sayısı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Dörtgenler ve özellikleri",
+    "ad": "Varignon Teoremi (Orta Noktalar Dörtgeni)",
+    "ifade": "A_{\\text{orta}} = \\frac{1}{2} A_{\\text{ana}}",
+    "ne_zaman_kullanilir": "Herhangi bir dörtgenin kenar ortaları birleştirildiğinde oluşan yeni dörtgenin alanını, orijinal dörtgenin alanına göre hızlıca bulmak için kullanılır.",
+    "nasil_bulunur": "1. Dörtgenin kenar ortaları bulunur. 2. Bu noktalar sırasıyla birleştirilerek yeni bir dörtgen (Varignon dörtgeni) oluşturulur. 3. Varignon dörtgeni her zaman bir paralelkenardır ve alanı, ana dörtgenin alanının tam yarısıdır.",
+    "ornek": "Alanı 40 cm² olan bir yamuğun kenar ortaları birleştirilerek oluşan paralelkenarın alanı 20 cm²'dir.",
+    "ipucu": "Ana dörtgenin şekli (kare, dikdörtgen, yamuk, genel dörtgen) ne olursa olsun, kenar ortaları birleştirildiğinde elde edilen paralelkenarın alanı her zaman ana alanın %50'sidir.",
+    "id": "c085e0013697aaee43dd",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "A_{\\text{orta}}: Kenar ortaları birleştirilerek oluşan dörtgenin alanı",
+      "A_{\\text{ana}}: Orijinal dörtgenin alanı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Dörtgenler ve özellikleri",
+    "ad": "Ardışık Köşelerden Çekilen Köşegenlerin Alan İlişkisi",
+    "ifade": "\\text{Alan}(ABCD) = \\frac{1}{2} \\cdot |AC| \\cdot |BD| \\cdot \\sin(\\theta)",
+    "ne_zaman_kullanilir": "Herhangi bir dışbükey dörtgende, köşegen uzunlukları ve bu köşegenlerin kesişim açısı verildiğinde alanı hesaplamak için kullanılır.",
+    "nasil_bulunur": "Dörtgen iki üçgene ayrıldığında, sinüslü alan formülü uygulanır ve ortak çarpan parantezine alınarak türetilir.",
+    "ornek": "Köşegenleri 8 cm ve 10 cm olan ve köşegenleri arasında 30 derece açı bulunan bir dörtgenin alanı nedir?",
+    "ipucu": "Eğer dörtgen ortogonal ise (köşegenler dik kesişiyorsa), sin(90)=1 olduğu için formül sadece köşegenlerin çarpımının yarısına iner.",
+    "id": "02135f43dc7f0f837dd7",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "AC: Birinci köşegen uzunluğu",
+      "BD: İkinci köşegen uzunluğu",
+      "theta: Köşegenlerin arasındaki açı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgenlerde temel kavramlar ve açı özellikleri",
+    "ad": "Yüksekliklerin Kesişim Noktası ve Ortamlama Açı Kuralı",
+    "ifade": "\\angle BHC = 180^\\circ - \\angle A",
+    "ne_zaman_kullanilir": "Bir üçgende iki yüksekliğin kesişim noktasının (diklik merkezi) oluşturduğu açının, üçüncü köşedeki iç açı ile ilişkisini bulmak için kullanılır.",
+    "nasil_bulunur": "Yüksekliklerin indiği köşelerde oluşan dik üçgenlerin iç açı toplamlarından türetilir; yüksekliklerin kesiştiği noktada oluşan dörtgenin açıları üzerinden hesaplanır.",
+    "ornek": "Bir ABC üçgeninde m(A) = 50 derece ise, yüksekliklerin kesişim noktası olan H'de oluşan m(BHC) açısı kaç derecedir? Cevap: 180 - 50 = 130 derece.",
+    "ipucu": "Diklik merkezindeki açı, her zaman karşısındaki köşenin bütünleyicisidir.",
+    "id": "d85cc9934a7364ccffd8",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "BHC: Diklik merkezinde oluşan karşıt açı",
+      "A: Üçgenin tepe açısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
   }
 ]

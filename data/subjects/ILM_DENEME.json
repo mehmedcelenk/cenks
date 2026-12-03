@@ -40,7 +40,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Zorluk veya zaruret hallerinde, asıl hükmün geçici olarak hafifletilmesini sağlayan dinî kolaylıktır.\n💡 İpucu: Zorunluluk hallerinde haramın helal sayılması gibi istisnai durumlarda geçerlidir.\" data-note=\"ruhsat\" onclick=\"showVocabBubble(this, event)\">Ruhsat</span>"
+    }
   },
   {
     "id": 60747,
@@ -62,7 +65,10 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Hanefîler'e göre, yolculuk esnasında dört rek‘atlı <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farz</span> namazların kısaltılarak ikişer rek‘at kılınmasının hükmü nedir?"
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"İmam Ebû Hanîfe&#x27;nin görüşlerine uyan Sünnî mezhep mensupları.\n💡 İpucu: Türkiye&#x27;de en yaygın mezheptir.\" data-note=\"Hanefîler\" onclick=\"showVocabBubble(this, event)\">Hanefîler</span>'e göre, yolculuk esnasında dört rek‘atlı <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farz</span> namazların kısaltılarak ikişer rek‘at kılınmasının hükmü nedir?",
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Zorluk veya zaruret hallerinde, asıl hükmün geçici olarak hafifletilmesini sağlayan dinî kolaylıktır.\n💡 İpucu: Zorunluluk hallerinde haramın helal sayılması gibi istisnai durumlarda geçerlidir.\" data-note=\"ruhsat\" onclick=\"showVocabBubble(this, event)\">Ruhsat</span>"
+    }
   },
   {
     "id": 60748,
@@ -83,7 +89,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"İslam dininin inanç esaslarının tamamına verilen isimdir. Kelam ilmi dinin itikat esaslarını konu edindiği için bu ismi almıştır.\n💡 İpucu: &#x27;Akaid&#x27;, &#x27;akide&#x27; kelimesesinin çoğuludur; &#x27;inanılan şeyler&#x27; demektir.\" data-note=\"Akaid\" onclick=\"showVocabBubble(this, event)\">Akaid</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">Namaz</span> Hocası"
+    }
   },
   {
     "id": 60749,
@@ -125,7 +135,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "C": "Köpeğin, eti yenmeyen vahşi hayvanların artığı sular da hem temiz hem temizleyicidir. Su bulunmadığı takdirde bu gibi sularla <span class=\"vocab-word concept-word\" data-tr=\"Namaz gibi ibadetler öncesi belirli organları usulüne uygun olarak yıkamak. Ölüyü yıkayacak kişilerin abdestli olması gerekir.\n💡 İpucu: İslam&#x27;da temizlik ibadetin ön şartıdır.\" data-note=\"Abdest\" onclick=\"showVocabBubble(this, event)\">abdest</span> alınabilir <span class=\"vocab-word concept-word\" data-tr=\"Ağız, burun ve tüm vücudun yıkanmasıyla alınan abdesttir.\n💡 İpucu: Gusül, büyük hükmî temizlik olarak da bilinir.\" data-note=\"gusül\" onclick=\"showVocabBubble(this, event)\">gusül</span> edilebilir."
+    }
   },
   {
     "id": 60751,
@@ -146,7 +159,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Eti yenen hayvanların idrar ve dışkısını Mâlikî ve <span class=\"vocab-word concept-word\" data-tr=\"İmam Ahmed b. Hanbel&#x27;in görüşlerine uyan Sünnî mezhep mensupları.\n💡 İpucu: Dört büyük Sünnî mezhepten biridir.\" data-note=\"Hanbelîler\" onclick=\"showVocabBubble(this, event)\">Hanbelîler</span> necis saymazken ………necis sayar.? Boşluk ahngisiyle doldurulabilir?",
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Şafii fıkhi mezhebinin kurucusu olan âlim. Ehli rey ve ehli hadis birikimini birleştirmiş, er-Risale adlı eseri yazmıştır.\n💡 İpucu: &quot;er-Risale&quot; ve &quot;fıkıh metodolojisi&quot; geçiyorsa, bu âlim akla gelmelidir.\" data-note=\"Şafii\" onclick=\"showVocabBubble(this, event)\">Şafii</span>"
+    }
   },
   {
     "id": 60752,
@@ -230,7 +247,8 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Namaz gibi ibadetler öncesi belirli organları usulüne uygun olarak yıkamak. Ölüyü yıkayacak kişilerin abdestli olması gerekir.\n💡 İpucu: İslam&#x27;da temizlik ibadetin ön şartıdır.\" data-note=\"Abdest\" onclick=\"showVocabBubble(this, event)\">Abdest</span> ne demektir?"
   },
   {
     "id": 60756,
@@ -251,7 +269,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Aşağıdakilerden hangisi için <span class=\"vocab-word concept-word\" data-tr=\"Namaz gibi ibadetler öncesi belirli organları usulüne uygun olarak yıkamak. Ölüyü yıkayacak kişilerin abdestli olması gerekir.\n💡 İpucu: İslam&#x27;da temizlik ibadetin ön şartıdır.\" data-note=\"Abdest\" onclick=\"showVocabBubble(this, event)\">abdestli</span> olmak gerekmez?",
+    "secenekler_xray": {
+      "C": "Kabeyi <span class=\"vocab-word concept-word\" data-tr=\"Kâbe&#x27;nin etrafında belirli bir yönde yedi kez dönmeye denir; hac ve umrenin temel uygulamalarındandır.\n💡 İpucu: Kâbe&#x27;nin çevresinde dönme eylemidir.\" data-note=\"Tavaf\" onclick=\"showVocabBubble(this, event)\">tavaf</span> etmek"
+    }
   },
   {
     "id": 60757,
@@ -273,7 +295,10 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Abdestle ilgili âyetin ifade tarzında hareketle ayakların yıkanmasının değil meshedilmesinin <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farz</span> olduğunu ileri süren mezheb aşağıdakilerden hangisidir?"
+    "soru_xray": "Abdestle ilgili âyetin ifade tarzında hareketle ayakların yıkanmasının değil <span class=\"vocab-word concept-word\" data-tr=\"Bir organı ıslak elle hafifçe sıvazlamak.\n💡 İpucu: Abdestte baş ve mest üzerine yapılır.\" data-note=\"meshetmek\" onclick=\"showVocabBubble(this, event)\">meshedilmesinin</span> <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farz</span> olduğunu ileri süren mezheb aşağıdakilerden hangisidir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Şafii fıkhi mezhebinin kurucusu olan âlim. Ehli rey ve ehli hadis birikimini birleştirmiş, er-Risale adlı eseri yazmıştır.\n💡 İpucu: &quot;er-Risale&quot; ve &quot;fıkıh metodolojisi&quot; geçiyorsa, bu âlim akla gelmelidir.\" data-note=\"Şafii\" onclick=\"showVocabBubble(this, event)\">şafii</span>"
+    }
   },
   {
     "id": 60758,
@@ -295,7 +320,10 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Aşağıdakilerden hangisi abdestin <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">sünnetlerinden</span> değildir?"
+    "soru_xray": "Aşağıdakilerden hangisi abdestin <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">sünnetlerinden</span> değildir?",
+    "secenekler_xray": {
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Namaz gibi ibadetler öncesi belirli organları usulüne uygun olarak yıkamak. Ölüyü yıkayacak kişilerin abdestli olması gerekir.\n💡 İpucu: İslam&#x27;da temizlik ibadetin ön şartıdır.\" data-note=\"Abdest\" onclick=\"showVocabBubble(this, event)\">abdest</span> alırken –mümkünse– kıbleye dönmek"
+    }
   },
   {
     "id": 60759,
@@ -316,7 +344,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Namaz gibi ibadetler öncesi belirli organları usulüne uygun olarak yıkamak. Ölüyü yıkayacak kişilerin abdestli olması gerekir.\n💡 İpucu: İslam&#x27;da temizlik ibadetin ön şartıdır.\" data-note=\"Abdest\" onclick=\"showVocabBubble(this, event)\">abdest</span> sularını vücuda ve elbiseye sıçratmamak,",
+      "D": "dünya işlerine ilişkin konuşmayıp <span class=\"vocab-word concept-word\" data-tr=\"Namaz gibi ibadetler öncesi belirli organları usulüne uygun olarak yıkamak. Ölüyü yıkayacak kişilerin abdestli olması gerekir.\n💡 İpucu: İslam&#x27;da temizlik ibadetin ön şartıdır.\" data-note=\"Abdest\" onclick=\"showVocabBubble(this, event)\">abdest</span> dualarını veya bildiği dualardan okumak"
+    }
   },
   {
     "id": 60760,
@@ -337,7 +369,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Sürekli devam eden ve abdesti bozan bedensel rahatsızlık.\n💡 İpucu: Özürlü kişi her namaz vakti abdest alır.\" data-note=\"özür\" onclick=\"showVocabBubble(this, event)\">Özür</span>-mazur mazure",
+      "D": "İstihaze-<span class=\"vocab-word concept-word\" data-tr=\"Sürekli devam eden ve abdesti bozan bedensel rahatsızlık.\n💡 İpucu: Özürlü kişi her namaz vakti abdest alır.\" data-note=\"özür\" onclick=\"showVocabBubble(this, event)\">Özür</span>"
+    }
   },
   {
     "id": 60761,
@@ -358,7 +394,14 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Sürekli devam eden ve abdesti bozan bedensel rahatsızlık.\n💡 İpucu: Özürlü kişi her namaz vakti abdest alır.\" data-note=\"özür\" onclick=\"showVocabBubble(this, event)\">Özür</span> sahibi bir kimse için aşağıdakilerden hangisi yanlıştır?",
+    "secenekler_xray": {
+      "A": "İmam Şâfiî'ye göre özürlü kimsenin her <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> için ayrı <span class=\"vocab-word concept-word\" data-tr=\"Namaz gibi ibadetler öncesi belirli organları usulüne uygun olarak yıkamak. Ölüyü yıkayacak kişilerin abdestli olması gerekir.\n💡 İpucu: İslam&#x27;da temizlik ibadetin ön şartıdır.\" data-note=\"Abdest\" onclick=\"showVocabBubble(this, event)\">abdest</span> alması gerekir.",
+      "B": "Kadınlar için aybaşı ve loğusalık hali farklı fıkhî hükümlere tâbi olup bunun dışında kalan kanamalar ve devamlı akıntılar (istihâze) <span class=\"vocab-word concept-word\" data-tr=\"Sürekli devam eden ve abdesti bozan bedensel rahatsızlık.\n💡 İpucu: Özürlü kişi her namaz vakti abdest alır.\" data-note=\"özür\" onclick=\"showVocabBubble(this, event)\">özür</span> hali sayılır.",
+      "C": "Özürlü kimsenin bu sebeple elbisesine bulaşan idrar, kan <span class=\"vocab-word concept-word\" data-tr=\"Sürekli devam eden ve abdesti bozan bedensel rahatsızlık.\n💡 İpucu: Özürlü kişi her namaz vakti abdest alır.\" data-note=\"özür\" onclick=\"showVocabBubble(this, event)\">özür</span> devam ettiği sürece namazın sıhhatine engel olmaz.",
+      "D": "Özürlü kimse her <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> vakti için <span class=\"vocab-word concept-word\" data-tr=\"Namaz gibi ibadetler öncesi belirli organları usulüne uygun olarak yıkamak. Ölüyü yıkayacak kişilerin abdestli olması gerekir.\n💡 İpucu: İslam&#x27;da temizlik ibadetin ön şartıdır.\" data-note=\"Abdest\" onclick=\"showVocabBubble(this, event)\">abdest</span> almaz."
+    }
   },
   {
     "id": 60762,
@@ -379,7 +422,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "B": "Uyandığında ihtilâm olduğunu hatırlamamakla birlikte elbisesinde <span class=\"vocab-word concept-word\" data-tr=\"Erkeğin cinsel boşalma sıvısı.\n💡 İpucu: Çıkması guslü gerektirir.\" data-note=\"meni\" onclick=\"showVocabBubble(this, event)\">meni</span> bulaşığı gören kimse",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Kadının belirli dönemlerdeki âdet hali, ay hali. Bu süre boyunca namaz ve oruç gibi ibadetler yapılmaz.\n💡 İpucu: Halk arasında &quot;adet&quot; veya &quot;regl&quot; olarak bilinir.\" data-note=\"Hayız\" onclick=\"showVocabBubble(this, event)\">Hayız</span> (ay başı) ve <span class=\"vocab-word concept-word\" data-tr=\"Kadının doğumdan sonraki kanama hali, lohusalık dönemi. Bu sürede kadın ibadetlerden muaf tutulur.\n💡 İpucu: Doğum sonrası döneme denir; hayıza benzer hükümlere sahiptir.\" data-note=\"Nifas\" onclick=\"showVocabBubble(this, event)\">nifas</span> (loğusalık) kanlarının kesilmesiyle veya bu iki hal için öngörülen âzami sürelerin dolması"
+    }
   },
   {
     "id": 60763,
@@ -400,7 +447,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "…… <span class=\"vocab-word concept-word\" data-tr=\"Kadının belirli dönemlerdeki âdet hali, ay hali. Bu süre boyunca namaz ve oruç gibi ibadetler yapılmaz.\n💡 İpucu: Halk arasında &quot;adet&quot; veya &quot;regl&quot; olarak bilinir.\" data-note=\"Hayız\" onclick=\"showVocabBubble(this, event)\">hayız</span> kanının alışılmış, belirli âdet süresinin sonunda kesilmesinden itibaren bir <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> vakti geçtikten sonra <span class=\"vocab-word concept-word\" data-tr=\"Ağız, burun ve tüm vücudun yıkanmasıyla alınan abdesttir.\n💡 İpucu: Gusül, büyük hükmî temizlik olarak da bilinir.\" data-note=\"gusül\" onclick=\"showVocabBubble(this, event)\">gusül</span> yapılmasa da cinsel ilişkinin câiz olduğu görüşündedir. Boşluğu doldurunuz.",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Şafii fıkhi mezhebinin kurucusu olan âlim. Ehli rey ve ehli hadis birikimini birleştirmiş, er-Risale adlı eseri yazmıştır.\n💡 İpucu: &quot;er-Risale&quot; ve &quot;fıkıh metodolojisi&quot; geçiyorsa, bu âlim akla gelmelidir.\" data-note=\"Şafii\" onclick=\"showVocabBubble(this, event)\">Şafii</span>"
+    }
   },
   {
     "id": 60764,
@@ -421,7 +472,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Kadının doğumdan sonraki kanama hali, lohusalık dönemi. Bu sürede kadın ibadetlerden muaf tutulur.\n💡 İpucu: Doğum sonrası döneme denir; hayıza benzer hükümlere sahiptir.\" data-note=\"Nifas\" onclick=\"showVocabBubble(this, event)\">Nifas</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Kadının belirli dönemlerdeki âdet hali, ay hali. Bu süre boyunca namaz ve oruç gibi ibadetler yapılmaz.\n💡 İpucu: Halk arasında &quot;adet&quot; veya &quot;regl&quot; olarak bilinir.\" data-note=\"Hayız\" onclick=\"showVocabBubble(this, event)\">Hayız</span>"
+    }
   },
   {
     "id": 60765,
@@ -447,7 +502,8 @@
       "A": "li-gayrihî <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">vacip</span>",
       "B": "li-aynihî <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">vacip</span>",
       "C": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Farz</span>"
-    }
+    },
+    "soru_xray": "Yatsı namazından sonra kılınan üç rek‘atlık <span class=\"vocab-word concept-word\" data-tr=\"Yatsı namazından sonra kılınan ve tek rekâtla biten vacip bir namazdır.\n💡 İpucu: &#x27;Vitir&#x27; tek anlamına gelir; yatsıdan sonra kılınır.\" data-note=\"Vitir namazı\" onclick=\"showVocabBubble(this, event)\">vitir namazı</span> ile ramazanve <span class=\"vocab-word concept-word\" data-tr=\"Belirli şartları taşıyan Müslümanların Kurban Bayramı&#x27;nda Allah rızası için hayvan kesmesidir. Paylaşma ve yardımlaşmayı sağlar.\n💡 İpucu: Kurban, bencillikten kurtulmayı ve cömertliği öğretir.\" data-note=\"Kurban\" onclick=\"showVocabBubble(this, event)\">kurban</span> bayramı namazları aşağıdaki hangi <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> grubu içerisinde yer alır?"
   },
   {
     "id": 60766,
@@ -473,7 +529,8 @@
       "A": "Revatip <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Sünnet</span>",
       "C": "li-gayrihî <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">vacip</span>",
       "D": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Farz</span>"
-    }
+    },
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Kişinin dinen zorunlu olmayan bir ibadeti yapacağına dair Allah&#x27;a söz vermesidir. Söz verilen ibadet artık vacip hâline gelir ve mutlaka yapılmalıdır.\n💡 İpucu: &#x27;Allah&#x27;ım şunu yaparsam şunu yapacağım&#x27; demek nezirdir; adak da denir.\" data-note=\"Nezir\" onclick=\"showVocabBubble(this, event)\">Nezir</span> namazı, <span class=\"vocab-word concept-word\" data-tr=\"Namazda unutma veya yanılma nedeniyle yapılan düzeltme secdesidir.\n💡 İpucu: Sehiv secdesi, namazdaki küçük hataları telafi etmek için son oturuşta yapılan iki secdedir.\" data-note=\"sehiv secdesi\" onclick=\"showVocabBubble(this, event)\">sehiv secdesi</span> ve ifsat edilen nâfile namazın kazâsı Aşağıdaki hangi <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> grubu içerisinde yer alır?"
   },
   {
     "id": 60767,
@@ -495,7 +552,7 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Teheccüd namazı, kuşluk (duhâ) namazı, istihâre namazı, yağmur duası, husûf namazı, küsûf namazı, tahiyyetü'l- mescid, <span class=\"vocab-word concept-word\" data-tr=\"Yalnız Allah&#x27;a ait olanlar **Zâtî Sıfatlar** (*Vücud, Kıdem, Beka, Vahdaniyet, Muhalefetün li&#x27;l-havâdis, Kıyam bi-nefsihî*); sınırlı bir payı insana da verilenler **Sübûtî Sıfatlar**&#x27;dır (*Hayat, İlim, Semi, Basar, İrade, Kudret, Kelam, Tekvin*).\n💡 İpucu: **Muhyî** (Can/hayat veren), **Bârî / Hâlık** (Yoktan yaratan), **Kayyûm** (Kâinatı ayakta tutan ve yöneten), **Rezzâk** (Rızık veren), **Tekvin** (Yaratma sıfatı).\" data-note=\"Allah&#x27;ın Sıfatları (Zâtî &amp; Sübûtî) ve Esmâü&#x27;l-Hüsnâ\" onclick=\"showVocabBubble(this, event)\">tövbe</span> namazı, evvâbîn namazı, tesbih namazı, ihrama giriş namazı, yolculuğa çıkış ve yolculuktan dönüş namazı, hâcet namazı, abdest ve gusülden sonraki namazlara ne ad verilir?",
+    "soru_xray": "Teheccüd namazı, kuşluk (duhâ) namazı, istihâre namazı, yağmur duası, husûf namazı, küsûf namazı, tahiyyetü'l- mescid, <span class=\"vocab-word concept-word\" data-tr=\"Yalnız Allah&#x27;a ait olanlar **Zâtî Sıfatlar** (*Vücud, Kıdem, Beka, Vahdaniyet, Muhalefetün li&#x27;l-havâdis, Kıyam bi-nefsihî*); sınırlı bir payı insana da verilenler **Sübûtî Sıfatlar**&#x27;dır (*Hayat, İlim, Semi, Basar, İrade, Kudret, Kelam, Tekvin*).\n💡 İpucu: **Muhyî** (Can/hayat veren), **Bârî / Hâlık** (Yoktan yaratan), **Kayyûm** (Kâinatı ayakta tutan ve yöneten), **Rezzâk** (Rızık veren), **Tekvin** (Yaratma sıfatı).\" data-note=\"Allah&#x27;ın Sıfatları (Zâtî &amp; Sübûtî) ve Esmâü&#x27;l-Hüsnâ\" onclick=\"showVocabBubble(this, event)\">tövbe</span> namazı, evvâbîn namazı, tesbih namazı, ihrama giriş namazı, yolculuğa çıkış ve yolculuktan dönüş namazı, hâcet namazı, <span class=\"vocab-word concept-word\" data-tr=\"Namaz gibi ibadetler öncesi belirli organları usulüne uygun olarak yıkamak. Ölüyü yıkayacak kişilerin abdestli olması gerekir.\n💡 İpucu: İslam&#x27;da temizlik ibadetin ön şartıdır.\" data-note=\"Abdest\" onclick=\"showVocabBubble(this, event)\">abdest</span> ve gusülden sonraki namazlara ne ad verilir?",
     "secenekler_xray": {
       "C": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Farz</span>"
     }
@@ -540,7 +597,8 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Farz ve vacip dışında, sevap kazanmak amacıyla kılınan namazlardır. Hükümlerine göre namaz çeşitlerinden biridir.\n💡 İpucu: Farz ve vacibin dışında kalan, isteğe bağlı kılınan namazları ifade eder.\" data-note=\"Nafile namaz\" onclick=\"showVocabBubble(this, event)\">Nafile</span> <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> kılana ne denir?"
   },
   {
     "id": 60770,
@@ -585,7 +643,8 @@
     "puan": 1,
     "sekilli": false,
     "secenekler_xray": {
-      "D": "<span class=\"vocab-word concept-word\" data-tr=\"İslam medeniyetinde eğitim, gözlem ve sağlık gibi alanlarda kurulan Beytü&#x27;l-Hikme (tercüme ve araştırma akademisi), Rasathane (gözlemevi) ve Darüşşifa (hastane) gibi bilim kurumları ile Hoca Ahmet Yesevi, Hacı Bektaş Veli, Mevlânâ ve Yunus Emre gibi Anadolu erenlerinin eserleriyle şekillenen, Musahiplik (yol kardeşliği) ve Semah gibi uygulamalarla somutlaşan iç arınma ve nefis terbiyesi temelli tasavvuf anlayışını kapsayan bütüncül alandır.\n💡 İpucu: Tasavvuf ve Alevilik-Bektaşilikte **Hoca Ahmet Yesevi** (*Dîvân-ı Hikmet*), **Hacı Bektaş Veli** (*Makâlât*), **Mevlânâ** (*Mesnevî*), **Yunus Emre** (*Risâletü&#x27;n-Nushiyye*); dede-talip ikrarına **Musahiplik (Yol Kardeşliği)**, zikir halkasına **Semah** denir.\" data-note=\"İslam Bilim Kurumları, Anadolu Erenleri ve Tasavvuf\" onclick=\"showVocabBubble(this, event)\">Aşure</span> orucu"
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"İslam medeniyetinde eğitim, gözlem ve sağlık gibi alanlarda kurulan Beytü&#x27;l-Hikme (tercüme ve araştırma akademisi), Rasathane (gözlemevi) ve Darüşşifa (hastane) gibi bilim kurumları ile Hoca Ahmet Yesevi, Hacı Bektaş Veli, Mevlânâ ve Yunus Emre gibi Anadolu erenlerinin eserleriyle şekillenen, Musahiplik (yol kardeşliği) ve Semah gibi uygulamalarla somutlaşan iç arınma ve nefis terbiyesi temelli tasavvuf anlayışını kapsayan bütüncül alandır.\n💡 İpucu: Tasavvuf ve Alevilik-Bektaşilikte **Hoca Ahmet Yesevi** (*Dîvân-ı Hikmet*), **Hacı Bektaş Veli** (*Makâlât*), **Mevlânâ** (*Mesnevî*), **Yunus Emre** (*Risâletü&#x27;n-Nushiyye*); dede-talip ikrarına **Musahiplik (Yol Kardeşliği)**, zikir halkasına **Semah** denir.\" data-note=\"İslam Bilim Kurumları, Anadolu Erenleri ve Tasavvuf\" onclick=\"showVocabBubble(this, event)\">Aşure</span> orucu",
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Farz ve vacip dışında, sevap kazanmak amacıyla kılınan namazlardır. Hükümlerine göre namaz çeşitlerinden biridir.\n💡 İpucu: Farz ve vacibin dışında kalan, isteğe bağlı kılınan namazları ifade eder.\" data-note=\"Nafile namaz\" onclick=\"showVocabBubble(this, event)\">Nafile</span> orucun kazası"
     }
   },
   {
@@ -609,7 +668,9 @@
     "puan": 1,
     "sekilli": false,
     "secenekler_xray": {
-      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Allah&#x27;ın her şeyi ezelî ilmiyle bir ölçü ve plana göre takdir etmesi Kader, bu planın zamanı gelince gerçekleşmesi Kaza, insanın üzerine düşeni yaptıktan sonra sonucu gönül huzuruyla Allah&#x27;a bırakması Tevekkül&#x27;dür.\n💡 İpucu: İnsanın seçme özgürlüğüne **Cüz&#x27;î İrade** (sorumluluk kaynağı), Allah&#x27;ın sınırsız iradesine **Küllî İrade** denir!\" data-note=\"Kader, Kaza, İrade ve Tevekkül\" onclick=\"showVocabBubble(this, event)\">Kaza</span> orucu"
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Allah&#x27;ın her şeyi ezelî ilmiyle bir ölçü ve plana göre takdir etmesi Kader, bu planın zamanı gelince gerçekleşmesi Kaza, insanın üzerine düşeni yaptıktan sonra sonucu gönül huzuruyla Allah&#x27;a bırakması Tevekkül&#x27;dür.\n💡 İpucu: İnsanın seçme özgürlüğüne **Cüz&#x27;î İrade** (sorumluluk kaynağı), Allah&#x27;ın sınırsız iradesine **Küllî İrade** denir!\" data-note=\"Kader, Kaza, İrade ve Tevekkül\" onclick=\"showVocabBubble(this, event)\">Kaza</span> orucu",
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">Ramazan</span> orucu",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Farz ve vacip dışında, sevap kazanmak amacıyla kılınan namazlardır. Hükümlerine göre namaz çeşitlerinden biridir.\n💡 İpucu: Farz ve vacibin dışında kalan, isteğe bağlı kılınan namazları ifade eder.\" data-note=\"Nafile namaz\" onclick=\"showVocabBubble(this, event)\">Nafile</span> <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span>"
     }
   },
   {
@@ -632,7 +693,7 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Aşağıdaki hayvanlardan Saime olma şart ile <span class=\"vocab-word concept-word\" data-tr=\"Camide imamın namaz kıldırdığı kıble oyuğu **Mihrap**, Cuma/Bayram hutbesi okunan yüksek merdivenli yer **Minber**, sohbet edilen **Vaaz Kürsüsü**, avludaki abdest yeri **Şadırvan**&#x27;dır.\n💡 İpucu: Güzel yazı sanatı **Hüsnühat**, altınlama süsleme **Tezhip**, su üstünde boya sanatı **Ebru**&#x27;dur. Hicaz (Mekke-Medine), Kudüs ve Endülüs (Kurtuba) İslam medeniyetinin kalbidir.\" data-note=\"Cami Mimarisi, İslam Sanatları ve Klasik Eserler\" onclick=\"showVocabBubble(this, event)\">zekât</span> oranlarında hangisi yanlış bir bilgidir?",
+    "soru_xray": "Aşağıdaki hayvanlardan <span class=\"vocab-word concept-word\" data-tr=\"Yılın çoğunda merada otlatılan hayvanlardır; zekât açısından özel hükümlere tabidir.\n💡 İpucu: &quot;Saime&quot; otlayan demektir; merada beslenen hayvanları düşün.\" data-note=\"Saime\" onclick=\"showVocabBubble(this, event)\">Saime</span> olma şart ile <span class=\"vocab-word concept-word\" data-tr=\"Camide imamın namaz kıldırdığı kıble oyuğu **Mihrap**, Cuma/Bayram hutbesi okunan yüksek merdivenli yer **Minber**, sohbet edilen **Vaaz Kürsüsü**, avludaki abdest yeri **Şadırvan**&#x27;dır.\n💡 İpucu: Güzel yazı sanatı **Hüsnühat**, altınlama süsleme **Tezhip**, su üstünde boya sanatı **Ebru**&#x27;dur. Hicaz (Mekke-Medine), Kudüs ve Endülüs (Kurtuba) İslam medeniyetinin kalbidir.\" data-note=\"Cami Mimarisi, İslam Sanatları ve Klasik Eserler\" onclick=\"showVocabBubble(this, event)\">zekât</span> oranlarında hangisi yanlış bir bilgidir?",
     "secenekler_xray": {
       "A": "9 devede 1 koyun <span class=\"vocab-word concept-word\" data-tr=\"Camide imamın namaz kıldırdığı kıble oyuğu **Mihrap**, Cuma/Bayram hutbesi okunan yüksek merdivenli yer **Minber**, sohbet edilen **Vaaz Kürsüsü**, avludaki abdest yeri **Şadırvan**&#x27;dır.\n💡 İpucu: Güzel yazı sanatı **Hüsnühat**, altınlama süsleme **Tezhip**, su üstünde boya sanatı **Ebru**&#x27;dur. Hicaz (Mekke-Medine), Kudüs ve Endülüs (Kurtuba) İslam medeniyetinin kalbidir.\" data-note=\"Cami Mimarisi, İslam Sanatları ve Klasik Eserler\" onclick=\"showVocabBubble(this, event)\">zekât</span> verilir.",
       "B": "81 koyunda 1 koyun <span class=\"vocab-word concept-word\" data-tr=\"Camide imamın namaz kıldırdığı kıble oyuğu **Mihrap**, Cuma/Bayram hutbesi okunan yüksek merdivenli yer **Minber**, sohbet edilen **Vaaz Kürsüsü**, avludaki abdest yeri **Şadırvan**&#x27;dır.\n💡 İpucu: Güzel yazı sanatı **Hüsnühat**, altınlama süsleme **Tezhip**, su üstünde boya sanatı **Ebru**&#x27;dur. Hicaz (Mekke-Medine), Kudüs ve Endülüs (Kurtuba) İslam medeniyetinin kalbidir.\" data-note=\"Cami Mimarisi, İslam Sanatları ve Klasik Eserler\" onclick=\"showVocabBubble(this, event)\">zekât</span> verilir.",
@@ -659,7 +720,10 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Aşağıdakilerden hangisine <span class=\"vocab-word concept-word\" data-tr=\"Nisap miktarı mala sahip zenginin yılda bir kez malının kırkta birini (%2,5) vermesi farz olan ibadet Zekat; Allah yolunda yapılan her türlü maddi harcama İnfak&#x27;tır.\n💡 İpucu: İNFAK genel çatı kavramdır; ZEKAT ise yılda 1 kez ve 1/40 (%2.5) oranıyla verilen FARZ mali ibadettir.\" data-note=\"Zekât ve İnfak\" onclick=\"showVocabBubble(this, event)\">zekat</span> gerekir?"
+    "soru_xray": "Aşağıdakilerden hangisine <span class=\"vocab-word concept-word\" data-tr=\"Nisap miktarı mala sahip zenginin yılda bir kez malının kırkta birini (%2,5) vermesi farz olan ibadet Zekat; Allah yolunda yapılan her türlü maddi harcama İnfak&#x27;tır.\n💡 İpucu: İNFAK genel çatı kavramdır; ZEKAT ise yılda 1 kez ve 1/40 (%2.5) oranıyla verilen FARZ mali ibadettir.\" data-note=\"Zekât ve İnfak\" onclick=\"showVocabBubble(this, event)\">zekat</span> gerekir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Zekâtın farz olması için gereken asgari mal miktarıdır.\n💡 İpucu: Nisâb, zekâtın şartıdır; rükün değil, zekâtı gerektiren eşik miktardır.\" data-note=\"nisâb\" onclick=\"showVocabBubble(this, event)\">Nisab</span> a ulaşmış mala"
+    }
   },
   {
     "id": 60775,
@@ -680,7 +744,13 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Hac veya umreye başlarken belirli elbiseleri giyip niyet ederek girilen kutsal hâldir.\n💡 İpucu: İhramlıyken koku sürünme, tırnak kesme ve dikişli elbise giyme gibi yasaklar uygulanır.\" data-note=\"ihram\" onclick=\"showVocabBubble(this, event)\">İhramlı</span> bir kimsenin, ihramsız bir kimseyi tıraş etmesi hangi cezayı gerektirir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Hacda ağır ihlaller karşılığında kesilmesi gereken deve veya sığır cinsinden cezadır.\n💡 İpucu: Bedene, dem&#x27;den daha ağır bir cezadır.\" data-note=\"bedene\" onclick=\"showVocabBubble(this, event)\">Bedene</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Ramazan Bayramı&#x27;na ulaşan ve temel ihtiyaçlarını karşılayabilen Müslümanların vermesi gereken fitre sadakasıdır.\n💡 İpucu: Fitre, bayram namazından önce verilir.\" data-note=\"sadaka-i fıtır\" onclick=\"showVocabBubble(this, event)\">Sadaka-i Fıtır</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Hacda işlenen bazı ihlaller karşılığında kesilmesi gereken koyun veya keçi cinsinden cezadır.\n💡 İpucu: Dem, bir koyun kesmek; bedene ise bir devedir.\" data-note=\"dem\" onclick=\"showVocabBubble(this, event)\">Dem</span>"
+    }
   },
   {
     "id": 60776,
@@ -701,7 +771,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Namaz gibi ibadetler öncesi belirli organları usulüne uygun olarak yıkamak. Ölüyü yıkayacak kişilerin abdestli olması gerekir.\n💡 İpucu: İslam&#x27;da temizlik ibadetin ön şartıdır.\" data-note=\"Abdest\" onclick=\"showVocabBubble(this, event)\">Abdest</span> sularını vücuda ve elbiseye sıçratmamak"
+    }
   },
   {
     "id": 60777,
@@ -722,7 +795,14 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Aşağdakilerden hangisi <span class=\"vocab-word concept-word\" data-tr=\"Bir organı ıslak elle hafifçe sıvazlamak.\n💡 İpucu: Abdestte baş ve mest üzerine yapılır.\" data-note=\"meshetmek\" onclick=\"showVocabBubble(this, event)\">mesh</span> için doğrudur?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Namaz gibi ibadetler öncesi belirli organları usulüne uygun olarak yıkamak. Ölüyü yıkayacak kişilerin abdestli olması gerekir.\n💡 İpucu: İslam&#x27;da temizlik ibadetin ön şartıdır.\" data-note=\"Abdest\" onclick=\"showVocabBubble(this, event)\">Abdest</span> alırken mestin üzerinde elin beş parmağı ile yapılır.",
+      "B": "Üzerine <span class=\"vocab-word concept-word\" data-tr=\"Bir organı ıslak elle hafifçe sıvazlamak.\n💡 İpucu: Abdestte baş ve mest üzerine yapılır.\" data-note=\"meshetmek\" onclick=\"showVocabBubble(this, event)\">meshedilmeyen</span> mestin ayaktan çıkması veya çıkarılması abdesti bozar.",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Ayakkabı üzerine giyilen, deriden yapılmış ince ayakkabı.\n💡 İpucu: Üzerine mesh edilebilmesi için belirli şartlar vardır.\" data-note=\"mest\" onclick=\"showVocabBubble(this, event)\">Mest</span> ile yaklaşık 6 kilometre yürünebilinecek kadar sağlam olması",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Ayakkabı üzerine giyilen, deriden yapılmış ince ayakkabı.\n💡 İpucu: Üzerine mesh edilebilmesi için belirli şartlar vardır.\" data-note=\"mest\" onclick=\"showVocabBubble(this, event)\">Mest</span> üzerine <span class=\"vocab-word concept-word\" data-tr=\"Bir organı ıslak elle hafifçe sıvazlamak.\n💡 İpucu: Abdestte baş ve mest üzerine yapılır.\" data-note=\"meshetmek\" onclick=\"showVocabBubble(this, event)\">meshin</span> süresi, yolcu olmayanlar için 3 gündür."
+    }
   },
   {
     "id": 60778,
@@ -764,7 +844,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Namazda unutma veya yanılma nedeniyle yapılan düzeltme secdesidir.\n💡 İpucu: Sehiv secdesi, namazdaki küçük hataları telafi etmek için son oturuşta yapılan iki secdedir.\" data-note=\"sehiv secdesi\" onclick=\"showVocabBubble(this, event)\">Sehiv secdesi</span> yapar"
+    }
   },
   {
     "id": 60780,
@@ -787,8 +870,10 @@
     "puan": 1,
     "sekilli": false,
     "secenekler_xray": {
-      "D": "Rek'atı ikiden ziyade olan <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farzların</span> ilk iki rek'atının dışında Fatiha okumamak"
-    }
+      "D": "Rek'atı ikiden ziyade olan <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farzların</span> ilk iki rek'atının dışında Fatiha okumamak",
+      "A": "Tek başına <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> kılarken öğle ve ikindi namazlarında açıktan okumak."
+    },
+    "soru_xray": "Namazda hangi halde <span class=\"vocab-word concept-word\" data-tr=\"Namazda unutma veya yanılma nedeniyle yapılan düzeltme secdesidir.\n💡 İpucu: Sehiv secdesi, namazdaki küçük hataları telafi etmek için son oturuşta yapılan iki secdedir.\" data-note=\"sehiv secdesi\" onclick=\"showVocabBubble(this, event)\">sehiv secdesi</span> gerekir?"
   },
   {
     "id": 60781,
@@ -839,9 +924,10 @@
     "secenekler_xray": {
       "A": "Öğle namazının ilk <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">sünneti</span>",
       "B": "İkindi namazının <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">sünneti</span>",
-      "C": "Cuma namazının <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">sünneti</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Cuma günü öğle vakti cemaatle kılınan ve farz olan bir namazdır.\n💡 İpucu: Cuma günü öğle vakti cemaatle kılınır, farzdır.\" data-note=\"Cuma namazı\" onclick=\"showVocabBubble(this, event)\">Cuma</span> namazının <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">sünneti</span>",
       "D": "Yatsı namazının ilk <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">sünneti</span>"
-    }
+    },
+    "soru_xray": "Hangi <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> vaktin içinde geriye bırakılıp sonra kazası yapılamaz?"
   },
   {
     "id": 60783,
@@ -862,7 +948,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Cuma ve bayram namazlarında minberde okunan dini konuşmadır.\n💡 İpucu: Bayram namazında okunur.\" data-note=\"Hutbe\" onclick=\"showVocabBubble(this, event)\">Hutbe</span> ile <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> arasını ayırmamak"
+    }
   },
   {
     "id": 60784,
@@ -929,7 +1018,10 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Mevcut malın <span class=\"vocab-word concept-word\" data-tr=\"Nisap miktarı mala sahip zenginin yılda bir kez malının kırkta birini (%2,5) vermesi farz olan ibadet Zekat; Allah yolunda yapılan her türlü maddi harcama İnfak&#x27;tır.\n💡 İpucu: İNFAK genel çatı kavramdır; ZEKAT ise yılda 1 kez ve 1/40 (%2.5) oranıyla verilen FARZ mali ibadettir.\" data-note=\"Zekât ve İnfak\" onclick=\"showVocabBubble(this, event)\">zekâtı</span> borç dikkate alınmadan hesap edilip <span class=\"vocab-word concept-word\" data-tr=\"Nisap miktarı mala sahip zenginin yılda bir kez malının kırkta birini (%2,5) vermesi farz olan ibadet Zekat; Allah yolunda yapılan her türlü maddi harcama İnfak&#x27;tır.\n💡 İpucu: İNFAK genel çatı kavramdır; ZEKAT ise yılda 1 kez ve 1/40 (%2.5) oranıyla verilen FARZ mali ibadettir.\" data-note=\"Zekât ve İnfak\" onclick=\"showVocabBubble(this, event)\">zekatı</span> verilir, görüşü kime aittir?"
+    "soru_xray": "Mevcut malın <span class=\"vocab-word concept-word\" data-tr=\"Nisap miktarı mala sahip zenginin yılda bir kez malının kırkta birini (%2,5) vermesi farz olan ibadet Zekat; Allah yolunda yapılan her türlü maddi harcama İnfak&#x27;tır.\n💡 İpucu: İNFAK genel çatı kavramdır; ZEKAT ise yılda 1 kez ve 1/40 (%2.5) oranıyla verilen FARZ mali ibadettir.\" data-note=\"Zekât ve İnfak\" onclick=\"showVocabBubble(this, event)\">zekâtı</span> borç dikkate alınmadan <span class=\"vocab-word concept-word\" data-tr=\"Ahirette insanların yaptıklarından sorguya çekilmesidir.\n💡 İpucu: Her yapılanın karşılığı sorulacaktır.\" data-note=\"hesap\" onclick=\"showVocabBubble(this, event)\">hesap</span> edilip <span class=\"vocab-word concept-word\" data-tr=\"Nisap miktarı mala sahip zenginin yılda bir kez malının kırkta birini (%2,5) vermesi farz olan ibadet Zekat; Allah yolunda yapılan her türlü maddi harcama İnfak&#x27;tır.\n💡 İpucu: İNFAK genel çatı kavramdır; ZEKAT ise yılda 1 kez ve 1/40 (%2.5) oranıyla verilen FARZ mali ibadettir.\" data-note=\"Zekât ve İnfak\" onclick=\"showVocabBubble(this, event)\">zekatı</span> verilir, görüşü kime aittir?",
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Şafii fıkhi mezhebinin kurucusu olan âlim. Ehli rey ve ehli hadis birikimini birleştirmiş, er-Risale adlı eseri yazmıştır.\n💡 İpucu: &quot;er-Risale&quot; ve &quot;fıkıh metodolojisi&quot; geçiyorsa, bu âlim akla gelmelidir.\" data-note=\"Şafii\" onclick=\"showVocabBubble(this, event)\">Şafii</span>"
+    }
   },
   {
     "id": 60787,
@@ -951,7 +1043,12 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Tahsil edildikten sonra diğer şartların gerçekleşmesiyle <span class=\"vocab-word concept-word\" data-tr=\"Nisap miktarı mala sahip zenginin yılda bir kez malının kırkta birini (%2,5) vermesi farz olan ibadet Zekat; Allah yolunda yapılan her türlü maddi harcama İnfak&#x27;tır.\n💡 İpucu: İNFAK genel çatı kavramdır; ZEKAT ise yılda 1 kez ve 1/40 (%2.5) oranıyla verilen FARZ mali ibadettir.\" data-note=\"Zekât ve İnfak\" onclick=\"showVocabBubble(this, event)\">zekâta</span> tâbi olan alacaklı mallara ne denir?"
+    "soru_xray": "Tahsil edildikten sonra diğer şartların gerçekleşmesiyle <span class=\"vocab-word concept-word\" data-tr=\"Nisap miktarı mala sahip zenginin yılda bir kez malının kırkta birini (%2,5) vermesi farz olan ibadet Zekat; Allah yolunda yapılan her türlü maddi harcama İnfak&#x27;tır.\n💡 İpucu: İNFAK genel çatı kavramdır; ZEKAT ise yılda 1 kez ve 1/40 (%2.5) oranıyla verilen FARZ mali ibadettir.\" data-note=\"Zekât ve İnfak\" onclick=\"showVocabBubble(this, event)\">zekâta</span> tâbi olan alacaklı mallara ne denir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Tahsili kesin olmakla birlikte vadesi veya ödeme zamanı belirsiz olan orta güçteki alacak türüdür.\n💡 İpucu: &quot;Mutavassıt&quot; orta demektir; kavî ile zaîf arasındaki alacak.\" data-note=\"Deyn-i mutavassıt\" onclick=\"showVocabBubble(this, event)\">Deyn-i Mutavassıt</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Tahsili kesin olmayan, ödeme gücü şüpheli veya zamanı belirsiz olan zayıf alacak türüdür.\n💡 İpucu: &quot;Zaîf&quot; zayıf demektir; tahsili şüpheli alacakları düşün.\" data-note=\"Deyn-i zaîf\" onclick=\"showVocabBubble(this, event)\">Deyn-i Zaif</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Toprak altında bulunan define veya gömülü değerli maldır; zekâtı beşte birdir.\n💡 İpucu: &quot;Rikaz&quot; gömülü demektir; toprak altındaki defineyi düşün.\" data-note=\"Rikaz\" onclick=\"showVocabBubble(this, event)\">Rikaz</span>"
+    }
   },
   {
     "id": 60788,
@@ -972,7 +1069,12 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Malın kendisinden doğan, gerçek anlamda artış sağlayan gelir veya üretimdir.\n💡 İpucu: &quot;Hakiki&quot; gerçek demektir; malın özünden gelen artışı düşün.\" data-note=\"Hakiki nema\" onclick=\"showVocabBubble(this, event)\">Hakiki nema</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Zekât ve benzeri ibadetlerde yükümlülük için gereken asgari mal veya miktar sınırıdır.\n💡 İpucu: &#x27;Eşik miktar&#x27; diye düşün; altında kalınca zekât gerekmez.\" data-note=\"Nisap\" onclick=\"showVocabBubble(this, event)\">Nisap</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Zekât açısından, borçlunun ödeme gücünün kesin olduğu güçlü alacak türüdür; genellikle ticaret ve nakit gibi tahsili kesin alacakları kapsar.\n💡 İpucu: &quot;Kavî&quot; güçlü demektir; tahsili kesin olan alacakları düşün.\" data-note=\"Deyn-i kavî\" onclick=\"showVocabBubble(this, event)\">Deyn-i kavi</span>"
+    }
   },
   {
     "id": 60789,
@@ -994,9 +1096,11 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Camide imamın namaz kıldırdığı kıble oyuğu **Mihrap**, Cuma/Bayram hutbesi okunan yüksek merdivenli yer **Minber**, sohbet edilen **Vaaz Kürsüsü**, avludaki abdest yeri **Şadırvan**&#x27;dır.\n💡 İpucu: Güzel yazı sanatı **Hüsnühat**, altınlama süsleme **Tezhip**, su üstünde boya sanatı **Ebru**&#x27;dur. Hicaz (Mekke-Medine), Kudüs ve Endülüs (Kurtuba) İslam medeniyetinin kalbidir.\" data-note=\"Cami Mimarisi, İslam Sanatları ve Klasik Eserler\" onclick=\"showVocabBubble(this, event)\">Hac</span> ve umre cezaları için hangi bilgi doğru değildir?",
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Camide imamın namaz kıldırdığı kıble oyuğu **Mihrap**, Cuma/Bayram hutbesi okunan yüksek merdivenli yer **Minber**, sohbet edilen **Vaaz Kürsüsü**, avludaki abdest yeri **Şadırvan**&#x27;dır.\n💡 İpucu: Güzel yazı sanatı **Hüsnühat**, altınlama süsleme **Tezhip**, su üstünde boya sanatı **Ebru**&#x27;dur. Hicaz (Mekke-Medine), Kudüs ve Endülüs (Kurtuba) İslam medeniyetinin kalbidir.\" data-note=\"Cami Mimarisi, İslam Sanatları ve Klasik Eserler\" onclick=\"showVocabBubble(this, event)\">Hac</span> ve <span class=\"vocab-word concept-word\" data-tr=\"Umre, hac zamanı dışında yapılan ve hacdan daha kısa süren bir ibadettir.\n💡 İpucu: Hac gibi belirli bir zamana bağlı değildir.\" data-note=\"Umre\" onclick=\"showVocabBubble(this, event)\">umre</span> cezaları için hangi bilgi doğru değildir?",
     "secenekler_xray": {
-      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Camide imamın namaz kıldırdığı kıble oyuğu **Mihrap**, Cuma/Bayram hutbesi okunan yüksek merdivenli yer **Minber**, sohbet edilen **Vaaz Kürsüsü**, avludaki abdest yeri **Şadırvan**&#x27;dır.\n💡 İpucu: Güzel yazı sanatı **Hüsnühat**, altınlama süsleme **Tezhip**, su üstünde boya sanatı **Ebru**&#x27;dur. Hicaz (Mekke-Medine), Kudüs ve Endülüs (Kurtuba) İslam medeniyetinin kalbidir.\" data-note=\"Cami Mimarisi, İslam Sanatları ve Klasik Eserler\" onclick=\"showVocabBubble(this, event)\">Hac</span> ve umrede ihlal edilen bir kuralın cezasını ödemek için belirli bir zaman yoktur."
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Camide imamın namaz kıldırdığı kıble oyuğu **Mihrap**, Cuma/Bayram hutbesi okunan yüksek merdivenli yer **Minber**, sohbet edilen **Vaaz Kürsüsü**, avludaki abdest yeri **Şadırvan**&#x27;dır.\n💡 İpucu: Güzel yazı sanatı **Hüsnühat**, altınlama süsleme **Tezhip**, su üstünde boya sanatı **Ebru**&#x27;dur. Hicaz (Mekke-Medine), Kudüs ve Endülüs (Kurtuba) İslam medeniyetinin kalbidir.\" data-note=\"Cami Mimarisi, İslam Sanatları ve Klasik Eserler\" onclick=\"showVocabBubble(this, event)\">Hac</span> ve umrede ihlal edilen bir kuralın cezasını ödemek için belirli bir zaman yoktur.",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">Oruç</span>, <span class=\"vocab-word concept-word\" data-tr=\"Allah rızası için yapılan her türlü maddi ve manevi yardımdır; miktar ve zaman sınırı yoktur.\n💡 İpucu: Zekâttan farkı, belirli bir oran ve vade şartının olmamasıdır.\" data-note=\"Sadaka\" onclick=\"showVocabBubble(this, event)\">sadaka</span> ve <span class=\"vocab-word concept-word\" data-tr=\"Bir kimsenin yerine başkasının hac yapmasına denir; genellikle ölen veya engelli kişiler için yapılır.\n💡 İpucu: Bedel hac, vekâlet yoluyla yerine getirilen hacdır.\" data-note=\"bedel hac\" onclick=\"showVocabBubble(this, event)\">bedel</span> ödeme cezalarının belirli bir yeri yoktur",
+      "C": "Sadakaların ve <span class=\"vocab-word concept-word\" data-tr=\"Belirli şartları taşıyan Müslümanların Kurban Bayramı&#x27;nda Allah rızası için hayvan kesmesidir. Paylaşma ve yardımlaşmayı sağlar.\n💡 İpucu: Kurban, bencillikten kurtulmayı ve cömertliği öğretir.\" data-note=\"Kurban\" onclick=\"showVocabBubble(this, event)\">kurban</span> etlerinin, sadece Harem bölgesindeki yoksullara verilmesi şart değildir."
     }
   },
   {
@@ -1041,7 +1145,10 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Hesabına <span class=\"vocab-word concept-word\" data-tr=\"Camide imamın namaz kıldırdığı kıble oyuğu **Mihrap**, Cuma/Bayram hutbesi okunan yüksek merdivenli yer **Minber**, sohbet edilen **Vaaz Kürsüsü**, avludaki abdest yeri **Şadırvan**&#x27;dır.\n💡 İpucu: Güzel yazı sanatı **Hüsnühat**, altınlama süsleme **Tezhip**, su üstünde boya sanatı **Ebru**&#x27;dur. Hicaz (Mekke-Medine), Kudüs ve Endülüs (Kurtuba) İslam medeniyetinin kalbidir.\" data-note=\"Cami Mimarisi, İslam Sanatları ve Klasik Eserler\" onclick=\"showVocabBubble(this, event)\">hac</span> edilen kişiye ne ad verilir?"
+    "soru_xray": "Hesabına <span class=\"vocab-word concept-word\" data-tr=\"Camide imamın namaz kıldırdığı kıble oyuğu **Mihrap**, Cuma/Bayram hutbesi okunan yüksek merdivenli yer **Minber**, sohbet edilen **Vaaz Kürsüsü**, avludaki abdest yeri **Şadırvan**&#x27;dır.\n💡 İpucu: Güzel yazı sanatı **Hüsnühat**, altınlama süsleme **Tezhip**, su üstünde boya sanatı **Ebru**&#x27;dur. Hicaz (Mekke-Medine), Kudüs ve Endülüs (Kurtuba) İslam medeniyetinin kalbidir.\" data-note=\"Cami Mimarisi, İslam Sanatları ve Klasik Eserler\" onclick=\"showVocabBubble(this, event)\">hac</span> edilen kişiye ne ad verilir?",
+    "secenekler_xray": {
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Bir kimsenin yerine başkasının hac yapmasına denir; genellikle ölen veya engelli kişiler için yapılır.\n💡 İpucu: Bedel hac, vekâlet yoluyla yerine getirilen hacdır.\" data-note=\"bedel hac\" onclick=\"showVocabBubble(this, event)\">Bedel</span>"
+    }
   },
   {
     "id": 60792,
@@ -1106,7 +1213,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Kadının <span class=\"vocab-word concept-word\" data-tr=\"Kadının belirli dönemlerdeki âdet hali, ay hali. Bu süre boyunca namaz ve oruç gibi ibadetler yapılmaz.\n💡 İpucu: Halk arasında &quot;adet&quot; veya &quot;regl&quot; olarak bilinir.\" data-note=\"Hayız\" onclick=\"showVocabBubble(this, event)\">hayız</span> süresi içinde Kur'an okuyabileceğini, fakat <span class=\"vocab-word concept-word\" data-tr=\"Kadının belirli dönemlerdeki âdet hali, ay hali. Bu süre boyunca namaz ve oruç gibi ibadetler yapılmaz.\n💡 İpucu: Halk arasında &quot;adet&quot; veya &quot;regl&quot; olarak bilinir.\" data-note=\"Hayız\" onclick=\"showVocabBubble(this, event)\">hayız</span> kanı kesildiği andan itibaren gusledip temizleninceye kadar <span class=\"vocab-word concept-word\" data-tr=\"Cinsel ilişki veya ihtilam sonucu boyun abdesti (gusül) gerektiren durumda olan kimse.\n💡 İpucu: Cünüp kişi gusül abdesti almadan namaz kılamaz.\" data-note=\"Cünüp\" onclick=\"showVocabBubble(this, event)\">cünüp</span> hükmünde olup Kur'an okuyamayacağını belirten <span class=\"vocab-word concept-word\" data-tr=\"Dinin anlaşılması ve uygulanmasıyla ilgili ortaya çıkan itikadi veya ameli yorum yoludur.\n💡 İpucu: İtikadi mezhepler inançla, fıkhi mezhepler ibadet ve uygulamayla ilgilidir.\" data-note=\"Mezhep\" onclick=\"showVocabBubble(this, event)\">mezhep</span> hangisidir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Şafii fıkhi mezhebinin kurucusu olan âlim. Ehli rey ve ehli hadis birikimini birleştirmiş, er-Risale adlı eseri yazmıştır.\n💡 İpucu: &quot;er-Risale&quot; ve &quot;fıkıh metodolojisi&quot; geçiyorsa, bu âlim akla gelmelidir.\" data-note=\"Şafii\" onclick=\"showVocabBubble(this, event)\">Şafii</span>"
+    }
   },
   {
     "id": 60795,
@@ -1127,7 +1238,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "C": "Hz. <span class=\"vocab-word concept-word\" data-tr=\"Allah tarafından insanlara doğru yolu göstermek için görevlendirilen elçidir. Kelime Farsça kökenli olup &#x27;haberci&#x27; anlamına gelir.\\n\n💡 İpucu: Sorularda &#x27;nebi&#x27; ve &#x27;resul&#x27; kelimeleriyle de geçebilir, hepsi peygamber demektir.\" data-note=\"Peygamber\" onclick=\"showVocabBubble(this, event)\">Peygamber</span>'in ismi anıldığında <span class=\"vocab-word concept-word\" data-tr=\"Hz. Muhammed&#x27;e (sav) selam ve dua etmek anlamına gelen sözlerdir. &#x27;Allahümme salli ala Muhammed&#x27; en bilinen örneğidir.\n💡 İpucu: Salavat = Peygamber&#x27;e selam ve dua.\" data-note=\"Salavat\" onclick=\"showVocabBubble(this, event)\">salavat</span> getirmek"
+    }
   },
   {
     "id": 60796,
@@ -1150,8 +1264,11 @@
     "puan": 1,
     "sekilli": false,
     "secenekler_xray": {
-      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Mekruh</span> olmayan geçişlerden kadınların geçmesi"
-    }
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Mekruh</span> olmayan geçişlerden kadınların geçmesi",
+      "A": "Açık alan ve büyük camiye göre <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> kılanın <span class=\"vocab-word concept-word\" data-tr=\"Namazda alnı, burnu, elleri, dizleri ve ayak parmaklarını yere koyarak yapılan duruştur.\n💡 İpucu: Secdede &#x27;Subhane Rabbiyel ala&#x27; söylenir.\" data-note=\"secde\" onclick=\"showVocabBubble(this, event)\">secde</span> mahallinin dışından geçmek.",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">Namaz</span> kılan kişilerin sütresinin arkasından geçmek."
+    },
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">Namaz</span> kılarken hangi geçiş mekruhtur?"
   },
   {
     "id": 60797,
@@ -1193,7 +1310,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">Namaz</span> bozulmuş olur ve tekrarı gerekir.",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Namazda unutma veya yanılma nedeniyle yapılan düzeltme secdesidir.\n💡 İpucu: Sehiv secdesi, namazdaki küçük hataları telafi etmek için son oturuşta yapılan iki secdedir.\" data-note=\"sehiv secdesi\" onclick=\"showVocabBubble(this, event)\">Sehiv secdesi</span> gerekir."
+    }
   },
   {
     "id": 60799,
@@ -1215,9 +1336,10 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Aşağıdaki vakitlerin hangisinde nafile namaz kılınması <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">mekruh</span> vakit değildir?",
+    "soru_xray": "Aşağıdaki vakitlerin hangisinde <span class=\"vocab-word concept-word\" data-tr=\"Farz ve vacip dışında, sevap kazanmak amacıyla kılınan namazlardır. Hükümlerine göre namaz çeşitlerinden biridir.\n💡 İpucu: Farz ve vacibin dışında kalan, isteğe bağlı kılınan namazları ifade eder.\" data-note=\"Nafile namaz\" onclick=\"showVocabBubble(this, event)\">nafile</span> <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> kılınması <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">mekruh</span> vakit değildir?",
     "secenekler_xray": {
-      "B": "İkindinin <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farzı</span> kılındıktan sonra"
+      "B": "İkindinin <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farzı</span> kılındıktan sonra",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">Namaz</span> için ikamet getirilirken"
     }
   },
   {
@@ -1240,7 +1362,10 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Aşağıdakilerden hangisi namazın <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">vaciplerinden</span> değildir?"
+    "soru_xray": "Aşağıdakilerden hangisi namazın <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">vaciplerinden</span> değildir?",
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Yatsı namazından sonra kılınan üç rekâtlı bir nafile namazdır.\n💡 İpucu: &quot;Vitir&quot; tek ve tekil demektir; rekât sayısı tektir.\" data-note=\"Vitir\" onclick=\"showVocabBubble(this, event)\">Vitir</span> namazında <span class=\"vocab-word concept-word\" data-tr=\"Namaz içinde, özellikle sabah ve vitir namazlarının son rekatında ayakta okunan duadır.\n💡 İpucu: Vitir namazında ve sabah namazında okunur; son oturuş dualarından farklıdır.\" data-note=\"Kunut\" onclick=\"showVocabBubble(this, event)\">kunut</span> dualarını okumak"
+    }
   },
   {
     "id": 60801,
@@ -1262,7 +1387,7 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Aşağıdakilerden hangisi Cuma Namazının <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farz</span> olmasının şartlarından biri değildir?"
+    "soru_xray": "Aşağıdakilerden hangisi <span class=\"vocab-word concept-word\" data-tr=\"Cuma günü öğle vakti cemaatle kılınan ve farz olan bir namazdır.\n💡 İpucu: Cuma günü öğle vakti cemaatle kılınır, farzdır.\" data-note=\"Cuma namazı\" onclick=\"showVocabBubble(this, event)\">Cuma</span> Namazının <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farz</span> olmasının şartlarından biri değildir?"
   },
   {
     "id": 60802,

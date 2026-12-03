@@ -1,62 +1,650 @@
 {
-  "522": {
+  "6867": {
     "durum": "ret",
-    "neden": "Soruda şekil ve kenar uzunluklarına dair sayısal veriler bulunmadığından matematiksel olarak parametrelenemiyor."
-  },
-  "1046": {
-    "durum": "ret",
-    "neden": "Cevap sıralı üçlü (p,q,r) olduğundan answer_bicimi alanındaki tam_sayi/kesir/kume/bool türleriyle doğrudan temsil edilemiyor; ayrıca mantıksal gerektirme ifadesi izinli Python ifade sözdizimiyle doğal şablonlanamıyor."
+    "neden": "Soru, 320-540 aralığındaki sayıların küme elemanlarıyla oluşturulmasını gerektirir; çözüm, izin verilen fonksiyonlar ve tek satır ifadelerle şablonlanamıyor (aralık taraması ve koşullu sayma gerektirir)."
   },
   "1047": {
-    "durum": "ret",
-    "neden": "Tema veya cevap biçimi desteklenmiyor"
+    "durum": "kabul",
+    "adet": 100
   },
-  "1048": {
+  "3607": {
     "durum": "ret",
-    "neden": "Expecting value: line 1 column 1 (char 0)"
+    "neden": "Kökler -10 ve 3 olan ikinci derece denklem çözüm kümesi sorusu; kök değerleri ve çeldirici seçenekler işaret kombinasyonları gerektirir, izinli ifade sözdizimiyle şıklar güvenilir üretilemiyor."
   },
-  "1049": {
+  "10864": {
     "durum": "ret",
-    "neden": "Expecting value: line 1 column 1 (char 0)"
+    "neden": "Karekök içeren denklem çözümü sembolik işlem gerektirir; izinli ifade sözdizimiyle kök alınması ve çözüm kümesinin türetilmesi şablonlanamaz."
   },
-  "1054": {
+  "6750": {
     "durum": "ret",
-    "neden": "Expecting value: line 1 column 1 (char 0)"
-  },
-  "1055": {
-    "durum": "ret",
-    "neden": "Cevap sembolik cebirsel ifade olduğu ve izinli Python ifadeleriyle sayısal/kesir/küme/bool çıktısı üretilemediği için şablonlanamıyor."
-  },
-  "1180": {
-    "durum": "ret",
-    "neden": "Unterminated string starting at: line 1 column 610 (char 609)"
-  },
-  "1182": {
-    "durum": "ret",
-    "neden": "Expecting value: line 1 column 1 (char 0)"
-  },
-  "2038": {
-    "durum": "ret",
-    "neden": "Expecting value: line 1 column 1 (char 0)"
-  },
-  "2156": {
-    "durum": "ret",
-    "neden": "Doğru cevap 6√3 gibi irrasyonel bir ifade; cevap_bicimi yalnızca tam_sayi, kesir, kume veya bool olabildiği için şablonlanamıyor."
-  },
-  "2565": {
-    "durum": "ret",
-    "neden": "Expecting value: line 1 column 1 (char 0)"
-  },
-  "2569": {
-    "durum": "ret",
-    "neden": "Cevap, sayı doğrusu gösterimi gibi metinsel seçenek olduğundan ve parametreler yalnızca int/koleksiyon olduğundan izinli cevap_bicimi ve ifade şemasıyla güvenli şablonlanamıyor."
-  },
-  "2572": {
-    "durum": "ret",
-    "neden": "Expecting value: line 1 column 1 (char 0)"
+    "neden": "Soru, sabit sayılarla (-8 ve 4) çözülen, parametreleştirilebilir değişken içermeyen bir ters işlem sorusudur; şablonlanamaz."
   },
   "2573": {
     "durum": "ret",
-    "neden": "Parametreler geçersiz"
+    "neden": "Küp kök alma gerektirir; çözüm x = (küpkök(64) + 6)/2 = 5 sembolik kök işlemi içerdiğinden izinli ifade sözdizimiyle şablonlanamaz."
+  },
+  "3987": {
+    "durum": "ret",
+    "neden": "Sabit ifadeden oluşan soru; parametreli şablona dönüştürülemez."
+  },
+  "5368": {
+    "durum": "ret",
+    "neden": "Kök ifadeleri (karekök ve küpkök) izinli Python ifade sözdizimiyle temsil edilemez; sembolik kök hesabı gerektirdiğinden şablonlanamaz."
+  },
+  "9487": {
+    "durum": "ret",
+    "neden": "Kök içeren parametre (2^x=5 → x=log2(5) irrasyonel) şablonlanamaz; çözüm 5^2+16*5=105 tam sayı olsa da x parametresi tam sayı aralığına oturtulamaz."
+  },
+  "1052": {
+    "durum": "ret",
+    "neden": "Kesirli denklem çözümü x = -3 gibi negatif kök gerektiriyor; parametreli şablonda pozitif gerçekçi değerlerle tutarlı çeldirici üretimi ve çözüm ifadesi güvenli şekilde kurulamıyor."
+  },
+  "2696": {
+    "durum": "ret",
+    "neden": "neden"
+  },
+  "6868": {
+    "durum": "ret",
+    "neden": "neden"
+  },
+  "2703": {
+    "durum": "ret",
+    "neden": "Polinomun sabit terimi x=0 için değer olup çözüm P(0)=(0+2)^2+3(0-1)=4-3=1 bulunur; ancak şablonlaştırma için parametreler (2, 3, 1 gibi katsayılar) serbest seçildiğinde sabit terim a^2+3b biçiminde olur ve orijinal cevabın 1 olması a^2+3b=1 koşulunu yalnız a=±2, b=-1 gibi dar bir küme sağlar; genel aralıklarda doğru şık ile çeldiriciler tutarlı üretilemez."
+  },
+  "5367": {
+    "durum": "ret",
+    "neden": "Üslü sayı ifadesinin sadeleştirilmesi sonucu sabit bir değer (18) verir; parametreleştirilebilir değişken içermez, bu yüzden şablon oluşturulamaz."
+  },
+  "1056": {
+    "durum": "ret",
+    "neden": "Kök ifadeleri (karekök ve beşinci kök) şablonlanamıyor; izinli fonksiyonlar arasında kök alma yok."
+  },
+  "9597": {
+    "durum": "ret",
+    "neden": "Soru kök, trigonometrik ve irrasyonel sayı içeren sabit değerli bir ifade olduğundan parametreli şablona dönüştürülemez; ayrıca seçenekler kök/sembolik değerler gerektirdigi için izinli ifade sözdizimiyle üretilemez."
+  },
+  "4114": {
+    "durum": "ret",
+    "neden": "Polinom kalan bulma sorusu şablonlanabilir gibi görünse de çözüm ifadesi x=3 yerine koyma (2*3+1=7, 7^2-2*7+5=40) yerine P(x)=x^2-2x+5 polinomunun x-3 ile bölümünden kalan P(3)=8 bulunmalı; ancak sorudaki P(2x+1) gösterimi ile kalan arasındaki ilişki kök/ters dönüşüm gerektirip izinli ifade sözdizimiyle tek satırda güvenilir şekilde ifade edilemez ve şık değerleri (8,6,5,4) ile parametre aralıkları tutarlı kurgulanamaz"
+  },
+  "10857": {
+    "durum": "ret",
+    "neden": "Basamak sayısı sorusu log10 gerektirir; izinli fonksiyonlar arasında log yok ve kök/sembolik işlem kuralına takılır."
+  },
+  "6367": {
+    "durum": "ret",
+    "neden": "Kökler irrasyonel değil ama denklemin kökleri -3 ve 8; şıklar arasında negatif değer olmayan tek doğru kök 8 olsa da, şablonlanabilir genel yapı için köklerin tam sayı olması ve şıkların köklerden türetilmesi gerekir; ancak çözüm ifadesi kökleri sembolik olarak üretmek zorunda olduğundan (quadratic formülü karekök içerir) izinli fonksiyonlarla ifade edilemez."
+  },
+  "4113": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 16/100"
+  },
+  "6874": {
+    "durum": "ret",
+    "neden": "Polinom katsayıları sabit; parametreleştirilebilir genel yapı yok ve kalan ifadesi izinli fonksiyonlarla tek satır saf ifade olarak yazılamıyor."
+  },
+  "2146": {
+    "durum": "ret",
+    "neden": "Kök -3 sabit verildiğinden a tek değer alır; parametre aralığı ve şık üretimi için serbestlik yok."
+  },
+  "2566": {
+    "durum": "ret",
+    "neden": "Soru kökü ve şıklar sembolik kesir ifadeleri içeriyor; cevap_bicimi kesir olarak temsil edilebilir olsa da şıklar LaTeX sembolleriyle verildiğinden şablonlama güvenli değil."
+  },
+  "9107": {
+    "durum": "ret",
+    "neden": "Karekök fonksiyonu içerdiğinden çözüm Python ifadeleriyle (izinli fonksiyonlar arasında karekök yok) şablonlanamaz."
+  },
+  "9603": {
+    "durum": "ret",
+    "neden": "a+b minimumu, EKOK koşulunu sağlayan asal çarpanlara ayrıştırmaların kombinasyonu üzerinden taranması gerektirir; izinli ifade sözdizimiyle tek satırda güvenilir biçimde şablonlanamaz."
+  },
+  "2568": {
+    "durum": "ret",
+    "neden": "EBOB(A,B)=7 koşulu, A ve B'nin 7'nin katları olmasını gerektirir; A=7a, B=7b ile gcd(a,b)=1 koşulu altında A+B=7(a+b) ifadesinin minimumu a+b=3 (a=1,b=2) ile 21 bulunur. Ancak şıklar 8, 14, 21, 28 sabit değerlerdir ve parametreleştirme için A+B'nin değişken olması gerekir; şablon, sabit cevap 21'i korurken anlamlı parametre aralıkları üretilemez."
+  },
+  "2567": {
+    "durum": "ret",
+    "neden": "Dört basamaklı 7a3b sayısında a ve b rakamları için ayrı ayrı parametre tanımı ve şablon yer tutucuları ile ifadelerin (a+b gibi) soru yapısına uygun şekilde eşlenmesi mümkün değildir; ayrıca 'en büyük değer' sorusu şablonlanabilirlik kurallarıyla uyumsuzdur."
+  },
+  "4110": {
+    "durum": "ret",
+    "neden": "Fonksiyonun tanım kuralı f(x+1) = x² + 4x - 6 biçiminde verildiğinden f(4) değerini bulmak için x = 3 alınması gerekir; ancak bu durumda sonuç 15 yerine 9 + 12 - 6 = 15 çıkar. Soru f(4) için x + 1 = 4 → x = 3代入 ile çözülür: f(4) = 9 + 12 - 6 = 15. Yine de şablonlanamaz çünkü çözüm ifadesinde x = 3 sabit代入 gerektiğinden parametreli genel bir Python ifadesi ve temalı spor/oyun senaryosu ile özgün akademik dille birebir korunabilir matematiksel yapı kurulamaz; ayrıca karekök, trigonometri veya sembolik seçenek gerekmediği halde sabit değerli fonksiyon değerlendirilmesi parametre aralıkları ve çeldirici kurallarıyla tutarlı biçimde üretilemez."
+  },
+  "1179": {
+    "durum": "ret",
+    "neden": "Ortadaki terim katsayısı x'in kuvvetine bağlı olarak x^2 içerir; cevabı tam sayı yapacak şekilde şablonlanamaz."
+  },
+  "8131": {
+    "durum": "ret",
+    "neden": "İç içe karekök açılımı (√(11+√96) = √a + √b) sembolik kök işlemi gerektirir; izinli ifade sözdizimi (temel aritmetik, tam sayı işlemleri) ile çözüm ve çeldirici kuralları güvenilir biçimde ifade edilemez, ayrıca a ve b değerleri kök içinden türetildiği için parametre aralıkları ve kısıtlar şablonlanamaz."
+  },
+  "10481": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 36/100"
+  },
+  "1178": {
+    "durum": "ret",
+    "neden": "Rakam kısıtı (0-9) ve üç basamaklılık koşulu, izin verilen parametre aralıkları ve saf ifade sözdizimiyle şablonlanamıyor; çözüm için koşullu sayım/sembolik mantık gerekiyor."
+  },
+  "6869": {
+    "durum": "ret",
+    "neden": "Rakamları yer değiştirme permütasyon sorusu; çözüm factorial(5)//(factorial(2)*factorial(2)) gibi ifade edilebilir ancak 70704 sayısındaki 0 rakamının başa gelmemesi kısıtı, izinli ifade sözdizimiyle (dışlama/çıkarma mantığı) güvenilir ve tek satır saf ifade olarak modellenmesi zor; ayrıca şıklar arası çeldirici üretimi parametrik hale getirilemez."
+  },
+  "3615": {
+    "durum": "ret",
+    "neden": "Kök alma işlemi gerektiği için şablonlanamıyor: cisim köşegeni sqrt(8^2+9^2+12^2) = sqrt(289) = 17 hesaplanır ve doğru cevabın 17 olması karekök içeren çözüm ifadesi veya karekök altındaki ifadenin tam kare olma kısıtı gerektirir; izinli fonksiyonlar arasında kök alma yok."
+  },
+  "5490": {
+    "durum": "ret",
+    "neden": "Sabit fonksiyon ve birim fonksiyon tanımlarına dayalı bu soru, parametrelerle şablonlanamayan sabit kavramsal yapıdadır; spor/oyun temasına uyarlanması matematiksel özü korumayı güçleştirir."
+  },
+  "2046": {
+    "durum": "ret",
+    "neden": "Soru x değişkenini veri grubunun dışında tutuyor; mod sabit 15 olduğundan x=15 çıkar ve şıklar uyuşmaz, şablonlanamaz."
+  },
+  "6368": {
+    "durum": "ret",
+    "neden": "Köklerin gerçek olmaması koşulu 25 + 8a < 0 yani a < -25/8 gerektirir; en büyük tam sayı a = -4 olur. Ancak şıklar -4, -3, 3, 4 şeklinde ve doğru cevap A (-4). Şablonlanabilir gibi görünse de çeldiriciler -3, 3, 4 sabit değerler olup parametre değişiminde doğru cevap değişkenliği sağlanamıyor; ayrıca discriminant koşulu a < -25/8 eşitsizliği kesirli sınır üretir ve şık üretimi parametrik hale getirilemediği için güvenilir şablon oluşturulamıyor."
+  },
+  "2697": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 18/100"
+  },
+  "1182": {
+    "durum": "ret",
+    "neden": "Fonksiyonun tanım kümesinden ve görüntü kümesinden çıkarılan a ve b değerleri, soruda açık parametreler olarak verilmemiş; şablonlanabilir ayrık tam sayı parametreleriyle temsil edilemez."
+  },
+  "6871": {
+    "durum": "ret",
+    "neden": "Doğrusal fonksiyon koşulu x^3 ve x^2 katsayılarının sıfır olmasını gerektirir; bu iki eşitlik a ve b'yi tek değer çiftine sabitlediğinden parametre aralığı tanımlanamaz ve şablon üretilemez."
+  },
+  "6872": {
+    "durum": "ret",
+    "neden": "Fonksiyonun bire bir ve örten olması koşulu, a·b = -18 denklemini verir; bu tek denklem iki bilinmeli olduğundan a - b değeri belirsizdir (örneğin (a,b) = (-2,9) için a-b=-11, (a,b)=(3,-6) için a-b=9). Soru ancak a+b=3 (yani a-b=-4) varsayımıyla çözülebilir; bu varsayım soru metninden çıkarılamaz ve şablonlanamaz."
+  },
+  "10974": {
+    "durum": "ret",
+    "neden": "Soru, 58ab sayısının 6 ile bölümünden kalan 1 koşulunu sağlayan a ve b rakamlarının tüm olası kombinasyonları üzerinden a+b'nin en büyük değerini bulmayı gerektiriyor; bu, sabit bir matematiksel cevap (15) verir ve parametrelerle şablonlanamaz çünkü 58ab'nin başındaki '58' sabitidir ve değiştirilemez, ayrıca çözüm birden fazla rakam kombinasyonunun sistematik olarak taranmasını gerektirir."
+  },
+  "518": {
+    "durum": "ret",
+    "neden": "a/b = 3/5 ve a*b = 60 koşullarını sağlayan a değerleri a=±6'dır; doğru cevap -6'dır. Ancak a=6 seçeneği yok, yalnızca -6 var. Şablonlanabilir görünse de çözüm a=±6 verirken doğru şıkkın yalnızca negatif değeri içermesi ve pozitif gerçekçi çeldiricilerle tutarlı, tek kesin cevap üretilebilir şablon kurmak mümkün; yine de a*b=60 ile a/b=3/5 birlikte yalnız (a,b)=(6,10) veya (-6,-10) çözümlerini verir ve şıklar arasında tek doğru değer garanti edilemez, şablon güvenilir değil."
+  },
+  "6875": {
+    "durum": "ret",
+    "neden": "Rasyonel ifadenin sadeleştirilmesi x^2 + mx - 6 ve x^2 - n polinomlarının çarpanlara ayrılmasını gerektirir; çözüm süreci kök bulma ve polinom bölmesi içerdiğinden şablonlanabilir tek satırlık saf Python ifadesiyle güvenilir biçimde ifade edilemez."
+  },
+  "4116": {
+    "durum": "ret",
+    "neden": "Kökler tam sayı olmadığından ve ifadenin sadeleştirilmesi sembolik polinom bölmesi gerektirdiğinden şablonlanamaz; ayrıca a ve b değerleri sabit olduğundan parametre aralığı tanımlanamaz."
+  },
+  "2570": {
+    "durum": "ret",
+    "neden": "Denklemde x'in katsayısı (a+2) ve sabit terim a'ya bağlı olduğundan x'in değeri a'ya bağlıdır; ancak soru tek bir x değeri beklemektedir. Denklem birinci dereceden olma koşulu yalnızca a=-3 (x^2 katsayısı sıfır) gerektirir ve bu durumda x = 5/(a+2) = -5 olur. Bu, a'nın parametre olarak rastgele seçilmesini engeller; a=-3 sabitlenmelidir. Parametreli şablon oluşturulamaz."
+  },
+  "520": {
+    "durum": "ret",
+    "neden": "Yaş probleminde 'Emel, Mert'in yaşına geldiğinde' koşulu, geçen süreyi yaş farkına eşitlemeyi gerektirir; bu durum çözüm ifadesinde koşullu mantık veya değişken tanımı gerektirir ve izin verilen tek satır saf ifade sözdizimiyle şablonlanamaz."
+  },
+  "1050": {
+    "durum": "ret",
+    "neden": "Soru, 2a5b sayısındaki a rakamının alabileceği değerlerin toplamını istiyor; çözüm için a'nın geçerli değerlerinin küme/liste olarak üretilmesi ve toplanması gerekir, ancak izinli ifade sözdizimi tek satırda koşullu filtreleme içeren üreteç kapsamı ile tüm rakam koşullarını (b'nin 5'e bölünebilme koşulu, rakamların farklılığı, 3 ile bölümünden kalan 2 koşulu) güvenilir biçimde şablonlanamıyor."
+  },
+  "5487": {
+    "durum": "ret",
+    "neden": "Soru zaten spor/oyun teması değil; ancak metin yan yana sıralama permütasyonu içerdiğinden uyarlanabilir. Yine de 'özgün soru spor/oyun değilse atlama' kuralına göre atlanmalı."
+  },
+  "10973": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "522": {
+    "durum": "ret",
+    "neden": "Şekil bağımlı geometri sorusu; kenar uzunlukları verilmemiş, parametreleştirilebilir nicelik yok."
+  },
+  "523": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "524": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "525": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "526": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "527": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "528": {
+    "durum": "ret",
+    "neden": "Daire grafiği sorusu açı değerleriyle doğrudan şablonlanamıyor: masal ve şiir açıları ayrı ayrı verilmemiş, yalnızca fark bilgisiyle denklemler kuruluyor; açı parametreleri ve toplam 360° kısıtı ile çözüm Python ifadesine saf tek satırda güvenilir şekilde aktarılamıyor."
+  },
+  "628": {
+    "durum": "ret",
+    "neden": "Kökler karmaşık sayı (i içerir) ve şıklar sembolik ifadelerdir; izinli ifade sözdizimi ve şık kurallarıyla şablonlanamaz."
+  },
+  "629": {
+    "durum": "ret",
+    "neden": "Kökleri verilen ikinci dereceden denklem sorusu şablonlanabilir görünüyor ancak seçenekler köklerin işaret kombinasyonlarına göre sabit biçimde üretildiğinden (x^2 ± 2x ± 8 = 0), şıkların kural tabanlı ve parametrik olarak türetilebilmesi için işaret desenlerini üreten koşullu ifadeler gerekir; izinli ifade sözdizimi içinde çarpma/ters işaret dönüşümleriyle dört sabit şık güvenilir biçimde üretilemediğinden şablonlanamadı."
+  },
+  "630": {
+    "durum": "ret",
+    "neden": "Geometri sorusu; açı değerleri kök/trigonometrik bağımlılıklar ve şekil kısıtları içerdiğinden parametreli şablona dönüştürülemedi."
+  },
+  "631": {
+    "durum": "ret",
+    "neden": "Geometri sorusu kök/trigonometri içeren sabit değerler (12√3) gerektirir; parametreleştirilebilir tam sayı ifadeleriyle şablonlanamaz."
+  },
+  "632": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "633": {
+    "durum": "ret",
+    "neden": "Geometri sorusu köşegen üzerindeki nokta konumu, kare köşegen uzunluğu ve açı hesabı içermektedir; izinli ifade sözdizimi ile kök ifadeleri ve açı ölçüsü hesaplanamadığı için şablonlanamamaktadır."
+  },
+  "634": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "635": {
+    "durum": "ret",
+    "neden": "Deltoid geometri sorusu; verilen açı ölçüleri (58°, 68°) ile m(DCB) arasında sabit bir cebirsel bağıntı kurulamıyor, çözüm geometrik çıkarım gerektiriyor ve parametreleştirilebilir genel bir formül yok."
+  },
+  "636": {
+    "durum": "ret",
+    "neden": "Yanal alan ifadesi kök (sqrt) içerdiğinden şablonlanamaz."
+  },
+  "637": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "638": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "1046": {
+    "durum": "ret",
+    "neden": "Bu soru, p, q ve r önermelerinin doğruluk değerlerinin tek bir doğru kombinasyonunu (0,0,1) bulmayı gerektirir. Bu tür bir önermeler mantığı sorusu, parametreli bir şablona dönüştürülemez çünkü çözüm, parametre değerlerine göre değişen matematiksel bir ifade olarak yazılamaz; doğru cevap sabit bir doğruluk değeri üçlüsüdür ve şablonlanabilir bir parametre yapısı (değişken aralıklar, koleksiyonlar vb.) içermez."
+  },
+  "1183": {
+    "durum": "ret",
+    "neden": "Fonksiyon bileşimi (f∘g)(x) = f(x) - g(x) koşulu, g fonksiyonunun tüm gerçek sayılarda tanımlı olmasını ve g(x) = f(x) - f(g(x)) gibi özyinelemeli bir denklem çözümü gerektirdiğinden, çözüm sürekli/sembolik fonksiyon işlemleri içerir ve izin verilen tam sayı parametre ve ifade sözdizimi ile şablonlanamaz."
+  },
+  "1184": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 90/100"
+  },
+  "1185": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "1186": {
+    "durum": "ret",
+    "neden": "İkinci dereceden polinom P(x), x+2 ve x-3 ile tam bölünebildiğinden P(x)=k(x+2)(x-3) çarpanlarına ayrılır; k sabiti belirsiz olduğundan P(-3)/P(1) oranı k'ya bağlıdır: P(-3)=k·(-1)·(-6)=6k, P(1)=k·3·(-2)=-6k, oran=-1 yalnız k≠0 iken sabittir ancak k=0 (sıfır polinomu) veya k işaretinin parametreleştirilmesi gerekir; ayrıca şıklar arasında doğru cevabın -1 olması k>0 varsayımına dayanır ve bu varsayım soru metninde belirtilmediğinden şablon güvenilir biçimde parametreleştirilemez."
+  },
+  "1187": {
+    "durum": "ret",
+    "neden": "İfade çarpanları kök içeren irrasyonel terimler içerdiğinden şıklar sembolik kök ifadeleri gerektirir."
+  },
+  "1188": {
+    "durum": "ret",
+    "neden": "Rasyonel ifadelerin çarpanlara ayrılması sembolik x değişkeni gerektirir; sayısal parametrelerle şablonlanamaz ve şıklar sembolik seçeneklerdir."
+  },
+  "2036": {
+    "durum": "ret",
+    "neden": "Grafikten okunan a ve b değerleri soruda tanımsız; parametreleştirilebilir sayısal veri yok."
+  },
+  "2038": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "2039": {
+    "durum": "ret",
+    "neden": "Yüzde oranı içeren karışım sorusu; çözüm için ondalıklı/yüzdesel oran parametreleri ve sabit 1/4 kesri şablonlanamıyor."
+  },
+  "2040": {
+    "durum": "ret",
+    "neden": "Şekil bağımlı geometri sorusu; açı ölçüleri şekilde verildiği için parametreleştirilemez."
+  },
+  "2041": {
+    "durum": "ret",
+    "neden": "Şekil bağımlı geometri sorusu; A, E, B doğrusallığı ve açı eşitliği görsel bilgi gerektiriyor, şablonlanamıyor."
+  },
+  "2042": {
+    "durum": "ret",
+    "neden": "Geometri sorusu; [AB] ∥ [EF] ∥ [DC] koşulu şekle bağlıdır ve verilen uzunluklarla |DC| değerini belirlemek için şekil gerekir. Şekilsiz bu soru tek doğru cevabı garanti edecek şekilde şablonlanamaz."
+  },
+  "2043": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "2044": {
+    "durum": "ret",
+    "neden": "Geometri sorusu kök ve trigonometrik değer gerektirir; izinli ifade sözdizimiyle şablonlanamaz."
+  },
+  "2045": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "2147": {
+    "durum": "ret",
+    "neden": "Kök ifadeleri karmaşık sayıya dönüştürme sembolik seçenekler gerektirir; izinli ifade sözdizimiyle şablonlanamaz."
+  },
+  "2149": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "2150": {
+    "durum": "ret",
+    "neden": "Geometri sorusu kök/ifade gerektirir; yamuk yüksekliği sqrt(10^2-6^2)=8 cm olup çözüm saf Python tamsayı ifadeleriyle şablonlanamaz."
+  },
+  "2151": {
+    "durum": "ret",
+    "neden": "Şekil bağımlı geometri sorusu; koordinat/şekil verisi olmadan şablonlanamaz."
+  },
+  "2152": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "2153": {
+    "durum": "ret",
+    "neden": "Geometri sorusu kök içeren cevap seçenekleri gerektiriyor (6√2, 12√2 gibi), izin verilen ifade sözdizimi ile şablonlanamıyor."
+  },
+  "2156": {
+    "durum": "ret",
+    "neden": "Düzgün dört yüzlü geometri sorusu kök içeren cevap gerektirir; izinli ifade sözdizimi kök veya sembolik seçenek üretimini desteklemez."
+  },
+  "2565": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "2569": {
+    "durum": "ret",
+    "neden": "Soru sayı doğrusu üzerinde açık/kapalı uç noktaların grafik gösterimini istiyor; bu görsel/sembolik seçenek yapısı parametreli sayısal ifade şablonuna dönüştürülemez."
+  },
+  "2574": {
+    "durum": "ret",
+    "neden": "İşlem kök (irrasyonel sayı) içerdiğinden ve şıklar kök ifadeleri olduğundan şablonlanamaz."
+  },
+  "2700": {
+    "durum": "ret",
+    "neden": "Fonksiyon eşitliği koşulu, katsayı karşılaştırmalarının çözümü için cebirsel denklem çözümü gerektirir; parametreler a, b, c doğrudan rastgele seçilemez, eşitlik koşulu a=-2, b=3, c=-3 değerlerini zorunlu kılar ve şablonlanabilir bağımsız parametre aralıkları oluşturulamaz."
+  },
+  "2704": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "2705": {
+    "durum": "ret",
+    "neden": "Rasyonel ifadenin sadeleştirilmesi x^2 + ax - 8 = (x-4)(x+1)·k ve x^2 + bx - a = (x+1)·... eşitliklerinden polinom katsayı karşılaştırması gerektirir; pay ve paydayı oluşturan polinomlar parametrelerle çarpımsal/lineer olmayan biçimde bağlı olduğundan şablonlanabilir tek satır saf Python ifadesiyle çözüm ve gerçekçi pozitif çeldiriciler üretilemez."
+  },
+  "3507": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3508": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3509": {
+    "durum": "ret",
+    "neden": "Şekil bağımlı geometri sorusu; paralel doğrular arasındaki benzerlik/thales ilişkisi şekil olmadan belirsizdir ve şablonlanamaz."
+  },
+  "3510": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3511": {
+    "durum": "ret",
+    "neden": "Bu soru bir akış şeması sembolünün adını (Dikdörtgen) sormaktadır; sayısal veya koleksiyon parametreli bir matematiksel işlem içermediğinden şablonlanamaz ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "3513": {
+    "durum": "ret",
+    "neden": "Nokta grafiği (dot plot) sorusu görsel şık seçimi gerektirir; veri dağılımını metin tabanlı şıklarla şablonlanabilir bir matematiksel ifadeye dönüştürmek mümkün değil."
+  },
+  "3514": {
+    "durum": "ret",
+    "neden": "Kutu grafiği görselden okunan değerler şablona doğrudan aktarılamaz; üst çeyrek değeri 20'nin yanlış olduğu cevabı görsel yorum gerektirir ve parametreli, saf Python ifadesiyle üretilemez."
+  },
+  "3515": {
+    "durum": "ret",
+    "neden": "Sıklık tablosundaki her sayı için ayrı sıklık parametresi ve bunların toplamının tekrar sayısına eşitliği gibi çok sayıda iç içe kısıt gerekir; izin verilen tek satırlık saf ifade sözdizimiyle bu kısıt seti güvenilir biçimde ifade edilemez."
+  },
+  "3516": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "3608": {
+    "durum": "ret",
+    "neden": "Kökler karmaşık sayı (-3 ± i) olduğundan şıklar sembolik ifadeler içeriyor; izinli ifade sözdizimiyle kök veya karmaşık sayı seçeneği üretilemez."
+  },
+  "3609": {
+    "durum": "ret",
+    "neden": "Kökleri verilen ikinci dereceden denklem sorusu şık yapısı gereği karekök içeren katsayılar veya işaret varyasyonları dışında şablonlanabilir; ancak seçenekler x^2, x ve sabit terimlerin işaret kombinasyonlarından oluşan sembolik ifadelerdir ve izinli ifade sözdizimiyle (kök, sembolik denklem üretimi) güvenilir şekilde üretilemediği için şablonlanamıyor."
+  },
+  "3610": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3611": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3612": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3613": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3614": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3616": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3988": {
+    "durum": "ret",
+    "neden": "Kök ifadeleri ve sembolik kök seçenekleri gerektiğinden şablonlanamaz."
+  },
+  "3990": {
+    "durum": "ret",
+    "neden": "Soru, sayı kümelerinin çarpma işlemine göre kapalılığını soyut kavramsal bilgiyle sorguluyor; parametrelenebilir sayısal bir işlem içermediğinden şablonlanamıyor."
+  },
+  "3991": {
+    "durum": "ret",
+    "neden": "İç içe karekök sadeleştirme gerektirir; izinli ifade sözdizimi kök/trigonometri/sembolik seçenekleri desteklemediğinden şablonlanamaz."
+  },
+  "3992": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3994": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3995": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3996": {
+    "durum": "ret",
+    "neden": "Birim kareli zeminde koordinatları verilmeyen bir beşgenin öteleme vektörü görselden okunmalıdır; öteleme vektörünün bileşenleri metinde sayısal olarak tanımlanmadığından şablonlanabilir parametre ve saf Python ifadesiyle çözüm üretilemez."
+  },
+  "4108": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 60/100"
+  },
+  "4111": {
+    "durum": "ret",
+    "neden": "Fonksiyonun bire bir ve örten olması, verilen kümeler arasındaki eleman eşleşmelerinin kontrol edilmesini gerektirir; bu eşleşmeler şablon parametreleriyle güvenilir biçimde üretilemez ve şıkların çeldirici olarak kurgulanması (örten olmayan, bire bir olmayan varyasyonlar) sabit kümelerle ifade edilemez."
+  },
+  "4112": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 35/100"
+  },
+  "4115": {
+    "durum": "ret",
+    "neden": "İfade çarpanlarına ayrıldığında kökler irrasyonel/sembolik olmayan tam sayılar olsa da seçenekler x'in doğrusal çarpanları sabit katsayılarla verilmiştir; parametreleştirme yalnız katsayıları değiştirse doğru şık değişebilir, ancak seçenek kümesi ve 'değildir' mantığı şablonlanamıyor."
+  },
+  "4887": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4888": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4889": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4890": {
+    "durum": "ret",
+    "neden": "Şekil bağımlı geometri sorusu; H noktasının konumu ve çizim olmadan |HE| belirlenemeyeceğinden şablonlanamaz."
+  },
+  "4893": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "4894": {
+    "durum": "ret",
+    "neden": "Nokta grafiği (dot plot) görsel veri içerdiğinden notların frekans dağılımı metin üzerinden tam olarak belirlenemiyor; medyan hesabı için gerekli veri eksik. Ancak talimat gereği spor/oyun temasına uyarlanabilir olsa da, görseldeki frekanslar bilinmediğinden şablon parametreleri ve doğru çözüm güvenilir biçimde türetilemez."
+  },
+  "4987": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 0/100"
+  },
+  "4988": {
+    "durum": "ret",
+    "neden": "Karmaşık sayı sorusu iki bağımsız doğrusal denklemle a ve b değerlerini belirli tekil değerlere sabitlemektedir; parametre aralığına uyarlanabilir genel bir şablon oluşturmak için serbest parametre kalmadığından şablonlanamıyor."
+  },
+  "4990": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4991": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4992": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4993": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4994": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4995": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4996": {
+    "durum": "ret",
+    "neden": "Yüzey alanı kök (sqrt) içeren şık değerleri gerektiriyor; izinli ifade sözdizimiyle kök/sembolik seçenek üretilemediği için şablonlanamıyor."
+  },
+  "5369": {
+    "durum": "ret",
+    "neden": "Aralık birleşimi sorusu şık ifadeleri cebirsel eşitsizlik dizileri içerdiğinden şablonlanamıyor."
+  },
+  "5370": {
+    "durum": "ret",
+    "neden": "Şıklar sabit sayı kümeleri (tam, doğal, rasyonel, gerçek) olduğundan parametreli şablona dönüştürülemez; ayrıca temali uyarlamada da sayı kümeleri yerine geçecek gerçekçi, matematiksel eşdeğerliği koruyan bir spor/oyun senaryosu kurulamaz."
+  },
+  "5371": {
+    "durum": "ret",
+    "neden": "Kök içeren ifadeler ve kök/sembolik seçenekler gerektiriyor; izinli ifade sözdizimi ile şablonlanamaz."
+  },
+  "5373": {
+    "durum": "ret",
+    "neden": "Soru kök/trigonometri/sembolik seçenek gerektirmiyor ancak cevap bir koordinat çifti (3, 0) olup cevap_bicimi olarak tam_sayi, kesir, kume veya bool ile temsil edilemiyor; şablonlanabilir bir sayısal çıktı üretilemiyor."
+  },
+  "5374": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "5375": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "5376": {
+    "durum": "ret",
+    "neden": "Öteleme dönüşümü sorusu görsel (şekil) tabanlıdır; şekil olmadan ABCD köşe koordinatları bilinemeyeceğinden şablonlanamaz."
+  },
+  "5491": {
+    "durum": "ret",
+    "neden": "Grafik tespiti sorusu; şablonlanabilir parametrik yapı ve sayısal cevap üretilemiyor (seçenekler görsel doğru grafik tanımlarına dayanıyor)."
+  },
+  "5493": {
+    "durum": "ret",
+    "neden": "Fonksiyonun tersi kuralı kök, trigonometri veya sembolik seçenek gerektirmeyen basit bir cebirsel ifade olsa da, şıklar değişken içeren sembolik ifadelerdir; şablon parametreleriyle sayısal cevap üretilemez ve cevap_bicimi (tam_sayi, kesir, kume, bool) ile uyumlu değildir."
+  },
+  "5494": {
+    "durum": "ret",
+    "neden": "Polinom eşitliği sorusu katsayı karşılaştırmasına dayanıyor; a, b, c parametreleri denklemden tek çözülmüyor, şablonlanamaz."
+  },
+  "5495": {
+    "durum": "ret",
+    "neden": "Polinom sorusu parametrik şablonlanamıyor: P(x+2)-4Q(x)=x^2+3x-5 eşitliğinde katsayılar ve kalan koşulu sabit olduğundan parametre aralığı üretilemiyor; ayrıca çözüm kök/sembolik polinom işlemi gerektiriyor."
+  },
+  "5496": {
+    "durum": "ret",
+    "neden": "Rasyonel ifadenin sadeleştirilmesi sembolik cebir gerektirir; x değişkeni için kök, çarpanlara ayırma ve sembolik seçenek üretimi izinli ifade sözdizimiyle şablonlanamaz."
+  },
+  "6267": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "6268": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "6269": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "6270": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "6271": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "6272": {
+    "durum": "ret",
+    "neden": "Şıklar çizge/şekil içerdiğinden şablonlanamaz."
+  },
+  "6273": {
+    "durum": "ret",
+    "neden": "Kavramsal/nitel-quantitative ayrımı sorusu; sayısal parametreli şablon ve Python çözüm ifadesi yazılamaz."
+  },
+  "6274": {
+    "durum": "ret",
+    "neden": "Bu soru nokta grafiğinden histogram grafiğine geçiş yapılmasını görsel olarak istediğinden şablonlanamaz; şıklar grafik görsellerinden oluşmaktadır ve matematiksel ifade ile temsil edilemez."
+  },
+  "6275": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "1053": {
+    "durum": "ret",
+    "neden": "Sembolik cebirsel ifade (değişkenli sonuç) içeriyor ve istenen JSON şablonu yalnızca sayısal parametreler ve tam sayı/küme/kesir/bool cevap biçimleri için tasarlanmıştır; ayrıca çözüm_python ve siklar_kurali alanlarında değişkenli sembolik ifadeler (örneğin '2*y') izinli fonksiyonlar veya basit aritmetik dışı yapılar gerektirebilir veya şablonun 'tam_sayi' gibi kısıtlarıyla çelişebilir. Ancak talimat 'asla atlama' dese de, 'Sembolik seçenek gerekiyorsa atla' kuralı daha önceliklidir ve bu soru sembolik bir sonuç (2y) gerektirmektedir."
   }
 }

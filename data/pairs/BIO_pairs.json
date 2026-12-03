@@ -1,0 +1,407 @@
+[
+  {
+    "id": "bio_9a7740dfd02964cd",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Mitoz",
+    "term_b": "Mayoz",
+    "pattern_a": "(?<!\\w)mitoz(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)mayoz(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Mitoz 2n kromozomlu 2 özdeş hücre üretir; Mayoz n kromozomlu 4 farklı gamet üretir.",
+    "concept_ids": [
+      "bio_097fa06f1db159b8",
+      "bio_1b1bfb37dfba2ece",
+      "bio_3adcb0cb6fecf6df",
+      "bio_499d6489b209a71b",
+      "bio_5c3536d778275415",
+      "bio_81d75dbb925d2eb0",
+      "bio_8f9838aa7e2f90d9",
+      "bio_93f604780029bab8",
+      "bio_aaa1c5ced4707b31",
+      "bio_ac44adbe63e88d57",
+      "bio_cfcbd2b7abb55d4b",
+      "bio_d108ad1079876e0d",
+      "bio_e2d59d76dd2d3fd7",
+      "bio_e3e31b9555652caf",
+      "bio_e699daaea6349209",
+      "bio_f636728fd88e1159",
+      "bio_feb517a1639436c7",
+      "bio_mayoz_ve_eseyli_ureme",
+      "bio_mitoz_ve_eseysiz_ureme",
+      "bio_mitoz_ve_mayoz"
+    ],
+    "source": "data/subjects/BIO.json#255,256,257,256,257,258",
+    "ipucu": "Krossing-over varsa Mayoz, fotokopi gibi aynısıysa Mitoz."
+  },
+  {
+    "id": "bio_69aca12ebc00cfed",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Mitokondri",
+    "term_b": "Kloroplast",
+    "pattern_a": "(?<!\\w)mitokondri(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)kloroplast(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Mitokondri oksijenli solunumla ATP üretir; Kloroplast fotosentezle besin ve O2 üretir.",
+    "concept_ids": [
+      "bio_1b0522b1551a4f2a",
+      "bio_57a19a1859f75d8f",
+      "bio_714144234d26174f",
+      "bio_79eabad59be0e4dc",
+      "bio_83cb1edf681ea068",
+      "bio_920d8e13856eb7b3",
+      "bio_b11d6a841baff07e",
+      "bio_b1f38207d0b6bc3a",
+      "bio_cc3f8eabd83132e4",
+      "bio_mitokondri_kloroplast",
+      "bio_mitokondri_ve_kloroplast",
+      "bio_protista_ve_mantar"
+    ],
+    "source": "data/subjects/BIO.json#252,1770,3783,252,1770,2342",
+    "ipucu": "İkisi de çift zarlı ve kendi DNA'sına sahiptir."
+  },
+  {
+    "id": "bio_e3337e59262cf972",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Ribozom",
+    "term_b": "Sentrozom",
+    "pattern_a": "(?<!\\w)ribozom(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)sentrozom(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Ribozom tüm canlılarda protein sentezler; Sentrozom sadece hayvanlarda iğ ipliği oluşturur.",
+    "concept_ids": [
+      "bio_35c6a52d7088010a",
+      "bio_55f4a63fad1838b6",
+      "bio_ab5bcfa1aad9a7a4",
+      "bio_c2f544dcb1b9c517",
+      "bio_c5292e9a5c16766a",
+      "bio_dna_rna_atp",
+      "bio_mitokondri_kloroplast",
+      "bio_mitokondri_ve_kloroplast",
+      "bio_ribozom_ve_sentrozom"
+    ],
+    "source": "data/subjects/BIO.json#243,246,249,243,249,251",
+    "ipucu": "İkisi de zarsız organeldir."
+  },
+  {
+    "id": "bio_6c71bae28b1e164f",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Glikoliz",
+    "term_b": "Fermantasyon",
+    "pattern_a": "(?<!\\w)glikoliz(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)fermantasyon(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Glikoliz glikozu pirüvik aside kadar parçalar; Fermantasyon pirüvik asidi dönüştürür.",
+    "concept_ids": [
+      "bio_24188520c4c9bdc0",
+      "bio_6f4eea69fcea347f",
+      "bio_720803535e4ddb7f",
+      "bio_920d8e13856eb7b3",
+      "bio_a33ff8eef24006b1",
+      "bio_bf2e92f8225de66e",
+      "bio_cc840c80d229caca"
+    ],
+    "source": "data/subjects/BIO.json#7414,7415,8775,7416,8775,8776",
+    "ipucu": "Glikoliz oksijenli/oksijensiz tüm solunumda ortak ilk basamaktır."
+  },
+  {
+    "id": "bio_f46cd5c252d7be0c",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Kemosentez",
+    "term_b": "Fotosentez",
+    "pattern_a": "(?<!\\w)kemosentez(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)fotosentez(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kemosentez kimyasal enerji kullanır; Fotosentez ışık enerjisi kullanır.",
+    "concept_ids": [
+      "bio_20094f5df5b1ea4d",
+      "bio_57a19a1859f75d8f",
+      "bio_714144234d26174f",
+      "bio_7c6eefba80293ea4",
+      "bio_alemler_ve_virusler",
+      "bio_b09775ee919a23e0",
+      "bio_b11d6a841baff07e",
+      "bio_b1f38207d0b6bc3a",
+      "bio_cc3f8eabd83132e4",
+      "bio_df9cb9ef113ed3e5",
+      "bio_metabolizma_anabolizma_katabolizma",
+      "bio_mitokondri_kloroplast",
+      "bio_protista_ve_mantar"
+    ],
+    "source": "data/subjects/BIO.json#827,6549,7410,248,251,818",
+    "ipucu": "İkisi de ototrof beslenme şeklidir."
+  },
+  {
+    "id": "bio_5dc2846b5583e642",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Rekabet",
+    "term_b": "Av-Avcı İlişkisi",
+    "pattern_a": "(?<!\\w)rekabet(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)av\\-avcı ilişkisi(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Rekabet sınırlı kaynak için yarışmadır; av-avcı ilişkisi ise bir canlının diğerini besin olarak tüketmesidir.",
+    "concept_ids": [
+      "bio_33bf3736d89b05fd",
+      "bio_db9e3989ad67b5f9",
+      "bio_e14598b95d003829",
+      "bio_e7b3db9e4076c336"
+    ],
+    "source": "data/subjects/BIO.json#3795,7928,9289,7928,10658",
+    "ipucu": "Rekabette her iki taraf da zarar görebilir, av-avcıda biri yer biri yenir."
+  },
+  {
+    "id": "bio_11c29b7244dedfe0",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "ekolojik niş",
+    "term_b": "Habitat",
+    "pattern_a": "(?<!\\w)ekolojik niş(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)habitat(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Habitat canlının yaşadığı yer (adres), ekolojik niş ise o yerdeki rolü ve kaynak kullanımıdır.",
+    "concept_ids": [
+      "bio_380f325e73bc7e3a",
+      "bio_a831f1ff1a6c6f0e"
+    ],
+    "source": "data/subjects/BIO.json#3789,5169,3788,3789,5169",
+    "ipucu": "Adres vs Meslek"
+  },
+  {
+    "id": "bio_91a2dc0cae291677",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Mutualizm",
+    "term_b": "Kommensalizm",
+    "pattern_a": "(?<!\\w)mutualizm(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)kommensalizm(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Mutualizmde iki taraf da fayda görür; kommensalizmde biri fayda görür, diğeri etkilenmez.",
+    "concept_ids": [
+      "bio_0e5a496e8eeea9d8",
+      "bio_244306495f123f71",
+      "bio_90534c0bdccd40f3"
+    ],
+    "source": "data/subjects/BIO.json#7930,7930",
+    "ipucu": "Kazan-Kazan vs Kazan-Nötr"
+  },
+  {
+    "id": "bio_c30792d802becadc",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Kommensalizm",
+    "term_b": "Amensalizm",
+    "pattern_a": "(?<!\\w)kommensalizm(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)amensalizm(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kommensalizmde biri fayda görür, diğeri etkilenmez; amensalizmde biri zarar görür, diğeri etkilenmez.",
+    "concept_ids": [
+      "bio_0e5a496e8eeea9d8",
+      "bio_53eb5d62a97bb99a"
+    ],
+    "source": "data/subjects/BIO.json#7930,7930",
+    "ipucu": "Fayda vs Zarar (diğer taraf nötr)"
+  },
+  {
+    "id": "bio_07e988b74cd395ef",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Riboz",
+    "term_b": "Gliseraldehit",
+    "pattern_a": "(?<!\\w)riboz(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)gliseraldehit(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Riboz 5 karbonlu (C5) ve RNA yapısında; Gliseraldehit 3 karbonlu (C3) en basit monosakkarittir.",
+    "concept_ids": [
+      "bio_35c6a52d7088010a",
+      "bio_55f4a63fad1838b6",
+      "bio_8ddfad96f2892d90",
+      "bio_946cb92d9379d7f8",
+      "bio_c2f544dcb1b9c517",
+      "bio_c5292e9a5c16766a",
+      "bio_e589aee7f589c525",
+      "bio_karbonhidratlar",
+      "bio_mitokondri_kloroplast",
+      "bio_ribozom_ve_sentrozom"
+    ],
+    "source": "data/subjects/BIO.json#243,244,245,1764",
+    "ipucu": "Karbon sayısına dikkat et: Riboz C5, Gliseraldehit C3."
+  },
+  {
+    "id": "bio_b14f72516d4dc205",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "kitin",
+    "term_b": "glikojen",
+    "pattern_a": "(?<!\\w)kitin(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)glikojen(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kitin mantar duvarı ve böcek iskeletinde yapısal; Glikojen mantar ve hayvanlarda depo polisakkarittir.",
+    "concept_ids": [
+      "bio_0161594a543407b9",
+      "bio_7b2c6aeb57e94779",
+      "bio_a8f80ddb385ca1f5",
+      "bio_aaddaa347ae75bbd",
+      "bio_alemler_ve_virusler",
+      "bio_karbonhidratlar",
+      "bio_protista_ve_mantar"
+    ],
+    "source": "data/subjects/BIO.json#244,245,246,244,245,246",
+    "ipucu": "Kitin yapı (duvar/iskelet), Glikojen depodur."
+  },
+  {
+    "id": "bio_5d74b0fed997309e",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "konjugasyon",
+    "term_b": "replikasyon",
+    "pattern_a": "(?<!\\w)konjugasyon(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)replikasyon(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Konjugasyon bakteriler arası DNA/plazmit aktarımı; Replikasyon DNA'nın kendini eşlemesidir.",
+    "concept_ids": [
+      "bio_097fa06f1db159b8",
+      "bio_14a793e474283f21",
+      "bio_5d173936be4765ae",
+      "bio_9f94c4cf541c6a75",
+      "bio_da40370884c78617"
+    ],
+    "source": "data/subjects/BIO.json#1775,2336,2336",
+    "ipucu": "Aktarım konjugasyon, kopyalama replikasyondur."
+  },
+  {
+    "id": "bio_69b4764b266e87e0",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "tamamlayıcı ad",
+    "term_b": "ikili adlandırma",
+    "pattern_a": "(?<!\\w)tamamlayıcı ad(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)ikili adlandırma(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "İkili adlandırma cins+tür sistemidir; Tamamlayıcı ad sadece türü belirten ikinci kelimedir.",
+    "concept_ids": [
+      "bio_88c7b2bf8fdcc568",
+      "bio_b4cadaf68327802a",
+      "bio_siniflandirma_ve_ikili_ad"
+    ],
+    "source": "data/subjects/BIO.json#2333,10133,816,817,826",
+    "ipucu": "Sistem ikili adlandırma, ikinci kelime tamamlayıcı addır."
+  },
+  {
+    "id": "bio_ebbe03aabe2e7f59",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Flora",
+    "term_b": "Fauna",
+    "pattern_a": "(?<!\\w)flora(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)fauna(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Flora bölgedeki bitki türlerini, Fauna ise hayvan türlerini ifade eder.",
+    "concept_ids": [
+      "bio_0d9214fbe0c7b343",
+      "bio_35d0a1b4fcc65795"
+    ],
+    "source": "data/subjects/BIO.json#4646,4646",
+    "ipucu": "Flora bitki, Fauna hayvan."
+  },
+  {
+    "id": "bio_c8e919aeecf4508d",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Prokaryot",
+    "term_b": "Ökaryot",
+    "pattern_a": "(?<!\\w)prokaryot(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)ökaryot(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Prokaryotlarda çekirdek ve zarlı organel yok; Ökaryotlarda belirgin çekirdek ve zarlı organel var.",
+    "concept_ids": [
+      "bio_116563772b069ef3",
+      "bio_1ad612d515e4ebcb",
+      "bio_1b0522b1551a4f2a",
+      "bio_55f4a63fad1838b6",
+      "bio_605602adca5c4e61",
+      "bio_65e893b48b5f7aa6",
+      "bio_alemler_ve_virusler",
+      "bio_bakteriler_ve_arkeler",
+      "bio_c805c20ebffb6647",
+      "bio_da40370884c78617",
+      "bio_ef1c74219daf6740"
+    ],
+    "source": "data/subjects/BIO.json#243,251,255,1767,1772,3259",
+    "ipucu": "Çekirdek varsa Ökaryot, yoksa Prokaryot."
+  },
+  {
+    "id": "bio_27a442003e5df655",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Tomurcuklanma",
+    "term_b": "Rejenerasyon",
+    "pattern_a": "(?<!\\w)tomurcuklanma(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)rejenerasyon(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Tomurcuklanma ana canlıdan çıkıntı ile yeni birey; Rejenerasyon kayıp parçanın onarımıdır.",
+    "concept_ids": [
+      "bio_3019abaef063e24e",
+      "bio_44dfd0dc05845109",
+      "bio_94acf4c43f5ba2c5",
+      "bio_mitoz_ve_eseysiz_ureme"
+    ],
+    "source": "data/subjects/BIO.json#255,256,257,255,256,257",
+    "ipucu": "Yeni birey çıkması tomurcuklanma, onarım rejenerasyon."
+  },
+  {
+    "id": "bio_4a5736e53df3a87d",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "Hücre çeperi",
+    "term_b": "Orta lamel",
+    "pattern_a": "(?<!\\w)hücre çeperi(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)orta lamel(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Hücre çeperi hücreyi saran sert tabaka; Orta lamel bitki hücreleri arasında çeperin temelini atan yapıdır.",
+    "concept_ids": [
+      "bio_6a7ea3c90754ad84",
+      "bio_c9759bd3743f50af",
+      "bio_d02c2983e4ad09f0"
+    ],
+    "source": "data/subjects/BIO.json#3267,4648,6023,3267,4648,6023",
+    "ipucu": "Çeper dışta, orta lamel iki hücre arasındadır."
+  },
+  {
+    "id": "bio_7f9fe417d7ab390a",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "maltoz",
+    "term_b": "laktoz",
+    "pattern_a": "(?<!\\w)maltoz(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)laktoz(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Maltoz iki glikozdan, laktoz ise glikoz ve galaktozdan oluşur. Maltoz nişasta sindirimiyle, laktoz sütte bulunur.",
+    "concept_ids": [
+      "bio_78d1175078bf24d4",
+      "bio_a6c746f8387a4fa5",
+      "bio_f41a7c1b4c5b0c04"
+    ],
+    "source": "data/subjects/BIO.json#244,5158,5162,5158",
+    "ipucu": "Maltoz = Glikoz+Glikoz; Laktoz = Glikoz+Galaktoz"
+  },
+  {
+    "id": "bio_2d88e1c54bbf7487",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "koful",
+    "term_b": "Golgi aygıtı",
+    "pattern_a": "(?<!\\w)koful(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)golgi aygıtı(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Koful depolama yapar; Golgi aygıtı salgı maddelerini paketler ve dışarı gönderir. İkisi de tek zarlıdır.",
+    "concept_ids": [
+      "bio_04cbe8a979102f41",
+      "bio_415fe2f211633e3a",
+      "bio_golgi_lizozom_koful"
+    ],
+    "source": "data/subjects/BIO.json#252,1770,3783,1770,5163,6542",
+    "ipucu": "Koful depo, Golgi kargo merkezidir."
+  },
+  {
+    "id": "bio_28828c441f67e65b",
+    "relation_type": "confused",
+    "domain": "BIO",
+    "term_a": "balık pulluluğu",
+    "term_b": "kulak kıllılığı",
+    "pattern_a": "(?<!\\w)balık pulluluğu(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)kulak kıllılığı(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Balık pulluluğu X'e bağlı baskın; kulak kıllılığı Y'ye bağlıdır. Y'ye bağlı olan sadece babadan oğula geçer.",
+    "concept_ids": [
+      "bio_cd7a854aa832e78f",
+      "bio_cedddc980f6afeca"
+    ],
+    "source": "data/subjects/BIO.json#4656,4656,6036",
+    "ipucu": "X baskın, Y sadece erkeklerde."
+  }
+]

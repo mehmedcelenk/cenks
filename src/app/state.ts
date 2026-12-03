@@ -5,7 +5,7 @@ import { createBookletActions } from './store/booklet.ts';
 import { createLibraryActions } from './store/library.ts';
 
 export type * from './state-types.ts';
-import type { AppState, MutableAppState } from './state-types.ts';
+import type { AppState, MutableAppState, Question } from './state-types.ts';
 export { onStateChange, notifyStateChange } from './state-events.ts';
 export type { StateEventType } from './state-events.ts';
 
@@ -14,6 +14,8 @@ const _state: MutableAppState = {
   progressReady: true,
   studyGeneration: 0,
   allData: [],
+  variantData: [],
+  questionSourceMode: 'original',
   currentSubject: 'TDE',
   programMode: 'AOIHL',
   mascotId: DEFAULT_MASCOT_ID,
@@ -50,7 +52,7 @@ const _state: MutableAppState = {
   institutionStats: {},
   roomQuestionStats: {},
   isRoomActive: false,
-  isXraySoundEnabled: true,
+  isXraySoundEnabled: false,
 };
 
 storage.bindProgressOwner(() => _state.progressOwner);
@@ -65,3 +67,12 @@ export const store = {
   ...createBookletActions(_state),
   ...createLibraryActions(_state),
 };
+
+/** Seçili kitapçık, orijinal havuz ve varyant havuzu arasından soruyu kimliğiyle bulur. */
+export function findQuestionById(qid: number): Question | undefined {
+  const inBooklet = _state.bookletQuestions.find(q => q.id === qid);
+  if (inBooklet) return inBooklet;
+  const primary = qid < 0 ? _state.variantData : _state.allData;
+  const secondary = qid < 0 ? _state.allData : _state.variantData;
+  return primary.find(q => q.id === qid) ?? secondary.find(q => q.id === qid);
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "konu": "Harita Bilgisi",
+    "ad": "Harita Ölçeği Tanımı",
+    "ifade": "\\text{Ölçek} = \\frac{\\text{Harita Uzunluğu}}{\\text{Gerçek Uzunluk}}",
+    "ne_zaman_kullanilir": "Harita üzerindeki bir mesafenin gerçekte kaç kilometre veya metre olduğunu bulmak veya tam tersi hesaplamalar yapmak için kullanılır.",
+    "nasil_bulunur": "Harita üzerindeki iki nokta arasındaki çizgi uzunluğu, gerçek dünyadaki aynı iki nokta arasındaki mesafeye bölünür.",
+    "ornek": "Haritada 2 cm olan bir yol, gerçekte 100000 cm ise ölçek 1/50000'dir.",
+    "ipucu": "Payda (gerçek uzunluk) paydan (harita uzunluğu) her zaman daha büyüktür, bu yüzden sonuç 1'den küçük bir kesir veya 1:N şeklinde ifade edilir.",
+    "id": "d41ce37c8dfb49bfe4ff",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "Harita Uzunluğu",
+      "Gerçek Uzunluk"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Harita Bilgisi",
+    "ad": "Topoğrafik Harita Ölçek Sınıflandırması",
+    "ifade": "\\text{Büyük Ölçek} \\ge \\frac{1}{75000} > \\text{Orta Ölçek} > \\frac{1}{600000} \\ge \\text{Küçük Ölçek}",
+    "ne_zaman_kullanilir": "Bir haritanın detay seviyesini belirlemek ve hangi amaçla (mühendislik, genel coğrafya vb.) kullanılabileceğini anlamak için kullanılır.",
+    "nasil_bulunur": "Harita ölçeğinin paydasına bakılır. Payda küçüldükçe ölçek büyür ve detay artar.",
+    "ornek": "1/50.000 ölçekli bir harita, büyük ölçekli topoğrafik harita sınıfına girer.",
+    "ipucu": "Payda ne kadar küçükse, harita o kadar 'büyük' ve detaylıdır. 1/10000, 1/100000'den daha büyük bir ölçektir.",
+    "id": "0deb5d204f32c76864d7",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Ölçek Paydası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Deprem Bilimi",
+    "ad": "İzoseist Haritası Tanımı",
+    "ifade": "\\text{İzoseist} = \\text{Eş Şiddet Eğrisi}",
+    "ne_zaman_kullanilir": "Deprem sonrası hasar dağılımını harita üzerinde göstermek ve depremin merkez üssünden uzaklaştıkça şiddetin nasıl azaldığını analiz etmek için kullanılır.",
+    "nasil_bulunur": "Deprem şiddetinin aynı olduğu noktalar harita üzerinde birleştirilerek kapalı eğriler oluşturulur.",
+    "ornek": "Merkezden 10 km uzakta şiddet VIII, 20 km uzakta şiddet VI ise, bu noktalar farklı izoseist eğrileri üzerinde yer alır.",
+    "ipucu": "İzoseistler genellikle episantrdan (merkezden) dışa doğru gidildikçe şiddet değerleri azalacak şekilde iç içe geçmiş halkalar gibidir.",
+    "id": "facec1e096c0fa8bace5",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Deprem Şiddeti",
+      "Episantr"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İklim Bilgisi",
+    "ad": "İklim ve Hava Durumu Farkı",
+    "ifade": "\\text{İklim} = \\text{Uzun Süreli Ortalama}",
+    "ne_zaman_kullanilir": "Bir bölgenin genel hava koşullarını tanımlarken, günlük değişkenlikten ziyade uzun vadeli eğilimleri anlamak için kullanılır.",
+    "nasil_bulunur": "En az 30-40 yıllık meteorolojik verilerin (sıcaklık, yağış vb.) ortalaması alınarak belirlenir.",
+    "ornek": "Bugün Ankara'da yağmur yağması hava durumudur; Ankara'nın kışlarının soğuk ve karlı geçmesi iklimdir.",
+    "ipucu": "Hava durumu 'bugün ne giyeceğim?', iklim ise 'bu bölgede kışın ne giyilir?' sorusunun cevabıdır.",
+    "id": "96a2dceebe8846728ef5",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Sıcaklık",
+      "Yağış",
+      "Nem",
+      "Rüzgar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İklim Bilgisi",
+    "ad": "Karasal İklim Özellikleri",
+    "ifade": "\\text{Karasal} \\rightarrow \\text{Yaz Sıcak/Kurak, Kış Soğuk/Karlı}",
+    "ne_zaman_kullanilir": "Deniz etkisinden uzak, iç kesimlerdeki iklim özelliklerini hatırlamak için kullanılır.",
+    "nasil_bulunur": "Denizden uzaklık arttıkça, suyun ısıtma/soğutma etkisi azalır, bu da sıcaklık farklarını artırır.",
+    "ornek": "İç Anadolu'da yazın 30°C, kışın -10°C olması karasal iklimin tipik örneğidir.",
+    "ipucu": "Kara hızlı ısınır, hızlı soğur. Bu yüzden gündüz-gece ve yaz-kış farkı çoktur. 'Kara' kelimesi 'Kurak' ve 'Keskin' farkları hatırlatsın.",
+    "id": "528e29c3d4f968e3288a",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Yaz",
+      "Kış",
+      "Sıcaklık Farkı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Harita Bilgisi",
+    "ad": "Harita Projeksiyonu Gerekliliği",
+    "ifade": "\\text{Küre} \\neq \\text{Düzlem}",
+    "ne_zaman_kullanilir": "Harita yapımında neden bazı alanların (kutuplar, ekvator) bozulduğunu veya neden farklı projeksiyon yöntemleri kullanıldığını anlamak için kullanılır.",
+    "nasil_bulunur": "Yeryüzü küresel (kapalı) bir şekil iken harita düz bir kağıt parçasıdır. Küreyi düzleme açmak imkansızdır, bu yüzden matematiksel dönüşümler (projeksiyon) gerekir.",
+    "ornek": "Mercator projeksiyonunda kutuplara yakın ülkeler (Grönland) olduğundan çok daha büyük görünür.",
+    "ipucu": "Bir portakal kabuğunu düz masaya tam olarak yapıştırmaya çalıştığınızda yırtılır veya buruşur. Harita projeksiyonları bu 'yırtılmayı' yönetme sanatıdır.",
+    "id": "2fbe06ef724025af7f70",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Yeryüzü Şekli",
+      "Harita Düzlemi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Coğrafya - Nüfus",
+    "ad": "Nüfus Yoğunluğu Hesaplama",
+    "ifade": "\\text{Nüfus Yoğunluğu} = \\frac{\\text{Toplam Nüfus}}{\\text{Yüzölçümü}}",
+    "ne_zaman_kullanilir": "Bir bölgenin birim alanına düşen ortalama insan sayısını bulmak için kullanılır.",
+    "nasil_bulunur": "Belirli bir bölgedeki toplam nüfus miktarı, o bölgenin toplam yüzölçümüne bölünerek hesaplanır.",
+    "ornek": "100 km² alanda 500 kişi yaşıyorsa, nüfus yoğunluğu 5 kişidir.",
+    "ipucu": "Sonuç genellikle 'kişi/km²' şeklinde ifade edilir.",
+    "id": "f88ff92c47f46d553dfd",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "Toplam Nüfus: Alanda yaşayan toplam kişi sayısı",
+      "Yüzölçümü: Alanın büyüklüğü (km², mil² veya hektar)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Coğrafya - Nüfus",
+    "ad": "Yerleşim Odaklı Yoğunluk Kuralı",
+    "ifade": "\\text{Yoğunluk}_{yerlesim} = \\frac{\\text{Nüfus}}{\\text{Sadece Yerleşilebilir Alan}}",
+    "ne_zaman_kullanilir": "Genel yüzölçümü yerine sadece yaşanabilir alanlardaki sıkılığı belirlemek istendiğinde kullanılır.",
+    "nasil_bulunur": "Payda kısmına toplam alan yerine sadece yerleşim yeri veya tarım alanı verileri yazılarak hesaplanır.",
+    "ornek": "Toplam alanı 1000 km² olan ancak sadece 200 km²'si yerleşime uygun bir yerde 400 kişi varsa, yerleşim yoğunluğu 2 kişidir.",
+    "ipucu": "Su alanlarının hariç tutulduğu özel hesaplamalardır.",
+    "id": "8aaa703275f73403fbb3",
+    "subject": "COG",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Nüfus: Toplam kişi sayısı",
+      "Sadece Yerleşilebilir Alan: Tarım yapılan veya yerleşim uygun alanların toplamı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik - Kuantum Mekaniği",
+    "ad": "Heisenberg Belirsizlik İlkesi Özeti",
+    "ifade": "\\Delta x \\cdot \\Delta p \\geq \\frac{\\hbar}{2}",
+    "ne_zaman_kullanilir": "Bir parçacığın konumunun ve momentumunun aynı anda kesin olarak ölçülemediği durumları tanımlarken kullanılır.",
+    "nasil_bulunur": "Tamamlayıcı iki değişkenin hassasiyet çarpımı belirli bir sabit değerin altına düşemez.",
+    "ornek": "Elektronun konumunu çok yüksek hassasiyetle ölçmek, hızındaki bilgi kaybına yol açar.",
+    "ipucu": "Konumu ne kadar net bilirseniz, hızı (momentumu) o kadar belirsizleşir.",
+    "id": "e8fb3ba89cc5aebac7d1",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\Delta x: Konumdaki belirsizlik",
+      "\\Delta p: Momentumdaki belirsizlik"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik - Kuantum Mekaniği",
+    "ad": "Kuantum Ölçüm Etkileşimi",
+    "ifade": "\\text{Ölçüm} \\rightarrow \\text{Sistem Bozulması}",
+    "ne_zaman_kullanilir": "Kuantum sistemlerinin dış müdahalelere verdiği tepkiyi açıklarken kullanılır.",
+    "nasil_bulunur": "Gözlem yapıldığı anda dalga fonksiyonunun çökmesi veya sistemin durumuyla ilişkilendirilir.",
+    "ornek": "Hassas bir kuantum bitini okumaya çalışmak onun orijinal durumunu değiştirebilir.",
+    "ipucu": "Kimse bir sistemi, onu bozmadan ölçemez.",
+    "id": "6b3c7ce30906f31e6faa",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Ölçüm: Sistemin gözlemlenmesi işlemi",
+      "Sistem Bozulması: Orijinal kuantum halinin değişmesi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik - Kuantum Mekaniği",
+    "ad": "Klonlanamaz Teoremi Mantığı",
+    "ifade": "\\text{Bilinmeyen Hal} \\neq \\text{Kopya}",
+    "ne_zaman_kullanilir": "Kuantum bilgilerinin kopyalanmasının imkansızlığını hatırlamak için kullanılır.",
+    "nasil_bulunur": "Bilinen bir durum değil, 'bilinmeyen' bir kuantum halinin kopyasının oluşturulamayacağı prensibi uygulanır.",
+    "ornek": "Rastgele bir kuantum durumundaki fotonu, durumunu bozmadan çoğaltamazsınız.",
+    "ipucu": "Orijinali bilinmeyen gizli bir kodu kopyalamaya çalışmak gibidir ama fiziksel olarak yasaktır.",
+    "id": "05a8b0beabebc8e03290",
+    "subject": "COG",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Bilinmeyen Hal: Tanımlanmamış kuantum durumu",
+      "Kopya: Durumun aynısının oluşturulması"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  }
+]

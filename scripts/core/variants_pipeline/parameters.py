@@ -33,7 +33,7 @@ def specification(name, spec, original):
         raise ValueError('Parametre tanımı geçersiz')
     if kind not in ('int', 'int_list', 'int_set') or not isinstance(bounds, list) or len(bounds) != 2:
         raise ValueError('Parametre türü veya aralığı geçersiz')
-    if any(type(x) is not int for x in bounds) or not -1000 <= bounds[0] <= bounds[1] <= 1000 or bounds[1] - bounds[0] > 100:
+    if any(type(x) is not int for x in bounds) or not -1000 <= bounds[0] <= bounds[1] <= 1000 or bounds[1] - bounds[0] > 500:
         raise ValueError('Parametre aralığı sınır dışında')
     if kind == 'int':
         if size is not None or type(original) is not int or not bounds[0] <= original <= bounds[1]:

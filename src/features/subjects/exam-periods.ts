@@ -1,6 +1,6 @@
 import { state, store, notifyStateChange } from '../../app/state.ts';
 import { matchesSubject } from '../../data/subjects.js';
-import { escapeHtml, escapeJs } from '../../shared/escape.ts';
+import { escapeHtml } from '../../shared/escape.ts';
 
 export interface ExamPeriodInfo {
   key: string;
@@ -25,7 +25,8 @@ export function getExamPeriodKey(q: { yil?: string; donem?: string | number; sin
 export function getExamPeriodsForSelection(): ExamPeriodInfo[] {
   const map = new Map<string, number>();
 
-  state.allData.forEach(q => {
+  const pool = state.questionSourceMode === 'variants' ? state.variantData : state.allData;
+  pool.forEach(q => {
     if (state.selectedCourses.size > 0) {
       if (!state.selectedCourses.has(q.ders)) return;
     } else if (state.currentSubject) {
@@ -74,7 +75,7 @@ export function renderExamPeriodsHtml(periods: ExamPeriodInfo[]): string {
   periods.forEach(p => {
     const isSel = (state.selectedExamPeriod === p.key);
     html += `
-      <div class="drawer-exam-period-item ${isSel ? 'selected' : ''}" data-select-exam-period="${escapeJs(p.key)}">
+      <div class="drawer-exam-period-item ${isSel ? 'selected' : ''}" data-select-exam-period="${escapeHtml(p.key)}">
         <span class="exam-period-radio ${isSel ? 'checked' : ''}" aria-hidden="true">${isSel ? '●' : '○'}</span>
         <span class="drawer-exam-period-name">${escapeHtml(p.label)}</span>
         <span class="drawer-exam-period-count">${p.count} soru</span>

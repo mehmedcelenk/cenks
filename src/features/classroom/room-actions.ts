@@ -1,6 +1,6 @@
 import { classroomRpc } from '../../data/classroom.ts';
 import { state as appState } from '../../app/state.ts';
-import { ensureFreshSession } from '../welcome/cloud-sync.ts';
+import { ensureFreshSession } from '../../app/auth-bridge.ts';
 import { roomService } from './room-service.ts';
 import { showRoomToast } from './toast.ts';
 

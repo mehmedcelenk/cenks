@@ -19,7 +19,11 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Aşağıda verilen oruç çeşitlerinden hangisi <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farz</span> oruçlar içerisinde yer almaz?"
+    "soru_xray": "Aşağıda verilen <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> çeşitlerinden hangisi <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farz</span> oruçlar içerisinde yer almaz?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Kişinin dinen zorunlu olmayan bir ibadeti yapacağına dair Allah&#x27;a söz vermesidir. Söz verilen ibadet artık vacip hâline gelir ve mutlaka yapılmalıdır.\n💡 İpucu: &#x27;Allah&#x27;ım şunu yaparsam şunu yapacağım&#x27; demek nezirdir; adak da denir.\" data-note=\"Nezir\" onclick=\"showVocabBubble(this, event)\">Nezir</span> orucu.",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">Ramazan</span> orucunun kasten bozulmasıyla gereken keffâret orucu."
+    }
   },
   {
     "id": 60278,
@@ -40,7 +44,12 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Iskât-ı savmda, sadece bir <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> keffâretinin ödenmesi gerekir ilkesi aşağıdakilerden hangisi ile açıklanabilir?",
+    "secenekler_xray": {
+      "B": "Müslümanın ömründe, kasten birden fazla <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> bozmayacağının düşünülmesi",
+      "C": "Keffâret yerine getirilmeden tekrar keffâret gerektirecek şekilde <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> bozmaktan dolayı tek keffâretin yeterli oluşu."
+    }
   },
   {
     "id": 60279,
@@ -61,7 +70,12 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">Ramazan</span> orucuna niyet edecek olan kişi gün batımından diğer günün kuşluk vaktine kadar niyet edebilmektedir.",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Farz ve vacip dışında, sevap kazanmak amacıyla kılınan namazlardır. Hükümlerine göre namaz çeşitlerinden biridir.\n💡 İpucu: Farz ve vacibin dışında kalan, isteğe bağlı kılınan namazları ifade eder.\" data-note=\"Nafile namaz\" onclick=\"showVocabBubble(this, event)\">Nafile</span> bir oruca niyet edecek kişi gün batımından diğer günün kuşluk vaktine kadar niyet edebilmektedir.",
+      "C": "Günü belirlenmiş <span class=\"vocab-word concept-word\" data-tr=\"Bir dileğin gerçekleşmesi hâlinde tutulmak üzere kişinin kendine vacip kıldığı oruçtur.\n💡 İpucu: Kişinin kendi sözüyle üstlendiği bir ibadettir.\" data-note=\"Adak orucu\" onclick=\"showVocabBubble(this, event)\">adak</span> orucuna niyet edecek kişi o gün <span class=\"vocab-word concept-word\" data-tr=\"Oruç için yeme içmenin başladığı ve fecrin doğduğu vakittir.\n💡 İpucu: İmsakla oruç başlar, iftarla biter; sahur imsaktan önceki yemektir.\" data-note=\"İmsak\" onclick=\"showVocabBubble(this, event)\">imsak</span> vaktine kadar niyet etmiş olmalıdır."
+    }
   },
   {
     "id": 60280,
@@ -82,7 +96,14 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Aşağıda günlerin hangisinde <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> tutulamaz?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">Ramazan</span> bayramının tüm günleri ve <span class=\"vocab-word concept-word\" data-tr=\"Belirli şartları taşıyan Müslümanların Kurban Bayramı&#x27;nda Allah rızası için hayvan kesmesidir. Paylaşma ve yardımlaşmayı sağlar.\n💡 İpucu: Kurban, bencillikten kurtulmayı ve cömertliği öğretir.\" data-note=\"Kurban\" onclick=\"showVocabBubble(this, event)\">kurban</span> bayramının ilk günü.",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Belirli şartları taşıyan Müslümanların Kurban Bayramı&#x27;nda Allah rızası için hayvan kesmesidir. Paylaşma ve yardımlaşmayı sağlar.\n💡 İpucu: Kurban, bencillikten kurtulmayı ve cömertliği öğretir.\" data-note=\"Kurban\" onclick=\"showVocabBubble(this, event)\">Kurban</span> bayramının ilk iki günü ve <span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">ramazan</span> bayramının tüm günleri.",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Belirli şartları taşıyan Müslümanların Kurban Bayramı&#x27;nda Allah rızası için hayvan kesmesidir. Paylaşma ve yardımlaşmayı sağlar.\n💡 İpucu: Kurban, bencillikten kurtulmayı ve cömertliği öğretir.\" data-note=\"Kurban\" onclick=\"showVocabBubble(this, event)\">Kurban</span> bayramının tüm günleri ve <span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">ramazan</span> bayramının tüm günleri.",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">Ramazan</span> bayramının ilk günü ve <span class=\"vocab-word concept-word\" data-tr=\"Belirli şartları taşıyan Müslümanların Kurban Bayramı&#x27;nda Allah rızası için hayvan kesmesidir. Paylaşma ve yardımlaşmayı sağlar.\n💡 İpucu: Kurban, bencillikten kurtulmayı ve cömertliği öğretir.\" data-note=\"Kurban\" onclick=\"showVocabBubble(this, event)\">kurban</span> bayramının tüm günleri."
+    }
   },
   {
     "id": 60281,
@@ -103,7 +124,8 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Aşağıdakilerden hangisi <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> için kazâyı gerektiren bir durum değildir?"
   },
   {
     "id": 60282,
@@ -124,7 +146,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "B": "Kazaya kalmış <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> için öğle vaktine kadar niyet edilebilir."
+    }
   },
   {
     "id": 60283,
@@ -168,8 +193,9 @@
     "puan": 1,
     "sekilli": false,
     "secenekler_xray": {
-      "B": "Zilhiccenin onuncu günü oruç tutmak <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">haramdır</span>.",
-      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Haram</span> aylarda perşembe, cuma ve cumartesi günleri oruç tutmak müstehâptır."
+      "B": "Zilhiccenin onuncu günü <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> tutmak <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">haramdır</span>.",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Haram</span> aylarda perşembe, <span class=\"vocab-word concept-word\" data-tr=\"Cuma günü öğle vakti cemaatle kılınan ve farz olan bir namazdır.\n💡 İpucu: Cuma günü öğle vakti cemaatle kılınır, farzdır.\" data-note=\"Cuma namazı\" onclick=\"showVocabBubble(this, event)\">cuma</span> ve cumartesi günleri <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> tutmak müstehâptır.",
+      "A": "Şevvâl ayında altı gün <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> tutmak müstehâptır."
     }
   },
   {
@@ -191,7 +217,8 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Oruçlu bir kişinin <span class=\"vocab-word concept-word\" data-tr=\"Namaz gibi ibadetler öncesi belirli organları usulüne uygun olarak yıkamak. Ölüyü yıkayacak kişilerin abdestli olması gerekir.\n💡 İpucu: İslam&#x27;da temizlik ibadetin ön şartıdır.\" data-note=\"Abdest\" onclick=\"showVocabBubble(this, event)\">abdest</span> alırken yanlışlıkla su yutması durumunda aşağıdakilerden hangisi gerçekleşir?"
   },
   {
     "id": 60286,
@@ -212,7 +239,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">Ramazan</span> orucundan başka bir orucu kasten bozmak."
+    }
   },
   {
     "id": 60287,
@@ -233,7 +263,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "D": "İmâm <span class=\"vocab-word concept-word\" data-tr=\"Hanbeli mezhebinin kurucusu olan fıkıh âlimidir. Hadis ve fıkıh alanında öne çıkmıştır.\n💡 İpucu: Dört büyük mezhepten Hanbeli&#x27;nin kurucusudur.\" data-note=\"Ahmed bin Hanbel\" onclick=\"showVocabBubble(this, event)\">Ahmed b. Hanbel</span>"
+    }
   },
   {
     "id": 60288,
@@ -254,7 +287,8 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "“Vaktinde tutulmayan bir <span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">Ramazan</span> orucunun kazasını yerine getirmeden yeni bir Ramazanın gelmesi halinde kazâ ile birlikte ayrıca <span class=\"vocab-word concept-word\" data-tr=\"Ramazan&#x27;da özürsüz oruç tutamayanların tutamadıkları her gün için ihtiyaç sahiplerine verdikleri bedeldir.\n💡 İpucu: Oruç borcunu karşılama amacı taşır.\" data-note=\"Fidye\" onclick=\"showVocabBubble(this, event)\">fidye</span> vermek de gerekir” görüşü hangi müçtehide aittir?"
   },
   {
     "id": 60289,
@@ -297,7 +331,7 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Ramazan orucu ne zaman <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farz</span> kılınmıştır?"
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">Ramazan</span> orucu ne zaman <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farz</span> kılınmıştır?"
   },
   {
     "id": 60291,
@@ -321,7 +355,8 @@
     "sekilli": false,
     "secenekler_xray": {
       "D": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Haram</span>"
-    }
+    },
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">Ramazan</span> bayramının ilk günü ve <span class=\"vocab-word concept-word\" data-tr=\"Belirli şartları taşıyan Müslümanların Kurban Bayramı&#x27;nda Allah rızası için hayvan kesmesidir. Paylaşma ve yardımlaşmayı sağlar.\n💡 İpucu: Kurban, bencillikten kurtulmayı ve cömertliği öğretir.\" data-note=\"Kurban\" onclick=\"showVocabBubble(this, event)\">kurban</span> bayramı günlerinde <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> tutmanın hükmü aşağıdaki şıklardan hangisinde doğru olarak verilmiştir?"
   },
   {
     "id": 60292,
@@ -342,7 +377,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "C": "Başlanıpta bozulan nâfile <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span>.",
+      "D": "Ramazanda tutulmayıp, başka zamanda kazâ edilen <span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">ramazan</span> oruçları"
+    }
   },
   {
     "id": 60293,
@@ -363,7 +402,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "C": "Nâfile <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> tutar"
+    }
   },
   {
     "id": 60294,
@@ -384,7 +426,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">Oruç</span> tutacak <span class=\"vocab-word concept-word\" data-tr=\"Doğadaki maddelerin ve olayların işleyişini belirleyen, deney ve gözlemle anlaşılan düzenli kurallardır.\n💡 İpucu: Deniz, gemi, yağmur gibi doğa olayları fiziki yasalarla ilgilidir.\" data-note=\"Fiziki Yasa\" onclick=\"showVocabBubble(this, event)\">fiziki</span> güce sahip olmak."
+    }
   },
   {
     "id": 60295,
@@ -405,7 +450,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">Oruç</span> keffâreti olarak aşağıdakilerden hangisi yapılmaz?",
+    "secenekler_xray": {
+      "D": "60 gün ara vermeden <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> tutmak."
+    }
   },
   {
     "id": 60296,
@@ -426,7 +475,8 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Kamerî ayların her 13, 14 ve 15. günlerinde tutulan <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> aşağıdakilerden hangisidir?"
   },
   {
     "id": 60297,
@@ -531,7 +581,13 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Aşağıdakilerden hangisi <span class=\"vocab-word concept-word\" data-tr=\"Oruç için yeme içmenin başladığı ve fecrin doğduğu vakittir.\n💡 İpucu: İmsakla oruç başlar, iftarla biter; sahur imsaktan önceki yemektir.\" data-note=\"İmsak\" onclick=\"showVocabBubble(this, event)\">imsak</span> vaktine kadar niyet edilmesi gereken oruçtur?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">Ramazan</span> orucu",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Bazı ibadet ihlallerinin bağışlanması için ceza olarak tutulan oruçtur.\n💡 İpucu: &#x27;Kefaret&#x27; örtme, bağışlanma anlamına gelir.\" data-note=\"Kefaret orucu\" onclick=\"showVocabBubble(this, event)\">Kefaret</span> oruçları",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Farz ve vacip dışında, sevap kazanmak amacıyla kılınan namazlardır. Hükümlerine göre namaz çeşitlerinden biridir.\n💡 İpucu: Farz ve vacibin dışında kalan, isteğe bağlı kılınan namazları ifade eder.\" data-note=\"Nafile namaz\" onclick=\"showVocabBubble(this, event)\">Nafile</span> oruçlar"
+    }
   },
   {
     "id": 60302,
@@ -552,7 +608,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "B": "İlaç kullanmak zorunda olan hastalar kesinlikle <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> tutamaz."
+    }
   },
   {
     "id": 60303,
@@ -573,7 +632,13 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Diğer ibadetlerde olduğu gibi <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> ibadetinde de niyet şarttır. Oruca niyet konusunda aşağıdaki bilgilerden hangisi yanlıştır?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Hicri takvimde dokuzuncu ay olup Müslümanların oruç tuttuğu kutsal aydır. &quot;On bir ayın sultanı&quot; olarak da anılır.\n💡 İpucu: Hicri aylar sırasıyla Muharrem, Safer, Rebiülevvel, Rebiülahir, Cemaziyelevvel, Cemaziyelahir, Recep, Şaban, Ramazan, Şevval, Zilkade, Zilhicce&#x27;dir.\" data-note=\"Ramazan\" onclick=\"showVocabBubble(this, event)\">Ramazan</span> orucunun kazasında en geç <span class=\"vocab-word concept-word\" data-tr=\"Oruç için yeme içmenin başladığı ve fecrin doğduğu vakittir.\n💡 İpucu: İmsakla oruç başlar, iftarla biter; sahur imsaktan önceki yemektir.\" data-note=\"İmsak\" onclick=\"showVocabBubble(this, event)\">imsak</span> vaktine kadar niyet edilmesi şarttır.",
+      "B": "Keffaret oruçlarında en geç <span class=\"vocab-word concept-word\" data-tr=\"Oruç için yeme içmenin başladığı ve fecrin doğduğu vakittir.\n💡 İpucu: İmsakla oruç başlar, iftarla biter; sahur imsaktan önceki yemektir.\" data-note=\"İmsak\" onclick=\"showVocabBubble(this, event)\">imsak</span> vaktine kadar niyet edilmesi şarttır.",
+      "D": "Başlanmış fakat bir sebeple tamamlanamamış <span class=\"vocab-word concept-word\" data-tr=\"Farz ve vacip dışında, sevap kazanmak amacıyla kılınan namazlardır. Hükümlerine göre namaz çeşitlerinden biridir.\n💡 İpucu: Farz ve vacibin dışında kalan, isteğe bağlı kılınan namazları ifade eder.\" data-note=\"Nafile namaz\" onclick=\"showVocabBubble(this, event)\">nafile</span> orucun kazasında kuşluk vaktine kadar niyet edilebilir."
+    }
   },
   {
     "id": 60304,
@@ -595,7 +660,7 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Mükellefin</span> oruç yerine fidye ödemesine ne ad verilir?"
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Mükellefin</span> <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> yerine <span class=\"vocab-word concept-word\" data-tr=\"Ramazan&#x27;da özürsüz oruç tutamayanların tutamadıkları her gün için ihtiyaç sahiplerine verdikleri bedeldir.\n💡 İpucu: Oruç borcunu karşılama amacı taşır.\" data-note=\"Fidye\" onclick=\"showVocabBubble(this, event)\">fidye</span> ödemesine ne ad verilir?"
   },
   {
     "id": 60305,
@@ -616,7 +681,13 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "A": "Hacca gidemeyenin <span class=\"vocab-word concept-word\" data-tr=\"Bir kimsenin yerine başkasının hac yapmasına denir; genellikle ölen veya engelli kişiler için yapılır.\n💡 İpucu: Bedel hac, vekâlet yoluyla yerine getirilen hacdır.\" data-note=\"bedel hac\" onclick=\"showVocabBubble(this, event)\">bedel</span> göndermesi",
+      "B": "Kadınların <span class=\"vocab-word concept-word\" data-tr=\"Kadının belirli dönemlerdeki âdet hali, ay hali. Bu süre boyunca namaz ve oruç gibi ibadetler yapılmaz.\n💡 İpucu: Halk arasında &quot;adet&quot; veya &quot;regl&quot; olarak bilinir.\" data-note=\"Hayız\" onclick=\"showVocabBubble(this, event)\">hayız</span> ve <span class=\"vocab-word concept-word\" data-tr=\"Kadının doğumdan sonraki kanama hali, lohusalık dönemi. Bu sürede kadın ibadetlerden muaf tutulur.\n💡 İpucu: Doğum sonrası döneme denir; hayıza benzer hükümlere sahiptir.\" data-note=\"Nifas\" onclick=\"showVocabBubble(this, event)\">nifas</span> hallerinde tutamadıkları oruçları ileride kazâ etmeleri",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">Oruç</span> tutmaya gücü yetmeyenin <span class=\"vocab-word concept-word\" data-tr=\"Ramazan&#x27;da özürsüz oruç tutamayanların tutamadıkları her gün için ihtiyaç sahiplerine verdikleri bedeldir.\n💡 İpucu: Oruç borcunu karşılama amacı taşır.\" data-note=\"Fidye\" onclick=\"showVocabBubble(this, event)\">fidye</span> vermesi",
+      "D": "Ölmüş birinin <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> ve <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> borçlarını para ile ıskât etmek"
+    }
   },
   {
     "id": 60306,
@@ -637,6 +708,10 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "C": "Ölmüş kişinin <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> ve <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> borçlarının para ile ıskât edilmesi",
+      "D": "Kadınların <span class=\"vocab-word concept-word\" data-tr=\"Kadının belirli dönemlerdeki âdet hali, ay hali. Bu süre boyunca namaz ve oruç gibi ibadetler yapılmaz.\n💡 İpucu: Halk arasında &quot;adet&quot; veya &quot;regl&quot; olarak bilinir.\" data-note=\"Hayız\" onclick=\"showVocabBubble(this, event)\">hayız</span> hallerinde tutamadıkları oruçları kazâ etmeleri"
+    }
   }
 ]

@@ -1,0 +1,1310 @@
+{
+  "243": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "244": {
+    "durum": "ret",
+    "neden": "Konu disakkarit tanımı olan biyoloji/kimya bilgi sorusu; sayısal parametreli şablona dönüştürülemez ve matematiksel/fiziksel işlem içermez."
+  },
+  "245": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyoloji bilgi sorusu olup hiçbir sayısal parametre, matematiksel işlem veya hesaplama içermez; şablonlanacak değişken veya çözüm ifadesi oluşturulamaz."
+  },
+  "246": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "247": {
+    "durum": "ret",
+    "neden": "Bu soru enzimlerin genel özellikleriyle ilgili bilgi sorusudur; sayısal bir işlem veya hesaplama içermediği için şablonlanamaz ve spor/oyun senaryosuna matematiksel olarak uyarlanamaz."
+  },
+  "248": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "249": {
+    "durum": "ret",
+    "neden": "Bu soru rRNA ve tRNA'nın ortak özelliklerini bilgi düzeyinde karşılaştıran bir biyoloji bilgi sorusudur; sayısal parametre, matematiksel işlem veya hesaplanabilir bir yapı içermediği için şablonlanamaz."
+  },
+  "250": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen sağlık/beslenme bilgi sorusudur; matematiksel veya fiziksel bir işlem, hesaplama veya parametrelendirilebilir bir yapı içermediği için şablonlanamaz."
+  },
+  "251": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; matematiksel/fiziksel işlem veya sayısal parametre içermediği için şablonlanamaz."
+  },
+  "252": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyoloji bilgi sorusudur; herhangi bir matematiksel veya fiziksel işlem, parametre veya hesaplama içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "253": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji konseptine dayalı bir çoktan seçmeli sorudur; sayısal parametreler, matematiksel/fiziksel işlemler veya hesaplanabilir bir çözüm ifadesi içermediği için şablonlanamaz. Ayrıca doğru cevap kavramsal bir çıkarım gerektirdiğinden spor veya oyun senaryosuna anlamlı bir matematiksel işlem koruyarak uyarlanamaz."
+  },
+  "254": {
+    "durum": "ret",
+    "neden": "Biyoloji kavramsal sorusu; matematiksel/fiziksel işlem veya sayısal parametre içermediğinden şablonlanamıyor."
+  },
+  "255": {
+    "durum": "ret",
+    "neden": "Bu soru mitoz bölünmenin biyolojik özellikleriyle ilgili kavramsal bir doğru/yanlış sorusudur; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna şablonlanamaz."
+  },
+  "256": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna şablonlanamaz."
+  },
+  "257": {
+    "durum": "ret",
+    "neden": "Bu soru ezber temelli bir biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "258": {
+    "durum": "ret",
+    "neden": "Bu soru bir tanım/hafıza sorusudur; matematiksel veya fiziksel bir işlem içermediği için parametreli şablona dönüştürülemez ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "259": {
+    "durum": "ret",
+    "neden": "Bu soru, olasılık hesabı gerektiren sayısal bir soru değil, kavramsal/açıklayıcı bir biyoloji sorusudur. Bağımsız olayların çarpım kuralını açıklayan doğru şıkkı seçmek matematiksel bir işlemle şablonlanamaz; şık metinleri sembolik/ifadesel kural olarak formüle edilemez."
+  },
+  "260": {
+    "durum": "ret",
+    "neden": "Bu soru genetik kavram tanımı sorusudur; sayısal parametre veya matematiksel/fiziksel işlem içermeyen, yalnızca tanıma dayalı bir bilgi sorusu olduğu için şablonlanamaz."
+  },
+  "261": {
+    "durum": "ret",
+    "neden": "Bu soru genetik kavram bilgisi sorusudur; sayısal parametre veya matematiksel işlem içermeyip şablonlanamaz."
+  },
+  "262": {
+    "durum": "ret",
+    "neden": "Soru bir soy ağacı şekline ve kan grubu fenotip/genotip mantıksal çıkarımına dayanıyor; parametrik şablona dönüştürülebilir sayısal veya küme tabanlı bir matematiksel işlem içermiyor."
+  },
+  "263": {
+    "durum": "ret",
+    "neden": "Bu soru genetik çaprazlama (Punnett karesi) tabanlı olup homozigot genotip oluşumunu değerlendirmek için genotip dizieleri, kombinasyonlar veya sembolik gen harfleri gerektirir; izin verilen tam sayı/koleksiyon parametreleri ve saf Python ifadeleriyle şablonlanamaz."
+  },
+  "264": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir biyoloji bilgisine dayalıdır; parametreleştirilebilir matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "815": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji kavram bilgisi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "816": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji konusu olan ikili adlandırma ile ilgili bir bilgi/kavram sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "817": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji taksonomi kavramsal bilgisine dayalı, sayısal veya parametrik bir matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "818": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal korumayla uyarlanamaz."
+  },
+  "819": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, sabit bir bilgi sorusu olduğu için şablonlanamaz."
+  },
+  "820": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "821": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "822": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; sayısal parametreli şablona dönüştürülemez ve spor/oyun senaryosuna matematiksel işlem koruyarak uyarlanamaz."
+  },
+  "823": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyoloji bilgi sorusudur; parametrelenebilir matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "824": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "825": {
+    "durum": "ret",
+    "neden": "Bu soru DNA ve RNA'yı birlikte bulunduran organizmaları içeren bir biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "826": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir biyoloji sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "827": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama içermeyen, kavramsal bir biyoloji bilgi sorusudur; şablonlanabilir parametre ve sayısal çözüm üretilemez."
+  },
+  "828": {
+    "durum": "ret",
+    "neden": "Bu soru besin zinciri/ekoloji kavramsal bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "829": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji kavramsal bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "830": {
+    "durum": "ret",
+    "neden": "Bu soru denitrifikasyonun tanımını ve özelliklerini soran bir bilgi sorusudur; matematiksel veya fiziksel bir hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "831": {
+    "durum": "ret",
+    "neden": "Bu soru su döngüsünde terleme kavramını tanımlayan bilgi tabanlı bir sorudur; parametrelenebilir matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "832": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/yorum tabanlı bir sosyal bilgiler sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "833": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir çevre bilinci sorusudur; spor veya oyun senaryosuna uyarlanabilir parametrik bir hesaplama bulunmadığından şablonlanamaz."
+  },
+  "834": {
+    "durum": "ret",
+    "neden": "Bu soru hukuki/anayasal bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "835": {
+    "durum": "ret",
+    "neden": "Bu soru geri dönüşümün amaçlarını ölçen bilgi/ezber sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "836": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, kavramsal bir biyoloji bilgi sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "1761": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji kavram sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "1762": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji/kimya konulu bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "1763": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama içermeyen, sabit bilgi recall'ı gerektiren bir biyoloji sorusudur; parametreleştirilebilir sayısal bir işlem bulunmadığı için şablonlanamaz."
+  },
+  "1764": {
+    "durum": "ret",
+    "neden": "Kimya bilgi sorusu; sayısal parametreli şablona dönüştürülemez ve spor/oyun temasıyla matematiksel işlem korunamaz."
+  },
+  "1765": {
+    "durum": "ret",
+    "neden": "Bu soru bir biyokimya/kimya bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "1766": {
+    "durum": "ret",
+    "neden": "Bu soru tanımlı bir matematiksel işlem veya hesaplanabilir parametre içermeyen, kavramsal bir bilgi sorusudur; şablonlanacak sayısal parametre veya çözüm ifadesi bulunmamaktadır."
+  },
+  "1767": {
+    "durum": "ret",
+    "neden": "Biyoloji kavram sorusu; matematiksel/fiziksel işlem veya sayısal parametre içermediği için şablonlanamıyor."
+  },
+  "1768": {
+    "durum": "ret",
+    "neden": "Bu soru hücre zarının özelliklerini yoklayan bilgi tabanlı bir biyoloji sorusudur; parametreleştirilebilir matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "1769": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; matematiksel/fiziksel işlem veya hesaplama içermediği için şablonlanamıyor."
+  },
+  "1770": {
+    "durum": "ret",
+    "neden": "Görsel tabanlı biyoloji sorusu; matematiksel/fiziksel işlem içermediği için şablonlanamıyor."
+  },
+  "1771": {
+    "durum": "ret",
+    "neden": "Bu soru basit difüzyon hakkında kavramsal bir bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "1772": {
+    "durum": "ret",
+    "neden": "Bu soru mitoz bölünmenin biyolojik işlevini test eden kavramsal bir bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "1773": {
+    "durum": "ret",
+    "neden": "Soru bir hücre biyolojisi görsel tanıma sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "1774": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; parametreli matematiksel işlem içermediğinden şablonlanamaz."
+  },
+  "1775": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama içermeyen, kavramsal bir biyoloji bilgi sorusudur; şablonlanabilir sayısal parametre veya işlem bulunmamaktadır."
+  },
+  "1776": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; sayısal parametreli şablona dönüştürülemez ve spor/oyun senaryosuna matematiksel işlem korunarak uyarlanamaz."
+  },
+  "1778": {
+    "durum": "ret",
+    "neden": "Bu soru bir genetik kavram tanımı sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "1779": {
+    "durum": "ret",
+    "neden": "Otozomal kalıtım sorusu şık analizine dayalı bir kavramsal genetik sorusudur; parametreli sayısal hesaplama veya koleksiyon işlemine dönüştürülemeyeceğinden şablonlanamaz."
+  },
+  "1780": {
+    "durum": "ret",
+    "neden": "Genetik olasılık sorusu; gamet olasılığı 1/2^4=1/16 yerine 1/8 olarak verildiğinden parametreleştirme ve şıklar güvenilir biçimde kurulamıyor."
+  },
+  "1781": {
+    "durum": "ret",
+    "neden": "Genetik olasılık sorusu; şablonlanabilir parametre yok ve şıklar fenotip etiketleri olduğundan sayısal ifade kuralına uyarlanamıyor."
+  },
+  "1782": {
+    "durum": "ret",
+    "neden": "Bu soru heterozigot eş baskınlık kavramını tanımlamaya yönelik bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "2333": {
+    "durum": "ret",
+    "neden": "Bu soru biyolojik sınıflandırma kavram bilgisi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "2334": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji/taksonomi bilgi sorusu olup matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "2335": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; matematiksel/fiziksel işlem veya hesaplama içermediği için şablonlanamıyor."
+  },
+  "2336": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; parametreli matematiksel/fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "2337": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz."
+  },
+  "2338": {
+    "durum": "ret",
+    "neden": "Bu soru tam sayı, kesir, küme veya bool biçiminde sayısal bir cevap gerektiren bir hesaplama sorusu değil; mantarlarda bulunan organik molekülleri sınayan ezber tabanlı bir biyoloji bilgi sorusudur. Parametreli şablona dönüştürülemez ve spor/oyun senaryosuna matematiksel işlem korunarak uyarlanamaz."
+  },
+  "2339": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji sorusudur; şablonlanacak sayısal parametre veya çözüm ifadesi yoktur."
+  },
+  "2340": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "2341": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "2342": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji sorusudur; spor veya oyun senaryosuna uyarlanabilir sayısal bir işlem bulunmadığından şablonlanamaz."
+  },
+  "2343": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/hatırlama tabanlıdır; parametreli matematiksel bir şablona dönüştürülemez."
+  },
+  "2344": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir biyoloji bilgisine dayalı, hesaplama veya parametrik şablonlanabilir matematiksel/fiziksel bir işlem içermiyor; spor veya oyun senaryosuna uyarlanabilir sayısal bir yapı yok."
+  },
+  "2345": {
+    "durum": "ret",
+    "neden": "Bu soru sabit bir kavramsal bilgi sorusudur; parametrelenebilir matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "2346": {
+    "durum": "ret",
+    "neden": "Bu soru besin zincirinde biyolojik birikimin en az olduğu canlıyı nitel olarak soruyor; sayısal parametre, hesaplama veya şık kuralı içermiyor, bu yüzden şablona dönüştürülemedi."
+  },
+  "2347": {
+    "durum": "ret",
+    "neden": "Bu soru sabit bir biyoloji bilgi sorusudur; parametreleştirilebilir matematiksel/fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "2348": {
+    "durum": "ret",
+    "neden": "Bu soru doğa/biyoloji bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "2349": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji sorusudur; şablonlanabilir sayısal parametre ve çözüm ifadesi bulunmamaktadır."
+  },
+  "2350": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir çoktan seçmeli sorudur; şablonlanamaz."
+  },
+  "2351": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi/yanlışlık tespiti türünde bir çevre bilgisi sorusudur; spor veya oyun senaryosuna uyarlanabilir sayısal bir işlem bulunmadığından şablonlanamaz."
+  },
+  "2352": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir genel kültür sorusudur; parametreli şablona dönüştürülemez ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "2353": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "2354": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji sorusudur; spor veya oyun senaryosuna uyarlanabilir sayısal bir işlem bulunmadığından şablonlanamaz."
+  },
+  "3257": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji bilgi sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "3258": {
+    "durum": "ret",
+    "neden": "Bu soru bilimin doğası hakkında kavramsal bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3259": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3260": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3261": {
+    "durum": "ret",
+    "neden": "Bu soru biyolojik sınıflandırma kavramsal bilgisidir; sayısal parametre veya matematiksel/fiziksel işlem içermediği için şablonlanamaz."
+  },
+  "3262": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; parametreli matematiksel/fiziksel işlem içermediği için şablonlanamaz."
+  },
+  "3263": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji sorusudur; spor veya oyun senaryosuna şablonlanabilir bir hesaplama bulunmamaktadır."
+  },
+  "3264": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "3265": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "3266": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3267": {
+    "durum": "ret",
+    "neden": "Biyoloji konulu bu soru matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "3268": {
+    "durum": "ret",
+    "neden": "Bu soru bir biyoloji kavram sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3269": {
+    "durum": "ret",
+    "neden": "Şekil gerektiren, parametrelenemeyen biyoloji kavram sorusu"
+  },
+  "3270": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3271": {
+    "durum": "ret",
+    "neden": "Bu soru ezber/eşleştirme tabanlı bir biyoloji kavram sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "3272": {
+    "durum": "ret",
+    "neden": "Bu soru, iki bağımsız olayın aynı anda gerçekleşme olasılığını veren çarpım kuralını tanımlayan kavramsal bir biyoloji/olasılık sorusudur. Doğru cevap, metinsel bir ifadenin doğru tanımlanmasına dayanır; sayısal parametreler, hesaplanabilir bir çözüm ifadesi veya şık değerleri bulunmadığından şablonlanamaz."
+  },
+  "3273": {
+    "durum": "ret",
+    "neden": "Kan grubu kalıtımı sorusu, izinli Python ifadeleriyle şablonlanamayan genetik çaprazlama ve soy ağacı mantığı gerektirir; ayrıca şıklar soyut iddialar olup sayısal parametre ve çeldirici üretimine uygun değildir."
+  },
+  "3274": {
+    "durum": "ret",
+    "neden": "Bu soru kalıtsal genetik bilgi gerektiren, parametrelerle şablonlanamayan bir bilgi sorusudur; matematiksel/fiziksel bir işlem içermediği için spor veya oyun senaryosuna uyarlanamaz."
+  },
+  "3275": {
+    "durum": "ret",
+    "neden": "Soru bir soy ağacı görseline dayanıyor; genotip belirlenmesi görsel bilgi gerektiriyor ve şablonlanabilir parametrik bir matematiksel işlem içermiyor."
+  },
+  "3276": {
+    "durum": "ret",
+    "neden": "Bu soru genetik kavramsal bir sorudur; cevap şıkkı 'Tüm yavrularda beyaz renk aleli bulunur' ifadesinin doğruluğu, ebeveyn genotiplerine (BB × bb veya Bb × bb gibi) bağlı olup parametrik olarak garanti edilemez. Yavru sayısı ve fenotiplerden genotiplere kesin sonuç çıkarılamayacağı için güvenilir bir şablon oluşturulamaz."
+  },
+  "3777": {
+    "durum": "ret",
+    "neden": "Bu soru ezber tabanlı bir biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3778": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/kavrama temelli bir fen bilimleri sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3779": {
+    "durum": "ret",
+    "neden": "Bu soru karbonhidratların kimyasal özellikleriyle ilgili kavramsal bir bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "3780": {
+    "durum": "ret",
+    "neden": "Bu soru organik kimya/biyoloji konulu bilgi tabanlı bir sorudur; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna ve parametreli şablona dönüştürülemez."
+  },
+  "3781": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen kavramsal bir biyoloji bilgi sorusudur; herhangi bir sayısal parametre, matematiksel işlem veya hesaplanabilir ifade içermez. Bu nedenle şablonlanamaz."
+  },
+  "3782": {
+    "durum": "ret",
+    "neden": "Bu soru organik kimya/vitamin bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3783": {
+    "durum": "ret",
+    "neden": "Bu soru DNA'nın hangi hücre organellerinde bulunduğunu bilmeyle ilgili ezber bir biyoloji sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "3784": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3785": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji konsept sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "3786": {
+    "durum": "ret",
+    "neden": "Soru görsel (şekil) tabanlı bir biyoloji kavram sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermeyen, yalnızca şekle dayalı yorum gerektiren bu soru şablonlanamaz."
+  },
+  "3787": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji kavram tanımı sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "3788": {
+    "durum": "ret",
+    "neden": "Bu soru tanımlı bir matematiksel/fiziksel işlem veya hesaplama içermediği için şablonlanamaz; parametrik çözüm ifadesi ve şıklar kuralı üretilemez."
+  },
+  "3789": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3790": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "3791": {
+    "durum": "ret",
+    "neden": "Bu soru tam sayı, kesir, küme veya bool cevap biçimine şablonlanamayan, parametrik matematiksel işlem içermeyen bir biyoloji bilgi sorusudur; ayrıca temalı spor/oyun uyarlaması matematiksel özü korumayı imkânsız kılar."
+  },
+  "3792": {
+    "durum": "ret",
+    "neden": "Kavramsal bilgi sorusu; sayısal parametre veya hesaplama içermiyor, bu yüzden şablonlanamıyor."
+  },
+  "3793": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji/çevre bilgisi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "3794": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama içermeyen, bilgi tabanlı bir çevre sorusudur; şablonlanamaz."
+  },
+  "3795": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen kavramsal bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "3796": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4637": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama içermeyen, bilgi tabanlı bir biyoloji sorusudur; şablonlanacak sayısal parametre veya işlem bulunmamaktadır."
+  },
+  "4638": {
+    "durum": "ret",
+    "neden": "Bu soru bilimsel yöntem basamaklarının sıralamasını soran kavramsal bir sorudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "4639": {
+    "durum": "ret",
+    "neden": "Bu soru bilimsel etik hakkında kavramsal bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "4640": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji kavramsal bir sınıflandırma sorusudur; sayısal parametre, matematiksel işlem veya şıklara dönüştürülebilir bir hesaplama içermediği için şablonlanamaz."
+  },
+  "4641": {
+    "durum": "ret",
+    "neden": "Soru matematiksel veya fiziksel bir hesaplama içermeyen, bilgi tabanlı bir biyoloji (taksonomi) sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "4642": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji alanında bilgi tabanlı bir sorudur; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna uyarlanamaz ve şablonlanamaz."
+  },
+  "4643": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz."
+  },
+  "4644": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, omurgalı/omurgasız sınıflandırmasına dayanan bir biyoloji bilgi sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "4645": {
+    "durum": "ret",
+    "neden": "Bu soru, matematiksel veya fiziksel bir işlem gerektirmeyen, protista âlemi ile ilgili bilgi tabanlı bir biyoloji sorusudur; sayısal parametreler, hesaplama veya şablonlanabilir bir yapı içermediği için spor veya oyun senaryosuna uyarlanamaz."
+  },
+  "4646": {
+    "durum": "ret",
+    "neden": "Bu soru tanımlı bir matematiksel veya fiziksel işlem içermeyen, yalnızca bir kavramın tanımını soran bilgi sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "4647": {
+    "durum": "ret",
+    "neden": "Bu soru DNA'nın hücre döngüsünde hangi evrede eşlendiğini soran bilgi tabanlı bir biyoloji sorusudur; sayısal parametre, matematiksel işlem veya şablonlanabilir yapı içermediği için şablonlanamıyor. Ancak talimatlara göre spor veya oyun temasına uyarlanması zorunlu olduğundan, soruyu atlamak yerine bir spor senaryosuna uyarlıyorum. Yine de bu bir bilgi sorusu olduğundan ve sayısal bir çözüm ifadesi üretilemediğinden şablonlanamaz."
+  },
+  "4648": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji sorusudur; şablonlanacak sayısal parametre veya çözüm ifadesi yoktur."
+  },
+  "4649": {
+    "durum": "ret",
+    "neden": "Biyoloji konulu, matematiksel/fiziksel işlem içermeyen bir sorudur; şablonlanamaz."
+  },
+  "4650": {
+    "durum": "ret",
+    "neden": "Bu soru tam sayı, kesir, küme veya bool cevap gerektiren hesaplamalı bir soru değil; mayoz geçirecek hücre tipini belirleyen kavramsal bir biyoloji bilgisidir. Şablonlanabilir matematiksel/fiziksel bir işlem içermediği için temalı versiyonu üretilemez."
+  },
+  "4651": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; sayısal parametreli şablona dönüştürülemez ve matematiksel/fiziksel işlem içermez."
+  },
+  "4652": {
+    "durum": "ret",
+    "neden": "Bu soru genetik kavramsal bir bilgi sorusudur; sayısal parametre veya matematiksel işlem içermeyen, şablonlanabilir bir hesaplama sorusu değildir."
+  },
+  "4653": {
+    "durum": "ret",
+    "neden": "Kan grubu kalıtımı sorusu genotip olasılık mantığı içerir; şablonlanabilir parametrik yapı ve saf Python ifadesiyle çözülemeyen soyut olasılık kanıtı gerektirir."
+  },
+  "4654": {
+    "durum": "ret",
+    "neden": "Bu soru genetik/kalıtım konulu çoktan seçmeli bir sorudur; cevap şıkları sayısal veya küme biçiminde şablonlanabilir nicel değerler değil, sabit kavramsal ifadelerdir. Kök, trigonometri veya sembolik seçenek gerekmemekle birlikte, çözüm tek satırlık saf Python ifadesiyle hesaplanabilir sayısal bir sonuç üretmez ve şıklar matematiksel işlemle türetilemez; bu nedenle şablonlanamaz."
+  },
+  "4655": {
+    "durum": "ret",
+    "neden": "Soyağacı (pedigree) analizi görsel bir sorudur; '?' ile gösterilen bireyin genotipini belirlemek şekildeki akrabalık bağlarına ve renk körü bireylerin dağılımına bağlıdır. Bu yapı metin tabanlı parametreli şablona dönüştürülemez ve spor/oyun senaryosuna güvenilir biçimde uyarlanamaz."
+  },
+  "4656": {
+    "durum": "ret",
+    "neden": "Bu soru salt biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem, sayısal parametre veya hesaplama içermediği için şablonlanamaz."
+  },
+  "5157": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji/bilgi tabanlı bir sorudur; sayısal parametreler ve matematiksel işlem içermeyen çözücü özelliği kavramsal bilgisini ölçmektedir, bu yüzden şablonlanamaz."
+  },
+  "5158": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "5159": {
+    "durum": "ret",
+    "neden": "Bu soru yağların özellikleriyle ilgili bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "5160": {
+    "durum": "ret",
+    "neden": "Bu soru bir biyoloji/vitamin bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediğinden şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "5161": {
+    "durum": "ret",
+    "neden": "Bu soru kimya/biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "5162": {
+    "durum": "ret",
+    "neden": "Soru enzim kinetiği ve deneysel biyoloji bilgisi gerektiren, parametrelerle şablonlanamayan çoktan seçmeli bir kavramsal biyoloji sorusudur; sayısal veya kümeli bir işlem içermediği için spor/oyun senaryosuna matematiksel korumayla uyarlanamaz."
+  },
+  "5163": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyoloji bilgi sorusudur; sayısal parametre, matematiksel işlem veya fiziksel oran içermeyen, hesaplanabilir bir yapı olmadığından şablonlanamaz."
+  },
+  "5164": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "5165": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; matematiksel/fiziksel işlem veya sayısal parametre içermediği için şablonlanamıyor."
+  },
+  "5166": {
+    "durum": "ret",
+    "neden": "Konu biyoloji (organizasyon basamakları) olduğundan sayısal parametreli şablon ve Python çözüm ifadesi üretilemez; ayrıca kök/trigonometri/sembolik seçenek gerekmiyor ama tamamen sözel bir bilgi sorusudur."
+  },
+  "5167": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, kavramsal bir biyoloji bilgi sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "5168": {
+    "durum": "ret",
+    "neden": "Bu soru ekolojideki 'ayrıştırıcı' kavramının tanımını ölçen bilgi tabanlı bir sorudur; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna uyarlanamaz ve şablonlanamaz."
+  },
+  "5169": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, kavramsal bir biyoloji bilgi sorusudur; sayısal parametre, çözüm ifadesi veya şık kuralı tanımlanamaz."
+  },
+  "5170": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir biyoloji bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "5171": {
+    "durum": "ret",
+    "neden": "Bu soru tam sayı, kesir, küme veya bool biçiminde şablonlanabilir bir matematiksel işlem içermeyen bir bilgi sorusudur; çözüm Python ifadesiyle hesaplanamaz."
+  },
+  "5172": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji/bilgi tabanlı bir sorudur; parametrelenebilir matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "5173": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/tanıma sorusudur; matematiksel veya fiziksel bir hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "5174": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal/çıkarsamalı bir fen sorusudur; sayısal parametreli, şablonlanabilir matematiksel/fiziksel bir işlem içermediği için spor veya oyun senaryosuna matematiksel olarak uyarlanamaz."
+  },
+  "5175": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir biyoloji bilgisine dayalı çoktan seçmeli bir sorudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "5176": {
+    "durum": "ret",
+    "neden": "Tanım hatırlama sorusu; matematiksel/fiziksel işlem içermediği için şablonlanamıyor."
+  },
+  "6017": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji/deneysel tasarım bilgi sorusudur; parametrelenebilir matematiksel/fiziksel işlem içermediği için şablonlanamaz."
+  },
+  "6018": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; matematiksel/fiziksel işlem veya sayısal parametre içermediği için şablonlanamaz."
+  },
+  "6019": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji konusu olan eşeysiz üreme özelliklerini kavramsal olarak test etmektedir; sayısal parametre, matematiksel işlem veya fiziksel oran içermeyen bir şablon oluşturulamaz."
+  },
+  "6020": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz."
+  },
+  "6021": {
+    "durum": "ret",
+    "neden": "Bu soru biyolojik sınıflandırma kavram bilgisi sorusudur; parametrelenebilir matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "6022": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "6023": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; Venn şemasında domainlerin ortak özelliklerini belirleme şablonlanabilir bir matematiksel/fiziksel işlem içermez ve spor/oyun senaryosuna anlamlı bir matematiksel uyarlaması yoktur."
+  },
+  "6024": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "6025": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, çözümü Python ifadesiyle hesaplanamayan bir biyoloji bilgi sorusudur; şablonlanamaz."
+  },
+  "6026": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir coğrafya/biyoloji sorusudur; şablonlanıp parametrelendirilecek sayısal bir yapı yoktur."
+  },
+  "6027": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir biyoloji bilgisidir; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "6028": {
+    "durum": "ret",
+    "neden": "Kavramsal biyoloji tanım sorusu; sayısal parametre veya matematiksel işlem içermediği için şablonlanamıyor."
+  },
+  "6029": {
+    "durum": "ret",
+    "neden": "Biyoloji sorusu; matematiksel/fiziksel işlem veya sayısal parametre içermediğinden şablonlanamıyor."
+  },
+  "6030": {
+    "durum": "ret",
+    "neden": "Şık görselleri/şemaları betimsel olarak ayırt etmek kök, trigonometri veya sembolik olmayan ancak görsel tanıma tabanlı bir biyoloji sorusu olduğu için parametrik şablona dönüştürülemez; ayrıca şıklar sabit ifadeler içerdiğinden parametre aralıkları ve sayısal çözüm ifadesi üretilemez."
+  },
+  "6031": {
+    "durum": "ret",
+    "neden": "Bu soru tam sayı, kesir, küme veya bool cevap formatına şablonlanamayan, sayısal hesaplama içermeyen kavramsal bir biyoloji bilgisidir; ayrıca kök/trigonometri/sembolik seçenek gerektirmektedir."
+  },
+  "6032": {
+    "durum": "ret",
+    "neden": "Genetik gamet çeşidi sorusu; şıklar cinsiyet kromozomu (X X) gibi biyolojiye özgü semboller içerdiğinden ve gamet sayısı hesabı 2^n formülüyle sembolik genotip gösterimine bağlı olduğundan spor/oyun senaryosuna şablonlanabilir matematiksel yapıya dönüştürülemez."
+  },
+  "6033": {
+    "durum": "ret",
+    "neden": "Bu soru kan grubu kalıtımı (genetik) konusunu içermektedir ve matematiksel/fiziksel bir hesaplama gerektirmeyen, genetik kavramlara dayalı bir bilgi sorusudur. Parametrelerle şablonlanamayacağı için atlanmıştır."
+  },
+  "6034": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "6035": {
+    "durum": "ret",
+    "neden": "Bu soru bir genetik/veraset kavram sorusudur; matematiksel veya fiziksel bir hesaplama, parametreli işlem ya da sayısal sonuç içermez. Parametreli şablon ve Python çözüm ifadesiyle temsil edilemeyeceğinden şablonlanamaz."
+  },
+  "6036": {
+    "durum": "ret",
+    "neden": "Bu soru bir biyoloji bilgi sorusudur; sayısal parametre, matematiksel işlem veya şıklara uygulanabilir bir hesaplama içermeyen tamamen kavramsal bir sorudur. Spor veya oyun senaryosuna uyarlanabilir somut bir matematiksel/fiziksel işlem bulunmadığından şablonlanamaz."
+  },
+  "6537": {
+    "durum": "ret",
+    "neden": "Bu soru tam sayı, kesir, küme veya bool cevap formatına şablonlanamayan, parametrelendirilebilir matematiksel/fiziksel bir işlem içermeyen kavramsal bir çoktan seçmeli fizik sorusudur."
+  },
+  "6538": {
+    "durum": "ret",
+    "neden": "Bu soru görsel içeren, sayısal veya parametrik bir işlem gerektirmeyen, kavramsal bir biyoloji bilgi sorusudur; matematiksel/fiziksel bir işlem bulunmadığı için şablonlanamaz."
+  },
+  "6539": {
+    "durum": "ret",
+    "neden": "Bu soru DNA ve RNA'nın yapısal özellikleriyle ilgili bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediğinden şablonlanamaz."
+  },
+  "6540": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusu olup sayısal parametre veya matematiksel işlem içermiyor; şablonlanamaz."
+  },
+  "6541": {
+    "durum": "ret",
+    "neden": "Bu soru nitel bir biyoloji sorusudur; sayısal parametrelerle şablonlanabilir matematiksel/fiziksel bir işlem içermemektedir."
+  },
+  "6542": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz."
+  },
+  "6543": {
+    "durum": "ret",
+    "neden": "Bu soru parametrelenebilir matematiksel veya fiziksel bir işlem içermeyen, kofulların görevleriyle ilgili bilgi tabanlı bir biyoloji sorusudur; spor veya oyun temasına uyarlanabilir sayısal bir hesaplama bulunmamaktadır."
+  },
+  "6544": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji konsept sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz."
+  },
+  "6545": {
+    "durum": "ret",
+    "neden": "Bu soru osmoz yönü, hipotonik/izotonik/hipertonik kavramları ve aktif taşıma gibi nitel biyoloji bilgisi gerektirir; sayısal parametrelerle şablonlanabilir bir matematiksel/fiziksel işlem içermiyor."
+  },
+  "6546": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "6547": {
+    "durum": "ret",
+    "neden": "Bu soru ekolojik organizasyon düzeyleri hakkında kavramsal bir biyoloji bilgisidir; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "6548": {
+    "durum": "ret",
+    "neden": "Bu soru holozoik kavramının tanımını soran bir biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "6549": {
+    "durum": "ret",
+    "neden": "Bu soru, şekle dayalı bir biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "6550": {
+    "durum": "ret",
+    "neden": "Bu soru, şekle dayalı bir besin ağı okuma sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "6551": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal korumayla uyarlanamaz."
+  },
+  "6552": {
+    "durum": "ret",
+    "neden": "Bu soru azot döngüsüne dair sabit bilgi tabanlı bir biyoloji sorusudur; parametrelenebilir matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "6553": {
+    "durum": "ret",
+    "neden": "Tanım bilgi sorusu; matematiksel/fiziksel işlem veya hesaplama içermediği için şablonlanamıyor."
+  },
+  "6554": {
+    "durum": "ret",
+    "neden": "Bu soru tanım bilgisi gerektiren bir çevre bilimleri sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "6555": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi/soyut muhakeme tabanlı bir sürdürülebilirlik sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "6556": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji/çevre sorusudur; şablonlanacak sayısal parametre, çözüm ifadesi veya çeldirici kuralı üretilemez."
+  },
+  "7397": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi/yorum tabanlı bir biyoloji sorusudur; şablonlanamaz."
+  },
+  "7398": {
+    "durum": "ret",
+    "neden": "Bu soru CRISPR-Cas teknolojisi hakkında bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "7399": {
+    "durum": "ret",
+    "neden": "Bu soru bilimsel yöntem süreç adımlarını soran nitel bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için parametreli şablona dönüştürülemez ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "7400": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama içermeyen, ototrof beslenme kavramını bilgi düzeyinde sorgulayan bir biyoloji bilgi sorusudur; sayısal parametre, işlem veya şablonlanabilir bir yapı bulunmadığından şablonlanamaz."
+  },
+  "7401": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal korumayla uyarlanamaz."
+  },
+  "7402": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, kavramsal bir biyoloji bilgi sorusudur; sayısal parametre, hesaplama veya şık kuralı üretilmesi mümkün değildir."
+  },
+  "7403": {
+    "durum": "ret",
+    "neden": "Bu soru tam sayı, kesir, küme veya bool cevap biçimine şablonlanamayan, sınıflandırma kavramsal bilgisine dayanan bir biyoloji sorusudur; sayısal parametreler ve deterministik bir çözüm ifadesi üretilemez."
+  },
+  "7404": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz."
+  },
+  "7405": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "7406": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "7407": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; enerji kullanımı tablosunun doğruluğu matematiksel/fiziksel işlemle şablonlanamıyor."
+  },
+  "7408": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama içermeyen, ATP molekülünün özelliklerini bilgi olarak test eden bir biyoloji sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "7409": {
+    "durum": "ret",
+    "neden": "Bu soru fotosentez kavram haritası tamamlama sorusudur; sayısal parametre, matematiksel işlem veya Python ifadesiyle şablonlanabilir bir yapı içermez. Ayrıca talimata aykırı olmasına rağmen spor/oyun temasına uyarlanabilir bir matematiksel/fiziksel işlem de yoktur."
+  },
+  "7410": {
+    "durum": "ret",
+    "neden": "Soru kemosentez olayıyla ilgili kavramsal bilgi sorusu olup sayısal parametre veya matematiksel işlem içermiyor; şablonlanamıyor."
+  },
+  "7411": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji konsept bilgisi sorusudur; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna şablonlanamaz."
+  },
+  "7412": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "7413": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "7414": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "7415": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "7416": {
+    "durum": "ret",
+    "neden": "Bu soru fen bilgisi/kavramsal anlama sorusu olup matematiksel veya fiziksel bir hesaplama içermemektedir; parametreli bir şablona dönüştürülemez."
+  },
+  "7917": {
+    "durum": "ret",
+    "neden": "Bu soru bir biyoloji/kimya kavram sorusudur; sayısal parametre veya matematiksel işlem içermediğinden şablonlanamaz."
+  },
+  "7918": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusu olup parametrelenebilir matematiksel/fiziksel bir işlem içermiyor; tablo içeriği ve seçenekler kavramsal bilgiye dayalı, sayısal veya şablonlanabilir yapıda değil."
+  },
+  "7919": {
+    "durum": "ret",
+    "neden": "Bu soru protein denatürasyonu hakkında kavramsal bir bilgi sorusudur; sayısal parametreler veya hesaplama içermediği için şablonlanamaz."
+  },
+  "7920": {
+    "durum": "ret",
+    "neden": "Grafik (şekil) tabanlı soru; şablonlanabilir sayısal/mantıksal parametreler ve saf Python ifadeleriyle temsil edilemez."
+  },
+  "7921": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "7922": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna uyarlanamaz ve şablonlanamaz."
+  },
+  "7923": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "7924": {
+    "durum": "ret",
+    "neden": "Difüzyon konsepti sayısal parametrelerle şablonlanamıyor; doğru cevap sabit bir kavramsal bilgi (ATP harcanmaz) olduğundan parametreli matematiksel/fiziksel bir işleme dönüştürülemez."
+  },
+  "7925": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji konseptine dayalı çoktan seçmeli bir sorudur; parametrik matematiksel veya fiziksel hesaplama içermediği için şablonlanamaz."
+  },
+  "7926": {
+    "durum": "ret",
+    "neden": "Kavramsal biyoloji sorusu (ozmoz/difüzyon ayırt etme) sayısal parametreli şablona dönüştürülemez; çözüm Python ifadesiyle hesaplanabilir nicelik içermez."
+  },
+  "7927": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; sayısal parametre veya matematiksel işlem içermediği için şablonlanamıyor."
+  },
+  "7928": {
+    "durum": "ret",
+    "neden": "Bu soru tam sayı, kesir, küme veya bool biçiminde hesaplanabilir bir matematiksel/fiziksel işlem gerektirmeyen, kavramsal bir biyoloji bilgi sorusudur; şablonlanamaz."
+  },
+  "7929": {
+    "durum": "ret",
+    "neden": "Bu soru süksesyon aşamalarını ezbere bilgi olarak soruyor; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "7930": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji kavram tanıma sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "7931": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir biyoloji bilgisine dayalıdır; parametrelendirilebilir sayısal bir işlem içermediği için şablonlanamaz."
+  },
+  "7932": {
+    "durum": "ret",
+    "neden": "Bu soru bir biyoloji bilgi sorusudur; karbon döngüsündeki olayları etiketlemeye dayanır, hesaplama veya parametrize edilebilir matematiksel/fiziksel bir işlem içermez, bu yüzden şablonlanamaz."
+  },
+  "7933": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, kavramsal bir bilgi sorusudur; spor veya oyun senaryosuna uyarlanabilir sayısal bir işlem bulunmadığından şablonlanamaz."
+  },
+  "7934": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen kavramsal bir çevre bilimi bilgi sorusudur; herhangi bir matematiksel veya fiziksel işlem, sayısal parametre veya hesaplama içermediği için şablonlanamaz."
+  },
+  "7935": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi/yorum tabanlı bir fen sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "7936": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi/yorum tabanlı bir fenomen sorusudur; şablonlanacak sayısal parametre ve çözüm ifadesi yoktur."
+  },
+  "8757": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji tarih sorusudur; şablonlanamaz."
+  },
+  "8758": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, biyoloji/bilimsel muhakeme konulu bir çoktan seçmeli sorudur; şablonlanabilir sayısal parametreler ve saf Python ifadesiyle ifade edilebilir bir çözüm bulunmamaktadır."
+  },
+  "8759": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, kavramsal bir bilim etiği bilgisidir; şablonlanamaz."
+  },
+  "8760": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel/fiziksel işlem veya sayısal parametre içermediği için şablonlanamaz."
+  },
+  "8761": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; parametreli matematiksel/fiziksel bir şablona dönüştürülemediği için temalı versiyonu üretilemez."
+  },
+  "8762": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyolojik bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "8763": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "8764": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji konulu bir bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "8765": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyolojik taksonomi bilgisi gerektiren, hesaplama veya parametrik işlem içermeyen bir bilgi sorusudur; matematiksel/fiziksel bir işleme dayanmadığı için şablonlanamaz."
+  },
+  "8766": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "8767": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir biyoloji sorusudur; sayısal parametre veya matematiksel işlem içermeyen, doğru cevabı metinsel bir çıkarım olan sorular şablonlanamaz."
+  },
+  "8768": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "8769": {
+    "durum": "ret",
+    "neden": "Bu soru, fotosentez denklemi yorumuna dayalı, sabit doğru cevaplı bir kavramsal biyoloji sorusudur; parametrelenebilir sayısal bir işlem içermediği için şablonlanamaz."
+  },
+  "8770": {
+    "durum": "ret",
+    "neden": "Fotosentez modeli sorusu kimyasal/sembolik eşleştirme gerektiriyor; sayısal parametreli şablona dönüştürülemiyor."
+  },
+  "8771": {
+    "durum": "ret",
+    "neden": "Bu soru kemosentez ve fotosentez özelliklerini karşılaştıran bir biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "8772": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji konsept bilgisi gerektiren, sayısal parametre veya matematiksel işlem içermeyen bir çoktan seçmeli sorudur; şablonlanacak hesaplama veya parametre yapısı yoktur."
+  },
+  "8773": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "8774": {
+    "durum": "ret",
+    "neden": "Bu soru yağların sindirim ve emilim sürecine dair kavramsal bir biyoloji bilgisidir; sayısal parametre içermediği için şablonlanamaz ve spor/oyun temasına matematiksel işlem korunarak uyarlanamaz."
+  },
+  "8775": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "8776": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "9277": {
+    "durum": "ret",
+    "neden": "Soru, verilen tablodaki oranları yorumlamaya dayalı bir biyoloji bilgi sorusudur; parametrik şablona dönüştürülecek sayısal bir işlem veya hesaplama içermemektedir."
+  },
+  "9278": {
+    "durum": "ret",
+    "neden": "Bu soru suyun fiziksel/kimyasal özellikleriyle ilgili kavramsal bir bilgi sorusudur; parametreleştirilebilir matematiksel/fiziksel bir hesaplama içermediği için şablonlanamaz."
+  },
+  "9279": {
+    "durum": "ret",
+    "neden": "Grafikten okuma ve enzim kinetiği hakkında kavramsal çoktan seçmeli soru; parametreli matematiksel işlem veya hesaplama içermiyor, bu yüzden şablonlanamıyor."
+  },
+  "9280": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, saf bilgi tabanlı bir biyoloji sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "9281": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; matematiksel/fiziksel işlem veya hesaplama içermediği için şablonlanamaz."
+  },
+  "9282": {
+    "durum": "ret",
+    "neden": "Bu soru enzim aktivitesinin sıcaklıkla değişimini nitel olarak sıralamaya dayanır; sayısal parametre, matematiksel işlem veya şablonlanabilir bir hesaplama içermediği için spor/oyun senaryosuna şablonlanamaz."
+  },
+  "9283": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; matematiksel/fiziksel işlem veya hesaplama içermediği için şablonlanamıyor."
+  },
+  "9284": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "9285": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "9286": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji kavram bilgisi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "9287": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji/bilgi tabanlı bir eşleştirme sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamıyor ve spor/oyun senaryosuna sayısal korumayla uyarlanamıyor."
+  },
+  "9288": {
+    "durum": "ret",
+    "neden": "Soru, doğum-içe göç ve ölüm-dışa göç değişimlerinin niteliksel (artar/azalır/değişmez) tablo bilgisi üzerinden yorumlanmasına dayanır; sayısal parametre veya hesaplanabilir matematiksel ifade bulunmadığından şablonlanamaz."
+  },
+  "9289": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji kavram bilgisi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz."
+  },
+  "9290": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir biyoloji bilgisine dayalı, parametreleştirilebilir matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "9291": {
+    "durum": "ret",
+    "neden": "Bu soru besin zinciri kavramsal bir biyoloji sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz."
+  },
+  "9292": {
+    "durum": "ret",
+    "neden": "Soru bir su döngüsü şemasındaki numaralanmış olayların açıklamalarını değerlendirmeye dayalı, görsel/şematik bilgi gerektiriyor; sayısal parametrelerle şablonlanabilir matematiksel veya fiziksel bir işlem içermiyor."
+  },
+  "9293": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/okuma anlama sorusudur; matematiksel veya fiziksel bir hesaplama içermediği için şablonlanamaz."
+  },
+  "9294": {
+    "durum": "ret",
+    "neden": "Soru matematiksel veya fiziksel bir işlem içermeyen, tamamen nitel değerlendirme gerektiren bir bilgi sorusudur; şablonlanabilir parametrik yapı ve çözüm ifadesi bulunmamaktadır."
+  },
+  "9295": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji/ekoloji konulu bilgi tabanlı bir sorudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "9296": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi tabanlı bir çevre bilimi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "10127": {
+    "durum": "ret",
+    "neden": "Bu soru ezber tabanlı bir biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "10128": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, kavramsal bir bilim felsefesi sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "10129": {
+    "durum": "ret",
+    "neden": "Bu soru etik davranış değerlendirmesi olup matematiksel/fiziksel bir işlem içermez; şablonlanamaz."
+  },
+  "10130": {
+    "durum": "ret",
+    "neden": "Soru biyoloji kavram bilgisi gerektiriyor; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna şablonlanamıyor."
+  },
+  "10131": {
+    "durum": "ret",
+    "neden": "Bu soru bilimsel yöntem basamaklarının kavramsal eşleştirilmesini isteyen, sayısal parametre veya matematiksel işlem içermeyen bir sorudur; şablonlanamaz."
+  },
+  "10132": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji kavram tanıma sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "10133": {
+    "durum": "ret",
+    "neden": "Bu soru biyolojik sınıflandırma ve taksonomi bilgisi gerektirir; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "10134": {
+    "durum": "ret",
+    "neden": "Soru, canlılar arası sistematik kategori (cins, aile, takım, sınıf) tablosuna dayalı biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna matematiksel özü koruyarak uyarlanamaz."
+  },
+  "10135": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için şablonlanamaz."
+  },
+  "10136": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "10137": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; matematiksel/fiziksel işlem veya sayısal parametre içermediği için şablonlanamıyor."
+  },
+  "10138": {
+    "durum": "ret",
+    "neden": "Grafikten okuma ve ışık renklerinin dalga boyuna göre sıralanması gerektiren bu soru, parametreli şablona dönüştürülemez; renk sıralaması sabit bilgiye dayanır ve sayısal parametre veya hesaplanabilir ifade içermez."
+  },
+  "10139": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "10140": {
+    "durum": "ret",
+    "neden": "Biyoloji kavramsal sorusu; sayısal parametreli şablona dönüştürülemez ve spor/oyun senaryosuna matematiksel işlem koruyarak uyarlanamaz."
+  },
+  "10141": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; matematiksel/fiziksel işlem veya hesaplama içermediği için şablonlanamaz."
+  },
+  "10142": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, sindirim sistemi yapı ve görevlerini bilgi olarak test eden bir biyoloji sorusudur; sayısal parametre, çözüm ifadesi veya şablon oluşturulamaz."
+  },
+  "10143": {
+    "durum": "ret",
+    "neden": "Biyoloji bilgi sorusu; parametrelenebilir matematiksel/fiziksel işlem içermiyor."
+  },
+  "10144": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji konsept bilgisi gerektiren, sayısal parametre içermeyen bir çoktan seçmeli sorudur; matematiksel/fiziksel bir işleme dayanmadığı için şablonlanamaz."
+  },
+  "10145": {
+    "durum": "ret",
+    "neden": "Bu soru, parametreleştirilebilir sayısal bir hesaplama içermeyen, kavramsal bir biyoloji yorum sorusudur; şablonlanamaz."
+  },
+  "10146": {
+    "durum": "ret",
+    "neden": "Soru kök/trigonometri/sembolik seçenek gerektirmese de tamamen nitel bir tablo yorumlama sorusudur; sayısal parametreleştirilebilir bir matematiksel işlem içermediğinden şablonlanamaz."
+  },
+  "10647": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji konusu olan inorganik bileşiklerin özelliklerini içeren bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "10648": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli bir biyoloji/kimya sorusu olduğundan sayısal parametreli şablon matematiksel/fiziksel işlemle üretilemez."
+  },
+  "10649": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "10650": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji/biyokimya kavram bilgisi sorusudur; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna şablonlanamaz."
+  },
+  "10651": {
+    "durum": "ret",
+    "neden": "Bu soru organik molekül tayin deneylerinin niteliksel yorumuna dayanan bir biyoloji bilgi sorusudur; sayısal parametre, matematiksel işlem veya şablonlanabilir bir yapı içermediği için spor/oyun temasına uyarlanamaz."
+  },
+  "10652": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "10653": {
+    "durum": "ret",
+    "neden": "Bu soru biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "10654": {
+    "durum": "ret",
+    "neden": "Soru, biyoloji konusundaki organellerin (mitokondri ve kloroplast) yapısal özelliklerine dayalı çoktan seçmeli bir kavram sorusudur. Sayısal parametreler, hesaplama gerektiren bir matematiksel/fiziksel işlem veya Python ile ifade edilebilir bir çözüm algoritması içermemektedir. Şablonlama ve temalı metin uyarlaması için gerekli olan sayısal/lojik parametreler bulunmamaktadır."
+  },
+  "10655": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "10656": {
+    "durum": "ret",
+    "neden": "Konu tamamen biyoloji bilgi sorusu; matematiksel/fiziksel işlem veya sayısal parametre içermediği için şablonlanamaz."
+  },
+  "10657": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen kavramsal bir biyoloji bilgisidir; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "10658": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir biyoloji sorusudur; av-avcı ilişkisi gibi bir ekolojik etkileşim türünü tanımlamaya dayanır. Sayısal parametrelerle şablonlanabilecek matematiksel veya fiziksel bir işlem içermediği için şablon oluşturulamaz."
+  },
+  "10659": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir biyoloji bilgi sorusudur; matematiksel veya fiziksel bir hesaplama içermediği için şablonlanamaz."
+  },
+  "10660": {
+    "durum": "ret",
+    "neden": "Soru görsel yorumlama ve kavramsal bilgiye dayalı bir biology sorusudur; parametreleştirilebilir sayısal bir işlem veya hesaplama içermediği için şablonlanamaz."
+  },
+  "10661": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen biyolojik bilgi sorusudur; herhangi bir matematiksel veya fiziksel işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "10662": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, açık uçlu bir bilgi/yorum sorusudur; şablonlanabilir sayısal parametreler ve kesin bir çözüm ifadesi üretilemez."
+  },
+  "10663": {
+    "durum": "ret",
+    "neden": "Bu soru çoktan seçmeli bir bilgi/muhakeme sorusudur; matematiksel veya fiziksel bir hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "10664": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama içermeyen, kavramsal bir biyoloji/ekoloji bilgi sorusudur; sayısal parametreler ve deterministik bir çözüm ifadesiyle şablonlanamaz."
+  },
+  "10665": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen kavramsal bir çevre bilimi bilgi sorusudur; parametreleştirilebilir matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "10666": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, tamamen kavramsal bir biyoloji bilgisine dayalı bir sorudur; sayısal parametre, hesaplama veya şık kuralı üretilemez."
+  }
+}

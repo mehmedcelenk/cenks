@@ -1,0 +1,37 @@
+export type PenMode = 'pen' | 'laser' | 'highlighter' | 'eraser';
+
+export interface PenColorDef {
+  readonly id: string;
+  readonly label: string;
+  readonly hex: string;
+  readonly adaptive?: boolean;
+}
+
+export const PEN_HOLD_MS = 420;
+export const LASER_HOLD_MS = 1000;
+export const PEN_WIDTHS: readonly number[] = [2.6, 4.8, 8.6];
+export const PEN_WIDTH_LABELS: readonly string[] = ['İnce', 'Orta', 'Kalın'];
+
+/** Ana 3 renk: adaptif Siyah/Beyaz, Kırmızı, Sarı-Yeşil. */
+export const PRIMARY_PEN_COLORS: readonly PenColorDef[] = [
+  { id: 'ink', label: 'Siyah / Beyaz', hex: '#0f172a', adaptive: true },
+  { id: 'red', label: 'Kırmızı', hex: '#ef4444' },
+  { id: 'lime', label: 'Sarı-Yeşil', hex: '#84cc16' },
+];
+
+/** "Diğer" 3. halkasında açılan ek renkler. */
+export const EXTRA_PEN_COLORS: readonly PenColorDef[] = [
+  { id: 'blue', label: 'Mavi', hex: '#2563eb' },
+  { id: 'orange', label: 'Turuncu', hex: '#f97316' },
+  { id: 'purple', label: 'Mor', hex: '#8b5cf6' },
+  { id: 'teal', label: 'Turkuaz', hex: '#0d9488' },
+  { id: 'yellow', label: 'Sarı', hex: '#facc15' },
+  { id: 'pink', label: 'Pembe', hex: '#ec4899' },
+  { id: 'black', label: 'Siyah', hex: '#0f172a' },
+  { id: 'white', label: 'Beyaz', hex: '#f8fafc' },
+];
+
+export function resolvePenColorHex(color: PenColorDef, isDark = false): string {
+  if (!color.adaptive) return color.hex;
+  return isDark ? '#f8fafc' : '#0f172a';
+}

@@ -1,0 +1,674 @@
+{
+  "80012": {
+    "durum": "ret",
+    "neden": "Soru, sayı okuma ve bölük kavramlarına dayalı statik bir bilgi sorusudur; parametrik bir hesaplama veya dinamik bir senaryo üretimi için uygun değildir. Ayrıca 'binler bölüğü' gibi kavramsal tanımlar, spor/oyun temalı bir senaryoya doğal ve matematiksel olarak tutarlı bir şekilde uyarlanamaz."
+  },
+  "80018": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80019": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80020": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80021": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80022": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80084": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80085": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80086": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80087": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80088": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80179": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "80183": {
+    "durum": "ret",
+    "neden": "Bağımsız denetim reddi: temali_metin, 'uzunluk' birimini 'metrekare' (alan birimi) olarak sormaktadır. Bu fiziksel birim uyumsuzluğu (uzunluk != alan) nedeniyle soru anlamsızdır. Ayrıca 'dekar' birimi alan birimidir, uzunluk ölçüsü olarak kullanılamaz. cozum_python ifadesi alan hesabı yaparken, temalı metin uzunluk sorusu sorduğu için mantık hatası oluşmaktadır."
+  },
+  "80184": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80185": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80186": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80187": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80245": {
+    "durum": "ret",
+    "neden": "Sayı bilimsel gösterime çevriliyor; seçenekler 10'un kuvvetleri ve katsayı ondalıkları içerdiğinden şablonlanamaz."
+  },
+  "80246": {
+    "durum": "ret",
+    "neden": "Basit ondalıklı sayı toplama/çıkarma işlemi; parametreleştirilebilir anlamlı bir yapı ve çeldirici üretme kuralı bulunmuyor."
+  },
+  "80247": {
+    "durum": "ret",
+    "neden": "Şıklar bozuk/garip ifadeler içeriyor (ör. '2 + 12x - 36 -x/2'), özgün sorunun doğru cevabı (6-x)(x-6) = -(x-6)^2 = -x^2+12x-36 ifadesiyle seçeneklerle tutarlı biçimde eşleşmiyor; şablonlanabilir temiz bir yapı oluşturulamıyor."
+  },
+  "80248": {
+    "durum": "ret",
+    "neden": "Soru tam olarak okunamıyor: seçeneklerdeki doğruların denklemleri ve grafik içeriği eksik/bozuk olduğu için şablonlanamaz."
+  },
+  "80250": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80251": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80252": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 36/100"
+  },
+  "80278": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80281": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80282": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80283": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80286": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80343": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80344": {
+    "durum": "ret",
+    "neden": "Bağımsız denetim reddi: Çözüm ifadesi 'N - N*a//b' ve şablon metni 'geri kalanını' ifadesini kullanırken, temali metin 'kullanmıştır' ifadesini kullanmaktadır. Bu durum, 'kullanılan' ile 'geri kalan' arasındaki mantıksal ilişkiyi belirsiz kılar (kullanılan top geri kalan mıdır, yoksa kullanılan topun dışında kalan mı?). Ayrıca, 'pas çalışması topu' ifadesi fiziksel bir nesne sayımı için uygun olsa da, 'kullanmıştır' fiili 'almıştır' fiilinden farklı bir eylem çağrıştırır ve 'geri kalanını' ifadesiyle çelişebilir (kullanılan top geri kalan değildir, kullanılan topun kendisidir). Temali metindeki 'geri kalanını ise Aslı kullanmıştır' ifadesi, Aslı'nın Efe'nin kullandıklarının dışındaki topları kullandığını ima eder, ancak 'kullanmıştır' fiili 'almıştır' ile aynı matematiksel işlemi (bölme ve çıkarma) garanti etmez; örneğin aynı topu iki kişi de kullanabilir. Bu belirsizlik nedeniyle REDDET."
+  },
+  "80345": {
+    "durum": "ret",
+    "neden": "Bağımsız denetim reddi: Çözüm ifadesi 'a * y // b' (tam bölme) kullanmaktadır. Ancak 'siklar_kurali' içindeki 'a * y % b' çeldiricisi, orijinal parametrelerde (a=3, b=7, y=28) 84 % 7 = 0 sonucunu vermektedir. Soru talimatında 'sayma sorularında anlamsız ya da sıfır çeldiriciler üretiyorsa mutlaka REDDET' kuralı bulunmaktadır. Ayrıca, genel parametre aralıklarında (örneğin a=1, b=2, y=10) 'a * y % b' ifadesi yine 0 verebilir ve bu durum çeldiriciyi anlamsız kılar. Çeldiricilerin anlamlı ve sıfır olmaması kuralı ihlal edilmiştir."
+  },
+  "80348": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "80349": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80350": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80351": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80352": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80441": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "80443": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80446": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80447": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80448": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80449": {
+    "durum": "ret",
+    "neden": "Birim dönüşümü sorusu; çözüm Python ifadesine şablonlanamıyor (birim çarpanları sabit metin içinde)."
+  },
+  "80451": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel/fiziksel bir işlem içermeyen, yalnızca istatistik soru türü tanımına dayalı bir bilgi sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "80508": {
+    "durum": "ret",
+    "neden": "Ondalık gösterim çözümlemesinde üsler a ve b, 402,076 sayısının basamak konumlarından türetilir; a=0 ve b=-2 bulunur. Ancak a ve b bağımsız parametre olarak rastgele seçilemez, çünkü a+b değeri doğrudan sayının basamak yapısına bağlıdır ve şıklar arasındaki çeldiriciler (örneğin a, b veya a-b) anlamlı biçimde ayrık değerler üretmez. Soru tek bir sabit sayıya indirgenebilir olduğundan şablonlanamaz."
+  },
+  "80509": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80514": {
+    "durum": "ret",
+    "neden": "Üçgen oluşturma koşulu (a+b>c) kök, trigonometri veya sembolik seçenek gerektirmiyor ancak doğru cevabın 'oluşturulamaz' olması için parametrelerin çoğunun üçgen koşulunu sağlaması ve yalnızca birinin sağlamaması gerekir; bu koşullu doğru şık yapısı ile şıklar kuralı ve cevap biçimi güvenilir biçimde şablonlanamaz."
+  },
+  "80515": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80516": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80517": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80541": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 80/100"
+  },
+  "80542": {
+    "durum": "ret",
+    "neden": "Bu soru, sabit değerli kesir karşılaştırmaları içerdiğinden parametreli şablona dönüştürülemez; tüm seçenekler sabit sayılardır ve değiştirilebilir parametre yoktur."
+  },
+  "80546": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80547": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80550": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80612": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 0/100"
+  },
+  "80613": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80614": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80615": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80708": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80709": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "80712": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80713": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80714": {
+    "durum": "ret",
+    "neden": "Soru, sabit bir birim dönüşümü (72100 mm³ -> cm³) içermektedir ve parametrik bir yapıya (değişken değerler) sahip değildir. Şablonlama için en az bir değişken parametre gereklidir."
+  },
+  "80771": {
+    "durum": "ret",
+    "neden": "Soru, (x+2) ve (y-3) sayılarının aralarında asal olması koşuluna bağlı olarak x ve y değerlerinin belirlenmesini gerektiriyor; bu koşul, izin verilen ifade sözdizimi ile şablonlanamıyor."
+  },
+  "80772": {
+    "durum": "ret",
+    "neden": "Kök, trigonometri veya sembolik seçenek gerektiriyor; üs ifadeleri (10², 10⁻², 10⁻⁶) şablonlanabilir sayısal değerler değil."
+  },
+  "80773": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80774": {
+    "durum": "ret",
+    "neden": "Soru metni bozuk/eksik; a-b=5 ve a·b=4 verildiğinde istenen kesirli ifadenin tam yapısı okunamıyor, bu yüzden güvenilir şablon ve çözüm üretilemiyor."
+  },
+  "80778": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80779": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80780": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80803": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80804": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80805": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80807": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80810": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "80812": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80863": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "80868": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80869": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 6/100"
+  },
+  "80870": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80871": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80872": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80953": {
+    "durum": "ret",
+    "neden": "Soru, sabit sayısal ifadelerin doğruluğunu kontrol eden bir çoktan seçmeli sorudur ve parametrik bir şablon oluşturulmasına uygun değildir; ayrıca doğru cevap (2^4=16) seçenekte yanlış verilmiş (2^4=4) gibi görünmektedir veya soru mantığı bozuktur."
+  },
+  "80958": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80959": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "80960": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "80962": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81016": {
+    "durum": "ret",
+    "neden": "Cebirsel ifadelerin çarpımı ve dağılma özelliği sonucunda x² terimi içerdiğinden, verilen şıklar kök veya sembolik karşılaştırma gerektirir; izin verilen ifade sözdizimi ile şıklar tam olarak temsil edilemez."
+  },
+  "81017": {
+    "durum": "ret",
+    "neden": "Soru, kök veya trigonometri içermese de, seçeneklerdeki 'x + y = -1/0' ve 'y + 1 =' gibi geçersiz veya eksik matematiksel ifadeler nedeniyle şablonlanamaz. Ayrıca, 'orijinden geçen doğru' kavramı sabit bir geometrik özellik olup, parametreleştirilerek farklı sayısal değerlerle üretilen bir 'hesaplama' sorusuna dönüştürülemez; bu durum 'temali_metin' için gerekli olan dinamik parametre ve hesaplama mantığına uymaz."
+  },
+  "81018": {
+    "durum": "ret",
+    "neden": "Soru metninde eksik veya bozuk bir ifade var ('2x + < < 7x - 19'), bu nedenle matematiksel işlem ve parametreler belirlenemiyor."
+  },
+  "81020": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81022": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81043": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81044": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81045": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81047": {
+    "durum": "ret",
+    "neden": "Bu soru, alanı 15 m² olan dikdörtgenin doğal sayı kenar uzunlukları için çevre değerlerini (16, 18, 22, 32) içeren çoklu doğru şık yapısına sahiptir; şıklar arasında tek bir doğru cevabı garanti edecek güvenilir bir şablon kuralı oluşturulamaz."
+  },
+  "81051": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "81052": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81106": {
+    "durum": "ret",
+    "neden": "soru metni ve parametreler belirsiz/bozuk; ters orantı ifadesi ve verilen değerler net değil, şablonlanamıyor"
+  },
+  "81110": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81111": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81112": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81196": {
+    "durum": "ret",
+    "neden": "Ondalık sayılar ve para üstü hesabı içeren bu soru, tam sayı parametreleriyle şablonlanamaz; ayrıca seçenekler ondalık değerler içeriyor ve istenen cevap biçimi tam_sayi/kesir/kume/bool ile doğrudan eşleşmiyor."
+  },
+  "81256": {
+    "durum": "ret",
+    "neden": "Sorunun seçenekleri bozuk/eksik: A ve C seçeneklerindeki koordinatlar kesilmiş, ikinci bölgedeki nokta olan (-5, ...) tam okunamıyor; şablon güvenilir biçimde oluşturulamaz."
+  },
+  "81257": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81258": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81259": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81260": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81261": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81283": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81284": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81285": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81287": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81291": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81292": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81343": {
+    "durum": "ret",
+    "neden": "Sorunun görsel/sembolik gösterimi (sayıların kesir çizgisi üzerinde konumu ve ▲/■ sembolleri) metin olarak net değil; parametreler ve işlem yapısı belirsiz olduğundan şablonlanamıyor."
+  },
+  "81351": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81438": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81440": {
+    "durum": "ret",
+    "neden": "Basit birim dönüşüm sorusu; parametreli şablona dönüştürmek için yeterli matematiksel yapı yok (tek sabit değer 0,35 litre ve 7 gün, çözüm 0,35*1000*7=2450 doğrudan çarpım)."
+  },
+  "81442": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81495": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81499": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81500": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81502": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81523": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81524": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81527": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81532": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81583": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81585": {
+    "durum": "ret",
+    "neden": "Rasyonel sayı sıralaması kesir karşılaştırması gerektirir; şablon parametreleri tam sayı aralıklarıyla ifade edilemez ve izinli ifade sözdizimiyle kesirli değerlerin sıralaması güvenli biçimde üretilemez."
+  },
+  "81592": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81674": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81678": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81680": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81681": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81682": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81737": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81739": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81740": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81741": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81763": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81764": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81765": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81766": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81769": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81771": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81772": {
+    "durum": "ret",
+    "neden": "Bu soru bir daire grafiği yorumlama sorusudur; yüzdeler yalnızca oranları verdiğinden mutlak sayılar (tercih edilen kitap sayısı) hesaplanamaz. Bu yapı, parametreli şablon ve sayısal çözüm ifadesiyle temsil edilemez; ayrıca şık içerikleri metinsel olup sayısal çeldirici kurallarıyla uyumlu değildir."
+  },
+  "81832": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81920": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81922": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81978": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81979": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "81981": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "82004": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "82005": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "82007": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "82009": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "82012": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "82070": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "82072": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "82154": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "82155": {
+    "durum": "ret",
+    "neden": "Basamak değeri 7/10 olan rakamı bulmak için ondalık gösterimlerdeki rakamların konumunu (ondalık basamak, virgülden sonraki ilk basamak) incelemek gerekir; bu, izin verilen saf Python ifade sözdizimiyle (indeksleme ve string/dizi erişimi yasak) şablonlanabilir bir parametrik yapıya dönüştürülemediği için atlandı."
+  },
+  "82214": {
+    "durum": "ret",
+    "neden": "Sayı 149000000 sabit olduğundan parametreleştirilebilir alan yok; ayrıca bilimsel gösterimde a=1.49, b=8 için doğru şık 'a < b' koşulu yalnızca bu tek sayıya özgü olup genel şablon oluşturulamaz."
+  },
+  "82215": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "82218": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "82219": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "82222": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  }
+}

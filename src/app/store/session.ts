@@ -22,6 +22,8 @@ export function createSessionActions(_state: MutableAppState) {
       _state.activeBoardQuestionId = null;
       _state.isLibraryMode = false;
       _state.roomQuestionStats = {};
+      _state.questionSourceMode = 'original';
+      _state.variantData = [];
     },
     setProgramMode(mode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK'): void { _state.programMode = mode; },
     setOrganization(organization: OrganizationMembership | null): void {

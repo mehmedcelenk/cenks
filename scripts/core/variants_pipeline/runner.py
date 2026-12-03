@@ -88,10 +88,10 @@ def run(client, subject, limit, pilot=False, dry_run=False, output=OUTPUT):
                 raise ValueError('Şekilli soru desteklenmiyor')
             source = {key: question.get(key) for key in ('id', 'soru', 'secenekler', 'dogru_cevap')}
             try:
-                template = generate(client, source)
+                template, used_model = generate(client, source)
                 if 'atla' not in template:
                     validate(template, question)
-                    approved, reason = review(client, source, template)
+                    approved, reason = review(client, source, template, used_model)
             except Exception as error:
                 print(f'{subject}/{qid}: İşlem hatası, sonra tekrar denenecek: {error}')
                 continue
@@ -106,6 +106,7 @@ def run(client, subject, limit, pilot=False, dry_run=False, output=OUTPUT):
             save(result_path, rows)
             state[qid] = {'durum': 'kabul', 'adet': len(variants)}
             accepted += 1
+            print(f'{subject}/{qid}: kabul ({len(variants)} varyant)')
         except (ValueError, KeyError, TypeError, ZeroDivisionError, SyntaxError, OverflowError, TimeoutError) as error:
             state[qid] = {'durum': 'ret', 'neden': str(error)}
             print(f'{subject}/{qid}: {error}')

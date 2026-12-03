@@ -5,6 +5,52 @@ export type DockPosition = 'bottom' | 'left' | 'top' | 'right';
 export const DOCK_POSITIONS: readonly DockPosition[] = ['bottom', 'left', 'top', 'right'];
 let currentDockPosition: DockPosition = 'bottom';
 let dockCollapsed = false;
+let dockFree = false;
+let freeX = 0;
+let freeY = 0;
+
+export function isDockFree(): boolean { return dockFree; }
+export function getDockFreeCoords(): { x: number; y: number } { return { x: freeX, y: freeY }; }
+
+export function clampDockFreeCoords(x: number, y: number): { x: number; y: number } {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return { x, y };
+  const nav = document.querySelector<HTMLElement>('.bottom-navigation');
+  const rect = nav?.getBoundingClientRect();
+  const w = rect?.width || 56;
+  const h = rect?.height || 56;
+  const pad = 8;
+  const maxX = Math.max(pad, window.innerWidth - w - pad);
+  const maxY = Math.max(pad, window.innerHeight - h - pad);
+  return {
+    x: Math.min(maxX, Math.max(pad, x)),
+    y: Math.min(maxY, Math.max(pad, y)),
+  };
+}
+
+export function setDockFreePosition(x: number, y: number): { x: number; y: number } {
+  dockFree = true;
+  const clamped = clampDockFreeCoords(x, y);
+  freeX = clamped.x;
+  freeY = clamped.y;
+  if (typeof document !== 'undefined') {
+    document.body.dataset.dockFree = 'true';
+    document.documentElement.dataset.dockFree = 'true';
+    document.documentElement.style.setProperty('--dock-free-x', `${Math.round(freeX)}px`);
+    document.documentElement.style.setProperty('--dock-free-y', `${Math.round(freeY)}px`);
+  }
+  return clamped;
+}
+
+export function clearDockFreePosition(): void {
+  if (!dockFree) return;
+  dockFree = false;
+  if (typeof document !== 'undefined') {
+    delete document.body.dataset.dockFree;
+    delete document.documentElement.dataset.dockFree;
+    document.documentElement.style.removeProperty('--dock-free-x');
+    document.documentElement.style.removeProperty('--dock-free-y');
+  }
+}
 
 export function isDockCollapsed(): boolean { return dockCollapsed; }
 export function setDockCollapsed(collapsed: boolean): boolean {
@@ -22,6 +68,9 @@ export function setDockCollapsed(collapsed: boolean): boolean {
     if (collapsed) {
       if (document.getElementById('consoleMenuPopup')?.classList.contains('open')) document.getElementById('btnMasterConsole')?.click();
       if (document.getElementById('unifiedDropdownMenu')?.classList.contains('is-open')) document.getElementById('btnUnifiedTrigger')?.click();
+    }
+    if (dockFree) {
+      requestAnimationFrame(() => { if (dockFree) setDockFreePosition(freeX, freeY); });
     }
     document.dispatchEvent(new Event('booklet:layoutchange'));
   }
@@ -42,6 +91,7 @@ const labels: Record<DockPosition, [string, string]> = {
   top: ['Üst', 'Sağa al'], right: ['Sağ', 'Alta al'],
 };
 export function setDockPosition(position: DockPosition | string, persist = true): DockPosition {
+  clearDockFreePosition();
   const next = normalizeDockPosition(position);
   currentDockPosition = next;
   if (persist) {

@@ -1,12 +1,11 @@
 import { consumeRecoveryTokenFromLocation } from './auth-recovery.ts';
 import { canStudyLocally, enterGuestMode, isStudyGeneration } from './study-session.ts';
 import { registerActions } from '../../app/actions.ts';
-import { openDisplayNameEditor, closeDisplayNameEditor, saveDisplayName } from './display-name.ts';
+import { openDisplayNameEditor, closeDisplayNameEditor, saveDisplayName, promptMissingFullNameIfNeeded } from './display-name.ts';
 import { notifyStateChange, onStateChange, state, store } from '../../app/state.ts';
 import type { OpenRoom } from '../../data/classroom.ts';
 import { writeString } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
-import { roomService } from '../classroom/room-service.ts';
 import {
   hideAuthModal, showAuthModal, toggleAuthMode, setAuthMode, submitAuth, handleSignOut,
   isAuthenticated, getActiveSession, syncCloudProgress, refreshInstitutionStats,
@@ -31,15 +30,24 @@ interface WelcomeSession {
   readonly programMode?: ProgramMode;
 }
 
+export interface WelcomeRoomSnapshot {
+  readonly roomId: string | null;
+  readonly roomName: string;
+  readonly participantCount: number;
+}
+
 export interface WelcomeDependencies {
   readonly closeSubjectDrawer: () => void;
   readonly getSavedSession: () => WelcomeSession | null;
   readonly createRoom?: (roomName: string, userName?: string) => Promise<void>;
   readonly joinRoom: (target: { roomId?: string; name?: string }, userName?: string) => Promise<void>;
   readonly listOpenRooms?: () => Promise<OpenRoom[]>;
+  readonly leaveRoom?: () => Promise<void>;
+  readonly getRoomState?: () => WelcomeRoomSnapshot;
+  readonly subscribeRoom?: (listener: (room: WelcomeRoomSnapshot) => void) => () => void;
   readonly loadSubject: (subject: string, preferredCourses?: readonly string[]) => Promise<boolean>;
   readonly openSubjectDrawer: () => void;
-  readonly setUnifiedMode: (mode: 'all' | 'rematch') => void;
+  readonly setUnifiedMode: (mode: 'all' | 'rematch' | 'institution') => void;
 }
 
 let dependencies: WelcomeDependencies;
@@ -76,7 +84,7 @@ function signOut(_element: HTMLElement, event: Event): Promise<void> {
   event.stopPropagation();
   closeProfileMenu();
   return runWelcomeTransition(async () => {
-    await roomService.leaveRoom();
+    await dependencies.leaveRoom?.();
     await handleSignOut();
     if (!isAuthenticated()) {
       reconcileRequiredSetup();
@@ -127,28 +135,28 @@ async function connectToRoom(runRpc: (userName: string) => Promise<void>): Promi
 function returnHome(): void {
   closeProfileScreen();
   notifyStateChange('welcome:home');
-  roomHomeScrollY = roomService.getState().roomId ? window.scrollY : null;
+  roomHomeScrollY = dependencies.getRoomState?.().roomId ? window.scrollY : null;
   dependencies.closeSubjectDrawer();
   showWelcomeError();
   showWelcomePortal();
 }
 
 function returnToRoom(): void {
-  if (!canStudyLocally() || !roomService.getState().roomId) return;
+  if (!canStudyLocally() || !dependencies.getRoomState?.().roomId) return;
   hideWelcomePortal();
   const scrollY = roomHomeScrollY;
   const generation = state.studyGeneration;
   roomHomeScrollY = null;
   if (scrollY !== null) requestAnimationFrame(() => {
-    if (isStudyGeneration(generation) && roomService.getState().roomId) window.scrollTo({ top: scrollY, behavior: 'auto' });
+    if (isStudyGeneration(generation) && dependencies.getRoomState?.().roomId) window.scrollTo({ top: scrollY, behavior: 'auto' });
   });
 }
 
 export interface WelcomeOptions { readonly autoShow?: boolean; }
 export { hideWelcomePortal, showWelcomePortal } from './welcome-view.ts';
 
-export async function resumeSavedSession(): Promise<void> {
-  if (requireResponsibleCourses(() => void resumeSavedSession())) return;
+export async function resumeSavedSession(initialMode: 'all' | 'rematch' | 'institution' = 'all'): Promise<void> {
+  if (requireResponsibleCourses(() => void resumeSavedSession(initialMode))) return;
   closeProfileScreen();
   if (!canStudyLocally()) { showWelcomePortal(); return; }
   const snapshot = dependencies.getSavedSession();
@@ -159,7 +167,7 @@ export async function resumeSavedSession(): Promise<void> {
   await runWelcomeTransition(async () => {
     if (!await dependencies.loadSubject(subject)) throw new Error('Saved subject could not be loaded.');
     if (!isStudyGeneration(generation)) return;
-    dependencies.setUnifiedMode('all');
+    dependencies.setUnifiedMode(initialMode);
     hideWelcomePortal();
     const scheduleFrame = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (fn: () => void) => setTimeout(fn, 0);
     scheduleFrame(() => {
@@ -174,7 +182,7 @@ export async function resumeSavedSession(): Promise<void> {
 }
 
 function bindWelcomeInputs(): void {
-  ['authEmailInput', 'authPasswordInput', 'authPasswordConfirmInput', 'authUsernameInput'].forEach(id => {
+  ['authEmailInput', 'authPasswordInput', 'authPasswordConfirmInput', 'authFullNameInput', 'authUsernameInput'].forEach(id => {
     document.getElementById(id)?.addEventListener('keydown', event => {
       if (event.key === 'Enter') void submitAuth();
     });
@@ -191,6 +199,7 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
   onStateChange('study:changed', () => {
     setWelcomeProgram(state.programMode);
     renderArenaReport();
+    promptMissingFullNameIfNeeded();
     if (!state.progressReady) showWelcomeError('İlerleme taşınamadı. Tarayıcı depolamasında yer açıp yeniden deneyin.');
   });
 
@@ -201,7 +210,7 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
       ? dependencies.createRoom(name, userName) : dependencies.joinRoom({ name }, userName)),
     onJoinRoom: (target) => connectToRoom((userName) => dependencies.joinRoom(target, userName)),
   });
-  roomService.subscribe(room => {
+  dependencies.subscribeRoom?.(room => {
     updateWelcomeActiveRoom(room.roomId, room.roomName, room.participantCount);
     if (!room.roomId) roomHomeScrollY = null;
   });
@@ -231,7 +240,7 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
     'welcome-set-auth-signin': () => setAuthMode('signin'),
     'welcome-set-auth-signup': () => setAuthMode('signup'),
     'welcome-enter-guest': () => enterGuestMode(),
-    'welcome-open-auth': () => { closeProfileMenu(); showAuthModal('signin'); },
+    'welcome-open-auth': () => { closeProfileMenu(); closeProfileScreen(); showAuthModal('signin'); },
     'welcome-edit-name': () => openDisplayNameEditor(),
     'welcome-save-name': () => saveDisplayName(),
     'welcome-cancel-name': () => closeDisplayNameEditor(),
@@ -241,6 +250,12 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
     'welcome-signout': signOut,
     'setup-signout': signOut,
     'welcome-home': () => returnHome(),
+    'set-filter-mode': el => {
+      closeOnlineRoomModal();
+      const raw = el.dataset.mode;
+      const targetMode = raw === 'institution' || raw === 'rematch' ? raw : 'all';
+      void resumeSavedSession(targetMode);
+    },
     'bottom-nav-questions': () => {
       closeOnlineRoomModal();
       if (!document.body.classList.contains('welcome-active') && !document.body.classList.contains('profile-active')) {
@@ -249,7 +264,7 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
       }
       document.getElementById('btnUnifiedTrigger')?.click();
       if (!requireResponsibleCourses(() => void resumeSavedSession())) {
-        if (roomService.getState().roomId && state.allData.length > 0) returnToRoom();
+        if (dependencies.getRoomState?.().roomId && state.allData.length > 0) returnToRoom();
         else void resumeSavedSession();
       }
     },
@@ -258,7 +273,7 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
   const generation = state.studyGeneration;
   if (consumeRecoveryTokenFromLocation()) {
     showAuthModal('reset', 'Yeni şifrenizi belirleyin.');
-  } else if (!isAuthenticated() || (!roomService.getState().roomId && options.autoShow !== false)) {
+  } else if (!isAuthenticated() || (!dependencies.getRoomState?.().roomId && options.autoShow !== false)) {
     showWelcomePortal();
     if (pendingOrgInvite && !isAuthenticated()) {
       showAuthModal('signin', 'Kuruma katılmak için hesabınla giriş yap veya kayıt ol.');

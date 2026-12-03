@@ -5,6 +5,7 @@ import { buildRoomJoinUrl, showRoomQrDialog } from './room-qr.ts';
 let miniEl: HTMLElement | null = null;
 let currentRoomId = '';
 let currentRoomName = '';
+let requestSeq = 0;
 
 function makeDraggable(el: HTMLElement, handle: HTMLElement): void {
   let startX = 0;
@@ -55,6 +56,7 @@ export async function toggleMiniRoomQr(roomId: string, roomName: string): Promis
     return;
   }
   closeMiniRoomQr();
+  const seq = ++requestSeq;
   currentRoomId = roomId;
   currentRoomName = roomName;
   const url = buildRoomJoinUrl(roomId, window.location.origin);
@@ -64,6 +66,7 @@ export async function toggleMiniRoomQr(roomId: string, roomName: string): Promis
   } catch {
     return;
   }
+  if (seq !== requestSeq) return;
 
   const wrap = document.createElement('aside');
   wrap.className = 'mini-room-qr';
@@ -89,6 +92,7 @@ export async function toggleMiniRoomQr(roomId: string, roomName: string): Promis
 }
 
 export function closeMiniRoomQr(): void {
+  requestSeq += 1;
   miniEl?.remove();
   miniEl = null;
   currentRoomId = '';

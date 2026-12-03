@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "description": "Resmî MEB/ODSGM LGS kaynak kayıtları. Kaynaklar kataloglanır; PDF soruları yeniden yayımlanmadan önce kullanım izni ayrıca doğrulanmalıdır.",
+  "subjects": [
+    "TURKCE",
+    "MAT",
+    "FEN",
+    "INKILAP",
+    "DIN",
+    "INGILIZCE"
+  ],
+  "sources": [
+    {
+      "id": "meb-lgs-study-books-2026",
+      "title": "LGS Çalışma Kitapları Seti (2815 soru)",
+      "publisher": "MEB ÖDSGM",
+      "landing_url": "https://odsgm.meb.gov.tr/www/liselere-giris-sinavi-kapsaminda-yapilacak-merkezi-sinav039a-hazirlanan-ogrencilere-yonelik-dort-calisma-kitabi-seti-yayimlandi/icerik/1585/",
+      "published": "2026-04-12",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "study_book_collection",
+      "permission": "verify_before_republication",
+      "notes": "MEB duyurusuna göre çıkmış sınav soruları ve örnek sorular dahil 2815 soru."
+    },
+    {
+      "id": "meb-lgs-2027-sample-1",
+      "title": "2027 LGS birinci örnek soru kitapçıkları",
+      "publisher": "MEB ÖDSGM / MEBİ",
+      "landing_url": "https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinava-yonelik-ornek-sorular-yayimlandi/icerik/1782/tr",
+      "published": "2026-11-26",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "sample_questions",
+      "permission": "verify_before_republication",
+      "notes": "MEB duyurusu PDF indirilebilir olduğunu ve 45 sorudan oluştuğunu belirtiyor."
+    },
+    {
+      "id": "meb-lgs-2025-exam",
+      "title": "2025 LGS merkezî sınav kitapçıkları ve cevap anahtarları",
+      "publisher": "MEB ÖDSGM",
+      "landing_url": "https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinav-tamamlandi-soru-kitapciklari-yayimlandi/icerik/1446/tr",
+      "published": "2025-06-15",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "official_exam",
+      "permission": "verify_before_republication",
+      "notes": "A/B/C/D sözel ve sayısal kitapçık bağlantıları duyuruda listeleniyor."
+    },
+    {
+      "id": "meb-lgs-sample-2023-11",
+      "title": "2023-2024 LGS örnek soru kitapçıkları",
+      "publisher": "MEB ÖDSGM / MEBİ",
+      "landing_url": "https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinava-yonelik-ornek-sorular-yayimlandi/icerik/1118/tr",
+      "published": "2023-11-15",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "sample_questions",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-sample-2024-02",
+      "title": "2023-2024 yeni LGS örnek soru kitapçıkları",
+      "publisher": "MEB ÖDSGM / MEBİ",
+      "landing_url": "https://odsgm.meb.gov.tr/www/liselere-gecis-sistemi-lgs-kapsamindaki-merkezi-sinava-yonelik-ornek-sorular-yayimlandi/icerik/1171/tr",
+      "published": "2024-02-15",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "sample_questions",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-sample-2024-11",
+      "title": "2024-2025 LGS örnek soru kitapçıkları",
+      "publisher": "MEB ÖDSGM / MEBİ",
+      "landing_url": "https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinava-yonelik-ornek-sorular-yayimlandi/icerik/1321",
+      "published": "2024-11-18",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "sample_questions",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-sample-2025-26",
+      "title": "2025-2026 LGS örnek soru kitapçıkları",
+      "publisher": "MEB ÖDSGM / MEBİ",
+      "landing_url": "https://odsgm.meb.gov.tr/www/lgs039ye-yonelik-birinci-ornek-soru-kitapciklari-mebi039de-yayimlandi/icerik/1512",
+      "published": "2025-11-30",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "sample_questions",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-exam-2026",
+      "title": "2026 LGS merkezî sınav kitapçıkları ve cevap anahtarları",
+      "publisher": "MEB ÖDSGM / MEBİ",
+      "landing_url": "https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinavin-soru-kitapciklari-ve-cevap-anahtarlari-yayimlandi/icerik/1678/tr",
+      "published": "2026-06-13",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "official_exam",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-sample-2027-11",
+      "title": "2027 LGS birinci örnek soru kitapçıkları",
+      "publisher": "MEB ÖDSGM / MEBİ",
+      "landing_url": "https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinava-yonelik-ornek-sorular-yayimlandi/icerik/1782/tr",
+      "published": "2026-11-26",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "sample_questions",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-example-archive-2018-2025",
+      "title": "2018–2025 LGS örnek soru arşivi",
+      "publisher": "MEB ÖDSGM",
+      "landing_url": "https://odsgm.meb.gov.tr/www/ornek-sorular/icerik/1011",
+      "published": "2018-10 to 2025-05",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "sample_question_archive",
+      "follow_example_links": true,
+      "permission": "verify_before_republication",
+      "notes": "Resmî arşiv sayfasındaki aylık/yıllık duyuru bağlantıları da taranır."
+    },
+    {
+      "id": "meb-lgs-2018-exam",
+      "title": "2018 LGS merkezî sınav soru ve cevap anahtarları",
+      "publisher": "MEB İlçe MEM",
+      "landing_url": "https://araban.meb.gov.tr/www/02-haziran-2018-tarihinde-yapilan-sinavla-ogrenci-alacak-ortaogretim-kurumlarina-iliskin-merkezi-sinava-ait-soru-ve-cevap-anahtarlari/icerik/266",
+      "published": "2018-06-02",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "official_exam",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-2019-exam",
+      "title": "2019 LGS merkezî sınav soru kitapçıkları ve cevap anahtarları",
+      "publisher": "MEB İl MEM",
+      "landing_url": "https://rize.meb.gov.tr/www/1-haziran-2019-lgs-sinavi-soru-kitapciklari-ve-cevap-anahtarlari/icerik/2309",
+      "published": "2019-06-01",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "official_exam",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-2020-exam",
+      "title": "2020 LGS soru kitapçıkları ve cevap anahtarları",
+      "publisher": "MEB İlçe MEM",
+      "landing_url": "https://carsamba.meb.gov.tr/www/2020-lgs-soru-kitapciklari-ve-cevap-anahtarlari-yayinlandi/icerik/1304",
+      "published": "2020-06-20",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "official_exam",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-2021-exam",
+      "title": "2021 LGS soru kitapçıkları ve cevap anahtarları",
+      "publisher": "MEB İlçe MEM",
+      "landing_url": "https://buyukorhan.meb.gov.tr/www/2021-yili-lgs-sinavi039na-iliskin-soru-kitapciklari-ve-cevap-anahtarlari-yayinlandi/icerik/944",
+      "published": "2021-06-06",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "official_exam",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-2022-exam",
+      "title": "2022 LGS soru kitapçıkları ve cevap anahtarları",
+      "publisher": "MEB",
+      "landing_url": "https://www.meb.gov.tr/05062022-tarihinde-uygulanan-sinavla-ogrenci-alacak-ortaogretim-kurumlarina-iliskin-merkezi-sinavin-soru-kitapciklari-sayisal-ve-sozel-ve-cevap-anahtarlari/haber/26520/tr",
+      "published": "2022-06-05",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "official_exam",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-2023-exam",
+      "title": "2023 LGS soru kitapçıkları ve cevap anahtarları",
+      "publisher": "MEB ÖDSGM",
+      "landing_url": "https://odsgm.meb.gov.tr/www/04062023-tarihinde-uygulanan-sinavla-ogrenci-alacak-ortaogretim-kurumlarina-iliskin-merkezi-sinavin-soru-kitapciklari-sayisal-ve-sozel-ve-cevap-anahtarlari/icerik/983",
+      "published": "2023-06-04",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "official_exam",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-2024-exam",
+      "title": "2024 LGS soru kitapçıkları ve cevap anahtarları",
+      "publisher": "MEB ÖDSGM",
+      "landing_url": "https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinav-tamamlandi-soru-kitapciklari-yayimlandi/icerik/1236",
+      "published": "2024-06-02",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "official_exam",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-2026-03-samples",
+      "title": "2026 Mart LGS örnek soruları ve çözüm videoları",
+      "publisher": "MEB ÖDSGM / MEBİ",
+      "landing_url": "https://odsgm.meb.gov.tr/www/mebi039de-lgs-ogrencileri-icin-mart-ayi-ornek-sorulari-yayimlandi/icerik/1550/tr",
+      "published": "2026-03-06",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "sample_questions",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-2026-04-samples",
+      "title": "2026 Nisan LGS örnek soruları ve çözüm videoları",
+      "publisher": "MEB / MEBİ",
+      "landing_url": "https://meb.gov.tr/mebide-lgs-ogrencileri-icin-nisan-ayi-ornek-sorulari-yayimlandi/haber/40594/tr",
+      "published": "2026-04-29",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "sample_questions",
+      "permission": "verify_before_republication"
+    },
+    {
+      "id": "meb-lgs-rizeodm-example-archive-2018-2026",
+      "title": "MEB Rize ÖDM 2018–2026 LGS örnek soru arşivi",
+      "publisher": "MEB Rize Ölçme Değerlendirme Merkezi",
+      "landing_url": "https://rizeodm.meb.gov.tr/www/2025-2026-egitim-ogretim-yili-ile-onceki-yillara-ait-lgs039ye-yonelik-yayimlanan-ornek-sorular/icerik/93/tr",
+      "published": "2018-10 to 2026-04",
+      "subjects": [
+        "TURKCE",
+        "MAT",
+        "FEN",
+        "INKILAP",
+        "DIN",
+        "INGILIZCE"
+      ],
+      "kind": "sample_question_archive",
+      "follow_example_links": true,
+      "permission": "verify_before_republication",
+      "notes": "MEBİ girişine yönlenen bazı yeni yıl paketleri ayrıca işaretlenir; doğrudan CDN PDF bağlantıları indirilir."
+    }
+  ]
+}

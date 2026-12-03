@@ -1,0 +1,106 @@
+[
+  {
+    "id": "sag_cf2fdf49ffdd03f2",
+    "relation_type": "confused",
+    "domain": "SAG",
+    "term_a": "Koma pozisyonu",
+    "term_b": "şok pozisyonu",
+    "pattern_a": "(?<!\\w)koma pozisyonu(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)şok pozisyonu(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Koma: Bilinç kapalı, nefes var, yan yatış. Şok: Tansiyon düşük, sırtüstü, ayaklar 30 cm yukarı.",
+    "concept_ids": [
+      "sag_5f7954a184eedf55",
+      "sag_f8facd555b42820c",
+      "sag_ilk_yardim_ve_heimlich",
+      "sag_koma_ve_sok"
+    ],
+    "source": "data/subjects/SAG.json#714,2233,5064,714,2233,3686",
+    "ipucu": "Nefes varsa yan yatır (Koma), tansiyon düşmüşse ayakları kaldır (Şok)."
+  },
+  {
+    "id": "sag_1ec87562799b1890",
+    "relation_type": "confused",
+    "domain": "SAG",
+    "term_a": "Koma pozisyonu",
+    "term_b": "Baş geri-çene yukarı pozisyonu",
+    "pattern_a": "(?<!\\w)koma pozisyonu(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)baş geri\\-çene yukarı pozisyonu(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Koma: Soluk yolu açık tutmak için yan yatış. Baş geri-çene yukarı: Hava yolu açmak için baş pozisyonu.",
+    "concept_ids": [
+      "sag_d45b71a58d11fc12",
+      "sag_f8facd555b42820c",
+      "sag_ilk_yardim_ve_heimlich"
+    ],
+    "source": "data/subjects/SAG.json#714,2233,5064,715,7823",
+    "ipucu": "Solunum durduysa önce hava yolu aç (Baş geri-çene yukarı), sonra yan yatır (Koma)."
+  },
+  {
+    "id": "sag_fc9f1944c4c63b3c",
+    "relation_type": "confused",
+    "domain": "SAG",
+    "term_a": "Kesik yol çizgisi",
+    "term_b": "Devamlı yol çizgisi",
+    "pattern_a": "(?<!\\w)kesik yol çizgisi(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)devamlı yol çizgisi(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kesik: Şerit değiştirme ve geçme serbest. Devamlı: Şerit değiştirme ve geçme yasak.",
+    "concept_ids": [
+      "sag_6d80f45ba3542f4a",
+      "sag_7acd26b930c7e00e",
+      "sag_deeb82e1b5a60010"
+    ],
+    "source": "data/subjects/SAG.json#8679,4564,8679",
+    "ipucu": "Kesik 'geçebilirsin', devamlı 'geçme' der."
+  },
+  {
+    "id": "sag_73156f3c46e60b65",
+    "relation_type": "confused",
+    "domain": "SAG",
+    "term_a": "Kasisli yol",
+    "term_b": "Kaygan yol",
+    "pattern_a": "(?<!\\w)kasisli yol(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)kaygan yol(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kasisli: Yolda tümsek var, hız azalt. Kaygan: Yol yüzeyi kaygan, ani fren yapma.",
+    "concept_ids": [
+      "sag_43bee16f720924a0",
+      "sag_c708330deba2a76b",
+      "sag_e29f81e432237242"
+    ],
+    "source": "data/subjects/SAG.json#8680,7320,8680",
+    "ipucu": "Tümsek için kasis, buz/yağmur için kaygan levhası."
+  },
+  {
+    "id": "sag_fe7f41e4b2d58356",
+    "relation_type": "confused",
+    "domain": "SAG",
+    "term_a": "Kalp masajı",
+    "term_b": "Yapay solunum",
+    "pattern_a": "(?<!\\w)kalp masajı(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)yapay solunum(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kalp masajı: Dolaşımı sağlamak için göğse bası. Yapay solunum: Akciğerlere hava vermek için üfleme.",
+    "concept_ids": [
+      "sag_aa07cd2c60cfab54",
+      "sag_af7f1d8882b729b1",
+      "sag_ilk_yardim_ve_heimlich",
+      "sag_temel_yasam_destegi"
+    ],
+    "source": "data/subjects/SAG.json#714,2233,5064,714,9184,10555",
+    "ipucu": "Kalp durduysa bası (masaj), solunum durduysa üfleme (yapay solunum)."
+  },
+  {
+    "id": "sag_2277b4c4010a212c",
+    "relation_type": "confused",
+    "domain": "SAG",
+    "term_a": "İlk geçiş hakkı",
+    "term_b": "Geçiş üstünlüğü",
+    "pattern_a": "(?<!\\w)ilk geçiş hakkı(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)geçiş üstünlüğü(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "İlk geçiş hakkı kavşak/dar yol sırasıdır; geçiş üstünlüğü ambulans/itfaiye gibi araçların önceliğidir.",
+    "concept_ids": [
+      "sag_708f0e494641ec8f",
+      "sag_7f94d3b40fd085b4",
+      "sag_trafik_gecis_ve_kurallar"
+    ],
+    "source": "data/subjects/SAG.json#8684,155,158,159",
+    "ipucu": "CİPS şifresi geçiş üstünlüğü için geçerlidir."
+  }
+]

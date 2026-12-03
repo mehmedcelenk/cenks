@@ -1,0 +1,102 @@
+[
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Biyolojiye Giriş ve Canlıların Ortak Özellikleri"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Hücre"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Canlılar Dünyası"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Ekosistem Ekolojisi"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Günlük Hayatta Biyoloji"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Hücre Bölünmeleri ve Üreme"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Kalıtım"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Evrim"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "İnsan Fizyolojisi"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Biyolojik Çeşitlilik"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Günlük Hayatta Biyoloji"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "TYT",
+    "konu": "Canlıların Ortak Özellikleri"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "TYT",
+    "konu": "Canlılar Dünyası"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "TYT",
+    "konu": "Ekosistem Ekolojisi"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "AYT",
+    "konu": "Hücre"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "AYT",
+    "konu": "Hücre Bölünmeleri ve Üreme"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "AYT",
+    "konu": "Kalıtım"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "AYT",
+    "konu": "Evrim"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "AYT",
+    "konu": "İnsan Fizyolojisi"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "AYT",
+    "konu": "Biyolojik Çeşitlilik"
+  }
+]

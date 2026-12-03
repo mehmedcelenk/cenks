@@ -7,6 +7,7 @@ import type { AuthSession } from '../../data/supabase-auth.ts';
 import { isResponsibleCoursesMap } from '../../data/progress-validation.ts';
 import { loadSavedChoices } from '../answers/storage.ts';
 import { loadSessionSnapshot } from '../booklet/resume.ts';
+import { readCachedOrganization, syncInstitutionalStaffBodyClass } from './organization-cache.ts';
 
 function isAuthSession(value: unknown): value is AuthSession {
   if (!value || typeof value !== 'object') return false;
@@ -29,6 +30,9 @@ function hydrateProgress(): void {
   store.setResponsibleCourses(readJson(StorageKeys.RESPONSIBLE_COURSES, isResponsibleCoursesMap, {}), false);
   store.setMascotId(normalizeMascotId(readString(StorageKeys.MASCOT_ID)), false);
   store.setProgramMode(loadSessionSnapshot()?.programMode ?? 'AOIHL');
+  const cachedOrg = readCachedOrganization();
+  store.setOrganization(cachedOrg);
+  syncInstitutionalStaffBodyClass(cachedOrg);
 }
 
 function activate(owner: ProgressOwner, force = false, ready = true): void {

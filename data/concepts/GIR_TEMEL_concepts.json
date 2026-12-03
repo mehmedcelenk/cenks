@@ -1,0 +1,182 @@
+[
+  {
+    "id": "gir_temel_5ff5a31da80b70ad",
+    "base_id": "gir_temel_5ff5a31da80b70ad",
+    "term": "girişimci",
+    "subject": "GIR_TEMEL",
+    "ders": "GIR_TEMEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fırsatları görüp risk alarak iş kuran ve yürüten kişidir. Kâr elde etmeyi ve değer üretmeyi amaçlar.\n💡 İpucu: \"Girişim\" kökü \"başlama\" demektir; işi başlatan kişi olarak düşün.",
+    "baglam_farki": null,
+    "pattern": "\\bgirişimci\\b",
+    "aliases": [
+      "girişimciler",
+      "girişimcinin"
+    ]
+  },
+  {
+    "id": "gir_temel_cddc282c60c62af8",
+    "base_id": "gir_temel_cddc282c60c62af8",
+    "term": "yenilikçi",
+    "subject": "GIR_TEMEL",
+    "ders": "GIR_TEMEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Var olanı tekrarlamak yerine yeni fikir ve çözümler üreten kişidir. Alışılmışın dışına çıkmayı sever.\n💡 İpucu: \"Yeni\" kelimesini hatırla; yeni olanı ortaya koyan kişi.",
+    "baglam_farki": null,
+    "pattern": "\\byenilikçi\\b",
+    "aliases": [
+      "yenilikçilik"
+    ]
+  },
+  {
+    "id": "gir_temel_be3c034673e874da",
+    "base_id": "gir_temel_be3c034673e874da",
+    "term": "kuluçka",
+    "subject": "GIR_TEMEL",
+    "ders": "GIR_TEMEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yaratıcılıkta fikrin zihinde olgunlaşmaya bırakıldığı dönemdir. Fikir açıkça işlenmeden bilinçaltında gelişir.\n💡 İpucu: Civcivin yumurtada olgunlaşması gibi, fikir de zihinde sessizce büyür.",
+    "baglam_farki": null,
+    "pattern": "\\bkuluçka\\b",
+    "aliases": []
+  },
+  {
+    "id": "gir_temel_be412153b2240bb7",
+    "base_id": "gir_temel_be412153b2240bb7",
+    "term": "belirsizlik",
+    "subject": "GIR_TEMEL",
+    "ders": "GIR_TEMEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gelecekte ne olacağının önceden bilinememesi durumudur. Girişimcilikte riskle birlikte artar.\n💡 İpucu: \"Belirsiz\" = belli olmayan; sonucu kestirememe hâli.",
+    "baglam_farki": null,
+    "pattern": "\\bbelirsizlik\\b",
+    "aliases": [
+      "belirsizlik durumu"
+    ]
+  },
+  {
+    "id": "gir_temel_2c6ef0f0d0e4cc6e",
+    "base_id": "gir_temel_2c6ef0f0d0e4cc6e",
+    "term": "risk",
+    "subject": "GIR_TEMEL",
+    "ders": "GIR_TEMEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir işe girişirken kayıp ya da zarar görme olasılığıdır. Girişimci bu olasılığı göze alır.\n💡 İpucu: \"Risk almak\" deyimini düşün; sonucu kesin olmayan bir adım atmak.",
+    "baglam_farki": null,
+    "pattern": "\\brisk\\b",
+    "aliases": [
+      "risk düzeyi"
+    ]
+  },
+  {
+    "id": "gir_temel_096975234163005d",
+    "base_id": "gir_temel_096975234163005d",
+    "term": "hiyerarşik yapı",
+    "subject": "GIR_TEMEL",
+    "ders": "GIR_TEMEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ast-üst ilişkisine dayanan, kademeli bir düzen demektir. Geleneksel yönetimde emir yukarıdan aşağıya iner.\n💡 İpucu: \"Hiyerarşi\" = basamak düzeni; en üstteki en alttakine komuta eder.",
+    "baglam_farki": null,
+    "pattern": "\\bhiyerarşik\\b",
+    "aliases": [
+      "hiyerarşi"
+    ]
+  },
+  {
+    "id": "gir_temel_6c7c52643cc82785",
+    "base_id": "gir_temel_6c7c52643cc82785",
+    "term": "Florence Nightingale",
+    "subject": "GIR_TEMEL",
+    "ders": "GIR_TEMEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Modern hemşireliğin kurucusu sayılan İngiliz hemşiredir. Hastane koşullarının iyileştirilmesi için çalışmıştır.\n💡 İpucu: \"Lambalı Hemşire\" olarak da bilinir; hemşirelik denince akla gelen ilk isim.",
+    "baglam_farki": null,
+    "pattern": "\\bFlorence\\s+Nightingale\\b",
+    "aliases": [
+      "Nightingale"
+    ]
+  },
+  {
+    "id": "gir_temel_a97121ec5d86ee65",
+    "base_id": "gir_temel_a97121ec5d86ee65",
+    "term": "Schumpeter",
+    "subject": "GIR_TEMEL",
+    "ders": "GIR_TEMEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Girişimciyi toplumda değişim yaratan kişi olarak tanımlayan iktisatçıdır. Yenilik ve yaratıcı yıkım kavramlarıyla tanınır.\n💡 İpucu: Girişimci = \"değişimin motoru\" diyen ekonomist.",
+    "baglam_farki": null,
+    "pattern": "\\bSchumpeter\\b",
+    "aliases": []
+  },
+  {
+    "id": "gir_temel_1a9d7032de512c1c",
+    "base_id": "gir_temel_1a9d7032de512c1c",
+    "term": "motivasyon",
+    "subject": "GIR_TEMEL",
+    "ders": "GIR_TEMEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişiyi bir amaca doğru harekete geçiren iç istek ve güdüdür. Kendi arzusuyla davranmayı sağlar.\n💡 İpucu: \"Motive\" = harekete geçiren güç; seni iten içsel dürtü.",
+    "baglam_farki": null,
+    "pattern": "\\bmotivasyon\\b",
+    "aliases": []
+  },
+  {
+    "id": "gir_temel_c79c50a6f782e7d6",
+    "base_id": "gir_temel_c79c50a6f782e7d6",
+    "term": "Sakıp Sabancı",
+    "subject": "GIR_TEMEL",
+    "ders": "GIR_TEMEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Türkiye'nin önde gelen iş insanlarından biridir. Sabancı Holding'in başkanlığını yapmış ve TÜSİAD başkanlığında bulunmuştur.\n💡 İpucu: \"Sabancı\" soyadını hatırla; Türkiye'nin büyük holdinglerinden birinin lideri.",
+    "baglam_farki": null,
+    "pattern": "\\bSakıp\\s+Sabancı\\b",
+    "aliases": [
+      "Sabancı"
+    ]
+  },
+  {
+    "id": "gir_temel_a6f1b0bca56c6dc3",
+    "base_id": "gir_temel_a6f1b0bca56c6dc3",
+    "term": "TÜSİAD",
+    "subject": "GIR_TEMEL",
+    "ders": "GIR_TEMEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Türk Sanayicileri ve İş İnsanları Derneği'nin kısaltmasıdır. Türkiye'nin önde gelen iş dünyası kuruluşudur.\n💡 İpucu: \"Türk Sanayici ve İş Adamları Derneği\"nin baş harfleri.",
+    "baglam_farki": null,
+    "pattern": "\\bTÜSİAD\\b",
+    "aliases": []
+  }
+]

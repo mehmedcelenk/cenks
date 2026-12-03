@@ -1,11 +1,48 @@
 """Strict template validation and deterministic question expansion."""
 import random
 import re
-import string
+from numbers import Real
 from .safe_math import calculate
 from .parameters import display, normalize_parameters, original_params, sample
 
 BANNED = re.compile(r'valorant|minecraft|league\s*of\s*legends|\blol\b|counter\s*strike|\bcs\b', re.I)
+POSITIVE_QUANTITY = re.compile(r'kaç\s+(?:adet|kişi|direk|tane|ohm|metre|saniye)\b|en\s+az\s+kaç\b|\bs\s*\(', re.I)
+
+
+def fix_tr_number_suffix(text):
+    """Harmonize common suffixes with the pronunciation of an integer."""
+    vowels = {0: 'ı', 1: 'i', 2: 'i', 3: 'ü', 4: 'ü', 5: 'i', 6: 'ı',
+              7: 'i', 8: 'i', 9: 'u', 10: 'u', 20: 'i', 30: 'u', 40: 'ı',
+              50: 'i', 60: 'ı', 70: 'i', 80: 'i', 90: 'ı', 100: 'ü'}
+
+    def replace(match):
+        digits, apostrophe, suffix = match.groups()
+        number = int(digits)
+        if number and number % 1000 == 0:
+            groups = 0
+            while number % 1000 == 0:
+                number //= 1000
+                groups += 1
+            vowel, voiceless = ({1: 'i', 2: 'u', 3: 'ı'}.get(groups, 'u')), False
+        else:
+            ending = number % 10 or number % 100 or (100 if number else 0)
+            vowel, voiceless = vowels[ending], ending in (3, 4, 5, 40, 60, 70)
+        consonant = 't' if voiceless else 'd'
+        tail = suffix[1:]
+        if tail.endswith('r') or tail in 'ıiuü':
+            tail = vowel + ('r' if tail.endswith('r') else '')
+        else:
+            tail = ('e' if vowel in 'iü' else 'a') + ('n' if tail.endswith('n') else '')
+        return digits + (apostrophe or "'") + consonant + tail
+
+    return re.sub(r"(?<![\w.])(\d+)(['’]?)([dt](?:[aıiuü]r|[ıiuü]|[ae]n?))\b", replace, text)
+
+
+def normalize_answer(text):
+    value = text.strip().strip('$').strip()
+    value = value.replace('\\{', '{').replace('\\}', '}')
+    value = re.sub(r'\\d?frac\{\s*([+-]?\d+)\s*\}\{\s*([+-]?\d+)\s*\}', r'\1/\2', value)
+    return re.sub(r'\s+', '', value)
 
 
 def normalize_labels(template):
@@ -40,21 +77,20 @@ def validate(template, question):
         text = template[key]
         if not isinstance(text, str) or not text.strip() or BANNED.search(text) or '<' in text or '>' in text:
             raise ValueError('Metin geçersiz')
-        parts = list(string.Formatter().parse(text))
-        if any(spec or conversion for _, _, spec, conversion in parts):
+        param_pat = '|'.join(re.escape(name) for name in ranges)
+        if re.search(rf'\{{(?:{param_pat})[!:]', text):
             raise ValueError('Biçimlendirme talimatı yasak')
-        fields = [field for _, field, _, _ in parts if field is not None]
-        if set(fields) != set(ranges) or any(field not in ranges for field in fields):
+        if any(f'{{{name}}}' not in text for name in ranges):
             raise ValueError('Yer tutucular eşleşmiyor')
     normalize_labels(template)
     rules = template['siklar_kurali']
-    constraints = template.get('kisitlar', [])
+    constraints = template.get('kisitlar') or []
     if not isinstance(rules, list) or not 3 <= len(rules) <= 10 or not isinstance(constraints, list) or len(constraints) > 10:
         raise ValueError('Kural listesi geçersiz')
     if not all(calculate(rule, original) is True for rule in constraints):
         raise ValueError('Orijinal parametreler kısıtları sağlamıyor')
     answer = calculate(template['cozum_python'], original)
-    if display(answer) != question['secenekler'][question['dogru_cevap']].strip():
+    if normalize_answer(display(answer)) != normalize_answer(question['secenekler'][question['dogru_cevap']]):
         raise ValueError('Orijinal cevap birebir eşleşmiyor')
     for rule in rules:
         calculate(rule, original)
@@ -76,15 +112,23 @@ def expand(template, question, subject, count, seed=20261129):
                 continue
             result = calculate(template['cozum_python'], params)
             wrong = [calculate(rule, params) for rule in template['siklar_kurali']]
-            values = list(dict.fromkeys(display(x) for x in wrong if x != result))
+            themed = len(rows) % 2 == 1
+            text = template['temali_metin' if themed else 'sablon_metin']
+            positive = isinstance(result, Real) and not isinstance(result, bool) and result > 0 and POSITIVE_QUANTITY.search(text)
+            values = list(dict.fromkeys(display(x) for x in wrong if x != result and not (
+                positive and isinstance(x, Real) and x <= 0)))
             if len(values) < 3:
                 continue
             options = [display(result), *values[:3]]
             rng.shuffle(options)
-            themed = len(rows) % 2 == 1
+            rendered = re.sub(
+                r'\{(' + '|'.join(re.escape(name) for name in names) + r')\}',
+                lambda match: display(params[match.group(1)]),
+                text,
+            )
             rows.append({'id': f"gen_{question['id']}_{len(rows) + 1}", 'parent_question_id': question['id'],
                          'subject': subject, 'tema': template['tema'].lower() if themed else 'duz',
-                         'soru': template['temali_metin' if themed else 'sablon_metin'].format(**{name: display(value) for name, value in params.items()}),
+                         'soru': fix_tr_number_suffix(rendered),
                          'secenekler': dict(zip('ABCD', options)), 'dogru_cevap': 'ABCD'[options.index(display(result))],
                          'varyant_tohumu': seed, 'source': 'evren:' + str(question['id'])})
             if len(rows) == count:

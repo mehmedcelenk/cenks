@@ -60,7 +60,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Zıhar yemini yapan bir kimsenin <span class=\"vocab-word concept-word\" data-tr=\"Bazı ibadet ihlallerinin bağışlanması için ceza olarak tutulan oruçtur.\n💡 İpucu: &#x27;Kefaret&#x27; örtme, bağışlanma anlamına gelir.\" data-note=\"Kefaret orucu\" onclick=\"showVocabBubble(this, event)\">kefaret</span> olarak aşağıdakilerden hangisini yapması gerekmez?",
+    "secenekler_xray": {
+      "B": "Aralıksız olarak iki ay <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da belirli bir süre yeme, içme ve bazı davranışlardan uzak durarak yerine getirilen ibadettir.\n💡 İpucu: Ramazan ayında tutulması farzdır; sabır ve irade eğitimidir.\" data-note=\"oruç\" onclick=\"showVocabBubble(this, event)\">oruç</span> tutmak"
+    }
   },
   {
     "id": 60735,
@@ -83,8 +87,12 @@
     "puan": 1,
     "sekilli": false,
     "secenekler_xray": {
-      "D": "Teşrîk tekbîri kurban bayramının arefe günü ikindi namazıyla başlayıp 4. Gün sabah namazıyla sona eren <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farzlardan</span> sonra okunan tekbîrlere verilen özel isimdir."
-    }
+      "D": "Teşrîk tekbîri <span class=\"vocab-word concept-word\" data-tr=\"Belirli şartları taşıyan Müslümanların Kurban Bayramı&#x27;nda Allah rızası için hayvan kesmesidir. Paylaşma ve yardımlaşmayı sağlar.\n💡 İpucu: Kurban, bencillikten kurtulmayı ve cömertliği öğretir.\" data-note=\"Kurban\" onclick=\"showVocabBubble(this, event)\">kurban</span> bayramının arefe günü ikindi namazıyla başlayıp 4. Gün sabah namazıyla sona eren <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farzlardan</span> sonra okunan tekbîrlere verilen özel isimdir.",
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Ramazan ve Kurban bayramlarında cemaatle kılınan vacip bir namazdır.\n💡 İpucu: Yılda iki kez, bayram sabahı cemaatle kılınır.\" data-note=\"Bayram namazı\" onclick=\"showVocabBubble(this, event)\">Bayram</span> namazını cemaatle kılma zorunluluğu yoktur münferit olarak da kılınabilir.",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Cuma ve bayram namazlarında minberde okunan dini konuşmadır.\n💡 İpucu: Bayram namazında okunur.\" data-note=\"Hutbe\" onclick=\"showVocabBubble(this, event)\">Hutbe</span> okunmadan kılınan <span class=\"vocab-word concept-word\" data-tr=\"Ramazan ve Kurban bayramlarında cemaatle kılınan vacip bir namazdır.\n💡 İpucu: Yılda iki kez, bayram sabahı cemaatle kılınır.\" data-note=\"Bayram namazı\" onclick=\"showVocabBubble(this, event)\">bayram</span> namazı sahîh değildir.",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Ramazan ve Kurban bayramlarında cemaatle kılınan vacip bir namazdır.\n💡 İpucu: Yılda iki kez, bayram sabahı cemaatle kılınır.\" data-note=\"Bayram namazı\" onclick=\"showVocabBubble(this, event)\">Bayram</span> namazının vakti bayramın birinci günüdür. Birinci gün kılınamayan <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span> artık kılınamaz."
+    },
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Ramazan ve Kurban bayramlarında cemaatle kılınan vacip bir namazdır.\n💡 İpucu: Yılda iki kez, bayram sabahı cemaatle kılınır.\" data-note=\"Bayram namazı\" onclick=\"showVocabBubble(this, event)\">Bayram</span> günleriyle ilgili olarak aşağıdakilerden hangisi tüm mezheplere göre doğrudur?"
   },
   {
     "id": 60736,
@@ -108,8 +116,8 @@
     "sekilli": false,
     "secenekler_xray": {
       "A": "Seferî bir kimse teşrîk tekbîri getirmekle <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">mükellef</span> değildir.",
-      "B": "Hanbelî’lere göre bayram namazları <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farz</span>- ı ayn’dır.",
-      "C": "Seferî bir kimse bayram namazlarıyla <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">mükellef</span> değildir.",
+      "B": "Hanbelî’lere göre <span class=\"vocab-word concept-word\" data-tr=\"Ramazan ve Kurban bayramlarında cemaatle kılınan vacip bir namazdır.\n💡 İpucu: Yılda iki kez, bayram sabahı cemaatle kılınır.\" data-note=\"Bayram namazı\" onclick=\"showVocabBubble(this, event)\">bayram</span> namazları <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">farz</span>- ı ayn’dır.",
+      "C": "Seferî bir kimse <span class=\"vocab-word concept-word\" data-tr=\"Ramazan ve Kurban bayramlarında cemaatle kılınan vacip bir namazdır.\n💡 İpucu: Yılda iki kez, bayram sabahı cemaatle kılınır.\" data-note=\"Bayram namazı\" onclick=\"showVocabBubble(this, event)\">bayram</span> namazlarıyla <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">mükellef</span> değildir.",
       "D": "Terâvîh namazı, gayr-i müekked bir <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">sünnettir</span>."
     }
   },
@@ -132,7 +140,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Aşağıdakilerden hangisi <span class=\"vocab-word concept-word\" data-tr=\"Ramazan ve Kurban bayramlarında cemaatle kılınan vacip bir namazdır.\n💡 İpucu: Yılda iki kez, bayram sabahı cemaatle kılınır.\" data-note=\"Bayram namazı\" onclick=\"showVocabBubble(this, event)\">Bayram</span> namazının sıhhat şartlarından değildir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Cuma ve bayram namazlarında minberde okunan dini konuşmadır.\n💡 İpucu: Bayram namazında okunur.\" data-note=\"Hutbe\" onclick=\"showVocabBubble(this, event)\">Hutbe</span>"
+    }
   },
   {
     "id": 60738,
@@ -156,7 +168,10 @@
     "sekilli": false,
     "soru_xray": "Teşrik tekbirlerini cemaatle kılındığı zaman <span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">vacip</span>, münferiden kıldığı zaman gerekli görmeyen İslam alimi kimdir?",
     "secenekler_xray": {
-      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Mezhepler dinin kendisi değil, coğrafi ve kültürel farklılıklarla oluşan **dini anlama biçimleridir**.\n• **İnanç (İtikadi) Mezhepleri:** **Mâtürîdîlik** (Ebu Mansur el-Mâtürîdî), **Eş&#x27;arîlik** ve **Şia**.\n• **İbadet/Hukuk (Ameli-Fıkhi) Mezhepleri:** **Hanefilik** (İmam-ı Azam Ebu Hanife — *Fıkh-ı Ekber*), **Şafiilik** (İmam Şafii — *er-Risâle*), **Malikilik** (İmam Malik — *el-Muvatta*), **Hanbelilik** (Ahmed bin Hanbel — *el-Müsned*) ve **Caferilik**.\n💡 İpucu: **Mâtürîdîlik ve Eş&#x27;arîlik İnanç (İtikat)**; **Hanefi, Şafii, Maliki, Hanbeli ise Ameli (Fıkıh)** mezhebidir!\" data-note=\"İslam Düşüncesinde Yorumlar (İtikadi ve Fıkhi Mezhepler)\" onclick=\"showVocabBubble(this, event)\">Ebu Hanife</span>"
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Mezhepler dinin kendisi değil, coğrafi ve kültürel farklılıklarla oluşan **dini anlama biçimleridir**.\n• **İnanç (İtikadi) Mezhepleri:** **Mâtürîdîlik** (Ebu Mansur el-Mâtürîdî), **Eş&#x27;arîlik** ve **Şia**.\n• **İbadet/Hukuk (Ameli-Fıkhi) Mezhepleri:** **Hanefilik** (İmam-ı Azam Ebu Hanife — *Fıkh-ı Ekber*), **Şafiilik** (İmam Şafii — *er-Risâle*), **Malikilik** (İmam Malik — *el-Muvatta*), **Hanbelilik** (Ahmed bin Hanbel — *el-Müsned*) ve **Caferilik**.\n💡 İpucu: **Mâtürîdîlik ve Eş&#x27;arîlik İnanç (İtikat)**; **Hanefi, Şafii, Maliki, Hanbeli ise Ameli (Fıkıh)** mezhebidir!\" data-note=\"İslam Düşüncesinde Yorumlar (İtikadi ve Fıkhi Mezhepler)\" onclick=\"showVocabBubble(this, event)\">Ebu Hanife</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Hanefi mezhebinin önde gelen fıkıh âlimlerinden biridir. Ebu Hanife&#x27;nin öğrencisidir.\n💡 İpucu: Hanefi içtihatlarında Ebu Hanife&#x27;den farklı görüşleriyle bilinir.\" data-note=\"Ebu Yusuf\" onclick=\"showVocabBubble(this, event)\">Ebu Yusuf</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Hanefi mezhebinin görüşlerinin yayılmasında etkili olan fıkıh âlimidir. Ebu Hanife&#x27;nin öğrencilerindendir.\n💡 İpucu: Hanefi mezhebinin &#x27;üç imamı&#x27;ndan biri olarak anılır.\" data-note=\"İmam Muhammed\" onclick=\"showVocabBubble(this, event)\">İmamı Muhammed</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Şafii fıkhi mezhebinin kurucusu olan âlim. Ehli rey ve ehli hadis birikimini birleştirmiş, er-Risale adlı eseri yazmıştır.\n💡 İpucu: &quot;er-Risale&quot; ve &quot;fıkıh metodolojisi&quot; geçiyorsa, bu âlim akla gelmelidir.\" data-note=\"Şafii\" onclick=\"showVocabBubble(this, event)\">Şafii</span>"
     }
   },
   {
@@ -178,7 +193,11 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Hangi mezhebe göre, kadınlar da <span class=\"vocab-word concept-word\" data-tr=\"Ramazan ve Kurban bayramlarında cemaatle kılınan vacip bir namazdır.\n💡 İpucu: Yılda iki kez, bayram sabahı cemaatle kılınır.\" data-note=\"Bayram namazı\" onclick=\"showVocabBubble(this, event)\">bayram</span> namazı kılmakla yükümlüdürler?",
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Şafii fıkhi mezhebinin kurucusu olan âlim. Ehli rey ve ehli hadis birikimini birleştirmiş, er-Risale adlı eseri yazmıştır.\n💡 İpucu: &quot;er-Risale&quot; ve &quot;fıkıh metodolojisi&quot; geçiyorsa, bu âlim akla gelmelidir.\" data-note=\"Şafii\" onclick=\"showVocabBubble(this, event)\">Şafii</span>"
+    }
   },
   {
     "id": 60740,
@@ -204,7 +223,8 @@
       "A": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Farz</span>",
       "B": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Vacip</span>",
       "C": "<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Sünnet</span>"
-    }
+    },
+    "soru_xray": "Hanefilere göre, <span class=\"vocab-word concept-word\" data-tr=\"Ramazan ve Kurban bayramlarında cemaatle kılınan vacip bir namazdır.\n💡 İpucu: Yılda iki kez, bayram sabahı cemaatle kılınır.\" data-note=\"Bayram namazı\" onclick=\"showVocabBubble(this, event)\">bayram</span> namazı hutbesinin hükmü nedir?"
   },
   {
     "id": 60741,
@@ -228,7 +248,7 @@
     "sekilli": false,
     "secenekler_xray": {
       "A": "Hanefi:<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Vacip</span>",
-      "B": "Şafii:<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Sünnet</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Şafii fıkhi mezhebinin kurucusu olan âlim. Ehli rey ve ehli hadis birikimini birleştirmiş, er-Risale adlı eseri yazmıştır.\n💡 İpucu: &quot;er-Risale&quot; ve &quot;fıkıh metodolojisi&quot; geçiyorsa, bu âlim akla gelmelidir.\" data-note=\"Şafii\" onclick=\"showVocabBubble(this, event)\">Şafii</span>:<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Sünnet</span>",
       "C": "Maliki:<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Vacip</span>",
       "D": "Hanbeli:<span class=\"vocab-word concept-word\" data-tr=\"Akıllı ve ergenlik çağına ulaşmış (**Mükellef**) Müslüman&#x27;ın davranış hükümleridir:\n• **Farz:** Kesin delille emredilenler (Namaz, oruç, zekât — *Farz-ı Ayn*; Cenaze namazı — *Farz-ı Kifaye*).\n• **Vacip:** Farz kadar kesin olmayan delille emredilenler (**Kurban, Vitir ve Bayram namazı, Fıtır sadakası**).\n💡 İpucu: Hoş görülmeyene **Mekruh**, serbest olana **Mübah (Câiz)**, yalnızca Allah rızası için samimiyetle yapmaya **İhlas** (gösterişe **Riya**) denir!\" data-note=\"Ef&#x27;âl-i Mükellefîn (Farz, Vacip, Sünnet, Mübah, Mekruh, Haram)\" onclick=\"showVocabBubble(this, event)\">Sünnet</span>"
     }
@@ -253,7 +273,10 @@
     "kredi": 2,
     "puan": 1,
     "sekilli": false,
-    "soru_xray": "Teşrik tekbirleri unutulmuşsa ne zaman <span class=\"vocab-word concept-word\" data-tr=\"Allah&#x27;ın her şeyi ezelî ilmiyle bir ölçü ve plana göre takdir etmesi Kader, bu planın zamanı gelince gerçekleşmesi Kaza, insanın üzerine düşeni yaptıktan sonra sonucu gönül huzuruyla Allah&#x27;a bırakması Tevekkül&#x27;dür.\n💡 İpucu: İnsanın seçme özgürlüğüne **Cüz&#x27;î İrade** (sorumluluk kaynağı), Allah&#x27;ın sınırsız iradesine **Küllî İrade** denir!\" data-note=\"Kader, Kaza, İrade ve Tevekkül\" onclick=\"showVocabBubble(this, event)\">kaza</span> edilir?"
+    "soru_xray": "Teşrik tekbirleri unutulmuşsa ne zaman <span class=\"vocab-word concept-word\" data-tr=\"Allah&#x27;ın her şeyi ezelî ilmiyle bir ölçü ve plana göre takdir etmesi Kader, bu planın zamanı gelince gerçekleşmesi Kaza, insanın üzerine düşeni yaptıktan sonra sonucu gönül huzuruyla Allah&#x27;a bırakması Tevekkül&#x27;dür.\n💡 İpucu: İnsanın seçme özgürlüğüne **Cüz&#x27;î İrade** (sorumluluk kaynağı), Allah&#x27;ın sınırsız iradesine **Küllî İrade** denir!\" data-note=\"Kader, Kaza, İrade ve Tevekkül\" onclick=\"showVocabBubble(this, event)\">kaza</span> edilir?",
+    "secenekler_xray": {
+      "C": "Teşrik günlerinde kazâya kalan <span class=\"vocab-word concept-word\" data-tr=\"İslam&#x27;da günün belirli vakitlerinde yerine getirilen, belirli hareket ve dualardan oluşan ibadettir.\n💡 İpucu: Günde beş vakit kılınması farzdır; kul ile Rabbi arasında bağ kurar.\" data-note=\"namaz\" onclick=\"showVocabBubble(this, event)\">namaz</span>, yine o günlerde kazâ edilirse teşrik tekbirlerini de kazâ etmek gerekir."
+    }
   },
   {
     "id": 60743,
@@ -274,7 +297,12 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Aşağıdaki seçeneklerden hangisi <span class=\"vocab-word concept-word\" data-tr=\"Belirli şartları taşıyan Müslümanların Kurban Bayramı&#x27;nda Allah rızası için hayvan kesmesidir. Paylaşma ve yardımlaşmayı sağlar.\n💡 İpucu: Kurban, bencillikten kurtulmayı ve cömertliği öğretir.\" data-note=\"Kurban\" onclick=\"showVocabBubble(this, event)\">kurban</span> kesme yükümlülüğü için aranan şartlardan değildir?",
+    "secenekler_xray": {
+      "C": "Akil- <span class=\"vocab-word concept-word\" data-tr=\"Ergenlik çağına ulaşmış kimse demektir.\n💡 İpucu: Bâliğ, dinî sorumlulukların başladığı ergenlik dönemine girmiş kişidir.\" data-note=\"bâliğ\" onclick=\"showVocabBubble(this, event)\">baliğ</span> olmak",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Zekâtın farz olması için gereken asgari mal miktarıdır.\n💡 İpucu: Nisâb, zekâtın şartıdır; rükün değil, zekâtı gerektiren eşik miktardır.\" data-note=\"nisâb\" onclick=\"showVocabBubble(this, event)\">Nisab</span> miktarının üzerinden bir kameri yıl geçmesi"
+    }
   },
   {
     "id": 60744,
@@ -295,6 +323,9 @@
     "sinav_adi": "İlmihal Çalışma Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "C": "Müslüman veya ehl-i <span class=\"vocab-word concept-word\" data-tr=\"Peygamberlere vahyedilen ilahi bilgileri içeren metinlerin tamamını ifade eden kavramdır.\\n\n💡 İpucu: &#x27;Kitap&#x27; denince sadece Kur&#x27;an değil, Tevrat, Zebur ve İncil de kastedilir.\" data-note=\"Kitap\" onclick=\"showVocabBubble(this, event)\">kitap</span> olması"
+    }
   }
 ]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "gen_2811_1",
+    "parent_question_id": 2811,
+    "subject": "KIM",
+    "tema": "duz",
+    "soru": "Kolonya şişelerinde derece sembolü (°) ile birlikte gösterilen sayılar, kolonyadaki etil alkolün hacimce yüzdesini ifade eder. Buna göre, etiketinde 69° yazan 100 ml kolonyada kaç ml etil alkol vardır?",
+    "secenekler": {
+      "A": "69",
+      "B": "34",
+      "C": "17",
+      "D": "31"
+    },
+    "dogru_cevap": "A",
+    "varyant_tohumu": 20261129,
+    "source": "evren:2811"
+  },
+  {
+    "id": "gen_6974_1",
+    "parent_question_id": 6974,
+    "subject": "KIM",
+    "tema": "duz",
+    "soru": "Bir balon jojeye 20 mL saf asetik asit konulup üzerine hacmi 220 mL olana kadar saf su ilave ediliyor. Buna göre, oluşan çözelti hacimce yüzde (%) kaç asetik asit içerir?",
+    "secenekler": {
+      "A": "9",
+      "B": "11",
+      "C": "90",
+      "D": "8"
+    },
+    "dogru_cevap": "A",
+    "varyant_tohumu": 20261129,
+    "source": "evren:6974"
+  }
+]

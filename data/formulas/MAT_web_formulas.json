@@ -1,0 +1,1101 @@
+[
+  {
+    "konu": "Bölünebilme Kuralları",
+    "ad": "3 ve 9 ile Bölünebilme Kontrolü",
+    "ifade": "Bir sayının 3 veya 9 ile tam bölünüp bölünmediğini anlamak için rakamlarının toplamına bakılır. Toplam 3'ün katıysa sayı 3'e, 9'un katıysa 9'a tam bölünür.",
+    "ne_zaman_kullanilir": "Uzun bölme işlemi yapmadan büyük sayıların 3 veya 9'a bölünüp bölünmediğini hızlıca kontrol etmek için.",
+    "nasil_bulunur": "Sayının tüm basamaklarındaki rakamları topla. Çıkan sonuç 3'e bölünüyorsa sayı 3'e, 9'a bölünüyorsa sayı 9'a bölünür.",
+    "ornek": "123 sayısı için: 1+2+3=6. 6, 3'ün katı olduğu için 123, 3'e tam bölünür.",
+    "ipucu": "Önce son basamağa (2, 5, 10 kuralları) bak, sonra rakamlar toplamına geç.",
+    "id": "29ac31ae2ea4b87a06a8",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Sayının rakamları",
+      "Rakamlar toplamı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Mantık",
+    "ad": "İse Bağlacı (⇒) Doğruluk Kuralı",
+    "ifade": "p ⇒ q önermesinin yanlış olduğu tek durum, p'nin doğru (1) ve q'nun yanlış (0) olduğu durumdur. Diğer tüm durumlarda sonuç doğrudur.",
+    "ne_zaman_kullanilir": "Koşullu önermelerin doğruluk değerini belirlerken veya mantık sorularında çelişki ararken.",
+    "nasil_bulunur": "p=1 ve q=0 ise sonuç 0'dır. p=0 ise q ne olursa olsun sonuç 1'dir. p=1 ve q=1 ise sonuç 1'dir.",
+    "ornek": "p=1, q=0 için p ⇒ q = 0'dır.",
+    "ipucu": "100 Kuralı: Yalnızca 1 ⇒ 0 durumu 0 verir.",
+    "id": "c5d06273a0c598e828b0",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "p (Önceki önerme)",
+      "q (Sonraki önerme)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Polinomlar",
+    "ad": "Polinomda Sabit Terim ve Katsayılar Toplamı",
+    "ifade": "Polinomda sabit terimi bulmak için değişkene 0, katsayılar toplamını bulmak için değişkene 1 yazılır.",
+    "ne_zaman_kullanilir": "Polinomun sabit terimini veya tüm katsayılarının toplamını hızlıca hesaplamak gerektiğinde.",
+    "nasil_bulunur": "Sabit terim için P(0) değerini hesapla. Katsayılar toplamı için P(1) değerini hesapla.",
+    "ornek": "P(x) = 2x^2 + 3x + 5 ise P(0)=5 (sabit terim), P(1)=2+3+5=10 (katsayılar toplamı).",
+    "ipucu": "x=0 yazınca x'li terimler yok olur, geriye sadece sabit kalır. x=1 yazınca her terim kendi katsayısı olur.",
+    "id": "b0650a698f0463de23e1",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "P(x) polinomu",
+      "x değişkeni"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Mutlak Değer",
+    "ad": "Mutlak Değer Denklemlerinde Çözüm Yöntemi",
+    "ifade": "|x| = a eşitliğinde (a ≥ 0), x'in alabileceği iki değer vardır: x = a veya x = -a.",
+    "ne_zaman_kullanilir": "Mutlak değer içeren denklemleri çözerken.",
+    "nasil_bulunur": "Mutlak değer işaretini kaldırıp içerideki ifadeyi pozitif ve negatif olmak üzere iki ayrı denklem kur.",
+    "ornek": "|x| = 5 ise x = 5 veya x = -5'tir.",
+    "ipucu": "Mutlak değer uzaklık demektir, sonuç negatif olamaz. İçerisi negatifse dışarı çıkarken önüne eksi al.",
+    "id": "cd885cdcdb215976eb3a",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "x (Bilinmeyen)",
+      "a (Pozitif sabit)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İkinci Dereceden Denklemler",
+    "ad": "Kökler Toplamı ve Çarpımı",
+    "ifade": "x_1 + x_2 = -\\frac{b}{a}, \\quad x_1 \\cdot x_2 = \\frac{c}{a}",
+    "ne_zaman_kullanilir": "Kökleri bulmadan köklerin toplamını veya çarpımını bulmak gerektiğinde.",
+    "nasil_bulunur": "Kökler toplamı için -b'yi a'ya böl. Kökler çarpımı için c'yi a'ya böl.",
+    "ornek": "x^2 - 5x + 6 = 0 için Toplam = -(-5)/1 = 5, Çarpım = 6/1 = 6.",
+    "ipucu": "Toplamda b'nin işareti değişir, çarpımda c'nin işareti değişmez.",
+    "id": "c0ce786851fcf5616715",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "x_1",
+      "x_2",
+      "a",
+      "b",
+      "c"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Karmaşık Sayılar",
+    "ad": "Karmaşık Sayının Eşleniği",
+    "ifade": "z = a + bi \\Rightarrow \\bar{z} = a - bi",
+    "ne_zaman_kullanilir": "Karmaşık sayılarla bölme işlemi yaparken veya mutlak değer hesaplamalarında.",
+    "nasil_bulunur": "Sanal birimin (i) önündeki işaretin tersini al, reel kısmı olduğu gibi bırak.",
+    "ornek": "z = 3 + 4i ise eşleniği 3 - 4i'dir.",
+    "ipucu": "Sadece i'nin işareti değişir, a sabit kalır.",
+    "id": "69455f54f1b45a6e52ce",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a (Reel kısım)",
+      "b (Sanal kısım)",
+      "i"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "Üçgenin Alanı",
+    "ifade": "\\text{Alan} = \\frac{\\text{taban} \\times \\text{yükseklik}}{2}",
+    "ne_zaman_kullanilir": "Bir üçgenin yüzey ölçümü hesaplanırken kullanılır.",
+    "nasil_bulunur": "Seçilen taban uzunluğu ile o tabana ait dikmenin (yüksekliğin) çarpımı ikiye bölünerek bulunur.",
+    "ornek": "Tabanı 6 cm, yüksekliği 4 cm olan üçgenin alanı 12 cm²'dir.",
+    "ipucu": "Aynı üçgende farklı taban ve yükseklik çiftleri her zaman aynı alanı verir.",
+    "id": "e36fd300eae6b53f6f93",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "taban",
+      "yükseklik"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Bileşke Fonksiyon İşlemi",
+    "ifade": "(f \\circ g)(x) = f(g(x))",
+    "ne_zaman_kullanilir": "İki fonksiyonun ardışık olarak uygulandığı durumlarda kullanılır.",
+    "nasil_bulunur": "Önce içteki fonksiyon (g) hesaplanır, çıkan sonuç dıştaki fonksiyonun (f) girdisi yapılır.",
+    "ornek": "g(x)=x+1 ve f(x)=2x ise (f∘g)(x)=2(x+1)'dir.",
+    "ipucu": "İşleme her zaman sağdaki fonksiyondan başla.",
+    "id": "6830e6606c695186920d",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "f",
+      "g",
+      "x"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Olasılık",
+    "ad": "Deneysel Olasılık Hesaplama",
+    "ifade": "\\text{Olasılık} = \\frac{\\text{Gerçekleşme Sayısı}}{\\text{Toplam Deneme Sayısı}}",
+    "ne_zaman_kullanilir": "Yapılan deneylerin sonuçlarına dayanarak bir olayın olma ihtimali aranırken kullanılır.",
+    "nasil_bulunur": "İstenen sonucun kaç kez tekrarlandığı, toplam yapılan işlem sayısına bölünür.",
+    "ornek": "20 atıştan 4'ü isabetliyse olasılık 4/20 yani 1/5 olur.",
+    "ipucu": "Sonuç daima 0 ile 1 arasında bir değer alır.",
+    "id": "5a382fe0ce4efb1d4a68",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "gerçekleşme sayısı",
+      "toplam deneme sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Denklemler",
+    "ad": "Diskriminant Kontrolü",
+    "ifade": "\\Delta = b^2 - 4ac",
+    "ne_zaman_kullanilir": "İkinci derece denklemin köklerinin varlığını ve türünü anlamak için kullanılır.",
+    "nasil_bulunur": "Sabit terimin dört katının a ile çarpımı, b karesinden çıkarılır.",
+    "ornek": "x² + 6x + 10 = 0 için Δ = 36 - 40 = -4 olduğundan kökler karmaşıktır.",
+    "ipucu": "Δ < 0 ise reel kök yoktur, kökler karmaşıktır.",
+    "id": "009cd0f289dff3332013",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a",
+      "b",
+      "c"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İkinci Dereceden Denklemler",
+    "ad": "Köklerden Denklem Kurma",
+    "ifade": "x^2 - (x_1 + x_2)x + (x_1 \\cdot x_2) = 0",
+    "ne_zaman_kullanilir": "Kökleri bilinen bir ikinci dereceden denklemi yazmak istendiğinde.",
+    "nasil_bulunur": "Köklerin toplamını 'x' katsayısının önüne eksi işaretiyle, çarpımını ise sabit terim olarak yerleştir.",
+    "ornek": "Kökler 3 ve -2 ise; Toplam=1, Çarpım=-6. Denklem: x^2 - x - 6 = 0",
+    "ipucu": "Toplam negatifse denklemde pozitif, çarpım negatifse sabit terim negatif olur.",
+    "id": "d1d7ee2878ba36a7d9a9",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "x_1: Birinci kök",
+      "x_2: İkinci kök"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Mantık",
+    "ad": "Koşullu Önerme Sadeleştirmesi",
+    "ifade": "p \\Rightarrow q \\equiv p' \\lor q",
+    "ne_zaman_kullanilir": "Koşullu önermeleri (ise) daha basit mantıksal işlemlere (ve/veya) dönüştürmek için.",
+    "nasil_bulunur": "Önceki önermenin olumsuzu ile sonraki önermeyi 'veya' bağlacıyla birleştir.",
+    "ornek": "p=1, q=0 ise p⇒q = 0. p'∨q = 0∨0 = 0. Eşitlik sağlanır.",
+    "ipucu": "Önceki önerme yanlışsa (0), koşullu önerme her zaman doğrudur (1).",
+    "id": "1ef941303e0010d7e505",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "p: Önceki önerme",
+      "q: Sonraki önerme",
+      "p': p'nin olumsuzu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üslü Sayılar",
+    "ad": "Üs Toplama Kuralı",
+    "ifade": "a^m \\cdot a^n = a^{m+n}",
+    "ne_zaman_kullanilir": "Tabanları aynı olan üslü sayıları çarparken.",
+    "nasil_bulunur": "Tabanı sabit tut, üsleri topla.",
+    "ornek": "2^3 * 2^4 = 2^(3+4) = 2^7",
+    "ipucu": "Çarpma işlemi üslerde toplama işlemine dönüşür.",
+    "id": "5322c00d76af7d55758e",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Taban",
+      "m: Birinci üs",
+      "n: İkinci üs"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üslü Sayılar",
+    "ad": "Üssün Üssü Kuralı",
+    "ifade": "(a^m)^n = a^{m \\cdot n}",
+    "ne_zaman_kullanilir": "Bir üslü sayının tekrar üssü alındığında.",
+    "nasil_bulunur": "Tabanı sabit tut, üsleri çarp.",
+    "ornek": "(3^2)^3 = 3^(2*3) = 3^6",
+    "ipucu": "Parantez içindeki üs dışarıdaki üsle çarpılır.",
+    "id": "f672b702f1f2ab657aeb",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Taban",
+      "m: İç üs",
+      "n: Dış üs"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Denklem Sistemleri",
+    "ad": "Yok Etme Yöntemi İpucu",
+    "ifade": "\\text{Katsayıları eşitle, taraf tarafa çıkar, bilinmeyeni yok et.}",
+    "ne_zaman_kullanilir": "İki bilinmeyenli lineer denklem sistemlerini çözerken.",
+    "nasil_bulunur": "Bir bilinmeyenin katsayılarını eşitlemek için denklemleri uygun sayılarla çarp, sonra taraf tarafa topla veya çıkar.",
+    "ornek": "2x + y = 5 ve x - y = 1 denklemlerinde y'ler zıt işaretli, topla: 3x = 6 -> x=2.",
+    "ipucu": "Katsayılar zıt işaretliyse topla, aynı işaretliyse çıkar.",
+    "id": "fd3af5c489e6ead7ce5c",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "x: Birinci bilinmeyen",
+      "y: İkinci bilinmeyen"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "Üçgen Kenar Aralığı",
+    "ifade": "|a-b| < c < a+b",
+    "ne_zaman_kullanilir": "İki kenarı bilinen bir üçgenin üçüncü kenarının alabileceği değerler aranırken kullanılır.",
+    "nasil_bulunur": "Bilinen iki kenarın farkının mutlak değeri alt sınır, toplamı ise üst sınır olarak belirlenir.",
+    "ornek": "Kenarları 3 ve 7 olan üçgenin üçüncü kenarı 4 ile 10 arasındadır.",
+    "ipucu": "Kenar uzunlukları her zaman pozitif tam sayılar veya reel sayılardır.",
+    "id": "7bdaae44e96d778ebc8c",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Birinci kenar",
+      "b: İkinci kenar",
+      "c: Üçüncü kenar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Binom Açılımı",
+    "ad": "Genel Terim Hesaplama",
+    "ifade": "T_{r+1} = \\binom{n}{r} \\cdot a^{n-r} \\cdot b^r",
+    "ne_zaman_kullanilir": "Binom açılımında belirli bir sıradaki terimin katsayısını veya değerini bulmak için kullanılır.",
+    "nasil_bulunur": "Aranan terimin sırasından 1 çıkarılarak r değeri bulunur ve formülde yerine yazılır.",
+    "ornek": "(x+2)^5 açılımında 3. terim için r=2 alınır.",
+    "ipucu": "Kuvvetlerin toplamı (n-r + r) her zaman n'e eşit olmalıdır.",
+    "id": "58bd259e4d0dbcc35d28",
+    "subject": "MAT",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Kuvvet",
+      "r: Terim indeksi (sıra-1)",
+      "a: Birinci terim",
+      "b: İkinci terim"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Birim Fonksiyon Tanımı",
+    "ifade": "f(x) = x",
+    "ne_zaman_kullanilir": "Girdinin aynen çıktıya dönüştüğü durumları tanımlarken kullanılır.",
+    "nasil_bulunur": "Fonksiyonun içine ne yazılırsa dışına o çıkıyorsa bu bir birim fonksiyondur.",
+    "ornek": "f(5) = 5 ise fonksiyon birim olabilir.",
+    "ipucu": "Grafiği orijinden geçer ve 45 derecelik açı yapar.",
+    "id": "a81091a5aed8bc934d37",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "x: Girdi değeri"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Sabit Fonksiyon Tanımı",
+    "ifade": "f(x) = k",
+    "ne_zaman_kullanilir": "Değişkenden bağımsız olarak her girdiye aynı sonucun verildiği durumlarda kullanılır.",
+    "nasil_bulunur": "Fonksiyon ifadesinde x değişkeni bulunmaz, sadece bir sayı vardır.",
+    "ornek": "f(x) = 7 fonksiyonunda her x için sonuç 7'dir.",
+    "ipucu": "Grafiği x eksenine paralel düz bir çizgidir.",
+    "id": "195ddaaefdfbbb125094",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "k: Sabit sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Analitik Geometri",
+    "ad": "Eksenleri Kesme Noktaları",
+    "ifade": "x_{\\text{kesim}} = -\\frac{n}{m}, \\quad y_{\\text{kesim}} = n",
+    "ne_zaman_kullanilir": "f(x)=mx+n biçimindeki doğrunun koordinat sistemini kestiği noktalar aranırken kullanılır.",
+    "nasil_bulunur": "X ekseni için y=0, Y ekseni için x=0 yazılarak hesaplanır.",
+    "ornek": "f(x)=2x+6 için y kesimi 6, x kesimi -3'tür.",
+    "ipucu": "Y kesim noktası denklemin sonundaki sabit terimdir.",
+    "id": "f960b7028012fc963e46",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "m: Doğrunun eğimi",
+      "n: y eksenini kestiği nokta"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar / Permütasyon",
+    "ad": "Çarpma Kuralı Uygulaması",
+    "ifade": "\\prod_{i=1}^{n} S_i",
+    "ne_zaman_kullanilir": "Belirli şartlara uygun kaç farklı sayı yazılabileceğini bulurken kullanılır.",
+    "nasil_bulunur": "Önce en kısıtlı basamak (tek/çift vb.) doldurulur, ardından kalan basamakların seçenekleri çarpılır.",
+    "ornek": "Sonu çift olan 3 basamaklı sayılar için önce birler basamağına bakılır.",
+    "ipucu": "Şartlı basamaktan başla, serbest basamaklarla bitir.",
+    "id": "c9deab939be4f0b7a225",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "S: Seçenek sayısı",
+      "n: Basamak sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Polinomlar",
+    "ad": "Özdeşlik Katsayı Eşitliği",
+    "ifade": "P(x) \\equiv Q(x) \\iff a_n = b_n, \\dots, a_0 = b_0",
+    "ne_zaman_kullanilir": "İki polinomun eşit olduğu verildiğinde bilinmeyen katsayıları bulmak için.",
+    "nasil_bulunur": "Her iki polinomun aynı derecedeki terimlerinin katsayılarını eşitleyerek denklem sistemi kurun.",
+    "ornek": "x^2 + ax + 1 = x^2 + 3x + b ise a=3, b=1'dir.",
+    "ipucu": "Sadece aynı dereceli terimleri karşılaştırın; farklı dereceler birbirini etkilemez.",
+    "id": "ca49939029862234ad1d",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "P(x): Birinci polinom",
+      "Q(x): İkinci polinom",
+      "a_i, b_i: İlgili derecelerin katsayıları"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Karmaşık Sayılar",
+    "ad": "Eşlenik Kök Prensibi",
+    "ifade": "z = a + bi \\implies \\bar{z} = a - bi",
+    "ne_zaman_kullanilir": "Reel katsayılı polinom denklemlerinde bir karmaşık kök verildiğinde diğer kökü bulmak için.",
+    "nasil_bulunur": "Verilen kökün sanal kısmının işaretini değiştirin, reel kısmını aynen bırakın.",
+    "ornek": "Kök 3+2i ise diğer kök 3-2i'dir.",
+    "ipucu": "Katsayılar reel ise kökler daima eşlenik çiftler halinde gelir.",
+    "id": "fb33587b53a8a4f13275",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Reel kısım",
+      "b: Sanal kısım",
+      "i: Sanal birim"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "Paralelkenar Karşılıklı Kenarlar",
+    "ifade": "|AB| = |CD| \\quad \\text{ve} \\quad |BC| = |DA|",
+    "ne_zaman_kullanilir": "Paralelkenarda bilinmeyen kenar uzunluklarını bulmak için.",
+    "nasil_bulunur": "Karşılıklı kenarların eşit olduğunu kullanarak denklem kurun.",
+    "ornek": "AB=5 ise CD=5'tir.",
+    "ipucu": "Paralelkenarın tüm kenarları eşit değildir, sadece karşılıklı olanlar eşittir.",
+    "id": "652066dc2d1b3bba7f57",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "AB, CD: Karşılıklı kenarlar",
+      "BC, DA: Diğer karşılıklı kenarlar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üslü Sayılar",
+    "ad": "Ortak Tabana Çevirme",
+    "ifade": "a^m \\cdot a^n = a^{m+n} \\quad \\text{ve} \\quad (a^m)^n = a^{m \\cdot n}",
+    "ne_zaman_kullanilir": "Farklı tabanlı üslü sayıları toplayıp çıkarmak veya sadeleştirmek için.",
+    "nasil_bulunur": "Tabanları (2, 3, 5 vb.) ortak hale getirin, ardından üs kurallarını uygulayın.",
+    "ornek": "2^3 \\cdot 2^2 = 2^5 = 32",
+    "ipucu": "25=5^2, 8=2^3, 4=2^2 gibi temel eşitlikleri ezberleyin.",
+    "id": "ad62766e206bbc0cc17c",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "a: Ortak taban",
+      "m, n: Üsler"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Fonksiyonun Sıfır Noktası",
+    "ifade": "f(x) = 0",
+    "ne_zaman_kullanilir": "Grafiğin x eksenini kestiği noktayı bulmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Fonksiyonun genel ifadesine 0 eşitlenir ve x bilinmeyeni çözülür.",
+    "ornek": "f(x) = 2x - 4 ise 2x - 4 = 0 üzerinden x=2 bulunur.",
+    "ipucu": "Sıfırı bulmak için fonksiyonu sıfıra eşitle.",
+    "id": "2f36203f15b0e7996f78",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "f(x)",
+      "x"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bölünebilme Kuralları",
+    "ad": "8 ile Bölünebilme",
+    "ifade": "\\text{Son Üç Basamak} \\equiv 0 \\pmod{8}",
+    "ne_zaman_kullanilir": "Bir doğal sayının 8'e tam bölünüp bölünmediğini anlamak için kullanılır.",
+    "nasil_bulunur": "Sayının sadece son üç basamağına bakılır ve bu sayı 8'e bölünür.",
+    "ornek": "1008 sayısı için son üç basamak olan 008, 8'e tam bölünür.",
+    "ipucu": "Kalanı bulmak için de yine sadece son üç basamağı kullanman yeterlidir.",
+    "id": "c84596ece7dace21e1e9",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Analitik Geometri",
+    "ad": "İki Noktadan Geçen Doğrunun Eğimi",
+    "ifade": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+    "ne_zaman_kullanilir": "Koordinat sisteminde iki nokta verildiğinde doğrunun eğimini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Y koordinatlarının farkı, X koordinatlarının farkına bölünür.",
+    "ornek": "A(1,2) ve B(3,6) için m = (6-2)/(3-1) = 4/2 = 2.",
+    "ipucu": "Noktaların sıralamasını her iki pay ve paydada aynı tutmaya dikkat et.",
+    "id": "0a60efd76aa51099192b",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "m",
+      "x1",
+      "y1",
+      "x2",
+      "y2"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Analitik Geometri",
+    "ad": "Dıştan Oranla Bölme Noktası",
+    "ifade": "C = \\left( \\frac{mx_2 - nx_1}{m-n}, \\frac{my_2 - ny_1}{m-n} \\right)",
+    "ne_zaman_kullanilir": "Bir doğru parçacığının uç noktalarının dışında kalan bir noktanın konumunu belirlemek için kullanılır.",
+    "nasil_bulunur": "Verilen m:n oranıyla koordinatlar yukarıdaki ağırlıklı ortalamaya benzer formüle yerleştirilir.",
+    "ornek": "A(0,0), B(2,2) noktalarını dıştan 2:1 oranında bölen C noktası hesabı.",
+    "ipucu": "Paydadaki çıkarma işleminin yönüne (m-n) dikkat edin.",
+    "id": "5c3d43d7609fd6531ff6",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "C",
+      "m",
+      "n",
+      "x1",
+      "y1",
+      "x2",
+      "y2"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üslü Sayılar",
+    "ad": "Taban Dönüştürme Özelliği",
+    "ifade": "4^x = (2^2)^x = (2^x)^2",
+    "ne_zaman_kullanilir": "Farklı tabanlı üslü ifadeleri ortak tabana getirerek sadeleştirmek için kullanılır.",
+    "nasil_bulunur": "Tabandaki sayı, daha küçük bir asal sayının kuvveti şeklinde yazılarak üsler çarpılır.",
+    "ornek": "2^x = 3 ise 4^x = 3^2 = 9 olur.",
+    "ipucu": "Karmaşık görünen tabanları en küçük ortak tabana indirgemeye çalış.",
+    "id": "30e7dc2951fa7e1a204c",
+    "subject": "MAT",
+    "seviye": "yks",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "x"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "Kare Alanı",
+    "ifade": "A = a^2",
+    "ne_zaman_kullanilir": "Kare şeklindeki bir bölgenin alanını hesaplamak için.",
+    "nasil_bulunur": "Karenin bir kenar uzunluğunu kendisiyle çarpın.",
+    "ornek": "Kenarı 5 cm olan bir karenin alanı 25 cm²'dir.",
+    "ipucu": "Kenar uzunluğu verilmişse, sadece karesini almanız yeterlidir.",
+    "id": "9533ed9294be1bf42b48",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "A: Alan",
+      "a: Kenar uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "Dikdörtgen Alanı",
+    "ifade": "A = a \\cdot b",
+    "ne_zaman_kullanilir": "Dikdörtgen şeklindeki bir bölgenin alanını hesaplamak için.",
+    "nasil_bulunur": "Uzun kenar ile kısa kenar uzunluklarını çarpın.",
+    "ornek": "Kenarları 4 ve 6 olan dikdörtgenin alanı 24'tür.",
+    "ipucu": "Kenarlar farklıysa, çarpma işlemini yaparken birimlerin aynı olduğundan emin olun.",
+    "id": "ec4e8c00ba5ae9db5e31",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "A: Alan",
+      "a: Uzun kenar",
+      "b: Kısa kenar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Cebir",
+    "ad": "Mutlak Değer Tepe Noktası",
+    "ifade": "f(x) = |ax+b| \\text{ için tepe noktası } x = -\\frac{b}{a}",
+    "ne_zaman_kullanilir": "Mutlak değerli bir fonksiyonun minimum değerini aldığı x noktasını bulmak için.",
+    "nasil_bulunur": "Mutlak değer içindeki ifadeyi sıfıra eşitleyin (ax+b=0) ve x'i yalnız bırakın.",
+    "ornek": "f(x) = |2x - 4| için tepe noktası x=2'dir.",
+    "ipucu": "Mutlak değer fonksiyonlarının grafiği V harfine benzer; tepe noktası V'nin alt ucudur.",
+    "id": "5c2212dfd79f6b147b65",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a: x'in katsayısı",
+      "b: Sabit terim",
+      "x: Tepe noktasının apsis değeri"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Cebir",
+    "ad": "Doğrusal Eşitsizlik İşaret Tablosu",
+    "ifade": "Katsayı > 0 \\Rightarrow \\text{Kökün sağı pozitif, solu negatif}",
+    "ne_zaman_kullanilir": "ax+b > 0 veya ax+b < 0 gibi doğrusal eşitsizliklerin çözüm aralığını belirlerken.",
+    "nasil_bulunur": "Önce kökü bulun. x'in katsayısı pozitifse, sayı doğrusunda kökün sağ tarafı (+), sol tarafı (-) işaretlidir.",
+    "ornek": "2x - 6 > 0 için kök 3'tür. Katsayı 2 (pozitif) olduğu için x > 3 aralığı pozitiftir.",
+    "ipucu": "Katsayı negatifse işaretler tersine döner; pozitifse 'sağ artan' mantığıyla düşünün.",
+    "id": "456342db1fb5b2061ea0",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Katsayı: x'in önündeki sayı",
+      "Kök: Eşitsizliğin sıfır olduğu nokta"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "İkizkenar Üçgen Açıları",
+    "ifade": "\\text{Eşit kenarlar} \\Rightarrow \\text{Karşılarındaki açılar eşittir}",
+    "ne_zaman_kullanilir": "İkizkenar üçgenlerde bilinmeyen açıları bulmak için.",
+    "nasil_bulunur": "Eşit olan kenarları belirleyin, bu kenarların karşısındaki açılar da eşit olacaktır.",
+    "ornek": "İki kenarı eşit olan üçgende, bu kenarların karşısındaki açılar 50° ise, diğer açı 80°'dir.",
+    "ipucu": "Eşit kenarları işaretleyin, hemen karşılarındaki açıları da eşit işaretleyin; denklem kurmak kolaylaşır.",
+    "id": "ba20e19f6517871fe425",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Kenarlar: Eşit uzunluktaki iki kenar",
+      "Açılar: Bu kenarların karşısındaki iç açılar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Cebir",
+    "ad": "Üs Alma ve Parantez",
+    "ifade": "-a^n \\neq (-a)^n",
+    "ne_zaman_kullanilir": "Negatif sayıların kuvvetlerini alırken işaret hatası yapmamak için.",
+    "nasil_bulunur": "Parantez yoksa üs sadece sayıya aittir, eksi işareti dışarıda kalır. Parantez varsa eksi de kuvvete girer.",
+    "ornek": "-3^2 = -9 iken (-3)^2 = 9'dur.",
+    "ipucu": "Parantez yoksa: Önce kuvveti al, sonra eksi koy. Parantez varsa: İçeriği kuvvetle.",
+    "id": "0ef133f20a81e22fc170",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "a: Taban",
+      "n: Üs"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "Dik Üçgen Alanı",
+    "ifade": "A = \\frac{a \\cdot b}{2}",
+    "ne_zaman_kullanilir": "Bir dikdörtgenin köşegeniyle ikiye bölünmesi sonucu oluşan dik üçgenlerin alanı aranırken kullanılır.",
+    "nasil_bulunur": "Dik kenarların çarpımı dikdörtgen alanını verir, bunun yarısı üçgen alanıdır.",
+    "ornek": "Dik kenarları 4 cm ve 6 cm olan üçgenin alanı 12 cm²'dir.",
+    "ipucu": "Üçgen, onu çevreleyen dikdörtgenin tam yarısıdır.",
+    "id": "6fb51ecba7bf55dc5aa8",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "a: Birinci dik kenar",
+      "b: İkinci dik kenar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonksiyonlar",
+    "ad": "Ters Fonksiyon Dönüşümü",
+    "ifade": "f(x) = y \\implies f^{-1}(y) = x",
+    "ne_zaman_kullanilir": "Verilen bir fonksiyonun tersini bulmak için kullanılır.",
+    "nasil_bulunur": "Denklemde x ve y değişkenlerinin yerleri değiştirilir ve ardından x yalnız bırakılır.",
+    "ornek": "f(x)=x+2 ise f⁻¹(x)=x-2 olur.",
+    "ipucu": "Toplama işlemleri tersinde çıkarma, çarpma işlemleri bölme şeklinde değişir.",
+    "id": "c82a3da14d13b7349e5e",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "x: Girdi değeri",
+      "y: Çıktı değeri"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Permütasyon",
+    "ad": "Sıralı Seçim Sayısı",
+    "ifade": "P(n, r) = \\frac{n!}{(n-r)!}",
+    "ne_zaman_kullanilir": "Belirli sayıda eleman arasından seçim yapılıp bunlar sıralandığında kullanılır.",
+    "nasil_bulunur": "n değerinden başlayarak geriye doğru r adet ardışık sayı çarpılır.",
+    "ornek": "5 kişiden 2 kişinin yan yana sıralanma sayısı 20'dir.",
+    "ipucu": "Eğer sıra önemliyse permütasyon, değilse kombinasyon kullanılır.",
+    "id": "45e88152405dd7c91362",
+    "subject": "MAT",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Toplam eleman sayısı",
+      "r: Seçilecek eleman sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kombinasyon",
+    "ad": "Eleman Seçim Sayısı",
+    "ifade": "C(n, r) = \\frac{n!}{r!(n-r)!}",
+    "ne_zaman_kullanilir": "Sıralamanın önemsiz olduğu, sadece hangi elemanların seçildiğinin önemli olduğu durumlarda kullanılır.",
+    "nasil_bulunur": "Toplam elemanın faktöriyeli, seçilenlerin ve kalanların faktöriyel çarpımına bölünür.",
+    "ornek": "4 kişi arasından 2 kişilik bir grup oluşturma sayısı 6'dır.",
+    "ipucu": "Seçimlerde 'sıra önemsizdir' ibaresini gördüğünüzde kombinasyona yönelin.",
+    "id": "c259bffb4c7d90c2c3a7",
+    "subject": "MAT",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "n: Kümedeki toplam eleman",
+      "r: Seçilen grup büyüklüğü"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "Çember Çevresi (Yarıçap ile)",
+    "ifade": "C = 2 \\pi r",
+    "ne_zaman_kullanilir": "Bir çemberin dış sınır uzunluğunu hesaplamak için.",
+    "nasil_bulunur": "Yarıçapı 2 ile çarp, sonucu pi sayısı ile çarp.",
+    "ornek": "r=5 ise C = 2 * 3.14 * 5 = 31.4",
+    "ipucu": "Yarıçapı hatırlamıyorsan, çapı bulup pi ile çarp (C = \\pi d).",
+    "id": "3fcb72173541659fffde",
+    "subject": "MAT",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "C: Çemberin çevresi",
+      "r: Yarıçap",
+      "\\pi: Pi sayısı (yaklaşık 3.14)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "Dikdörtgenler Prizması Yüzey Alanı",
+    "ifade": "A = 2(ab + ac + bc)",
+    "ne_zaman_kullanilir": "Bir kutunun veya dikdörtgenler prizmasının tüm dış yüzeylerinin toplam alanını bulmak için.",
+    "nasil_bulunur": "Kenarları ikişer ikişer çarp, topla ve sonucu 2 ile çarp.",
+    "ornek": "a=2, b=3, c=4 ise A = 2(6 + 8 + 12) = 52",
+    "ipucu": "Karşılıklı yüzler eşittir; 3 farklı çift yüzeyi hesaplayıp toplamı 2 ile çarpmak yeterlidir.",
+    "id": "a6568f3bf8c5ece88ef1",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "A: Toplam yüzey alanı",
+      "a, b, c: Prizmanın kenar uzunlukları"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Analitik Geometri",
+    "ad": "Genel Doğru Denklemi",
+    "ifade": "ax + by + c = 0",
+    "ne_zaman_kullanilir": "Düzlemde bir doğruyu cebirsel olarak ifade etmek için.",
+    "nasil_bulunur": "Doğrunun eğimi ve kesim noktası gibi özelliklerden a, b, c katsayılarını belirle.",
+    "ornek": "2x + 3y - 6 = 0",
+    "ipucu": "c = 0 ise doğru orijinden (0,0) geçer.",
+    "id": "fa8da5f225f93dbf2eae",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "x, y: Koordinatlar",
+      "a, b, c: Sabit katsayılar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Analitik Geometri",
+    "ad": "Orijinden Geçen Doğru",
+    "ifade": "c = 0 \\implies ax + by = 0",
+    "ne_zaman_kullanilir": "Bir doğrunun koordinat sisteminin başlangıç noktasından (orijinden) geçip geçmediğini kontrol etmek için.",
+    "nasil_bulunur": "Doğru denklemindeki sabit terimi (c) kontrol et.",
+    "ornek": "3x - 4y = 0 orijinden geçer.",
+    "ipucu": "Denklemin sonunda + veya - bir sayı yoksa (sabit terim 0 ise), doğru orijinden geçer.",
+    "id": "c82f4d9426f2c1b0c5e7",
+    "subject": "MAT",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a, b: Katsayılar",
+      "c: Sabit terim"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "Orijin Tanımı",
+    "ifade": "O = (0, 0)",
+    "ne_zaman_kullanilir": "Koordinat sisteminin merkezini veya başlangıç noktasını tanımlamak için.",
+    "nasil_bulunur": "x ekseni ile y ekseninin kesişim noktasıdır.",
+    "ornek": "Koordinat düzleminin merkezi (0,0)'dır.",
+    "ipucu": "Sıfır noktası, her şeyin başladığı yer.",
+    "id": "e996b10749e95fe37440",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "O: Orijin noktası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "Düzgün Çokgen İç Açılar Toplamı",
+    "ifade": "(n-2) \\cdot 180^{\\circ}",
+    "ne_zaman_kullanilir": "Kenarları ve açıları eşit olan düzgün çokgenlerin tüm iç açılarının toplamını bulmak için kullanılır.",
+    "nasil_bulunur": "Çokgenin kenar sayısından 2 çıkarılıp sonuç 180 derece ile çarpılır.",
+    "ornek": "Altıgen için: (6-2)*180 = 720°",
+    "ipucu": "Üçgen (n=3) için sonuç 180°, dörtgen (n=4) için 360° çıkmalıdır.",
+    "id": "a8bc6c12bc57bd151ceb",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Kenar sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Yüzdeler",
+    "ad": "İndirimli Fiyat Hesaplama",
+    "ifade": "F_{son} = F_{etiket} \\cdot (1 - r)",
+    "ne_zaman_kullanilir": "Bir ürünün etiket fiyatı üzerinden belli bir yüzde indirildiğinde ödenecek tutarı bulmak için kullanılır.",
+    "nasil_bulunur": "Etiket fiyatı, (1 eksi indirim oranı) ile çarpılarak bulunur.",
+    "ornek": "100 TL ürüne %20 indirim: 100 * (1 - 0.20) = 80 TL",
+    "ipucu": "%20 indirim demek, fiyatın %80'ini ödemek demektir.",
+    "id": "9434d2c040c57e6f61ec",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "F_{son}: İndirimli fiyat",
+      "F_{etiket}: İlk satış fiyatı",
+      "r: İndirim oranı (ondalık biçimde)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Temel Matematik",
+    "ad": "Matematiksel İşlem Önceliği",
+    "ifade": "Parantez $\\rightarrow$ Üs $\\rightarrow$ Çarpma/Bölme $\\rightarrow$ Toplama/Çıkarma",
+    "ne_zaman_kullanilir": "Karışık işlemler içeren matematiksel ifadelerin doğru çözülmesi için uygulanır.",
+    "nasil_bulunur": "Sıralamaya uygun olarak en üstteki işlemden başlanıp aşağıya doğru ilerlenir.",
+    "ornek": "2 + 3 * 4 işleminde önce 3*4 yapılır, sonra 2 eklenir.",
+    "ipucu": "Çarpma ve bölme aynı önceliklidir; soldan sağa doğru yapılır.",
+    "id": "689b173b430dedd0a1b5",
+    "subject": "MAT",
+    "seviye": "ilkokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayılar",
+    "ad": "9 ile Bölünebilme Kuralı",
+    "ifade": "\\sum\\text{rakamlar} = 9k",
+    "ne_zaman_kullanilir": "Bir sayının 9'a kalansız bölünüp bölünmediğini hızlıca anlamak için kullanılır.",
+    "nasil_bulunur": "Sayının tüm rakamları toplanır; eğer toplam 9'un katıysa sayı 9'a bölünür.",
+    "ornek": "81 sayısı için 8+1=9 (9'un katıdır).",
+    "ipucu": "Rakamlar toplamı çok büyükse, çıkan sonucun rakamlarını da tekrar toplayabilirsiniz.",
+    "id": "2011ef75a47736a2f529",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "k: Tam sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Örüntüler",
+    "ad": "Genel Terim Kontrolü",
+    "ifade": "T_n = f(n)",
+    "ne_zaman_kullanilir": "Bir sayı örüntüsü için bulunan genel kuralın doğruluğunu test etmek için kullanılır.",
+    "nasil_bulunur": "Kuraldaki 'n' değişkeni yerine 1, 2 ve 3 yazılarak örüntünün ilk terimleri elde edilir.",
+    "ornek": "Kural 2n+1 ise; n=1 için 3, n=2 için 5 gelmelidir.",
+    "ipucu": "Bulunan değerler örüntüdeki gerçek sayılarla eşleşmiyorsa kural yanlıştır.",
+    "id": "36b4a4e5dc54e440de33",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "T_n: n. terimin değeri",
+      "n: Terimin sırası (pozitif tam sayı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Üçgenler",
+    "ad": "Üçgen Eşitsizliği Kuralı",
+    "ifade": "|a - b| < c < a + b",
+    "ne_zaman_kullanilir": "Verilen üç kenar uzunluğunun bir üçgen oluşturup oluşturamayacağını kontrol etmek veya üçüncü kenarın alabileceği tam sayı değerlerini bulmak için kullanılır.",
+    "nasil_bulunur": "İki bilinen kenarın toplamı üçüncü kenardan büyük, mutlak farkı ise üçüncü kenardan küçük olmalıdır.",
+    "ornek": "Kenarları 5 ve 8 olan bir üçgende üçüncü kenar c için: |5-8| < c < 5+8 => 3 < c < 13. c tam sayı ise 4, 5, ..., 12 olabilir.",
+    "ipucu": "Üçüncü kenar, diğer iki kenarın toplamından küçük ve farkından büyük olmalıdır. Sınır değerler dahil değildir.",
+    "id": "e3a89eb437366b7f899c",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "a: Birinci kenar uzunluğu",
+      "b: İkinci kenar uzunluğu",
+      "c: Üçüncü kenar uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Tam Sayılar",
+    "ad": "Tam Sayılarda Çarpma İşareti Kuralı",
+    "ifade": "(-) \\cdot (-) = (+), \\quad (-) \\cdot (+) = (-)",
+    "ne_zaman_kullanilir": "Pozitif ve negatif tam sayıların çarpma veya bölme işlemlerinde sonucun işaretini belirlemek için kullanılır.",
+    "nasil_bulunur": "İşaretler aynıysa sonuç pozitif, işaretler farklıysa sonuç negatiftir.",
+    "ornek": "(-5) \\cdot (-4) = 20 (Aynı işaret, sonuç pozitif). (-5) \\cdot 4 = -20 (Farklı işaret, sonuç negatif).",
+    "ipucu": "Aynı işaretli sayılar çarpılınca sonuç hep pozitiftir. Farklı işaretli sayılar çarpılınca sonuç hep negatiftir.",
+    "id": "e23fe307beaaff659838",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "(-): Negatif sayı",
+      "(+): Pozitif sayı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "Dikdörtgen Çevresi",
+    "ifade": "C = 2 \\cdot (a + b)",
+    "ne_zaman_kullanilir": "Dikdörtgen şeklindeki bir alanın etrafını saran toplam uzunluğu hesaplamak için kullanılır.",
+    "nasil_bulunur": "Kısa ve uzun kenarları topla, çıkan sonucu 2 ile çarp.",
+    "ornek": "Kenarları 5 cm ve 10 cm olan dikdörtgenin çevresi: C = 2 * (5 + 10) = 2 * 15 = 30 cm.",
+    "ipucu": "Kenarları topladıktan sonra 2 ile çarpmayı unutma. Sadece kenarları toplamak çevrenin yarısını verir.",
+    "id": "d4dbab1a7ae9d4f53552",
+    "subject": "MAT",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "C: Çevre uzunluğu",
+      "a: Dikdörtgenin kısa kenarı",
+      "b: Dikdörtgenin uzun kenarı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Şekil Örüntüleri",
+    "ad": "Şekil Sayısı Bulma",
+    "ifade": "n \\text{. adımdaki şekil sayısı} = \\text{Kuraldaki } n \\text{ yerine adım numarası}",
+    "ne_zaman_kullanilir": "Şekil örüntülerinde belirli bir adımdaki toplam şekil sayısını hızlıca bulmak için kullanılır.",
+    "nasil_bulunur": "Örüntünün genel kuralını (n cinsinden) bulduktan sonra, istenen adım numarasını n yerine yaz.",
+    "ornek": "Kural: 2n + 1. 5. adımdaki şekil sayısı: 2(5) + 1 = 11.",
+    "ipucu": "Adım sayısını kuraldaki n yerine koyarak o adımdaki şekil sayısı bulunur. Şekilleri tek tek saymak yerine formülü kullan.",
+    "id": "bb3447768d84d5add56b",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "n: Adım numarası",
+      "Kural: Şekil sayısını veren cebirsel ifade"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Yüzdeler",
+    "ad": "Hızlı İndirim Hesaplama",
+    "ifade": "\\text{Yeni Fiyat} = \\text{Fiyat} \\times \\frac{100 - \\%}{100}",
+    "ne_zaman_kullanilir": "Bir ürünün yüzde üzerinden indirimli fiyatını bulmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Yüzden çıkarılan değerle ana fiyat çarpılıp yüze bölünerek hesaplanır.",
+    "ornek": "100 TL'lik ürüne %20 indirim yapılırsa yeni fiyat 80 TL olur.",
+    "ipucu": "Önce yüzdeyi 100'den çıkarıp sonra çarpmak işlemi hızlandırır.",
+    "id": "ba02d9453a6646736a5c",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "Fiyat: Ürünün orijinal tutarı",
+      "%: İndirim oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayı Örüntüleri",
+    "ad": "Genel Terim Bulma",
+    "ifade": "f(n) = \\text{Kural}(n)",
+    "ne_zaman_kullanilir": "Belirli bir kurala göre ilerleyen sayı dizilerinde herhangi bir sıradaki sayıyı bulmak için kullanılır.",
+    "nasil_bulunur": "Cebirsel kuralda 'n' değişkeni yerine hedef adım sayısı yazılarak çözülür.",
+    "ornek": "Kural 3n+1 ise 5. terim 16'dır.",
+    "ipucu": "Adım numarasını n yerine koyup matematiksel işlemleri uygula.",
+    "id": "a0d346c381b04d59dd36",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "n: Adım numarası",
+      "f(n): O adımdaki sayı değeri"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Geometri",
+    "ad": "Paralel Doğrularda Z Kuralı",
+    "ifade": "\\alpha = \\beta",
+    "ne_zaman_kullanilir": "İki paralel doğruyu kesen bir üçüncü doğru olduğunda iç ters açıların eşitliğini belirlemek için kullanılır.",
+    "nasil_bulunur": "Harf şeklinde oluşan 'Z' çizgisinin köşelerindeki açılara bakılır.",
+    "ornek": "Üst köşe 40 derece ise alt köşe de 40 derecedir.",
+    "ipucu": "Z harfinin alt ve üst köşeleri her zaman birbirine eşittir.",
+    "id": "5905c6d381a8234b84f5",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "\\alpha: İç ters açı 1",
+      "\\beta: İç ters açı 2"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Çember ve Daire",
+    "ad": "Yay Uzunluğu Hesabı",
+    "ifade": "L = 2\\pi r \\cdot \\frac{a}{360}",
+    "ne_zaman_kullanilir": "Çemberin tamamı değil, sadece belli bir açıya sahip parçasının uzunluğunu bulmak için kullanılır.",
+    "nasil_bulunur": "Çevrenin tamamı hesaplanıp merkez açının tüm daireye oranıyla çarpılır.",
+    "ornek": "r=10, a=90, pi=3 ise yay uzunluğu 15'tir.",
+    "ipucu": "Açı arttıkça yayın uzunluğu da aynı oranda artar.",
+    "id": "155921ff723e0d3c6087",
+    "subject": "MAT",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "L: Yay uzunluğu",
+      "r: Yarıçap",
+      "a: Merkez açı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bölme İşlemi",
+    "ad": "Bölme Kontrol Bağıntısı",
+    "ifade": "\\text{Bölünen} = (\\text{Bölen} \\times \\text{Bölüm}) + \\text{Kalan}",
+    "ne_zaman_kullanilir": "Yapılan bir bölme işleminin sonucunun doğruluğunu kontrol etmek için kullanılır.",
+    "nasil_bulunur": "Sonuç ile bölen çarpılır ve varsa kalan eklenir.",
+    "ornek": "17'nin 5'e bölümünde bölüm 3, kalan 2'dir; 5x3+2=17 eder.",
+    "ipucu": "Ters işlem yaparak başlangıçtaki sayıya ulaşmaya çalış.",
+    "id": "9c1475360c513a2c2a3c",
+    "subject": "MAT",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "Bölünen: Paylaştırılan miktar",
+      "Bölen: Parça sayısı",
+      "Bölüm: Bir parçaya düşen miktar",
+      "Kalan: Artan miktar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bölme İşlemi",
+    "ad": "Kalanın Sınırı",
+    "ifade": "Kalan < Bölen",
+    "ne_zaman_kullanilir": "Bir bölme işleminde kalanın doğru hesaplanıp hesaplanmadığını kontrol etmek için.",
+    "nasil_bulunur": "Bölme işlemini yaptıktan sonra kalan sayıyı bölen sayı ile karşılaştırın.",
+    "ornek": "10 sayısını 3'e böldüğümüzde bölüm 3, kalan 1'dir. 1 < 3 olduğu için işlem doğrudur.",
+    "ipucu": "Kalan, bölen sayıdan büyük veya eşit olamaz; olursa bölme işlemi tamamlanmamıştır.",
+    "id": "934f1d425b96f9dd1409",
+    "subject": "MAT",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Kalan",
+      "Bölen"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  }
+]

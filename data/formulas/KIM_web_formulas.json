@@ -1,0 +1,170 @@
+[
+  {
+    "konu": "Atom Modelleri ve Kimyasal Bağlar",
+    "ad": "Dublet ve Oktet Tamamlama Kuralı",
+    "ifade": "Hidrojen ve Helyum için son katman $2$ elektronla (Dublet), diğer ana grup elementleri için $8$ elektronla (Oktet) kararlı hale gelir.",
+    "ne_zaman_kullanilir": "Lewis nokta yapısı çizilirken veya iyonik/kovalent bağ oluşumunda atomların kaç elektron alıp vereceğini belirlerken.",
+    "nasil_bulunur": "Atomun değerlik elektron sayısını sayın. Helyum ve Hidrojen ise hedef $2$, diğerleri ise hedef $8$'dir. Fark kadar elektron alıp verilir.",
+    "ornek": "Klor (Cl) atomunun değerlik elektronu $7$'dir. Okteti tamamlamak için $1$ elektron alır ve $Cl^-$ iyonu olur.",
+    "ipucu": "Soy gazların elektron dizilimini referans alın; Hidrojen Helyum'a, diğerleri Neon/Argon gibi soy gazlara benzemeye çalışır.",
+    "id": "3ea9e9510cd23328a5f9",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Son katman elektron sayısı",
+      "Atom numarası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kimyanın Temel Kanunları",
+    "ad": "Katlı Oranlar Kanunu Kontrolü",
+    "ifade": "İki elementin oluşturduğu farklı bileşiklerde, bir elementin sabit kütlesine karşılık diğer elementin kütleleri arasında tam sayılı katlı oran bulunur.",
+    "ne_zaman_kullanilir": "İki farklı bileşiğin aynı elementlerden oluşup oluşmadığını veya Dalton'un atom teorisini doğrulamak için.",
+    "nasil_bulunur": "Bileşiklerdeki elementlerin kütle oranlarını ayrı ayrı hesaplayın. Bir elementin kütlesini eşitleyin, diğer elementin kütlelerinin oranını bulun.",
+    "ornek": "$CO$ ve $CO_2$ bileşiklerinde $12$ g Karbon'a karşılık gelen Oksijen kütleleri $16$ g ve $32$ g'dir. Oran $16/32 = 1/2$'dir.",
+    "ipucu": "Basit formülleri aynı olan bileşikler (örneğin $NO_2$ ve $N_2O_4$) arasında katlı oran aranmaz; formüller farklı olmalıdır.",
+    "id": "03afe00245c7b1bea7d4",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Element A kütlesi",
+      "Element B kütlesi",
+      "Bileşik formülleri"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Gazlar",
+    "ad": "İdeal Gaz Durum Denklemi",
+    "ifade": "PV = nRT",
+    "ne_zaman_kullanilir": "Gazların basınç, hacim, sıcaklık ve mol sayısı arasındaki ilişkileri hesaplamak için.",
+    "nasil_bulunur": "Bilinen üç değişkeni denklemde yerine koyun, bilinmeyeni çekin. Sıcaklığı mutlaka Kelvin'e çevirin.",
+    "ornek": "$1$ mol gaz, $273$ K sıcaklıkta ve $1$ atm basınçta $22.4$ L hacim kaplar.",
+    "ipucu": "Gerçek gazlar düşük basınç ve yüksek sıcaklıkta ideal gaza yaklaşır.",
+    "id": "c87f5e6186a2e4d8960e",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "P: Basınç (atm)",
+      "V: Hacim (L)",
+      "n: Mol sayısı (mol)",
+      "R: İdeal gaz sabiti ($0.082$ L.atm/mol.K)",
+      "T: Mutlak sıcaklık (K)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kimyasal Denge",
+    "ad": "Denge Durumu Şartı",
+    "ifade": "v_{ileri} = v_{geri} \\neq 0",
+    "ne_zaman_kullanilir": "Bir sistemin dinamik dengede olup olmadığını belirlemek için kullanılır.",
+    "nasil_bulunur": "İleri ve geri tepkime hızlarının birbirine eşitlendiği an tespit edilir.",
+    "ornek": "A+B ↔ C+D tepkimesinde C ve D'nin oluşum hızı, A ve B'nin oluşum hızına eşit olduğunda denge kurulmuştur.",
+    "ipucu": "Sistem durmaz, sadece net değişim sıfırlanır.",
+    "id": "e27f165aea70c9759583",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "v_{ileri}: Ürün oluşum hızı",
+      "v_{geri}: Girenlerin yeniden oluşum hızı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kimyasal Kinetik vs Termodinamik",
+    "ad": "Yön ve Hız Ayrımı",
+    "ifade": "Termodinamik $\\rightarrow$ Yön | Kinetik $\\rightarrow$ Hız",
+    "ne_zaman_kullanilir": "Fiziksel kimyanın bu iki alt dalı arasındaki fark sorulduğunda kullanılır.",
+    "nasil_bulunur": "Konunun 'nereye gideceği' (termodinamik) ile 'ne kadar sürede gideceği' (kinetik) ayrımı yapılır.",
+    "ornek": "Paslanmanın yıllar sürmesi kinetikle, paslanmanın gerçekleşebilir olması termodinamikle ilgilidir.",
+    "ipucu": "Kinetik kelimesini hareket ve hız ile ilişkilendirin.",
+    "id": "017ded884960054bc763",
+    "subject": "KIM",
+    "seviye": "yks",
+    "tip": "ezber_teknigi",
+    "degiskenler": [],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Mol Kavramı",
+    "ad": "Atom Kütlesi İlişkisi",
+    "ifade": "m = n \\cdot M_A",
+    "ne_zaman_kullanilir": "Bir elementin mol sayısından gram cinsinden kütlesini bulmak için kullanılır.",
+    "nasil_bulunur": "Mol sayısı, elementin periyodik tablodaki atom kütlesi ile çarpılır.",
+    "ornek": "1 mol oksijen atomunun kütlesi 16 gramdır.",
+    "ipucu": "Hidrojen için MA=1, Oksijen için MA=16 değerlerini hatırlayın.",
+    "id": "e23bcd0f8f0158fc0f49",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "m: Kütle (g)",
+      "n: Mol sayısı",
+      "M_A: Mol kütlesi (g/mol)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik - Gaz Yasaları",
+    "ad": "Charles Yasası Oran Tekniği",
+    "ifade": "V \\propto T \\quad (P \\text{ sabit})",
+    "ne_zaman_kullanilir": "Sayısal işlem yapmadan, sadece sıcaklık değişiminin hacmi nasıl etkileyeceğini hızlıca tahmin etmek için kullanılır.",
+    "nasil_bulunur": "Charles Yasası'nın temel prensibi olan 'doğru orantı' ilişkisini hatırlayın. Sıcaklık artarsa hacim artar, sıcaklık azalırsa hacim azalır.",
+    "ornek": "Bir balonun sıcaklığı iki katına çıkarsa (Kelvin cinsinden), hacmi de yaklaşık iki katına çıkar.",
+    "ipucu": "Hafızada 'Ç' harfi 'Çok' sıcaklık, 'Çok' hacim anlamına gelsin. Basınç sabit ise sıcaklık ve hacim birlikte hareket eder.",
+    "id": "34b7fdd229359fb9a1ae",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "V: Hacim",
+      "T: Sıcaklık",
+      "P: Basınç"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik - İdeal Gaz",
+    "ad": "İdeal Gaz Sabiti (R) Birim Dönüşümü",
+    "ifade": "R = 8.3145 \\, \\text{J}/(\\text{mol} \\cdot \\text{K})",
+    "ne_zaman_kullanilir": "Basınç Paskal (Pa), hacim metreküp (m^3) ve enerji Joule (J) cinsinden verildiğinde ideal gaz denkleminde kullanılır.",
+    "nasil_bulunur": "SI birim sisteminde enerji birimi Joule'dür. pV çarpımının birimi Pa·m^3 = N/m^2 · m^3 = N·m = J'dür. Bu nedenle R'nin birimi J/(mol·K) olmalıdır.",
+    "ornek": "p=100000 Pa, V=0.01 m^3, T=300 K ise n = (100000*0.01)/(8.3145*300) ≈ 0.40 mol'dür.",
+    "ipucu": "Eğer basınç atm, hacim litre ise R değeri 0.0821 L·atm/(mol·K) olur. Birim uyumuna dikkat edin.",
+    "id": "97927d3c6427661b7ca5",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "R: Gaz sabiti",
+      "J: Joule",
+      "mol: Mol",
+      "K: Kelvin"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik - Gaz Yasaları",
+    "ad": "Gaz Durum Değişimi İçin Genel Kural",
+    "ifade": "\\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2}",
+    "ne_zaman_kullanilir": "Bir gazın başlangıç ve bitiş durumları arasında basınç, hacim ve sıcaklığın hepsinin değiştiği durumlarda kullanılır.",
+    "nasil_bulunur": "İdeal gaz yasasından (pV=nRT) türetilir. Mol sayısı (n) ve gaz sabiti (R) değişmediği için, P·V/T oranı sabit kalır.",
+    "ornek": "Bir gazın basıncı 2 katına, sıcaklığı 2 katına çıkarsa, hacmi değişmez.",
+    "ipucu": "Bu formül, Boyle, Charles ve Gay-Lussac yasalarının birleşimidir. 'PV bölü T sabittir' ezberini kullanın.",
+    "id": "a42d55af1ed6be294499",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "P: Basınç",
+      "V: Hacim",
+      "T: Sıcaklık (Kelvin)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  }
+]

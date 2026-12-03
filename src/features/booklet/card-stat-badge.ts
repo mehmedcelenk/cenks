@@ -19,7 +19,7 @@ export function renderQuestionStatBadge(q: Question): string {
     }
   }
 
-  if (instMetrics.total > 0) {
+  if (state.bookletFilterMode === 'institution' && instMetrics.total > 0) {
     if (instMetrics.wrong > 0) {
       html += `<span class="q-stat-badge q-stat-badge-inst has-error" title="Kurs İstatistiği: ${instMetrics.wrong} Yanlış, ${instMetrics.correct} Doğru (%${instMetrics.wrongRate} Hata)">🔥 Kurs: 🔴 ${instMetrics.wrong}Y · 🟢 ${instMetrics.correct}D (%${instMetrics.wrongRate})</span>`;
     } else {

@@ -1,0 +1,142 @@
+[
+  {
+    "seviye": "ilkokul",
+    "sinif": "1",
+    "konu": "Türkçe: Ses Bilgisi ve Okuma Yazmaya Geçiş"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "1",
+    "konu": "Matematik: Sayılar ve Doğal Sayılarla İşlemler"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "2",
+    "konu": "Türkçe: Kelime Dağarcığı ve Cümle Yapısı"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "2",
+    "konu": "Matematik: Toplama ve Çıkarma İşlemleri"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "3",
+    "konu": "Türkçe: Metin Türleri ve Anlama"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "3",
+    "konu": "Matematik: Çarpma ve Bölme İşlemleri"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "4",
+    "konu": "Türkçe: Yazılı Anlatım ve Dil Bilgisi"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "4",
+    "konu": "Matematik: Kesirler ve Geometri"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "5",
+    "konu": "Türkçe: Sözcük Türleri ve Cümle Çeşitleri"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "5",
+    "konu": "Matematik: Doğal Sayılar ve Kesirler"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "6",
+    "konu": "Türkçe: Ses Olayları ve Yazım Kuralları"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "6",
+    "konu": "Matematik: Tam Sayılar ve Oran-Orantı"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "7",
+    "konu": "Türkçe: Fiiller ve Yapısal Analiz"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "7",
+    "konu": "Matematik: Cebirsel İfadeler ve Denklemler"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "8",
+    "konu": "Türkçe: Paragraf Bilgisi ve Anlatım Teknikleri"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "8",
+    "konu": "Matematik: Üslü Sayılar ve Fonksiyonlar"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Türk Dili ve Edebiyatı: Şiir Bilgisi ve Metin İnceleme"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Matematik: Kümeler ve Sayı Kümeleri"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Türk Dili ve Edebiyatı: Hikaye ve Roman Türleri"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Matematik: Fonksiyonlar ve İkinci Dereceden Denklemler"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Türk Dili ve Edebiyatı: Tiyatro ve Eleştiri"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Matematik: Trigonometri ve Analitik Geometri"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Türk Dili ve Edebiyatı: Cumhuriyet Dönemi Edebiyatı"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Matematik: Türev ve İntegral"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "TYT",
+    "konu": "Türkçe: Sözcükte Anlam ve Cümlede Anlam"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "TYT",
+    "konu": "Matematik: Temel Kavramlar ve Sayı Basamakları"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "AYT",
+    "konu": "Türk Dili ve Edebiyatı: Edebiyat Akımları ve Karşılaştırmalı Edebiyat"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "AYT",
+    "konu": "Matematik: Limit, Süreklilik ve Türev Uygulamaları"
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Fizik Bilimine Giriş"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Madde ve Özellikleri"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Hareket ve Kuvvet"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Enerji"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Isı ve Sıcaklık"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Elektrostatik"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Elektrik ve Manyetizma"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Basınç ve Kaldırma Kuvveti"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Dalgalar"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Optik"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Vektörler"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Bağıl Hareket"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Newton'un Hareket Yasaları"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Bir Boyutta Sabit İvmeli Hareket"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "İki Boyutta Hareket"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Enerji ve Güç"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "İtme ve Çizgisel Momentum"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Tork ve Denge"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Kütle Merkezi ve Basit Makineler"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Elektriksel Alan ve Potansiyel"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Manyetik Alan ve İndüksiyon"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Çembersel Hareket"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Kepler Yasaları ve Evrensel Kütleçekim"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Basit Harmonik Hareket"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Dalga Mekaniği"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Atom Fizigi ve Radyoaktivite"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Modern Fizik"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Modern Fizik Uygulamaları"
+  }
+]

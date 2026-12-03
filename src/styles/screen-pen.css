@@ -1,0 +1,101 @@
+/* Focus / Spotlight: saf nötr iOS buzlu cam bulanıklığı */
+.screen-pen-spotlight-blur {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+.screen-pen-overlay .screen-pen-canvas {
+  position: relative;
+  z-index: 1;
+}
+
+.screen-pen-radial {
+  position: fixed;
+  width: 416px;
+  height: 416px;
+  pointer-events: none;
+  z-index: 9998;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.45));
+  transform-origin: center center;
+}
+.screen-pen-radial::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 170px;
+  height: 170px;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: rgba(14, 14, 18, 0.42);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  pointer-events: none;
+  z-index: -1;
+}
+.screen-pen-radial.is-open {
+  animation: spRadialBloom 0.16s cubic-bezier(0.22, 1.24, 0.36, 1) both;
+}
+
+.screen-pen-hold-ring {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 2.5px solid color-mix(in srgb, var(--brand-accent) 85%, #fff);
+  background: color-mix(in srgb, var(--brand-accent) 16%, transparent);
+  pointer-events: none;
+  z-index: 9997;
+  animation: spHoldCharge 0.31s ease-out forwards;
+}
+
+@keyframes spRadialBloom {
+  from { opacity: 0; transform: scale(0.76); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes spHoldCharge {
+  from { opacity: 0.4; transform: scale(0.65); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+@keyframes spSnapPulse {
+  from { opacity: 0.9; transform: scale(0.45); }
+  to { opacity: 0; transform: scale(1.85); }
+}
+
+.screen-pen-cursor {
+  position: fixed;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9997;
+  border: 2px solid var(--nib-color, #ef4444);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  background: color-mix(in srgb, var(--nib-color, #ef4444) 24%, transparent);
+  transition: width 0.1s ease, height 0.1s ease, background-color 0.1s ease;
+}
+.screen-pen-cursor[data-mode="laser"] {
+  background: #ffffff;
+  box-shadow: 0 0 12px 3px var(--nib-color, #ef4444);
+}
+.screen-pen-cursor[data-mode="eraser"] {
+  border: 2px dashed rgba(148, 163, 184, 0.95);
+  background: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.35);
+}
+.screen-pen-snap-pulse {
+  position: fixed;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 2.5px solid var(--nib-color, #38bdf8);
+  pointer-events: none;
+  z-index: 9997;
+  animation: spSnapPulse 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-pen-radial.is-open, .screen-pen-hold-ring, .screen-pen-snap-pulse { animation: none; }
+}

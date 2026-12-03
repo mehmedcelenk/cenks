@@ -2,10 +2,10 @@ const siteUrl = 'https://anlatansorular.surge.sh/';
 const qrImageUrl = new URL('./site-qr.svg', import.meta.url).href;
 
 export function showSiteQr(): void {
-  let dialog = document.querySelector<HTMLDialogElement>('.site-qr-dialog');
+  let dialog = document.querySelector<HTMLDialogElement>('.site-qr-dialog.is-site-qr');
   if (!dialog) {
     dialog = document.createElement('dialog');
-    dialog.className = 'site-qr-dialog';
+    dialog.className = 'site-qr-dialog is-site-qr';
     dialog.setAttribute('aria-labelledby', 'site-qr-title');
     dialog.innerHTML = `
       <div class="site-qr-content">

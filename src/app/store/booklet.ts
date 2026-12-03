@@ -1,9 +1,11 @@
 import type { Question, SubjectId } from '../../data/question.ts';
 import type { BookletFilterMode } from '../../shared/question-filter.ts';
-import type { MutableAppState, ContentViewMode } from '../state-types.ts';
+import type { MutableAppState, ContentViewMode, QuestionSourceMode } from '../state-types.ts';
 
 export function createBookletActions(_state: MutableAppState) {
   return {
+    setQuestionSourceMode(mode: QuestionSourceMode): void { _state.questionSourceMode = mode; },
+    setVariantData(questions: readonly Question[]): void { _state.variantData = [...questions]; },
     setCurrentSubject(subject: SubjectId | null): void { _state.currentSubject = subject; },
     setSelectedCourses(courses: Iterable<string>): void { _state.selectedCourses = new Set(courses); },
     addSelectedCourse(course: string): void { _state.selectedCourses.add(course); },

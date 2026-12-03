@@ -1,0 +1,82 @@
+[
+  {
+    "id": "gen_5983_1",
+    "parent_question_id": 5983,
+    "subject": "FIZ",
+    "tema": "duz",
+    "soru": "Nehirde botlarıyla rafting yapan bir grup sporcu, kürek çekmektedir. Nehirdeki akıntının oluşturduğu kuvvetin büyüklüğü 20 N'dir. Sporcular akıntıyla aynı yönde toplam 120 N'lık kuvvetle kürek çekmektedirler. Buna göre, bot üzerindeki net kuvvetin büyüklüğü kaç N'dır?",
+    "secenekler": {
+      "A": "100",
+      "B": "40",
+      "C": "17",
+      "D": "140"
+    },
+    "dogru_cevap": "D",
+    "varyant_tohumu": 20261129,
+    "source": "evren:5983"
+  },
+  {
+    "id": "gen_1724_1",
+    "parent_question_id": 1724,
+    "subject": "FIZ",
+    "tema": "duz",
+    "soru": "Bir bisikletli doğuya doğru 123 m gidip duruyor. Daha sonra batıya doğru 88 m gidiyor. Buna göre, bisikletlinin yer değiştirmesi kaç m'dir?",
+    "secenekler": {
+      "A": "79",
+      "B": "211",
+      "C": "105",
+      "D": "35"
+    },
+    "dogru_cevap": "D",
+    "varyant_tohumu": 20261129,
+    "source": "evren:1724"
+  },
+  {
+    "id": "gen_2272_1",
+    "parent_question_id": 2272,
+    "subject": "FIZ",
+    "tema": "duz",
+    "soru": "Celsius termometresinde 59 °C okunan sıcaklık değeri, Kelvin ölçekli termometrede kaç olur?",
+    "secenekler": {
+      "A": "386",
+      "B": "359",
+      "C": "305",
+      "D": "332"
+    },
+    "dogru_cevap": "D",
+    "varyant_tohumu": 20261129,
+    "source": "evren:2272"
+  },
+  {
+    "id": "gen_3726_1",
+    "parent_question_id": 3726,
+    "subject": "FIZ",
+    "tema": "duz",
+    "soru": "Erime sıcaklığındaki 9 kg buzu eritmek için gerekli olan ısı kaç kJ'dür? (Suyun donma ısısı 366 kJ/kg)",
+    "secenekler": {
+      "A": "375",
+      "B": "1647",
+      "C": "3294",
+      "D": "750"
+    },
+    "dogru_cevap": "C",
+    "varyant_tohumu": 20261129,
+    "source": "evren:3726"
+  },
+  {
+    "id": "gen_4603_1",
+    "parent_question_id": 4603,
+    "subject": "FIZ",
+    "tema": "duz",
+    "soru": "Bir araç 54 metrelik bir yolu 2 saniyede, ardından 18 metrelik bir yolu 1 saniyede tamamlıyor. Aracın toplam yolculuk süresindeki ortalama hızının büyüklüğü kaç m/s'dir?",
+    "secenekler": {
+      "A": "18",
+      "B": "24",
+      "C": "27",
+      "D": "36"
+    },
+    "dogru_cevap": "B",
+    "varyant_tohumu": 20261129,
+    "source": "evren:4603"
+  }
+]

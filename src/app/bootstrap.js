@@ -6,10 +6,12 @@ import { initBookletCanvasZoom, initTheme, initAccentColor, setColumnCount } fro
 import { StorageKeys } from '../shared/storage-keys.ts';
 import { loadSavedChoices } from '../features/answers/marking.ts';
 import { initChoiceElimination } from '../features/annotations/eliminate-choice.ts';
-import { initTextHighlighter } from '../features/annotations/highlighter.ts';
 import { initRoomFeature } from '../features/classroom/room-ui.ts';
 import { initEnglish } from '../features/english/init.ts';
 import { loadLibraryData } from '../features/library/library-model.ts';
+import { initCatalog } from '../features/library/catalog-init.ts';
+import { initQuestionAids } from '../features/library/question-aids.ts';
+import { LIBRARY_CATALOG_ENABLED } from '../shared/library-catalog-config.ts';
 import { initLibrary } from '../features/library/init.ts';
 import { initAnswers } from '../features/answers/init.ts';
 import { initAppearance } from '../features/appearance/init.ts';
@@ -32,6 +34,7 @@ import { setUnifiedMode } from '../features/booklet/filter.ts';
 import { roomService } from '../features/classroom/room-service.ts';
 import { closeSubjectDrawer, openSubjectDrawer } from '../features/subjects/drawer.ts';
 import { setSubject } from '../features/subjects/selection.js';
+import { initAppUpdate } from './update.ts';
 
 export async function startApp() {
   initializeStudySession();
@@ -58,9 +61,10 @@ export async function startApp() {
   initEnglish();
   initBookletCanvasZoom();
   initChoiceElimination();
-  initTextHighlighter();
   initRoomFeature();
   initLibrary();
+  initQuestionAids();
+  if (LIBRARY_CATALOG_ENABLED) initCatalog();
   try {
     initApp();
     const hasActiveRoom = await roomService.restoreSessionIfActive().catch(error => {
@@ -74,10 +78,14 @@ export async function startApp() {
       createRoom: (roomName) => roomService.createRoom(roomName),
       joinRoom: (target) => roomService.joinRoom(target),
       listOpenRooms: () => roomService.listOpenRooms(),
+      leaveRoom: () => roomService.leaveRoom(),
+      getRoomState: () => roomService.getState(),
+      subscribeRoom: (listener) => roomService.subscribe(listener),
       loadSubject: setSubject,
       openSubjectDrawer,
       setUnifiedMode,
     }, { autoShow: !hasActiveRoom });
+    initAppUpdate(roomService);
   } catch (error) {
     console.error(error);
   }

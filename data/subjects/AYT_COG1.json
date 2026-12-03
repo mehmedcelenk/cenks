@@ -37,7 +37,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Yeryüzünde, sıcak ve nemli iklim koşullarına sahip alanlar ile biyoçeşitliliğin fazla olduğu alanların dağılışı arasında yakın bir ilişki vardır.\n\nBuna göre haritada numaralandırılan alanların hangilerinde <span class=\"vocab-word concept-word\" data-tr=\"Bir alanda yaşayan canlı türlerinin ve bunların oluşturduğu çeşitliliğin bütünüdür. Tür, gen ve ekosistem çeşitliliğini kapsar.\n💡 İpucu: Sıcak-nemli iklim ve engebeli arazide artar, kurak alanlarda azalır.\" data-note=\"biyoçeşitlilik\" onclick=\"showVocabBubble(this, event)\">biyoçeşitlilik</span> daha fazladır?"
   },
   {
     "id": 52066,
@@ -57,7 +58,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "I. <span class=\"vocab-word concept-word\" data-tr=\"İklimin soğumasıyla buzulların genişleyip karaları kaplamasıdır. Deniz seviyesini düşürerek kara alanlarını genişletir.\n💡 İpucu: Deniz seviyesi düşünce karalar birleşir.\" data-note=\"buzullaşma\" onclick=\"showVocabBubble(this, event)\">Buzullaşma</span> sonucu deniz seviyesindeki alçalmalara bağlı olarak bazı karaların genişlemesi\n\nII. Levha hareketlerine bağlı olarak canlıların yayılış alanlarının değişiklik göstermesi\n\nIII. Engebeli bölgelerin düz bölgelere göre daha zengin bitki ve hayvan türlerine sahip olması\n\nIV. Rüzgâr hızına bağlı olarak polen ve tohum taşınımında değişim gerçekleşmesi\n\nBiyoçeşitliliğin değişmesine neden olan yukarıdaki olaylardan hangileri <span class=\"vocab-word concept-word\" data-tr=\"Geçmiş jeolojik dönemlerdeki yer şekilleri, iklim ve canlı dağılışını inceleyen coğrafya dalıdır. Buzullaşma ve levha hareketleri bu kapsamda değerlendirilir.\n💡 İpucu: &quot;Geçmişte&quot; olan doğa olayları denince akla gelir.\" data-note=\"paleocoğrafya\" onclick=\"showVocabBubble(this, event)\">paleocoğrafya</span> kökenlidir?"
   },
   {
     "id": 52067,
@@ -77,7 +79,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Yeryüzünde biyoçeşitliliği etkileyen önemli faktörlerden biri de su ve nem koşullarıdır. <span class=\"vocab-word concept-word\" data-tr=\"Bir alanda yaşayan canlı türlerinin ve bunların oluşturduğu çeşitliliğin bütünüdür. Tür, gen ve ekosistem çeşitliliğini kapsar.\n💡 İpucu: Sıcak-nemli iklim ve engebeli arazide artar, kurak alanlarda azalır.\" data-note=\"biyoçeşitlilik\" onclick=\"showVocabBubble(this, event)\">Biyoçeşitlilik</span> yıllık ortalama yağış miktarının çok düşük olduğu alanlarda azalmaktadır.\n\nHaritada numaralandırılan alanların hangisinde bu çeşitliliğin daha az olduğu söylenebilir?"
   },
   {
     "id": 52068,
@@ -98,7 +101,7 @@
     "sekilli": true,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "Aşağıdaki haritada bazı alanlar numaralandırılarak koyu renkle gösterilmiştir.\n\nBu alanların hangilerinde <span class=\"vocab-word concept-word\" data-tr=\"Volkanizma yer altı mağmasıyla oluşur; Karstik şekiller kalkerin erimesiyle; Falez dik kıyı uçurumu; Tombolo saplı adadır.\n💡 İpucu: Kalker/kireçtaşı erimesi ve mağara/obruk = **Karstik** (Akdeniz). Dalga aşındırmasıyla uçurum = **Falez** (Karadeniz/Akdeniz). Adayı karaya bağlayan dalga kumu = **Tombolo** (Sinop, Kapıdağ).\" data-note=\"Yer Şekilleri (Volkanizma, Falez, Karstik, Tombolo)\" onclick=\"showVocabBubble(this, event)\">kuraklık</span>, ekstrem bir doğa olayı olarak değerlendirilemez?"
+    "soru_xray": "Aşağıdaki haritada bazı alanlar numaralandırılarak koyu renkle gösterilmiştir.\n\nBu alanların hangilerinde <span class=\"vocab-word concept-word\" data-tr=\"Volkanizma yer altı mağmasıyla oluşur; Karstik şekiller kalkerin erimesiyle; Falez dik kıyı uçurumu; Tombolo saplı adadır.\n💡 İpucu: Kalker/kireçtaşı erimesi ve mağara/obruk = **Karstik** (Akdeniz). Dalga aşındırmasıyla uçurum = **Falez** (Karadeniz/Akdeniz). Adayı karaya bağlayan dalga kumu = **Tombolo** (Sinop, Kapıdağ).\" data-note=\"Yer Şekilleri (Volkanizma, Falez, Karstik, Tombolo)\" onclick=\"showVocabBubble(this, event)\">kuraklık</span>, <span class=\"vocab-word concept-word\" data-tr=\"Doğal koşulların çok dışına çıkan, seyrek görülen ve büyük etki bırakan doğa olaylarıdır. Kuraklık, sel, fırtına gibi olaylar buna örnektir.\n💡 İpucu: &quot;Normalin çok ötesinde&quot; anlamına gelen sıfattır.\" data-note=\"ekstrem doğa olayı\" onclick=\"showVocabBubble(this, event)\">ekstrem</span> bir doğa olayı olarak değerlendirilemez?"
   },
   {
     "id": 52069,
@@ -140,7 +143,8 @@
     "puan": 1.0,
     "kredi": 1,
     "secenekler_xray": {
-      "C": "<span class=\"vocab-word concept-word\" data-tr=\"**Tsunami** deniz tabanındaki şiddetli tektonik deprem/volkanizmayla oluşur (Büyük Okyanus ve Akdeniz kıyıları riskli); **selde** dere yatakları imara açılmamalı, doğal drenaj korunmalı; **deprem sonrası** elektrik, gaz ve su vanaları kapatılmalıdır.\n💡 İpucu: **Tsunami = deniz tabanı depremi**, **Sel = dere yatağı imarı**, **Deprem sonrası = vanaları kapat**. Üç önlemi karıştırma!\" data-note=\"Doğal Afetler (Tsunami, Sel, Deprem Önlemleri)\" onclick=\"showVocabBubble(this, event)\">Tsunami</span> oluşturabilmeleri"
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"**Tsunami** deniz tabanındaki şiddetli tektonik deprem/volkanizmayla oluşur (Büyük Okyanus ve Akdeniz kıyıları riskli); **selde** dere yatakları imara açılmamalı, doğal drenaj korunmalı; **deprem sonrası** elektrik, gaz ve su vanaları kapatılmalıdır.\n💡 İpucu: **Tsunami = deniz tabanı depremi**, **Sel = dere yatağı imarı**, **Deprem sonrası = vanaları kapat**. Üç önlemi karıştırma!\" data-note=\"Doğal Afetler (Tsunami, Sel, Deprem Önlemleri)\" onclick=\"showVocabBubble(this, event)\">Tsunami</span> oluşturabilmeleri",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Toprak ve kaya kütlelerinin yer çekimi etkisiyle yamaçtan aşağı kaymasıdır. Yağış ve eğim riski artırır.\n💡 İpucu: &quot;Toprak kayması&quot; ile eş anlamlıdır.\" data-note=\"heyelan\" onclick=\"showVocabBubble(this, event)\">Heyelan</span> meydana getirebilmeleri"
     }
   },
   {
@@ -163,8 +167,11 @@
     "puan": 1.0,
     "kredi": 1,
     "secenekler_xray": {
-      "B": "Mega <span class=\"vocab-word concept-word\" data-tr=\"**Tsunami** deniz tabanındaki şiddetli tektonik deprem/volkanizmayla oluşur (Büyük Okyanus ve Akdeniz kıyıları riskli); **selde** dere yatakları imara açılmamalı, doğal drenaj korunmalı; **deprem sonrası** elektrik, gaz ve su vanaları kapatılmalıdır.\n💡 İpucu: **Tsunami = deniz tabanı depremi**, **Sel = dere yatağı imarı**, **Deprem sonrası = vanaları kapat**. Üç önlemi karıştırma!\" data-note=\"Doğal Afetler (Tsunami, Sel, Deprem Önlemleri)\" onclick=\"showVocabBubble(this, event)\">tsunami</span> oluşumu"
-    }
+      "B": "Mega <span class=\"vocab-word concept-word\" data-tr=\"**Tsunami** deniz tabanındaki şiddetli tektonik deprem/volkanizmayla oluşur (Büyük Okyanus ve Akdeniz kıyıları riskli); **selde** dere yatakları imara açılmamalı, doğal drenaj korunmalı; **deprem sonrası** elektrik, gaz ve su vanaları kapatılmalıdır.\n💡 İpucu: **Tsunami = deniz tabanı depremi**, **Sel = dere yatağı imarı**, **Deprem sonrası = vanaları kapat**. Üç önlemi karıştırma!\" data-note=\"Doğal Afetler (Tsunami, Sel, Deprem Önlemleri)\" onclick=\"showVocabBubble(this, event)\">tsunami</span> oluşumu",
+      "A": "Yeryüzünde <span class=\"vocab-word concept-word\" data-tr=\"Gök taşı çarpması veya volkanik patlama sonucu yüzeyde oluşan çukur şeklindeki çöküntüdür.\n💡 İpucu: Hem volkan hem gök taşı için kullanılır.\" data-note=\"krater\" onclick=\"showVocabBubble(this, event)\">krater</span> oluşumu",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"İklimin uzun dönemde doğal veya insan kaynaklı nedenlerle değişmesidir. Sera gazı artışı başlıca insan etkisidir.\n💡 İpucu: Ulaşım ve orman kaybı insan kaynaklı; kıta kayması doğal nedendir.\" data-note=\"iklim değişikliği\" onclick=\"showVocabBubble(this, event)\">İklim değişikliği</span>"
+    },
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Doğal koşulların çok dışına çıkan, seyrek görülen ve büyük etki bırakan doğa olaylarıdır. Kuraklık, sel, fırtına gibi olaylar buna örnektir.\n💡 İpucu: &quot;Normalin çok ötesinde&quot; anlamına gelen sıfattır.\" data-note=\"ekstrem doğa olayı\" onclick=\"showVocabBubble(this, event)\">Ekstrem</span> doğa olaylarının büyük çoğunluğu Dünya'nın doğal sistemleri ile ilişkilidir. Ancak Dünya için astronomik kökenli etkenler de büyük tehlikelere neden olabilmektedir. Örneğin atmosfere giren büyük gök taşları veya dev asteroitler yer kabuğuna çarptıklarında onlarca atom bombası şiddetinde patlamalara neden olabilir. Bu <span class=\"vocab-word concept-word\" data-tr=\"Doğal koşulların çok dışına çıkan, seyrek görülen ve büyük etki bırakan doğa olaylarıdır. Kuraklık, sel, fırtına gibi olaylar buna örnektir.\n💡 İpucu: &quot;Normalin çok ötesinde&quot; anlamına gelen sıfattır.\" data-note=\"ekstrem doğa olayı\" onclick=\"showVocabBubble(this, event)\">ekstrem</span> doğa olayının yaşanması durumunda aşağıdaki olaylardan hangisinin gerçekleşmesi beklenmez?"
   },
   {
     "id": 52072,
@@ -184,7 +191,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Sanayi ve teknolojinin gelişmesi ile modern tesislerin kurulması, farklı iş alanlarının ortaya çıkmasıyla artan iş gücü ihtiyacı kırsal yerleşmelerde yaşayan insanlar için çekici hâle gelmiş ve şehirlere hızlı bir <span class=\"vocab-word concept-word\" data-tr=\"İnsanların yaşadıkları yeri kalıcı veya geçici olarak değiştirmesidir. İş, doğal afet ve savaş gibi nedenlerle olur.\n💡 İpucu: Kırdan kente iş bulmak için yapılan hareket.\" data-note=\"göç\" onclick=\"showVocabBubble(this, event)\">göç</span> hareketini başlatmıştır.\n\nAşağıdakilerden hangisi bu <span class=\"vocab-word concept-word\" data-tr=\"İnsanların yaşadıkları yeri kalıcı veya geçici olarak değiştirmesidir. İş, doğal afet ve savaş gibi nedenlerle olur.\n💡 İpucu: Kırdan kente iş bulmak için yapılan hareket.\" data-note=\"göç\" onclick=\"showVocabBubble(this, event)\">göç</span> hareketinin olumsuz sonuçlarından biri değildir?",
+    "secenekler_xray": {
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Yol, su, kanalizasyon, elektrik gibi temel hizmet tesislerinin bütünüdür. Hızlı nüfus artışında yetersiz kalabilir.\n💡 İpucu: Şehirlerin &quot;temel hizmetleri&quot; olarak düşünülebilir.\" data-note=\"alt yapı\" onclick=\"showVocabBubble(this, event)\">Alt yapı</span> hizmetlerinin yetersiz hâle gelmesi"
+    }
   },
   {
     "id": 52073,
@@ -204,7 +215,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Türkiye'nin önemli kalkınma projelerinden biri de <span class=\"vocab-word concept-word\" data-tr=\"Doğu Karadeniz illerinde doğal kaynakları değerlendirip yaşam kalitesini yükseltmeyi amaçlayan bölgesel kalkınma projesidir.\n💡 İpucu: Karadeniz&#x27;in doğusundaki illeri kapsayan proje.\" data-note=\"Doğu Karadeniz Projesi (DOKAP)\" onclick=\"showVocabBubble(this, event)\">Doğu Karadeniz Projesi</span>'dir. Bu projenin hayata geçmesiyle bölgede birçok değişimin olması beklenmektedir.\n\nAşağıdakilerden hangisi bu projeye bağlı olarak beklenen değişimlerden biri değildir?",
+    "secenekler_xray": {
+      "A": "Başta <span class=\"vocab-word concept-word\" data-tr=\"Yüksek ve serin platolarda doğa ile iç içe dinlenmeye dayanan turizm türüdür.\n💡 İpucu: &#x27;Yayla&#x27; kelimesi yüksek, serin çayırlık alanları anlatır.\" data-note=\"Yayla Turizmi\" onclick=\"showVocabBubble(this, event)\">yayla</span> alanlarında olmak üzere turizm faaliyetlerinin gelişmesi"
+    }
   },
   {
     "id": 52074,
@@ -224,7 +239,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Bölgeler arası gelişmişlik farklarını ve buna bağlı ortaya çıkan sorunları azaltmak amacıyla bazı <span class=\"vocab-word concept-word\" data-tr=\"Geri kalmış bölgelerin ekonomik ve sosyal gelişimini hızlandırmak için hazırlanan planlı yatırım programıdır.\n💡 İpucu: &#x27;Bölgesel&#x27; + &#x27;kalkınma&#x27; = bir bölgeyi kalkındırma amacı taşıyan proje.\" data-note=\"Bölgesel Kalkınma Projesi\" onclick=\"showVocabBubble(this, event)\">bölgesel kalkınma projeleri</span> hayata geçirilmiştir. Bunlardan biri de <span class=\"vocab-word concept-word\" data-tr=\"Konya Ovası&#x27;nda sulama, tarım ve sanayiyi geliştirmeyi amaçlayan bölgesel kalkınma projesidir. Su kaynaklarının verimli kullanımını hedefler.\n💡 İpucu: Kısaltması KOP&#x27;tur; sulama ön plandadır.\" data-note=\"Konya Ovası Kalkınma Projesi\" onclick=\"showVocabBubble(this, event)\">Konya Ovası Kalkınma Projesi</span>'dir.\n\nAşağıdakilerden hangisi bu projenin amaçlarından biri değildir?",
+    "secenekler_xray": {
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Güneş, rüzgâr ve su gibi kendini sürekli yenileyen kaynaklardan elde edilen enerjidir.\n💡 İpucu: Tükenmez ve çevreye daha az zarar verir.\" data-note=\"yenilenebilir enerji\" onclick=\"showVocabBubble(this, event)\">Yenilenebilir enerji</span> uygulamalarının desteklenmesi"
+    }
   },
   {
     "id": 52075,
@@ -284,7 +303,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Aşağıdaki haritada büyük <span class=\"vocab-word concept-word\" data-tr=\"İnsanların ortak dil, din, yaşam biçimi ve geleneklerini paylaştıkları geniş coğrafi alanlardır. Sınırları genellikle kademeli geçiş gösterir, keskin çizgilerle ayrılmaz.\n💡 İpucu: Aynı kültür bölgesindeki yerler benzer mimari, kıyafet ve tarım özellikleri taşır.\" data-note=\"Kültür Bölgesi\" onclick=\"showVocabBubble(this, event)\">kültür bölgeleri</span> içerisinde kalan bazı alanlar numaralandırılarak gösterilmiştir. Bu alanlardan hangileri aynı <span class=\"vocab-word concept-word\" data-tr=\"İnsanların ortak dil, din, yaşam biçimi ve geleneklerini paylaştıkları geniş coğrafi alanlardır. Sınırları genellikle kademeli geçiş gösterir, keskin çizgilerle ayrılmaz.\n💡 İpucu: Aynı kültür bölgesindeki yerler benzer mimari, kıyafet ve tarım özellikleri taşır.\" data-note=\"Kültür Bölgesi\" onclick=\"showVocabBubble(this, event)\">kültür bölgesi</span> içerisinde yer alır?"
   },
   {
     "id": 52078,
@@ -304,7 +324,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "I. <span class=\"vocab-word concept-word\" data-tr=\"Güney Amerika&#x27;da Amazon Nehri ve kollarının yayıldığı, dünyanın en büyük yağmur ormanlarıyla kaplı alçak düzlüklerdir. Yoğun yağış ve sık orman örtüsü nedeniyle tarım yerine avcılık ve balıkçılığa elverişlidir.\n💡 İpucu: Ekvatoral iklim bölgesinde yer aldığı için yıl boyunca sıcak ve yağışlıdır.\" data-note=\"Amazon Havzası\" onclick=\"showVocabBubble(this, event)\">Amazon Havzası</span>'nda avcılık ve balıkçılık yapmışlardır. II. <span class=\"vocab-word concept-word\" data-tr=\"Güney Amerika&#x27;nın batı kıyısı boyunca uzanan, dünyanın en uzun kıyı dağ sırasıdır. Yüksek kesimlerinde İnka gibi medeniyetler şehirler kurmuştur.\n💡 İpucu: Pasifik kıyısı ile Amazon Havzası arasında doğal bir engel oluşturur.\" data-note=\"And Dağları\" onclick=\"showVocabBubble(this, event)\">And Dağları</span>'nın yüksek kesimlerinde şehirler inşa etmişlerdir. III. Meskenlerini genellikle ahşaptan inşa etmişlerdir. IV. Temel geçim kaynaklarını patates ve mısır tarımı oluşturur. Yukarıdakilerden hangileri <span class=\"vocab-word concept-word\" data-tr=\"Güney Amerika&#x27;da And Dağları&#x27;nın yüksek kesimlerinde kurulmuş, ileri tarım ve taş mimarisiyle ünlü bir Amerika yerli medeniyetidir. Patates ve mısır tarımının yanı sıra merkezi devlet örgütlenmesiyle tanınır.\n💡 İpucu: Amazon yağmur ormanlarında ahşap ev yapan medeniyetler İnka değil, diğer Amerika yerli topluluklarıdır.\" data-note=\"İnka Medeniyeti\" onclick=\"showVocabBubble(this, event)\">İnka</span> medeniyetinin özellikleri arasında bulunur?"
   },
   {
     "id": 52079,
@@ -324,7 +345,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Türklerin İslamiyet'i kabul etmesiyle birlikte Türk kültürünün belirli ögeleri İslam mimarisine aktarılarak cami, <span class=\"vocab-word concept-word\" data-tr=\"İslam dünyasında dinî ve pozitif bilimlerin okutulduğu eğitim kurumudur. Genellikle camilerin yanında veya külliye içinde yer alır.\n💡 İpucu: Osmanlı&#x27;da günümüz üniversitelerinin karşılığı sayılan Sahn-ı Seman gibi büyük medreseler kurulmuştur.\" data-note=\"Medrese\" onclick=\"showVocabBubble(this, event)\">medrese</span> ve <span class=\"vocab-word concept-word\" data-tr=\"Camiyi merkez alarak çevresinde medrese, kütüphane, hastane, aşevi ve hamam gibi yapıları barındıran yapılar topluluğudur. Osmanlı şehirlerinin sosyal ve kültürel merkezini oluşturur.\n💡 İpucu: Külliyeler şehrin yalnızca ibadet değil eğitim ve yardım işlevlerini de tek çatı altında toplar.\" data-note=\"Külliye\" onclick=\"showVocabBubble(this, event)\">külliye</span> gibi yapılarla çeşitli bölgelerde <span class=\"vocab-word concept-word\" data-tr=\"Türklerin İslamiyet&#x27;i kabulünden sonra Türk kültür ögeleriyle İslam sanatının kaynaşmasıyla oluşan özgün mimari üsluptur. Cami, medrese ve külliye bu mimarinin başlıca yapı türleridir.\n💡 İpucu: Bu eserler Türklerin yoğun yaşadığı ve uzun süre hüküm sürdüğü bölgelerde yoğunlaşır.\" data-note=\"Türk-İslam Mimarisi\" onclick=\"showVocabBubble(this, event)\">Türk-İslam mimarisinin</span> özgün eserleri oluşturulmuştur. Haritada numaralandırılarak gösterilen bölgelerin hangisinde bu eserlerin daha az bulunduğu söylenebilir?"
   },
   {
     "id": 52080,
@@ -384,7 +406,10 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Bir ülkedeki nüfusu yaşça küçükten büyüğe sıraladığımızda tam ortada kalan kişinin yaşıdır. Nüfusun genç ya da yaşlı yapısını gösteren önemli bir göstergedir.\n💡 İpucu: Doğurganlık azaldıkça ve sağlık koşulları iyileştikçe ortanca yaş yükselir.\" data-note=\"Ortanca Yaş\" onclick=\"showVocabBubble(this, event)\">Ortanca yaş</span>, tüm dönemlerde sürekli azalma eğilimindedir."
+    }
   },
   {
     "id": 52083,
@@ -444,7 +469,12 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Doğu Anadolu&#x27;da hayvancılıkla uğraşanların mevsimlik olarak kullandığı küçük geçici yerleşme türüdür. Yayla yerleşmelerinin bölgesel adlarından biridir.\n💡 İpucu: Kom, oba ve ağıl gibi adlar Türkiye&#x27;de geçici kırsal yerleşme tiplerini gösterir.\" data-note=\"Kom\" onclick=\"showVocabBubble(this, event)\">Kom</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Hayvanların barındırıldığı, genellikle taş veya kerpiçten yapılan kırsal yerleşme veya yapı türüdür. Türkiye&#x27;de daha çok hayvancılığın yapıldığı bölgelerde görülür.\n💡 İpucu: Ağıl, oba ve kom gibi adlar Türkiye&#x27;de kırsal yerleşmelerin küçük ve geçici türlerini ifade eder.\" data-note=\"Ağıl\" onclick=\"showVocabBubble(this, event)\">Ağıl</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Yayla hayvancılığı yapanların mevsimlik olarak kurduğu küçük ve geçici kırsal yerleşmedir. Genellikle yaz aylarında hayvan otlatmak için kullanılır.\n💡 İpucu: Yörükler gibi göçebe hayvancılık yapan toplulukların bıraktığı yerleşme adlarındandır.\" data-note=\"Oba\" onclick=\"showVocabBubble(this, event)\">Oba</span>"
+    }
   },
   {
     "id": 52086,
@@ -484,7 +514,10 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Tibet&#x27;in başkenti olan ve Budizmin kutsal merkezlerinden sayılan şehirdir. Dalai Lama&#x27;nın geleneksel merkezi olmasıyla tanınır.\n💡 İpucu: Kudüs, Mekke ve Roma dinî açıdan önemli şehirlerken Lhasa Budist dünyasının kutsal şehridir.\" data-note=\"Lhasa\" onclick=\"showVocabBubble(this, event)\">Lhasa</span>"
+    }
   },
   {
     "id": 52088,
@@ -664,7 +697,11 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Bir ülkenin yurt dışından satın aldığı mal ve hizmetlerin toplamıdır.\n💡 İpucu: Ülkeden döviz çıkışına yol açar.\" data-note=\"dış alım\" onclick=\"showVocabBubble(this, event)\">Dış alım</span> her dönemde dış satımdan daha fazladır.",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Bir ülkenin yurt dışına sattığı mal ve hizmetlerin toplamıdır.\n💡 İpucu: Ülkeye döviz girdisi sağlar.\" data-note=\"dış satım\" onclick=\"showVocabBubble(this, event)\">Dış satım</span> 1993-1996 yılları arasında sürekli artmıştır."
+    }
   },
   {
     "id": 52097,
@@ -724,7 +761,14 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Kars&#x27;ta Türkiye-Ermenistan sınırında yer alan, Orta Çağ&#x27;dan kalma antik kent kalıntılarıdır.\n💡 İpucu: UNESCO Dünya Mirası listesindedir.\" data-note=\"Ani Arkeolojik Alanı\" onclick=\"showVocabBubble(this, event)\">Ani Arkeolojik Alanı</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Trabzon&#x27;un Maçka ilçesinde dik bir kayalığa oyulmuş tarihî Rum Ortodoks manastırıdır.\n💡 İpucu: Karadeniz&#x27;in simge turistik yapısıdır.\" data-note=\"Sümela Manastırı\" onclick=\"showVocabBubble(this, event)\">Sümela Manastırı</span>",
+      "C": "Erzurum <span class=\"vocab-word concept-word\" data-tr=\"Erzurum&#x27;da Selçuklu dönemine ait, iki minaresiyle tanınan tarihî medresedir.\n💡 İpucu: Anadolu Selçuklu mimarisinin önemli örneğidir.\" data-note=\"Çifte Minareli Medrese\" onclick=\"showVocabBubble(this, event)\">Çifte Minareli Medrese</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Kars şehir merkezindeki tarihî tepede yer alan, Osmanlı döneminde onarılmış kaledir.\n💡 İpucu: Şehrin simgesi konumundadır.\" data-note=\"Kars Kalesi\" onclick=\"showVocabBubble(this, event)\">Kars Kalesi</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Erzurum&#x27;da yer alan ve kış turizmiyle ünlü yüksek dağ kütlesidir.\n💡 İpucu: Kayak merkeziyle bilinir.\" data-note=\"Palandöken Dağları\" onclick=\"showVocabBubble(this, event)\">Palandöken Dağları</span>"
+    }
   },
   {
     "id": 52100,
@@ -764,7 +808,14 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"1945&#x27;te kurulmuş, dünya barışını korumak ve ülkeler arası işbirliğini sağlamak için çalışan en kapsamlı uluslararası örgüttür.\n💡 İpucu: İkinci Dünya Savaşı sonrası kuruldu; Türkiye de kurucu üyelerindendir.\" data-note=\"Birleşmiş Milletler (BM)\" onclick=\"showVocabBubble(this, event)\">Birleşmiş Milletler</span> (<span class=\"vocab-word concept-word\" data-tr=\"1945&#x27;te kurulmuş, dünya barışını korumak ve ülkeler arası işbirliğini sağlamak için çalışan en kapsamlı uluslararası örgüttür.\n💡 İpucu: İkinci Dünya Savaşı sonrası kuruldu; Türkiye de kurucu üyelerindendir.\" data-note=\"Birleşmiş Milletler (BM)\" onclick=\"showVocabBubble(this, event)\">BM</span>)",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"1969&#x27;da kurulmuş, İslam ülkeleri arasındaki dayanışmayı ve işbirliğini geliştirmeyi amaçlayan uluslararası örgüttür.\n💡 İpucu: Üye sayısının çoğunluğu Müslüman nüfuslu ülkelerden oluşur.\" data-note=\"İslam İşbirliği Teşkilatı (İİT)\" onclick=\"showVocabBubble(this, event)\">İslam İşbirliği Teşkilatı</span> (<span class=\"vocab-word concept-word\" data-tr=\"1969&#x27;da kurulmuş, İslam ülkeleri arasındaki dayanışmayı ve işbirliğini geliştirmeyi amaçlayan uluslararası örgüttür.\n💡 İpucu: Üye sayısının çoğunluğu Müslüman nüfuslu ülkelerden oluşur.\" data-note=\"İslam İşbirliği Teşkilatı (İİT)\" onclick=\"showVocabBubble(this, event)\">İİT</span>)",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Petrol ihraç eden ülkelerin petrol üretimini ve fiyatlarını birlikte düzenlemek için kurduğu uluslararası ekonomik örgüttür.\n💡 İpucu: Petrol fiyatlarını kontrol ederek dünya ekonomisinde söz sahibidir.\" data-note=\"Petrol İhraç Eden Ülkeler Örgütü (OPEC)\" onclick=\"showVocabBubble(this, event)\">Petrol İhraç Eden Ülkeler Örgütü</span> (<span class=\"vocab-word concept-word\" data-tr=\"Petrol ihraç eden ülkelerin petrol üretimini ve fiyatlarını birlikte düzenlemek için kurduğu uluslararası ekonomik örgüttür.\n💡 İpucu: Petrol fiyatlarını kontrol ederek dünya ekonomisinde söz sahibidir.\" data-note=\"Petrol İhraç Eden Ülkeler Örgütü (OPEC)\" onclick=\"showVocabBubble(this, event)\">OPEC</span>)",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"1949&#x27;da kurulmuş, üye ülkelerin ortak savunmasını sağlamayı amaçlayan askeri ittifaktır.\n💡 İpucu: Bir üyeye yapılan saldırı, tüm üyelere yapılmış sayılır.\" data-note=\"Kuzey Atlantik Antlaşması Örgütü (NATO)\" onclick=\"showVocabBubble(this, event)\">Kuzey Atlantik Antlaşması Örgütü</span> (<span class=\"vocab-word concept-word\" data-tr=\"1949&#x27;da kurulmuş, üye ülkelerin ortak savunmasını sağlamayı amaçlayan askeri ittifaktır.\n💡 İpucu: Bir üyeye yapılan saldırı, tüm üyelere yapılmış sayılır.\" data-note=\"Kuzey Atlantik Antlaşması Örgütü (NATO)\" onclick=\"showVocabBubble(this, event)\">NATO</span>)",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Ekonomik kalkınmayı ve dünya ticaretini desteklemek için gelişmiş ülkelerin oluşturduğu uluslararası ekonomik örgüttür.\n💡 İpucu: Genellikle gelişmiş ülkelerin üye olduğu bir &#x27;zenginler kulübü&#x27; olarak bilinir.\" data-note=\"Ekonomik İşbirliği ve Kalkınma Örgütü (OECD)\" onclick=\"showVocabBubble(this, event)\">Ekonomik İşbirliği ve Kalkınma Örgütü</span> (<span class=\"vocab-word concept-word\" data-tr=\"Ekonomik kalkınmayı ve dünya ticaretini desteklemek için gelişmiş ülkelerin oluşturduğu uluslararası ekonomik örgüttür.\n💡 İpucu: Genellikle gelişmiş ülkelerin üye olduğu bir &#x27;zenginler kulübü&#x27; olarak bilinir.\" data-note=\"Ekonomik İşbirliği ve Kalkınma Örgütü (OECD)\" onclick=\"showVocabBubble(this, event)\">OECD</span>)"
+    }
   },
   {
     "id": 52102,
@@ -784,7 +835,14 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"1969&#x27;da kurulmuş, İslam ülkeleri arasındaki dayanışmayı ve işbirliğini geliştirmeyi amaçlayan uluslararası örgüttür.\n💡 İpucu: Üye sayısının çoğunluğu Müslüman nüfuslu ülkelerden oluşur.\" data-note=\"İslam İşbirliği Teşkilatı (İİT)\" onclick=\"showVocabBubble(this, event)\">İslam İşbirliği Teşkilatı</span> (<span class=\"vocab-word concept-word\" data-tr=\"1969&#x27;da kurulmuş, İslam ülkeleri arasındaki dayanışmayı ve işbirliğini geliştirmeyi amaçlayan uluslararası örgüttür.\n💡 İpucu: Üye sayısının çoğunluğu Müslüman nüfuslu ülkelerden oluşur.\" data-note=\"İslam İşbirliği Teşkilatı (İİT)\" onclick=\"showVocabBubble(this, event)\">İİT</span>)",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Gelişmekte olan sekiz Müslüman ülkenin ekonomik işbirliğini güçlendirmek için kurduğu uluslararası örgüttür.\n💡 İpucu: Türkiye&#x27;nin de kurucu üyesi olduğu bir örgüttür.\" data-note=\"Gelişen Sekiz Ülke (D-8)\" onclick=\"showVocabBubble(this, event)\">Gelişen Sekiz Ülke</span> (<span class=\"vocab-word concept-word\" data-tr=\"Gelişmekte olan sekiz Müslüman ülkenin ekonomik işbirliğini güçlendirmek için kurduğu uluslararası örgüttür.\n💡 İpucu: Türkiye&#x27;nin de kurucu üyesi olduğu bir örgüttür.\" data-note=\"Gelişen Sekiz Ülke (D-8)\" onclick=\"showVocabBubble(this, event)\">D-8</span>)",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Ekonomik kalkınmayı ve dünya ticaretini desteklemek için gelişmiş ülkelerin oluşturduğu uluslararası ekonomik örgüttür.\n💡 İpucu: Genellikle gelişmiş ülkelerin üye olduğu bir &#x27;zenginler kulübü&#x27; olarak bilinir.\" data-note=\"Ekonomik İşbirliği ve Kalkınma Örgütü (OECD)\" onclick=\"showVocabBubble(this, event)\">Ekonomik İşbirliği ve Kalkınma Örgütü</span> (<span class=\"vocab-word concept-word\" data-tr=\"Ekonomik kalkınmayı ve dünya ticaretini desteklemek için gelişmiş ülkelerin oluşturduğu uluslararası ekonomik örgüttür.\n💡 İpucu: Genellikle gelişmiş ülkelerin üye olduğu bir &#x27;zenginler kulübü&#x27; olarak bilinir.\" data-note=\"Ekonomik İşbirliği ve Kalkınma Örgütü (OECD)\" onclick=\"showVocabBubble(this, event)\">OECD</span>)",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Karadeniz&#x27;e kıyısı olan ülkeler arasında ekonomik işbirliğini geliştirmek için kurulan bölgesel örgüttür.\n💡 İpucu: Türkiye&#x27;nin girişimiyle 1992&#x27;de kurulmuştur.\" data-note=\"Karadeniz Ekonomik İşbirliği Teşkilatı (KEİ)\" onclick=\"showVocabBubble(this, event)\">Karadeniz Ekonomik İşbirliği Teşkilatı</span> (<span class=\"vocab-word concept-word\" data-tr=\"Karadeniz&#x27;e kıyısı olan ülkeler arasında ekonomik işbirliğini geliştirmek için kurulan bölgesel örgüttür.\n💡 İpucu: Türkiye&#x27;nin girişimiyle 1992&#x27;de kurulmuştur.\" data-note=\"Karadeniz Ekonomik İşbirliği Teşkilatı (KEİ)\" onclick=\"showVocabBubble(this, event)\">KEİ</span>)",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Çalışma koşullarını iyileştirmek ve çalışan haklarını korumak için faaliyet gösteren Birleşmiş Milletler kuruluşudur.\n💡 İpucu: İşçi-işveren-devlet üçlüsünün birlikte temsil edildiği bir örgüttür.\" data-note=\"Uluslararası Çalışma Örgütü (ILO)\" onclick=\"showVocabBubble(this, event)\">Uluslararası Çalışma Örgütü</span> (<span class=\"vocab-word concept-word\" data-tr=\"Çalışma koşullarını iyileştirmek ve çalışan haklarını korumak için faaliyet gösteren Birleşmiş Milletler kuruluşudur.\n💡 İpucu: İşçi-işveren-devlet üçlüsünün birlikte temsil edildiği bir örgüttür.\" data-note=\"Uluslararası Çalışma Örgütü (ILO)\" onclick=\"showVocabBubble(this, event)\">ILO</span>)"
+    }
   },
   {
     "id": 52103,
@@ -804,7 +862,14 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Birleşmiş Milletler&#x27;in ekonomik ve sosyal konularda işbirliğini sağlamakla görevli organıdır.\n💡 İpucu: Savaş değil, kalkınma ve refah konularıyla ilgilenir.\" data-note=\"Ekonomik ve Sosyal Konsey\" onclick=\"showVocabBubble(this, event)\">Ekonomik ve Sosyal Konsey</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Birleşmiş Milletler&#x27;in tüm üye ülkelerin eşit temsil edildiği, tartışma ve karar organıdır.\n💡 İpucu: Her ülkenin bir oy hakkı vardır; kararlar bağlayıcı değildir.\" data-note=\"Genel Kurul\" onclick=\"showVocabBubble(this, event)\">Genel Kurul</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Birleşmiş Milletler&#x27;in uluslararası barış ve güvenliği korumakla görevli en etkili organıdır.\n💡 İpucu: 5 daimi üyesinin (ABD, Rusya, Çin, Fransa, İngiltere) veto hakkı vardır.\" data-note=\"Güvenlik Konseyi\" onclick=\"showVocabBubble(this, event)\">Güvenlik Konseyi</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Ülkeler arasındaki hukuki anlaşmazlıkları çözmekle görevli, Birleşmiş Milletler&#x27;in başlıca yargı organıdır.\n💡 İpucu: Hollanda&#x27;nın Lahey kentinde bulunur.\" data-note=\"Uluslararası Adalet Divanı\" onclick=\"showVocabBubble(this, event)\">Uluslararası Adalet Divanı</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Dünya genelinde halk sağlığını korumak ve hastalıklarla mücadele etmek için çalışan Birleşmiş Milletler kuruluşudur.\n💡 İpucu: Merkezi İsviçre&#x27;nin Cenevre kentindedir.\" data-note=\"Dünya Sağlık Örgütü\" onclick=\"showVocabBubble(this, event)\">Dünya Sağlık Örgütü</span>"
+    }
   },
   {
     "id": 52104,
@@ -844,7 +909,12 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "C": "K ülkesinin <span class=\"vocab-word concept-word\" data-tr=\"Bir ülkenin ekonomik, sosyal ve teknolojik açıdan ulaştığı ilerleme seviyesidir.\n💡 İpucu: Kişi başına gelir, okuma yazma oranı ve sanayileşme düzeyi ölçüt olarak kullanılır.\" data-note=\"Gelişmişlik düzeyi\" onclick=\"showVocabBubble(this, event)\">gelişmişlik düzeyi</span>, L ülkesinden daha düşüktür.",
+      "D": "M ülkesinin <span class=\"vocab-word concept-word\" data-tr=\"Bir ülkenin ekonomik, sosyal ve teknolojik açıdan ulaştığı ilerleme seviyesidir.\n💡 İpucu: Kişi başına gelir, okuma yazma oranı ve sanayileşme düzeyi ölçüt olarak kullanılır.\" data-note=\"Gelişmişlik düzeyi\" onclick=\"showVocabBubble(this, event)\">gelişmişlik düzeyi</span>, L ülkesinden daha yüksektir.",
+      "E": "L ülkesinin <span class=\"vocab-word concept-word\" data-tr=\"Bir ülkenin ekonomik, sosyal ve teknolojik açıdan ulaştığı ilerleme seviyesidir.\n💡 İpucu: Kişi başına gelir, okuma yazma oranı ve sanayileşme düzeyi ölçüt olarak kullanılır.\" data-note=\"Gelişmişlik düzeyi\" onclick=\"showVocabBubble(this, event)\">gelişmişlik düzeyi</span>, K ve M ülkelerinden daha düşüktür."
+    }
   },
   {
     "id": 52106,
@@ -904,7 +974,14 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Evsel ve sanayi atıklarıyla suların bulanıklaşması ve kullanılamaz hâle gelmesidir.\n💡 İpucu: Arıtılmamış atıkların akarsu ve göllere boşaltılması başlıca nedenidir.\" data-note=\"Su kirliliği\" onclick=\"showVocabBubble(this, event)\">Su kirliliği</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Isınma, sanayi ve trafik kaynaklı zararlı gazların atmosferde birikmesiyle oluşan çevre sorunudur.\n💡 İpucu: Özellikle kış aylarında kalorifer ve fuel oil kullanımıyla artar.\" data-note=\"Hava kirliliği\" onclick=\"showVocabBubble(this, event)\">Hava kirliliği</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"İnsanların işitme sağlığını ve huzurunu bozan, aşırı ses kaynaklarından kaynaklanan çevre sorunudur.\n💡 İpucu: Trafiğin yoğun olduğu büyük şehirlerde daha çok görülür.\" data-note=\"Gürültü kirliliği\" onclick=\"showVocabBubble(this, event)\">Gürültü kirliliği</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Kimyasal maddeler, atıklar ve tarım ilaçları nedeniyle toprağın verimliliğinin bozulmasıdır.\n💡 İpucu: Hatalı gübreleme ve bilinçsiz ilaçlama toprağı kirletir.\" data-note=\"Toprak kirliliği\" onclick=\"showVocabBubble(this, event)\">Toprak kirliliği</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Radyoaktif maddelerin çevreye yayılmasıyla oluşan, canlılara uzun süre zarar veren kirlilik türüdür.\n💡 İpucu: Nükleer santral kazaları ve nükleer denemeler başlıca kaynaklarıdır.\" data-note=\"Radyoaktif kirlilik\" onclick=\"showVocabBubble(this, event)\">Radyoaktif kirlilik</span>"
+    }
   },
   {
     "id": 52109,
@@ -924,7 +1001,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Su, toprak, maden gibi kaynakların tükenmesini önlemek için bilinçli kullanılmasıdır.\n💡 İpucu: Geri dönüşüm ve yenilenebilir enerji kullanımı doğal kaynakları korur.\" data-note=\"Doğal kaynakların korunması\" onclick=\"showVocabBubble(this, event)\">Doğal kaynakların korunması</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Gereksiz enerji tüketimini azaltarak kaynakların daha verimli kullanılmasıdır.\n💡 İpucu: Yalıtım ve LED ampul kullanımı enerji tasarrufu sağlar.\" data-note=\"Enerji tasarrufu\" onclick=\"showVocabBubble(this, event)\">Enerji tasarrufu</span> sağlanması"
+    }
   },
   {
     "id": 52110,
@@ -1004,7 +1085,13 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Deniz suyu miktarının azalması ya da yer kabuğunun yükselmesiyle deniz yüzeyinin karaya göre aşağı inmesi olayıdır.\n💡 İpucu: Buzul çağlarında su buzullarda tutulduğu için deniz seviyesi alçalır.\" data-note=\"Deniz seviyesinin alçalması\" onclick=\"showVocabBubble(this, event)\">Deniz seviyesinin alçalması</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;yı çevreleyen gaz karışımıdır; canlıları korur ve iklim olaylarını sağlar.\n💡 İpucu: Katmanlara ayrılır, en alt katmanı troposferdir.\" data-note=\"atmosfer\" onclick=\"showVocabBubble(this, event)\">Atmosfer</span> kökenli afetlerin sıklığının artması",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"İçme ve kullanma suyu olarak yararlanılan göl, akarsu ve yer altı sularının miktarının düşmesidir.\n💡 İpucu: Kuraklık ve aşırı kullanım tatlı su kaynaklarını azaltır.\" data-note=\"Tatlı su kaynaklarının azalması\" onclick=\"showVocabBubble(this, event)\">Tatlı su kaynaklarının azalması</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">Buzulların hızla erimesi</span>"
+    }
   },
   {
     "id": 52114,
@@ -1044,7 +1131,14 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Evsel ve sanayi atıklarıyla suların bulanıklaşması ve kullanılamaz hâle gelmesidir.\n💡 İpucu: Arıtılmamış atıkların akarsu ve göllere boşaltılması başlıca nedenidir.\" data-note=\"Su kirliliği\" onclick=\"showVocabBubble(this, event)\">Su kirliliği</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Isınma, sanayi ve trafik kaynaklı zararlı gazların atmosferde birikmesiyle oluşan çevre sorunudur.\n💡 İpucu: Özellikle kış aylarında kalorifer ve fuel oil kullanımıyla artar.\" data-note=\"Hava kirliliği\" onclick=\"showVocabBubble(this, event)\">Hava kirliliği</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Gereksiz ve aşırı yapay aydınlatmanın çevreye ve gökyüzüne verdiği zarardır.\n💡 İpucu: Şehirlerdeki aşırı aydınlatma yıldızların görülmesini engeller.\" data-note=\"Işık kirliliği\" onclick=\"showVocabBubble(this, event)\">Işık kirliliği</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"İnsan sağlığını ve yaşam kalitesini bozan istenmeyen yüksek seslerdir.\n💡 İpucu: Trafik ve sanayi gürültüsü ses kirliliğinin başlıca kaynağıdır.\" data-note=\"Ses kirliliği\" onclick=\"showVocabBubble(this, event)\">Ses kirliliği</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Radyoaktif maddelerin çevreye yayılmasıyla oluşan, canlılara uzun süre zarar veren kirlilik türüdür.\n💡 İpucu: Nükleer santral kazaları ve nükleer denemeler başlıca kaynaklarıdır.\" data-note=\"Radyoaktif kirlilik\" onclick=\"showVocabBubble(this, event)\">Radyoaktif kirlilik</span>"
+    }
   },
   {
     "id": 52116,
@@ -1064,7 +1158,14 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Atom çekirdeğinin parçalanması veya birleşmesiyle açığa çıkan enerjidir.\n💡 İpucu: Nükleer enerji sera gazı salmaz ama radyoaktif atık üretir.\" data-note=\"Nükleer enerji\" onclick=\"showVocabBubble(this, event)\">Nükleer enerji</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Yakıt olarak hidrojen kullanılarak elde edilen, yanınca yalnızca su buharı açığa çıkaran enerjidir.\n💡 İpucu: Hidrojen enerjisi temiz bir yakıt olarak görülür.\" data-note=\"Hidrojen enerjisi\" onclick=\"showVocabBubble(this, event)\">Hidrojen enerjisi</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Akan suyun gücünden yararlanılarak elektrik üretilen yenilenebilir enerjidir.\n💡 İpucu: Hidroelektrik santraller hidrolik enerjiyi kullanır.\" data-note=\"Hidrolik enerji\" onclick=\"showVocabBubble(this, event)\">Hidrolik enerji</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Rüzgârın hareketinden yararlanılarak elektrik üretilen yenilenebilir enerjidir.\n💡 İpucu: Rüzgâr türbinleri rüzgâr enerjisini elektriğe çevirir.\" data-note=\"Rüzgâr enerjisi\" onclick=\"showVocabBubble(this, event)\">Rüzgâr enerjisi</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Deniz dalgalarının hareketinden yararlanılarak elde edilen yenilenebilir enerjidir.\n💡 İpucu: Kıyı bölgelerinde dalga enerjisi potansiyeli yüksektir.\" data-note=\"Dalga enerjisi\" onclick=\"showVocabBubble(this, event)\">Dalga enerjisi</span>"
+    }
   },
   {
     "id": 52117,
@@ -1084,6 +1185,10 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "Su ve <span class=\"vocab-word concept-word\" data-tr=\"Gereksiz enerji tüketimini azaltarak kaynakların daha verimli kullanılmasıdır.\n💡 İpucu: Yalıtım ve LED ampul kullanımı enerji tasarrufu sağlar.\" data-note=\"Enerji tasarrufu\" onclick=\"showVocabBubble(this, event)\">enerji tasarrufu</span> yapmak",
+      "C": "Atıkları <span class=\"vocab-word concept-word\" data-tr=\"Kullanılmış atıkların işlenerek yeniden üretime kazandırılmasıdır.\n💡 İpucu: Kâğıt, cam ve plastiği ayrı toplamak geri dönüşümü kolaylaştırır.\" data-note=\"Geri dönüşüm\" onclick=\"showVocabBubble(this, event)\">geri dönüşüm</span> için ayırmak"
+    }
   }
 ]

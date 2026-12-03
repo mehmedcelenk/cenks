@@ -61,8 +61,8 @@ export async function showRoomQrDialog(roomId: string, roomName: string): Promis
 
   dialog.innerHTML = `
     <div class="site-qr-content">
-      <button type="button" class="site-qr-close" aria-label="Oturum karekodunu kapat">×</button>
-      <h2 id="room-qr-title">${escapeHtml(roomName)} — Oturum QR</h2>
+      <button type="button" class="site-qr-close" aria-label="Sınıf karekodunu kapat">×</button>
+      <h2 id="room-qr-title">${escapeHtml(roomName)} — Sınıf QR</h2>
       <p>Telefonunla okut, doğrudan katılımcı olarak odaya katıl</p>
       <div class="room-qr-svg-wrap">${svgHtml}</div>
       <a href="${escapeHtml(joinUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(joinUrl)}</a>
@@ -73,4 +73,12 @@ export async function showRoomQrDialog(roomId: string, roomName: string): Promis
   if (dialog.open) return;
   if (typeof dialog.showModal === 'function') dialog.showModal();
   else dialog.setAttribute('open', '');
+}
+
+/** Açık oturum karekod penceresini kapatır. */
+export function closeRoomQrDialog(): void {
+  if (typeof document === 'undefined') return;
+  const dialog = document.querySelector<HTMLDialogElement>('.room-qr-dialog');
+  if (dialog?.open) dialog.close();
+  else dialog?.removeAttribute('open');
 }

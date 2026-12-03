@@ -3170,5 +3170,1375 @@
     "baglam_farki": null,
     "pattern": "\\b[Hh]abitat\\w*\\b",
     "aliases": []
+  },
+  {
+    "id": "bio_d5f0eea31fc82f5c",
+    "base_id": "bio_d5f0eea31fc82f5c",
+    "term": "Holozoik",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Besinini katı parçalar hâlinde alıp vücut içinde sindiren beslenme biçimidir.\n💡 İpucu: Hayvanların çoğu (otçul, etçil, hepçil) bu gruptadır.",
+    "baglam_farki": null,
+    "pattern": "\\bHolozoik\\b",
+    "aliases": []
+  },
+  {
+    "id": "bio_788e4777331a344c",
+    "base_id": "bio_788e4777331a344c",
+    "term": "Otçul",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yalnızca bitkisel besinlerle beslenen canlıları tanımlar.\n💡 İpucu: Otçullar holozoik beslenmenin bir alt türüdür.",
+    "baglam_farki": null,
+    "pattern": "\\bOtçul\\b",
+    "aliases": [
+      "otobur",
+      "herbivor"
+    ]
+  },
+  {
+    "id": "bio_faa19484960b0742",
+    "base_id": "bio_faa19484960b0742",
+    "term": "Denitrifikasyon",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Topraktaki nitratın bakterilerce azot gazına çevrilip atmosfere salınması olayıdır.\n💡 İpucu: Azot döngüsünün son halkasıdır; toprağın azotunu azaltır.",
+    "baglam_farki": null,
+    "pattern": "\\bDenitrifikasyon\\b",
+    "aliases": []
+  },
+  {
+    "id": "bio_17638c03290a07ca",
+    "base_id": "bio_17638c03290a07ca",
+    "term": "Terleme",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bitkilerin suyu gaz hâlinde yapraklarından atmosfere vermesidir.\n💡 İpucu: Su döngüsünde atmosfere su buharı kazandıran canlı kaynaktır.",
+    "baglam_farki": null,
+    "pattern": "\\bTerleme\\b",
+    "aliases": [
+      "transpirasyon"
+    ]
+  },
+  {
+    "id": "bio_a1a4f888b2ca1bc1",
+    "base_id": "bio_a1a4f888b2ca1bc1",
+    "term": "Yoğuşma",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Su buharının soğuyarak sıvı hâle geçmesidir.\n💡 İpucu: Bulut ve yağışın oluşmasını sağlayan adımdır.",
+    "baglam_farki": null,
+    "pattern": "\\bYoğuşma\\b",
+    "aliases": [
+      "yoğunlaşma"
+    ]
+  },
+  {
+    "id": "bio_41c47e67a395ab5a",
+    "base_id": "bio_41c47e67a395ab5a",
+    "term": "Dünya Çevre Günü",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "5 Haziran'da kutlanan, çevre sorunlarına dikkat çekmeyi amaçlayan uluslararası gündür.\n💡 İpucu: 1972 Stokholm Konferansı'nda kabul edilmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bDünya\\s+Çevre\\s+Günü\\b",
+    "aliases": []
+  },
+  {
+    "id": "bio_af167d0360095091",
+    "base_id": "bio_af167d0360095091",
+    "term": "Ekolojik ayak izi",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kişinin veya toplumun doğaya bıraktığı etkinin ölçüsüdür.\n💡 İpucu: Geri dönüşüm bu izi azaltır, artırmaz.",
+    "baglam_farki": null,
+    "pattern": "\\bekolojik\\s+ayak\\s+izi\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "bio_8ddfad96f2892d90",
+    "base_id": "bio_8ddfad96f2892d90",
+    "term": "Monosakkarit",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Parçalanamayan, en basit şeker birimidir.\n💡 İpucu: Glikoz, fruktoz, galaktoz ve riboz monosakkarittir.",
+    "baglam_farki": null,
+    "pattern": "\\bmonosakkarit\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "bio_946cb92d9379d7f8",
+    "base_id": "bio_946cb92d9379d7f8",
+    "term": "Riboz",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Beş karbonlu (C5) bir monosakkarittir.\n💡 İpucu: RNA'nın yapısına girer; gliseraldehit ise üç karbonludur.",
+    "baglam_farki": null,
+    "pattern": "\\bRiboz\\b",
+    "aliases": []
+  },
+  {
+    "id": "bio_e589aee7f589c525",
+    "base_id": "bio_e589aee7f589c525",
+    "term": "Gliseraldehit",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Üç karbonlu (C3) en basit monosakkarittir.\n💡 İpucu: C5 şekerlerle karıştırılmamalıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bGliseraldehit\\b",
+    "aliases": []
+  },
+  {
+    "id": "bio_d73a166e7a78d73b",
+    "base_id": "bio_d73a166e7a78d73b",
+    "term": "otozomal kalıtım",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cinsiyet kromozomları dışındaki kromozomlarda taşınan genlerin kalıtımıdır.\n💡 İpucu: Otozomal özellikler kız ve erkek çocukta eşit olasılıkla görülür.",
+    "baglam_farki": null,
+    "pattern": "\\botozomal\\s+kalıt\\w*\\b",
+    "aliases": [
+      "Otozomal kalıtılan"
+    ]
+  },
+  {
+    "id": "bio_93f604780029bab8",
+    "base_id": "bio_93f604780029bab8",
+    "term": "gamet",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Üreme hücresidir; mayozla oluşur ve tek set kromozom taşır.\n💡 İpucu: Gamet oluşturma olasılığı, ilgili alellerin ayrı ayrı gelme olasılıklarının çarpımıyla bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\bgamet\\w*\\b",
+    "aliases": [
+      "Gametini"
+    ]
+  },
+  {
+    "id": "bio_9e45f47a7c872b2c",
+    "base_id": "bio_9e45f47a7c872b2c",
+    "term": "eş baskınlık",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki farklı alelin heterozigot durumda ikisinin de fenotipte birlikte görülmesidir.\n💡 İpucu: MN kan grubu eş baskınlığa örnektir; AO ve BO ise baskınlık-çekiniklik ilişkisidir.",
+    "baglam_farki": null,
+    "pattern": "\\beş\\s+baskınlık\\b",
+    "aliases": [
+      "Eş baskınlık"
+    ]
+  },
+  {
+    "id": "bio_88c7b2bf8fdcc568",
+    "base_id": "bio_88c7b2bf8fdcc568",
+    "term": "tamamlayıcı ad",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İkili adlandırmada türün tanımlayıcı ikinci adıdır; akrabalık derecesini değil türü belirtir.\n💡 İpucu: Akrabalık derecesi sınıflandırma basamaklarıyla belirlenir, tamamlayıcı adla değil.",
+    "baglam_farki": null,
+    "pattern": "\\btamamlayıcı\\s+ad\\b",
+    "aliases": [
+      "Tamamlayıcı ad"
+    ]
+  },
+  {
+    "id": "bio_b4cadaf68327802a",
+    "base_id": "bio_b4cadaf68327802a",
+    "term": "ikili adlandırma",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Her canlı türüne cins ve tür adından oluşan iki kelimelik bilimsel ad verilmesidir.\n💡 İpucu: Aynı cins adını taşıyan türler birbirine daha yakın akrabadır.",
+    "baglam_farki": null,
+    "pattern": "\\bikili\\s+adlandırma\\w*\\b",
+    "aliases": [
+      "İkili adlandırmaları"
+    ]
+  },
+  {
+    "id": "bio_14a793e474283f21",
+    "base_id": "bio_14a793e474283f21",
+    "term": "konjugasyon",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bakteriler arasında plazmit veya DNA parçasının bir hücreden diğerine aktarılmasıdır.\n💡 İpucu: Plazmit aktarımı denince akla konjugasyon gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bkonjugasyon\\b",
+    "aliases": [
+      "Konjugasyon"
+    ]
+  },
+  {
+    "id": "bio_d606536a1f042871",
+    "base_id": "bio_d606536a1f042871",
+    "term": "plazmit",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bakterilerde kromozom dışında bulunan, kendi kendine çoğalabilen küçük halkasal DNA molekülüdür.\n💡 İpucu: Plazmitler antibiyotik direnci gibi ek özellikler taşıyabilir ve aktarılabilir.",
+    "baglam_farki": null,
+    "pattern": "\\bplazmit\\w*\\b",
+    "aliases": [
+      "Plazmitlerin"
+    ]
+  },
+  {
+    "id": "bio_5d173936be4765ae",
+    "base_id": "bio_5d173936be4765ae",
+    "term": "replikasyon",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "DNA molekülünün kendini eşleyerek iki kopya oluşturmasıdır.\n💡 İpucu: Replikasyon DNA çoğalmasıdır; plazmit aktarımı değildir.",
+    "baglam_farki": null,
+    "pattern": "\\breplikasyon\\b",
+    "aliases": [
+      "Replikasyon"
+    ]
+  },
+  {
+    "id": "bio_605602adca5c4e61",
+    "base_id": "bio_605602adca5c4e61",
+    "term": "protista",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tek hücreli veya basit çok hücreli ökaryot canlıları kapsayan âlemdir; amip ve öglena bu gruptadır.\n💡 İpucu: Amip protista; sünger hayvan, kara yosunu bitki, kültür mantarı mantar âlemindedir.",
+    "baglam_farki": null,
+    "pattern": "\\bprotista\\b",
+    "aliases": [
+      "Protista"
+    ]
+  },
+  {
+    "id": "bio_aaddaa347ae75bbd",
+    "base_id": "bio_aaddaa347ae75bbd",
+    "term": "kitin",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mantarların hücre duvarında ve eklembacaklıların dış iskeletinde bulunan polisakkarittir.\n💡 İpucu: Mantarlarda kitin bulunur; nişasta ise mantarlarda depo edilmez.",
+    "baglam_farki": null,
+    "pattern": "\\bkitin\\b",
+    "aliases": [
+      "Kitin"
+    ]
+  },
+  {
+    "id": "bio_a8f80ddb385ca1f5",
+    "base_id": "bio_a8f80ddb385ca1f5",
+    "term": "glikojen",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hayvanlarda ve mantarlarda depo edilen çok dallı polisakkarittir.\n💡 İpucu: Mantarlar glikojen depolar; nişasta depolamaz.",
+    "baglam_farki": null,
+    "pattern": "\\bglikojen\\b",
+    "aliases": [
+      "Glikojen"
+    ]
+  },
+  {
+    "id": "bio_7b2c6aeb57e94779",
+    "base_id": "bio_7b2c6aeb57e94779",
+    "term": "hücre duvarı",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bitki, mantar ve bazı bakterilerde hücreyi dıştan saran koruyucu katman.\n💡 İpucu: Hayvan hücresinde bulunmaz; bitkide selüloz, mantarda kitin yapılıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bhücre duvarı\\b",
+    "aliases": [
+      "hücre çeperi"
+    ]
+  },
+  {
+    "id": "bio_44dfd0dc05845109",
+    "base_id": "bio_44dfd0dc05845109",
+    "term": "eşeysiz üreme",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tek bir canlının kendine benzer yeni bireyler oluşturduğu, döllenmenin olmadığı üreme biçimi.\n💡 İpucu: Bölünme, tomurcuklanma ve rejenerasyon bu gruba girer.",
+    "baglam_farki": null,
+    "pattern": "\\beşeysiz\\b",
+    "aliases": [
+      "eşeysiz üreme"
+    ]
+  },
+  {
+    "id": "bio_4b0a66a0ec294a44",
+    "base_id": "bio_4b0a66a0ec294a44",
+    "term": "halkalı solucanlar",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Vücudu halka biçiminde bölmelerden oluşan, omurgasız solucan grubu.\n💡 İpucu: Toprak solucanı en bilinen örnektir; omurgası yoktur.",
+    "baglam_farki": null,
+    "pattern": "\\bhalkalı solucanlar\\b",
+    "aliases": [
+      "Annelida"
+    ]
+  },
+  {
+    "id": "bio_93a51b2ff6909099",
+    "base_id": "bio_93a51b2ff6909099",
+    "term": "antibiyotik",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bakteri kaynaklı hastalıkların tedavisinde kullanılan, mikroorganizmalardan veya sentezle elde edilen ilaç.\n💡 İpucu: Pek çok antibiyotik mantarlardan üretilir.",
+    "baglam_farki": null,
+    "pattern": "\\bantibiyotik\\b",
+    "aliases": [
+      "antibiyotikler"
+    ]
+  },
+  {
+    "id": "bio_87bb9564a3eb4a0d",
+    "base_id": "bio_87bb9564a3eb4a0d",
+    "term": "virüs",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Canlı hücre içinde çoğalabilen, kendi başına metabolizması olmayan mikroskobik hastalık etkeni.\n💡 İpucu: Grip ve soğuk algınlığı virüs kaynaklıdır; burkulma ve çıkık değildir.",
+    "baglam_farki": null,
+    "pattern": "\\bvirüs\\b",
+    "aliases": [
+      "virüsler",
+      "virüs kaynaklı"
+    ]
+  },
+  {
+    "id": "bio_02f4811e4df83dbe",
+    "base_id": "bio_02f4811e4df83dbe",
+    "term": "Aile",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Canlıların sınıflandırılmasında cinslerin bir araya gelmesiyle oluşan, cinsten büyük takımdan küçük taksonomik basamak.\n💡 İpucu: Cinsin üstünde, takımın altında yer alır; aynı ailede birden çok cins bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\bAile\\b",
+    "aliases": [
+      "family"
+    ]
+  },
+  {
+    "id": "bio_6a7ea3c90754ad84",
+    "base_id": "bio_6a7ea3c90754ad84",
+    "term": "Hücre çeperi",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bitki, mantar ve bakteri hücrelerinde hücre zarının dışında bulunan, hücreye şekil ve dayanıklılık veren sert tabaka.\n💡 İpucu: Hayvan hücrelerinde bulunmaz; bitki hücrelerinin sitokinezde orta lamel oluşturmasının nedeni budur.",
+    "baglam_farki": null,
+    "pattern": "\\bHücre çeperi\\b",
+    "aliases": [
+      "hücre duvarı",
+      "çeper"
+    ]
+  },
+  {
+    "id": "bio_d02c2983e4ad09f0",
+    "base_id": "bio_d02c2983e4ad09f0",
+    "term": "Orta lamel",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bitki hücrelerinin bölünmesi sırasında iki yeni hücre arasında oluşan, hücre çeperinin temelini atan yapı.\n💡 İpucu: Hayvan hücrelerinde boğumlanma görülürken bitkilerde çeper nedeniyle orta lamel oluşur.",
+    "baglam_farki": null,
+    "pattern": "\\borta lamel\\b",
+    "aliases": [
+      "orta lamella"
+    ]
+  },
+  {
+    "id": "bio_35d0a1b4fcc65795",
+    "base_id": "bio_35d0a1b4fcc65795",
+    "term": "Flora",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Belirli bir bölgede yaşayan bitki türlerinin tamamını ifade eden kavram.\n💡 İpucu: Hayvanlar için kullanılan karşılığı faunadır; ikisini karıştırmamak gerekir.",
+    "baglam_farki": null,
+    "pattern": "\\bFlora\\b",
+    "aliases": [
+      "bitki örtüsü"
+    ]
+  },
+  {
+    "id": "bio_0d9214fbe0c7b343",
+    "base_id": "bio_0d9214fbe0c7b343",
+    "term": "Fauna",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Belirli bir bölgede yaşayan hayvan türlerinin tamamını ifade eden kavram.\n💡 İpucu: Bitkiler için kullanılan karşılığı floradır.",
+    "baglam_farki": null,
+    "pattern": "\\bFauna\\b",
+    "aliases": [
+      "hayvan varlığı"
+    ]
+  },
+  {
+    "id": "bio_9877540a769a7c98",
+    "base_id": "bio_9877540a769a7c98",
+    "term": "Haploit",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir hücrede kromozomların tek takım (n) halinde bulunması durumu.\n💡 İpucu: Üreme hücreleri (gametler) haploittir; döllenmeyle kromozom sayısı iki katına çıkar.",
+    "baglam_farki": null,
+    "pattern": "\\b[Hh]aploit\\b",
+    "aliases": [
+      "haploid",
+      "n kromozomlu"
+    ]
+  },
+  {
+    "id": "bio_e2d59d76dd2d3fd7",
+    "base_id": "bio_e2d59d76dd2d3fd7",
+    "term": "Kök hücre",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kendini yenileyebilen ve farklı hücre tiplerine dönüşebilen özelleşmemiş hücre.\n💡 İpucu: Kök hücreler mitozla çoğalır; mayoz geçiren hücre değildir.",
+    "baglam_farki": null,
+    "pattern": "\\bkök hücre\\b",
+    "aliases": [
+      "stem cell"
+    ]
+  },
+  {
+    "id": "bio_d108ad1079876e0d",
+    "base_id": "bio_d108ad1079876e0d",
+    "term": "Üreme ana hücresi",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mayoz bölünme geçirerek gametleri oluşturan diploit hücre.\n💡 İpucu: Yumurta ana hücresi ve sperm ana hücresi bu gruba girer.",
+    "baglam_farki": null,
+    "pattern": "\\büreme ana hücresi\\b",
+    "aliases": [
+      "eşey ana hücresi",
+      "germ hücresi"
+    ]
+  },
+  {
+    "id": "bio_05e3fa8c4fee8d83",
+    "base_id": "bio_05e3fa8c4fee8d83",
+    "term": "Eşeye bağlı kalıtım",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Genin X veya Y kromozomu üzerinde taşınması nedeniyle özelliğin cinsiyete göre farklı sıklıkta görülmesi.\n💡 İpucu: X'e bağlı resesif hastalıklar erkeklerde daha sık görülür çünkü erkekte tek X vardır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Xx] kromozomunda\\b",
+    "aliases": [
+      "X'e bağlı kalıtım",
+      "cinsiyete bağlı kalıtım"
+    ]
+  },
+  {
+    "id": "bio_ba75aa08dfab03e9",
+    "base_id": "bio_ba75aa08dfab03e9",
+    "term": "Resesif",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Baskın alelin yanında fenotipte etkisini gösteremeyen, ancak iki kopya bulunduğunda ortaya çıkan alel.\n💡 İpucu: X'e bağlı resesif hastalıklar erkeklerde tek X ile ortaya çıkar.",
+    "baglam_farki": null,
+    "pattern": "\\b[Rr]esesif\\b",
+    "aliases": [
+      "çekinik"
+    ]
+  },
+  {
+    "id": "bio_12d6317423b93138",
+    "base_id": "bio_12d6317423b93138",
+    "term": "Baskın",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tek kopyası bile bulunduğunda fenotipte etkisini gösteren alel.\n💡 İpucu: Resesif alelin etkisini örter.",
+    "baglam_farki": null,
+    "pattern": "\\b[Bb]askın\\b",
+    "aliases": [
+      "dominant"
+    ]
+  },
+  {
+    "id": "bio_20094f5df5b1ea4d",
+    "base_id": "bio_20094f5df5b1ea4d",
+    "term": "Ototrof",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnorganik maddelerden ışık veya kimyasal enerji kullanarak kendi besinini üretebilen canlı.\n💡 İpucu: Fotosentez veya kemosentez yapar; protista âleminde de ototrof türler bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Oo]totrof\\b",
+    "aliases": [
+      "üretici",
+      "kendi besinini üreten"
+    ]
+  },
+  {
+    "id": "bio_65e893b48b5f7aa6",
+    "base_id": "bio_65e893b48b5f7aa6",
+    "term": "Prokaryot",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Belirgin çekirdeği ve zarla çevrili organelleri olmayan hücre yapısı.\n💡 İpucu: Bakteri ve arkeler prokaryottur; protista âlemi ökaryot canlılardan oluşur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Pp]rokaryot\\b",
+    "aliases": [
+      "prokaryotik"
+    ]
+  },
+  {
+    "id": "bio_c805c20ebffb6647",
+    "base_id": "bio_c805c20ebffb6647",
+    "term": "Ökaryot",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Belirgin çekirdeği ve zarla çevrili organelleri olan hücre yapısı.\n💡 İpucu: Protista, mantar, bitki ve hayvanlar ökaryottur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Öö]karyot\\b",
+    "aliases": [
+      "ökaryotik"
+    ]
+  },
+  {
+    "id": "bio_116563772b069ef3",
+    "base_id": "bio_116563772b069ef3",
+    "term": "Paramesyum",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tatlı sularda yaşayan, silleriyle hareket eden tek hücreli ökaryot canlı.\n💡 İpucu: Protista âleminde yer alır; bölünerek çoğalır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Pp]aramesyum\\b",
+    "aliases": [
+      "paramecium"
+    ]
+  },
+  {
+    "id": "bio_3019abaef063e24e",
+    "base_id": "bio_3019abaef063e24e",
+    "term": "Tomurcuklanma",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ana canlının vücudunda oluşan bir çıkıntının gelişerek yeni birey oluşturduğu eşeysiz üreme biçimi.\n💡 İpucu: Hidra ve mayada görülür; paramesyumda görülmez.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]omurcuklanma\\b",
+    "aliases": [
+      "tomurcuklanarak üreme"
+    ]
+  },
+  {
+    "id": "bio_94acf4c43f5ba2c5",
+    "base_id": "bio_94acf4c43f5ba2c5",
+    "term": "Rejenerasyon",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Canlının kaybettiği vücut parçalarını yeniden oluşturabilme yeteneği.\n💡 İpucu: Bazı canlılarda üreme biçimi olarak da kullanılır (ör. deniz yıldızı).",
+    "baglam_farki": null,
+    "pattern": "\\b[Rr]ejenerasyon\\b",
+    "aliases": [
+      "yenilenme"
+    ]
+  },
+  {
+    "id": "bio_097fa06f1db159b8",
+    "base_id": "bio_097fa06f1db159b8",
+    "term": "İnterfaz",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hücre döngüsünde bölünme öncesi hazırlık evresi; DNA bu evrede eşlenir.\n💡 İpucu: Mitoz ve mayozdan önce gelir; DNA replikasyonu burada gerçekleşir.",
+    "baglam_farki": null,
+    "pattern": "\\b[İi]nterfaz\\b",
+    "aliases": [
+      "hazırlık evresi"
+    ]
+  },
+  {
+    "id": "bio_c9759bd3743f50af",
+    "base_id": "bio_c9759bd3743f50af",
+    "term": "Sitokinez",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hücre bölünmesinin sonunda sitoplazmanın ikiye ayrılarak iki yeni hücre oluşması evresi.\n💡 İpucu: Hayvan hücresinde boğumlanma, bitki hücresinde orta lamel ile gerçekleşir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]itokinez\\b",
+    "aliases": [
+      "sitoplazma bölünmesi"
+    ]
+  },
+  {
+    "id": "bio_f636728fd88e1159",
+    "base_id": "bio_f636728fd88e1159",
+    "term": "Metafaz",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mitoz veya mayozda kromozomların hücrenin ortasında tek sıra halinde dizildiği evre.\n💡 İpucu: Kromozomlar en belirgin haldedir; sayımı bu evrede yapılır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Mm]etafaz\\b",
+    "aliases": []
+  },
+  {
+    "id": "bio_c38ce0e5f2f4d7c5",
+    "base_id": "bio_c38ce0e5f2f4d7c5",
+    "term": "Telofaz",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bölünmenin son evresinde kromozomların çevresinde çekirdek zarının yeniden oluştuğu aşama.\n💡 İpucu: Ardından sitokinez gelir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]elofaz\\b",
+    "aliases": []
+  },
+  {
+    "id": "bio_8f9838aa7e2f90d9",
+    "base_id": "bio_8f9838aa7e2f90d9",
+    "term": "Mayoz",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kromozom sayısının yarıya indiği, gamet oluşturan bölünme.\n💡 İpucu: Krossing-over ile genetik çeşitlilik sağlar; üreme ana hücrelerinde görülür.",
+    "baglam_farki": null,
+    "pattern": "\\b[Mm]ayoz\\b",
+    "aliases": [
+      "mayoz bölünme"
+    ]
+  },
+  {
+    "id": "bio_8fc6436bacbd1f1c",
+    "base_id": "bio_8fc6436bacbd1f1c",
+    "term": "Lizozom",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hücre içi sindirim enzimleri taşıyan, tek zarla çevrili organel.\n💡 İpucu: Hayvan hücrelerinde yaygındır; bitki hücrelerinde sitokinezle ilgisi yoktur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ll]izozom\\b",
+    "aliases": []
+  },
+  {
+    "id": "bio_ab5bcfa1aad9a7a4",
+    "base_id": "bio_ab5bcfa1aad9a7a4",
+    "term": "Sentrozom",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hücre bölünmesinde iğ ipliklerini oluşturan, zarsız organel.\n💡 İpucu: Hayvan hücrelerinde bulunur; yüksek bitkilerde genellikle yoktur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]entrozom\\b",
+    "aliases": [
+      "sentriyol"
+    ]
+  },
+  {
+    "id": "bio_35c6a52d7088010a",
+    "base_id": "bio_35c6a52d7088010a",
+    "term": "Çekirdekçik",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çekirdek içinde ribozom alt birimlerinin üretildiği yoğun yapı.\n💡 İpucu: Zarlı bir organel değildir; çekirdeğin içinde yer alır.",
+    "baglam_farki": null,
+    "pattern": "\\b[CÇ]ekirdekçik\\b",
+    "aliases": [
+      "nükleolus"
+    ]
+  },
+  {
+    "id": "bio_c60ae9c18439339b",
+    "base_id": "bio_c60ae9c18439339b",
+    "term": "Biyoçeşitlilik",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir bölgedeki canlı türlerinin, genetik farklılıkların ve ekosistemlerin çeşitliliği.\n💡 İpucu: Tür çeşitliliği, gen çeşitliliği ve ekosistem çeşitliliğini kapsar.",
+    "baglam_farki": null,
+    "pattern": "\\b[Bb]iyoçeşitlilik\\b",
+    "aliases": [
+      "biyolojik çeşitlilik"
+    ]
+  },
+  {
+    "id": "bio_14a005dd3ad286d2",
+    "base_id": "bio_14a005dd3ad286d2",
+    "term": "Endemik",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yalnızca belirli bir bölgede doğal olarak yaşayan ve başka yerde bulunmayan tür.\n💡 İpucu: Ülkemizdeki endemik türler yalnızca Anadolu'da yaşar.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ee]ndemik\\b",
+    "aliases": [
+      "yerli"
+    ]
+  },
+  {
+    "id": "bio_89fe603520fe0d74",
+    "base_id": "bio_89fe603520fe0d74",
+    "term": "B kan grubu",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Alyuvarlarında B antijeni, plazmasında anti-A antikoru bulunan kan grubudur. Genotipi BB veya BO olabilir.\n💡 İpucu: B antijeni varsa B grubudur; O aleli çekinik olduğu için BO da B grubu görünür.",
+    "baglam_farki": null,
+    "pattern": "\\bB\\s+kan\\s+grubu\\b",
+    "aliases": [
+      "B kan grubuna",
+      "B kan grubunun"
+    ]
+  },
+  {
+    "id": "bio_40c34c25fcab7497",
+    "base_id": "bio_40c34c25fcab7497",
+    "term": "çekinik alel",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Etkisini ancak iki kopyası bir arada bulunduğunda gösterebilen, baskın alel yanında gizli kalan gendir.\n💡 İpucu: Küçük harfle gösterilir; fenotipte görünmesi için homozigot olması gerekir.",
+    "baglam_farki": null,
+    "pattern": "\\bçekinik\\s+alel\\b",
+    "aliases": [
+      "çekinik aleli",
+      "çekinik alelin"
+    ]
+  },
+  {
+    "id": "bio_12c1c0aa9aa12127",
+    "base_id": "bio_12c1c0aa9aa12127",
+    "term": "X'e bağlı kalıtım",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Genin X kromozomu üzerinde taşındığı kalıtım biçimidir. Erkeklerde tek X olduğu için çekinik hastalıklar daha sık görülür.\n💡 İpucu: Erkek çocuk hastalığı anneden alır; babadan oğula X geçmez.",
+    "baglam_farki": null,
+    "pattern": "\\bX['’]?e\\s+bağlı\\b",
+    "aliases": [
+      "X'e bağlı",
+      "X kromozomuna bağlı"
+    ]
+  },
+  {
+    "id": "bio_f2f14ad857027e6a",
+    "base_id": "bio_f2f14ad857027e6a",
+    "term": "soy ağacı",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir ailede bir özelliğin kuşaklar boyunca nasıl aktarıldığını gösteren şema.\n💡 İpucu: Kareler erkek, daireler kadın; koyu renk özelliği taşıyan bireyi gösterir.",
+    "baglam_farki": null,
+    "pattern": "\\bsoy\\s+ağacı\\b",
+    "aliases": [
+      "soy ağacında",
+      "soy ağacının"
+    ]
+  },
+  {
+    "id": "bio_83b1dbf715beb581",
+    "base_id": "bio_83b1dbf715beb581",
+    "term": "taşıyıcı",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çekinik bir hastalık genini taşıdığı halde hastalık belirtisi göstermeyen bireydir. Genotipi heterozigottur.\n💡 İpucu: Taşıyıcı anne hastalığı kendisi yaşamaz ama oğluna geçirebilir.",
+    "baglam_farki": null,
+    "pattern": "\\btaşıyıcı\\b",
+    "aliases": [
+      "taşıyıcı olması",
+      "taşıyıcı olma"
+    ]
+  },
+  {
+    "id": "bio_cd7a854aa832e78f",
+    "base_id": "bio_cd7a854aa832e78f",
+    "term": "balık pulluluğu",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Deride balık pulu görünümünde kalınlaşmaya yol açan, X kromozomuna bağlı baskın kalıtılan bir deri hastalığıdır.\n💡 İpucu: Baskın olduğu için tek alel bile hastalığa yol açar; hemofili ve renk körlüğü ise çekiniktir.",
+    "baglam_farki": null,
+    "pattern": "\\bbalık\\s+pulluluğu\\b",
+    "aliases": [
+      "balık pulluluk"
+    ]
+  },
+  {
+    "id": "bio_cedddc980f6afeca",
+    "base_id": "bio_cedddc980f6afeca",
+    "term": "kulak kıllılığı",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kulak kepçesinde aşırı kıl oluşumuyla beliren, Y kromozomuna bağlı kalıtılan bir özelliktir.\n💡 İpucu: Y kromozomunda taşındığı için yalnızca babadan oğula geçer.",
+    "baglam_farki": null,
+    "pattern": "\\bkulak\\s+kıllılığı\\b",
+    "aliases": [
+      "kulak kıllılık"
+    ]
+  },
+  {
+    "id": "bio_a6c746f8387a4fa5",
+    "base_id": "bio_a6c746f8387a4fa5",
+    "term": "maltoz",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki glikoz molekülünün birleşmesiyle oluşan bir disakkarittir. Nişastanın sindirimiyle açığa çıkar.\n💡 İpucu: Maltoz = glikoz + glikoz; laktoz ise glikoz + galaktozdur.",
+    "baglam_farki": null,
+    "pattern": "\\bmaltoz\\b",
+    "aliases": [
+      "maltozlar",
+      "maltozların"
+    ]
+  },
+  {
+    "id": "bio_78d1175078bf24d4",
+    "base_id": "bio_78d1175078bf24d4",
+    "term": "laktoz",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir glikoz ile bir galaktozun birleşmesiyle oluşan, sütte bulunan disakkarittir.\n💡 İpucu: Laktoz süt şekeridir; yapısında galaktoz vardır, maltozda ise yoktur.",
+    "baglam_farki": null,
+    "pattern": "\\blaktoz\\b",
+    "aliases": [
+      "laktozun"
+    ]
+  },
+  {
+    "id": "bio_ba14c1e0a530fac7",
+    "base_id": "bio_ba14c1e0a530fac7",
+    "term": "hidrofobik",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Suyla karışmayan, suyu iten maddelerin özelliğidir. Yağlar bu özelliktedir.\n💡 İpucu: 'Hidro' su, 'fobik' korkan demektir; suyu sevmeyen anlamına gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bhidrofobik\\b",
+    "aliases": [
+      "hidrofobik özellik"
+    ]
+  },
+  {
+    "id": "bio_0161594a543407b9",
+    "base_id": "bio_0161594a543407b9",
+    "term": "polimer",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çok sayıda küçük birimin (monomerin) birbirine bağlanmasıyla oluşan büyük moleküldür.\n💡 İpucu: Yağlar polimer değildir; glikojen ve protein gibi maddeler polimerdir.",
+    "baglam_farki": null,
+    "pattern": "\\bpolimer\\b",
+    "aliases": [
+      "polimer yapılı"
+    ]
+  },
+  {
+    "id": "bio_d99dac43e6b2106d",
+    "base_id": "bio_d99dac43e6b2106d",
+    "term": "A vitamini",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gözün ışığı algılamasında görevli, eksikliğinde gece körlüğü görülen yağda çözünen vitamindir. Bağışıklık ve cilt sağlığında da rol oynar.\n💡 İpucu: Gece körlüğü denince akla A vitamini gelir; havuç ve karaciğerde bol bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\bA\\s+vitamini\\b",
+    "aliases": [
+      "A vitamininin"
+    ]
+  },
+  {
+    "id": "bio_df4e9d66135c17ea",
+    "base_id": "bio_df4e9d66135c17ea",
+    "term": "gece körlüğü",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Loş ışıkta görmenin zorlaştığı, A vitamini eksikliğinden kaynaklanan bir göz rahatsızlığıdır.\n💡 İpucu: A vitamini eksikliğinin en bilinen belirtisidir.",
+    "baglam_farki": null,
+    "pattern": "\\bgece\\s+körlüğü\\b",
+    "aliases": [
+      "gece körlük"
+    ]
+  },
+  {
+    "id": "bio_efc640415b242bc9",
+    "base_id": "bio_efc640415b242bc9",
+    "term": "lügol",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İyot içeren, nişastayı mavi-mor renge boyayan ayıraçtır. Besinde nişasta olup olmadığını anlamak için kullanılır.\n💡 İpucu: Mavi-mor renk nişastanın varlığını gösterir; et gibi nişastasız besinlerde renk değişmez.",
+    "baglam_farki": null,
+    "pattern": "\\blügol\\b",
+    "aliases": [
+      "lügol çözeltisi"
+    ]
+  },
+  {
+    "id": "bio_f41a7c1b4c5b0c04",
+    "base_id": "bio_f41a7c1b4c5b0c04",
+    "term": "amilaz",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Nişastayı parçalayarak maltoz oluşturan sindirim enzimidir. Tükürükte ve pankreas salgısında bulunur.\n💡 İpucu: Enzimler kaynatılınca yapısı bozulur ve çalışamaz; bu yüzden amilaz kaynatılırsa maltoz oluşmaz.",
+    "baglam_farki": null,
+    "pattern": "\\bamilaz\\b",
+    "aliases": [
+      "amilazın",
+      "amilaz enzimi"
+    ]
+  },
+  {
+    "id": "bio_40a819c35a97727d",
+    "base_id": "bio_40a819c35a97727d",
+    "term": "optimum sıcaklık",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir enzimin en hızlı çalıştığı sıcaklık derecesidir. Bu değerin altında ve üstünde enzimin etkinliği azalır.\n💡 İpucu: Amilaz için yaklaşık 35 °C'dir; çok yüksek sıcaklık enzimi bozar.",
+    "baglam_farki": null,
+    "pattern": "\\boptimum\\s+sıcaklık\\b",
+    "aliases": [
+      "optimum sıcaklık ="
+    ]
+  },
+  {
+    "id": "bio_2e61b21df70d6d79",
+    "base_id": "bio_2e61b21df70d6d79",
+    "term": "optimum pH",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir enzimin en verimli çalıştığı pH değeridir. Bu değerden uzaklaşınca enzimin etkinliği düşer.\n💡 İpucu: Amilaz için yaklaşık 7,5'tir; mide enzimi pepsin ise asitli ortamı sever.",
+    "baglam_farki": null,
+    "pattern": "\\boptimum\\s+pH\\b",
+    "aliases": [
+      "optimum pH ="
+    ]
+  },
+  {
+    "id": "bio_c5292e9a5c16766a",
+    "base_id": "bio_c5292e9a5c16766a",
+    "term": "hücre zarı",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hücreyi çevreleyen, madde giriş çıkışını denetleyen ve hücrelerin birbiriyle haberleşmesini sağlayan seçici geçirgen zardır.\n💡 İpucu: Protein sentezi ribozomun işidir; hücre zarının görevi değildir.",
+    "baglam_farki": null,
+    "pattern": "\\bhücre\\s+zarı\\b",
+    "aliases": [
+      "hücre zarının",
+      "hücre zarından"
+    ]
+  },
+  {
+    "id": "bio_55f4a63fad1838b6",
+    "base_id": "bio_55f4a63fad1838b6",
+    "term": "ribozom",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Protein sentezinin yapıldığı, zarsız organeldir. Tüm canlı hücrelerde bulunur.\n💡 İpucu: Zarsız olduğu için prokaryotlarda da vardır; hücre zarıyla birlikte her canlıda bulunan ikiliyi oluşturur.",
+    "baglam_farki": null,
+    "pattern": "\\bribozom\\b",
+    "aliases": [
+      "ribozomun"
+    ]
+  },
+  {
+    "id": "bio_415fe2f211633e3a",
+    "base_id": "bio_415fe2f211633e3a",
+    "term": "koful",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hücre içinde su, besin ve atık maddeleri depolayan tek zarlı organeldir. Bitki hücrelerinde büyük ve belirgindir.\n💡 İpucu: Depolama organelidir; her canlıda bulunmaz.",
+    "baglam_farki": null,
+    "pattern": "\\bkoful\\b",
+    "aliases": [
+      "kofulun"
+    ]
+  },
+  {
+    "id": "bio_1b0522b1551a4f2a",
+    "base_id": "bio_1b0522b1551a4f2a",
+    "term": "mitokondri",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Oksijenli solunumla enerji (ATP) üreten çift zarlı organeldir.\n💡 İpucu: Enerji santralidir; prokaryotlarda bulunmaz.",
+    "baglam_farki": null,
+    "pattern": "\\bmitokondri\\b",
+    "aliases": [
+      "mitokondrinin"
+    ]
+  },
+  {
+    "id": "bio_b1f38207d0b6bc3a",
+    "base_id": "bio_b1f38207d0b6bc3a",
+    "term": "kloroplast",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fotosentez yaparak ışık enerjisini besine dönüştüren, klorofil taşıyan çift zarlı organeldir.\n💡 İpucu: Yalnızca bitki ve alg gibi fotosentez yapan canlılarda bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\bkloroplast\\b",
+    "aliases": [
+      "kloroplastın"
+    ]
+  },
+  {
+    "id": "bio_04cbe8a979102f41",
+    "base_id": "bio_04cbe8a979102f41",
+    "term": "Golgi aygıtı",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Salgı maddelerini işleyip paketleyen ve hücre dışına gönderen tek zarlı organeldir.\n💡 İpucu: Paketleme ve salgılama merkezidir; her canlıda bulunmaz.",
+    "baglam_farki": null,
+    "pattern": "\\bGolgi\\s+aygıtı\\b",
+    "aliases": [
+      "Golgi"
+    ]
+  },
+  {
+    "id": "bio_1665d4162cb457a5",
+    "base_id": "bio_1665d4162cb457a5",
+    "term": "Dış döllenme",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Üreme hücrelerinin (gametlerin) vücut dışında, genellikle su ortamında birleşerek zigotu oluşturması olayıdır.\n💡 İpucu: Balıklar ve kurbağalarda sık görülür.",
+    "baglam_farki": null,
+    "pattern": "\\bDış döllenme\\b",
+    "aliases": []
+  },
+  {
+    "id": "bio_1ad612d515e4ebcb",
+    "base_id": "bio_1ad612d515e4ebcb",
+    "term": "Histon proteini",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ökaryot hücrelerde DNA'nın sarılmasını ve paketlenmesini sağlayan temel proteinlerdir.\n💡 İpucu: Arkelerin bir kısmında bulunur, bakterilerde yoktur.",
+    "baglam_farki": null,
+    "pattern": "\\bHiston proteini\\b",
+    "aliases": [
+      "Histon"
+    ]
+  },
+  {
+    "id": "bio_6561f7fc979f29cb",
+    "base_id": "bio_6561f7fc979f29cb",
+    "term": "Sinirsel iletim",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sinir hücrelerinde elektriksel sinyallerin (impuls) taşınması sürecidir.\n💡 İpucu: Bu süreç aktif taşıma gerektirdiği için enerji (ATP) harcanır.",
+    "baglam_farki": null,
+    "pattern": "\\bSinirsel iletim\\b",
+    "aliases": [
+      "İmpuls iletimi"
+    ]
+  },
+  {
+    "id": "bio_8a3236af656cb0ce",
+    "base_id": "bio_8a3236af656cb0ce",
+    "term": "Hücre dışı sindirim",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Besinlerin hücre zarının dışında, salgılanan enzimlerle parçalanmasıdır.\n💡 İpucu: Mantarlar ve hayvanlar bu yöntemi kullanır.",
+    "baglam_farki": null,
+    "pattern": "\\bHücre dışı sindirim\\b",
+    "aliases": [
+      "Ekstrasellüler sindirim"
+    ]
+  },
+  {
+    "id": "bio_5235b5cc504c3d73",
+    "base_id": "bio_5235b5cc504c3d73",
+    "term": "NAD",
+    "subject": "BIO",
+    "ders": "BIO",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hücresel solunumda elektron ve hidrojen taşıyıcısı olarak görev yapan koenzimdir.\n💡 İpucu: Yükseltgenmiş hali NAD+, indirgenmiş hali NADH'dir.",
+    "baglam_farki": null,
+    "pattern": "\\bNAD\\b",
+    "aliases": [
+      "Nikotinamid adenin dinükleotit"
+    ]
   }
 ]

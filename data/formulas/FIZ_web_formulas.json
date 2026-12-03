@@ -1,0 +1,366 @@
+[
+  {
+    "konu": "Kuvvet ve Hareket",
+    "ad": "Eylemsizlik Durumu Kuralı",
+    "ifade": "F_{\\text{net}} = 0 \\implies \\text{Hız değişmez}",
+    "ne_zaman_kullanilir": "Cisme etki eden kuvvetlerin toplamının sıfır olduğu (dengelenmiş kuvvetler) durumları analiz ederken.",
+    "nasil_bulunur": "Tüm kuvvetleri vektörel olarak topla. Toplam sıfırsa cisim duruyorsa durmaya, hareketliyse sabit hızla devam eder.",
+    "ornek": "Sabit hızla giden bir araba, motor kuvveti sürtünmeye eşitse net kuvvet sıfırdır ve hızı değişmez.",
+    "ipucu": "Otobüs fren yapınca öne, gaz verince arkaya savrulma eylemsizliktir. Net kuvvet yoksa ivme yoktur.",
+    "id": "60658abadcecfeb809ce",
+    "subject": "FIZ",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "F_net: Net kuvvet",
+      "Hız: Cismin hız vektörü"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Dinamik",
+    "ad": "Newton'ın İkinci Yasası Formülü",
+    "ifade": "F_{\\text{net}} = m \\cdot a",
+    "ne_zaman_kullanilir": "Dengelenmemiş kuvvet etkisindeki bir cismin ivmesini veya uygulanan net kuvveti hesaplamak için.",
+    "nasil_bulunur": "Cisme etki eden tüm kuvvetlerin vektörel toplamını al, kütleye bölerek ivmeyi bul veya ivme ile kütleyi çarparak net kuvveti bul.",
+    "ornek": "2 kg kütleli bir cisme 10 N net kuvvet uygulanırsa ivme 5 m/s^2 olur.",
+    "ipucu": "Kütle artarsa aynı kuvvetle daha az ivme kazanılır. Etki-Tepki çiftleri farklı cisimlerde olduğu için birbirini sıfırlamaz.",
+    "id": "9c5ed2446b3e7df8b9b8",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F_net: Net kuvvet (Newton)",
+      "m: Kütle (kg)",
+      "a: İvme (m/s^2)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Elektrik",
+    "ad": "Ohm Yasası Ezberi",
+    "ifade": "V = I \\cdot R",
+    "ne_zaman_kullanilir": "İletken bir devrede gerilim, akım ve direnç arasındaki ilişkiyi kurmak için.",
+    "nasil_bulunur": "Gerilimi bulmak için akım ve direnci çarp. Akımı bulmak için gerilimi dirence böl.",
+    "ornek": "5 Ohm dirençten 2 Amper akım geçerse gerilim 10 Volt olur.",
+    "ipucu": "Kısaltması 'Vır' olarak ezberlenebilir. Su borusu analojisi: V pompa basıncı, I akan su miktarı, R boru darlığıdır.",
+    "id": "dc4f2e549619e0cee57b",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "V: Gerilim (Volt)",
+      "I: Akım (Amper)",
+      "R: Direnç (Ohm)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Elektrik",
+    "ad": "Tel Direnci Formülü",
+    "ifade": "R = \\rho \\frac{L}{A}",
+    "ne_zaman_kullanilir": "Bir telin geometrik boyutlarına ve malzemesine bağlı direncini hesaplamak için.",
+    "nasil_bulunur": "Öz direnç ile uzunluğu çarp, kesit alanına böl.",
+    "ornek": "Uzunluğu iki katına çıkarılan bir telin direnci de iki katına çıkar.",
+    "ipucu": "Tel uzadıkça (L artar) direnç artar, kalınlaştıkça (A artar) direnç azalır. Uzun ve ince tel daha çok direnç gösterir.",
+    "id": "55afa52a90bdea1abd57",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "R: Direnç",
+      "\\rho: Öz direnç",
+      "L: Tel uzunluğu",
+      "A: Kesit alanı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Dalga Mekaniği",
+    "ad": "Dalga Hızı ve Frekans İlişkisi",
+    "ifade": "v = \\lambda \\cdot f",
+    "ne_zaman_kullanilir": "Dalga boyu ve frekans biliniyorsa hızı, hız ve frekans biliniyorsa dalga boyunu bulmak için.",
+    "nasil_bulunur": "Dalga boyu ile frekansı çarp.",
+    "ornek": "Dalga boyu 2 m, frekans 5 Hz ise hız 10 m/s'dir.",
+    "ipucu": "Altın Kural: Frekans (f) sadece kaynağa, hız (v) sadece ortama bağlıdır. Ortam değişirse v ve lambda değişir ama f sabit kalır.",
+    "id": "26b94e49ec7e826b6297",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "v: Dalga hızı",
+      "\\lambda: Dalga boyu",
+      "f: Frekans"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Optik",
+    "ad": "Yansıma Açısı Kuralı",
+    "ifade": "\\theta_{\\text{gelme}} = \\theta_{\\text{yansıma}}",
+    "ne_zaman_kullanilir": "Işığın ayna yüzeyinden yansıma yönünü belirlerken.",
+    "nasil_bulunur": "Gelen ışının ayna yüzeyiyle yaptığı açı verilirse, gelme açısını bulmak için 90'dan çıkar.",
+    "ornek": "Işın ayna yüzeyiyle 30 derece açı yaparsa, gelme açısı 60 derecedir ve yansıma açısı da 60 derecedir.",
+    "ipucu": "Açı her zaman 'Normal' (yüzeye dik çizgi) ile ölçülür. Yüzeyle yapılan açı değil!",
+    "id": "2aac37ec89ebf65288d8",
+    "subject": "FIZ",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "\\theta_{\\text{gelme}}: Normal ile gelen ışın arasındaki açı",
+      "\\theta_{\\text{yansıma}}: Normal ile yansıyan ışın arasındaki açı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ölçme ve Birimler",
+    "ad": "Temel Büyüklükler Ezberi (KISA MUZ)",
+    "ifade": "\\text{K}ütle, \\text{I}şık, \\text{S}ıcaklık, \\text{A}kım, \\text{M}adde, \\text{U}zunluk, \\text{Z}aman",
+    "ne_zaman_kullanilir": "Bir büyüklüğün temel mi yoksa türetilmiş mi olduğunu ayırt etmek için.",
+    "nasil_bulunur": "Büyüklüğün baş harfini alıp 'KISA MUZ' kelimesindeki harflerle eşleştir.",
+    "ornek": "'Hız' kelimesi KISA MUZ'da yok, o halde türetilmiş büyüklüktür.",
+    "ipucu": "Bu 7 harf dışındaki her şey (Hız, Kuvvet, Enerji, Hacim vb.) türetilmiş büyüklüktür.",
+    "id": "8ef2d63d67525010f8a4",
+    "subject": "FIZ",
+    "seviye": "ilkokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "K: Kütle",
+      "I: Işık şiddeti",
+      "S: Sıcaklık",
+      "A: Akım",
+      "M: Madde miktarı",
+      "U: Uzunluk",
+      "Z: Zaman"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kuvvet ve Hareket",
+    "ad": "Newton'ın Temel Yasası",
+    "ifade": "F = m \\cdot a",
+    "ne_zaman_kullanilir": "Bir cisme net bir kuvvet uygulandığında oluşan ivmeyi veya gerekli kuvveti hesaplamak için kullanılır.",
+    "nasil_bulunur": "Cismin kütlesi ile kazandığı ivmenin çarpımıyla bulunur.",
+    "ornek": "2 kg kütleli bir cisme 10 N kuvvet uygulanırsa ivme 5 m/s² olur.",
+    "ipucu": "Kuvvet arttıkça ivme artar, kütle arttıkça aynı kuvvetle elde edilen ivme azalır.",
+    "id": "b9b3031131d88fb77ce0",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F: Net Kuvvet",
+      "m: Kütle",
+      "a: İvme"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kuvvet ve Hareket",
+    "ad": "Eylemsizlik İlkesi",
+    "ifade": "Net Kuvvet = 0 $\\implies$ Durumu Koruma",
+    "ne_zaman_kullanilir": "Sisteme etki eden toplam kuvvet sıfır olduğunda cismin hareket durumunu analiz etmek için kullanılır.",
+    "nasil_bulunur": "Durgun cisim durgun kalır, hareketli cisim sabit hızla yoluna devam eder.",
+    "ornek": "Havasız ortamda fırlatılan bir taş, dış kuvvet yoksa sonsuza dek aynı hızla gider.",
+    "ipucu": "Araba aniden fren yaptığında vücudun öne gitmesi eylemsizliğin sonucudur.",
+    "id": "ae2c5e483ea401970552",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kuvvet ve Hareket",
+    "ad": "Etki-Tepki Kuralı",
+    "ifade": "F_{etki} = -F_{tepki}",
+    "ne_zaman_kullanilir": "İki cismin birbirine temas ederek kuvvet uyguladığı durumlarda kullanılır.",
+    "nasil_bulunur": "Uygulanan kuvvetin büyüklüğünde ancak ters yönlü bir karşı kuvvet oluşur.",
+    "ornek": "Duvara vurduğunuzda elinizin acıması, duvarın elinize aynı büyüklükte tepki vermesindendir.",
+    "ipucu": "Dikkat! Etki ve tepki kuvvetleri asla aynı cisim üzerinde değildir, farklı cisimlere etki ederler.",
+    "id": "2e56fa0e26a878ab4847",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "F_{etki}: Uygulanan kuvvet",
+      "F_{tepki}: Karşı kuvvet"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik - Dinamik",
+    "ad": "Newton'un İkinci Yasası",
+    "ifade": "F = m \\cdot a",
+    "ne_zaman_kullanilir": "Bir cisme etki eden net kuvvet, kütle ve ivme arasındaki ilişkiyi hesaplamak için kullanılır.",
+    "nasil_bulunur": "Kaynak metinde dinamiğin hareketi izah eden diferansiyel denklemler arasında Newton'un ikinci yasası örnek olarak verilmiştir.",
+    "ornek": "2 kg kütleli bir cisme 10 N kuvvet uygulanırsa ivme 5 m/s² olur.",
+    "ipucu": "Kütle artarsa aynı kuvvetle ivme azalır; kuvvet artarsa ivme artar.",
+    "id": "2d8f48e3d6fe5269b025",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F: Net kuvvet (Newton)",
+      "m: Kütle (kg)",
+      "a: İvme (m/s²)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik - İş ve Enerji",
+    "ad": "Mekanik İş Formülü",
+    "ifade": "W = F \\cdot d",
+    "ne_zaman_kullanilir": "Bir kuvvetin, cisim üzerinde belirli bir mesafe boyunca yaptığı işi hesaplamak için kullanılır.",
+    "nasil_bulunur": "Kaynak metinde enerji bölümünde 'E=Fd' formülü ve işin kuvvet ile yer değiştirme çarpımı olduğu belirtilmiştir.",
+    "ornek": "5 N kuvvetle 4 metre itilen bir cisim için yapılan iş 20 J'dür.",
+    "ipucu": "Kuvvet ve yer değiştirme aynı yönde olmalıdır.",
+    "id": "e2b268f03e7dc3bbb0ec",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "W: İş (Joule)",
+      "F: Kuvvet (Newton)",
+      "d: Yer değiştirme (metre)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik - Enerji",
+    "ad": "Enerjinin Korunumu Kuralı",
+    "ifade": "E_{toplam, başlangıç} = E_{toplam, son}",
+    "ne_zaman_kullanilir": "Yalıtılmış bir sistemde enerji dönüşümlerini (potansiyelden kinetiğe vb.) incelerken kullanılır.",
+    "nasil_bulunur": "Kaynak metinde enerjinin yoktan var edilemeyeceği, yok edilemeyeceği ancak tür değiştirebileceği belirtilmiştir.",
+    "ornek": "Bir top düşerken potansiyel enerjisi azalır, kinetik enerjisi artar; toplamı değişmez.",
+    "ipucu": "Sistem dışarıdan enerji almıyorsa toplam enerji sabit kalır.",
+    "id": "4f33b939ec06922b6602",
+    "subject": "FIZ",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "E: Toplam enerji (Joule)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik - Elektrik",
+    "ad": "Elektrik Akımı Tanımı",
+    "ifade": "I = \\frac{Q}{t}",
+    "ne_zaman_kullanilir": "Belirli bir kesitten birim zamanda geçen elektrik yükü miktarını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Kaynak metinde elektrik akımının yüklenmiş parçacıkların hareketi/akışı olduğu ve amper ile ölçüldüğü belirtilmiştir.",
+    "ornek": "2 saniyede 10 Coulomb yük geçen bir telde akım 5 Amper'dir.",
+    "ipucu": "Akım, yükün zamanla değişim hızıdır.",
+    "id": "783ca09b72acbef55cd6",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "I: Akım şiddeti (Amper)",
+      "Q: Geçen yük miktarı (Coulomb)",
+      "t: Zaman (saniye)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik - Elektrik",
+    "ad": "Elektrik Yükü ve Etkileşim",
+    "ifade": "Yükler arası etkileşim: Benzer yükler iter, zıt yükler çeker.",
+    "ne_zaman_kullanilir": "Elektrik yüklü cisimlerin birbirine uygulayacağı kuvvetin yönünü belirlemek için kullanılır.",
+    "nasil_bulunur": "Kaynak metinde elektrik yüklerinin diğerleriyle etkileşime girdiği ve elektromanyetik alanlar yarattığı belirtilmiştir.",
+    "ornek": "İki pozitif yük birbirini iter.",
+    "ipucu": "Manyetizma ile benzerlik kur: Kuzey-Kuzey iter, Kuzey-Güney çeker.",
+    "id": "060fbd0fedaf68f2b298",
+    "subject": "FIZ",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Yük cinsi: Pozitif (+) veya Negatif (-)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Termodinamik",
+    "ad": "Enerjinin Korunumu Yasası",
+    "ifade": "E_{\\text{toplam}} = \\text{sabit}",
+    "ne_zaman_kullanilir": "Sistemde dışarıdan enerji girişi veya çıkışı olmadığında kullanılır.",
+    "nasil_bulunur": "Başlangıçtaki toplam enerji ile son durumdaki toplam enerji birbirine eşitlenerek bulunur.",
+    "ornek": "Potansiyel enerjinin tamamen kinetik enerjiye dönüşmesi durumu.",
+    "ipucu": "Enerji yok olmaz, sadece biçim değiştirir.",
+    "id": "652ebb01bfc92f7367c1",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "E_{toplam}: Sistemin toplam enerjisi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Modern Fizik",
+    "ad": "Heisenberg Belirsizlik İlkesi",
+    "ifade": "\\Delta x \\cdot \\Delta p \\geq \\frac{\\hbar}{2}",
+    "ne_zaman_kullanilir": "Bir parçacığın konum ve momentumunun aynı anda ölçülmeye çalışıldığı durumlarda kullanılır.",
+    "nasil_bulunur": "Tamamlayıcı değişkenlerin hassasiyet çarpımı üzerinden hesaplanır.",
+    "ornek": "Elektronun konumunu çok hassas belirlediğinizde hızının belirsizliğinin artması.",
+    "ipucu": "Konum ne kadar kesinleşirse, momentum o kadar belirsizleşir.",
+    "id": "89eecd0018108a222e55",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\Delta x: Konum belirsizliği",
+      "\\Delta p: Momentum belirsizliği"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Enerji Dönüşümü",
+    "ad": "Transdüser Tanımı",
+    "ifade": "\\text{Enerji}_A \\xrightarrow{\\text{Transdüser}} \\text{Enerji}_B",
+    "ne_zaman_kullanilir": "Enerjiyi bir biçimden diğerine çeviren cihazları tanımlarken kullanılır.",
+    "nasil_bulunur": "Cihazın girişindeki enerji tipi ile çıkışındaki enerji tipi karşılaştırılarak belirlenir.",
+    "ornek": "Güneş pilinin ışığı elektriğe dönüştürmesi.",
+    "ipucu": "Dönüştürücü = Transdüser.",
+    "id": "be2b8e0aed49fc9c3be9",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Enerji_A: Girdi enerji türü",
+      "Enerji_B: Çıktı enerji türü"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Modern Fizik",
+    "ad": "Kuantum Ölçüm Kuralı",
+    "ifade": "\\text{Ölçüm} \\implies \\text{Sistemi Bozma}",
+    "ne_zaman_kullanilir": "Kuantum sistemlerinde gözlem yapıldığında kullanılır.",
+    "nasil_bulunur": "Sisteme müdahale edildiği anda dalga fonksiyonunun çökmesiyle anlaşılır.",
+    "ornek": "Bir fotonun polarizasyonunu ölçerken onun orijinal durumunu değiştirmek.",
+    "ipucu": "Bakmak değiştirmektir.",
+    "id": "56e77a98b49a45fc44bd",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Modern Fizik",
+    "ad": "Klonlanamaz Teoremi",
+    "ifade": "\\psi_{\\text{bilinmeyen}} \\neq \\psi_{\\text{kopya}}",
+    "ne_zaman_kullanilir": "Bilinmeyen bir kuantum durumunun kopyalanma imkanı sorgulandığında kullanılır.",
+    "nasil_bulunur": "Teorem gereği mükemmel kopyanın imkansızlığıyla sabitlenir.",
+    "ornek": "Bilinmeyen bir kuantum bitinin (qubit) birebir aynısını üretmeye çalışmak.",
+    "ipucu": "Kuantum dünyasında 'Ctrl+C / Ctrl+V' yoktur.",
+    "id": "5a794336ba3004a53f4a",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\psi: Kuantum hali"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  }
+]

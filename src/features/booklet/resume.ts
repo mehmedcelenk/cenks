@@ -20,7 +20,8 @@ export function isSessionSnapshot(value: unknown): value is SessionSnapshot {
 
 export function saveSessionSnapshot(subject: string, questionId?: number): void {
   if (!subject) return;
-  const snapshot: SessionSnapshot = { subject, questionId, timestamp: Date.now(), programMode: state.programMode };
+  const safeQuestionId = typeof questionId === 'number' && questionId > 0 ? questionId : undefined;
+  const snapshot: SessionSnapshot = { subject, questionId: safeQuestionId, timestamp: Date.now(), programMode: state.programMode };
   if (!writeJson(StorageKeys.RESUME_STATE, snapshot)) console.error('Oturum kaydedilemedi.');
 }
 

@@ -4,7 +4,7 @@ import unittest
 import requests
 from pathlib import Path
 from unittest.mock import patch
-from .engine import expand, validate
+from .engine import expand, fix_tr_number_suffix, validate
 from .runner import load_state, pilot_candidates, run
 from .model import GENERATOR, REVIEWER, extract_json, request_json
 from .safe_math import calculate
@@ -27,6 +27,35 @@ class MockClient:
 
 
 class PipelineTest(unittest.TestCase):
+    def test_number_suffix_harmony(self):
+        cases = {1: 'dir', 8: 'dir', 4: 'tür', 6: 'dır', 0: 'dır', 10: 'dur',
+                 20: 'dir', 30: 'dur', 40: 'tır', 50: 'dir', 60: 'tır',
+                 70: 'tir', 80: 'dir', 90: 'dır', 100: 'dür'}
+        for number, expected in cases.items():
+            with self.subTest(number=number):
+                self.assertEqual(fix_tr_number_suffix(f"{number}'dır"), f"{number}'{expected}")
+        self.assertEqual(fix_tr_number_suffix("4'de 10'dan 8'ta 1000'dır"),
+                         "4'te 10'dan 8'de 1000'dir")
+        self.assertEqual(fix_tr_number_suffix("6'dir ve 10'dir"), "6'dır ve 10'dur")
+
+    def test_positive_quantity_distractors_and_signed_algebra(self):
+        template = {**TEMPLATE, 'sablon_metin': '{a} ve {b} için kaç adet?',
+                    'temali_metin': '{a} ve {b} için kaç kişi?',
+                    'siklar_kurali': ['0', '-1', 'a+b+1', 'a+b+2', 'a+b+3']}
+        rows = expand(template, QUESTION, 'MAT', 2)
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all(int(value) > 0 for row in rows for value in row['secenekler'].values()))
+        self.assertEqual(expand({**template, 'siklar_kurali': ['0', '-1', 'a+b+1']}, QUESTION, 'MAT', 1), [])
+        algebra = {**template, 'sablon_metin': '{a} ve {b} toplamı nedir?'}
+        options = expand(algebra, QUESTION, 'MAT', 1)[0]['secenekler'].values()
+        self.assertIn('0', options)
+        self.assertIn('-1', options)
+
+    def test_expand_harmonizes_rendered_text(self):
+        template = {**TEMPLATE, 'sablon_metin': "{a}'dır ve {b}'dır"}
+        row = expand(template, QUESTION, 'MAT', 1)[0]
+        self.assertEqual(row['soru'], fix_tr_number_suffix(row['soru']))
+
     def test_json_wrappers_and_retry(self):
         self.assertEqual(extract_json('Açıklama: ```json\n{"x": "}"}\n```'), {'x': '}'})
         class Client:
@@ -39,7 +68,7 @@ class PipelineTest(unittest.TestCase):
 
         client = Client()
         self.assertEqual(request_json(client, GENERATOR, 'test'), {'x': 2})
-        self.assertEqual(client.models, [GENERATOR, GENERATOR])
+        self.assertEqual(client.models, [GENERATOR, REVIEWER])
         for invalid in ('', '```json\n{\"x\":', '[]'):
             with self.assertRaises(ValueError):
                 extract_json(invalid)
@@ -61,12 +90,27 @@ class PipelineTest(unittest.TestCase):
                 client = MockClient()
                 with patch.object(client, 'chat_completion', side_effect=[error, ('{"ok": true}', {})]) as chat:
                     self.assertEqual(request_json(client, GENERATOR, 'test'), {'ok': True})
-                self.assertEqual([call.kwargs['model'] for call in chat.call_args_list], [GENERATOR, GENERATOR])
+                self.assertEqual([call.kwargs['model'] for call in chat.call_args_list], [GENERATOR, REVIEWER])
                 sleep.assert_called_once()
                 with patch.object(client, 'chat_completion', side_effect=error) as chat:
                     with self.assertRaises(type(error)):
                         request_json(client, GENERATOR, 'test')
-                self.assertEqual(chat.call_count, 2)
+                self.assertEqual(chat.call_count, 3)
+
+    def test_fallback_generation_and_review_use_different_models(self):
+        from .model import MODELS, generate, review
+        for failed_count in (0, 1, 2):
+            with self.subTest(failed_count=failed_count), patch('variants_pipeline.model.time.sleep'):
+                client = MockClient()
+                responses = [requests.exceptions.ReadTimeout('read')] * failed_count
+                responses += [(json.dumps(TEMPLATE), {}), RuntimeError('503'),
+                              ('{"onay": true}', {})]
+                with patch.object(client, 'chat_completion', side_effect=responses) as chat:
+                    template, used_model = generate(client, QUESTION)
+                    self.assertTrue(review(client, QUESTION, template, used_model)[0])
+                models = [call.kwargs['model'] for call in chat.call_args_list]
+                self.assertEqual(used_model, MODELS[failed_count])
+                self.assertNotIn(used_model, models[failed_count + 1:])
 
     def test_processing_errors_skip_parent_and_allow_resume(self):
         for failing_step in ('generate', 'validate', 'review'):
@@ -90,7 +134,7 @@ class PipelineTest(unittest.TestCase):
             (root / 'data/subjects').mkdir(parents=True)
             (root / 'data/subjects/MAT.json').write_text(json.dumps([QUESTION, {**QUESTION, 'id': 8}]))
             with patch('variants_pipeline.runner.ROOT', root), \
-                 patch('variants_pipeline.runner.generate', side_effect=[RuntimeError('failure'), TEMPLATE]), \
+                 patch('variants_pipeline.runner.generate', side_effect=[RuntimeError('failure'), (TEMPLATE, GENERATOR)]), \
                  patch('variants_pipeline.runner.review', return_value=(True, '')):
                 run(MockClient(), 'MAT', 1, output=root / 'out')
             state = json.loads((root / 'out/MAT.state.json').read_text())

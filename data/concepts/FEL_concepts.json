@@ -1,0 +1,2974 @@
+[
+  {
+    "id": "fel_9aaf233c8bb68060",
+    "base_id": "fel_9aaf233c8bb68060",
+    "term": "Simurg",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İran mitolojisinde Kaf Dağı'nda yaşadığına inanılan efsanevi kuş; tasavvufta hakikatin sembolü olarak yorumlanır.\n💡 İpucu: 'Otuz kuş' (si-murg) kelime oyunuyla anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bSimurg\\b",
+    "aliases": [
+      "Simurg'u",
+      "Simurg'un"
+    ]
+  },
+  {
+    "id": "fel_d24826c977208124",
+    "base_id": "fel_d24826c977208124",
+    "term": "Hüthüt kuşu",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İslam ve tasavvuf edebiyatında kuşları Simurg'a yönlendiren kılavuz kuş; sembolik olarak yol göstericiyi (filozof, mürşit) temsil eder.\n💡 İpucu: Hz. Süleyman'ın haberci kuşu olarak da bilinir.",
+    "baglam_farki": null,
+    "pattern": "\\bHüthüt\\b",
+    "aliases": [
+      "Hüthüt kuşu"
+    ]
+  },
+  {
+    "id": "fel_82c44f4a580e9ac4",
+    "base_id": "fel_82c44f4a580e9ac4",
+    "term": "Kaf Dağı",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Doğu mitolojisinde dünyayı çevrelediğine inanılan efsanevi dağ; ulaşılması güç hakikat arayışının sembolüdür.\n💡 İpucu: Simurg efsanesinde arayışın son durağıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bKaf Dağı\\b",
+    "aliases": [
+      "Kaf Dağı'nda",
+      "Kaf Dağı'nın"
+    ]
+  },
+  {
+    "id": "fel_4502b15b0513df2b",
+    "base_id": "fel_4502b15b0513df2b",
+    "term": "deneycilik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bilginin kaynağının akıl değil, duyu deneyimi ve gözlem olduğunu savunan felsefi görüş.\n💡 İpucu: İngiliz felsefesinin (Locke, Hume) belirgin karakteridir.",
+    "baglam_farki": null,
+    "pattern": "\\bdeneyci\\b",
+    "aliases": [
+      "deneycilik",
+      "empirizm"
+    ]
+  },
+  {
+    "id": "fel_66566508fffe5d4b",
+    "base_id": "fel_66566508fffe5d4b",
+    "term": "varoluşçuluk",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsanın önce var olup sonra kendi özünü özgür seçimleriyle oluşturduğunu savunan felsefi akım.\n💡 İpucu: Fransız felsefesinde (Sartre, Camus) öne çıkar.",
+    "baglam_farki": null,
+    "pattern": "\\bvaroluşçu\\b",
+    "aliases": [
+      "varoluşçuluk",
+      "egzistansiyalizm"
+    ]
+  },
+  {
+    "id": "fel_a16118773c99ad4b",
+    "base_id": "fel_a16118773c99ad4b",
+    "term": "idealizm",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Varlığın özünde madde değil düşünce ya da tin olduğunu savunan felsefi görüş.\n💡 İpucu: Alman felsefesinin (Hegel) belirgin yönüdür.",
+    "baglam_farki": null,
+    "pattern": "\\bidealist\\b",
+    "aliases": [
+      "idealizm"
+    ]
+  },
+  {
+    "id": "fel_07c1154515596304",
+    "base_id": "fel_07c1154515596304",
+    "term": "evrensellik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir düşüncenin ya da yargının belirli bir yer ve toplumla sınırlı kalmayıp tüm insanlık için geçerli olması.\n💡 İpucu: Felsefenin coğrafyadan bağımsız 'insan'ı ele almasıyla ilgilidir.",
+    "baglam_farki": null,
+    "pattern": "\\bevrensel\\b",
+    "aliases": [
+      "evrensellik",
+      "tümellik"
+    ]
+  },
+  {
+    "id": "fel_9457ecc6e854ff79",
+    "base_id": "fel_9457ecc6e854ff79",
+    "term": "eleştirellik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Düşüncelerin sorgulanmadan kabul edilmemesi, akıl süzgecinden geçirilerek irdelenmesi özelliği.\n💡 İpucu: Felsefi düşüncenin sorgulayıcı tutumudur.",
+    "baglam_farki": null,
+    "pattern": "\\beleştirel\\b",
+    "aliases": [
+      "eleştirel olma",
+      "eleştirellik"
+    ]
+  },
+  {
+    "id": "fel_ab94a18999df2bf9",
+    "base_id": "fel_ab94a18999df2bf9",
+    "term": "refleksif düşünme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Düşüncenin kendi üzerine dönerek kendini konu edinmesi ve sorgulaması.\n💡 İpucu: 'Düşüncenin düşünce üzerine düşünmesi' olarak anılır.",
+    "baglam_farki": null,
+    "pattern": "\\brefleksif\\b",
+    "aliases": [
+      "refleksif olma",
+      "refleksivite"
+    ]
+  },
+  {
+    "id": "fel_32d2f4e3b82872cd",
+    "base_id": "fel_32d2f4e3b82872cd",
+    "term": "ütopya",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İdeal, kusursuz bir toplum düzenini kurgulayan hayali tasarım.\n💡 İpucu: Thomas More'un adlandırdığı, 'hiçbir yerde olmayan ülke' anlamına gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bütopya\\b",
+    "aliases": [
+      "ütopyalar",
+      "ütopya anlayışı"
+    ]
+  },
+  {
+    "id": "fel_d7a03f36a93d10a9",
+    "base_id": "fel_d7a03f36a93d10a9",
+    "term": "distopya",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Baskıcı, karamsar ve yaşanması istenmeyen bir toplum düzenini betimleyen kurgu.\n💡 İpucu: 20. yüzyıl savaşları ve teknolojinin olumsuz etkileriyle iyimser ütopyaların yerini alır.",
+    "baglam_farki": null,
+    "pattern": "\\bistenmeyen ütopya\\b",
+    "aliases": [
+      "distopya",
+      "korku ütopyası"
+    ]
+  },
+  {
+    "id": "fel_ceb9a4b156c3cebf",
+    "base_id": "fel_ceb9a4b156c3cebf",
+    "term": "içe bakış",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireyin kendi zihinsel yaşantılarını gözlemleyip betimlemesine dayanan yöntem.\n💡 İpucu: Wundt'un bilinci incelemek için kullandığı yöntemdir.",
+    "baglam_farki": null,
+    "pattern": "\\biçe bakış\\b",
+    "aliases": [
+      "içebakış",
+      "iç gözlem"
+    ]
+  },
+  {
+    "id": "fel_090f637d03264979",
+    "base_id": "fel_090f637d03264979",
+    "term": "sosyokültürel yaklaşım",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Davranışın, bireyin içinde yaşadığı kültür ve toplumsal çevreyle açıklanmasını savunan psikoloji yaklaşımı.\n💡 İpucu: Aynı davranışın farklı kültürlerde farklı anlamlandırılmasını açıklar.",
+    "baglam_farki": null,
+    "pattern": "\\bSosyokültürel\\b",
+    "aliases": [
+      "sosyokültürel yaklaşım"
+    ]
+  },
+  {
+    "id": "fel_93db6a525524af17",
+    "base_id": "fel_93db6a525524af17",
+    "term": "gelişim psikolojisi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsanın doğumdan ölüme kadar yaşa bağlı fiziksel, bilişsel ve sosyal değişimlerini inceleyen psikoloji dalı.\n💡 İpucu: Yaşam boyu değişimle ilgilenir.",
+    "baglam_farki": null,
+    "pattern": "\\bgelişim\\b",
+    "aliases": [
+      "gelişim psikolojisi"
+    ]
+  },
+  {
+    "id": "fel_0425261b3f4d4bab",
+    "base_id": "fel_0425261b3f4d4bab",
+    "term": "sosyal psikoloji",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireyin davranış, duygu ve düşüncelerinin başkalarından ve gruplardan nasıl etkilendiğini inceleyen psikoloji dalı.\n💡 İpucu: Grup etkisi ve toplumsal ilişkilerle ilgilenir.",
+    "baglam_farki": null,
+    "pattern": "\\bsosyal\\b",
+    "aliases": [
+      "sosyal psikoloji"
+    ]
+  },
+  {
+    "id": "fel_7184f6581cbcd1f4",
+    "base_id": "fel_7184f6581cbcd1f4",
+    "term": "klinik psikoloji",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Davranış bozuklukları ve ruhsal rahatsızlıkların nedenlerini inceleyip tedaviyle ilgilenen psikoloji dalı.\n💡 İpucu: Depresyon gibi duygudurum bozukluklarıyla ilgilenir.",
+    "baglam_farki": null,
+    "pattern": "\\bklinik\\b",
+    "aliases": [
+      "klinik psikoloji"
+    ]
+  },
+  {
+    "id": "fel_503b17d0c5c565cb",
+    "base_id": "fel_503b17d0c5c565cb",
+    "term": "endüstri ve örgüt psikolojisi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İş yerinde çalışan davranışını, performansı ve iş memnuniyetini inceleyen uygulamalı psikoloji dalı.\n💡 İpucu: Çalışma koşulları ve verimlilikle ilgilenir.",
+    "baglam_farki": null,
+    "pattern": "\\bEndüstri ve örgüt\\b",
+    "aliases": [
+      "endüstri ve örgüt psikolojisi",
+      "örgüt psikolojisi"
+    ]
+  },
+  {
+    "id": "fel_0b2362ffbfb74dbd",
+    "base_id": "fel_0b2362ffbfb74dbd",
+    "term": "bilişsel psikoloji",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bellek, algı, dikkat ve düşünme gibi zihinsel süreçleri inceleyen psikoloji dalı.\n💡 İpucu: Doğrudan gözlenemeyen zihinsel süreçlere odaklanır.",
+    "baglam_farki": null,
+    "pattern": "\\bBilişsel\\b",
+    "aliases": [
+      "bilişsel psikoloji"
+    ]
+  },
+  {
+    "id": "fel_e5754a1d98d729d2",
+    "base_id": "fel_e5754a1d98d729d2",
+    "term": "deneysel psikoloji",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Temel psikolojik süreçleri kontrollü deneylerle inceleyen psikoloji dalı.\n💡 İpucu: Laboratuvar koşullarında yapılan temel araştırmalarla ilgilidir.",
+    "baglam_farki": null,
+    "pattern": "\\bDeneysel\\b",
+    "aliases": [
+      "deneysel psikoloji"
+    ]
+  },
+  {
+    "id": "fel_f3298bd875fae65c",
+    "base_id": "fel_f3298bd875fae65c",
+    "term": "Öfke",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireyin bir amacına ulaşmasının engellenmesi karşısında ortaya çıkan, saldırgan davranışlara yol açabilen yoğun olumsuz duygudur.\n💡 İpucu: Engellenme hissi öfkenin temel kaynağıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bÖfke\\b|\\böfke\\b",
+    "aliases": [
+      "ofke"
+    ]
+  },
+  {
+    "id": "fel_3da2499a3d6d081a",
+    "base_id": "fel_3da2499a3d6d081a",
+    "term": "Dikkat",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bilinci belli bir uyarıcıya ya da nesneye yönelterek onu seçmeli olarak fark etme durumudur.\n💡 İpucu: Pasif dikkat istemsiz, aktif dikkat istekli ve çaba gerektiren dikkattir.",
+    "baglam_farki": null,
+    "pattern": "\\bdikkat\\b|\\bDikkat\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_b9a7b2694de2f473",
+    "base_id": "fel_b9a7b2694de2f473",
+    "term": "Yükleme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sosyal psikolojide bir kişinin davranışının nedenlerini anlamaya çalışma sürecidir; içsel ve dışsal olmak üzere ikiye ayrılır.\n💡 İpucu: Neden kişide aranıyororsa içsel, dış koşullarda aranıyororsa dışsal yüklemesidir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Yy]ükleme\\b",
+    "aliases": [
+      "atf",
+      "atfetme",
+      "nedensel yükleme"
+    ]
+  },
+  {
+    "id": "fel_24bcb30e6961a384",
+    "base_id": "fel_24bcb30e6961a384",
+    "term": "İçsel yükleme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir davranışın nedeninin, davranışı yapan kişiye ait özelliklerden (kişilik, yetenek, karakter) kaynaklandığını düşünmedir.\n💡 İpucu: \"O kadar cimri ki...\" gibi kişiliğe bağlayan yorumlar içsel yüklemeye örnektir.",
+    "baglam_farki": null,
+    "pattern": "\\bİçsel yükleme\\b|\\biçsel yükleme\\b",
+    "aliases": [
+      "iç atıf",
+      "kişisel yükleme",
+      "dispositional attribution"
+    ]
+  },
+  {
+    "id": "fel_fba3d1c519cd4f28",
+    "base_id": "fel_fba3d1c519cd4f28",
+    "term": "Şema",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sosyal uyarıcıların ne olduğuna ilişkin zihinde oluşmuş kalıplaşmış bilgi ve biliş yapılarıdır.\n💡 İpucu: Şemalar dünyayı hızlı ve otomatik yorumlamamızı sağlar.",
+    "baglam_farki": null,
+    "pattern": "\\bŞemalar\\b|\\bşemalar\\b|\\bŞema\\b|\\bşema\\b",
+    "aliases": [
+      "şemalar"
+    ]
+  },
+  {
+    "id": "fel_7641a24d0378c22c",
+    "base_id": "fel_7641a24d0378c22c",
+    "term": "Tutum",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişilerin belirli kişi, nesne veya fikirlere yönelik olumlu ya da olumsuz duygu, düşünce ve davranış eğilimleridir.\n💡 İpucu: Tutum; duygu, düşünce ve davranış olmak üzere üç bileşenden oluşur.",
+    "baglam_farki": null,
+    "pattern": "\\bTutumlar\\b|\\btutumlar\\b|\\bTutum\\b|\\btutum\\b",
+    "aliases": [
+      "tutumlar"
+    ]
+  },
+  {
+    "id": "fel_307380ec028ba998",
+    "base_id": "fel_307380ec028ba998",
+    "term": "Ön yargı",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kişi ya da grup hakkında yeterli bilgiye dayanmadan edinilmiş, genellikle olumsuz ve değiştirmesi güç yargıdır.\n💡 İpucu: Önyargı bir grup hakkındaki kalıp yargıya dönüşebilir.",
+    "baglam_farki": null,
+    "pattern": "\\bÖn yargılar\\b|\\bön yargılar\\b|\\bÖn yargı\\b|\\bön yargı\\b",
+    "aliases": [
+      "önyargı",
+      "önyargılar"
+    ]
+  },
+  {
+    "id": "fel_d5c27db0dada3021",
+    "base_id": "fel_d5c27db0dada3021",
+    "term": "Ego",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişiliğin gerçeklikle uyum içinde çalışan, id'in istekleriyle süperegonun yasakları arasında denge kuran bölümüdür.\n💡 İpucu: Dürtüyü toplumca kabul edilebilir biçimde ifade ettiren yapı egodur.",
+    "baglam_farki": null,
+    "pattern": "\\bEgo\\b|\\bEgonun\\b|\\bEgo'nun\\b",
+    "aliases": [
+      "benlik",
+      "ben"
+    ]
+  },
+  {
+    "id": "fel_2e5be9f79dea1fec",
+    "base_id": "fel_2e5be9f79dea1fec",
+    "term": "Süperego",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişiliğin toplumun ve ailenin benimsediği ahlak kurallarını temsil eden, kusursuz olmayı ve doğruyu isteyen bölümüdür.\n💡 İpucu: Suçluluk ve utanç duyguları süperegodan kaynaklanır.",
+    "baglam_farki": null,
+    "pattern": "\\bSüperego\\b|\\bsüperego\\b|\\bSüperego\\b",
+    "aliases": [
+      "üst benlik",
+      "süperegonun"
+    ]
+  },
+  {
+    "id": "fel_16f7ff88f857ced2",
+    "base_id": "fel_16f7ff88f857ced2",
+    "term": "Savunma mekanizmaları",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Egonun, kaygıya yol açan istek ve dürtüleri gerçeklikten saptırarak bastırmak için kullandığı yöntemlerdir.\n💡 İpucu: Yüceltme, bastırma ve inkâr birer savunma mekanizmasıdır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]avunma mekanizmaları\\b|\\b[Ss]avunma mekanizması\\b",
+    "aliases": [
+      "savunma mekanizmalari"
+    ]
+  },
+  {
+    "id": "fel_39c297933a916694",
+    "base_id": "fel_39c297933a916694",
+    "term": "Bilinç öncesi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "O anda bilinçte olmayan ama gerektiğinde hatırlanıp bilince getirilebilen düşünce ve anıların bulunduğu zihin katmanıdır.\n💡 İpucu: Dün ne yediğini hatırlamak bilinç öncesinden bilgi çekmektir.",
+    "baglam_farki": null,
+    "pattern": "\\bBilinç öncesi\\b|\\bbilinç öncesi\\b",
+    "aliases": [
+      "bilinçönü",
+      "ön bilinç"
+    ]
+  },
+  {
+    "id": "fel_2adea4f78ac82234",
+    "base_id": "fel_2adea4f78ac82234",
+    "term": "Bilinçaltı",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Zihnin, kişi tarafından fark edilmeyen ve hatırlanamayan istek, korku ve anıların bastırıldığı en derin katmanıdır.\n💡 İpucu: Freud'a göre kişiliğin büyük kısmı bilinçdışında işler.",
+    "baglam_farki": null,
+    "pattern": "\\bBilinçaltı\\b|\\bbilinçaltı\\b|\\bBilinç altı\\b",
+    "aliases": [
+      "bilinçdışı",
+      "bilinç dışı"
+    ]
+  },
+  {
+    "id": "fel_99cbf39e56379038",
+    "base_id": "fel_99cbf39e56379038",
+    "term": "Kişilik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireyi başkalarından ayıran, düşünce duygu ve davranışlardaki tutarlı özellikler bütünüdür; kalıtım ve çevrenin etkisiyle şekillenir.\n💡 İpucu: Kişilik hem doğuştan getirilen mizaç hem de sonradan kazanılan karakterden oluşur.",
+    "baglam_farki": null,
+    "pattern": "\\bKişilik\\b|\\bkişilik\\b",
+    "aliases": [
+      "kişiliğin",
+      "kişilik özellikleri"
+    ]
+  },
+  {
+    "id": "fel_d0302459c080ac56",
+    "base_id": "fel_d0302459c080ac56",
+    "term": "Mizaç",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişiliğin doğuştan getirilen, kalıtıma dayalı ve değiştirmesi güç yönüdür; heyecanlı ya da soğukkanlı olmayı kapsar.\n💡 İpucu: Mizaç doğuştan gelir, karakter ise sonradan kazanılır.",
+    "baglam_farki": null,
+    "pattern": "\\bMizaç\\b|\\bmizaç\\b",
+    "aliases": [
+      "temperament"
+    ]
+  },
+  {
+    "id": "fel_541d42a7b5dacd35",
+    "base_id": "fel_541d42a7b5dacd35",
+    "term": "Karakter",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişiliğin aile ve toplumdan öğrenilen, sonradan kazanılan ahlaki ve sosyal yönüdür.\n💡 İpucu: Karakter eğitimle ve çevreyle şekillenen kişilik yönüdür.",
+    "baglam_farki": null,
+    "pattern": "\\bKarakter\\b|\\bkarakter\\b",
+    "aliases": [
+      "huy"
+    ]
+  },
+  {
+    "id": "fel_4907831a86ec0349",
+    "base_id": "fel_4907831a86ec0349",
+    "term": "Sosyolog",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplumsal olay ve olguları bilimsel yöntemlerle inceleyen, görünenin altındaki nedenleri araştıran bilim insanıdır.\n💡 İpucu: Sosyolog hiçbir olguyu mutlaklaştırmadan kuşkucu bir tutumla çalışır.",
+    "baglam_farki": null,
+    "pattern": "\\bSosyolog\\b|\\bsosyolog\\b|\\bSosyologlar\\b|\\bsosyologlar\\b",
+    "aliases": [
+      "sosyoloji bilim insanı"
+    ]
+  },
+  {
+    "id": "fel_c67a0372dfb2144f",
+    "base_id": "fel_c67a0372dfb2144f",
+    "term": "Sosyoloji",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplumu, toplumsal ilişkileri ve sosyal davranışları bilimsel olarak inceleyen sosyal bilimdir.\n💡 İpucu: Sosyolojinin konusu insan ve onun toplumsal yapıp ettikleridir.",
+    "baglam_farki": null,
+    "pattern": "\\bSosyoloji\\b|\\bsosyoloji\\b",
+    "aliases": [
+      "sosyolojinin"
+    ]
+  },
+  {
+    "id": "fel_64a7d120a0a13485",
+    "base_id": "fel_64a7d120a0a13485",
+    "term": "Sosyal davranış",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Belirli bir yer ve zamanda bireyler arasında gerçekleşen, somut olarak gözlemlenebilen davranışlardır.\n💡 İpucu: Sosyologlar sosyal davranışları kavramlarla soyutlayarak inceler.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]osyal davranış\\b|\\b[Ss]osyal davranışı\\b",
+    "aliases": [
+      "toplumsal davranış"
+    ]
+  },
+  {
+    "id": "fel_f48e6db80fce23cf",
+    "base_id": "fel_f48e6db80fce23cf",
+    "term": "Sosyolojik düşünme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireysel deneyimlerin ardındaki toplumsal nedenleri görerek dünyaya farklı ve geniş açılardan bakma yetisidir.\n💡 İpucu: Sosyolojik düşünme kişinin bildiğini sandığı dünyayı yeniden sorgulamasını sağlar.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]osyolojik düşünme\\b|\\b[Ss]osyolojik düşünmenin\\b",
+    "aliases": [
+      "sosyolojik bakış",
+      "sosyolojik imgelem"
+    ]
+  },
+  {
+    "id": "fel_93d78aadcf597058",
+    "base_id": "fel_93d78aadcf597058",
+    "term": "Sosyal gerçeklik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsanların davranış, düşünce ve yorumlarıyla ürettiği, onlara yükledikleri anlamlara bağlı olarak var olan olgular bütünüdür.\n💡 İpucu: Suç ve aşk gibi olgular insan yorumuna bağlı sosyal gerçekliklerdir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]osyal gerçekliği\\b|\\b[Ss]osyal gerçeklik\\b",
+    "aliases": [
+      "toplumsal gerçeklik"
+    ]
+  },
+  {
+    "id": "fel_9a4de400cc8ca984",
+    "base_id": "fel_9a4de400cc8ca984",
+    "term": "Sosyal dünya",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsanların kendi anlamlarını ürettiği, olguların insan yorumlarına bağlı olduğu yaşam alanıdır.\n💡 İpucu: Sosyal dünya doğal dünyadan farklı olarak yorumlara bağlıdır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]osyal dünyaya\\b|\\b[Ss]osyal dünya\\b",
+    "aliases": [
+      "sosyal dünya"
+    ]
+  },
+  {
+    "id": "fel_b300f012a53bc653",
+    "base_id": "fel_b300f012a53bc653",
+    "term": "Soyutlama",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Farklı ve somut olaylardaki ortak özellikleri belirleyerek genel kavramlar üretme zihinsel işlemidir.\n💡 İpucu: Sosyologlar farklı aile biçimlerini \"aile\" kavramıyla soyutlar.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]oyutlama\\b|\\bsoyutlama ve genellemeler\\b",
+    "aliases": [
+      "genelleme"
+    ]
+  },
+  {
+    "id": "fel_7c5c4d2ed1a98234",
+    "base_id": "fel_7c5c4d2ed1a98234",
+    "term": "Önerme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Doğru ya da yanlış olarak değerlendirilebilen, bir yargı bildiren cümledir. Soru, emir, dilek ve umu cümleleri önerme değildir.\n💡 İpucu: Cümlenin 'doğru mu, yanlış mı?' diye sorulabiliyorsa önermedir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Öö]nerme\\w*",
+    "aliases": [
+      "proposition"
+    ]
+  },
+  {
+    "id": "fel_2f382d7cb84b92eb",
+    "base_id": "fel_2f382d7cb84b92eb",
+    "term": "Mantık",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Doğru düşünmenin kurallarını ve akıl yürütme biçimlerini inceleyen felsefe disiplinidir. Bilginin doğruluğunu, kavram kullanımını ve çıkarım ilişkilerini denetler.\n💡 İpucu: 'Nasıl doğru düşünür ve akıl yürütürüz?' sorusuna cevap arar.",
+    "baglam_farki": null,
+    "pattern": "\\b[Mm]antık\\w*",
+    "aliases": [
+      "mantık disiplini"
+    ]
+  },
+  {
+    "id": "fel_71a80e6f025fbd91",
+    "base_id": "fel_71a80e6f025fbd91",
+    "term": "Özdeşlik İlkesi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şeyin ne ise o olduğunu, A ise A olduğunu ifade eden mantık ilkesidir. Aynı şey, aynı zamanda ve bakımdan aynı kalır.\n💡 İpucu: 'Gazi Mustafa Kemal ile Atatürk özdeştir' gibi ifadeler bu ilkeye uygundur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Öö]zdeşlik ilkesi\\b",
+    "aliases": [
+      "özdeşlik",
+      "identity"
+    ]
+  },
+  {
+    "id": "fel_bc842b802f46100b",
+    "base_id": "fel_bc842b802f46100b",
+    "term": "Theseus'un Gemisi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bütün parçaları değiştirilmiş bir şeyin hâlâ aynı şey olup olmadığını soran ünlü felsefi paradokstur. Özdeşlik kavramının neyi kapsadığını tartıştırır.\n💡 İpucu: Parça değişse de 'aynı mı, farklı mı?' sorusu özdeşlik ilkesini işaret eder.",
+    "baglam_farki": null,
+    "pattern": "\\bTheseus'?un gemisi\\b|\\bTheseus'un Truvalılara\\b",
+    "aliases": [
+      "Theseus gemisi paradoksu"
+    ]
+  },
+  {
+    "id": "fel_ef1a84a0bae42fd5",
+    "base_id": "fel_ef1a84a0bae42fd5",
+    "term": "Tümevarım",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Özel örneklerden yola çıkarak genel bir yargıya ulaşan akıl yürütme yöntemidir. Sonuç kesin değil, olası doğrudur.\n💡 İpucu: 'Görülen kuğular beyazdı, bütün kuğular beyazdır' gibi örneklemeden genelleme yapılır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]ümevarım\\w*|\\b[Ee]ndüksiyon\\b",
+    "aliases": [
+      "endüksiyon",
+      "induction"
+    ]
+  },
+  {
+    "id": "fel_034e90cc36a264d0",
+    "base_id": "fel_034e90cc36a264d0",
+    "term": "Tam Tümevarım",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir konunun tüm örnekleri tek tek incelenerek genel sonuca varılan tümevarım türüdür. Sonuç kesindir.\n💡 İpucu: 'Haftanın günlerini sayıp her hafta yedi gündür' demek tam tümevarımdır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]am tümevarım\\b",
+    "aliases": [
+      "eksiksiz tümevarım"
+    ]
+  },
+  {
+    "id": "fel_1faeb9eee377e116",
+    "base_id": "fel_1faeb9eee377e116",
+    "term": "Tümdengelim",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Genel bir yargıdan yola çıkarak özel bir sonuca ulaşan akıl yürütme yöntemidir. Öncüller doğruysa sonuç kesin olarak doğrudur.\n💡 İpucu: 'Bütün çiçekler güzeldir, seninki de çiçektir, o hâlde güzeldir' örneğinde genelden özele gidilir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]ümdengelim\\w*|\\b[Dd]edüksiyon\\b",
+    "aliases": [
+      "dedüksiyon",
+      "deduction"
+    ]
+  },
+  {
+    "id": "fel_3e85c6ea18271e4b",
+    "base_id": "fel_3e85c6ea18271e4b",
+    "term": "Analoji",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki şey arasındaki benzerliklerden yola çıkarak bir sonuç çıkarma yöntemidir. Benzerlik sayısı arttıkça sonuç daha güvenilir olur.\n💡 İpucu: 'Elçin ile Yalçın birçok yönden benziyor, o hâlde...' derken analoji yapılır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]naloji\\w*|\\b[Bb]enzeşim\\b",
+    "aliases": [
+      "benzeşim",
+      "analogy"
+    ]
+  },
+  {
+    "id": "fel_ce45e6ce30d91f8a",
+    "base_id": "fel_ce45e6ce30d91f8a",
+    "term": "Kıyas",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki öncülden yola çıkarak sonuç çıkarmaya dayanan tümdengelimci akıl yürütme biçimidir. Klasik biçimi 'Bütün A'lar B'dir, C bir A'dır, o hâlde C B'dir' şeklindedir.\n💡 İpucu: Üç önerme (büyük öncül, küçük öncül, sonuç) yapısı görülüyorsa kıyastır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]ıyas\\w*",
+    "aliases": [
+      "silogizm",
+      "syllogism"
+    ]
+  },
+  {
+    "id": "fel_6fa8f18299bb675a",
+    "base_id": "fel_6fa8f18299bb675a",
+    "term": "Karşı Olum",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir önermenin doğruluğunu, ters çevrilmiş biçiminin yanlışlığını göstererek kanıtlama yöntemidir.\n💡 İpucu: 'A ise B'dir' önermesi, 'B değilse A da değildir' biçimine çevrilerek sınanır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]arşı olum\\b",
+    "aliases": [
+      "kontrpozisyon"
+    ]
+  },
+  {
+    "id": "fel_cbb442120c4a2769",
+    "base_id": "fel_cbb442120c4a2769",
+    "term": "Çelişmezlik İlkesi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şey aynı zamanda ve aynı bakımdan hem kendisi hem de kendisi olmayan olamaz ilkesidir. İki çelişik yargı aynı anda doğru olamaz.\n💡 İpucu: 'Hem var hem yok' diyen iki önerme aynı anda doğru olamaz.",
+    "baglam_farki": null,
+    "pattern": "\\bÇelişmezlik\\b",
+    "aliases": [
+      "çelişmezlik ilkesi",
+      "non-contradiction"
+    ]
+  },
+  {
+    "id": "fel_348d48c766999481",
+    "base_id": "fel_348d48c766999481",
+    "term": "Üçüncü Hâlin İmkânsızlığı",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki çelişik yargıdan birinin doğru, diğerinin yanlış olması gerektiğini; arada üçüncü bir ihtimal bulunmadığını ifade eden ilkedir.\n💡 İpucu: 'Ya vardır ya yoktur' derken ortada üçüncü seçenek yoktur.",
+    "baglam_farki": null,
+    "pattern": "\\bÜçüncü hâlin imkânsızlığı\\b",
+    "aliases": [
+      "üçüncü halin imkansızlığı",
+      "hariçte üçüncü şık yoktur"
+    ]
+  },
+  {
+    "id": "fel_f018dec723c6bb98",
+    "base_id": "fel_f018dec723c6bb98",
+    "term": "Nedensellik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki olay arasındaki neden-sonuç ilişkisini ifade eden kavramdır. Bir olayın başka bir olayı zorunlu olarak doğurmasıdır.\n💡 İpucu: 'A olduğunda B hep ortaya çıkıyor' derken nedensellik kurulur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Nn]edensellik\\w*",
+    "aliases": [
+      "neden-sonuç ilişkisi",
+      "causality"
+    ]
+  },
+  {
+    "id": "fel_41ef163bb2deda40",
+    "base_id": "fel_41ef163bb2deda40",
+    "term": "Nelik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şeyin ne olduğunu, hangi türden olduğunu gösteren kavramdır. Şeyin özünü tanımlar.\n💡 İpucu: 'Bu nedir?' sorusunun cevabı nelik verir; 'dev' bir neliktir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Nn]elik\\b",
+    "aliases": [
+      "quiddity"
+    ]
+  },
+  {
+    "id": "fel_0629b65c3adc7aab",
+    "base_id": "fel_0629b65c3adc7aab",
+    "term": "Gerçeklik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şeyin zihinden bağımsız olarak var olmasıdır. Düşünce ürünü olmayan, gerçekten var olandır.\n💡 İpucu: 'Zihnimizde mi var, gerçekten mi var?' sorusu gerçekliği belirler.",
+    "baglam_farki": null,
+    "pattern": "\\b[Gg]erçeklik\\b",
+    "aliases": [
+      "reality"
+    ]
+  },
+  {
+    "id": "fel_d4a2e305f47f5e2b",
+    "base_id": "fel_d4a2e305f47f5e2b",
+    "term": "Kimlik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şeyi kendisi yapan, onu benzersiz kılan özelliklerin bütünüdür. 'Bu hangi şeydir?' sorusunun cevabıdır.\n💡 İpucu: 'Kara Orman'daki rüzgâr türbini' ifadesi o şeyin kimliğidir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]imlik\\b",
+    "aliases": [
+      "identity"
+    ]
+  },
+  {
+    "id": "fel_6516d57a964fa55a",
+    "base_id": "fel_6516d57a964fa55a",
+    "term": "Kolektif Kavram",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aynı türden birçok tekilin bir araya gelmesiyle oluşan bütünleri karşılayan kavramdır. Bütün, parçaların toplamından farklı bir şeydir.\n💡 İpucu: 'Takım, ordu, sendika' gibi kavramlar tek tek üyelerle değil bütünle ilgilidir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]olektif\\b",
+    "aliases": [
+      "toplu kavram",
+      "collective concept"
+    ]
+  },
+  {
+    "id": "fel_28b1e6ed4a5b236f",
+    "base_id": "fel_28b1e6ed4a5b236f",
+    "term": "Soyut Kavram",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Duyularla algılanamayan, yalnızca zihinde tasarlanabilen kavramlardır. Düşünce, erdem, kötülük gibi.\n💡 İpucu: 'Tutabilir miyim, görebilir miyim?' cevabı hayırsa kavram soyuttur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]oyut\\b",
+    "aliases": [
+      "abstract concept"
+    ]
+  },
+  {
+    "id": "fel_867acf5d77b15cce",
+    "base_id": "fel_867acf5d77b15cce",
+    "term": "Beş Tümel",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kavramların kapsamını ve anlamını açıklayan cins, tür, ayrım, özgülük ve ilinti olmak üzere beş temel kavramdır.\n💡 İpucu: 'İnsan düşünen canlıdır' ifadesinde 'canlı' cins, 'düşünen' özgülüktür.",
+    "baglam_farki": null,
+    "pattern": "\\b[Bb]eş tümel\\b",
+    "aliases": [
+      "beş tümel",
+      "porphyry ağacı"
+    ]
+  },
+  {
+    "id": "fel_f885257e0825cb11",
+    "base_id": "fel_f885257e0825cb11",
+    "term": "Cins",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kavramın kapsadığı daha geniş üst kavramdır. Türlerin ortak olarak ait olduğu üst gruptur.\n💡 İpucu: 'İnsan' için 'canlı' bir cinstir; insan canlının bir türüdür.",
+    "baglam_farki": null,
+    "pattern": "\\b[Cc]ins\\b",
+    "aliases": [
+      "genus"
+    ]
+  },
+  {
+    "id": "fel_7b4e3408af0cf329",
+    "base_id": "fel_7b4e3408af0cf329",
+    "term": "Tür",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cinsin kapsamı içinde yer alan daha dar kavramdır. Aynı cinsten olan farklı grupları adlandırır.\n💡 İpucu: 'Canlı' cinsi içinde 'insan, hayvan, bitki' birer türdür.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]ür\\b",
+    "aliases": [
+      "species"
+    ]
+  },
+  {
+    "id": "fel_35bd9a339c9ad309",
+    "base_id": "fel_35bd9a339c9ad309",
+    "term": "Ayrım",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aynı cinsten türleri birbirinden ayıran ortak özelliklerdir. Türler arasındaki farkı gösterir.\n💡 İpucu: 'Düşünmek' insanı hayvandan ayırdığı için bir ayrımdır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]yrım\\b",
+    "aliases": [
+      "differentia",
+      "fark"
+    ]
+  },
+  {
+    "id": "fel_bd70c0e629d34888",
+    "base_id": "fel_bd70c0e629d34888",
+    "term": "Özgülük",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir türün tüm üyelerinde bulunan, o türü diğerlerinden ayıran ama özünü oluşturmayan özelliktir. Yapmasak da o türden olmaya devam ederiz.\n💡 İpucu: 'Koşmak, gülmek' insana özgü görülür ama insanın özü değildir; özgülüktür.",
+    "baglam_farki": null,
+    "pattern": "\\b[Öö]zgülük\\b",
+    "aliases": [
+      "proprium",
+      "özgü özellik"
+    ]
+  },
+  {
+    "id": "fel_d52451f27eba50c3",
+    "base_id": "fel_d52451f27eba50c3",
+    "term": "İlinti",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir varlıkta bulunması zorunlu olmayan, bazen olup bazen olmayan özelliktir. O özellik yoksa varlık yine kendisi kalır.\n💡 İpucu: 'Sarışın olmak' insanda bulunabilir ama bulunmasa da insanlıktan bir şey kaybolmaz.",
+    "baglam_farki": null,
+    "pattern": "\\b[İi]linti\\b",
+    "aliases": [
+      "accidens",
+      "arız"
+    ]
+  },
+  {
+    "id": "fel_4c0651cd862387f7",
+    "base_id": "fel_4c0651cd862387f7",
+    "term": "Bağımlı Değişken",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Deneyde bağımsız değişkenin etkisiyle değişen ve araştırmacının ölçtüğü sonuç değişkendir.\n💡 İpucu: \"Sonuç değişkeni\" diye düşün; deneyde ne ölçülüyorsa odur.",
+    "baglam_farki": null,
+    "pattern": "\\bbağımlı\\s+değişken\\b",
+    "aliases": [
+      "bağımlı değişken"
+    ]
+  },
+  {
+    "id": "fel_2e6b168af51e7a77",
+    "base_id": "fel_2e6b168af51e7a77",
+    "term": "Üçüncü Hâlin İmkânsızlığı İlkesi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir önermenin ya doğru ya yanlış olacağını, üçüncü bir seçeneğin bulunmadığını söyleyen mantık ilkesidir.\n💡 İpucu: \"Ya doğru ya yanlış, ortası yok\" diye hatırla.",
+    "baglam_farki": null,
+    "pattern": "\\büçüncü\\s+hâlin\\s+imkânsızlığı\\b",
+    "aliases": [
+      "üçüncü hâlin imkânsızlığı",
+      "üçüncü halin imkansızlığı"
+    ]
+  },
+  {
+    "id": "fel_23b84a37db299aa1",
+    "base_id": "fel_23b84a37db299aa1",
+    "term": "Yeter-Sebep İlkesi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Her şeyin var olması için yeterli bir sebebinin bulunması gerektiğini söyleyen mantık ilkesidir.\n💡 İpucu: \"Her sonucun bir nedeni vardır\" cümlesi bu ilkeye dayanır.",
+    "baglam_farki": null,
+    "pattern": "\\byeter[\\s-]sebep\\b",
+    "aliases": [
+      "yeter-sebep",
+      "yeter sebep ilkesi"
+    ]
+  },
+  {
+    "id": "fel_ec3bd3c7e69f9e13",
+    "base_id": "fel_ec3bd3c7e69f9e13",
+    "term": "Oksimoron",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Birbiriyle çelişen sözcüklerin etkileyici olmak için bir arada kullanılmasıyla oluşan ifadedir.\n💡 İpucu: \"Sessiz çığlık\", \"canlı ölü\" gibi zıt sözlerin birleşimidir.",
+    "baglam_farki": null,
+    "pattern": "\\boksimoron\\b",
+    "aliases": [
+      "oksimoron"
+    ]
+  },
+  {
+    "id": "fel_45dc58a3199a9a58",
+    "base_id": "fel_45dc58a3199a9a58",
+    "term": "Felsefi Düşünce",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Doğru sanılan görüşlere kuşkuyla yaklaşıp kavramları irdeleyerek yürütülen sistemli ve eleştirel düşünme biçimidir.\n💡 İpucu: \"Nedir o sözünü ettiğin şey?\" sorusu bu düşüncenin başlangıcıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bfelsefi\\s+düşün\\w*\\b",
+    "aliases": [
+      "felsefi düşünce",
+      "felsefi düşünüş",
+      "felsefi düşünmek"
+    ]
+  },
+  {
+    "id": "fel_34d7269fb1fe7652",
+    "base_id": "fel_34d7269fb1fe7652",
+    "term": "toplumsal tabakalaşma",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplumun, bireylerin gelir, saygınlık ve güç gibi ölçütlere göre katmanlara ayrılmasıdır.\n💡 İpucu: Katmanlar arasında eşitsizlik ve hiyerarşi vardır.",
+    "baglam_farki": null,
+    "pattern": "\\btoplumsal tabakalaşma\\b",
+    "aliases": [
+      "sosyal tabakalaşma"
+    ]
+  },
+  {
+    "id": "fel_1293c29e7390d256",
+    "base_id": "fel_1293c29e7390d256",
+    "term": "statü",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kişinin toplum içinde sahip olduğu konum ve bu konuma bağlı saygınlıktır.\n💡 İpucu: Doğuştan gelen (ör. cinsiyet) ya da sonradan kazanılan (ör. meslek) olabilir.",
+    "baglam_farki": null,
+    "pattern": "\\bstatü\\b",
+    "aliases": [
+      "statüler"
+    ]
+  },
+  {
+    "id": "fel_672cfc07c7970135",
+    "base_id": "fel_672cfc07c7970135",
+    "term": "bürokratik hiyerarşi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kurumlarda yetki ve görevlerin ast-üst sıralamasına göre düzenlenmesidir.\n💡 İpucu: Her basamak bir üsttekine karşı sorumludur.",
+    "baglam_farki": null,
+    "pattern": "\\bbürokratik hiyerarşi\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_13b6a3d06c520789",
+    "base_id": "fel_13b6a3d06c520789",
+    "term": "evren",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Araştırmanın sonuçlarının genellenmek istendiği tüm bireylerin oluşturduğu bütündür.\n💡 İpucu: Örneklem bu bütünden seçilir.",
+    "baglam_farki": null,
+    "pattern": "\\bevreni\\b",
+    "aliases": [
+      "evren"
+    ]
+  },
+  {
+    "id": "fel_6fff20df26c4358b",
+    "base_id": "fel_6fff20df26c4358b",
+    "term": "Jean Baudrillard",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Medya ve tüketim toplumu üzerine çalışan, gerçekliğin imajlarla yer değiştirdiğini savunan Fransız sosyologdur.\n💡 İpucu: Simülasyon ve hipergerçeklik kavramlarıyla anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bBaudrillard\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_92c93abb9863b760",
+    "base_id": "fel_92c93abb9863b760",
+    "term": "sosyalleşme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireyin içinde yaşadığı toplumun değer, norm ve davranışlarını öğrenme sürecidir.\n💡 İpucu: Aile, okul ve medya bu sürecin başlıca araçlarıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bsosyalleşme\\b",
+    "aliases": [
+      "sosyalleşmesinde",
+      "sosyalleşmesi"
+    ]
+  },
+  {
+    "id": "fel_eed504a404a81990",
+    "base_id": "fel_eed504a404a81990",
+    "term": "sosyal yalnızlık",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireyin çevresiyle ilişkilerinin nitelik bakımından zayıf ve yetersiz kalması durumudur.\n💡 İpucu: Kişi kalabalık içinde de yalnız hissedebilir.",
+    "baglam_farki": null,
+    "pattern": "\\bsosyal yalnızlık\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_2c9384ff9d89bc72",
+    "base_id": "fel_2c9384ff9d89bc72",
+    "term": "yetişkinlik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireyin toplumsal ölçütlere göre bağımsız ve sorumlu bir konuma geçtiği yaşam dönemidir.\n💡 İpucu: Bu ölçütler toplumdan topluma değişebilir.",
+    "baglam_farki": null,
+    "pattern": "\\byetişkinlik\\b",
+    "aliases": [
+      "yetişkin"
+    ]
+  },
+  {
+    "id": "fel_ec5b38bdb919a44c",
+    "base_id": "fel_ec5b38bdb919a44c",
+    "term": "toplumsal norm",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplumun bireylerden uymasını beklediği, uyulmadığında yaptırım uygulanan davranış kurallarıdır.\n💡 İpucu: Hukuk, ahlak ve gelenek normları bunlara örnektir.",
+    "baglam_farki": null,
+    "pattern": "\\bnormlar\\b",
+    "aliases": [
+      "norm",
+      "normlardan"
+    ]
+  },
+  {
+    "id": "fel_ac10e9ae8b2e5b50",
+    "base_id": "fel_ac10e9ae8b2e5b50",
+    "term": "sapma",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplumun çoğunluğunun kabul ettiği yerleşik kurallara uymama davranışıdır.\n💡 İpucu: Her sapma suç değildir; sapma suçtan daha geniştir.",
+    "baglam_farki": null,
+    "pattern": "\\bsapma\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_d4e33333d1163827",
+    "base_id": "fel_d4e33333d1163827",
+    "term": "suç",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kanunlarla yasaklanmış ve cezai yaptırıma bağlanmış davranıştır.\n💡 İpucu: Suç, hukuk düzeninin ihlalidir.",
+    "baglam_farki": null,
+    "pattern": "\\bsuç\\b",
+    "aliases": [
+      "suçluların",
+      "suçlular",
+      "suçlu"
+    ]
+  },
+  {
+    "id": "fel_b0e4ec3d2be4eab1",
+    "base_id": "fel_b0e4ec3d2be4eab1",
+    "term": "Lombroso",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Suçun biyolojik ve bedensel özelliklerle açıklanabileceğini savunan İtalyan suç bilimcidir.\n💡 İpucu: Görüşleri günümüzde büyük ölçüde reddedilmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bLambroso\\b",
+    "aliases": [
+      "Lombroso"
+    ]
+  },
+  {
+    "id": "fel_38745e359c83c8d7",
+    "base_id": "fel_38745e359c83c8d7",
+    "term": "gecekondu",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kentlerde kamu arazisine izinsiz ve düşük standartlı olarak yapılan konutlardır.\n💡 İpucu: Hızlı ve plansız kentleşmenin tipik sonucudur.",
+    "baglam_farki": null,
+    "pattern": "\\bgecekondu\\b",
+    "aliases": [
+      "gecekondulaşma",
+      "gecekondulaşmayla"
+    ]
+  },
+  {
+    "id": "fel_f9bc331bcdc0f898",
+    "base_id": "fel_f9bc331bcdc0f898",
+    "term": "kentleşme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Nüfusun ve etkinliklerin kırsaldan kentlere kaymasıyla kentlerin büyümesi sürecidir.\n💡 İpucu: Plansız olduğunda altyapı ve barınma sorunları doğurur.",
+    "baglam_farki": null,
+    "pattern": "\\bkentleşme\\b",
+    "aliases": [
+      "kentleşen"
+    ]
+  },
+  {
+    "id": "fel_d4434e34096b3ccf",
+    "base_id": "fel_d4434e34096b3ccf",
+    "term": "iş birliği",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireylerin ortak bir amaç için birlikte çalışmasına dayanan etkileşim türüdür.\n💡 İpucu: Ortak hedefe ulaşmak için dayanışma gerekir.",
+    "baglam_farki": null,
+    "pattern": "\\biş birliği\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_33bf3736d89b05fd",
+    "base_id": "fel_33bf3736d89b05fd",
+    "term": "rekabet",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireylerin aynı amaca ulaşmak için birbirleriyle yarışmasına dayanan etkileşim türüdür.\n💡 İpucu: Kazananın ödül aldığı yarış durumlarında görülür.",
+    "baglam_farki": null,
+    "pattern": "\\brekabet\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_25629ac47a364820",
+    "base_id": "fel_25629ac47a364820",
+    "term": "mübadele",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireyler arasında karşılıklı alışverişe dayanan toplumsal etkileşim türüdür.\n💡 İpucu: Taraflar karşılığında bir şey almayı bekler.",
+    "baglam_farki": null,
+    "pattern": "\\bmübadele\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_dd7d337f9f2041fe",
+    "base_id": "fel_dd7d337f9f2041fe",
+    "term": "baskı",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir tarafın diğerini kendi isteğine zorlamasına dayanan etkileşim türüdür.\n💡 İpucu: Yaptırım veya otorite yoluyla uygulanır.",
+    "baglam_farki": null,
+    "pattern": "\\bbaskı\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_3bbf30be7bf75ea8",
+    "base_id": "fel_3bbf30be7bf75ea8",
+    "term": "uyum",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireyin çevresinin koşullarına ve beklentilerine kendini uyarlamasıdır.\n💡 İpucu: Yeni ortama alışma sürecinde görülür.",
+    "baglam_farki": null,
+    "pattern": "\\buyum\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_62b18c85c96eab7a",
+    "base_id": "fel_62b18c85c96eab7a",
+    "term": "Mantık İlkeleri (Özdeşlik, Çelişmezlik, Üçüncü Hâlin İmkânsızlığı, Yeter-Sebep)",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Doğru düşünmenin temel kurallarıdır; bir şeyin kendisiyle aynı olduğunu, aynı şeyin hem olup hem olmayacağını, bir önermenin ya doğru ya yanlış olduğunu ve her şeyin bir nedeni bulunduğunu söyler.\n💡 İpucu: Bu dört ilke birlikte anılır; örneklerde hangi ilkeye uyulmadığı sorulur.",
+    "baglam_farki": null,
+    "pattern": "\\b(özdeşlik|çelişmezlik|üçüncü hâlin imkânsızlığı|yeter[- ]?sebep)\\b",
+    "aliases": [
+      "akıl ilkeleri",
+      "temel akıl ilkeleri"
+    ]
+  },
+  {
+    "id": "fel_3b60dcef9a86d364",
+    "base_id": "fel_3b60dcef9a86d364",
+    "term": "Epistemik Belirsizlik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gerçekliğin kendisinden değil, onu bilen öznenin bilgisinin sınırlı olmasından kaynaklanan belirsizliktir.\n💡 İpucu: \"Bilgi eksikliğinden doğan belirsizlik\" ifadesi epistemik belirsizliği anlatır; ontolojik belirsizlikten ayır.",
+    "baglam_farki": null,
+    "pattern": "\\bepistemik\\b",
+    "aliases": [
+      "bilgisel eksiklik",
+      "epistemik eksiklik"
+    ]
+  },
+  {
+    "id": "fel_20b38a6ad3f8b5d3",
+    "base_id": "fel_20b38a6ad3f8b5d3",
+    "term": "Doğruluk Ölçütü Olarak Uygunluk",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir yargının doğru olmasını, o yargının gerçeklikle örtüşmesine bağlayan ölçüttür.\n💡 İpucu: \"Gerçeklikle uyuşma\" ifadesi geçiyorsa uygunluk ölçütü kastediliyordur.",
+    "baglam_farki": null,
+    "pattern": "\\buygunluk\\b",
+    "aliases": [
+      "correspondence",
+      "uygunluk kuramı"
+    ]
+  },
+  {
+    "id": "fel_7f8ca61ef8571f06",
+    "base_id": "fel_7f8ca61ef8571f06",
+    "term": "Doğruluk Ölçütü Olarak Yarar",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir yargının doğruluğunu, onun işe yararlılığına ve pratik başarısına bağlayan ölçüttür.\n💡 İpucu: \"İşini kolaylaştırıyorsa doğrudur\" anlayışı yarar ölçütüne dayanır.",
+    "baglam_farki": null,
+    "pattern": "\\byarar\\b",
+    "aliases": [
+      "pragmatik doğruluk",
+      "fayda ölçütü"
+    ]
+  },
+  {
+    "id": "fel_e9810c279096ac25",
+    "base_id": "fel_e9810c279096ac25",
+    "term": "Enformasyon",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bilgiye temel oluşturan, işlenmemiş veri ve iletiler bütünüdür; tek başına bilgi sayılmaz.\n💡 İpucu: Enformasyon ham maddedir, bilgi ise zihinsel işleme sonucu oluşan durumdur.",
+    "baglam_farki": null,
+    "pattern": "\\benformasyon\\w*\\b",
+    "aliases": [
+      "bilişsel ham madde"
+    ]
+  },
+  {
+    "id": "fel_b04816d208029040",
+    "base_id": "fel_b04816d208029040",
+    "term": "Alışma (Duyusal Uyum)",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tekrarlanan bir uyarıcıya verilen tepkinin zamanla azalmasıdır.\n💡 İpucu: Sürekli duyulan sesin bir süre sonra fark edilmemesi alışmaya örnektir.",
+    "baglam_farki": null,
+    "pattern": "\\balışma\\b",
+    "aliases": [
+      "habituation",
+      "duyusal uyum"
+    ]
+  },
+  {
+    "id": "fel_21cd4ac3ec5c1c9c",
+    "base_id": "fel_21cd4ac3ec5c1c9c",
+    "term": "Duyarlılaşma",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tekrarlanan ya da yoğun bir uyarıcıya karşı kişinin giderek daha hassas hâle gelmesi ve tepkisinin artmasıdır.\n💡 İpucu: Alışmanın tersidir; alışmada tepki azalır, duyarlılaşmada artar.",
+    "baglam_farki": null,
+    "pattern": "\\bduyarlılaşma\\w*\\b",
+    "aliases": [
+      "sensitizasyon"
+    ]
+  },
+  {
+    "id": "fel_f43a096742f00dbe",
+    "base_id": "fel_f43a096742f00dbe",
+    "term": "Genelleme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Benzer uyarıcılara aynı tepkinin verilmesi ya da tek örnekten genel bir sonuca varılmasıdır.\n💡 İpucu: Öğrenmede bir uyarıcıya koşullanmanın benzerlerine de yayılması genellemedir.",
+    "baglam_farki": null,
+    "pattern": "\\bgenelleme\\w*\\b",
+    "aliases": [
+      "genelleme yapma"
+    ]
+  },
+  {
+    "id": "fel_4be2ef3de0f5205c",
+    "base_id": "fel_4be2ef3de0f5205c",
+    "term": "Ayırt Etme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Benzer uyarıcılar arasındaki farkı sezip yalnızca uygun olana tepki verme becerisidir.\n💡 İpucu: Genellemenin karşıtıdır; benzerler içinden doğru olanı seçmeyi anlatır.",
+    "baglam_farki": null,
+    "pattern": "\\bayırt etme\\w*\\b",
+    "aliases": [
+      "ayırt etme",
+      "ayırt etmek"
+    ]
+  },
+  {
+    "id": "fel_a5ba43429e43edd6",
+    "base_id": "fel_a5ba43429e43edd6",
+    "term": "Karakterle İlişkilendirme (Ad Hominem)",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir görüşü çürütmek yerine o görüşü savunanın kişiliğine, karakterine saldırma yanılgısıdır.\n💡 İpucu: \"Sen zaten öfkeli birisin, o yüzden söylediklerin yanlış\" tipi savunma bu yanılgıya örnektir.",
+    "baglam_farki": null,
+    "pattern": "\\bkarakterle ilişkilendirme\\b",
+    "aliases": [
+      "ad hominem",
+      "kişiye yönelme"
+    ]
+  },
+  {
+    "id": "fel_2375e06ae12c85f2",
+    "base_id": "fel_2375e06ae12c85f2",
+    "term": "Yaftalama",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kişiye ya da görüşe olumsuz bir etiket yapıştırarak onu gerekçesiz biçimde değersizleştirme yanılgısıdır.\n💡 İpucu: Kişiyi \"öfkeli\", \"cahil\" gibi etiketlerle tanımlayıp argümanı çürütmeye çalışmak yaftalamadır.",
+    "baglam_farki": null,
+    "pattern": "\\byaftalama\\w*\\b",
+    "aliases": [
+      "etiketleme",
+      "damgalama"
+    ]
+  },
+  {
+    "id": "fel_c352d6dc427ea609",
+    "base_id": "fel_c352d6dc427ea609",
+    "term": "Üslubu Eleştirme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tartışmada fikrin içeriğine değil, karşı tarafın konuşma biçimine ve seçtiği sözcüklere odaklanma tutumudur.\n💡 İpucu: \"Seçtiğin sözcüklere takıldın\" deniyorsa üslup eleştirisi yapılıyordur.",
+    "baglam_farki": null,
+    "pattern": "\\büslubu eleştirme\\b",
+    "aliases": [
+      "üslup eleştirisi"
+    ]
+  },
+  {
+    "id": "fel_a730c4ca13547441",
+    "base_id": "fel_a730c4ca13547441",
+    "term": "Görüşü Yalanlama",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir fikrin doğru olmadığını gerekçe sunmadan ileri sürme ya da onu doğrudan reddetme tutumudur.\n💡 İpucu: \"Hiçbir gerekçe sunmadan fikrin yanlış olduğunu iddia etmek\" bu tutuma örnektir.",
+    "baglam_farki": null,
+    "pattern": "\\bgörüşü yalanlama\\b",
+    "aliases": [
+      "iddiayı reddetme"
+    ]
+  },
+  {
+    "id": "fel_e980e87d0b27f6c8",
+    "base_id": "fel_e980e87d0b27f6c8",
+    "term": "Ana Fikri Çürütme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir görüşün dayanağını argümanlarla geçersiz kılarak onu çürütme yöntemidir.\n💡 İpucu: Tartışmanın doğru yolu budur; kişiye değil fikre yönelir.",
+    "baglam_farki": null,
+    "pattern": "\\bana fikri çürütme\\b",
+    "aliases": [
+      "argümanla çürütme"
+    ]
+  },
+  {
+    "id": "fel_eef588f01a3b233b",
+    "base_id": "fel_eef588f01a3b233b",
+    "term": "Sosyal Sözleşme ve Rol Etiği",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişinin aile, toplum ve ulus içindeki rolleriyle üstlendiği borç ve yükümlülükleri ahlaki sorumluluğunun temeli sayan yaklaşımdır.\n💡 İpucu: \"Hangi hikâyenin parçasıyım?\" sorusu kimlik ve yükümlülük temelli ahlakı anlatır.",
+    "baglam_farki": null,
+    "pattern": "\\broller\\w*\\b",
+    "aliases": [
+      "toplumsal roller",
+      "aidiyet ve yükümlülük"
+    ]
+  },
+  {
+    "id": "fel_3449805c3d9b1783",
+    "base_id": "fel_3449805c3d9b1783",
+    "term": "Kast sistemi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireylerin doğuştan ait olduğu ve yaşam boyu değiştiremediği kapalı toplumsal sınıflara dayanan düzen.\n💡 İpucu: Kastlar arası geçiş yoktur; konum aileye göre belirlenir.",
+    "baglam_farki": null,
+    "pattern": "\\bkast sistemi\\b",
+    "aliases": [
+      "kast sistemi",
+      "kast toplumu"
+    ]
+  },
+  {
+    "id": "fel_5fa2510019a9d149",
+    "base_id": "fel_5fa2510019a9d149",
+    "term": "Söz Edimleri Teorisi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şey söylemenin aynı zamanda bir eylemde bulunmak olduğunu savunan dil felsefesi yaklaşımı.\n💡 İpucu: Austin'e göre 'evet' demek, evlenme işlemini gerçekleştirmektir.",
+    "baglam_farki": null,
+    "pattern": "\\bsöz edimleri teorisi\\b",
+    "aliases": [
+      "söz edimleri kuramı",
+      "söz edimleri teorisi"
+    ]
+  },
+  {
+    "id": "fel_63449dbe7a63cba3",
+    "base_id": "fel_63449dbe7a63cba3",
+    "term": "Öğrenilmiş çaresizlik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tekrarlanan başarısızlıklar sonucu kişinin çabalamaktan vazgeçip başarısız olacağına inanması.\n💡 İpucu: Kişi artık denese de başaramayacağını düşünür.",
+    "baglam_farki": null,
+    "pattern": "\\böğrenilmiş çaresizlik\\b",
+    "aliases": [
+      "öğrenilmiş çaresizlik"
+    ]
+  },
+  {
+    "id": "fel_5bc4658da3e87858",
+    "base_id": "fel_5bc4658da3e87858",
+    "term": "Toplumsal değişme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir toplumun yapısında, kurumlarında ve davranış örüntülerinde zaman içinde görülen dönüşüm.\n💡 İpucu: Değişme geçicidir ve belirli bir sürece bağlıdır.",
+    "baglam_farki": null,
+    "pattern": "\\btoplumsal değişme\\b",
+    "aliases": [
+      "toplumsal değişim",
+      "toplumsal değişme"
+    ]
+  },
+  {
+    "id": "fel_6a734038856defe9",
+    "base_id": "fel_6a734038856defe9",
+    "term": "Belirtme (dilin görevi)",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Dilin, konuşanın duygu, tavır veya tepkisini ifade etme görevi.\n💡 İpucu: Bilgi vermekten çok, kişinin tutumunu yansıtır.",
+    "baglam_farki": null,
+    "pattern": "\\bbelirtme\\b",
+    "aliases": [
+      "belirtme"
+    ]
+  },
+  {
+    "id": "fel_956c6ac8a80de221",
+    "base_id": "fel_956c6ac8a80de221",
+    "term": "Madde-form öğretisi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aristoteles'e göre her varlığın bir maddeden ve onu belirli bir şey yapan formdan oluştuğu görüşü.\n💡 İpucu: Heykel örneğinde mermer maddedir, aslan biçimi formdur.",
+    "baglam_farki": null,
+    "pattern": "\\bmadde-form\\b",
+    "aliases": [
+      "madde-form öğretisi",
+      "madde ve form"
+    ]
+  },
+  {
+    "id": "fel_4b1ad987e8648bb1",
+    "base_id": "fel_4b1ad987e8648bb1",
+    "term": "Dört neden görüşü",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aristoteles'in bir şeyin neden var olduğunu açıklamak için maddi, formel, fail ve ereksel nedenleri kullandığı öğreti.\n💡 İpucu: 'Ne yaptı, kim yaptı, niçin yaptı, neyden yaptı' sorularına karşılık gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bdört neden\\b",
+    "aliases": [
+      "dört neden görüşü",
+      "dört neden"
+    ]
+  },
+  {
+    "id": "fel_5335cd839a1f70f3",
+    "base_id": "fel_5335cd839a1f70f3",
+    "term": "İpucu (bellek)",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir bilginin bellekte bulunup geri çağrılmasını kolaylaştıran uyarıcı veya çağrışım.\n💡 İpucu: İpucu arttıkça hatırlama kolaylaşır.",
+    "baglam_farki": null,
+    "pattern": "\\bipucu\\b",
+    "aliases": [
+      "ipucu",
+      "hatırlama ipucu"
+    ]
+  },
+  {
+    "id": "fel_5a3e3169b05fe4e3",
+    "base_id": "fel_5a3e3169b05fe4e3",
+    "term": "Geriye doğru ket vurma",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yeni öğrenilen bir bilginin, daha önce öğrenilen bilgiyi hatırlamayı zorlaştırması.\n💡 İpucu: Yeni bilgi eskisini baskılar; eski alışkanlık sürer.",
+    "baglam_farki": null,
+    "pattern": "\\bgeriye doğru ket vurma\\b",
+    "aliases": [
+      "geriye doğru ket vurma"
+    ]
+  },
+  {
+    "id": "fel_e429f98d25b3b1a2",
+    "base_id": "fel_e429f98d25b3b1a2",
+    "term": "Demografi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Nüfusun yapısını, büyüklüğünü ve değişimini inceleyen alan. Doğum, ölüm ve göç gibi nüfus olaylarını ele alır.\n💡 İpucu: Nüfus artışı, yaşlılık oranı ve göç gibi ifadeler demografiyi işaret eder.",
+    "baglam_farki": null,
+    "pattern": "\\bdemografi\\b",
+    "aliases": [
+      "demografik",
+      "nüfus bilimi"
+    ]
+  },
+  {
+    "id": "fel_0748646ad165c8a6",
+    "base_id": "fel_0748646ad165c8a6",
+    "term": "Kültürel gecikme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Maddi kültürdeki hızlı değişime karşılık manevi kültürün (hukuk, gelenek, bilinç) geride kalmasıyla oluşan uyumsuzluk. İki kültür arasında bir boşluk doğar.\n💡 İpucu: Teknoloji hızlı ilerlerken yasaların veya geleneklerin yetişememesi bu kavrama örnektir.",
+    "baglam_farki": null,
+    "pattern": "\\bkültürel gecikme\\b",
+    "aliases": [
+      "kültürel gecikme kavramı"
+    ]
+  },
+  {
+    "id": "fel_5faad79a42e5cd78",
+    "base_id": "fel_5faad79a42e5cd78",
+    "term": "Kuşku",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şeyin doğruluğundan emin olamama durumu. Felsefede bilgiye ulaşmak için yöntem olarak da kullanılabilir.\n💡 İpucu: Descartes kuşkuyu bir yöntem olarak kullanırken İlk Çağ kuşkucuları bilinemezciliğe varır.",
+    "baglam_farki": null,
+    "pattern": "\\bkuşku\\b",
+    "aliases": [
+      "kuşkuculuk",
+      "şüphe"
+    ]
+  },
+  {
+    "id": "fel_7ca0f9679e79e033",
+    "base_id": "fel_7ca0f9679e79e033",
+    "term": "Yorgunluk Toplumu",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bireylerin aşırı performans baskısı ve içselleştirilmiş zorlamalarla tükendiği modern toplum eleştirisi. Kişi kendi kendini tüketen bir performans öznesine dönüşür.\n💡 İpucu: \"Yapabilirsin!\" gibi içsel sloganlarla sürekli daha iyi olmaya zorlanma bu kavramı anlatır.",
+    "baglam_farki": null,
+    "pattern": "\\bYorgunluk Toplumu\\b",
+    "aliases": [
+      "yorgunluk toplumu"
+    ]
+  },
+  {
+    "id": "fel_a862e32bcff9c514",
+    "base_id": "fel_a862e32bcff9c514",
+    "term": "Toplumsal bütünleşme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir toplumu oluşturan birey ve grupların ortak hedefler etrafında bir arada yaşaması ve kaynaşması. Ortak değer ve kimlik etrafında birleşmeyi ifade eder.\n💡 İpucu: Göçmenlerin dil öğrenip millî kimliği benimsemesi bütünleşmeye örnektir.",
+    "baglam_farki": null,
+    "pattern": "\\btoplumsal bütünleşme\\b",
+    "aliases": [
+      "sosyal bütünleşme"
+    ]
+  },
+  {
+    "id": "fel_c391bfb279690a1a",
+    "base_id": "fel_c391bfb279690a1a",
+    "term": "Tutarlılık",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir önermeler kümesinin aynı anda birlikte doğru olabilmesi durumu. Öncülleri çelişmeyen çıkarımlar tutarlıdır.\n💡 İpucu: Öncülleri birbiriyle çelişen çıkarımlar tutarsızdır; tutarlılık birlikte doğru olabilmeyi gerektirir.",
+    "baglam_farki": null,
+    "pattern": "\\btutarlı\\b",
+    "aliases": [
+      "tutarlılık"
+    ]
+  },
+  {
+    "id": "fel_4a5ba5d6f158d812",
+    "base_id": "fel_4a5ba5d6f158d812",
+    "term": "Geçerlilik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir çıkarımda öncüller doğruyken sonucun zorunlu olarak doğru çıkması özelliği. Çıkarımın biçimsel doğruluğunu ifade eder.\n💡 İpucu: Geçerlilik sonucun içeriğine değil, öncüllerle sonuç arasındaki zorunlu bağa bakar.",
+    "baglam_farki": null,
+    "pattern": "\\bgeçerli\\b",
+    "aliases": [
+      "geçerlilik"
+    ]
+  },
+  {
+    "id": "fel_264ad837397084b6",
+    "base_id": "fel_264ad837397084b6",
+    "term": "Değilleme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir önermenin doğruluk değerini tersine çeviren mantık işlemi. Doğru önermeyi yanlış, yanlışı doğru yapar.\n💡 İpucu: \"Değili\" veya \"değillenmiş hâli\" ifadeleri önermenin olumsuzunun alınmasını anlatır.",
+    "baglam_farki": null,
+    "pattern": "\\bdeğil\\b",
+    "aliases": [
+      "değilleme",
+      "olumsuzlama",
+      "değillenmiş"
+    ]
+  },
+  {
+    "id": "fel_4ad0111e08c5c4d5",
+    "base_id": "fel_4ad0111e08c5c4d5",
+    "term": "Töz",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Değişen niteliklerin altında kalıcı olarak kalan, kendi başına var olan temel varlık. Değişim sırasında özdeşliğini korur.\n💡 İpucu: \"Özünde değişmeden kalan\" ifadesi tözü tanımlar.",
+    "baglam_farki": null,
+    "pattern": "\\btöz\\b",
+    "aliases": [
+      "cevher"
+    ]
+  },
+  {
+    "id": "fel_f7400ec19fc47714",
+    "base_id": "fel_f7400ec19fc47714",
+    "term": "Modernleşme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplumların geleneksel yapıdan modern kurum, değer ve yaşam biçimlerine geçiş süreci. Sanayileşme, kentleşme ve teknolojiyle birlikte ilerler.\n💡 İpucu: Modernleşme hem gelişme hem de yeni riskler ve yabancılaşma doğurabilir.",
+    "baglam_farki": null,
+    "pattern": "\\bmodernleşme\\b",
+    "aliases": [
+      "modernleşmeyle",
+      "modernleşmenin"
+    ]
+  },
+  {
+    "id": "fel_ed21bbac7431e5f8",
+    "base_id": "fel_ed21bbac7431e5f8",
+    "term": "Totoloji",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bütün yorumlamalarında doğru değer alan, yani her durumda doğru olan önerme biçimidir.\n💡 İpucu: 'p veya değil p' gibi, önermenin doğruluğu içeriğinden bağımsız olarak hep doğruysa totolojidir.",
+    "baglam_farki": null,
+    "pattern": "\\btotoloji\\b",
+    "aliases": [
+      "totolojidir",
+      "totolojinin"
+    ]
+  },
+  {
+    "id": "fel_68209ef0e3d6b02d",
+    "base_id": "fel_68209ef0e3d6b02d",
+    "term": "Yaklaşma-yaklaşma çatışması",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişinin iki olumlu ve cazip seçenek arasında kalıp birini seçmekte zorlandığı çatışma türüdür.\n💡 İpucu: İki seçenek de istenir ve ikisi de iyi sonuç veriyorsa bu çatışma yaşanır.",
+    "baglam_farki": null,
+    "pattern": "\\byaklaşma\\s*-\\s*yaklaşma\\s+çatışması\\b",
+    "aliases": [
+      "yaklaşma yaklaşma çatışması"
+    ]
+  },
+  {
+    "id": "fel_27f0a8823e020b99",
+    "base_id": "fel_27f0a8823e020b99",
+    "term": "Yansıtma",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişinin kendi kabul etmek istemediği duygu veya düşüncelerini başkasına aitmiş gibi görmesi savunma mekanizmasıdır.\n💡 İpucu: Kişi kendi hissettiğini karşı taraf hissediyormuş gibi söylüyorsa yansıtma devreye girmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\byansıtma\\b",
+    "aliases": [
+      "yansıtmaya"
+    ]
+  },
+  {
+    "id": "fel_55ff4b84b9de1bd5",
+    "base_id": "fel_55ff4b84b9de1bd5",
+    "term": "Dikey hareketlilik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişinin toplumsal tabakalar arasında yukarı ya da aşağı doğru yer değiştirmesidir.\n💡 İpucu: Sınıf atlama veya sınıf düşme varsa dikey hareketlilik vardır.",
+    "baglam_farki": null,
+    "pattern": "\\bdikey\\s+hareketlilik\\b",
+    "aliases": [
+      "dikey hareketliliğe"
+    ]
+  },
+  {
+    "id": "fel_cd4cff2d89314227",
+    "base_id": "fel_cd4cff2d89314227",
+    "term": "Yatay hareketlilik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişinin toplumsal konumu değişmeden aynı tabaka içinde yer veya meslek değiştirmesidir.\n💡 İpucu: Statü aynı kalıp yalnızca yer ya da iş değişiyorsa yatay hareketlilik söz konusudur.",
+    "baglam_farki": null,
+    "pattern": "\\byatay\\s+hareketlilik\\b",
+    "aliases": [
+      "yatay hareketliliğe"
+    ]
+  },
+  {
+    "id": "fel_40973d54b7ce1a88",
+    "base_id": "fel_40973d54b7ce1a88",
+    "term": "Apriori",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Deneyimden önce gelen, deneyime başvurmadan bilinebilen bilgi veya kavramdır.\n💡 İpucu: Bilgi deneyimden bağımsız, zihinde önceden hazırsa aprioridir.",
+    "baglam_farki": null,
+    "pattern": "\\bapriori\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_7a68a901e9f12248",
+    "base_id": "fel_7a68a901e9f12248",
+    "term": "Teorik akıl",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kant'ta doğayı ve görünen dünyayı bilmeye yönelen, duyu verilerini kategorilerle işleyen akıl türüdür.\n💡 İpucu: Akıl duyularla algılanabilen dünyayı bilmeye çalışıyorsa teorik akıldır.",
+    "baglam_farki": null,
+    "pattern": "\\bteorik\\s+akıl\\b",
+    "aliases": [
+      "teorik aklın"
+    ]
+  },
+  {
+    "id": "fel_e67d370aa402c0ce",
+    "base_id": "fel_e67d370aa402c0ce",
+    "term": "Öfke yemi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kullanıcıların öfkesini bilinçli olarak tetikleyip etkileşimi artırmayı amaçlayan çevrim içi içerik stratejisidir.\n💡 İpucu: İçerik tepki ve öfke toplamak için kurgulanmışsa öfke yemidir.",
+    "baglam_farki": null,
+    "pattern": "\\böfke\\s+yemi\\b",
+    "aliases": [
+      "öfke yemleri",
+      "öfke yemini"
+    ]
+  },
+  {
+    "id": "fel_051b7d7780158829",
+    "base_id": "fel_051b7d7780158829",
+    "term": "Toplumsal çözülme",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplumu bir arada tutan bağların zayıflaması ve birlikteliğin bozulması durumudur.\n💡 İpucu: Ortak bağlar gevşeyip toplum dağılmaya yüz tutuyorsa çözülme vardır.",
+    "baglam_farki": null,
+    "pattern": "\\btoplumsal\\s+çözülme\\b",
+    "aliases": [
+      "toplumsal çözülme olasılığını"
+    ]
+  },
+  {
+    "id": "fel_62b7dd38e8dafe1f",
+    "base_id": "fel_62b7dd38e8dafe1f",
+    "term": "Toplumsal kontrol",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplumun üyelerinin davranışlarını norm ve yaptırımlarla düzenleme sürecidir.\n💡 İpucu: Davranışlar toplumun kurallarıyla yönlendiriliyorsa toplumsal kontrol işliyor demektir.",
+    "baglam_farki": null,
+    "pattern": "\\btoplumsal\\s+kontrol\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_1f98e0388afbd66a",
+    "base_id": "fel_1f98e0388afbd66a",
+    "term": "Toplumsal iş bölümü",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplumda farklı görev ve uzmanlıkların kişiler arasında paylaşılmasıdır.\n💡 İpucu: İşler uzmanlık alanlarına ayrılıp paylaşılıyorsa iş bölümü vardır.",
+    "baglam_farki": null,
+    "pattern": "\\btoplumsal\\s+iş\\s+bölümü\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_89024d9c6fa38a05",
+    "base_id": "fel_89024d9c6fa38a05",
+    "term": "Toplumsal dayanışma",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplum üyelerinin ortak amaç ve çıkarlar doğrultusunda birbirini desteklemesidir.\n💡 İpucu: İnsanlar karşılıklı destek ve yardımlaşma içindeyse dayanışma vardır.",
+    "baglam_farki": null,
+    "pattern": "\\btoplumsal\\s+dayanışma\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_db7c29c22a79e6ad",
+    "base_id": "fel_db7c29c22a79e6ad",
+    "term": "Güç istenci",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Nietzsche'ye göre insanın temel dürtüsü; var olanı aşarak yeni değerler yaratma ve kendini gerçekleştirme isteğidir.\n💡 İpucu: Başkalarına üstünlük kurmak değil, yaratıcı ve değer üretici bir güçtür.",
+    "baglam_farki": null,
+    "pattern": "\\bgüç istenci\\b",
+    "aliases": [
+      "güç iradesi"
+    ]
+  },
+  {
+    "id": "fel_7651f6976224ee3c",
+    "base_id": "fel_7651f6976224ee3c",
+    "term": "Yanlışlanabilirlik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir önermenin yanlış olduğunun gözlem veya deneyle gösterilebilmesi özelliğidir.\n💡 İpucu: Popper'a göre bilimselliğin ölçütü doğrulanmak değil, yanlışlanabilmektir.",
+    "baglam_farki": null,
+    "pattern": "\\byanlışlanabilir\\w*\\b",
+    "aliases": [
+      "yanlışlanabilirlik"
+    ]
+  },
+  {
+    "id": "fel_b329fc1e9f4703fc",
+    "base_id": "fel_b329fc1e9f4703fc",
+    "term": "Kültürel yozlaşma",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir toplumun kültürel değerlerinin, normlarının ve anlam dünyasının bozulması veya aşınmasıdır.\n💡 İpucu: Özgün değerlerin yerini sorgusuz, standartlaşmış içerikler alır.",
+    "baglam_farki": null,
+    "pattern": "\\bkültürel yozlaşma\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_12b3b1772cc14c3a",
+    "base_id": "fel_12b3b1772cc14c3a",
+    "term": "Kültür emperyalizmi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Güçlü bir kültürün, medya ve tüketim yoluyla diğer kültürler üzerinde egemenlik kurmasıdır.\n💡 İpucu: Baskın kültürün değerleri, zorlamadan çok etkileme yoluyla yayılır.",
+    "baglam_farki": null,
+    "pattern": "\\bkültür emperyalizmi\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_7645d660a158d65e",
+    "base_id": "fel_7645d660a158d65e",
+    "term": "Hermeneutik",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Metinleri ve kültürel ürünleri, içinde oluştukları tarihsel ve dilsel bağlamı dikkate alarak anlama ve yorumlama öğretisidir.\n💡 İpucu: Anlamak, öznenin kendi tarihsel koşullarından bağımsız gerçekleşmez.",
+    "baglam_farki": null,
+    "pattern": "\\bhermeneutik\\b",
+    "aliases": [
+      "yorum bilgisi",
+      "yorumlama sanatı"
+    ]
+  },
+  {
+    "id": "fel_f6c6ce6e81bfd861",
+    "base_id": "fel_f6c6ce6e81bfd861",
+    "term": "Süre",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bergson'a göre saatle ölçülemeyen, bilinçte akıp giden ve yaşanan içsel zamandır.\n💡 İpucu: Ölçülebilir zaman ile yaşanan zaman birbirinden farklıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bsüre\\b",
+    "aliases": [
+      "yaşanan zaman"
+    ]
+  },
+  {
+    "id": "fel_64622964bfa12a04",
+    "base_id": "fel_64622964bfa12a04",
+    "term": "Paradigma",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kuhn'a göre belirli bir dönemde bilim insanlarının sorunları ele alış biçimini belirleyen ortak varsayımlar ve modeller bütünüdür.\n💡 İpucu: Paradigma değişince bilim insanı dünyayı yeniden algılamayı öğrenir.",
+    "baglam_farki": null,
+    "pattern": "\\bparadigma\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_e792b74743b654d9",
+    "base_id": "fel_e792b74743b654d9",
+    "term": "Bilimsel devrim",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kuhn'a göre bir paradigmanın yerini başka bir paradigmaya bıraktığı, kopuş ve sıçrama içeren dönüşüm sürecidir.\n💡 İpucu: Bilim her zaman birikimle değil, bazen köklü kopuşlarla ilerler.",
+    "baglam_farki": null,
+    "pattern": "\\bbilimsel devrim\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_3d08cf2cc29e584c",
+    "base_id": "fel_3d08cf2cc29e584c",
+    "term": "Psikoloji",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsan ve hayvan davranışlarını, zihinsel süreçleri ve bunların altında yatan nedenleri bilimsel yöntemlerle inceleyen bilimdir.\n💡 İpucu: Davranışın gözlenebilir yönü kadar zihinsel süreçleri de konusudur.",
+    "baglam_farki": null,
+    "pattern": "\\bpsikoloji\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_e7470a699ed18084",
+    "base_id": "fel_e7470a699ed18084",
+    "term": "Empati",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kişinin kendini başkasının yerine koyarak onun duygu ve düşüncelerini anlamaya çalışmasıdır.\n💡 İpucu: Farklı yaşam biçimlerini anlamanın yolu kendini onların yerine koymaktır.",
+    "baglam_farki": null,
+    "pattern": "\\bempati\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fel_658294041d64f854",
+    "base_id": "fel_658294041d64f854",
+    "term": "Katılımcı demokrasi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Vatandaşların seçim dışında da karar süreçlerine etkin biçimde katıldığı demokrasi anlayışıdır.\n💡 İpucu: Oy vermenin ötesinde sivil toplum, gönüllülük ve siyasi etkinlik öne çıkar.",
+    "baglam_farki": null,
+    "pattern": "\\bKatılımcı\\s+demokrasi\\b",
+    "aliases": [
+      "katılımcı demokrasi"
+    ]
+  },
+  {
+    "id": "fel_c744478e5ab91df5",
+    "base_id": "fel_c744478e5ab91df5",
+    "term": "Doğrudan demokrasi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Halkın temsilci aracı olmadan kararları doğrudan kendisinin aldığı demokrasi biçimidir.\n💡 İpucu: Referandum ve halk meclisleri tipik örnekleridir.",
+    "baglam_farki": null,
+    "pattern": "\\bDoğrudan\\s+demokrasi\\b",
+    "aliases": [
+      "doğrudan demokrasi"
+    ]
+  },
+  {
+    "id": "fel_9a6892352dbe5dd9",
+    "base_id": "fel_9a6892352dbe5dd9",
+    "term": "Temsilî demokrasi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Halkın seçtiği temsilciler aracılığıyla yönetime katıldığı demokrasi biçimidir.\n💡 İpucu: Seçim ve milletvekilliği kavramlarıyla birlikte anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bTemsil[iî]\\s+demokrasi\\b",
+    "aliases": [
+      "temsili demokrasi",
+      "temsilî demokrasi"
+    ]
+  },
+  {
+    "id": "fel_d69fe07a03423612",
+    "base_id": "fel_d69fe07a03423612",
+    "term": "Kuvvetler ayrılığı",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yasama, yürütme ve yargı yetkilerinin ayrı organlara verilmesi ilkesidir.\n💡 İpucu: Güçlerin tek elde toplanmasını önlemeyi amaçlar.",
+    "baglam_farki": null,
+    "pattern": "\\bKuvvetler\\s+ayrılığı\\b",
+    "aliases": [
+      "kuvvetler ayrılığı"
+    ]
+  },
+  {
+    "id": "fel_cd2c8561d4e98f65",
+    "base_id": "fel_cd2c8561d4e98f65",
+    "term": "İsyan ahlakı",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Nurettin Topçu'nun, bireyin sorumluluk bilinciyle mevcut düzene karşı çıkıp yeni bir dünya kurmasını öngören ahlak anlayışıdır.\n💡 İpucu: Yıkmak değil, görev bilinciyle yeniden kurmak esastır.",
+    "baglam_farki": null,
+    "pattern": "\\bİsyan\\s+ahlak[ıi]\\b",
+    "aliases": [
+      "isyan ahlakı"
+    ]
+  },
+  {
+    "id": "fel_8c36654bfaf0bb1e",
+    "base_id": "fel_8c36654bfaf0bb1e",
+    "term": "20. yüzyıl felsefesi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Felsefenin konusunu ve yöntemini sorguladığı, mantık ve dil çözümlemelerinin öne çıktığı, uzmanlaşmanın arttığı dönemdir.\n💡 İpucu: Bu dönemde felsefe artık tek bir konuya değil, bilim, dil ve mantık gibi alanlara bölünmüştür.",
+    "baglam_farki": null,
+    "pattern": "\\b20\\.?\\s*y[üu]zy[ıi]l\\s+felsef\\w+",
+    "aliases": [
+      "yirminci yüzyıl felsefesi"
+    ]
+  },
+  {
+    "id": "fel_bc92cfbc87002b62",
+    "base_id": "fel_bc92cfbc87002b62",
+    "term": "Sembolik mantık",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mantık kurallarının matematiksel simgelerle ifade edildiği, akıl yürütmenin kesin ve hatasız biçimde gösterilebildiği mantık türüdür.\n💡 İpucu: 20. yüzyıl felsefesinde dil ve mantık çözümlemelerinin temel aracı olmuştur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]embolik\\s+mant[ıi]k\\w*",
+    "aliases": [
+      "mantık"
+    ]
+  },
+  {
+    "id": "fel_e376ee4f62135a74",
+    "base_id": "fel_e376ee4f62135a74",
+    "term": "Bilim felsefesi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bilimin ne olduğunu, bilimsel bilginin nasıl elde edildiğini ve bilimsel yöntemi inceleyen felsefe dalıdır.\n💡 İpucu: Aydın Sayılı gibi bilim tarihçileri, bilimin gelişimini felsefi açıdan araştıran bu alanla ilgilenir.",
+    "baglam_farki": null,
+    "pattern": "\\bBilim\\s+felsef\\w+",
+    "aliases": [
+      "bilim tarihi"
+    ]
+  },
+  {
+    "id": "fel_f0d50a508e81ffa8",
+    "base_id": "fel_f0d50a508e81ffa8",
+    "term": "Realizm",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Zihinden bağımsız, insanın düşüncesine göre var olmayan bir dış dünyanın gerçekten bulunduğunu savunan görüştür.\n💡 İpucu: Realiste göre var olan, duyularla algılanabilen şeylerdir; idealar gibi varlıklar gerçek sayılmaz.",
+    "baglam_farki": null,
+    "pattern": "\\b[Rr]ealizm\\w*|\\brealist\\w*",
+    "aliases": [
+      "realist görüş"
+    ]
+  },
+  {
+    "id": "fel_6d814d8a8b775758",
+    "base_id": "fel_6d814d8a8b775758",
+    "term": "Arkhe",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İlk çağ filozoflarının, her şeyin kendisinden türediğini düşündükleri varlığın temel maddesidir.\n💡 İpucu: Thales suyu, Herakleitos ateşi, Anaksimenes havayı arkhe saymıştır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]rkhe\\w*|\\bilk\\s+ana\\s+madde\\w*",
+    "aliases": [
+      "ilk ana madde",
+      "varlığın ilk maddesi"
+    ]
+  },
+  {
+    "id": "fel_7bee2c5ca5369924",
+    "base_id": "fel_7bee2c5ca5369924",
+    "term": "Empedokles",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Her şeyin kökeninde toprak, su, hava ve ateş olmak üzere dört temel madde bulunduğunu savunan ilk çağ filozofudur.\n💡 İpucu: Empedokles'in dört elementi arasında atom yoktur; atom Demokritos'un görüşüdür.",
+    "baglam_farki": null,
+    "pattern": "\\bEmpedokles\\w*",
+    "aliases": [
+      "Empedokles'e göre"
+    ]
+  },
+  {
+    "id": "fel_1bf521836de96e75",
+    "base_id": "fel_1bf521836de96e75",
+    "term": "Atom",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Maddenin bölünemeyen en küçük parçası olarak düşünülen, ilk çağda Demokritos tarafından varlığın temeli sayılan taneciktir.\n💡 İpucu: Atom, Empedokles'in dört temel maddesinden biri değildir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]tom\\w*",
+    "aliases": [
+      "atomcu görüş"
+    ]
+  },
+  {
+    "id": "fel_8e25a58352b225bf",
+    "base_id": "fel_8e25a58352b225bf",
+    "term": "İdeal varlık",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Duyularla algılanamayan, akılla kavranan, zaman ve mekân dışında var olan varlık türüdür.\n💡 İpucu: Bir üçgenin ideası hiçbir yerde çizili olmasa da akılla kavranabilir; çiçek ve kitap ise somut varlıklardır.",
+    "baglam_farki": null,
+    "pattern": "\\b[İIi]deal\\s+varl[ıi]k\\w*",
+    "aliases": [
+      "idea"
+    ]
+  },
+  {
+    "id": "fel_99eb516d56748ac6",
+    "base_id": "fel_99eb516d56748ac6",
+    "term": "Apaçıklık",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir bilginin başka hiçbir bilgiyle karıştırılamayacak kadar açık ve kuşku götürmez olmasıdır.\n💡 İpucu: Doğru bilginin ölçütlerinden biridir; '2+2=4' bilgisi apaçık bir bilgidir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]pa[çc][ıi]kl[ıi]k\\w*",
+    "aliases": [
+      "apaçıklık ölçütü"
+    ]
+  },
+  {
+    "id": "fel_32f339ee65b1ee9e",
+    "base_id": "fel_32f339ee65b1ee9e",
+    "term": "Fenomen",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Duyularla algılanabilen, görünen şey; görünüş. Kant'ta ise deneyimle bilinebilen dünya anlamına gelir.\n💡 İpucu: Hegel'de 'mutlak' tin/Geist iken fenomen, görünen dünyadır.",
+    "baglam_farki": null,
+    "pattern": "\\bFenomen\\b",
+    "aliases": [
+      "fenomen"
+    ]
+  },
+  {
+    "id": "fel_22fe614ac1dccad3",
+    "base_id": "fel_22fe614ac1dccad3",
+    "term": "Çağdaş",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aynı çağı paylaşan; yaşadığı çağın anlayışını ve koşullarını bilip hayatına yansıtan kişi.\n💡 İpucu: 'Çağdaş' sadece aynı dönemde yaşamak değil, o dönemi kavramaktır.",
+    "baglam_farki": null,
+    "pattern": "\\bÇağdaş\\b",
+    "aliases": [
+      "çağdaş"
+    ]
+  },
+  {
+    "id": "fel_aaec0b4982e2efe8",
+    "base_id": "fel_aaec0b4982e2efe8",
+    "term": "İstenç",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İrade; bir şeyi yapmaya yönelten bilinçli isteme gücü.\n💡 İpucu: Schopenhauer'da 'istenç' kör ve bilinçsiz bir yaşam gücüdür.",
+    "baglam_farki": null,
+    "pattern": "\\bİstenç\\b",
+    "aliases": [
+      "istenç"
+    ]
+  },
+  {
+    "id": "fel_8d06fbf0279a3e98",
+    "base_id": "fel_8d06fbf0279a3e98",
+    "term": "Oluş",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şeyin sürekli değişerek yeni biçimler alması; var olma süreci.\n💡 İpucu: Herakleitos'a göre evrenin temeli değişmez varlık değil, oluştur.",
+    "baglam_farki": null,
+    "pattern": "\\bOluş\\b",
+    "aliases": [
+      "oluş"
+    ]
+  },
+  {
+    "id": "fel_7bf54f77b1a608ba",
+    "base_id": "fel_7bf54f77b1a608ba",
+    "term": "Vicdan",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişinin kendi davranışlarını doğru-yanlış açısından değerlendiren iç sesi.\n💡 İpucu: Vicdan, dıştan gelen yargıdan çok kişinin kendini sorgulamasıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bVicdan\\b",
+    "aliases": [
+      "vicdan"
+    ]
+  },
+  {
+    "id": "fel_fc66e1a9f59c6038",
+    "base_id": "fel_fc66e1a9f59c6038",
+    "term": "Adalet",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Herkesin hakkını hak ettiği ölçüde almasını sağlayan denge ve doğruluk ilkesi.\n💡 İpucu: Adalet, eşitlikten farklı olarak 'hak edene hakkını vermek'tir.",
+    "baglam_farki": null,
+    "pattern": "\\bAdalet\\b",
+    "aliases": [
+      "adalet"
+    ]
+  },
+  {
+    "id": "fel_6945213e7a9cc53f",
+    "base_id": "fel_6945213e7a9cc53f",
+    "term": "Özgürlük",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişinin kendi kararlarını kendi verebilmesi ve engellenmeden davranabilmesi.\n💡 İpucu: Spinoza'da özgürlük, zorunluluğu bilmekle artar.",
+    "baglam_farki": null,
+    "pattern": "\\bÖzgürlük\\b",
+    "aliases": [
+      "özgürlük"
+    ]
+  },
+  {
+    "id": "fel_6f8d314968a786d9",
+    "base_id": "fel_6f8d314968a786d9",
+    "term": "Teokrasi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Devlet yönetiminin dini kurallara ve ilahi otoriteye dayandığı yönetim biçimi.\n💡 İpucu: Teokraside yöneticinin yetkisi Tanrı'dan geldiğine inanılır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]eokrasi\\w*\\b",
+    "aliases": [
+      "teokrasi",
+      "teokrasilerde"
+    ]
+  },
+  {
+    "id": "fel_16311b8e4f9c628c",
+    "base_id": "fel_16311b8e4f9c628c",
+    "term": "Croce",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İtalyan filozof; sanatı sezgi ve ifade olarak gören idealist düşünür.\n💡 İpucu: Croce'ye göre sanat, doğanın kopyası değil sanatçının sezgisinin ifadesidir.",
+    "baglam_farki": null,
+    "pattern": "\\bCroce\\b",
+    "aliases": [
+      "croce"
+    ]
+  },
+  {
+    "id": "fel_3cbbfb60a52f531a",
+    "base_id": "fel_3cbbfb60a52f531a",
+    "term": "Baumgarten",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Estetiği bağımsız bir felsefe dalı olarak kuran Alman filozof.\n💡 İpucu: 'Estetik' terimini felsefeye kazandıran düşünürdür.",
+    "baglam_farki": null,
+    "pattern": "\\bBaumgarten\\b",
+    "aliases": [
+      "baumgarten"
+    ]
+  },
+  {
+    "id": "fel_c40684f5050c228c",
+    "base_id": "fel_c40684f5050c228c",
+    "term": "Gazali",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İslam düşünürü; bilgi ve inanç konularında tasavvufi ve eleştirel görüşleriyle tanınır.\n💡 İpucu: Gazali, yönetimde dinin yol gösterici olduğunu savunur.",
+    "baglam_farki": null,
+    "pattern": "\\bGazali\\b",
+    "aliases": [
+      "gazali",
+      "gazzali"
+    ]
+  },
+  {
+    "id": "fel_e46c953bebcf0aa2",
+    "base_id": "fel_e46c953bebcf0aa2",
+    "term": "Locke",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İngiliz filozof; bilgide deneyimi esas alan ve toplumsal sözleşmeyi savunan düşünür.\n💡 İpucu: Locke'a göre devlet, halkın onayıyla kurulan bir sözleşmeye dayanır.",
+    "baglam_farki": null,
+    "pattern": "\\bLocke\\b",
+    "aliases": [
+      "locke"
+    ]
+  },
+  {
+    "id": "fel_cb0e1d033732db55",
+    "base_id": "fel_cb0e1d033732db55",
+    "term": "Schiller",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Alman şair ve filozof; sanatı özgür bir oyun etkinliği olarak gören düşünür.\n💡 İpucu: Schiller'e göre insan, sanatla ve oyunla özgürleşir.",
+    "baglam_farki": null,
+    "pattern": "\\bSchiller\\b",
+    "aliases": [
+      "schiller"
+    ]
+  },
+  {
+    "id": "fel_1ad0c8e5675c4fe8",
+    "base_id": "fel_1ad0c8e5675c4fe8",
+    "term": "Din felsefesi",
+    "subject": "FEL",
+    "ders": "FEL",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Dinî inanç ve deneyimleri akılcı, eleştirel ve objektif bir bakış açısıyla inceleyen felsefe dalıdır.\n💡 İpucu: Din sosyolojisinden farklı olarak inançların toplumsal etkisinden çok, doğruluk ve mantıksal tutarlılığını sorgular.",
+    "baglam_farki": null,
+    "pattern": "\\bDin felsefesi\\b",
+    "aliases": [
+      "din felsefesi"
+    ]
+  }
+]

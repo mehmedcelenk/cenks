@@ -1,0 +1,206 @@
+[
+  {
+    "id": "fel_c6b331563d00aa50",
+    "relation_type": "confused",
+    "domain": "FEL",
+    "term_a": "Tümevarım",
+    "term_b": "Tümdengelim",
+    "pattern_a": "(?<!\\w)tümevarım(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)tümdengelim(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Tümevarım özelden genele gider ve sonuç olasılıklıdır; tümdengelim genelden özele gider ve öncüller doğruysa sonuç kesindir.",
+    "concept_ids": [
+      "fel_034e90cc36a264d0",
+      "fel_1faeb9eee377e116",
+      "fel_ce45e6ce30d91f8a",
+      "fel_ef1a84a0bae42fd5"
+    ],
+    "source": "data/subjects/FEL.json#43,53,54,43,2074,3072",
+    "ipucu": "Özelden genele (olasılık) vs. Genelden özele (kesinlik)."
+  },
+  {
+    "id": "fel_6d81271cd830c38f",
+    "relation_type": "confused",
+    "domain": "FEL",
+    "term_a": "Tümevarım",
+    "term_b": "Analoji",
+    "pattern_a": "(?<!\\w)tümevarım(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)analoji(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Tümevarım çok sayıda örneklemden genel yasa çıkarır; analoji ise iki tekil şey arasındaki benzerlikten sonuç çıkarır.",
+    "concept_ids": [
+      "fel_034e90cc36a264d0",
+      "fel_3e85c6ea18271e4b",
+      "fel_ef1a84a0bae42fd5"
+    ],
+    "source": "data/subjects/FEL.json#43,53,54,43,1561,8571",
+    "ipucu": "Çok örnek -> Genel yasa vs. İki benzer -> Tekil sonuç."
+  },
+  {
+    "id": "fel_a8db1923a5219f24",
+    "relation_type": "confused",
+    "domain": "FEL",
+    "term_a": "Doğruluk Ölçütü Olarak Uygunluk",
+    "term_b": "Doğruluk Ölçütü Olarak Yarar",
+    "pattern_a": "(?<!\\w)doğruluk ölçütü olarak uygunluk(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)doğruluk ölçütü olarak yarar(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Uygunluk yargının gerçeklikle örtüşmesine, Yarar ise pratik işe yararlılığına bakar.",
+    "concept_ids": [
+      "fel_20b38a6ad3f8b5d3",
+      "fel_7f8ca61ef8571f06"
+    ],
+    "source": "data/subjects/FEL.json#9946,6300,9946",
+    "ipucu": "Gerçeklik mi, fayda mı?"
+  },
+  {
+    "id": "fel_21e8cc3e6a93ef30",
+    "relation_type": "confused",
+    "domain": "FEL",
+    "term_a": "Cins",
+    "term_b": "Tür",
+    "pattern_a": "(?<!\\w)cins(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)tür(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Cins daha geniş üst kavramdır; tür cinsin kapsamındaki daha dar kavramdır.",
+    "concept_ids": [
+      "fel_034e90cc36a264d0",
+      "fel_1293c29e7390d256",
+      "fel_25629ac47a364820",
+      "fel_33bf3736d89b05fd",
+      "fel_35bd9a339c9ad309",
+      "fel_41ef163bb2deda40",
+      "fel_6516d57a964fa55a",
+      "fel_68209ef0e3d6b02d",
+      "fel_7a68a901e9f12248",
+      "fel_7b4e3408af0cf329",
+      "fel_867acf5d77b15cce",
+      "fel_8e25a58352b225bf",
+      "fel_bc92cfbc87002b62",
+      "fel_bd70c0e629d34888",
+      "fel_d4434e34096b3ccf",
+      "fel_d4a2e305f47f5e2b",
+      "fel_dd7d337f9f2041fe",
+      "fel_f885257e0825cb11"
+    ],
+    "source": "data/subjects/FEL.json#7213,35,40,41",
+    "ipucu": "Geniş mi, dar mı?"
+  },
+  {
+    "id": "fel_206a2a17606f3f96",
+    "relation_type": "confused",
+    "domain": "FEL",
+    "term_a": "Tutarlılık",
+    "term_b": "Geçerlilik",
+    "pattern_a": "(?<!\\w)tutarlılık(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)geçerlilik(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Tutarlılık öncüllerin çelişmemesidir; geçerlilik ise öncüller doğruysa sonucun zorunlu olarak doğru olmasıdır.",
+    "concept_ids": [
+      "fel_4a5ba5d6f158d812",
+      "fel_c391bfb279690a1a"
+    ],
+    "source": "data/subjects/FEL.json#42,44,1092,559,4448",
+    "ipucu": "Tutarlılık ahenk, geçerlilik zorunlu bağdır."
+  },
+  {
+    "id": "fel_4d0208dbfae1dc77",
+    "relation_type": "confused",
+    "domain": "FEL",
+    "term_a": "Empedokles",
+    "term_b": "Atom",
+    "pattern_a": "(?<!\\w)empedokles(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)atom(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Empedokles dört elementi savunur; atom ise Demokritos'un bölünemez parçasıdır. İkisi farklı köken açıklamalarıdır.",
+    "concept_ids": [
+      "fel_1bf521836de96e75",
+      "fel_7bee2c5ca5369924"
+    ],
+    "source": "data/subjects/FEL.json#45,46,1569,45,2075,4027",
+    "ipucu": "4 unsur vs. bölünemez parça"
+  },
+  {
+    "id": "fel_329bcb34e94ebcc4",
+    "relation_type": "confused",
+    "domain": "FEL",
+    "term_a": "Realizm",
+    "term_b": "İdeal varlık",
+    "pattern_a": "(?<!\\w)realizm(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)ideal varlık(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Realizm duyularla algılanan dış dünyayı esas alır; ideal varlık ise duyularla algılanamayan, akılla kavranan soyut varlıktır.",
+    "concept_ids": [
+      "fel_8e25a58352b225bf",
+      "fel_f0d50a508e81ffa8"
+    ],
+    "source": "data/subjects/FEL.json#1559,3079,3083,6790",
+    "ipucu": "Somut vs. Soyut"
+  },
+  {
+    "id": "fel_1a193428a0287e5b",
+    "relation_type": "confused",
+    "domain": "FEL",
+    "term_a": "Fenomen",
+    "term_b": "İdeal varlık",
+    "pattern_a": "(?<!\\w)fenomen(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)ideal varlık(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Fenomen duyularla algılanan görünüş iken, ideal varlık zaman-mekân dışı ve sadece akılla bilinen gerçekliktir.",
+    "concept_ids": [
+      "fel_32f339ee65b1ee9e",
+      "fel_8e25a58352b225bf"
+    ],
+    "source": "data/subjects/FEL.json#47,560,2077,6790",
+    "ipucu": "Görünen vs. Akılla bilinen"
+  },
+  {
+    "id": "fel_2fb1149656cc1c93",
+    "relation_type": "confused",
+    "domain": "FEL",
+    "term_a": "Croce",
+    "term_b": "Baumgarten",
+    "pattern_a": "(?<!\\w)croce(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)baumgarten(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Baumgarten estetiği bağımsız bir dal olarak kurar; Croce ise sanatı sezgi ve ifade olarak tanımlar.",
+    "concept_ids": [
+      "fel_16311b8e4f9c628c",
+      "fel_3cbbfb60a52f531a"
+    ],
+    "source": "data/subjects/FEL.json#5415,7208,8150,5415,9520,10891",
+    "ipucu": "Kuran vs. Tanımlayan"
+  },
+  {
+    "id": "fel_1247b3d5eb64585d",
+    "relation_type": "confused",
+    "domain": "FEL",
+    "term_a": "Vicdan",
+    "term_b": "Adalet",
+    "pattern_a": "(?<!\\w)vicdan(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)adalet(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Vicdan kişinin içsel yargı mekanizmasıdır; adalet ise toplumsal düzeyde hak edene hakkını veren dışsal bir ilkedir.",
+    "concept_ids": [
+      "fel_7bf54f77b1a608ba",
+      "fel_fc66e1a9f59c6038"
+    ],
+    "source": "data/subjects/FEL.json#1097,1100,2073,1564,9041,10888",
+    "ipucu": "İçsel vs. Toplumsal"
+  },
+  {
+    "id": "fel_c25d96f9b159154e",
+    "relation_type": "confused",
+    "domain": "FEL",
+    "term_a": "Arkhe",
+    "term_b": "Oluş",
+    "pattern_a": "(?<!\\w)arkhe(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)oluş(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Arkhe değişmez ilk maddeyi ararken, Oluş (Herakleitos) evrenin temelinde sürekli değişimi ve akışı vurgular.",
+    "concept_ids": [
+      "fel_0748646ad165c8a6",
+      "fel_6516d57a964fa55a",
+      "fel_6d814d8a8b775758",
+      "fel_7641a24d0378c22c",
+      "fel_8d06fbf0279a3e98",
+      "fel_956c6ac8a80de221",
+      "fel_99cbf39e56379038",
+      "fel_a862e32bcff9c514",
+      "fel_e9810c279096ac25",
+      "fel_ec3bd3c7e69f9e13",
+      "fel_fba3d1c519cd4f28"
+    ],
+    "source": "data/subjects/FEL.json#45,46,555,40,46,47",
+    "ipucu": "Değişmez köken vs. Değişim"
+  }
+]

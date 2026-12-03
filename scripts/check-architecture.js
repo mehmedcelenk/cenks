@@ -162,6 +162,15 @@ function scan(dir) {
         ) {
           errors.push(`🧩 [Jenga İzolasyonu] ${relFile} -> ${spec}: çekirdek '${fileFeatureMatch[1]}' eklenti '${targetFeatureMatch[1]}' modülünü doğrudan import edemez.`);
         }
+        if (fileFeatureMatch && targetFeatureMatch && fileFeatureMatch[1] !== targetFeatureMatch[1]) {
+          const featA = fileFeatureMatch[1];
+          const featB = targetFeatureMatch[1];
+          if (PLUGINS.has(featA) && PLUGINS.has(featB)) {
+            errors.push(`🧩 [Jenga İzolasyonu] ${relFile} -> ${spec}: eklenti '${featA}' başka bir eklentiyi ('${featB}') doğrudan import edemez.`);
+          } else if ((featA === 'welcome' && PLUGINS.has(featB)) || (featA === 'classroom' && featB === 'welcome')) {
+            errors.push(`🧩 [Jenga İzolasyonu] ${relFile} -> ${spec}: '${featA}' modülü '${featB}' modülünü doğrudan import edemez.`);
+          }
+        }
 
         // Kural 6: Cross-coupling (WARNING)
         if (fileFeatureMatch && targetFeatureMatch && fileFeatureMatch[1] !== targetFeatureMatch[1]) {

@@ -12,6 +12,7 @@ export interface DrawingStroke {
 export interface QuestionDrawingRecord {
   readonly questionId: number;
   readonly strokes: readonly DrawingStroke[];
+  readonly audioData?: string | null;
   readonly updatedAt: string;
 }
 
@@ -58,6 +59,7 @@ export async function fetchQuestionDrawings(
       out[r.question_id] = {
         questionId: r.question_id,
         strokes,
+        audioData: typeof r.audio_data === 'string' && r.audio_data ? r.audio_data : null,
         updatedAt: typeof r.updated_at === 'string' ? r.updated_at : '',
       };
     }
@@ -72,6 +74,7 @@ export async function saveQuestionDrawing(
   session: AuthSession,
   questionId: number,
   strokes: readonly DrawingStroke[],
+  audioData?: string | null,
 ): Promise<boolean> {
   const config = getSupabaseConfig();
   if (!config || !session.accessToken || !Number.isSafeInteger(questionId) || questionId <= 0) return false;
@@ -83,8 +86,8 @@ export async function saveQuestionDrawing(
         Authorization: `Bearer ${session.accessToken}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ p_question_id: questionId, p_strokes: strokes }),
-      signal: AbortSignal.timeout(6000),
+      body: JSON.stringify({ p_question_id: questionId, p_strokes: strokes, p_audio_data: audioData || null }),
+      signal: AbortSignal.timeout(12000),
     });
     return res.ok;
   } catch {

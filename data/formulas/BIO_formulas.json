@@ -1,0 +1,1696 @@
+[
+  {
+    "konu": "Biyolojiye Giriş ve Canlıların Ortak Özellikleri",
+    "ad": "Canlılık Kriterleri Kontrol Listesi",
+    "ifade": "C-A-B-E-S",
+    "ne_zaman_kullanilir": "Bir nesnenin veya sistemin canlı olup olmadığını belirlemek için veya canlıların ortak özelliklerini sıralamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "İngilizce 'Can a Being Eat Something?' (Bir Varlık Bir Şey Yiyebilir mi?) sorusunun baş harfleri veya Türkçe karşılığı olarak 'Canlılar: Üreme, Metabolizma, Uyarı, Uyum, Hücre' kelimelerinin baş harflerinden türetilen bir akrostiş tekniğidir. Burada C-A-B-E-S kodu, temel biyolojik işlevleri temsil eder.",
+    "ornek": "Bir virüsün canlı sayılıp sayılmayacağı tartışılırken CABES listesi kontrol edilir: Virüsler hücresel yapıya (C) sahip değildir ve kendi başlarına enerji üretmez (E), bu nedenle zorunlu hücre içi parazit olarak sınıflandırılır.",
+    "ipucu": "CABES kodunu 'Canlılar Asla Bireysel Enerji Sıfırlamaz' cümlesiyle ezberleyebilirsiniz. Her harf bir canlılık özelliğini temsil eder.",
+    "id": "08766c3bc9dd47558fee",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "C: Cellular Organization (Hücresel Yapı)",
+      "A: Adaptation (Uyum)",
+      "B: Biological Reproduction (Üreme)",
+      "E: Energy Processing (Enerji Dönüşümü/Metabolizma)",
+      "S: Sensitivity (Uyarılara Tepki)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Biyolojiye Giriş ve Canlıların Ortak Özellikleri",
+    "ad": "Metabolik Enerji Dengesi Kuralı",
+    "ifade": "E_{net} = E_{kazanılan} - E_{harcanan}",
+    "ne_zaman_kullanilir": "Bir canlının büyüme, gelişme veya üreme potansiyelini değerlendirirken; özellikle bitkilerde fotosentez hızı ile solunum hızı arasındaki ilişkiyi analiz ederken kullanılır.",
+    "nasil_bulunur": "Canlının dışarıdan aldığı enerji miktarı (besin veya ışık enerjisi) ile yaşam faaliyetleri için harcadığı enerji miktarı karşılaştırılır. E_net pozitif ise canlı büyür veya enerji depolar; negatif ise canlı mevcut enerji kaynaklarını tüketir.",
+    "ornek": "Bir bitki yaprağı günde 100 birim ışık enerjisi ile fotosentez yaparak 80 birim kimyasal enerji üretir (E_kazanılan). Aynı gün içinde solunum ve metabolik faaliyetler için 50 birim enerji harcar (E_harcanan). E_net = 80 - 50 = 30 birim. Pozitif sonuç, bitkinin büyüdüğünü gösterir.",
+    "ipucu": "Büyüme için 'Giren > Çıkan' olmalıdır. Bitkiler gündüz E_net > 0 (büyür), gece E_net < 0 (tüketir) olabilir.",
+    "id": "cdac701da8cfad5d6597",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "E_net: Net enerji değişimi (Canlının büyüme, üreme veya depolama için kullandığı enerji)",
+      "E_kazanılan: Fotosentez veya besinlerden elde edilen toplam enerji",
+      "E_harcanan: Solunum, hareket, homeostazi ve hücre onarımı için harcanan toplam enerji"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Biyolojiye Giriş ve Canlıların Ortak Özellikleri",
+    "ad": "Hücresel Organizasyon Hiyerarşisi Dizilimi",
+    "ifade": "\\text{Atom} \\rightarrow \\text{Molekül} \\rightarrow \\text{Organel} \\rightarrow \\text{Hücre} \\rightarrow \\text{Doku} \\rightarrow \\text{Organ} \\rightarrow \\text{Sistem} \\rightarrow \\text{Organizma}",
+    "ne_zaman_kullanilir": "Canlıların ortak özelliklerinden olan 'organizasyon' yeteneğinin basitten karmaşığa sıralanması gerektiğinde kullanılır.",
+    "nasil_bulunur": "En küçük yapı taşından başlayarak, her birimin bir üst seviyeyi oluşturduğu hiyerarşik akış takip edilerek bulunur.",
+    "ornek": "Bir insanın organizasyon yapısı: Karbon atomu $\\rightarrow$ DNA molekülü $\\rightarrow$ Mitokondri organeli $\\rightarrow$ Kas hücresi $\\rightarrow$ Kas dokusu $\\rightarrow$ Kalp organı $\\rightarrow$ Dolaşım sistemi $\\rightarrow$ İnsan vücudu.",
+    "ipucu": "Küçükten büyüğe giderken 'A-M-O-H-D-O-S-O' şeklinde baş harflerle kodlanabilir.",
+    "id": "57b604990d98ce10fb78",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Atom",
+      "Molekül",
+      "Organel",
+      "Hücre",
+      "Doku",
+      "Organ",
+      "Sistem",
+      "Organizma"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hücre",
+    "ad": "Yüzey Alanı / Hacim Oranı İlişkisi",
+    "ifade": "\\frac{\\text{Yüzey Alanı}}{\\text{Hacim}} \\propto \\frac{1}{r}",
+    "ne_zaman_kullanilir": "Bir hücrenin neden belirli bir boyuttan sonra bölünmek zorunda olduğunu veya neden yassılaştığını açıklarken kullanılır.",
+    "nasil_bulunur": "Küre şeklinde bir hücre varsayıldığında yüzey alanı $4\\pi r^2$ ve hacim $\\frac{4}{3}\\pi r^3$ formülleriyle hesaplanır; oranlandığında sonuç $3/r$ çıkar.",
+    "ornek": "Yarıçapı 1 birim olan bir hücre ile 2 birim olan bir hücreyi kıyasladığımızda, büyük hücrenin hacmi 8 katına çıkarken yüzey alanı sadece 4 katına çıkar.",
+    "ipucu": "Hücre büyüdükçe hacim kübik ($r^3$), yüzey alanı ise kareysel ($r^2$) artar. Bu durum madde alışverişini zorlaştırır.",
+    "id": "925a36258265bafd4f9a",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "r: Hücrenin yarıçapı (veya karakteristik boyutu)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Canlılar Dünyası",
+    "ad": "Sınıflandırma Hiyerarşisi Sıralaması",
+    "ifade": "\\text{Tür} \\rightarrow \\text{Cins} \\rightarrow \\text{Aile} \\rightarrow \\text{Takım} \\rightarrow \\text{Sınıf} \\rightarrow \\text{Şube} \\rightarrow \\text{Âlem}",
+    "ne_zaman_kullanilir": "Canlıların sınıflandırılmasında kullanılan kategorik basamakların daralan ve genişleyen sırasını hatırlamak için kullanılır.",
+    "nasil_bulunur": "Kodlama cümlesi üzerinden her kelimenin baş harfi ile eşleştirilir: 'Türkiye Cumhuriyeti Adalet Takımı Sınıfta Şaka yaptı Âlemce'.",
+    "ornek": "İnsan $\\rightarrow$ Homo $\\rightarrow$ Hominidae $\\rightarrow$ Primates $\\rightarrow$ Mammalia $\\rightarrow$ Chordata $\\rightarrow$ Animalia",
+    "ipucu": "Ok yönü türden âleme doğru gittikçe birey sayısı artar, benzerlik azalır.",
+    "id": "05657fe3a46649b64959",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Tür",
+      "Cins",
+      "Aile",
+      "Takım",
+      "Sınıf",
+      "Şube",
+      "Âlem"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Canlılar Dünyası",
+    "ad": "Taksonomik Basamak Sayısı Kuralı",
+    "ifade": "n_{\\text{basamak}} = 7",
+    "ne_zaman_kullanilir": "Canlıların sınıflandırılmasında kullanılan temel taksonomik basamakların (taksonların) sayısını hatırlamak veya kontrol etmek gerektiğinde kullanılır.",
+    "nasil_bulunur": "Canlılar dünyasında standart olarak kabul edilen sınıflandırma hiyerarşisi şu 7 basamaktan oluşur: Âlem, Şube (Filum), Sınıf, Takım, Familya, Cins, Tür. Bu basamakların toplam sayısı her zaman 7'dir.",
+    "ornek": "İnsan (Homo sapiens) için sınıflandırma: Âlem: Hayvanlar, Şube: Kordalılar, Sınıf: Memeliler, Takım: Primatlar, Familya: Hominidler, Cins: Homo, Tür: sapiens. Toplam basamak sayısı = 7.",
+    "ipucu": "Basamakları hatırlamak için 'AŞSTFCT' (Âlem, Şube, Sınıf, Takım, Familya, Cins, Tür) kısaltmasını kullanabilirsiniz. Her harf bir basamağı temsil eder ve toplam 7 harf vardır.",
+    "id": "6530b1df3871fa278196",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "n_{\\text{basamak}}: Taksonomik sınıflandırma basamaklarının toplam sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Canlılar Dünyası",
+    "ad": "Tür İçi Benzerlik Oranı İlişkisi",
+    "ifade": "\\text{Basamak Sayısı} \\uparrow \\implies \\text{Ortak Özellik} \\downarrow \\text{ ve } \\text{Birey Sayısı} \\uparrow",
+    "ne_zaman_kullanilir": "Sınıflandırma basamakları arasında karşılaştırma yapılırken ve hiyerarşik değişimlerin etkisini analiz ederken kullanılır.",
+    "nasil_bulunur": "Tür'den Alem'e doğru çıkıldığında değişkenlerin yönüne bakılarak tespit edilir.",
+    "ornek": "Bir türdeki bireyler birbirine çok benzerken (Yüksek ortak özellik), aynı alemdeki tüm canlıların ortak özellikleri oldukça azdır ancak sayıları milyonlarcadır.",
+    "ipucu": "Yukarı çıktıkça 'genelleşir', aşağı indikçe 'özelleşir'.",
+    "id": "82bb42f3408e4ee0d0bb",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Basamak Sayısı: Taksonomik kategorilerin genişliği (Türden Aleme)",
+      "Ortak Özellik: Bireyler arasındaki benzerlik miktarı",
+      "Birey Sayısı: Kategorideki toplam canlı sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Net Birincil Üretim Dengesi",
+    "ifade": "NPP = GPP - R",
+    "ne_zaman_kullanilir": "Bir ekosistemdeki üreticilerin toplam sentezlediği enerjiden, kendi yaşam faaliyetleri için harcadıkları miktar çıkarılıp tüketici seviyelerine aktarılan net enerji miktarı hesaplanırken kullanılır.",
+    "nasil_bulunur": "Brüt üretim değerinden solunum yoluyla yitirilen karbon/enerji miktarı çıkarılarak bulunur.",
+    "ornek": "Bir orman ekosisteminde brüt üretim 1000 kcal/m²/yıl ve solunum kaybı 600 kcal/m²/yıl ise NPP 400 kcal/m²/yıl olur.",
+    "ipucu": "NPP'yi 'bitkinin büyümesi ve meyve vermesi için kalan net kar' olarak düşünebilirsin.",
+    "id": "60499ea4e4a45a4f0e86",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "NPP: Net Birincil Üretim (Net Primary Production)",
+      "GPP: Brüt Birincil Üretim (Gross Primary Production)",
+      "R: Solunumla kaybedilen enerji (Respiration)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Trofik Düzeyler Arası Enerji Aktarım Verimi",
+    "ifade": "E_{n+1} = E_n \\times \\frac{V}{100}",
+    "ne_zaman_kullanilir": "Besin zincirinde bir trofik düzeyden diğerine (örneğin üreticiden birincil tüketiciye) geçen enerji miktarını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Mevcut düzeydeki enerji miktarı ile aktarım verimi yüzdesinin çarpımıdır. Lise düzeyinde genellikle %10 kuralı esas alınır.",
+    "ornek": "Üreticilerde 1000 birim enerji varsa, birincil tüketicilere geçen enerji: 1000 * 0.10 = 100 birimdir.",
+    "ipucu": "Her trofik düzey geçişinde enerjinin yaklaşık %90'ı ısı olarak kaybolur, sadece %10'u bir sonraki düzeye aktarılır. Hesaplama yaparken yüzdeyi ondalık sayıya (0.1) çevirmeyi unutmayın.",
+    "id": "dc428fc0617b1eea71e9",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "E_{n+1}: Bir sonraki trofik düzeydeki (tüketicinin) elde ettiği enerji",
+      "E_n: Mevcut trofik düzeydeki (avın/üreticinin) sahip olduğu toplam enerji",
+      "V: Enerji aktarım verimi (genellikle %10 kuralı ile %10 olarak alınır)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Brüt Birincil Üretim Hesaplama Kuralı",
+    "ifade": "BPP = NPP + R",
+    "ne_zaman_kullanilir": "Bir ekosistemdeki üreticilerin toplamda sentezlediği organik madde miktarını bulmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Bitkinin solunum yoluyla harcadığı enerji ile biyokütle olarak depoladığı net enerji toplanır.",
+    "ornek": "Bir bitki saatte 100 birim karbon sabitleyip bunun 40 birimini solunumda kullandığında brüt üretim hesaplanır.",
+    "ipucu": "Brüt üretim 'toplam kazanç', net üretim ise 'cebe kalan' paradır; aradaki fark 'harcamalar' yani solunumdur.",
+    "id": "a9ffdc988f277a895447",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "BPP: Brüt Birincil Üretim (Gross Primary Production)",
+      "NPP: Net Birincil Üretim (Net Primary Production)",
+      "R: Solunumla kaybedilen enerji/karbon miktarı (Respiration)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Popülasyon Yoğunluğu Hesaplama Kuralı",
+    "ifade": "D = \\frac{N}{A}",
+    "ne_zaman_kullanilir": "Belirli bir alandaki bir türün bireylerinin ne kadar sık veya seyrek dağıldığını nicel olarak ifade etmek gerektiğinde kullanılır.",
+    "nasil_bulunur": "Alan sayım yöntemi veya işaret-geri yakalama yöntemi ile belirlenen toplam birey sayısı (N), çalışılan toplam alan (A) değerine bölünür.",
+    "ornek": "1000 metrekarelik bir çayırda 500 adet çekirge sayıldığında, popülasyon yoğunluğu 500/1000 = 0.5 çekirge/m² olarak bulunur.",
+    "ipucu": "Yoğunluk, 'birey başına düşen alan' değil, 'alan başına düşen birey' sayısıdır. Paydada alan, payda birey sayısı olmalıdır.",
+    "id": "346567833d27d30cd9c3",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "D: Popülasyon yoğunluğu (birey/birim alan)",
+      "N: Toplam birey sayısı",
+      "A: Kaplanan alan (birim alan)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Ekosistem Biyokütle Dönüşüm Oranı",
+    "ifade": "\\text{Dönüşüm Oranı} = \\frac{\\text{İkincil Üretim}}{\\text{Tüketilen Toplam Organik Madde}} \\times 100",
+    "ne_zaman_kullanilir": "Bir tüketicinin yediği besinlerin ne kadarının büyüme ve gelişmeye (yeni hücre yapımına) harcandığını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Organizmanın belirli bir süredeki ağırlık artışı (veya sentezlediği organik madde), aynı süre boyunca tükettiği toplam gıda miktarına bölünerek bulunur.",
+    "ornek": "Bir böcek 100 gram bitki tüketmiş ve bunun sonucunda vücut ağırlığı 10 gram artmışsa dönüşüm oranı %10'dur.",
+    "ipucu": "Bu oran asla %100 olamaz çünkü enerjinin büyük kısmı solunum, boşaltım ve ısı şeklinde kaybedilir.",
+    "id": "3768fbdb498eaf70c9fe",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "İkincil Üretim: Tüketicinin kendi vücut dokusuna kattığı yeni biyokütle",
+      "Tüketilen Toplam Organik Madde: Organizmanın besin yoluyla aldığı toplam enerji/madde miktarı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Ekolojik Ayak İzi Hesaplama Formülü",
+    "ifade": "EF = \\frac{P \\times YF}{Y}",
+    "ne_zaman_kullanilir": "Bir bireyin, toplumun veya ürünün doğal kaynak tüketiminin ve atık emilimi için gereken biyolojik olarak üretken alan miktarını hesaplamak istendiğinde kullanılır. Sürdürülebilirlik analizlerinde sıkça başvurulan bir göstergedir.",
+    "nasil_bulunur": "Tüketim miktarı (P) ile ilgili ürünün dünya ortalamasına göre verim faktörü (YF) çarpılır. Bu sonuç, o ürünün üretildiği bölgedeki yerel verimliliğe (Y) bölünerek standart hektar cinsinden alan eşdeğeri bulunur. Farklı ürünler için ayrı ayrı hesaplanıp toplanabilir.",
+    "ornek": "Bir kişi yılda 100 kg buğday tüketiyor olsun. Buğday için Dünyadaki Ortalama Verim Faktörü (YF) 1.0, yerel verim (Y) ise 5 ton/hektar (5000 kg/hektar) olsun. EF = (100 * 1.0) / 5000 = 0.02 hektar.",
+    "ipucu": "Yerel verim (Y) ne kadar yüksekse, aynı miktardaki tüketim için gereken Ekolojik Ayak İzi (EF) o kadar düşük çıkar. Yani verimli tarım veya sanayi, ayak izini küçültür.",
+    "id": "6c6eedb35f7ccd1b3c98",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "EF: Ekolojik Ayak İzi (hektar cinsinden)",
+      "P: Tüketilen veya üretilen ürünün fiziksel miktarı (ton, kg, m3 vb.)",
+      "YF: Ürün için Dünyadaki Ortalama Verim Faktörü (Yield Factor)",
+      "Y: Yerel veya Bölgesel Verim (Yield) (hektar başına üretim miktarı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Ekolojik Verimlilik (Trophic Efficiency) Hesaplama Kuralı",
+    "ifade": "TE = \\frac{P_{n}}{P_{n-1}} \\times 100",
+    "ne_zaman_kullanilir": "Bir besin zincirinde bir trofik düzeyden bir üst trofik düzeye aktarılan enerjinin veya maddenin yüzdesini hesaplamak için kullanılır. Genellikle %10 kuralının doğrulanması veya ekosistemin enerji transferindeki kayıpların analizi için tercih edilir.",
+    "nasil_bulunur": "Üst trofik düzeyin (tüketici) birim alanda birim zamanda ürettiği net enerji veya biyokütle değeri, alt trofik düzeyin (üretici veya önceki tüketici) aynı birimdeki değerine bölünür ve 100 ile çarpılarak yüzde olarak ifade edilir.",
+    "ornek": "Bir çayır ekosisteminde otçulların (2. trofik düzey) yıllık net üretimi 5000 kJ/m², bitkilerin (1. trofik düzey) yıllık net üretimi ise 50000 kJ/m² ise, otçulların enerji verimliliği %10'dur.",
+    "ipucu": "Paydada her zaman 'daha alt' trofik düzey, payda ise 'daha üst' trofik düzey olmalıdır. Sonuç her zaman 100'den küçük çıkmalıdır (genellikle %5-%20 arası).",
+    "id": "70ec5f17014d71b386b2",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "TE: Ekolojik Verimlilik (%)",
+      "P_n: n. Trofik Düzeydeki Net Birincil Üretim veya Biyokütle (kJ/m²/yıl veya g/m²)",
+      "P_{n-1}: (n-1). Trofik Düzeydeki Net Birincil Üretim veya Biyokütle (kJ/m²/yıl veya g/m²)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Popülasyon Büyüme Hızı (r) Hesaplama Kuralı",
+    "ifade": "r = \\frac{b - d}{N} \\times 100",
+    "ne_zaman_kullanilir": "Bir popülasyonun belirli bir zaman aralığında ne kadar arttığını veya azaldığını yüzde olarak ifade etmek istediğinizde kullanılır. Özellikle kaynak sınırlı olmayan ortamlarda veya kısa vadeli değişimleri analiz ederken tercih edilir.",
+    "nasil_bulunur": "Önce doğum sayısı (b) ile ölüm sayısı (d) arasındaki fark alınarak net artış bulunur. Bu fark, başlangıç popülasyonuna (N) bölünür. Sonuç 100 ile çarpılarak yüzde cinsinden büyüme hızı elde edilir.",
+    "ornek": "Bir göldeki balık popülasyonu 500 bireyden oluşmaktadır (N=500). Bir yıl içinde 100 yeni balık doğmuş (b=100) ve 40 balık ölmüştür (d=40). Bu popülasyonun yıllık büyüme hızı nedir?",
+    "ipucu": "Sonuç pozitifse popülasyon büyüyor, negatifse küçülüyor demektir. 'b' doğum (birth), 'd' ölüm (death) olarak hatırlanabilir. Formüldeki bölme işlemi, büyümenin 'kişi başına' veya 'birey başına' ne kadar olduğunu gösterir.",
+    "id": "dea7eea82bb4691cd76d",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "r: Popülasyon büyüme hızı (yüzde cinsinden)",
+      "b: Belirli bir zaman dilimindeki doğum sayısı",
+      "d: Belirli bir zaman dilimindeki ölüm sayısı",
+      "N: Başlangıç popülasyon büyüklüğü"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Kapasiteye Göre Lojistik Büyüme Hızı",
+    "ifade": "\\frac{dN}{dt} = rN \\left( 1 - \\frac{N}{K} \\right)",
+    "ne_zaman_kullanilir": "Kaynakların sınırlı olduğu, popülasyonun başlangıçta hızlı büyüyüp taşıma kapasitesine yaklaştıkça büyüme hızının yavaşladığı (S şeklinde büyüme eğrisi) gerçekçi ekosistem modellerinde kullanılır.",
+    "nasil_bulunur": "Popülasyonun mevcut büyüme hızını hesaplamak için içsel büyüme oranı (r) ve anlık popülasyon (N) çarpılır. Bu değer, popülasyonun taşıma kapasitesine (K) ne kadar yaklaştığını gösteren 'çevresel direnç' faktörü olan (1 - N/K) terimi ile çarpılarak düzeltilir.",
+    "ornek": "Bir göldeki balık popülasyonu için r=0.5, N=100 ve K=200 ise büyüme hızı hesaplanır.",
+    "ipucu": "N, K'ya yaklaştıkça (N/K -> 1), parantez içindeki ifade sıfıra yaklaşır ve büyüme durur. N, K'dan küçükse büyüme pozitiftir; N, K'yı aşarsa büyüme negatif olur (popülasyon azalır).",
+    "id": "a5c982969432fc509766",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "dN/dt: Popülasyon büyüme hızı (birey/zaman)",
+      "r: İçsel büyüme oranı (maksimum üreme kapasitesi)",
+      "N: Anlık popülasyon büyüklüğü",
+      "K: Taşıma kapasitesi (ortamın destekleyebileceği maksimum birey sayısı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Yıllık Net Birincil Üretim (NPP) Fark Denklemi",
+    "ifade": "NPP = GPP - R",
+    "ne_zaman_kullanilir": "Bir ekosistemdeki üreticilerin toplam üretiminden kendi yaşam faaliyetleri için kullandıkları miktarı çıkarıp, tüketici düzeyine aktarılacak net enerjiyi hesaplamak için kullanılır.",
+    "nasil_bulunur": "Fotosentez yoluyla sentezlenen toplam organik madde miktarından (GPP), bitkinin hücresel solunumu sırasında yakılan karbon miktarının (R) çıkarılmasıyla bulunur.",
+    "ornek": "Bir orman alanı yılda 10000 kcal brüt üretim yapıyorsa ve bunun 6000 kcal'ini solunumda harcıyorsa, NPP = 10000 - 6000 = 4000 kcal olur.",
+    "ipucu": "NPP'yi 'bitkiye kalan net kar', GPP'yi ise 'toplam ciro' gibi düşünebilirsin.",
+    "id": "992645ca2106004a3ad7",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "NPP: Net Birincil Üretim (Bitki tarafından depolanan enerji)",
+      "GPP: Brüt Birincil Üretim (Toplam fotosentezlenen enerji)",
+      "R: Solunumla harcanan enerji"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Özgül Solunum Kaybı Katsayısı",
+    "ifade": "R_{ozgul} = \\frac{GPP - NPP}{B}",
+    "ne_zaman_kullanilir": "Bir ekosistemin birim biyokütlesi başına ne kadar enerjiyi solunum yoluyla kaybettiğini belirlemek ve metabolik hızı analiz etmek için kullanılır.",
+    "nasil_bulunur": "Toplam brüt üretimden net üretim çıkarılarak toplam solunum miktarı bulunur, ardından bu değer mevcut toplam biyokütleye bölünür.",
+    "ornek": "Bir göl ekosisteminde yıllık GPP 1000 kJ, NPP 400 kJ ve toplam biyokütle 200 kg ise özgül solunum kaybı hesaplanır.",
+    "ipucu": "Pay kısmındaki GPP - NPP işlemi aslında 'Toplam Ekosistem Solunumu'nu verir.",
+    "id": "28c62e43c9d1048546f5",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "R_{ozgul}: Özgül solunum kaybı oranı",
+      "GPP: Brüt Birincil Üretim (Gross Primary Production)",
+      "NPP: Net Birincil Üretim (Net Primary Production)",
+      "B: Toplam Biyokütle (Biomass)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Günlük Hayatta Biyoloji",
+    "ad": "Glikoz Yakıt Değeri ve Günlük Enerji Dengesi",
+    "ifade": "E_{glikoz} = m \\times 4",
+    "ne_zaman_kullanilir": "Günlük beslenme planlamasında, karbonhidrat ağırlıklı yiyeceklerden alınan enerji miktarını hesaplamak ve günlük enerji ihtiyacını karşılayıp karşılamadığını kontrol etmek için kullanılır.",
+    "nasil_bulunur": "Glikoz (veya basit şekerler) karbonhidrat sınıfındadır. Biyolojik yakıt olarak 1 gram karbonhidratın tam oksidasyonundan yaklaşık 4 kilokalori (kcal) enerji açığa çıkar. Bu sabit katsayı, glikoz kütlesi ile çarpılarak toplam enerji bulunur.",
+    "ornek": "Bir sporcu antrenman öncesi 50 gram saf glikoz içeren bir içecek tüketirse, bu içecekten alacağı enerji: E = 50 g * 4 kcal/g = 200 kcal'dir.",
+    "ipucu": "Karbonhidratlar için '4' rakamını hatırla. Proteinler de 4 kcal/g verir ancak yağlar 9 kcal/g ile çok daha yoğundur. Glikoz hızlı enerji kaynağıdır.",
+    "id": "3d2fd8c3cf850e733490",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "E_{glikoz}: Glikozdan elde edilen enerji (kcal)",
+      "m: Tüketilen glikoz kütlesi (gram)",
+      "4: Glikozun birim kütle başına enerji değeri (kcal/g)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Günlük Hayatta Biyoloji",
+    "ad": "Vücut Kitle İndeksi (VKİ) Hesaplama Kuralı",
+    "ifade": "VKI = \\frac{m}{h^2}",
+    "ne_zaman_kullanilir": "Bireyin boy ve kilosuna göre zayıf, normal, fazla kilolu veya obez kategorilerinden hangisinde olduğunu belirlemek için kullanılır.",
+    "nasil_bulunur": "Kilogram cinsinden vücut ağırlığı, metre cinsinden boyun karesine bölünerek bulunur.",
+    "ornek": "70 kg ağırlığında ve 1.75 m boyunda bir birey için VKİ = 70 / (1.75^2) = 70 / 3.0625 ≈ 22.86'dır. Bu değer normal aralıktadır.",
+    "ipucu": "Boy uzunluğunu hesaplarken mutlaka metre cinsinden kullanın; santimetre kullanırsanız sonuç 10.000 kat büyük çıkar.",
+    "id": "0bbbedb72d6d9052c3d6",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "m: Vücut kütlesi (kilogram cinsinden)",
+      "h: Boy uzunluğu (metre cinsinden)",
+      "VKI: Vücut Kitle İndeksi (kg/m²)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Günlük Hayatta Biyoloji",
+    "ad": "Günlük Minimum Su İhtiyacı Hesaplama Kuralı",
+    "ifade": "S_{g\\ddot{u}nl\\ddot{u}k} = 35 \\times m_{v\\ddot{u}cut}",
+    "ne_zaman_kullanilir": "Günlük yeterli sıvı alımını planlarken, özellikle egzersiz yapılmayan normal koşullarda temel hidrasyon hedefini belirlemek için kullanılır.",
+    "nasil_bulunur": "Vücut ağırlığı kilogram cinsinden ölçülür ve bu değer 35 ile çarpılarak günlük mililitre cinsinden su ihtiyacı bulunur.",
+    "ornek": "60 kg ağırlığındaki bir bireyin günlük su ihtiyacı: 35 * 60 = 2100 mL (2.1 Litre).",
+    "ipucu": "Sonucu litre cinsine çevirmek için 1000'e bölün. Örneğin 70 kg bir birey için 2450 mL, yani yaklaşık 2.5 litre su gerekir.",
+    "id": "a5320a1b55acc0ce35c8",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "S_{g\\ddot{u}nl\\ddot{u}k}: Günlük minimum su ihtiyacı (mL)",
+      "m_{v\\ddot{u}cut}: Vücut kütlesi (kg)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Günlük Hayatta Biyoloji",
+    "ad": "Maksimum Kalp Hızı (MHR) ve Hedef Bölge Hesabı",
+    "ifade": "MHR = 220 - \\text{Yaş}",
+    "ne_zaman_kullanilir": "Egzersiz yoğunluğunu belirlemek, güvenli antrenman sınırlarını hesaplamak ve kardiyovasküler sağlık takibi yapmak için kullanılır.",
+    "nasil_bulunur": "Bireyin yaşı 220 sayısından çıkarılarak tahmini maksimum kalp hızı bulunur. Hedef bölge genellikle bu değerin %50-%85'i arasıdır.",
+    "ornek": "30 yaşında bir birey için MHR = 220 - 30 = 190 atım/dakika. Hafif egzersiz bölgesi (50-60%) yaklaşık 95-114 atım/dakika arasıdır.",
+    "ipucu": "Bu formül genel bir tahmindir; genetik faktörler ve fiziksel kondisyon seviyesi sonucu değiştirebilir. Kesin sonuçlar için profesyonel testler önerilir.",
+    "id": "b50f6305fcda9979e4e1",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "MHR: Maksimum Kalp Hızı (dakikadaki atım sayısı)",
+      "Yaş: Bireyin yaşı (yıl)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Günlük Hayatta Biyoloji",
+    "ad": "Solunum Kuotient (RQ) Hesaplama Formülü",
+    "ifade": "RQ = \\frac{V_{CO_2}}{V_{O_2}}",
+    "ne_zaman_kullanilir": "Bireyin veya organizmanın hangi makro besin grubunu (karbonhidrat, yağ veya protein) öncelikli olarak enerji kaynağı olarak kullandığını belirlemek için kullanılır. Diyetisyenlik, spor bilimi ve metabolik sağlık takibinde yaygındır.",
+    "nasil_bulunur": "İndirekt kalorimetri cihazları veya gaz analizörleri ile birim zamanda solunan havadaki karbondioksit artışı ve oksijen azalışı ölçülür. Bu iki hacim değeri formülde yerine konularak oran hesaplanır.",
+    "ornek": "Bir birey 1 saatte 200 mL O2 tüketip 200 mL CO2 üretirse RQ = 200/200 = 1.0 olur. Bu, bireyin o anki enerjisinin büyük çoğunluğunu karbonhidratlardan sağladığını gösterir.",
+    "ipucu": "RQ değeri 1.0 ise saf karbonhidrat yakılıyor, 0.7 ise saf yağ yakılıyor, 0.8-0.9 arası ise protein veya karışık diyet yakılıyor demektir. Değer 1.0'ın üzerine çıkarsa (lipogenez) vücut fazla karbonhidratı yağa dönüştürüyor olabilir.",
+    "id": "8fd2e2a2ff7347948601",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "RQ: Solunum Kuotienti (boyutsuz oran)",
+      "V_CO2: Üretilen karbondioksit hacmi (L veya mL)",
+      "V_O2: Tüketilen oksijen hacmi (L veya mL)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Günlük Hayatta Biyoloji",
+    "ad": "Günlük Su İhtiyacının Vücut Ağırlığına Göre Hesaplanması",
+    "ifade": "S_{g\\ddot{u}nl\\ddot{u}k} = m \\times 0.033",
+    "ne_zaman_kullanilir": "Bireylerin günlük temel hidrasyon ihtiyaçlarını belirlemek, spor öncesi/sonrası sıvı planlaması yapmak veya genel sağlık takibi için kullanılır.",
+    "nasil_bulunur": "Bireyin kilogram cinsinden vücut ağırlığı, sabit bir katsayı olan 0.033 ile çarpılarak litre cinsinden günlük su ihtiyacı bulunur.",
+    "ornek": "70 kg ağırlığındaki bir birey için: S = 70 * 0.033 = 2.31 litre.",
+    "ipucu": "Hesaplamayı kolaylaştırmak için vücut ağırlığını 30'a bölüp 1000 ile çarpmak yerine, ağırlığı 33 ile çarpıp virgülü 3 basamak sola kaydırabilirsiniz (örn: 70 kg -> 70*33=2310 -> 2.31 L).",
+    "id": "aa5121dd76286e8b74e2",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "S_{g\\ddot{u}nl\\ddot{u}k}: Günlük önerilen su tüketimi (litre)",
+      "m: Bireyin vücut ağırlığı (kilogram)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Günlük Hayatta Biyoloji",
+    "ad": "Günlük Protein İhtiyacı Hesaplama Kuralı",
+    "ifade": "P_{gün} = W \\times k",
+    "ne_zaman_kullanilir": "Günlük beslenme planlaması yaparken, özellikle kas gelişimi, kilo kontrolü veya genel sağlık için yeterli protein alımını belirlemek istendiğinde kullanılır.",
+    "nasil_bulunur": "Vücut ağırlığı (kg) ile kişinin aktivite düzeyine göre belirlenen katsayı (k) çarpılır. Katsayı genellikle hareketsiz bireyler için 0.8, orta düzeyde aktif bireyler için 1.2-1.5, yoğun spor yapanlar için 1.6-2.0 g/kg olarak alınır.",
+    "ornek": "70 kg ağırlığında, haftada 3 gün orta yoğunlukta spor yapan bir birey için k=1.2 alınır. P_{gün} = 70 \\times 1.2 = 84 gram protein.",
+    "ipucu": "Katsayıyı (k) seçerken günlük hareketliliğinizi dürüstçe değerlendirin. Masa başı çalışanlar için 0.8-1.0, haftada 3-4 gün spor yapanlar için 1.2-1.5, profesyonel sporcular için 1.6+ değerleri uygundur.",
+    "id": "95b29898aff390388822",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "P_{gün}: Günlük alınması gereken protein miktarı (gram)",
+      "W: Vücut ağırlığı (kg)",
+      "k: Aktivite faktörü (g/kg)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Günlük Hayatta Biyoloji",
+    "ad": "Günlük Su Kaybı ve Terleme Hızı Tahmini",
+    "ifade": "H_{ter} = \\frac{\\Delta m}{t}",
+    "ne_zaman_kullanilir": "Fiziksel aktivite sırasında ne kadar sıvı kaybettiğinizi belirlemek ve buna göre ne kadar su içmeniz gerektiğini planlamak için kullanılır.",
+    "nasil_bulunur": "Egzersizden hemen önce ve hemen sonra (ter kuruduktan sonra) tartılarak vücut ağırlığındaki düşüş bulunur. Bu fark, egzersiz süresine bölünerek saatlik kayıp hızı hesaplanır.",
+    "ornek": "Bir kişi 1 saatlik koşu öncesi 70.0 kg, sonrası 69.5 kg geliyor. Arada 0.5 kg su içmediyse, terleme hızı 0.5 kg/saattir. Bu, o saat için en az 500 ml su alması gerektiğini gösterir.",
+    "ipucu": "Egzersiz sırasında su içtiyseniz, içilen su miktarını (kg cinsinden) ağırlık farkına eklemeyi unutmayın; aksi takdirde gerçek kayıp olduğundan daha az görünür.",
+    "id": "9201bbcd4cb74c8a863b",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "H_{ter}: Terleme hızı (kg/saat)",
+      "\\Delta m: Egzersiz öncesi ve sonrası vücut ağırlığı farkı (kg)",
+      "t: Egzersiz süresi (saat)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Günlük Hayatta Biyoloji",
+    "ad": "Günlük Yürüyüş Adım Sayısı ve Mesafe Dönüşüm Kuralı",
+    "ifade": "d = \\frac{n \\times p}{100}",
+    "ne_zaman_kullanilir": "Günlük fiziksel aktivite takibi yaparken, adım sayacı verilerini gerçek yürüyüş mesafesine (metre veya kilometre) çevirmek için kullanılır.",
+    "nasil_bulunur": "Adım uzunluğu (p), kişinin boy uzunluğunun yaklaşık %41.5'i alınarak tahmin edilebilir veya 10 adım atıp ölçülen mesafe 10'a bölünerek hassas olarak bulunabilir. Formülde adım sayısı (n) ile adım uzunluğu (p) çarpılır ve metre cinsinden sonuç elde etmek için 100'e bölünür.",
+    "ornek": "Bir kişi günde 10.000 adım atmış ve adım uzunluğu 75 cm ise, yürüdüğü mesafe: (10000 * 75) / 100 = 7500 metre (7.5 km) olur.",
+    "ipucu": "Adım uzunluğu santimetre cinsinden verildiği için, metre cinsinden sonuç elde etmek amacıyla 100'e bölmeyi unutmayın. Ortalama bir yetişkin için adım uzunluğu genellikle 60-80 cm arasındadır.",
+    "id": "60108524df5b8ffc1ab9",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "d: Toplam yürünen mesafe (metre)",
+      "n: Toplam adım sayısı",
+      "p: Adım uzunluğu (santimetre)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hücre Bölünmeleri ve Üreme",
+    "ad": "Mitozda Kromozom ve DNA Sayısı Değişim Kuralı",
+    "ifade": "Mitoz başlangıcında: \\text{Kromozom} = 2n, \\text{DNA} = 2c \\quad \\xrightarrow{\\text{S evresi}} \\quad \\text{Kromozom} = 2n, \\text{DNA} = 4c \\quad \\xrightarrow{\\text{Mitoz sonu}} \\quad \\text{Kromozom} = 2n, \\text{DNA} = 2c",
+    "ne_zaman_kullanilir": "Mitoz bölünme sırasında hücrenin farklı evrelerindeki (G1, S, G2, M) kromozom ve DNA sayılarının ne olduğunu belirlemek veya grafik yorumlamak için kullanılır.",
+    "nasil_bulunur": "1. Hücrenin türüne göre 2n değerini belirle. 2. G1 evresinde DNA=2c, Kromozom=2n. 3. S evresinde DNA iki katına çıkar (4c), kromozom sayısı değişmez (2n). 4. Mitoz bölünme tamamlandığında her iki yavru hücrede DNA tekrar 2c'ye, kromozom sayısı 2n'ye döner.",
+    "ornek": "İnsan hücresi (2n=46) mitoz bölünmeye hazırlanırken S evresini tamamladığında: Kromozom sayısı 46 kalır, ancak DNA miktarı 46'dan 92 birime (4c) yükselir. Mitoz sonucunda oluşan iki hücreden her biri 46 kromozom ve 46 DNA birimi (2c) içerir.",
+    "ipucu": "Kromozom sayısı sentromer sayısıyla belirlenir. DNA miktarı ise kromatit sayısıyla doğru orantılıdır. S evresinde DNA artar ama kromozom sayısı artmaz çünkü kromatitler henüz ayrılmamıştır.",
+    "id": "d8b5f69d57d596e81778",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "n: Haploid kromozom sayısı",
+      "c: Haploid DNA miktarı (bir kromatit başına düşen DNA)",
+      "2n: Diploid kromozom sayısı",
+      "2c: Diploid DNA miktarı (G1 evresinde)",
+      "4c: Replikasyon sonrası DNA miktarı (G2 ve M evresinin başında)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hücre Bölünmeleri ve Üreme",
+    "ad": "Mayoz Kromozom-Kromatid İlişkisi Formülü",
+    "ifade": "n_{son} = \\frac{C_{ana}}{2}",
+    "ne_zaman_kullanilir": "Diploid bir ana hücreden mayoz bölünme sonucunda oluşacak yavru hücrelerin kromozom sayısını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Ana hücrenin toplam kromozom sayısı ikiye bölünerek bulunur.",
+    "ornek": "2n=46 olan bir insan hücresinde mayoz sonrası n=? olur. 46 / 2 = 23.",
+    "ipucu": "Mayoz indirgenme bölünmedir; 'indirgenme' kelimesi her zaman sayısal azalmayı işaret eder.",
+    "id": "f5adf8b74c3135c8d152",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "n_{son}: Mayoz sonucu oluşan haploid hücredeki kromozom sayısı",
+      "C_{ana}: Ana hücrenin diploid kromozom sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hücre Bölünmeleri ve Üreme",
+    "ad": "Mayoz I Haploit Dönüşüm Eşiği",
+    "ifade": "n_{son} = \\frac{2n}{2}",
+    "ne_zaman_kullanilir": "Mayoz bölünmenin birinci aşaması tamamlandığında, homolog kromozomların ayrılması sonucu oluşan yeni hücrelerin kromozom sayısını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Ana hücredeki toplam kromozom sayısı ikiye bölünerek bulunur çünkü homolog kromozom çiftleri farklı kutuplara çekilmiştir.",
+    "ornek": "2n=48 olan bir hücre mayoz I geçirdiğinde oluşacak hücrelerin kromozom sayısı n=24 olur.",
+    "ipucu": "Mayoz'da 'sayının yarıya inmesi' olayı sadece Mayoz I'de gerçekleşir; Mayoz II'de kromozom sayısı sabit kalır.",
+    "id": "eaf97d24b9dc9e8e2145",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "n_{son}: Mayoz I sonunda oluşan hücrelerin kromozom sayısı",
+      "2n: Ana hücrenin diploid kromozom sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Bağımsız Dağılımın Olasılık Çarpım Kuralı",
+    "ifade": "P(A \\cap B) = P(A) \\times P(B)",
+    "ne_zaman_kullanilir": "İki veya daha fazla genin (veya özelliğin) bağımsız olarak kalıtıldığı durumlarda, belirli bir genotip veya fenotip kombinasyonunun oluşma olasılığını hesaplamak için kullanılır. Mendel'in Bağımsız Dağılım Yasası'nın matematiksel temelidir.",
+    "nasil_bulunur": "Her bir gen çifti için ilgili olayın (örneğin çekinik fenotip) olasılığı ayrı ayrı hesaplanır (genellikle 1/4, 1/2 veya 3/4 gibi değerler). Bu olasılıklar birbirleriyle çarpılarak istenen kombinasyonun toplam olasılığı bulunur.",
+    "ornek": "AaBb x AaBb çaprazlamasında aabb genotipine sahip yavru elde etme olasılığı: Aa x Aa -> aa olasılığı 1/4; Bb x Bb -> bb olasılığı 1/4. Toplam olasılık = 1/4 * 1/4 = 1/16.",
+    "ipucu": "Punnett karesi çizmek yerine, her gen çiftini ayrı bir kesir olarak düşün ve bunları çarp. Örneğin, iki heterozigot çaprazlamasında (Aa x Aa) çekinik fenotip (aa) olasılığı 1/4'tür. İki gen için bu 1/4 * 1/4 = 1/16 olur.",
+    "id": "b70befd611fb3b54e85a",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "P(A): A olayının gerçekleşme olasılığı",
+      "P(B): B olayının gerçekleşme olasılığı",
+      "P(A \\cap B): A ve B olaylarının aynı anda gerçekleşme olasılığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Kısmi Baskınlıkta Fenotip Oranı Kuralı",
+    "ifade": "F_{\\text{heterozigot}} : F_{\\text{homozigot baskın}} : F_{\\text{homozigot çekinik}} = 2 : 1 : 1",
+    "ne_zaman_kullanilir": "Kısmi baskınlık (eksik baskınlık) veya kodominans durumlarında, iki heterozigot bireyin (Aa x Aa) çaprazlanması sonucu oluşan yavruların fenotipik dağılımını belirlemek için kullanılır. Tam baskınlıktan farklı olarak heterozigotlar ara bir fenotip gösterir.",
+    "nasil_bulunur": "Punnett karesi veya olasılık ağacı yöntemiyle genotip oranları (1 AA : 2 Aa : 1 aa) bulunur. Kısmi baskınlıkta her genotip farklı bir fenotip oluşturduğu için, genotip oranları doğrudan fenotip oranlarına eşittir.",
+    "ornek": "Kırmızı çiçekli (AA) ve beyaz çiçekli (aa) aslanağzı bitkilerinin çaprazlanması sonucu F1 nesli pembe (Aa) olur. F1'lerin kendi aralarında çaprazlanması (Aa x Aa) durumunda F2 neslinde 1 Kırmızı : 2 Pembe : 1 Beyaz oranı görülür.",
+    "ipucu": "Tam baskınlıkta 3:1 olan fenotip oranı, kısmi baskınlıkta 1:2:1'e dönüşür. '1-2-1' sayısal dizisini hatırlayın: 1 saf baskın, 2 melez (ara), 1 saf çekinik.",
+    "id": "b4a37068c9edb63c13af",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "F_heterozigot: Heterozigot bireylerin (Aa) oranı",
+      "F_homozigot_baskın: Homozigot baskın bireylerin (AA) oranı",
+      "F_homozigot_çekinik: Homozigot çekinik bireylerin (aa) oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Kısa Çaprazlama (Test Cross) Genotip Belirleme Kuralı",
+    "ifade": "F_1 \\text{ Fenotip Oranı } 1:1 \\implies P_1 \\text{ Genotipi } Aa \\times aa",
+    "ne_zaman_kullanilir": "Baskın fenotipe sahip bir bireyin genotipinin homozigot baskın (AA) mı yoksa heterozigot (Aa) mı olduğunu belirlemek istendiğinde kullanılır.",
+    "nasil_bulunur": "Baskın fenotipli birey, çekinik fenotipli (homozigot çekinik) birey ile çaprazlanır. Yavruların fenotip dağılımına bakılır.",
+    "ornek": "Sarı tohumlu bir bezelye bitkisinin genotipini (SS mi Ss mi?) belirlemek için yeşil tohumlu (ss) bitki ile çaprazlanır. Yavruların %50'si sarı, %50'si yeşil ise, sarı bitki Ss genotiplidir.",
+    "ipucu": "Eğer yavruların yarısı çekinik fenotip gösterirse, baskın fenotipli ebeveyn mutlaka heterozigottur. Eğer tüm yavrular baskın fenotipli ise, ebeveyn büyük olasılıkla homozigot baskındır (örneklem büyüklüğüne dikkat edilmeli).",
+    "id": "47bb7c9612ebf23a3d70",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "F_1: Birinci nesil yavrular",
+      "P_1: Ebeveyn nesli",
+      "Aa: Heterozigot (baskın fenotipli) birey",
+      "aa: Homozigot çekinik birey",
+      "1:1: Fenotip oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Kısmi Baskınlıkta Genotip-Fenotip Eşleşme Kuralı",
+    "ifade": "F_{\\text{fenotip}} = G_{\\text{genotip}}",
+    "ne_zaman_kullanilir": "Kısmi baskınlık (eksik baskınlık) veya kodominans durumlarında, heterozigot bireylerin fenotipini belirlerken.",
+    "nasil_bulunur": "Kısmi baskınlıkta heterozigot (Aa) birey, homozigot dominant (AA) ve homozigot resesif (aa) bireylerden farklı, genellikle arada bir fenotip gösterir. Bu nedenle her genotipin kendine özgü bir fenotipi vardır. Fenotip oranı ile genotip oranı birebir aynıdır.",
+    "ornek": "Akşamsefası çiçeklerinde kırmızı (AA) ve beyaz (aa) çiçeklerin çaprazlanması sonucu F1'de pembe (Aa) çiçekler oluşur. F1'in kendi arası çaprazlanmasında (Aa x Aa) F2'de 1 Kırmızı (AA) : 2 Pembe (Aa) : 1 Beyaz (aa) oranı elde edilir. Burada fenotip oranı (1:2:1) genotip oranıyla (1:2:1) aynıdır.",
+    "ipucu": "Tam baskınlıkta 3:1 fenotip oranı görülürken, kısmi baskınlıkta 1:2:1 oranı hem genotip hem fenotip için geçerlidir. 'Aa farklı görünür' mantığıyla hatırla.",
+    "id": "1bc1024d732d3cda4190",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "F_{\\text{fenotip}}: Gözlemlenen dış görünüş (fenotip)",
+      "G_{\\text{genotip}}: Genetik yapı (genotip)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Bağlı Genlerde Rekombinasyon Frekansı Formülü",
+    "ifade": "RF = \\frac{\\text{Rekombinant Yavru Sayısı}}{\\text{Toplam Yavru Sayısı}} \\times 100",
+    "ne_zaman_kullanilir": "İki veya daha fazla genin aynı kromozom üzerinde bağlı (linkage) olduğu durumlarda, genler arasındaki mesafeyi harita birimi (centimorgan) cinsinden belirlemek için kullanılır.",
+    "nasil_bulunur": "Çaprazlama sonuçlarında ebeveyn tiplerinden farklı olan (rekombinant) fenotipli bireyler sayılır, toplam birey sayısına bölünür ve 100 ile çarpılarak yüzde olarak ifade edilir. Bu yüzde değeri doğrudan genler arası harita mesafesini verir.",
+    "ornek": "AaBb x aabb çaprazlamasında 100 yavru elde edilmiş, 10 tanesi rekombinant fenotipte ise RF = (10/100) * 100 = %10'dur. Bu, A ve B genleri arasında 10 harita birimi mesafe olduğunu gösterir.",
+    "ipucu": "Rekombinasyon frekansı %50'yi geçemez. Eğer hesaplanan değer %50 ise genler bağımsız dağılım gösteriyor demektir (bağlı değildir). %0 ise genler tamamen bağlıdır.",
+    "id": "55befba3b844d24aa91f",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "RF: Rekombinasyon Frekansı (Harita Birimi veya cM cinsinden)",
+      "Rekombinant Yavru Sayısı: Ebeveyn genotiplerinden farklı kombinasyona sahip yavruların toplam sayısı",
+      "Toplam Yavru Sayısı: Çaprazlama sonucu elde edilen tüm yavruların sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Hardy-Weinberg Dengesi Genotip Frekans Formülü",
+    "ifade": "p^2 + 2pq + q^2 = 1",
+    "ne_zaman_kullanilir": "Popülasyon genetiğinde, rastgele çiftleşen ve dış etkilere kapalı ideal bir popülasyonda alel ve genotip dağılımlarını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Önce homozigot çekinik bireylerin oranıyla (q^2) başlanır, karekök alınarak q bulunur, ardından p=1-q formülüyle diğer değerlere ulaşılır.",
+    "ornek": "Bir popülasyonda çekinik özellik gösterenlerin oranı %16 ise; q^2 = 0.16 ise q = 0.4 olur. Buradan p = 0.6 bulunur. Heterozigotların oranı 2 * 0.6 * 0.4 = 0.48 (%48) olur.",
+    "ipucu": "Her zaman önce q'dan (çekinik fenotipten) başlamak işlemi kolaylaştırır çünkü fenotipi belli olan tek grup onlardır.",
+    "id": "3b3a20ef8f10c8322a1e",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "p: Baskın alelin frekansı",
+      "q: Çekinik alelin frekansı",
+      "p^2: Homozigot baskın genotip oranı",
+      "2pq: Heterozigot genotip oranı",
+      "q^2: Homozigot çekinik genotip oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Dihibrid Tam Baskınlık Fenotip Oran Sabiti",
+    "ifade": "\\frac{9}{16} : \\frac{3}{16} : \\frac{3}{16} : \\frac{1}{16}",
+    "ne_zaman_kullanilir": "İki farklı karakter bakımından heterozigot olan bireylerin (AaBb x AaBb) çaprazlandığı ve her iki karakterin de tam baskın olduğu durumlarda fenotip oranlarını belirlemek için kullanılır.",
+    "nasil_bulunur": "Her bir karakter için 3:1 oranı uygulanır ve bu oranların çarpımı alınarak toplamda 16 kombinasyon üzerinden dağılım hesaplanır.",
+    "ornek": "Sarı-Yuvarlak bezelyeler ile Sarı-Yuvarlak bezelyelerin (her ikisi de heterozigot) çaprazlanması sonucu oluşacak yavruların fenotip dağılımı.",
+    "ipucu": "Toplam pay kısmının (9+3+3+1) her zaman paydaya (16) eşit olduğunu kontrol et.",
+    "id": "d460ee0e3b1cea60326f",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "9/16: Her iki karakterde de baskın fenotipler",
+      "3/16: Birinci karakter baskın, ikinci çekinik",
+      "3/16: Birinci karakter çekinik, ikinci baskın",
+      "1/16: Her iki karakterde de çekinik fenotipler"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Kromozomlar Arası Mesafe ve Rekombinasyon Oranı Dönüşüm Kuralı",
+    "ifade": "d = \\frac{r}{100} \\times 100 \\text{ cM} \\quad \\text{veya} \\quad r(\\%) = d(\\text{cM})",
+    "ne_zaman_kullanilir": "Bağlı genler arasındaki fiziksel mesafe ile rekombinasyon oranı arasındaki ilişkiyi kurmak ve gen haritası çizmek için kullanılır. Lise düzeyinde genellikle 1% rekombinasyon = 1 cM kabulü yapılır.",
+    "nasil_bulunur": "Çaprazlama sonuçlarından elde edilen rekombinant yavru sayısının toplam yavru sayısına oranlanıp 100 ile çarpılmasıyla rekombinasyon yüzdesi bulunur. Bu yüzde değeri doğrudan centimorgan (cM) cinsinden mesafe olarak kabul edilir.",
+    "ornek": "A ve B genleri arasında yapılan bir çaprazlamada 1000 yavrudan 40'ı rekombinant tipte ise, rekombinasyon oranı %4'tür. Bu durumda A ve B genleri arasındaki harita mesafesi 4 cM'dir.",
+    "ipucu": "Rekombinasyon oranı %50'yi geçemez; bu, genlerin bağımsız dağıldığını gösterir. %50'den küçük değerler bağlılığı, %50'ye yakın değerler ise genlerin birbirinden çok uzakta veya farklı kromozomlarda olduğunu gösterir.",
+    "id": "9368a8410ec9e6a1e25d",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "d: Genler arası harita mesafesi (centimorgan, cM)",
+      "r: Rekombinasyon frekansı (yüzde olarak)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Kısmi Baskınlıkta Genotip-Fenotip Eşleşme Kuralı",
+    "ifade": "F_{\\text{kırmızı}} : F_{\\text{pembe}} : F_{\\text{beyaz}} = 1 : 2 : 1",
+    "ne_zaman_kullanilir": "Kısmi baskınlık (heterozigotun ara fenotip gösterdiği) durumlarında, heterozigot bireylerin kendi aralarında çaprazlanması sonucu oluşan F2 neslinin fenotip dağılımını belirlemek için kullanılır.",
+    "nasil_bulunur": "Kısmi baskınlıkta heterozigot (Aa) bireyler, homozigot dominant (AA) ve homozigot resesif (aa) bireylerden farklı bir fenotip (örneğin pembe) gösterir. Aa x Aa çaprazlamasında genotip oranı 1 AA : 2 Aa : 1 aa'dır. Kısmi baskınlıkta her genotip farklı bir fenotip oluşturduğundan, fenotip oranı da genotip oranıyla birebir aynıdır (1:2:1).",
+    "ornek": "Kırmızı çiçekli (AA) ile beyaz çiçekli (aa) aslanağzı bitkilerinin F1 nesli pembe (Aa) olur. F1'lerin kendi aralarında çaprazlanması (Aa x Aa) sonucu F2'de 1 kırmızı : 2 pembe : 1 beyaz oranı elde edilir.",
+    "ipucu": "Tam baskınlıkta fenotip oranı 3:1 iken, kısmi baskınlıkta fenotip oranı 1:2:1'dir. 'Ara fenotip' varsa oran 1:2:1'dir.",
+    "id": "24307136a091880d27af",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "F_kırmızı: Kırmızı fenotipli birey sayısı",
+      "F_pembe: Pembe fenotipli birey sayısı",
+      "F_beyaz: Beyaz fenotipli birey sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Monohibrid Tam Baskınlık Genotip Sayısı Formülü",
+    "ifade": "G_{toplam} = 3^n",
+    "ne_zaman_kullanilir": "İki heterozigot bireyin çaprazlanması sonucunda oluşacak toplam farklı genotip sayısını hızlıca hesaplamak için kullanılır.",
+    "nasil_bulunur": "Çaprazlanan ebeveynlerin kaç tane farklı karakter bakımından heterozigot olduğu belirlenir ve bu sayı 3'ün kuvveti olarak hesaplanır.",
+    "ornek": "AaBb x AaBb çaprazlamasında n=2 olduğundan, 3^2 = 9 farklı genotip oluşur.",
+    "ipucu": "Sadece tam baskınlık durumundaki heterozigot çaprazlamalar için geçerlidir.",
+    "id": "c627778547ad96e574bc",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "G_{toplam}: Oluşabilecek toplam farklı genotip sayısı",
+      "n: İncelenen heterozigot karakter sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Kısmi Baskınlıkta Fenotip Oranı Kuralı",
+    "ifade": "F_{\\text{oran}} = 1 : 2 : 1",
+    "ne_zaman_kullanilir": "Kısmi baskınlık (kodominans veya eksik baskınlık) gösteren monohibrid çaprazlamalarda, özellikle heterozigot bireylerin kendi aralarında çaprazlanması durumunda fenotip dağılımını belirlemek için kullanılır.",
+    "nasil_bulunur": "Punnett karesi ile genotip oranı (1 AA : 2 Aa : 1 aa) bulunur. Kısmi baskınlıkta her genotip farklı bir fenotip oluşturduğundan, genotip oranı doğrudan fenotip oranına eşittir.",
+    "ornek": "Kırmızı çiçekli (AA) ve beyaz çiçekli (aa) aslanağzı bitkilerinin çaprazlanması sonucu F1 nesli pembe (Aa) olur. F1'lerin kendi aralarında çaprazlanması (Aa x Aa) durumunda F2 neslinde 1 kırmızı : 2 pembe : 1 beyaz fenotip oranı görülür.",
+    "ipucu": "Tam baskınlıkta fenotip oranı 3:1 iken, kısmi baskınlıkta heterozigotlar ara bir fenotip gösterdiği için oran 1:2:1'e dönüşür. Genotip ve fenotip oranlarının aynı olduğunu hatırlayın.",
+    "id": "704a6033ec9274062c4c",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "F_oran: Fenotip oranı",
+      "1: Homozigot baskın (AA)",
+      "2: Heterozigot (Aa)",
+      "1: Homozigot çekinik (aa)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İnsan Fizyolojisi",
+    "ad": "Alveoler Havalandırma Denklemi",
+    "ifade": "V_A = (V_T - V_D) \\times f",
+    "ne_zaman_kullanilir": "Gerçek gaz değişiminin gerçekleştiği alveollerdeki efektif havalandırma miktarını hesaplamak için kullanılır. Toplam havalandırma (dakikada solunan toplam hava) ile alveoler havalandırma arasındaki farkı anlamak ve soluk alıp verme verimliliğini analiz etmek için gereklidir.",
+    "nasil_bulunur": "Her bir solukta alınan toplam havadan (Tidal Hacim), gaz değişimine katılmayan anatomik ölü boşluk havası çıkarılır. Kalan efektif hacim, dakikadaki soluk sayısıyla çarpılarak alveoler havalandırma hızı bulunur.",
+    "ornek": "Bir bireyin tidal hacmi 0.5 L, anatomik ölü boşluğu 0.15 L ve soluk frekansı 12 soluk/dk ise, alveoler havalandırma hızı hesaplanır.",
+    "ipucu": "Ölü boşluk (V_D) her solukta tekrar tekrar solunan 'boş' havadır. Bu nedenle, sığ ve hızlı soluklar (düşük V_T, yüksek f) alveoler havalandırmayı azaltırken, derin ve yavaş soluklar (yüksek V_T, düşük f) alveoler havalandırmayı artırır.",
+    "id": "b638fa78cb36ee8728e1",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "V_A: Alveoler havalandırma hızı (L/dk)",
+      "V_T: Tidal hacim (soluk hacmi) (L)",
+      "V_D: Anatomik ölü boşluk hacmi (L)",
+      "f: Soluk frekansı (soluk/dk)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İnsan Fizyolojisi",
+    "ad": "Glomerüler Filtrasyon Hızı (GFR) Hesaplama Formülü",
+    "ifade": "GFR = \\frac{U_x \\cdot V}{P_x}",
+    "ne_zaman_kullanilir": "Böbreklerin kanı filtreleme kapasitesini (GFR) belirlemek, böbrek fonksiyonlarını değerlendirmek veya inülin gibi serbestçe filtrelenen bir maddenin klirensini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Belirli bir zaman diliminde idrarla atılan madde miktarı (U_x * V), o maddenin plazmadaki konsantrasyonuna (P_x) bölünür. Bu oran, o maddenin tamamen filtrelenmiş olduğu varsayımıyla, birim zamanda filtrelenen plazma hacmini verir.",
+    "ornek": "Bir hastada inülin idrar konsantrasyonu (U_in) 10 mg/mL, idrar akış hızı (V) 2 mL/dk ve plazma inülin konsantrasyonu (P_in) 0.5 mg/mL ise, GFR = (10 * 2) / 0.5 = 40 mL/dk olarak hesaplanır.",
+    "ipucu": "Formülün mantığı 'Kitle Dengesi'ne dayanır: Plazmadan kaybolan madde miktarı, idrarda görülen madde miktarına eşittir. Birimleri kontrol ederken U_x ve P_x birimlerinin birbirini götürdüğünü, geriye sadece hacim/zaman (V) biriminin kaldığını unutma.",
+    "id": "2085ec195d8881b9df19",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "GFR: Glomerüler Filtrasyon Hızı (mL/dk)",
+      "U_x: İdrardaki maddenin konsantrasyonu (mg/mL)",
+      "V: İdrar akış hızı (mL/dk)",
+      "P_x: Plazmadaki maddenin konsantrasyonu (mg/mL)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İnsan Fizyolojisi",
+    "ad": "Kardiyak Çıktı ve Atım Hacmi İlişkisi",
+    "ifade": "CO = HR \\times SV",
+    "ne_zaman_kullanilir": "Kalbin bir dakika içerisinde vücuda pompaladığı toplam kan miktarını hesaplamak veya kalp hızı ile atım hacmi arasındaki ters yönlü kompanzasyonu analiz etmek için kullanılır.",
+    "nasil_bulunur": "Dakika başına düşen kalp atış sayısı ile her bir atımda kalpten çıkan kan hacmi çarpılarak bulunur.",
+    "ornek": "Bir kişinin kalp atım hızı 70 bpm ve her atımda pompaladığı kan miktarı 70 ml ise, dakikalık kardiyak çıktısı 4900 ml'dir.",
+    "ipucu": "Egzersiz sırasında hem HR hem de SV arttığı için CO belirgin şekilde yükselir; ancak dinlenme anındaki küçük değişimlerde biri artarken diğeri azalabilir.",
+    "id": "9e55435799efa7659613",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "CO: Kardiyak Çıktı (Cardiac Output - Dakikada pompalanan kan miktarı)",
+      "HR: Kalp Atım Hızı (Heart Rate - Dakikadaki atım sayısı)",
+      "SV: Atım Hacmi (Stroke Volume - Her bir atımda ventrikülden çıkan kan hacmi)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İnsan Fizyolojisi",
+    "ad": "Alveoler Gaz Denklemi (PAO2 Hesabı)",
+    "ifade": "PAO_2 = (P_{atm} - P_{H_2O}) \\cdot F_iO_2 - \\frac{P_aCO_2}{R}",
+    "ne_zaman_kullanilir": "Akciğerlerdeki alveollerde bulunan oksijenin kısmi basıncını hesaplamak, özellikle hipoksemi (düşük kan oksijeni) nedenlerini ayırt etmek (A-a gradienti hesaplamak için) ve oksijen tedavisi planlamasında kullanılır.",
+    "nasil_bulunur": "Atmosfer basıncından su buharı basıncı çıkarılır, solunan oksijen oranıyla çarpılır. Ardından, karbondioksit kısmi basıncı solunum oranına bölünerek bu değerden çıkarılır. Bu işlem, alveole giren oksijenin bir kısmının karbondioksit tarafından yer değiştirmesi ve su buharı ile seyreltilmesi prensibine dayanır.",
+    "ornek": "Deniz seviyesinde (Patm=760 mmHg), oda havası soluyan (FiO2=0.21), PaCO2'si 40 mmHg olan ve R=0.8 kabul edilen bir birey için alveoler oksijen basıncı hesaplanır.",
+    "ipucu": "Denklemin ilk kısmı 'giren oksijen', ikinci kısmı ise 'karbondioksit etkisi' olarak düşünülebilir. Standart oda havasında (FiO2=0.21) ve normal PaCO2 (40 mmHg) değerleriyle PAO2 yaklaşık 100 mmHg civarında çıkar.",
+    "id": "c9c59556c51fb60b754d",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "PAO_2: Alveoler oksijen kısmi basıncı (mmHg)",
+      "P_{atm}: Atmosfer basıncı (mmHg)",
+      "P_{H_2O}: Su buharı basıncı (vücut sıcaklığında 47 mmHg)",
+      "F_iO_2: Solunan havadaki oksijen fraksiyonu (oda havasında 0.21)",
+      "P_aCO_2: Arteriyel karbondioksit kısmi basıncı (mmHg)",
+      "R: Solunum oranı (genellikle 0.8 kabul edilir)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Günlük Hayatta Biyoloji",
+    "ad": "Bazal Metabolizma Hızı (BMH) Basit Tahmin Formülü",
+    "ifade": "BMR = (10 \\times kg) + (6.25 \\times cm) - (5 \\times yas) + s",
+    "ne_zaman_kullanilir": "Bir kişinin hiçbir fiziksel aktivite yapmadan, sadece hayati fonksiyonlarını sürdürmek için günlük yakması gereken minimum kalori miktarını tahmin etmek için kullanılır.",
+    "nasil_bulunur": "Kişinin güncel kilosu 10 ile, boyu 6.25 ile çarpılır; toplamdan yaşın 5 katı çıkarılır ve cinsiyete göre belirlenen sabit eklenir veya çıkarılır.",
+    "ornek": "25 yaşında, 70 kg, 170 cm boyunda bir erkek için: (10*70) + (6.25*170) - (5*25) + 5 = 700 + 1062.5 - 125 + 5 = 1642.5 kcal",
+    "ipucu": "Bu değer 'dinlenme' halidir; günlük toplam enerji ihtiyacı için bu sonucun hareketlilik katsayısı ile çarpılması gerekir.",
+    "id": "7a297ad6d0cd356e9785",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "kg: Vücut ağırlığı",
+      "cm: Boy uzunluğu",
+      "yas: Kişinin yaşı",
+      "s: Cinsiyet sabiti (+5 erkek, -162 kadın)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Günlük Hayatta Biyoloji",
+    "ad": "Glisemik Yük (GY) Hesaplama Formülü",
+    "ifade": "GY = \\frac{GI \\times C}{100}",
+    "ne_zaman_kullanilir": "Bir besinin sadece kan şekerini yükseltme hızını değil, tüketilen porsiyon miktarının toplam etkisini belirlemek için kullanılır.",
+    "nasil_bulunur": "Besinin standart glisemik indeksi ile tüketilen net karbonhidrat miktarı çarpılır ve sonuç 100'e bölünür.",
+    "ornek": "Glisemik indeksi 60 olan bir meyvenin 20 gram karbonhidrat içerdiği durumda; GY = (60 * 20) / 100 = 12.",
+    "ipucu": "Sadece GI değerine bakmak yanıltıcı olabilir; GY size o öğünün gerçek biyolojik etkisini verir.",
+    "id": "3ddef64a3838d0baaa56",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "GY: Glisemik Yük",
+      "GI: Gıdanın Glisemik İndeksi",
+      "C: Porsiyondaki Karbonhidrat Miktarı (gram)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Canlıların Ortak Özellikleri",
+    "ad": "Metabolizma Dengesi Kuralı",
+    "ifade": "M_{net} = A - K",
+    "ne_zaman_kullanilir": "Bir canlının büyüme, gelişme veya zayıflama durumunun anabolizma ve katabolizma arasındaki ilişkiye göre analiz edilmesi gerektiğinde kullanılır.",
+    "nasil_bulunur": "Birim zamandaki yapım faaliyetlerinin toplamından yıkım faaliyetlerinin toplamı çıkarılarak bulunur.",
+    "ornek": "Bir hücrede protein sentezi (yapım) 10 birim, glikojen yıkımı (yıkım) 4 birim ise net değişim +6'dır.",
+    "ipucu": "Sonuç pozitifse canlı büyüyor/depoluyor (Anabolizma > Katabolizma), negatifse canlı tüketiyor/küçülüyor (Katabolizma > Anabolizma).",
+    "id": "e1afe3c26a370cb9701a",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "M_{net}: Net metabolik değişim (Kütle artışı/azalışı)",
+      "A: Anabolizma hızı (Yapım tepkimeleri toplamı)",
+      "K: Katabolizma hızı (Yıkım tepkimeleri toplamı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Canlıların Ortak Özellikleri",
+    "ad": "Hücresel Organizasyon ve Zar Sınırı Kuralı",
+    "ifade": "\\text{Canlılık} \\iff \\exists \\text{Hücre} \\land \\text{Seçici Geçirgen Zar}",
+    "ne_zaman_kullanilir": "Bir yapının canlı olup olmadığını veya hücre teorisinin temel ilkelerini sorgularken, özellikle virüsler gibi hücresel yapıdan yoksun olan yapıların canlılık tartışmalarında kullanılır.",
+    "nasil_bulunur": "Canlıların ortak özellikleri listelendiğinde, 'Hücresel Yapı' maddesi incelenir. Tüm canlıların (virüsler hariç) en az bir hücreden oluştuğu ve hücrenin seçici geçirgen bir zarla çevrili olduğu bilgisi birleştirilir.",
+    "ornek": "Amip tek hücrelidir ve seçici geçirgen zarı vardır, dolayısıyla canlıdır. Virüs ise hücresel yapı taşımaz, bu nedenle bu kurala göre canlılık kriterlerini tam karşılamaz.",
+    "ipucu": "Virüsler hücresel yapıya sahip olmadığı için bu kurala göre 'canlı' sayılmazlar; bu durum sınavlarda sıkça sorulan bir tuzaktır.",
+    "id": "840dd53874c308eb5c26",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "Canlılık: Bir yapının canlı olarak sınıflandırılması durumu",
+      "Hücre: Temel yapı ve görev birimi",
+      "Seçici Geçirgen Zar: Madde alışverişini kontrol eden yapı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Canlıların Ortak Özellikleri",
+    "ad": "Yönlü Enerji Akışı ve Entropi Artışı Kuralı",
+    "ifade": "\\Delta S_{\\text{evren}} = \\Delta S_{\\text{canlı}} + \\Delta S_{\\text{çevre}} > 0",
+    "ne_zaman_kullanilir": "Canlıların neden sürekli enerjiye ihtiyaç duyduğunu, metabolizmanın termodinamik temellerini ve canlıların neden 'kapalı sistem' olamayacağını açıklarken kullanılır. Özellikle 'Canlılar neden ölür?' veya 'Düzen nasıl korunur?' sorularının fiziksel cevabı için uygundur.",
+    "nasil_bulunur": "Termodinamiğin ikinci yasası ile biyolojik düzen arasındaki ilişkiyi kurarak bulunur. Canlılar iç düzenlerini (düşük entropi) korumak için çevreden enerji alır ve çevreye daha fazla düzensizlik (ısı/atık) bırakır. Bu dengesizlik, evrenin toplam entropisinin artmasını sağlar.",
+    "ornek": "Bir insanın metabolizması sırasında glikozun parçalanması: C6H12O6 + 6O2 -> 6CO2 + 6H2O + Enerji (Isı). İnsan vücudu düzenli yapısını korurken (ΔS_canlı ≈ 0 veya < 0), açığa çıkan ısı ve CO2 ile çevrenin entropisi artar (ΔS_çevre > 0). Sonuç olarak ΔS_evren > 0 olur.",
+    "ipucu": "Canlı bir oda düşünün: Odayı temiz tutmak (düşük entropi) için enerji harcarsınız (yemek yersiniz, çalışırsınız) ve bu sırada dışarıya ısı ve çöp (yüksek entropi) atarsınız. Oda düzenli kalır ama dış dünya daha da dağınık hale gelir. Toplamda düzensizlik artar.",
+    "id": "fc0c561cd363663171b0",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "\\Delta S_{\\text{evren}}: Evrenin toplam entropi değişimi",
+      "\\Delta S_{\\text{canlı}}: Canlı organizmanın entropi değişimi (genellikle negatif veya sıfıra yakın, düzen artışı)",
+      "\\Delta S_{\\text{çevre}}: Çevrenin entropi değişimi (pozitif, ısı ve atık madde salınımı nedeniyle)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Canlıların Ortak Özellikleri",
+    "ad": "Genetik Bilgi Akışı ve Protein Sentezi Kuralı",
+    "ifade": "DNA \\xrightarrow{transkripsiyon} mRNA \\xrightarrow{translasyon} Protein",
+    "ne_zaman_kullanilir": "Hücrenin büyümesi, onarımı veya yeni protein ihtiyacı duyduğunda; gen ifadesi süreçlerini açıklarken.",
+    "nasil_bulunur": "Merkezi Dogma (Central Dogma) olarak bilinir. Francis Crick tarafından önerilmiştir. Bilgi akışı tek yönlüdür: DNA -> RNA -> Protein.",
+    "ornek": "Bir hücrede insülin hormonu üretileceğinde, insülin geninin DNA dizisi önce mRNA'ya kopyalanır (transkripsiyon), ardından ribozomlarda amino asitler birleştirilerek insülin proteini sentezlenir (translasyon).",
+    "ipucu": "Bilgi 'D' den 'R' ye, oradan 'P' ye akar. Geri dönüş (Protein'den DNA'ya) yoktur.",
+    "id": "f72ea37d07431225f519",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "DNA: Genetik bilginin kalıcı depolandığı molekül",
+      "mRNA: Bilgiyi ribozoma taşıyan haberci RNA",
+      "Protein: Hücre yapısı ve işlevi için gerekli son ürün",
+      "Transkripsiyon: DNA'dan mRNA'ya bilgi aktarımı",
+      "Translasyon: mRNA'dan protein sentezi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Canlıların Ortak Özellikleri",
+    "ad": "Homeostazi ve Geri Bildirim Döngüsü Kuralı",
+    "ifade": "\\Delta S_{\\text{canlı}} < 0 \\quad \\text{ve} \\quad \\Delta S_{\\text{evren}} > 0",
+    "ne_zaman_kullanilir": "Canlıların neden dışarıdan enerji ve madde almak zorunda olduğunu, iç düzenlerini (homeostazi) nasıl koruduklarını ve termodinamiğin ikinci yasasıyla çelişmediklerini açıklamak için kullanılır.",
+    "nasil_bulunur": "Canlı bir sistemin kendi entropisini düşürmesi (düzenlenmesi) için çevresine daha fazla entropi (ısı ve atık madde) yayması gerektiği prensibinden yola çıkılarak türetilir. Canlı = Açık Sistem.",
+    "ornek": "Bir insanın soğuk havada titreyerek vücut sıcaklığını sabit tutması (iç düzeni koruması), ancak bu süreçte çevreye ısı vererek evrenin toplam entropisini artırması.",
+    "ipucu": "Canlılar 'düzen adaları'dır; bu düzeni korumak için dışarıya 'düzensizlik (ısı/atık)' pompalarlar. İç düzen artarken, dışarıdaki düzensizlik daha çok artar.",
+    "id": "7bb01e1ddad56aab0a70",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "\\Delta S_{\\text{canlı}}: Canlı organizmanın iç düzensizlik değişimi (negatif olmalı, yani düzen artmalı)",
+      "\\Delta S_{\\text{evren}}: Evrenin toplam entropi değişimi (pozitif olmalı, termodinamiğin 2. yasası gereği)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Canlılar Dünyası",
+    "ad": "Sınıflandırma Hiyerarşisi Sıralaması",
+    "ifade": "\\text{Tür} \\rightarrow \\text{Cins} \\rightarrow \\text{Aile} \\rightarrow \\text{Takım} \\rightarrow \\text{Sınıf} \\rightarrow \\text{Şube} \\rightarrow \\text{Âlem}",
+    "ne_zaman_kullanilir": "Canlıların sınıflandırılmasında kullanılan kategorik basamakların daralan ve genişleyen sırasını hatırlamak için kullanılır.",
+    "nasil_bulunur": "Küçükten büyüğe (özelden genele) doğru sıralama yapılır.",
+    "ornek": "İnsan türünün hiyerarşisi: Homo sapiens (Tür) -> Homo (Cins) -> Hominidae (Aile)... şeklinde yukarıya doğru çıkar.",
+    "ipucu": "Tükendi Cansız Takımı Sınıfta Şubeye Ait oldu. (Baş harflerine dikkat: T-C-A-T-S-Ş-A)",
+    "id": "0b5e1a341f96dcd180fa",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Tür",
+      "Cins",
+      "Aile",
+      "Takım",
+      "Sınıf",
+      "Şube",
+      "Âlem"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Canlılar Dünyası",
+    "ad": "Taksonomik Basamak Sayısı Kuralı",
+    "ifade": "n_{\\text{takson}} = 7",
+    "ne_zaman_kullanilir": "Canlıların sınıflandırılmasında temel hiyerarşik basamakların sayısını hatırlamak veya biyoloji sınavlarında (YKS/BIO) taksonomi sorularında temel yapıyı doğrulamak için kullanılır.",
+    "nasil_bulunur": "Linnaeus sınıflandırma sisteminde kabul edilen temel yedi basamak sayılır: Âlem, Şube (Filum), Sınıf, Takım, Familya, Cins, Tür.",
+    "ornek": "İnsan (Homo sapiens) için sınıflandırma: Âlem (Animalia), Şube (Chordata), Sınıf (Mammalia), Takım (Primates), Familya (Hominidae), Cins (Homo), Tür (sapiens). Toplam 7 temel basamak.",
+    "ipucu": "7 temel basamak vardır. 'AŞSTFCT' akrostişi ile hatırlanabilir (Âlem, Şube, Sınıf, Takım, Familya, Cins, Tür).",
+    "id": "37f43d90509fec894740",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "n_{\\text{takson}}: Temel taksonomik basamak sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Canlılar Dünyası",
+    "ad": "Taksonomik Basamak Sayısı Kuralı",
+    "ifade": "n_{\\text{basamak}} = 7",
+    "ne_zaman_kullanilir": "Canlıların sınıflandırılmasında kullanılan temel taksonomik basamakların sayısını hatırlamak veya kontrol etmek için kullanılır.",
+    "nasil_bulunur": "Taksonomi biliminin temel yapısı incelenerek, standart olarak kabul edilen 7 ana basamak (Alem, Şube, Sınıf, Takım, Familya, Cins, Tür) sayılarak bulunur.",
+    "ornek": "İnsan (Homo sapiens) için sınıflandırma: Alem (Animalia), Şube (Chordata), Sınıf (Mammalia), Takım (Primates), Familya (Hominidae), Cins (Homo), Tür (sapiens). Toplam 7 basamak.",
+    "ipucu": "7 ana basamak vardır: Alem, Şube, Sınıf, Takım, Familya, Cins, Tür.",
+    "id": "5b3ad83ad2651b56c62b",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "n_{\\text{basamak}}: Taksonomik sınıflandırma basamaklarının toplam sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Net Birincil Üretim Dengesi",
+    "ifade": "NPP = GPP - R",
+    "ne_zaman_kullanilir": "Bir ekosistemdeki üreticilerin toplam sentezlediği enerjiden, kendi yaşam faaliyetleri için harcadıkları miktar çıkarılıp tüketici seviyelerine aktarılan net enerji miktarı hesaplanırken kullanılır.",
+    "nasil_bulunur": "Brüt üretim değerinden solunum yoluyla yitirilen karbon/enerji miktarı çıkarılarak bulunur.",
+    "ornek": "Bir orman ekosisteminde brüt üretim 1000 kcal/m²/yıl ve solunum kaybı 600 kcal/m²/yıl ise NPP 400 kcal/m²/yıl olur.",
+    "ipucu": "NPP'yi 'bitkinin büyümesi ve meyve vermesi için kalan net kar' olarak düşünebilirsin.",
+    "id": "ed08e5f5fc5ce562cd8c",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "NPP: Net Birincil Üretim (Net Primary Production)",
+      "GPP: Brüt Birincil Üretim (Gross Primary Production)",
+      "R: Solunumla kaybedilen enerji (Respiration)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Enerji Aktarım Verimliliği Kuralı",
+    "ifade": "E_{n+1} = E_n \\times \\eta",
+    "ne_zaman_kullanilir": "Besin zincirinde bir trofik seviyeden diğerine enerji geçişini hesaplamak veya ekosistemin taşıma kapasitesini tahmin etmek için kullanılır.",
+    "nasil_bulunur": "Bir trofik seviyeden bir üst seviyeye aktarılan enerjinin, alt seviyedeki toplam enerjiye oranı olarak tanımlanır. Genellikle Raymond Lindeman'ın %10 kuralı referans alınır.",
+    "ornek": "Üreticilerde 1000 birim enerji varsa, birincil tüketicilerde yaklaşık 100 birim, ikincil tüketicilerde 10 birim enerji bulunur.",
+    "ipucu": "Her trofik seviye geçişinde enerjinin yaklaşık %90'ı ısı, hareket ve metabolik süreçlerle kaybolur; sadece %10'u bir sonraki seviyeye aktarılır.",
+    "id": "ac402acab9e02f4a611d",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "E_{n+1}: Bir sonraki trofik seviyedeki enerji miktarı",
+      "E_n: Mevcut trofik seviyedeki enerji miktarı",
+      "\\eta: Trofik seviyeler arası enerji aktarım verimliliği (genellikle %10)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Biyokütle Piramidi Oran Sabiti",
+    "ifade": "\\text{Oran} = \\frac{\\text{Tüketici Biyokütlesi}}{\\text{Üretici Biyokütlesi}}",
+    "ne_zaman_kullanilir": "Bir ekosistemin kararlılığını ve enerji piramidinin ters olup olmadığını analiz ederken kullanılır.",
+    "nasil_bulunur": "Söz konusu ekosistemdeki tüketici katmanının toplam kuru ağırlığının, üretici katmanın toplam kuru ağırlığına bölünmesiyle bulunur.",
+    "ornek": "Bir çayırda üreticilerin biyokütlesi 1000 kg, birincil tüketicilerin biyokütlesi 100 kg ise oran 0.1'dir.",
+    "ipucu": "Karasal ekosistemlerde bu oran genellikle < 1 iken, bazı denizel ekosistemlerde (fitoplankton-zooplankton) anlık ölçümlerde > 1 çıkabilir.",
+    "id": "864355bcca6db38b94ea",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "Tüketici Biyokütlesi: Belirli bir trofik düzeydeki toplam canlı ağırlığı",
+      "Üretici Biyokütlesi: Sistemin temelini oluşturan ototrofların toplam ağırlığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Trofik Seviye Enerji Kayıp Katsayısı",
+    "ifade": "E_{n+1} = E_n \\times 0.1",
+    "ne_zaman_kullanilir": "Bir ekosistemdeki enerji piramidinde, alt basamaktan üst basamağa geçişte kaybedilen ve aktarılan enerji miktarını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Mevcut trofik düzeydeki toplam enerji değeri %10 kuralına göre 0.1 ile çarpılarak bulunur.",
+    "ornek": "Üreticilerde 5000 kcal enerji varsa, birincil tüketicilere aktarılan enerji 500 kcal olur.",
+    "ipucu": "Sadece %10'unun aktarıldığını, geri kalan %90'ının ısı, solunum ve atık olarak kaybedildiğini hatırla.",
+    "id": "7e62df3af8821630c95a",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "E_{n+1}: Bir üst trofik seviyeye aktarılan enerji miktarı",
+      "E_n: Mevcut trofik seviyedeki toplam enerji miktarı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Brüt Birincil Üretim Bileşkesi",
+    "ifade": "NPP = GPP - R",
+    "ne_zaman_kullanilir": "Bir ekosistemdeki üreticilerin toplam sentezlediği organik madde miktarından, kendi yaşam faaliyetleri için harcadıkları miktarı çıkarıp biyokütleye eklenen net miktarı hesaplamak için kullanılır.",
+    "nasil_bulunur": "Toplam fotosentez hızıyla üretilen karbon miktarı belirlenir ve organizmanın hücresel solunum yoluyla atmosfere geri verdiği $\\text{CO}_2$ miktarı bu değerden çıkarılır.",
+    "ornek": "Bir orman ekosisteminde yıllık brüt üretim 100.000 kcal/m² ve bitkilerin solunum kaybı 60.000 kcal/m² ise, net birincil üretim 40.000 kcal/m² olur.",
+    "ipucu": "Net üretim, tüketici seviyelerine aktarılmaya hazır olan 'gerçek' artıştır; brüt ise fabrikadaki toplam üretimdir ancak işçiler (bitki) bunun bir kısmını yer.",
+    "id": "4ec672252879b609053b",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "NPP: Net Birincil Üretim (Net Primary Production)",
+      "GPP: Brüt Birincil Üretim (Gross Primary Production)",
+      "R: Solunumla kaybedilen enerji/karbon (Respiration)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Net Birincil Üretim Fark Denklemi",
+    "ifade": "NPP = GPP - R",
+    "ne_zaman_kullanilir": "Bir ekosistemdeki üreticilerin toplam ürettiği enerjiden, kendi yaşam faaliyetleri için kullandıkları miktar çıkarılıp tüketici seviyelerine aktarılan net enerji hesaplanırken kullanılır.",
+    "nasil_bulunur": "Fotosentez yoluyla sentezlenen toplam organik madde miktarından (brüt), hücre solunumu ile yakılan karbon miktarı çıkarılarak bulunur.",
+    "ornek": "Bir orman ekosisteminde yıllık brüt üretim 10000 kcal/m²/yıl ve solunum kaybı 4000 kcal/m²/yıl ise, net birincil üretim 6000 kcal/m²/yıl olur.",
+    "ipucu": "Net üretim, bitkinin 'karı' gibidir; brüt ise 'toplam geliri'. Harcamalar (solunum) çıktıktan sonra kalan miktar büyümeye ve meyve vermeye gider.",
+    "id": "66db60302fa0a3aeb3d9",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "NPP: Net Birincil Üretim (Bitki tarafından depolanan enerji)",
+      "GPP: Brüt Birincil Üretim (Toplam fotosentezlenen enerji)",
+      "R: Solunumla harcanan enerji"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Ekosistem Solunum ve Üretim Dengesi İndeksi",
+    "ifade": "R_{ekosistem} = R_{ototrof} + R_{heterotrof}",
+    "ne_zaman_kullanilir": "Bir ekosistemin toplam karbon salınımını hesaplamak veya sistemin net üretim kapasitesini belirlemek için kullanılır.",
+    "nasil_bulunur": "Sistemdeki tüm canlı gruplarının birim zamanda gerçekleştirdiği toplam hücresel solunum miktarları toplanarak bulunur.",
+    "ornek": "Bir göl ekosisteminde bitkiler 500 kcal enerji harcayarak solunum yaparken, balıklar ve bakteriler 800 kcal enerji harcıyorsa, toplam ekosistem solunumu 1300 kcal olur.",
+    "ipucu": "Eğer R_{ekosistem}, Brüt Birincil Üretimden (BÜ) büyükse, o ekosistem karbon kaynağıdır ve biyokütlesi azalmaktadır.",
+    "id": "c0a47dc688cf0114d18d",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "R_{ekosistem}: Toplam ekosistem solunumu",
+      "R_{ototrof}: Üreticilerin toplam solunumu",
+      "R_{heterotrof}: Tüketicilerin ve ayrıştırıcıların toplam solunumu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Lindeman Trofik Verimlilik Formülü",
+    "ifade": "TE = \\frac{P_{n}}{P_{n-1}} \\times 100",
+    "ne_zaman_kullanilir": "Bir besin zincirinde bir trofik seviyeden bir üst seviyeye aktarılan enerjinin veya biyokütlenin yüzdesini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Üst trofik seviyenin net üretimini, alt trofik seviyenin net üretimine bölüp 100 ile çarparak elde edilir.",
+    "ornek": "Üreticilerde 1000 kcal enerji varsa ve otçullar 100 kcal enerji depoluyorsa, verimlilik %10'dur.",
+    "ipucu": "Genellikle %10 kuralı olarak bilinir; ancak gerçek ekosistemlerde bu oran %5 ile %20 arasında değişebilir.",
+    "id": "360ba8c531df5b4a1402",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "TE: Trofik Verimlilik (%)",
+      "P_n: n. Trofik Seviyedeki Net Birincil Üretim veya Biyokütle",
+      "P_{n-1}: (n-1). Trofik Seviyedeki Net Birincil Üretim veya Biyokütle"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Ekosistem Karbon Tutum Kapasitesi",
+    "ifade": "C_{tut} = NPP \\times t \\times C_{oran}",
+    "ne_zaman_kullanilir": "Bir ekosistemin belirli bir süre boyunca atmosferden ne kadar karbonu biyokütleye dönüştürüp hapsettiğini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Net birincil üretim değeri, toplam zamanla çarpılır ve ardından elde edilen organik maddenin karbon yüzdesi ile işleme alınır.",
+    "ornek": "NPP'si 10 g/m²/yıl olan bir alanda, 5 yıl sonunda %45 karbon oranıyla tutulan karbon miktarını hesaplayınız.",
+    "ipucu": "Sadece 'net' üretimin kullanılması gerektiğini unutmayın; çünkü brüt üretimin bir kısmı solunumla geri döner.",
+    "id": "56fbd5f7ab7254c10eef",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "C_{tut}: Toplam tutulan karbon miktarı",
+      "NPP: Net Birincil Üretim (birim alan/zaman)",
+      "t: Zaman dilimi",
+      "C_{oran}: Organik madde içindeki karbon oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Ekolojik Verimlilik ve Enerji Akışı Kuralı",
+    "ifade": "E_{n+1} \\approx 0.1 \\times E_n",
+    "ne_zaman_kullanilir": "Besin zincirinde bir trofik seviyeden diğerine enerji geçişini tahmin etmek, ekosistemin taşıma kapasitesini belirlemek veya üst trofik seviyelerdeki biyokütle sınırlarını anlamak için kullanılır.",
+    "nasil_bulunur": "Bir önceki trofik seviyedeki toplam enerji veya biyokütle değerini %10 ile çarparak bir sonraki seviyeye aktarılan yaklaşık enerji miktarı bulunur. Bu kural, enerji kaybının (solunum, ısı, atık) %90 olduğunu varsayar.",
+    "ornek": "Üreticilerde (bitkiler) 10.000 kcal enerji varsa, birincil tüketiciler (otçullar) yaklaşık 1.000 kcal, ikincil tüketiciler (etçiller) yaklaşık 100 kcal enerji elde eder.",
+    "ipucu": "Her trofik seviye geçişinde enerjinin yaklaşık %90'ı kaybolur, sadece %10'u bir sonraki seviyeye ulaşır. Bu nedenle besin zincirleri genellikle 4-5 seviyeyi geçmez.",
+    "id": "89b045b58f41bc4e3e55",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "E_n: n. trofik seviyedeki enerji miktarı",
+      "E_{n+1}: (n+1). trofik seviyedeki enerji miktarı",
+      "0.1: Ortalama %10 enerji aktarım verimliliği katsayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Ekolojisi",
+    "ad": "Ekolojik Ayak İzi Hesaplama Formülü",
+    "ifade": "EF = \\frac{P \\times YF}{Y}",
+    "ne_zaman_kullanilir": "Bir bireyin, toplumun veya ürünün doğal kaynak tüketimi ve atık üretimi nedeniyle ihtiyaç duyduğu biyolojik olarak verimli alan miktarını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Tüketilen kaynak miktarı (P), ilgili kaynağın verimlilik faktörü (YF) ile çarpılır ve dünya ortalaması verim (Y) değerine bölünür.",
+    "ornek": "Bir kişi yılda 1 ton buğday tüketiyorsa, buğday için YF=1.5 ve dünya ortalaması verim Y=2 ton/hektar ise, EF = (1 * 1.5) / 2 = 0.75 hektar olur.",
+    "ipucu": "Verimlilik Faktörü (YF), yerel verimin dünya ortalamasına göre ne kadar yüksek veya düşük olduğunu gösterir. YF > 1 ise yerel verim dünya ortalamasından yüksektir.",
+    "id": "e9abe4304d7a405ed816",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "EF: Ekolojik Ayak İzi (hektar cinsinden)",
+      "P: Tüketilen kaynak miktarı veya atık miktarı (ton, kg vb.)",
+      "YF: Verimlilik Faktörü (Yield Factor, kaynak türüne göre değişir)",
+      "Y: Dünya Ortalama Verimi (hektar başına üretim)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hücre",
+    "ad": "Yüzey Alanı-Hacim Oranı Kuralı",
+    "ifade": "\\text{Oran} = \\frac{6}{s}",
+    "ne_zaman_kullanilir": "Hücre boyutu büyüdükçe madde alışveriş verimliliğinin nasıl değiştiğini açıklamak için kullanılır.",
+    "nasil_bulunur": "Küp şeklindeki bir hücre için yüzey alanı 6s^2, hacim s^3'tür. Oran (6s^2)/(s^3) = 6/s olarak sadeleştirilir.",
+    "ornek": "Kenar uzunluğu 1 birim olan hücrede oran 6, 2 birim olan hücrede oran 3'tür. 2 birimlik hücre, 1 birimlik hücreye göre madde alışverişinde daha az verimlidir.",
+    "ipucu": "Hücre büyüdükçe (s arttıkça) oran küçülür; bu da hücrenin iç hacmine göre dış yüzeyinin yetersiz kaldığını gösterir.",
+    "id": "526581acd4833170c45f",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "s: Küp şeklindeki hücrenin kenar uzunluğu",
+      "Oran: Yüzey alanının hacme oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hücre",
+    "ad": "Hücre Çekirdeği Sitoplazma Oranı (N/C Oranı) Kuralı",
+    "ifade": "\\text{N/C Oranı} = \\frac{V_{\\text{çekirdek}}}{V_{\\text{sitoplazma}}}",
+    "ne_zaman_kullanilir": "Hücrenin metabolik aktivitesini, protein sentez hızını ve hücre döngüsündeki evresini (özellikle bölünme öncesi hazırlık) tahmin etmek için kullanılır. Yüksek N/C oranı genellikle yüksek metabolik aktivite veya bölünme hazırlığına işaret eder.",
+    "nasil_bulunur": "Hücrenin toplam hacmi ve çekirdek hacmi biliniyorsa, sitoplazma hacmi (Toplam - Çekirdek) bulunur. Ardından çekirdek hacmi, sitoplazma hacmine bölünerek oran elde edilir. Mikroskobik görüntülerde alan oranları hacim oranına yakın kabul edilerek yaklaşık hesap yapılabilir.",
+    "ornek": "Toplam hacmi 100 µm³ olan bir hücrede çekirdek hacmi 20 µm³ ise, sitoplazma hacmi 80 µm³'tür. N/C Oranı = 20 / 80 = 0.25'tir. Bu, çekirdeğin sitoplazmanın dörtte biri büyüklüğünde olduğunu gösterir.",
+    "ipucu": "Bölünen hücrelerde çekirdek büyürken sitoplazma hacmi sabit kalabilir veya artar; ancak çekirdek büyümesi daha hızlıysa N/C oranı artar. Farklılaşmış, metabolik olarak düşük aktif hücrelerde (örneğin yağ hücreleri) N/C oranı çok düşüktür.",
+    "id": "ef1884bae5632986aa47",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "V_çekirdek: Hücre çekirdeğinin hacmi",
+      "V_sitoplazma: Hücre sitoplazmasının hacmi (Toplam hücre hacmi - Çekirdek hacmi)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hücre",
+    "ad": "Mitotik İndeks Hesaplama Formülü",
+    "ifade": "MI = \\frac{N_{mitotik}}{N_{toplam}} \\times 100",
+    "ne_zaman_kullanilir": "Bir dokunun büyüme hızını, tümör malignitesini (kötü huyluluğunu) veya doku yenilenme oranını belirlemek için histolojik incelemelerde kullanılır.",
+    "nasil_bulunur": "Mikroskop altında rastgele seçilen alanlarda toplam hücre sayısı ve bu hücreler içinde mitoz evresinde (profaz, metafaz, anafaz, telofaz) olan hücre sayısı sayılır. Formülde yerine konularak yüzde olarak hesaplanır.",
+    "ornek": "Bir tümör kesitinde 1000 hücre sayılmış ve bunlardan 50'sinin mitoz evresinde olduğu görülmüştür. Mitotik indeks %5'tir.",
+    "ipucu": "Mitotik indeks ne kadar yüksekse, hücre bölünmesi o kadar hızlıdır. Kanserli dokularda bu değer genellikle normal dokulara göre çok daha yüksektir.",
+    "id": "c34bce1bc2cf7ef07120",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "MI: Mitotik İndeks (yüzde olarak)",
+      "N_mitotik: Mikroskop altında sayılan mitoz evresindeki hücre sayısı",
+      "N_toplam: Sayılan toplam hücre sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hücre",
+    "ad": "Mikroskop Altında Gerçek Boyut Hesaplama Formülü",
+    "ifade": "D_{gercek} = \\frac{D_{gorunen}}{M}",
+    "ne_zaman_kullanilir": "Mikroskop altında gözlemlenen bir hücrenin veya hücresel yapının (çekirdek, mitokondri vb.) gerçek boyutunu belirlemek gerektiğinde kullanılır.",
+    "nasil_bulunur": "Önce mikroskop görüntüsündeki veya çizimdeki nesnenin boyutu bir cetvel ile ölçülür (D_{gorunen}). Ardından kullanılan okyer ve objektif lenslerin büyütme değerleri çarpılarak toplam büyütme (M) bulunur. Son olarak, ölçülen boyut toplam büyütme değerine bölünerek gerçek boyut hesaplanır. Birim dönüşümüne (mm'den \\mu m'ye) dikkat edilmelidir.",
+    "ornek": "Bir hücre, 10x okyer ve 40x objektif ile inceleniyor. Görüntüdeki hücre çapı 20 mm olarak ölçülüyor. Gerçek çap nedir?",
+    "ipucu": "Birim tutarlılığına dikkat edin. Genellikle ölçüm mm cinsinden yapılır, ancak hücre boyutları \\mu m cinsinden ifade edilir. 1 mm = 1000 \\mu m olduğunu unutmayın. Hesaplamadan önce D_{gorunen} değerini \\mu m'ye çevirmek veya sonucu \\mu m'ye çevirmek gerekir.",
+    "id": "762ad9e9bd9f56075eb8",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "D_{gercek}: Hücrenin veya organelin gerçek fiziksel boyutu (genellikle mikrometre, \\mu m)",
+      "D_{gorunen}: Görselde veya mikroskop görüntüsünde ölçülen boyut (genellikle milimetre, mm)",
+      "M: Toplam büyütme faktörü (Okyer büyütmesi \\times Objektif büyütmesi)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hücre",
+    "ad": "Hücre Döngüsü Süresi Dağılımı Kuralı",
+    "ifade": "t_{evre} = \\frac{n_{evre}}{N_{toplam}} \\times T_{döngü}",
+    "ne_zaman_kullanilir": "Bir hücre popülasyonunda belirli bir evrenin (örneğin mitozun) ne kadar sürdüğünü, mikroskop altında yapılan sayımlar ve bilinen toplam döngü süresi kullanılarak tahmin etmek istendiğinde kullanılır.",
+    "nasil_bulunur": "Hücre döngüsündeki bir evrenin süresi, o evredeki hücrelerin toplam hücrelere oranı ile orantılıdır. Bu oran, zamanın da aynı oranda dağıldığı varsayımıyla toplam döngü süresiyle çarpılır.",
+    "ornek": "Toplam döngü süresi 24 saat olan bir hücre kültüründe 1000 hücre sayılıyor. Bunlardan 50'si mitoz evresinde ise, mitozun süresi: (50/1000) * 24 saat = 1.2 saat olarak hesaplanır.",
+    "ipucu": "Sayım yaparken 'rastgele alan' prensibine dikkat edin; sadece yoğun bölgeleri saymak yanlıştır. Ayrıca, hücrelerin çoğu interfazda olduğu için n_interfaz değeri diğerlerinden çok daha büyük olacaktır.",
+    "id": "2c8c80c779d4f08c592d",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "t_{evre}: İlgili hücre döngüsü evresinin (örn. interfaz, mitoz) tahmini süresi",
+      "n_{evre}: Mikroskop altında gözlemlenen ve o evrede olan hücre sayısı",
+      "N_{toplam}: Sayılan toplam hücre sayısı",
+      "T_{döngü}: Hücre döngüsünün toplam süresi (saat veya dakika cinsinden)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hücre",
+    "ad": "Osmotik Potansiyel Hesaplama Formülü",
+    "ifade": "\\Psi_s = -iCRT",
+    "ne_zaman_kullanilir": "Bitki hücrelerinde veya ozmotik denge hesaplamalarında, bir çözeltinin su potansiyeline katkısını (çözünmüş madde potansiyelini) belirlemek için kullanılır. Hücrenin su alıp almayacağını tahmin etmek için basınç potansiyeli ile birlikte değerlendirilir.",
+    "nasil_bulunur": "Çözeltinin molaritesi (C), sıcaklığı (T) ve çözünen maddenin iyonlaşma durumu (i) biliniyorsa formül uygulanır. Örneğin, NaCl için i=2, şeker (glukoz) için i=1 alınır. Sıcaklık Celsius ise 273 eklenerek Kelvin'e çevrilir.",
+    "ornek": "25°C'de 0.1 M NaCl çözeltisinin çözünmüş madde potansiyelini hesaplayalım. i=2, C=0.1, T=298 K, R=0.0831. \\Psi_s = -(2)(0.1)(0.0831)(298) \\approx -4.95 MPa.",
+    "ipucu": "Sonuç her zaman negatif çıkar. Negatiflik ne kadar büyükse (mutlak değer olarak), çözelti o kadar yoğun ve su çekme gücü o kadar yüksektir. R sabitinin birimine dikkat edin (MPa kullanılıyorsa 0.0831).",
+    "id": "a602901e84004e1ba7d6",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "\\Psi_s: Çözünmüş madde potansiyeli (MPa)",
+      "i: İyonlaşma katsayısı (van 't Hoff faktörü)",
+      "C: Molar konsantrasyon (mol/L)",
+      "R: Gaz sabiti (0.0831 L·MPa/(mol·K))",
+      "T: Mutlak sıcaklık (Kelvin)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hücre Bölünmeleri ve Üreme",
+    "ad": "Mitozda Kromozom ve DNA Sayısı İlişkisi",
+    "ifade": "n_{kromozom} = 2n \\quad \\text{ve} \\quad n_{DNA} = 4c \\quad (\\text{Metafaz evresinde})",
+    "ne_zaman_kullanilir": "Mitoz bölünmenin Profaz, Metafaz ve Anafaz evrelerinde hücredeki kromozom ve DNA sayılarını belirlemek için kullanılır.",
+    "nasil_bulunur": "Hücrenin diploid kromozom sayısı (2n) biliniyorsa, replikasyon sonrası her kromozom iki kromatit taşıdığı için DNA miktarı iki katına çıkar (4c). Kromozom sayısı ise sentromer sayısına bağlı olduğundan değişmez (2n).",
+    "ornek": "İnsan hücresi (2n=46) mitozun metafaz evresindeyken: Kromozom sayısı = 46, DNA sayısı = 92'dir.",
+    "ipucu": "Kromozom sayısını sentromer sayısı belirler. DNA sayısını ise kromatit sayısı belirler. Metafazda her kromozom 2 kromatitlidir.",
+    "id": "062e76c0d90e840d2d39",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "n_{kromozom}: Hücredeki kromozom sayısı",
+      "n_{DNA}: Hücredeki DNA molekülü sayısı",
+      "2n: Diploid kromozom sayısı",
+      "4c: Replikasyon sonrası DNA miktarı (c: haploid DNA miktarı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Bağlı Genlerde Rekombinasyon Frekansı Hesabı",
+    "ifade": "RF = \\frac{N_{rekombinant}}{N_{toplam}} \\times 100",
+    "ne_zaman_kullanilir": "İki veya daha fazla genin aynı kromozom üzerinde bağlı (linkage) olduğu durumlarda, bu genler arasındaki harita mesafesini (centimorgan cinsinden) belirlemek için kullanılır.",
+    "nasil_bulunur": "Deney sonucunda elde edilen yavrular fenotiplerine göre sınıflandırılır. Ebeveyn kombinasyonlarından farklı olan (rekombinant) yavrular sayılır. Bu sayı, toplam yavru sayısına bölünür ve 100 ile çarpılarak yüzde olarak ifade edilir. Elde edilen yüzde değeri, genler arası mesafeyi centimorgan (cM) cinsinden verir.",
+    "ornek": "Bir çaprazlamada toplam 1000 yavru elde edilmiştir. Bunların 80'i rekombinant fenotiptedir. RF = (80 / 1000) * 100 = %8. Yani genler arası mesafe 8 cM'dir.",
+    "ipucu": "Rekombinasyon frekansı %50'yi geçemez. Eğer hesaplanan değer %50'ye yakınsa veya eşitse, genler ya çok uzaktır ya da farklı kromozomlardadır (bağımsız dağılım). %0 ise genler tamamen bağlıdır.",
+    "id": "c8950ac73c08a3fed46e",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "RF: Rekombinasyon Frekansı (yüzde cinsinden)",
+      "N_rekombinant: Krosing-over sonucu oluşan yeni kombinasyonlu yavruların sayısı",
+      "N_toplam: Toplam yavru sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Hardy-Weinberg Dengesi Genotip Frekans Formülü",
+    "ifade": "p^2 + 2pq + q^2 = 1",
+    "ne_zaman_kullanilir": "Popülasyon genetiğinde, rastgele çiftleşen ve dış etkilere kapalı ideal bir popülasyonda alel ve genotip dağılımlarını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Önce homozigot çekinik bireylerin sayısı üzerinden q değeri bulunur, ardından p=1-q formülü ile diğer değerlere ulaşılır.",
+    "ornek": "Bir popülasyonda çekinik özellik gösterenlerin oranı %16 ise; q^2 = 0.16 olduğundan q = 0.4 olur. Buradan p = 0.6 bulunur. Heterozigot oran ise 2 * 0.6 * 0.4 = 0.48 (%48) olur.",
+    "ipucu": "Her zaman önce q^2'den yola çıkarak karekök alma işlemi yapın; çünkü fenotipten sadece çekinik olanların genotipi kesin bilinir.",
+    "id": "4cfc53059d58fad9c586",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "p: Baskın alelin frekansı",
+      "q: Çekinik alelin frekansı",
+      "p^2: Homozigot baskın genotip oranı",
+      "2pq: Heterozigot genotip oranı",
+      "q^2: Homozigot çekinik genotip oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Bağımsız Dağılım ile Genotip Frekansı Hesabı",
+    "ifade": "P(G) = \\prod_{i=1}^{n} P(G_i)",
+    "ne_zaman_kullanilir": "Mendel'in Bağımsız Dağılım Yasası'nın geçerli olduğu durumlarda (genler farklı kromozomlarda veya aynı kromozomda çok uzakta ise), çoklu gen çifti içeren çaprazlamalarda belirli bir genotipin yavrularda görülme olasılığını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Her bir gen çifti (lokus) için beklenen genotip oranları ayrı ayrı hesaplanır (örneğin Aa x Aa çaprazlamasında AA:1/4, Aa:1/2, aa:1/4). Ardından, istenen kombinasyonun her bir parçasının olasılıkları çarpılarak toplam olasılık bulunur.",
+    "ornek": "AaBb x AaBb çaprazlamasında AaBB genotipine sahip bir yavru elde etme olasılığı: Aa için 1/2, BB için 1/4. Sonuç: 1/2 * 1/4 = 1/8.",
+    "ipucu": "Çoklu gen çaprazlamalarını tek tek monohibrit çaprazlamalara ayırarak düşünmek, Punnett karesi çizmekten çok daha hızlı ve hatasız sonuç verir. 'Ve' bağlacı varsa olasılıkları çarp, 'veya' bağlacı varsa topla.",
+    "id": "66b7f6f2938bc57c37c2",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "P(G): İstenen toplam genotipin oluşma olasılığı",
+      "P(G_i): i. lokustaki (gen bölgesindeki) ilgili genotipin oluşma olasılığı",
+      "n: İncelenen bağımsız gen lokuslarının sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Çoklu Hibrit Çaprazlama Fenotip Sayısı Kuralı",
+    "ifade": "F_{say\text{ı}} = 2^n",
+    "ne_zaman_kullanilir": "İki veya daha fazla heterozigot bireyin çaprazlandığı ve her karakterin tek genle kontrol edildiği (tam baskınlık olduğu) durumlarda toplam kaç çeşit fenotip oluşacağını bulmak için kullanılır.",
+    "nasil_bulunur": "Çaprazlanan ebeveynlerin genotiplerine bakılır, her iki aleli farklı olan (heterozigot) karakterlerin sayısı belirlenir ve bu sayı 2'nin kuvveti olarak hesaplanır.",
+    "ornek": "AaBb x AaBb çaprazlamasında n=2 olduğundan $2^2 = 4$ farklı fenotip oluşur.",
+    "ipucu": "Sadece heterozigot olan karakterleri saymalısın; homozigot karakterler fenotip çeşitliliğini artırmaz.",
+    "id": "84ef20e6170e3f380e4b",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "F_{say\text{ı}} : Oluşabilecek farklı fenotip sayısı",
+      "n : Heterozigot karakter sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Kodominans ve Eksik Dominansta Fenotip Oranı Kuralı",
+    "ifade": "P_{\\text{fenotip}} = \\frac{1}{4} : \\frac{2}{4} : \\frac{1}{4}",
+    "ne_zaman_kullanilir": "Tam dominansın olmadığı, eksik dominans (incomplete dominance) veya kodominans (codominance) görülen monohibrit çaprazlamalarda F1 neslinin fenotipik oranını belirlemek için kullanılır.",
+    "nasil_bulunur": "Punnett karesi çizilerek heterozigot ebeveynlerin (Aa x Aa) çaprazlanması sonucu oluşan genotipler (AA, Aa, aa) sayılır. Eksik/kodominansta her genotip farklı bir fenotip oluşturduğundan, genotip oranı doğrudan fenotip oranına eşittir.",
+    "ornek": "Aslanağzı çiçeğinde kırmızı (RR) ve beyaz (rr) çiçeklerin çaprazlanması sonucu F1'de pembe (Rr) çiçekler oluşur. F1'lerin kendi aralarında çaprazlanması (Rr x Rr) durumunda fenotip oranı 1 Kırmızı : 2 Pembe : 1 Beyaz olur.",
+    "ipucu": "Tam dominanslı durumlarda fenotip oranı 3:1 iken, eksik/kodominansta fenotip oranı genotip oranı olan 1:2:1'e dönüşür. 'Ara fenotip' veya 'her iki özelliğin birlikte görülmesi' ifadesi bu kuralın işaretidir.",
+    "id": "67264fb3d23f643be7af",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "P_fenotip: F1 neslindeki fenotipik dağılım oranı",
+      "1/4: Homozigot dominant fenotip oranı",
+      "2/4: Heterozigot (ara veya kodominant) fenotip oranı",
+      "1/4: Homozigot resesif fenotip oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "X'e Bağlı Çekinik Alel Taşıyıcılık Olasılığı Kuralı",
+    "ifade": "P(Taşıyıcı | Sağlıklı Kadın) = \\frac{2pq}{p^2 + 2pq}",
+    "ne_zaman_kullanilir": "X'e bağlı çekinik bir hastalık (örn. renk körlüğü, hemofili) için, popülasyondaki alel frekansları bilindiğinde, fenotipik olarak sağlıklı görünen bir kadının genotipik olarak taşıyıcı (heterozigot) olma olasılığını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Hardy-Weinberg dengesi varsayımı altında, kadınlar için X kromozomu genotip frekansları p^2 (homozigot baskın), 2pq (heterozigot taşıyıcı) ve q^2 (homozigot çekinik/hasta) olarak dağılır. Sağlıklı kadınlar sadece p^2 ve 2pq genotiplerine sahip olduğundan, taşıyıcıların sağlıklı kadınlar içindeki oranı 2pq / (p^2 + 2pq) formülüyle bulunur.",
+    "ornek": "Renk körlüğü alel frekansı q=0.08 ise, p=0.92'dir. Sağlıklı bir kadının taşıyıcı olma olasılığı: (2*0.92*0.08) / (0.92^2 + 2*0.92*0.08) = 0.1472 / (0.8464 + 0.1472) = 0.1472 / 0.9936 ≈ 0.148 (yani %14.8).",
+    "ipucu": "Payda 'sağlıklı kadınların toplam frekansı' (p^2 + 2pq), pay ise 'taşıyıcı kadınların frekansı' (2pq) olmalıdır. Sadece 2pq'ya bakmak yanıltıcıdır; sağlıklı popülasyon içindeki oran sorulmaktadır.",
+    "id": "b2e2de065d77201ed096",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "p: X kromozomundaki baskın (normal) alel frekansı",
+      "q: X kromozomundaki çekinik (hastalık) alel frekansı",
+      "P(Taşıyıcı | Sağlıklı Kadın): Popülasyondaki sağlıklı bir kadının taşıyıcı olma koşullu olasılığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Kısmi Bağlı Genlerde Beklenen Rekombinant Yavru Sayısı Formülü",
+    "ifade": "N_{rek} = N_{toplam} \\times \\frac{RF}{100}",
+    "ne_zaman_kullanilir": "İki genin aynı kromozom üzerinde bağlı olduğu ve aralarındaki mesafeye bağlı olarak belirli bir rekombinasyon frekansı (RF) verildiğinde, büyük bir yavru popülasyonunda beklenen rekombinant fenotipli bireylerin sayısını tahmin etmek için kullanılır.",
+    "nasil_bulunur": "Rekombinasyon frekansı (RF) genellikle deneysel verilerden veya gen haritalarından alınır. Toplam yavru sayısı çarpılır ve RF'nin yüzde değeri (100'e bölünmüş hali) ile çarpılarak beklenen rekombinant sayısı bulunur.",
+    "ornek": "RF %12 olan iki bağlı gen için 1000 yavru incelenirse, beklenen rekombinant sayısı 1000 * (12/100) = 120'dir.",
+    "ipucu": "RF değeri her zaman 0 ile 50 arasında olmalıdır. RF %50 ise genler bağımsız dağılır ve bu formül basit Mendel oranlarına dönüşür. RF %0 ise tam bağlılık vardır ve rekombinant beklenmez.",
+    "id": "9ae6e217bf0b4785fafd",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "N_{rek}: Beklenen rekombinant (bağlantı kırılması sonucu oluşan) yavru sayısı",
+      "N_{toplam}: Toplam yavru sayısı",
+      "RF: Rekombinasyon frekansı (yüzde cinsinden)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kalıtım",
+    "ad": "Ototozomal Çekinik Kalıtımda Taşıyıcı Ebeveynlerin Çocuktaki Etki Oranı",
+    "ifade": "P(etkilenme) = \\frac{1}{4}",
+    "ne_zaman_kullanilir": "Her iki ebeveynin de heterozigot taşıyıcı (Aa x Aa) olduğu otozomal çekinik kalıtım durumlarında kullanılır.",
+    "nasil_bulunur": "Punnett karesi yöntemiyle çaprazlama yapıldığında ortaya çıkan 4 genotipten sadece homozigot çekinik olanın oranı hesaplanır.",
+    "ornek": "Albinizm otozomal çekiniktir. İki taşıyıcı bireyin çocuğunun albino olma ihtimali nedir?",
+    "ipucu": "Eğer her iki ebeveyn de sağlıklı görünmesine rağmen çocukta hastalık görülmüşse, ebeveynlerin %100 taşıyıcı olduğunu varsayarak bu oran uygulanır.",
+    "id": "d87471f064239b0bb94a",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "P(etkilenme): Çocuğun çekinik fenotipi gösterme olasılığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Evrim",
+    "ad": "Hardy-Weinberg Dengesi Hesaplaması",
+    "ifade": "p^2 + 2pq + q^2 = 1",
+    "ne_zaman_kullanilir": "Bir popülasyonun genetik dengede olup olmadığını belirlemek ve alel/genotip frekanslarını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Önce homozigot çekinik bireylerin sayısı üzerinden q değeri bulunur, ardından p=1-q formülü ile diğer değerlere ulaşılır.",
+    "ornek": "Popülasyonda %16 oranında çekinik özellik görülüyorsa; q²=0.16 ise q=0.4 olur. Buradan p=0.6 bulunur. Heterozigotların oranı 2 * 0.6 * 0.4 = 0.48 (%48) olur.",
+    "ipucu": "Her zaman önce q²'den (çekinik fenotipli bireyler) başlayarak karekök alıp q'yu bulmak işlemi kolaylaştırır.",
+    "id": "40c68a0938783aad7ca1",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "p: Baskın alelin frekansı",
+      "q: Çekinik alelin frekansı",
+      "p^2: Homozigot baskın bireylerin oranı",
+      "2pq: Heterozigot bireylerin oranı",
+      "q^2: Homozigot çekinik bireylerin oranı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Evrim",
+    "ad": "Genetik Sürüklenme Varyans Formülü",
+    "ifade": "\\sigma^2 = \\frac{p(1-p)}{2N_e}",
+    "ne_zaman_kullanilir": "Küçük popülasyonlarda alel frekanslarının nesiller boyunca rastgele değişim gösterdiği (genetik sürüklenme) durumların varyansını tahmin etmek için kullanılır.",
+    "nasil_bulunur": "Alel frekansı (p) ve etkili popülasyon büyüklüğü (N_e) bilindiğinde, formüldeki değerler yerine konularak hesaplanır. Bu formül, Wright-Fisher modelinin temel varyans denkleminin bir türevidir.",
+    "ornek": "p=0.5 ve N_e=100 olan bir popülasyonda, bir sonraki nesildeki alel frekansı varyansı sigma^2 = (0.5 * 0.5) / (2 * 100) = 0.25 / 200 = 0.00125 olarak hesaplanır.",
+    "ipucu": "N_e küçüldükçe payda küçülür ve varyans (sigma^2) artar; yani küçük popülasyonlarda genetik sürüklenme etkisi daha şiddetlidir.",
+    "id": "bccf96fd62d0c87d598e",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "sigma^2: Alel frekansındaki varyans (genetik sürüklenme nedeniyle oluşan değişkenlik)",
+      "p: Popülasyondaki bir alelin frekansı (0 ile 1 arasında)",
+      "N_e: Etkili popülasyon büyüklüğü (üremeye katılan birey sayısı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Evrim",
+    "ad": "Göreli Uygunluk İndeksi",
+    "ifade": "w = \\frac{W_{genotip}}{W_{max}}",
+    "ne_zaman_kullanilir": "Bir popülasyonda farklı fenotiplerin seçilim baskısı altındaki göreceli avantajlarını karşılaştırmak ve gelecek nesildeki alel frekans değişimlerini öngörmek için kullanılır.",
+    "nasil_bulunur": "Önce her genotip grubu için hayatta kalan birey sayısı veya üretilen yavru ortalaması hesaplanır. Ardından bu değerler, grubun içindeki en başarılı olanın değerine bölünür.",
+    "ornek": "Siyah farelerin %80'i, beyaz farelerin %20'si avcılardan kurtuluyorsa; siyahların mutlak uygunluğu 0.8, beyazların 0.2'dir. Beyazların göreli uygunluğu w = 0.2 / 0.8 = 0.25 olur.",
+    "ipucu": "En uyumlu genotipin göreli uygunluğu her zaman 1'dir. Diğerleri ise 0 ile 1 arasında bir değer alır.",
+    "id": "4ecfa3f1c92dd01a1140",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "w: Göreli uygunluk (Relative fitness)",
+      "W_{genotip}: Belirli bir genotipin mutlak uygunluğu (hayatta kalma ve üreme başarısı)",
+      "W_{max}: Popülasyondaki en yüksek mutlak uygunluğa sahip genotipin değeri"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Evrim",
+    "ad": "Popülasyon Genetik Çeşitlilik İndeksi",
+    "ifade": "H = 1 - \\sum_{i=1}^{n} p_i^2",
+    "ne_zaman_kullanilir": "Bir popülasyondaki genetik varyasyon miktarını ve heterozigotluk düzeyini belirlemek için kullanılır.",
+    "nasil_bulunur": "Her bir alelin frekansının karesi alınır, bu değerlerin toplamı bulunur ve sonuç 1'den çıkarılır.",
+    "ornek": "İki alelli (A ve a) bir popülasyonda p(A)=0.7 ve q(a)=0.3 ise; H = 1 - (0.7^2 + 0.3^2) = 1 - (0.49 + 0.09) = 0.42",
+    "ipucu": "Sonuç 0'a yakınsa popülasyon homojendir (düşük çeşitlilik), 1'e yakınsa yüksek genetik çeşitlilik vardır.",
+    "id": "eaafa7e9467275cbdf87",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "H: Heterozigotluk oranı / Genetik çeşitlilik indeksi",
+      "p_i: Popülasyondaki i. alelin frekansı",
+      "n: Toplam alel sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Evrim",
+    "ad": "Fisher Temel Teoremi (Genetik Varyans ve Seçilim)",
+    "ifade": "\\Delta \\bar{w} = \\frac{V_A}{\\bar{w}}",
+    "ne_zaman_kullanilir": "Doğal seçilimin bir popülasyonun ortalama uygunluğunu (fitness) ne kadar hızlı artıracağını tahmin etmek için kullanılır. Özellikle ekleme genetik varyansın bilindiği ve seçilimin baskın olduğu durumlarda geçerlidir.",
+    "nasil_bulunur": "Fisher'ın Temel Teoremi'ne göre, doğal seçilim nedeniyle ortalama uygunluktaki artış, o anki ekleme genetik varyansın ortalama uygunluğa oranına eşittir. Bu, evrimsel hızın genetik çeşitliliğe bağlı olduğunu gösterir.",
+    "ornek": "Bir böcek popülasyonunda ekleme genetik varyans (V_A) 0.04, ortalama uygunluk (w_bar) 1.0 ise, bir sonraki nesilde ortalama uygunluktaki beklenen artış Delta w = 0.04 / 1.0 = 0.04 olur.",
+    "ipucu": "Varyans (V_A) ne kadar yüksekse, evrimsel değişim (Delta w) o kadar hızlı olur. Varyans sıfırsa, seçilim olsa bile evrimsel ilerleme durur.",
+    "id": "ba27cb85b70c384b82f7",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "\\Delta \\bar{w}: Popülasyonun ortalama uygunluk değerindeki değişim",
+      "V_A: Ekleme genetik varyansı (Additive Genetic Variance)",
+      "\\bar{w}: Popülasyonun mevcut ortalama uygunluk değeri"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Evrim",
+    "ad": "Genetik Sürüklenme Altında Alel Frekansının Beklenen Varyansı",
+    "ifade": "V(p) = \\frac{p(1-p)}{2N_e}",
+    "ne_zaman_kullanilir": "Küçük popülasyonlarda genetik sürüklenmenin (genetic drift) alel frekanslarını ne kadar rastgele değiştireceğini tahmin etmek, tür içi çeşitliliğin zamanla nasıl azalacağını modellemek veya popülasyonun genetik olarak ne kadar 'kırılgan' olduğunu anlamak için kullanılır.",
+    "nasil_bulunur": "Wright-Fisher modeli veya Moran modeli gibi temel popülasyon genetiği modellerinden türetilir. Binom dağılımının varyans formülü (np(1-p)) ve diploid popülasyonlarda örneklem büyüklüğünün 2N_e olması prensibine dayanır.",
+    "ornek": "Bir popülasyonda etkili büyüklük N_e = 50 ve bir alelin frekansı p = 0.5 ise, bir nesil sonraki frekans değişiminin beklenen varyansı V(p) = (0.5 * 0.5) / (2 * 50) = 0.25 / 100 = 0.0025 olur.",
+    "ipucu": "Popülasyon büyüklüğü (N_e) arttıkça varyans (V(p)) küçülür; yani büyük popülasyonlarda alel frekansları daha stabildir. Küçük popülasyonlarda ise varyans büyür ve alel frekansları hızla rastgele değişir.",
+    "id": "5df5d8c9b3fa49f2347a",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "V(p): Alel frekansındaki beklenen varyans (bir nesil sonraki değişimin karesel ortalaması)",
+      "p: Popülasyondaki bir alelin frekansı (0 ile 1 arasında)",
+      "N_e: Etkili popülasyon büyüklüğü (genetik sürüklenmenin etkisini belirleyen ideal popülasyon büyüklüğü)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İnsan Fizyolojisi",
+    "ad": "Alveoler Ventilatyon Denklemi",
+    "ifade": "\\dot{V}_A = (V_T - V_D) \\times f",
+    "ne_zaman_kullanilir": "Akciğerlerde gaz değişiminin gerçekleştiği alveollerdeki gerçek hava akış hızını hesaplamak ve solunum verimliliğini değerlendirmek için kullanılır. Sadece tidal hacim veya dakika ventilasyonu (V_T * f) gaz değişimi için yeterli değildir; ölü boşluk havası atılmalıdır.",
+    "nasil_bulunur": "Toplam tidal hacimden (V_T), gaz değişimine katılmayan anatomik ölü boşluk hacmi (V_D) çıkarılır. Kalan hacim (alveoler tidal hacim), dakikadaki solunum sayısı (f) ile çarpılarak alveoler ventilasyon hızı bulunur.",
+    "ornek": "Bir bireyin tidal hacmi 0.5 L, anatomik ölü boşluğu 0.15 L ve solunum frekansı 12 soluk/dk ise: V_A = (0.5 - 0.15) * 12 = 0.35 * 12 = 4.2 L/dk.",
+    "ipucu": "Dakika ventilasyonu (V_E) ile Alveoler ventilasyon (V_A) arasındaki fark, ölü boşluk havasının (V_D * f) toplamıdır. Derin ve yavaş nefes almak, sığ ve hızlı nefes almaya göre alveoler ventilasyonu artırır çünkü V_D sabit kalırken V_T artar.",
+    "id": "9bb5fde9abc6f946558f",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "\\dot{V}_A: Alveoler ventilasyon hızı (L/dk)",
+      "V_T: Tidal hacim (L)",
+      "V_D: Anatomik ölü boşluk hacmi (L)",
+      "f: Solunum frekansı (soluk/dk)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  }
+]

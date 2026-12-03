@@ -159,5 +159,1002 @@
     ],
     "source": "data/subjects/TAR.json#562,2084,6312,562,566,2082",
     "ipucu": "Kültepe=Tarih Çağı (Yazı), Çatalhöyük=Tarih Öncesi."
+  },
+  {
+    "id": "tar_6c1d6ced0f2e8af0",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Tımar",
+    "term_b": "iltizam",
+    "pattern_a": "(?<!\\w)tımar(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)iltizam(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Tımar toprak karşılığı asker besleme; iltizam vergi gelirinin peşin bedelle devredilmesidir.",
+    "concept_ids": [
+      "tar_02cad2f062b4c2c0",
+      "tar_1877ffa8135e434d",
+      "tar_1ab7e74331f5b3f0",
+      "tar_738bf5fccff9951d",
+      "tar_895c06fd0a2a0946"
+    ],
+    "source": "data/subjects/TAR.json#589,590,1109,590,4950,8167",
+    "ipucu": "Tımar=Asker, İltizam=Vergi tahsilatı"
+  },
+  {
+    "id": "tar_b0330c33431ad35c",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "dirlik",
+    "term_b": "zeamet",
+    "pattern_a": "(?<!\\w)dirlik(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)zeamet(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Dirlik genel toprak sistemi; zeamet dirliğin orta büyüklükteki dilimidir (Has'tan küçük, Tımar'dan büyük).",
+    "concept_ids": [
+      "tar_1ab7e74331f5b3f0",
+      "tar_9b933e4cad5721d1",
+      "tar_b0947e1c6e165f78"
+    ],
+    "source": "data/subjects/TAR.json#590,1120,2640,590,1120,5432",
+    "ipucu": "Zeamet, dirlik hiyerarşisindeki orta basamaktır."
+  },
+  {
+    "id": "tar_4818a71fb0084275",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Nizam-ı Cedit",
+    "term_b": "İrad-ı Cedit",
+    "pattern_a": "(?<!\\w)nizam\\-ı cedit(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)irad\\-ı cedit(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Nizam-ı Cedit yeni ordu; İrad-ı Cedit bu ordunun masraflarını karşılayan hazinedir.",
+    "concept_ids": [
+      "tar_97d83e34366ef121",
+      "tar_a429e0187d287f6a"
+    ],
+    "source": "data/subjects/TAR.json#594,1131,3575,594,1131",
+    "ipucu": "Ordu vs. Orduyu finanse eden bütçe"
+  },
+  {
+    "id": "tar_6cef44d958661ff0",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Esham-ı Cedide",
+    "term_b": "Düyûn-ı Umûmiye",
+    "pattern_a": "(?<!\\w)esham\\-ı cedide(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)düyûn\\-ı umûmiye(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Esham-ı Cedide iç borçlanma senedi; Düyûn-ı Umûmiye dış borçları yöneten yabancı idaredir.",
+    "concept_ids": [
+      "tar_80cecc327958ee61",
+      "tar_a805f6a0538b60e3",
+      "tar_be48eece9d612028"
+    ],
+    "source": "data/subjects/TAR.json#594,1131,594,1131,2651",
+    "ipucu": "İç borç (halka) vs. Dış borç (yabancı alacaklı)"
+  },
+  {
+    "id": "tar_aaa3f99ef38a60e9",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Divan-ı Tuğra",
+    "term_b": "Divan-ı İşraf",
+    "pattern_a": "(?<!\\w)divan\\-ı tuğra(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)divan\\-ı işraf(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Tuğra resmi yazışma ve mühür işleri; İşraf mali ve idari denetim işlerini yürütür.",
+    "concept_ids": [
+      "tar_1b7593b851430d55",
+      "tar_ce038db041c0fdf5"
+    ],
+    "source": "data/subjects/TAR.json#1101,6797,1101",
+    "ipucu": "Yazışma (Tuğra) vs. Denetim (İşraf)"
+  },
+  {
+    "id": "tar_6bf16ae73b088920",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Malazgirt Savaşı",
+    "term_b": "Miryokefalon Muharebesi",
+    "pattern_a": "(?<!\\w)malazgirt savaşı(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)miryokefalon muharebesi(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Malazgirt (1071) Anadolu'nun kapılarını açtı; Miryokefalon (1176) Türk yurdu olduğunu kesinleştirdi.",
+    "concept_ids": [
+      "tar_2d4e700df0e5cff8",
+      "tar_3d1e596401b67307",
+      "tar_68eb622a730b8aa0"
+    ],
+    "source": "data/subjects/TAR.json#1102,3556,5418,1102,10897",
+    "ipucu": "Kapıların açılışı vs. Yurdun kesinleşmesi"
+  },
+  {
+    "id": "tar_2d5ac9478ff24c23",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Gulâm",
+    "term_b": "Müsellem",
+    "pattern_a": "(?<!\\w)gulâm(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)müsellem(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Gulâm sarayda yetiştirilen köle kökenli görevli; Müsellem barışta vergi muafiyeti olan atlı yardımcı askerdir.",
+    "concept_ids": [
+      "tar_0eb66ea2b3d916b6",
+      "tar_a065066784bebac1",
+      "tar_fedb3fcf0fd4ca16"
+    ],
+    "source": "data/subjects/TAR.json#1109,2636,6804,1109,8165",
+    "ipucu": "Saray kölesi vs. Vergi muaf atlı asker"
+  },
+  {
+    "id": "tar_97b9a2f2bac40af4",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Paul Wittek",
+    "term_b": "Fuat Köprülü",
+    "pattern_a": "(?<!\\w)paul wittek(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)fuat köprülü(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Wittek kuruluşu 'gaza' (dış/dini) ile açıklar; Köprülü iç dinamiklere ve Türkmen yapısına bağlar.",
+    "concept_ids": [
+      "tar_6a7e7f22b3a6fc15",
+      "tar_91cd710d4aea8008",
+      "tar_caf8d7dbf8a4befb"
+    ],
+    "source": "data/subjects/TAR.json#1107,4040,9532,1107,8162,9532",
+    "ipucu": "Gaza Tezi vs. İç Dinamikler"
+  },
+  {
+    "id": "tar_c07074c1bb732ea1",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Nesâ",
+    "term_b": "Serahs",
+    "pattern_a": "(?<!\\w)nesâ(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)serahs(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Nesâ (1035) Selçukluların Gaznelilere karşı ilk zaferidir; Serahs (1038) ise Horasan'a yerleşmeyi hızlandıran sonraki zaferdir.",
+    "concept_ids": [
+      "tar_10eca135b7639f47",
+      "tar_dc2ecad58b9d0554"
+    ],
+    "source": "data/subjects/TAR.json#1583,1583",
+    "ipucu": "Nesâ ilk, Serahs ikinci büyük Gazneli zaferidir."
+  },
+  {
+    "id": "tar_0206ece6d47462ab",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Pasinler",
+    "term_b": "Nesâ",
+    "pattern_a": "(?<!\\w)pasinler(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)nesâ(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Pasinler (1048) Bizans'a karşı kazanılan ilk büyük zaferdir; Nesâ ise Gaznelilere karşı kazanılmıştır.",
+    "concept_ids": [
+      "tar_870d3765acb6fecd",
+      "tar_dc2ecad58b9d0554"
+    ],
+    "source": "data/subjects/TAR.json#1583,8157,9527,1583",
+    "ipucu": "Pasinler = Bizans, Nesâ = Gazneli düşmanıdır."
+  },
+  {
+    "id": "tar_66314ecaeb815182",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Asur",
+    "term_b": "Soğd",
+    "pattern_a": "(?<!\\w)asur(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)soğd(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Asurlular Mezopotamya'dan Anadolu'ya (Kültepe) yazıyı taşıyan ticaret kolonileridir; Soğdlular ise İpek Yolu'nun Orta Asyalı tüccarlarıdır.",
+    "concept_ids": [
+      "tar_2ccb9a82312bb877",
+      "tar_648d6a1acb45bb9e",
+      "tar_a4539cda5de502d5",
+      "tar_db035a4c9c9139f0"
+    ],
+    "source": "data/subjects/TAR.json#562,2084,4468,569,1114,2084",
+    "ipucu": "Asur Anadolu'ya yazıyı, Soğd İpek Yolu ticaretini temsil eder."
+  },
+  {
+    "id": "tar_d4d127db84876590",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Lidya",
+    "term_b": "Asur",
+    "pattern_a": "(?<!\\w)lidya(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)asur(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Lidyalılar parayı ilk kullanan Batı Anadolu medeniyetidir; Asurlular ise Anadolu'ya yazıyı getiren Mezopotamya medeniyetidir.",
+    "concept_ids": [
+      "tar_2acffab89e5e8fae",
+      "tar_2ccb9a82312bb877",
+      "tar_648d6a1acb45bb9e",
+      "tar_db035a4c9c9139f0"
+    ],
+    "source": "data/subjects/TAR.json#2084,4934,562,2084,4468",
+    "ipucu": "Lidya = Para, Asur = Yazı/Ticaret Kolonisi."
+  },
+  {
+    "id": "tar_10e6225d7ddaa6a0",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Malikâne",
+    "term_b": "Dirlik",
+    "pattern_a": "(?<!\\w)malikâne(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)dirlik(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Malikâne ömür boyu (kayd-ı hayat) devredilirken, klasik dirlik sistemi daha kısa süreli ve merkezi denetime tabidir.",
+    "concept_ids": [
+      "tar_1ab7e74331f5b3f0",
+      "tar_9b933e4cad5721d1",
+      "tar_b0947e1c6e165f78",
+      "tar_fb3d074a3a537a51"
+    ],
+    "source": "data/subjects/TAR.json#2640,4953,590,1120,2640",
+    "ipucu": "Malikâne = Ömür boyu tasarruf"
+  },
+  {
+    "id": "tar_345f3c285df9bbc0",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Yurtluk",
+    "term_b": "Paşmaklık",
+    "pattern_a": "(?<!\\w)yurtluk(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)paşmaklık(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Yurtluk sınır beylerine güvenlik karşılığı verilirken, Paşmaklık saray kadınlarına gelir kaynağı olarak tahsis edilir.",
+    "concept_ids": [
+      "tar_3091648269df1844",
+      "tar_d75514210f202707"
+    ],
+    "source": "data/subjects/TAR.json#2640,6815,8166,2640,8166",
+    "ipucu": "Yurtluk = Sınır beyi, Paşmaklık = Saray kadını"
+  },
+  {
+    "id": "tar_f48f12dc346b3a06",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "balbal",
+    "term_b": "kurgan",
+    "pattern_a": "(?<!\\w)balbal(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)kurgan(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kurgan mezarın kendisi (tümülüs) iken, balbal mezar başına dikilen ve öldürülen düşman sayısını gösteren taştır.",
+    "concept_ids": [
+      "tar_3386172f9f5f3a8b",
+      "tar_a8b47e4e2a3ca9aa"
+    ],
+    "source": "data/subjects/TAR.json#3087,4470,3087,4470,5849",
+    "ipucu": "Kurgan = Mezar, Balbal = Taş"
+  },
+  {
+    "id": "tar_cdcaf29b43743f97",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Oguş",
+    "term_b": "Urug",
+    "pattern_a": "(?<!\\w)oguş(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)urug(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Oguş aynı çadırda yaşayan en küçük aile birimi iken, Urug aynı soydan gelen daha geniş akraba topluluğudur.",
+    "concept_ids": [
+      "tar_b53a7942020f5e99",
+      "tar_f9591dc3ad65fce3"
+    ],
+    "source": "data/subjects/TAR.json#3091,7230,3091,7230",
+    "ipucu": "Oguş < Urug (Küçükten büyüğe)"
+  },
+  {
+    "id": "tar_49e2bcc1d8fcb898",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Şeyhülislam",
+    "term_b": "Kadı",
+    "pattern_a": "(?<!\\w)şeyhülislam(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)kadı(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Şeyhülislam fetva veren din işlerinin başıdır, Kadı ise şeri hukuk davalarına bakan yargıçtır.",
+    "concept_ids": [
+      "tar_2c90347a6c20b376",
+      "tar_51055557763a9bb5",
+      "tar_691fffcede5db6c6",
+      "tar_828e5649a748b4f1",
+      "tar_91231570860b29ef",
+      "tar_cf57ae483f9c79a5"
+    ],
+    "source": "data/subjects/TAR.json#590,2628,4952,62,66,3088",
+    "ipucu": "Şeyhülislam = Fetva, Kadı = Yargı"
+  },
+  {
+    "id": "tar_52e2c52744296d5f",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Tahrir",
+    "term_b": "Narh",
+    "pattern_a": "(?<!\\w)tahrir(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)narh(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Tahrir nüfus ve mal varlığı sayım defteridir, Narh ise devletin belirlediği resmi fiyat listesidir.",
+    "concept_ids": [
+      "tar_19e67234cdaa1587",
+      "tar_7894119c6b19dc6a"
+    ],
+    "source": "data/subjects/TAR.json#2638,5431,6806,1111,1122,2638",
+    "ipucu": "Tahrir = Kayıt, Narh = Fiyat"
+  },
+  {
+    "id": "tar_345bc1bfc14e2b06",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Kristof Kolomb",
+    "term_b": "Vasco de Gama",
+    "pattern_a": "(?<!\\w)kristof kolomb(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)vasco de gama(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kolomb Amerika'ya ulaşırken, Vasco de Gama Ümit Burnu'nu dolaşarak Hindistan'a deniz yolunu bulmuştur.",
+    "concept_ids": [
+      "tar_04f7c33b481177cc",
+      "tar_f4cc613304da7c3f"
+    ],
+    "source": "data/subjects/TAR.json#1117,2634,4930,1117,2634",
+    "ipucu": "Kolomb = Amerika, Gama = Hindistan"
+  },
+  {
+    "id": "tar_160d0777e77e253f",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Kervansaray",
+    "term_b": "Bedesten",
+    "pattern_a": "(?<!\\w)kervansaray(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)bedesten(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kervansaray yolcu/kervan konaklama yeri; Bedesten ise kapalı çarşıda değerli eşya satılan güvenli depodur.",
+    "concept_ids": [
+      "tar_3a162edc73cb6958",
+      "tar_50377e3331c5911b",
+      "tar_5adee6c13109d542"
+    ],
+    "source": "data/subjects/TAR.json#570,1577,2088,570,2090,8168",
+    "ipucu": "Konaklama vs. Alışveriş"
+  },
+  {
+    "id": "tar_3a453aeb6bd006c8",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Kervansaray",
+    "term_b": "Ribat",
+    "pattern_a": "(?<!\\w)kervansaray(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)ribat(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Ribat sınırda askerî güvenlik amaçlı kale; Kervansaray ticaret yollarında konaklama amaçlı yapıdır.",
+    "concept_ids": [
+      "tar_3a162edc73cb6958",
+      "tar_50377e3331c5911b"
+    ],
+    "source": "data/subjects/TAR.json#570,1577,2088,570,1577,2088",
+    "ipucu": "Askeri sınır vs. Ticari konaklama"
+  },
+  {
+    "id": "tar_52682e7333b76e09",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Hiyeroglif",
+    "term_b": "Çivi Yazısı",
+    "pattern_a": "(?<!\\w)hiyeroglif(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)çivi yazısı(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Hiyeroglif Mısır'a ait resim/sembol yazısı; Çivi yazısı Mezopotamya'ya ait kil tablete basılan yazıdır.",
+    "concept_ids": [
+      "tar_842860f00b0a48fd",
+      "tar_9541d45fdb813b87"
+    ],
+    "source": "data/subjects/TAR.json#4467,8587,2084,3550,3551",
+    "ipucu": "Mısır vs. Mezopotamya"
+  },
+  {
+    "id": "tar_08c488e5b4b68de3",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Ziggurat",
+    "term_b": "Piramit",
+    "pattern_a": "(?<!\\w)ziggurat(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)piramit(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Ziggurat Mezopotamya'da tapınak işlevli basamaklı kule; Piramit Mısır'da mezar anıtıdır.",
+    "concept_ids": [
+      "tar_0f6603befde76271",
+      "tar_4ac60768813c2999"
+    ],
+    "source": "data/subjects/TAR.json#3551,4467,4468,5848,6312,9957",
+    "ipucu": "Tapınak vs. Mezar"
+  },
+  {
+    "id": "tar_7e812bc47867051b",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Kengeş",
+    "term_b": "Korluk",
+    "pattern_a": "(?<!\\w)kengeş(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)korluk(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kengeş devlet işlerinin görüşüldüğü danışma meclisi; Korluk hükümdarın tahtının/makamının bulunduğu yerdir.",
+    "concept_ids": [
+      "tar_49e382f371ed8a79",
+      "tar_e8cc23f477343d6d"
+    ],
+    "source": "data/subjects/TAR.json#4037,4470,9053,4470,7230",
+    "ipucu": "Meclis vs. Taht Yeri"
+  },
+  {
+    "id": "tar_27fc078e69abb0bd",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Pankuş",
+    "term_b": "Senato",
+    "pattern_a": "(?<!\\w)pankuş(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)senato(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Pankuş Hititlerde kralı denetleyen soylular meclisi; Senato Roma'da yönetime katılan aristokrat meclistir.",
+    "concept_ids": [
+      "tar_37696e9cc9e41f8d",
+      "tar_96c27bd66889f2cb",
+      "tar_9960e0ed5368babc",
+      "tar_c4f2bef22c587c48"
+    ],
+    "source": "data/subjects/TAR.json#2086,4934,4936,4936,6316,9053",
+    "ipucu": "Hitit vs. Roma"
+  },
+  {
+    "id": "tar_1b280453ceaf1260",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Bedir Savaşı",
+    "term_b": "Uhud Savaşı",
+    "pattern_a": "(?<!\\w)bedir savaşı(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)uhud savaşı(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Bedir Müslümanların ilk büyük zaferi; Uhud okçuların yerini terk etmesiyle kısmi kayıpla sonuçlanan savaştır.",
+    "concept_ids": [
+      "tar_6edad78ae9260e93",
+      "tar_7b6b7df2a4ee3b2f"
+    ],
+    "source": "data/subjects/TAR.json#1582,4474,7234,4474,7234",
+    "ipucu": "İlk Zafer vs. Okçular Hatası"
+  },
+  {
+    "id": "tar_97b7867155dac7dc",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Safevi",
+    "term_b": "Memlûk",
+    "pattern_a": "(?<!\\w)safevi(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)memlûk(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Safevi İran'da Şii devleti; Memlûk Mısır/Suriye'de Sünni devletti. Halifelik Memlûkların yıkılmasıyla Osmanlı'ya geçti.",
+    "concept_ids": [
+      "tar_04c51ebd752e1e9e",
+      "tar_05493bac853493c0",
+      "tar_0a9f5d92288a6679",
+      "tar_233dfe67a955d5ac",
+      "tar_329e426b49a077b3",
+      "tar_5682bfef1d8863c8",
+      "tar_a715e0061f6a3274",
+      "tar_adfce8a3d60d2993",
+      "tar_b6ad6249f1c978b9"
+    ],
+    "source": "data/subjects/TAR.json#585,1115,3568,63,1106,1115",
+    "ipucu": "İran/Şii vs. Mısır/Sünni"
+  },
+  {
+    "id": "tar_b5d0916be6c25ef9",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Bahçesaray Antlaşması",
+    "term_b": "Kasr-ı Şirin Antlaşması",
+    "pattern_a": "(?<!\\w)bahçesaray antlaşması(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)kasr\\-ı şirin antlaşması(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Bahçesaray 1681'de Rusya ile, Kasr-ı Şirin ise 1639'da Safevilerle imzalanmıştır.",
+    "concept_ids": [
+      "tar_04c51ebd752e1e9e",
+      "tar_07f368d80ccbbe25"
+    ],
+    "source": "data/subjects/TAR.json#584,4948,10437,587,3569,4948",
+    "ipucu": "Rusya mı Safevi mi? Tarih ve tarafı hatırla."
+  },
+  {
+    "id": "tar_8d7585891850f3a9",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Tağşiş",
+    "term_b": "Esham-ı Cedide",
+    "pattern_a": "(?<!\\w)tağşiş(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)esham\\-ı cedide(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Tağşiş paranın ayarının düşürülmesi, Esham-ı Cedide ise iç borçlanma senetleridir.",
+    "concept_ids": [
+      "tar_744d6dc191b958d3",
+      "tar_8761299034391de9",
+      "tar_a805f6a0538b60e3"
+    ],
+    "source": "data/subjects/TAR.json#1131,4950,594,1131",
+    "ipucu": "Para basımı mı, borç senedi mi?"
+  },
+  {
+    "id": "tar_0c4d91b0f9bbb73f",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Çaldıran",
+    "term_b": "Mohaç",
+    "pattern_a": "(?<!\\w)çaldıran(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)mohaç(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Çaldıran Safevilere, Mohaç ise Macarlara (Habsburglar) karşı kazanılmıştır.",
+    "concept_ids": [
+      "tar_2e2b540feaaa1386",
+      "tar_6ad39f2eafed4712",
+      "tar_b6ad6249f1c978b9"
+    ],
+    "source": "data/subjects/TAR.json#1115,5429,7707,5429,9541,10910",
+    "ipucu": "Doğu cephesi mi, Batı cephesi mi?"
+  },
+  {
+    "id": "tar_85d2cdc0100db515",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Hudeybiye Antlaşması",
+    "term_b": "Medine Sözleşmesi",
+    "pattern_a": "(?<!\\w)hudeybiye antlaşması(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)medine sözleşmesi(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Hudeybiye Mekkelilerle, Medine Sözleşmesi ise Medine'deki farklı topluluklarla yapılmıştır.",
+    "concept_ids": [
+      "tar_01ba111eef6a0b5f",
+      "tar_6a7bae71ab4d0c3b"
+    ],
+    "source": "data/subjects/TAR.json#5855,5855",
+    "ipucu": "Dış düşmanla mı, iç barışla mı ilgili?"
+  },
+  {
+    "id": "tar_3321cc5450db4bbd",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "İbn-i Sina",
+    "term_b": "Bîrûnî",
+    "pattern_a": "(?<!\\w)ibn\\-i sina(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)bîrûnî(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "İbn-i Sina tıp ve felsefe, Bîrûnî ise astronomi ve coğrafya alanında öne çıkmıştır.",
+    "concept_ids": [
+      "tar_26b0685a4929e293",
+      "tar_92634715e6f5ef5f"
+    ],
+    "source": "data/subjects/TAR.json#5856,9966,5856,8161",
+    "ipucu": "Tıp eseri mi, gözlem/ölçüm mü?"
+  },
+  {
+    "id": "tar_9be1f325fc1222a5",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Van Kalesi",
+    "term_b": "Yazılıkaya Anıtı",
+    "pattern_a": "(?<!\\w)van kalesi(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)yazılıkaya anıtı(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Van Kalesi Urartulara, Yazılıkaya Anıtı ise Hititlere aittir.",
+    "concept_ids": [
+      "tar_95d53b5a04e0cf0a",
+      "tar_f44f291a511275a3"
+    ],
+    "source": "data/subjects/TAR.json#5848,5848",
+    "ipucu": "Urartu mu, Hitit mi?"
+  },
+  {
+    "id": "tar_d82e9c2f3e602167",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Mühendishane-i Bahr-i Hümâyun",
+    "term_b": "Mühendishane-i Berr-i Hümâyun",
+    "pattern_a": "(?<!\\w)mühendishane\\-i bahr\\-i hümâyun(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)mühendishane\\-i berr\\-i hümâyun(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Bahr-i Hümâyun deniz subayı/gemi mühendisi, Berr-i Hümâyun kara/topçu subayı yetiştirir.",
+    "concept_ids": [
+      "tar_3e4c5dbfbbbfa816",
+      "tar_d76db9785ca6a92a"
+    ],
+    "source": "data/subjects/TAR.json#6336,6336,10446",
+    "ipucu": "Bahr=Deniz, Berr=Kara"
+  },
+  {
+    "id": "tar_61ef2ecde1828d37",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Haraci",
+    "term_b": "Mukataa",
+    "pattern_a": "(?<!\\w)haraci(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)mukataa(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Haraci'de mülkiyet gayrimüslimde kalır ve haraç alınır; Mukataa'da gelir doğrudan hazineye aktarılır.",
+    "concept_ids": [
+      "tar_a3230c1d4ca7251e",
+      "tar_e037236c5eb90b30"
+    ],
+    "source": "data/subjects/TAR.json#6815,8160,10900,6815,8166",
+    "ipucu": "Haraci=Toprak mülkiyeti, Mukataa=Devlet geliri"
+  },
+  {
+    "id": "tar_07def4efeba47e5e",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Kethüda",
+    "term_b": "Nakib",
+    "pattern_a": "(?<!\\w)kethüda(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)nakib(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kethüda lonca düzenini sağlayan yönetici, Nakib ise esnafın başı ve temsilcisidir.",
+    "concept_ids": [
+      "tar_9def3cc3da4a6726",
+      "tar_a4970a0db66ba390"
+    ],
+    "source": "data/subjects/TAR.json#6816,6816",
+    "ipucu": "Kethüda=Yönetici, Nakib=Temsilci"
+  },
+  {
+    "id": "tar_3ffeb9dd5f2f4954",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Ehl-i hibre",
+    "term_b": "Kethüda",
+    "pattern_a": "(?<!\\w)ehl\\-i hibre(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)kethüda(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Ehl-i hibre ürün kalitesini denetleyen uzman, Kethüda ise lonca işlerini yürüten görevlidir.",
+    "concept_ids": [
+      "tar_70c6ec55581daca9",
+      "tar_a4970a0db66ba390"
+    ],
+    "source": "data/subjects/TAR.json#6816,6816",
+    "ipucu": "Ehl-i hibre=Denetçi, Kethüda=Yönetici"
+  },
+  {
+    "id": "tar_dfbe39bc8f50d0e3",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Köprülü Mehmet Paşa",
+    "term_b": "Merzifonlu Kara Mustafa Paşa",
+    "pattern_a": "(?<!\\w)köprülü mehmet paşa(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)merzifonlu kara mustafa paşa(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Köprülü Mehmet Paşa devlete güç kazandıran reformcu sadrazamdır; Merzifonlu Kara Mustafa Paşa ise Viyana Kuşatması'nı başlatan sadrazamdır.",
+    "concept_ids": [
+      "tar_3bb34d7edaf9cb3d",
+      "tar_90ed31186da287a3",
+      "tar_a374333ee6ae0cb6",
+      "tar_c7009e5c30ebc321"
+    ],
+    "source": "data/subjects/TAR.json#3567,7708,584,2104,3567",
+    "ipucu": "Biri yükseliş, diğeri çöküş dönemi sadrazamıdır."
+  },
+  {
+    "id": "tar_3db846522e80f5e6",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Augsburg Antlaşması",
+    "term_b": "Westphalia Antlaşması",
+    "pattern_a": "(?<!\\w)augsburg antlaşması(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)westphalia antlaşması(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Augsburg (1555) Protestanlığı Almanya'da tanır; Westphalia (1648) Otuz Yıl Savaşları'nı bitirip modern devletler sistemini başlatır.",
+    "concept_ids": [
+      "tar_6aadcb5408a359f6",
+      "tar_d066fcd9c82ad923"
+    ],
+    "source": "data/subjects/TAR.json#8174,8174",
+    "ipucu": "Augsburg dini, Westphalia siyasi düzeni getirir."
+  },
+  {
+    "id": "tar_d7b5ee1e3ab6c736",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Dârülaceze",
+    "term_b": "Dârülhayr-ı Ali",
+    "pattern_a": "(?<!\\w)dârülaceze(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)dârülhayr\\-ı ali(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Dârülaceze yaşlı, hasta ve kimsesizlere bakım sağlar; Dârülhayr-ı Ali ise kimsesiz çocukları barındırıp eğiten kurumdur.",
+    "concept_ids": [
+      "tar_504f8fa3a7528770",
+      "tar_77bfcd40ee4847ea",
+      "tar_cc895ece7fa27a89"
+    ],
+    "source": "data/subjects/TAR.json#2112,9076,9076",
+    "ipucu": "Biri yaşlı/hasta, diğeri çocuk odaklıdır."
+  },
+  {
+    "id": "tar_d53596a4b0b98d2b",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Pön Savaşları",
+    "term_b": "Nika İsyanı",
+    "pattern_a": "(?<!\\w)pön savaşları(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)nika isyanı(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Pön Savaşları Roma ile Kartaca arasındaki dış savaşlardır; Nika İsyanı ise Bizans'ta iç karışıklık ve halk ayaklanmasıdır.",
+    "concept_ids": [
+      "tar_6108442606930830",
+      "tar_6ae7e7bdb13e1f02"
+    ],
+    "source": "data/subjects/TAR.json#9055,9055",
+    "ipucu": "Biri dış savaş, diğeri iç isyandır."
+  },
+  {
+    "id": "tar_c52d09a6b8b2fbd9",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Meternik sistemi",
+    "term_b": "Viyana Kongresi",
+    "pattern_a": "(?<!\\w)meternik sistemi(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)viyana kongresi(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Viyana Kongresi düzeni kuran toplantıdır; Meternik sistemi bu kongrede kurulan, milliyetçiliği bastıran politik düzendir.",
+    "concept_ids": [
+      "tar_2a691f2437c9a8ed",
+      "tar_e762b4e6ce14e588"
+    ],
+    "source": "data/subjects/TAR.json#2641,4057,5440,2641,4057,5440",
+    "ipucu": "Toplantı vs. Sistem"
+  },
+  {
+    "id": "tar_9113daab0f79b2f4",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Şark Meselesi",
+    "term_b": "Meternik sistemi",
+    "pattern_a": "(?<!\\w)şark meselesi(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)meternik sistemi(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Şark Meselesi Osmanlı'yı parçalama politikasıdır; Meternik sistemi Avrupa'da devrimleri bastırma düzenidir.",
+    "concept_ids": [
+      "tar_2a691f2437c9a8ed",
+      "tar_9bb5077978553b92",
+      "tar_e762b4e6ce14e588"
+    ],
+    "source": "data/subjects/TAR.json#2641,9547,9550,2641,4057,5440",
+    "ipucu": "Osmanlı vs. Avrupa içi"
+  },
+  {
+    "id": "tar_2f3aa9cc0a53eb4a",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Minyatür",
+    "term_b": "Tezhip",
+    "pattern_a": "(?<!\\w)minyatür(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)tezhip(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Minyatür resim sanatıdır; Tezhip ise yazıları altın ve boya ile süsleme sanatıdır.",
+    "concept_ids": [
+      "tar_efbd06d7549fca38",
+      "tar_f75d7c57fe342516"
+    ],
+    "source": "data/subjects/TAR.json#3556,7233,7692,10916",
+    "ipucu": "Resim vs. Süsleme"
+  },
+  {
+    "id": "tar_18a15a834f8e6419",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Hünkar İskelesi Antlaşması",
+    "term_b": "Londra Boğazlar Antlaşması",
+    "pattern_a": "(?<!\\w)hünkar iskelesi antlaşması(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)londra boğazlar antlaşması(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Hünkar İskelesi Rusya'ya Boğazlarda ayrıcalık verdi; Londra Antlaşması bu durumu iptal edip uluslararası statü getirdi.",
+    "concept_ids": [
+      "tar_1eb04304b2fa248e",
+      "tar_228624ea31acc706"
+    ],
+    "source": "data/subjects/TAR.json#8178,10917,10917",
+    "ipucu": "Rusya lehine vs. Uluslararası"
+  },
+  {
+    "id": "tar_e15e8714d9ea1104",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Tepedelenli Ali Paşa",
+    "term_b": "Mora İsyanı",
+    "pattern_a": "(?<!\\w)tepedelenli ali paşa(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)mora isyanı(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Ali Paşa Osmanlı'ya isyan eden bir âyandır; Mora İsyanı Yunan bağımsızlığı için çıkan isyandır.",
+    "concept_ids": [
+      "tar_4bf656552676024f",
+      "tar_6f5916f966d807e7",
+      "tar_e2377eb825274b87"
+    ],
+    "source": "data/subjects/TAR.json#4058,6328,10918,2643,4058,5438",
+    "ipucu": "Âyan isyanı vs. Ulusal isyan"
+  },
+  {
+    "id": "tar_fcafcc5c0d2cd399",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Mit",
+    "term_b": "Destan",
+    "pattern_a": "(?<!\\w)mit(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)destan(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Mit tanrısal/kutsal olayları anlatır; Destan ise milletlerin kahramanlık ve tarihi olaylarını işler.",
+    "concept_ids": [
+      "tar_7758dffe3222ff12",
+      "tar_78198e7ab262449a",
+      "tar_a51d82e6308b7e74"
+    ],
+    "source": "data/subjects/TAR.json#65,59,6308,7231",
+    "ipucu": "Mit'te tanrılar, Destan'da kahramanlar öne çıkar."
+  },
+  {
+    "id": "tar_9b8c7d504f23b5db",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Karluklar",
+    "term_b": "Türgişler",
+    "pattern_a": "(?<!\\w)karluklar(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)türgişler(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Karluklar Talas'ta Abbasilere yardım etti; Türgişler ise Emevi ilerleyişini durduran batıdaki Türk topluluğudur.",
+    "concept_ids": [
+      "tar_03fa49a3db46f87b",
+      "tar_d13b4b7144a9fc27"
+    ],
+    "source": "data/subjects/TAR.json#1578,1578",
+    "ipucu": "Talas = Karluk, Emevi direnişi = Türgiş."
+  },
+  {
+    "id": "tar_87821c10345df6fc",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Harac",
+    "term_b": "Cizye",
+    "pattern_a": "(?<!\\w)harac(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)cizye(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Harac toprak vergisidir; cizye ise gayrimüslimlerden alınan baş vergisidir.",
+    "concept_ids": [
+      "tar_8de61514d360f949",
+      "tar_c78f31339ee7cb96",
+      "tar_e037236c5eb90b30"
+    ],
+    "source": "data/subjects/TAR.json#6815,8160,10900,1108,2638,10921",
+    "ipucu": "Toprak = Harac, Baş = Cizye."
+  },
+  {
+    "id": "tar_1f729a876df71881",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Dinar",
+    "term_b": "Dirhem",
+    "pattern_a": "(?<!\\w)dinar(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)dirhem(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Dinar altın para, dirhem ise gümüş paradır.",
+    "concept_ids": [
+      "tar_bc68a3d0b171f5aa"
+    ],
+    "source": "data/subjects/TAR.json#572,572",
+    "ipucu": "Altın = Dinar, Gümüş = Dirhem."
+  },
+  {
+    "id": "tar_71479f43ad597d03",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Hotin",
+    "term_b": "Çehrin",
+    "pattern_a": "(?<!\\w)hotin(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)çehrin(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Hotin Lehistan'a karşı, Çehrin ise Rusya'ya karşı yapılan seferdir.",
+    "concept_ids": [
+      "tar_0216c3f63334bd73",
+      "tar_03b35423d4c76bc4",
+      "tar_39d537df91060de9",
+      "tar_4a21fe9ff0be32a6",
+      "tar_888b292fec84a23b",
+      "tar_cb443121d0816fce"
+    ],
+    "source": "data/subjects/TAR.json#584,2103,7709,584,8174,9068",
+    "ipucu": "Lehistan = Hotin, Rusya = Çehrin."
+  },
+  {
+    "id": "tar_aede6fa19d5b429a",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Kaplumbağa dizilişi",
+    "term_b": "Turan taktiği",
+    "pattern_a": "(?<!\\w)kaplumbağa dizilişi(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)turan taktiği(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kaplumbağa dizilişi Roma lejyonlarına, Turan taktiği Türk ordularına aittir.",
+    "concept_ids": [
+      "tar_60e0585d604fe8b5",
+      "tar_7fcf9054a49d7173",
+      "tar_869f6fdea4b82a8b"
+    ],
+    "source": "data/subjects/TAR.json#6315,6315,9962",
+    "ipucu": "Roma = Kaplumbağa, Türk = Turan."
+  },
+  {
+    "id": "tar_0154bed75bdae35f",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Lonca",
+    "term_b": "Medrese",
+    "pattern_a": "(?<!\\w)lonca(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)medrese(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Lonca mesleki/esnaf örgütü, medrese ise dini ve ilmi eğitim kurumudur.",
+    "concept_ids": [
+      "tar_01998f7b84bad2a9",
+      "tar_2f57571dd8a96bb1",
+      "tar_5a22ad765f993147",
+      "tar_70c6ec55581daca9",
+      "tar_9042267c46419fcb",
+      "tar_9def3cc3da4a6726",
+      "tar_a197dc06c5970d87",
+      "tar_a4970a0db66ba390",
+      "tar_b0a70fbf7ece7715",
+      "tar_be6a151c1979b8ae",
+      "tar_c9a937aad956dc91",
+      "tar_d40513b71c282691"
+    ],
+    "source": "data/subjects/TAR.json#1122,4062,5434,590,1110,1119",
+    "ipucu": "Esnaf = Lonca, İlim = Medrese."
+  },
+  {
+    "id": "tar_3f09c41ce337a879",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Pençik",
+    "term_b": "Devşirme",
+    "pattern_a": "(?<!\\w)pençik(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)devşirme(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Pençik savaş esirlerinin beşte birinin alınması, devşirme ise Hristiyan çocukların toplanmasıdır.",
+    "concept_ids": [
+      "tar_1a1d9c9a98f1127e",
+      "tar_ec0d9ec0d3cb85a0",
+      "tar_fedb3fcf0fd4ca16"
+    ],
+    "source": "data/subjects/TAR.json#3575,4952,5424,590,1109,1120",
+    "ipucu": "Esir = Pençik, Çocuk = Devşirme."
+  },
+  {
+    "id": "tar_3ea6d690f709c33a",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Sikke tağşişi",
+    "term_b": "Esham-ı Cedide",
+    "pattern_a": "(?<!\\w)sikke tağşişi(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)esham\\-ı cedide(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Tağşiş paranın ayarını düşürme, Esham-ı Cedide iç borçlanma senetleridir.",
+    "concept_ids": [
+      "tar_744d6dc191b958d3",
+      "tar_a805f6a0538b60e3"
+    ],
+    "source": "data/subjects/TAR.json#1131,594,1131",
+    "ipucu": "Ayar düşürme = Tağşiş, Senet = Esham."
+  },
+  {
+    "id": "tar_954077872d9f63d2",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Paris Konferansı",
+    "term_b": "Berlin Kongresi",
+    "pattern_a": "(?<!\\w)paris konferansı(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)berlin kongresi(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Paris (1856) Kırım Savaşı sonrası Osmanlı'yı Avrupa Konseri'ne aldı; Berlin (1878) Ayastefanos'u iptal edip toprak kaybına yol açtı.",
+    "concept_ids": [
+      "tar_acf62d39d46f247b",
+      "tar_c9dc05f381d33c4d"
+    ],
+    "source": "data/subjects/TAR.json#4057,9549,4057,9549",
+    "ipucu": "Paris = Kırım Savaşı sonrası kabul; Berlin = 93 Harbi sonrası paylaşım."
+  },
+  {
+    "id": "tar_55545447e620ff36",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Çok uluslu devlet",
+    "term_b": "Sömürge imparatorluğu",
+    "pattern_a": "(?<!\\w)çok uluslu devlet(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)sömürge imparatorluğu(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Çok uluslu devlet, farklı unsurları tek çatı altında barış içinde yaşatır; Sömürge imparatorluğu ise toprakları işgal edip sömürür.",
+    "concept_ids": [
+      "tar_1d3322f51b0a2b3d",
+      "tar_b102764a46a6dc50"
+    ],
+    "source": "data/subjects/TAR.json#9548,9548",
+    "ipucu": "Osmanlı çok ulusluydu, sömürgeci değildi."
+  },
+  {
+    "id": "tar_c14cbde9ab5c4dd0",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Grek",
+    "term_b": "Latinler",
+    "pattern_a": "(?<!\\w)grek(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)latinler(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Grek, Osmanlı'daki Rum Ortodoks topluluğudur; Latinler ise Katolik Batı Avrupalı halklara verilen genel addır.",
+    "concept_ids": [
+      "tar_06b8e64a99d172c5",
+      "tar_1c5acb83efd92db1",
+      "tar_2acf21544202ac37"
+    ],
+    "source": "data/subjects/TAR.json#569,1126,5440,9548",
+    "ipucu": "Grek = Rum/Ortodoks; Latin = Katolik/Batı."
+  },
+  {
+    "id": "tar_95fc7bd75f42c07d",
+    "relation_type": "confused",
+    "domain": "TAR",
+    "term_a": "Jean Jacques Rousseau",
+    "term_b": "Machiavelli",
+    "pattern_a": "(?<!\\w)jean jacques rousseau(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)machiavelli(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Rousseau, halk egemenliği ve toplum sözleşmesiyle idealisttir; Machiavelli, gücün korunmasını işleyen realist bir yaklaşıma sahiptir.",
+    "concept_ids": [
+      "tar_12628c87e814370d",
+      "tar_814309e5d9c12806"
+    ],
+    "source": "data/subjects/TAR.json#6330,7713,6330",
+    "ipucu": "Rousseau = Halk/İdeal; Machiavelli = Güç/Realist."
   }
 ]

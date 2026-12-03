@@ -5,7 +5,7 @@ export interface VariantQuestion {
   id: string;
   parent_question_id: number;
   subject: SubjectId;
-  tema: 'duz' | 'taktik atış' | 'strateji' | 'rol yapma' | 'futbol' | 'basketbol' | 'voleybol' | 'yarış' | 'moba tarzı';
+  tema: string;
   soru: string;
   secenekler: Question['secenekler'];
   dogru_cevap: Choice;
@@ -13,7 +13,6 @@ export interface VariantQuestion {
   source: string;
 }
 
-const themes = new Set(['duz', 'taktik atış', 'strateji', 'rol yapma', 'futbol', 'basketbol', 'voleybol', 'yarış', 'moba tarzı']);
 const banned = /valorant|minecraft|league\s*of\s*legends|\blol\b|counter\s*strike|\bcs\b/i;
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -25,7 +24,7 @@ export function parseVariantQuestions(value: unknown): VariantQuestion[] {
     if (!record(item) || typeof item.id !== 'string' || !Number.isSafeInteger(item.parent_question_id)
       || !item.id.match(new RegExp(`^gen_${item.parent_question_id}_[1-9][0-9]*$`))
       || typeof item.subject !== 'string' || !/^[A-Z][A-Z0-9_]*$/.test(item.subject)
-      || typeof item.tema !== 'string' || !themes.has(item.tema)
+      || typeof item.tema !== 'string' || !item.tema.trim() || banned.test(item.tema)
       || typeof item.soru !== 'string' || !item.soru.trim() || banned.test(item.soru)
       || !Number.isSafeInteger(item.varyant_tohumu) || typeof item.source !== 'string' || !item.source.trim()
       || !record(item.secenekler) || typeof item.dogru_cevap !== 'string'

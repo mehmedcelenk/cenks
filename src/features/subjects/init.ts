@@ -5,10 +5,13 @@ import { loadAllTopicsToBooklet, setDrawerTab } from './topics.js';
 import {
   addSubjectRow,
   handleIntersectionToggle,
+  renderDrawerSelectorBar,
   removeSubjectRow,
   setProgramMode,
+  setSubject,
   toggleSubjectDropdown,
 } from './selection.js';
+import { initQuestionSourceToggle } from './source-toggle.ts';
 import { startInterleavedExam } from './exam-mode.ts';
 
 let initialized = false;
@@ -16,6 +19,7 @@ let initialized = false;
 export function initSubjects(): void {
   if (initialized) return;
   initialized = true;
+  initQuestionSourceToggle(setSubject, renderDrawerSelectorBar);
   registerActions({
     'open-subject-drawer': () => {
       if (state.bookletFilterMode !== 'all' || state.contentViewMode === 'notes') {
@@ -44,6 +48,9 @@ export function initSubjects(): void {
     },
     'set-drawer-tab': el => {
       if (el.dataset.tab) setDrawerTab(el.dataset.tab);
+    },
+    'toggle-shuffle-selected': () => {
+      notifyStateChange('booklet:refresh');
     },
     'add-subject-row': async () => { await addSubjectRow(); },
     'remove-subject-row': el => {

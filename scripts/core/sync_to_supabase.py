@@ -175,7 +175,14 @@ def prepare_questions(subjects: Optional[List[str]] = None) -> List[Dict[str, An
                 'soru_ar': q.get('soru_ar'),
                 'soru_xray': q.get('soru_xray'),
                 'secenekler_xray': q.get('secenekler_xray'),
-                'dogru_nedeni': q.get('dogru_nedeni')
+                'dogru_nedeni': q.get('dogru_nedeni'),
+                'source_type': q.get('source_type'),
+                'reference_source_id': q.get('reference_source_id'),
+                'license_status': q.get('license_status'),
+                'provider_used': q.get('provider_used'),
+                'generator_model': q.get('generator_model'),
+                'verifier_model': q.get('verifier_model'),
+                'verified': q.get('verified')
             })
     return questions
 

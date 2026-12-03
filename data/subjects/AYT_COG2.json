@@ -37,7 +37,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Ekvator çevresinde bol yağış ve yüksek sıcaklıkla gelişen, tür çeşitliliği çok yüksek ormandır.\n💡 İpucu: Sürekli sıcak ve yağışlı olması tür zenginliğini artırır.\" data-note=\"tropikal yağmur ormanı\" onclick=\"showVocabBubble(this, event)\">Tropikal Yağmur Ormanları</span>, bitki ve hayvan türleri bakımından Dünya'nın en zengin alanlarıdır. Bu alanların tür bakımından zengin olmasının nedenleri arasında aşağıdakilerden hangisi bulunmaz?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Bir yerin Ekvator&#x27;a ve başlangıç meridyenine göre enlem ve boylam değerleriyle belirlenen konumudur.\n💡 İpucu: Enlem ve boylam mutlak konumu verir.\" data-note=\"mutlak konum\" onclick=\"showVocabBubble(this, event)\">Mutlak konumları</span>"
+    }
   },
   {
     "id": 52219,
@@ -57,7 +61,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Denizel ve <span class=\"vocab-word concept-word\" data-tr=\"Deniz etkisinden uzak iç bölgelerde görülen, yazları sıcak kışları soğuk geçen iklim tipidir. Sıcaklık farkları belirgindir.\n💡 İpucu: Karasal iklim ılıman gruptadır, soğuk iklim değildir.\" data-note=\"karasal iklim\" onclick=\"showVocabBubble(this, event)\">karasal</span> olmak üzere iki bölüme ayrılan <span class=\"vocab-word concept-word\" data-tr=\"Deniz, göl, akarsu gibi sulu ortamlarda canlıların oluşturduğu yaşam birliğidir.\n💡 İpucu: Denizel ve karasal (iç su) olarak ikiye ayrılır.\" data-note=\"su ekosistemi\" onclick=\"showVocabBubble(this, event)\">su ekosistemleri</span> <span class=\"vocab-word concept-word\" data-tr=\"Bir alanda yaşayan canlı türlerinin ve bunların oluşturduğu çeşitliliğin bütünüdür. Tür, gen ve ekosistem çeşitliliğini kapsar.\n💡 İpucu: Sıcak-nemli iklim ve engebeli arazide artar, kurak alanlarda azalır.\" data-note=\"biyoçeşitlilik\" onclick=\"showVocabBubble(this, event)\">biyoçeşitlilik</span> açısından dünyanın önemli alanlarını oluştururlar. Bu <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemlerde</span>; suyun fiziksel ve kimyasal özellikleri, durgun veya hareketli olması, sıcaklığı, derinliği, ışık ve besin madde miktarı gibi faktörler <span class=\"vocab-word concept-word\" data-tr=\"Bir alanda yaşayan canlı türlerinin ve bunların oluşturduğu çeşitliliğin bütünüdür. Tür, gen ve ekosistem çeşitliliğini kapsar.\n💡 İpucu: Sıcak-nemli iklim ve engebeli arazide artar, kurak alanlarda azalır.\" data-note=\"biyoçeşitlilik\" onclick=\"showVocabBubble(this, event)\">biyoçeşitlilik</span> üzerinde önemli bir etkiye sahiptir. Bu <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemlerdeki</span> biyoçeşitlilikle ilgili aşağıdakilerden hangisi doğrudur?",
+    "secenekler_xray": {
+      "D": "Akarsuların okyanus veya denize döküldüğü ağız kısmı sıcaklık ve tuzluluk yönünden elverişsiz olduğu için <span class=\"vocab-word concept-word\" data-tr=\"Bir alanda yaşayan canlı türlerinin ve bunların oluşturduğu çeşitliliğin bütünüdür. Tür, gen ve ekosistem çeşitliliğini kapsar.\n💡 İpucu: Sıcak-nemli iklim ve engebeli arazide artar, kurak alanlarda azalır.\" data-note=\"biyoçeşitlilik\" onclick=\"showVocabBubble(this, event)\">biyoçeşitlilik</span> düşüktür."
+    }
   },
   {
     "id": 52220,
@@ -98,7 +106,7 @@
     "sekilli": false,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "Bir ekosistemde canlıların yaşamı için gerekli döngülerden biri de karbon döngüsüdür. Atmosfer, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. kireç taşının ayrışması,\n\nIII. bitkilerin fotosentez yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
+    "soru_xray": "Bir <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemde</span> canlıların yaşamı için gerekli döngülerden biri de <span class=\"vocab-word concept-word\" data-tr=\"Karbonun atmosfer, su, canlılar ve yer kabuğu arasında sürekli yer değiştirmesidir.\n💡 İpucu: Yanma ve solunum karbonu atmosfere verir, fotosentez tutar.\" data-note=\"karbon döngüsü\" onclick=\"showVocabBubble(this, event)\">karbon döngüsüdür</span>. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;yı çevreleyen gaz karışımıdır; canlıları korur ve iklim olaylarını sağlar.\n💡 İpucu: Katmanlara ayrılır, en alt katmanı troposferdir.\" data-note=\"atmosfer\" onclick=\"showVocabBubble(this, event)\">Atmosfer</span>, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. <span class=\"vocab-word concept-word\" data-tr=\"Kalsiyum karbonat içeren, genellikle tortul kökenli bir kayaçtır.\n💡 İpucu: Ayrışması karbon açığa çıkarır.\" data-note=\"kireç taşı\" onclick=\"showVocabBubble(this, event)\">kireç taşının</span> ayrışması,\n\nIII. bitkilerin <span class=\"vocab-word concept-word\" data-tr=\"Bitkilerin güneş ışığıyla su ve karbondioksitten besin üretme olayıdır.\n💡 İpucu: Bu olay atmosferdeki karbonu tutar, açığa çıkarmaz.\" data-note=\"fotosentez\" onclick=\"showVocabBubble(this, event)\">fotosentez</span> yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
   },
   {
     "id": 52222,
@@ -118,7 +126,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "I. Kıyıya yakın kesimler canlı çeşitliliği açısından zengindir.\n\nII. <span class=\"vocab-word concept-word\" data-tr=\"Deniz ve okyanus sularının sürekli yer değiştirmesiyle oluşan su hareketidir.\n💡 İpucu: Akıntılar canlı türlerinin taşınmasında etkilidir.\" data-note=\"akıntı\" onclick=\"showVocabBubble(this, event)\">Akıntılar</span> canlı türlerinin dağılışında önemlidir.\n\nIII. Işığın ulaşamadığı derinliklerde canlı yaşamı yoktur.\n\nDenizel <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemlerle</span> ilgili yukarıdaki ifadelerden hangileri doğrudur?"
   },
   {
     "id": 52223,
@@ -160,8 +169,12 @@
     "puan": 1.0,
     "kredi": 1,
     "secenekler_xray": {
-      "B": "Kurutulan alanlarda <span class=\"vocab-word concept-word\" data-tr=\"Bitki örtüsü yok edilince toprağın üst katmanı **su ve rüzgârla süpürülür**; barajlar alüvyonla dolar, tarım verimi düşer, **çölleşme** başlar. Ama dikkat: erozyon **bulaşıcı hastalık yapmaz**.\n💡 İpucu: **Erozyon = toprak kaybı + çölleşme + baraj dolması**; &#x27;bulaşıcı hastalık&#x27; şıkkı **yanlış** — bu tuzağa düşme.\" data-note=\"Erozyon ve Çölleşme\" onclick=\"showVocabBubble(this, event)\">erozyon</span> riskinin artması"
-    }
+      "B": "Kurutulan alanlarda <span class=\"vocab-word concept-word\" data-tr=\"Bitki örtüsü yok edilince toprağın üst katmanı **su ve rüzgârla süpürülür**; barajlar alüvyonla dolar, tarım verimi düşer, **çölleşme** başlar. Ama dikkat: erozyon **bulaşıcı hastalık yapmaz**.\n💡 İpucu: **Erozyon = toprak kaybı + çölleşme + baraj dolması**; &#x27;bulaşıcı hastalık&#x27; şıkkı **yanlış** — bu tuzağa düşme.\" data-note=\"Erozyon ve Çölleşme\" onclick=\"showVocabBubble(this, event)\">erozyon</span> riskinin artması",
+      "C": "Kurutulan alanlarda <span class=\"vocab-word concept-word\" data-tr=\"Yer kabuğundaki levha hareketleri sonucu oluşan depremdir.\n💡 İpucu: Sulak alan kurutmak deprem oluşturmaz.\" data-note=\"tektonik deprem\" onclick=\"showVocabBubble(this, event)\">tektonik depremlerin</span> artması",
+      "D": "Göl tabanındaki tuzların etkisiyle <span class=\"vocab-word concept-word\" data-tr=\"Toprağın tuz birikmesi veya besin kaybıyla verimsiz hale gelmesidir.\n💡 İpucu: Göl tabanındaki tuzlar çoraklaşmaya yol açar.\" data-note=\"çoraklaşma\" onclick=\"showVocabBubble(this, event)\">çoraklaşma</span> oluşması",
+      "E": "Kurutulan alanlarda <span class=\"vocab-word concept-word\" data-tr=\"Yer altında toprağı doyurmuş, ilk su tabakasında biriken sudur.\n💡 İpucu: Sulak alan kurutulunca taban suyu düşer.\" data-note=\"taban suyu\" onclick=\"showVocabBubble(this, event)\">taban suyu</span> seviyesinin azalması"
+    },
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Bataklık, sazlık, göl ve benzeri sürekli veya mevsimlik su bulunan alanlardır.\n💡 İpucu: Kurutulmaları biyoçeşitliliği azaltır.\" data-note=\"sulak alan\" onclick=\"showVocabBubble(this, event)\">Sulak alanların</span> çeşitli gerekçelerle kurutulması genellikle bazı sorunların ortaya çıkmasına neden olabilmektedir.\n\nAşağıdakilerden hangisi bu sorunlara örnek gösterilemez?"
   },
   {
     "id": 52225,
@@ -181,7 +194,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Denizel <span class=\"vocab-word concept-word\" data-tr=\"Deniz, göl, akarsu gibi sulu ortamlarda canlıların oluşturduğu yaşam birliğidir.\n💡 İpucu: Denizel ve karasal (iç su) olarak ikiye ayrılır.\" data-note=\"su ekosistemi\" onclick=\"showVocabBubble(this, event)\">su ekosistemlerinde</span> canlı çeşitliliğinin okyanus ve denizlerin 200 metre derinliğine kadar olan kısmında daha fazla olduğu görülür.\n\nBu durumun nedenleri arasında aşağıdakilerden hangisinin etkili olduğu söylenemez?",
+    "secenekler_xray": {
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Suda yaşayan, akıntıyla sürüklenen çok küçük bitki ve hayvan topluluğudur.\n💡 İpucu: Planktonlar su yüzeyine yakın yerlerde yaşar.\" data-note=\"plankton\" onclick=\"showVocabBubble(this, event)\">Planktonların</span> suların yüzey kısmında yaşaması"
+    }
   },
   {
     "id": 52226,
@@ -201,7 +218,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Aşağıda <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemi</span> oluşturan cansız unsurlar şematize edilmiştir. Bu şemada numaralandırılan yerlere aşağıdakilerden hangileri getirilmelidir?"
   },
   {
     "id": 52227,
@@ -221,7 +239,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Herhangi bir yerde <span class=\"vocab-word concept-word\" data-tr=\"Bir yerde uzun yıllar boyunca ölçülen ortalama hava koşullarıdır.\n💡 İpucu: Normallerin üzerindeki sıcaklık canlıları olumsuz etkiler.\" data-note=\"mevsim normali\" onclick=\"showVocabBubble(this, event)\">mevsim normallerinin</span> üzerindeki yüksek sıcaklıkların belirli bir süre yaşanması, başta insanlar olmak üzere tüm canlıları etkilemektedir. Aşağıdakilerden hangisi bu durumun ortaya çıkardığı bir olumsuzluk değildir?",
+    "secenekler_xray": {
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Aynı tarlada farklı ürünlerin sırayla yetiştirilmesi yöntemidir.\n💡 İpucu: Toprağın verimini korumak için uygulanır.\" data-note=\"nöbetleşe ekim\" onclick=\"showVocabBubble(this, event)\">Nöbetleşe ekim</span> alanlarının azalması"
+    }
   },
   {
     "id": 52228,
@@ -241,7 +263,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Jeolojik ve jeomorfolojik kökenli <span class=\"vocab-word concept-word\" data-tr=\"Doğal koşulların çok dışına çıkan, seyrek görülen ve büyük etki bırakan doğa olaylarıdır. Kuraklık, sel, fırtına gibi olaylar buna örnektir.\n💡 İpucu: &quot;Normalin çok ötesinde&quot; anlamına gelen sıfattır.\" data-note=\"ekstrem doğa olayı\" onclick=\"showVocabBubble(this, event)\">ekstrem</span> doğa olayları ortaya çıkardığı sonuçlar nedeniyle doğal ve beşerî süreçlerin işleyişini önemli oranda etkilemektedir. Aşağıdakilerden hangisi bu türdeki <span class=\"vocab-word concept-word\" data-tr=\"Doğal koşulların çok dışına çıkan, seyrek görülen ve büyük etki bırakan doğa olaylarıdır. Kuraklık, sel, fırtına gibi olaylar buna örnektir.\n💡 İpucu: &quot;Normalin çok ötesinde&quot; anlamına gelen sıfattır.\" data-note=\"ekstrem doğa olayı\" onclick=\"showVocabBubble(this, event)\">ekstrem</span> olaylar ve sonuçlarından biri değildir?",
+    "secenekler_xray": {
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Toprak ve kaya kütlelerinin yer çekimi etkisiyle yer değiştirmesidir.\n💡 İpucu: Heyelan ve toprak kayması kütle hareketidir.\" data-note=\"kütle hareketi\" onclick=\"showVocabBubble(this, event)\">Kütle hareketlerinin</span> kara yolu ulaşımını engellemesi"
+    }
   },
   {
     "id": 52229,
@@ -262,7 +288,7 @@
     "sekilli": false,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "Bir ekosistemde canlıların yaşamı için gerekli döngülerden biri de karbon döngüsüdür. Atmosfer, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. kireç taşının ayrışması,\n\nIII. bitkilerin fotosentez yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
+    "soru_xray": "Bir <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemde</span> canlıların yaşamı için gerekli döngülerden biri de <span class=\"vocab-word concept-word\" data-tr=\"Karbonun atmosfer, su, canlılar ve yer kabuğu arasında sürekli yer değiştirmesidir.\n💡 İpucu: Yanma ve solunum karbonu atmosfere verir, fotosentez tutar.\" data-note=\"karbon döngüsü\" onclick=\"showVocabBubble(this, event)\">karbon döngüsüdür</span>. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;yı çevreleyen gaz karışımıdır; canlıları korur ve iklim olaylarını sağlar.\n💡 İpucu: Katmanlara ayrılır, en alt katmanı troposferdir.\" data-note=\"atmosfer\" onclick=\"showVocabBubble(this, event)\">Atmosfer</span>, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. <span class=\"vocab-word concept-word\" data-tr=\"Kalsiyum karbonat içeren, genellikle tortul kökenli bir kayaçtır.\n💡 İpucu: Ayrışması karbon açığa çıkarır.\" data-note=\"kireç taşı\" onclick=\"showVocabBubble(this, event)\">kireç taşının</span> ayrışması,\n\nIII. bitkilerin <span class=\"vocab-word concept-word\" data-tr=\"Bitkilerin güneş ışığıyla su ve karbondioksitten besin üretme olayıdır.\n💡 İpucu: Bu olay atmosferdeki karbonu tutar, açığa çıkarmaz.\" data-note=\"fotosentez\" onclick=\"showVocabBubble(this, event)\">fotosentez</span> yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
   },
   {
     "id": 52230,
@@ -282,7 +308,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Aşağıdaki haritada bazı alanlar numaralandırılarak gösterilmiştir. Bu alanların hangilerinde ocak ayında sıcaklığın sıfır derecenin altına düşmesi <span class=\"vocab-word concept-word\" data-tr=\"Doğal koşulların çok dışına çıkan, seyrek görülen ve büyük etki bırakan doğa olaylarıdır. Kuraklık, sel, fırtına gibi olaylar buna örnektir.\n💡 İpucu: &quot;Normalin çok ötesinde&quot; anlamına gelen sıfattır.\" data-note=\"ekstrem doğa olayı\" onclick=\"showVocabBubble(this, event)\">ekstrem</span> bir durum olarak kabul edilebilir?"
   },
   {
     "id": 52231,
@@ -302,7 +329,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52232,
@@ -345,7 +373,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52234,
@@ -365,7 +394,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Kurak ve yarı kurak alanlarda, iklim değişiklikleri ve insan faaliyetlerinin etkisiyle toprakta ve ekolojik şartlarda bozulmalar oluşabilir. Arazinin niteliğindeki bu tür bozulmaların son aşaması ise <span class=\"vocab-word concept-word\" data-tr=\"Kurak alanlarda toprağın ve ekolojik yapının bozularak verimsizleşmesidir.\n💡 İpucu: Aşırı otlatma ve yanlış sulama süreci hızlandırır.\" data-note=\"çölleşme\" onclick=\"showVocabBubble(this, event)\">çölleşme</span> olarak adlandırılır. <span class=\"vocab-word concept-word\" data-tr=\"Kurak alanlarda toprağın ve ekolojik yapının bozularak verimsizleşmesidir.\n💡 İpucu: Aşırı otlatma ve yanlış sulama süreci hızlandırır.\" data-note=\"çölleşme\" onclick=\"showVocabBubble(this, event)\">Çölleşme</span> sonucunda ekolojik ve ekonomik yapıda çeşitli kayıplar meydana gelir.\n\nBu arazilerde aşağıdaki uygulamalardan hangisinin yapılması, çölleşmeye karşı alınacak bir önlem olarak gösterilemez?"
   },
   {
     "id": 52235,
@@ -385,7 +415,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52236,
@@ -425,7 +456,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Aşağıda, Türkiye'nin 2017 yılı nüfusu baz alınarak TÜİK tarafından hazırlanan ve Türkiye'nin 2018-2080 yılları arasındaki nüfusunun <span class=\"vocab-word concept-word\" data-tr=\"Gelecekteki nüfusun mevcut verilere dayanılarak tahmin edilmesidir. Doğum, ölüm ve göç oranlarına göre hesaplanır.\n💡 İpucu: Nüfus projeksiyonu, nüfus projeksiyonu grafikleri nüfusun artış veya azalış eğilimini gösterir.\" data-note=\"Nüfus Projeksiyonu\" onclick=\"showVocabBubble(this, event)\">olası durumunu gösteren</span> bir grafik verilmiştir. Grafikte yatay eksende yıllar (2018'den 2080'e kadar), dikey eksende toplam nüfus miktarı yer almaktadır. Grafikte nüfusun 2018'den itibaren artarak 2069 yılında en yüksek değerine ulaştığı, 2069 yılından sonra ise azalmaya başladığı görülmektedir. Yalnızca grafikteki bilgiler dikkate alındığında nüfusun geleceğiyle ilgili olarak,\n\nI. 2069 yılından sonra toplam nüfus miktarı azalacaktır.\n\nII. 2040 yılına kadar olan nüfus artışında göçler etkili olacaktır.\n\nIII. 2040-2069 yılları arasında nüfus miktarı sürekli artacaktır.\n\nyargılarından hangilerinin gerçekleşmesi beklenir?"
   },
   {
     "id": 52238,
@@ -448,7 +480,8 @@
     "kredi": 1,
     "soru_xray": "Türkiye'de; doğum, ölüm ve göçler sonucu değişen nüfus özelliklerine bağlı olarak belirli dönemlerde farklı nitelikte <span class=\"vocab-word concept-word\" data-tr=\"Ülkeler nüfusuna **üç farklı reçete** yazar: **artırmak** (gelişmiş, yaşlı ülkeler — teşvik/çocuk parası), **azaltmak** (aşırı kalabalık gelişmekte olanlar — Çin&#x27;in tek çocuk politikası gibi), **niteliği iyileştirmek** (eğitim-sağlık yatırımı).\n💡 İpucu: **Gelişmiş=artır, kalabalık gelişmekte=azalt, her ikisi de nitelik**; &#x27;tek çocuk politikası&#x27; = azaltmaya yönelik.\" data-note=\"Nüfus Politikaları\" onclick=\"showVocabBubble(this, event)\">nüfus politikaları</span> uygulanmıştır. Bunlardan biri de 1923 ile 1963 arası dönem olup bu dönemde nüfusun artırılmasına yönelik politikalar izlenmiştir.\n\nAşağıdakilerden hangisi bu dönemde uygulanan nüfus politikalarının gerekçelerinden biridir?",
     "secenekler_xray": {
-      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Akdeniz iklimi yazın sıcak-kurak, kışın ılık-yağışlıdır (Maki); Muson yazın aşırı yağışlıdır; Karasal iklimde sıcaklık farkı yüksektir.\n💡 İpucu: &#x27;Yazı sıcak-kurak, kışı ılık-yağışlı, bitki örtüsü zeytin/maki&#x27; = **Akdeniz İklimi**. &#x27;Yaz yağmuruyla pirinç yetiştirilen Asya&#x27; = **Muson İklimi**.\" data-note=\"İklim Tipleri ve Biyocoğrafya\" onclick=\"showVocabBubble(this, event)\">Makineleşme</span> sonucu tarım alanında iş gücüne duyulan ihtiyacın azalması"
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Akdeniz iklimi yazın sıcak-kurak, kışın ılık-yağışlıdır (Maki); Muson yazın aşırı yağışlıdır; Karasal iklimde sıcaklık farkı yüksektir.\n💡 İpucu: &#x27;Yazı sıcak-kurak, kışı ılık-yağışlı, bitki örtüsü zeytin/maki&#x27; = **Akdeniz İklimi**. &#x27;Yaz yağmuruyla pirinç yetiştirilen Asya&#x27; = **Muson İklimi**.\" data-note=\"İklim Tipleri ve Biyocoğrafya\" onclick=\"showVocabBubble(this, event)\">Makineleşme</span> sonucu tarım alanında iş gücüne duyulan ihtiyacın azalması",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Çalışabilecek kişilerin iş bulup çalıştırılması durumudur.\n💡 İpucu: İstihdam sorunu işsizliğin artması demektir.\" data-note=\"istihdam\" onclick=\"showVocabBubble(this, event)\">İstihdam</span> sorunları sebebiyle işsizliğin artması"
     }
   },
   {
@@ -490,7 +523,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Türkiye'de geçmişte yaşanan savaşların nüfusta meydana getirdiği etkiler cumhuriyetin ilk yıllarındaki <span class=\"vocab-word concept-word\" data-tr=\"Bir alanda yaşayan insan sayısını ve özelliklerini belirlemek için yapılan sayma işlemi.\n💡 İpucu: Sayımın kısa sürede ve eş zamanlı yapılması doğruluğu artırır.\" data-note=\"nüfus sayımı\" onclick=\"showVocabBubble(this, event)\">nüfus sayımlarının</span> sonuçlarına belirgin olarak yansımıştır. Bu etkilerden biri de nüfus artış hızının düşük olmasıdır. Bu nedenle özellikle 1965 yılına kadar olan süreçte nüfus artışını teşvik etmeye yönelik bazı uygulamalar yapılmıştır.\n\nAşağıdakilerden hangisi bu uygulamalardan biridir?"
   },
   {
     "id": 52241,
@@ -530,7 +564,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Şehirlerin etki alanları birbirinden farklıdır. Örneğin New York'un günümüzdeki küresel <span class=\"vocab-word concept-word\" data-tr=\"Bir şehrin veya merkezin ekonomik, kültürel ve idari olarak çevresindeki yerlere ve dünyaya yaydığı güç ve nüfuz bölgesidir. Fonksiyonları ne kadar çeşitli ve güçlüyse etki alanı o kadar geniştir.\n💡 İpucu: New York gibi küresel şehirlerin etki alanı dünya çapındayken, küçük kasabalarınki sadece yakın çevresidir.\" data-note=\"Etki Alanı\" onclick=\"showVocabBubble(this, event)\">etki alanı</span> Kiev'den daha geniştir.\n\nAşağıdakilerden hangisi bu durumun temel nedenidir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Bir yerin Ekvator&#x27;a ve başlangıç meridyenine göre enlem ve boylam değerleriyle belirlenen konumudur.\n💡 İpucu: Enlem ve boylam mutlak konumu verir.\" data-note=\"mutlak konum\" onclick=\"showVocabBubble(this, event)\">Mutlak konumları</span>"
+    }
   },
   {
     "id": 52243,
@@ -550,7 +588,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52244,
@@ -570,7 +609,10 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "B": "Nüfusta <span class=\"vocab-word concept-word\" data-tr=\"Toplumun zenginlik, meslek ve güç bakımından farklı katmanlara ayrılmasıdır. İlk şehir yerleşmelerinin ortaya çıkışında belirleyici değildir.\n💡 İpucu: İlk şehirler su, tarım toprağı ve elverişli iklim gibi doğal koşulların bir arada olduğu yerlerde kurulmuştur.\" data-note=\"Sosyal Tabakalaşma\" onclick=\"showVocabBubble(this, event)\">sosyal tabakalaşma</span>"
+    }
   },
   {
     "id": 52245,
@@ -611,7 +653,7 @@
     "sekilli": false,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "Bir ekosistemde canlıların yaşamı için gerekli döngülerden biri de karbon döngüsüdür. Atmosfer, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. kireç taşının ayrışması,\n\nIII. bitkilerin fotosentez yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
+    "soru_xray": "Bir <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemde</span> canlıların yaşamı için gerekli döngülerden biri de <span class=\"vocab-word concept-word\" data-tr=\"Karbonun atmosfer, su, canlılar ve yer kabuğu arasında sürekli yer değiştirmesidir.\n💡 İpucu: Yanma ve solunum karbonu atmosfere verir, fotosentez tutar.\" data-note=\"karbon döngüsü\" onclick=\"showVocabBubble(this, event)\">karbon döngüsüdür</span>. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;yı çevreleyen gaz karışımıdır; canlıları korur ve iklim olaylarını sağlar.\n💡 İpucu: Katmanlara ayrılır, en alt katmanı troposferdir.\" data-note=\"atmosfer\" onclick=\"showVocabBubble(this, event)\">Atmosfer</span>, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. <span class=\"vocab-word concept-word\" data-tr=\"Kalsiyum karbonat içeren, genellikle tortul kökenli bir kayaçtır.\n💡 İpucu: Ayrışması karbon açığa çıkarır.\" data-note=\"kireç taşı\" onclick=\"showVocabBubble(this, event)\">kireç taşının</span> ayrışması,\n\nIII. bitkilerin <span class=\"vocab-word concept-word\" data-tr=\"Bitkilerin güneş ışığıyla su ve karbondioksitten besin üretme olayıdır.\n💡 İpucu: Bu olay atmosferdeki karbonu tutar, açığa çıkarmaz.\" data-note=\"fotosentez\" onclick=\"showVocabBubble(this, event)\">fotosentez</span> yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
   },
   {
     "id": 52247,
@@ -651,7 +693,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Ekonomik açıdan yeterince kalkınmamış bazı ülkeler çeşitli <span class=\"vocab-word concept-word\" data-tr=\"Sanayide işlenmek üzere kullanılan doğal veya yarı işlenmiş maddedir. Sanayi tesislerinin yer seçiminde belirleyici faktörlerden biridir.\n💡 İpucu: Ham madde kaynağına yakın kurulan sanayiler nakliye maliyetini düşürür.\" data-note=\"Ham Madde\" onclick=\"showVocabBubble(this, event)\">ham madde</span> kaynaklarına sahip olmalarına rağmen bunları işleyerek mamul maddeye dönüştürecek sanayileri yetersiz olduğu için, ihtiyaç duydukları işlenmiş ürünleri diğer ülkelerden satın alırlar.\n\nKalkınmamış bazı ülkelerde görülen bu durum üzerinde, aşağıdakilerden hangisinin etkisi daha fazladır?"
   },
   {
     "id": 52249,
@@ -671,7 +714,13 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Yer altından çıkarılan, çoğunluğu metan gazından oluşan fosil yakıttır. Temiz yanması nedeniyle konut ısınması ve sanayide yaygın kullanılır.\n💡 İpucu: Türkiye&#x27;nin en büyük doğal gaz çıkarma tesisi Zonguldak&#x27;ın offshore (deniz içi) sahasındadır.\" data-note=\"Doğal Gaz\" onclick=\"showVocabBubble(this, event)\">Doğal gaz</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Fosil yakıtların en kalorilisi olan ve derinlerde oluşmuş sert kömür türüdür. Demir-çelik sanayisinde kok tesislerinde kullanılır.\n💡 İpucu: Türkiye&#x27;de taş kömürü üretiminin büyük bölümü Zonguldak havzasında yapılır.\" data-note=\"Taş Kömürü\" onclick=\"showVocabBubble(this, event)\">Taş kömürü</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Yer altındaki sıcak su ve buharın ısıtma ve elektrik üretiminde kullanılmasıyla elde edilen enerjidir. Yenilenebilir bir kaynak olduğu için tükenme riski taşımaz.\n💡 İpucu: Türkiye jeotermal bakımından zengindir; Denizli, Aydın ve Manisa bu enerjiden yararlanan illerimizdendir.\" data-note=\"Jeotermal Enerji\" onclick=\"showVocabBubble(this, event)\">Jeotermal</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Kalorisi düşük, genç ve yumuşak bir kömür türüdür. Termik santrallerde elektrik üretiminde yaygın olarak kullanılır.\n💡 İpucu: Türkiye&#x27;nin en bol rezervli fosil yakıtı linyittir; Afşin-Elbistan ve Soma önemli havzalarıdır.\" data-note=\"Linyit\" onclick=\"showVocabBubble(this, event)\">Linyit</span>"
+    }
   },
   {
     "id": 52250,
@@ -691,7 +740,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52251,
@@ -731,7 +781,14 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "I numaralı yer, Türkiye'de <span class=\"vocab-word concept-word\" data-tr=\"Fosil yakıtların en kalorilisi olan ve derinlerde oluşmuş sert kömür türüdür. Demir-çelik sanayisinde kok tesislerinde kullanılır.\n💡 İpucu: Türkiye&#x27;de taş kömürü üretiminin büyük bölümü Zonguldak havzasında yapılır.\" data-note=\"Taş Kömürü\" onclick=\"showVocabBubble(this, event)\">taş kömürü</span> üretiminde büyük bir paya sahiptir.",
+      "B": "II numaralı yerde Türkiye'nin en büyük <span class=\"vocab-word concept-word\" data-tr=\"Yer altından çıkarılan, çoğunluğu metan gazından oluşan fosil yakıttır. Temiz yanması nedeniyle konut ısınması ve sanayide yaygın kullanılır.\n💡 İpucu: Türkiye&#x27;nin en büyük doğal gaz çıkarma tesisi Zonguldak&#x27;ın offshore (deniz içi) sahasındadır.\" data-note=\"Doğal Gaz\" onclick=\"showVocabBubble(this, event)\">doğal gaz</span> çıkarımı yapan tesisi bulunmaktadır.",
+      "C": "III numaralı yer, Türkiye'nin önemli <span class=\"vocab-word concept-word\" data-tr=\"Paslanmaz çelik ve madeni para yapımında kullanılan, Türkiye&#x27;nin en önemli maden ihracat kalemlerinden birini oluşturan metalik bir cevherdir.\n💡 İpucu: Türkiye dünya krom rezervi bakımından önde gelen ülkelerdendir; başlıca sahaları Elazığ-Harput, Guleman ve Fethiye-Köyceğiz&#x27;dir.\" data-note=\"Krom\" onclick=\"showVocabBubble(this, event)\">krom</span> rezervine sahip sahalarından biridir.",
+      "D": "IV numaralı yer, Türkiye'nin önemli <span class=\"vocab-word concept-word\" data-tr=\"Demir-çelik sanayinin temel ham maddesi olan, yer altından çıkarılan metalik mineraldir.\n💡 İpucu: Türkiye&#x27;de başlıca demir cevheri sahaları Divriği (Sivas), Hekimhan (Malatya) ve Saimbeyli&#x27;dir (Adana).\" data-note=\"Demir Cevheri\" onclick=\"showVocabBubble(this, event)\">demir cevheri</span> sahalarından biridir.",
+      "E": "V numaralı yerde Türkiye'nin önemli <span class=\"vocab-word concept-word\" data-tr=\"Elektrik ve elektronik sanayinde iletken özelliği nedeniyle yaygın kullanılan kırmızı renkli metalik bir cevherdir.\n💡 İpucu: Türkiye&#x27;de en önemli bakır işletmeleri Murgul (Artvin), Küre (Kastamonu) ve Ergani (Diyarbakır) civarındadır.\" data-note=\"Bakır\" onclick=\"showVocabBubble(this, event)\">bakır</span> işletmelerinden biri kurulmuştur."
+    }
   },
   {
     "id": 52253,
@@ -751,7 +808,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52254,
@@ -771,7 +829,10 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Sanayide işlenmek üzere kullanılan doğal veya yarı işlenmiş maddedir. Sanayi tesislerinin yer seçiminde belirleyici faktörlerden biridir.\n💡 İpucu: Ham madde kaynağına yakın kurulan sanayiler nakliye maliyetini düşürür.\" data-note=\"Ham Madde\" onclick=\"showVocabBubble(this, event)\">Ham madde</span>"
+    }
   },
   {
     "id": 52255,
@@ -791,7 +852,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52256,
@@ -811,7 +873,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Kimyasal girdi kullanmadan, her aşaması kontrollü ve sertifikalı tarım üretim biçimidir. Toprağı, suyu ve insan sağlığını korumayı amaçlar.\n💡 İpucu: Organik tarım, organik tarım verimi artırmayı değil, güvenilir gıda üretmeyi ve doğayı korumayı hedefler.\" data-note=\"Organik Tarım\" onclick=\"showVocabBubble(this, event)\">Organik tarım</span>, tohumun toprağa bırakılmasından hasada kadar olan süreçte kimyasal girdi kullanmadan her aşaması kontrollü ve sertifikalı bir üretim biçimidir. Türkiye'de bu üretim biçimi son yıllarda artarak devam etmektedir.\n\nAşağıdakilerden hangisi bu <span class=\"vocab-word concept-word\" data-tr=\"Toprağı işleyerek bitkisel ve hayvansal ürün elde etme faaliyetidir.\n💡 İpucu: Tarımın ekonomideki payı azalsa da üretim miktarı her zaman azalmaz; verim artabilir.\" data-note=\"tarımsal üretim\" onclick=\"showVocabBubble(this, event)\">tarımsal üretim</span> biçiminin temel amaçlarından biri değildir?"
   },
   {
     "id": 52257,
@@ -831,7 +894,15 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Türkiye'de elektrik elde etmek için kullanılan enerji kaynakları giderek çeşitlenmekle birlikte <span class=\"vocab-word concept-word\" data-tr=\"Tükenmeyen veya hızla yenilenebilen enerji kaynaklarıdır. Güneş, rüzgâr, hidrolik, jeotermal ve biyoenerji bu gruba girer.\n💡 İpucu: Yenilenebilir enerji kaynakları, yenilenebilir enerji kaynakları çevre kirliliği yaratmaz ve tükenme riski taşımaz.\" data-note=\"Yenilenebilir Enerji Kaynakları\" onclick=\"showVocabBubble(this, event)\">yenilenebilir enerji kaynaklarının</span> toplam enerji üretimi içerisindeki payı da giderek artmaktadır.\n\nBuna göre günümüzde <span class=\"vocab-word concept-word\" data-tr=\"Tükenmeyen veya hızla yenilenebilen enerji kaynaklarıdır. Güneş, rüzgâr, hidrolik, jeotermal ve biyoenerji bu gruba girer.\n💡 İpucu: Yenilenebilir enerji kaynakları, yenilenebilir enerji kaynakları çevre kirliliği yaratmaz ve tükenme riski taşımaz.\" data-note=\"Yenilenebilir Enerji Kaynakları\" onclick=\"showVocabBubble(this, event)\">yenilenebilir enerji kaynakları</span> içerisinde en fazla pay aşağıdakilerden hangisine aittir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Rüzgârın hareketinden yararlanılarak elektrik üretilen yenilenebilir enerjidir.\n💡 İpucu: Rüzgâr türbinleri rüzgâr enerjisini elektriğe çevirir.\" data-note=\"Rüzgâr enerjisi\" onclick=\"showVocabBubble(this, event)\">Rüzgâr enerjisi</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Akan suyun gücünden yararlanılarak elektrik üretilen yenilenebilir enerjidir.\n💡 İpucu: Hidroelektrik santraller hidrolik enerjiyi kullanır.\" data-note=\"Hidrolik enerji\" onclick=\"showVocabBubble(this, event)\">Hidrolik enerji</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Güneş ışınlarından elektrik veya ısı elde edilmesidir. Güneşlenme süresi uzun bölgelerde daha verimlidir.\n💡 İpucu: Güneş enerjisi, güneş enerjisi Akdeniz ve Güneydoğu Anadolu bölgelerinde daha çok kullanılır.\" data-note=\"Güneş Enerjisi\" onclick=\"showVocabBubble(this, event)\">Güneş enerjisi</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Bitki, hayvan atıkları gibi organik maddelerden elde edilen enerjidir. Yakıt ve elektrik üretiminde kullanılır.\n💡 İpucu: Biyoenerji, biyoenerji tarımsal atıkların değerlendirilmesiyle çevreci bir enerji sağlar.\" data-note=\"Biyoenerji\" onclick=\"showVocabBubble(this, event)\">Biyoenerji</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Yer altındaki sıcak su ve buharın ısıtma ve elektrik üretiminde kullanılmasıyla elde edilen enerjidir. Yenilenebilir bir kaynak olduğu için tükenme riski taşımaz.\n💡 İpucu: Türkiye jeotermal bakımından zengindir; Denizli, Aydın ve Manisa bu enerjiden yararlanan illerimizdendir.\" data-note=\"Jeotermal Enerji\" onclick=\"showVocabBubble(this, event)\">Jeotermal</span> enerji"
+    }
   },
   {
     "id": 52258,
@@ -851,7 +922,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "Bor ve <span class=\"vocab-word concept-word\" data-tr=\"Paslanmaz çelik ve madeni para yapımında kullanılan, Türkiye&#x27;nin en önemli maden ihracat kalemlerinden birini oluşturan metalik bir cevherdir.\n💡 İpucu: Türkiye dünya krom rezervi bakımından önde gelen ülkelerdendir; başlıca sahaları Elazığ-Harput, Guleman ve Fethiye-Köyceğiz&#x27;dir.\" data-note=\"Krom\" onclick=\"showVocabBubble(this, event)\">krom</span> gibi bazı <span class=\"vocab-word concept-word\" data-tr=\"Yer kabuğunda bulunan madenler ve enerji kaynaklarıdır. Bor, krom gibi madenler Türkiye&#x27;nin zengin yer altı kaynakları arasındadır.\n💡 İpucu: Yer altı kaynakları, yer altı kaynakları Türkiye&#x27;de bor ve krom rezervleri bakımından dünyada öne çıkar.\" data-note=\"Yer Altı Kaynakları\" onclick=\"showVocabBubble(this, event)\">yer altı kaynakları</span> bakımından zengin rezerve sahiptir.",
+      "C": "Enerji üretiminde en yüksek pay <span class=\"vocab-word concept-word\" data-tr=\"Güneş, rüzgâr ve su gibi kendini sürekli yenileyen kaynaklardan elde edilen enerjidir.\n💡 İpucu: Tükenmez ve çevreye daha az zarar verir.\" data-note=\"yenilenebilir enerji\" onclick=\"showVocabBubble(this, event)\">yenilenebilir enerji</span> kaynaklarına aittir."
+    }
   },
   {
     "id": 52259,
@@ -891,7 +966,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52261,
@@ -911,7 +987,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Aşağıda, Türkiye'nin 2017 yılı nüfusu baz alınarak TÜİK tarafından hazırlanan ve Türkiye'nin 2018-2080 yılları arasındaki nüfusunun <span class=\"vocab-word concept-word\" data-tr=\"Gelecekteki nüfusun mevcut verilere dayanılarak tahmin edilmesidir. Doğum, ölüm ve göç oranlarına göre hesaplanır.\n💡 İpucu: Nüfus projeksiyonu, nüfus projeksiyonu grafikleri nüfusun artış veya azalış eğilimini gösterir.\" data-note=\"Nüfus Projeksiyonu\" onclick=\"showVocabBubble(this, event)\">olası durumunu gösteren</span> bir grafik verilmiştir. Grafikte yatay eksende yıllar (2018'den 2080'e kadar), dikey eksende toplam nüfus miktarı yer almaktadır. Grafikte nüfusun 2018'den itibaren artarak 2069 yılında en yüksek değerine ulaştığı, 2069 yılından sonra ise azalmaya başladığı görülmektedir. Yalnızca grafikteki bilgiler dikkate alındığında nüfusun geleceğiyle ilgili olarak,\n\nI. 2069 yılından sonra toplam nüfus miktarı azalacaktır.\n\nII. 2040 yılına kadar olan nüfus artışında göçler etkili olacaktır.\n\nIII. 2040-2069 yılları arasında nüfus miktarı sürekli artacaktır.\n\nyargılarından hangilerinin gerçekleşmesi beklenir?"
   },
   {
     "id": 52262,
@@ -932,7 +1009,7 @@
     "sekilli": false,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "Bir ekosistemde canlıların yaşamı için gerekli döngülerden biri de karbon döngüsüdür. Atmosfer, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. kireç taşının ayrışması,\n\nIII. bitkilerin fotosentez yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
+    "soru_xray": "Bir <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemde</span> canlıların yaşamı için gerekli döngülerden biri de <span class=\"vocab-word concept-word\" data-tr=\"Karbonun atmosfer, su, canlılar ve yer kabuğu arasında sürekli yer değiştirmesidir.\n💡 İpucu: Yanma ve solunum karbonu atmosfere verir, fotosentez tutar.\" data-note=\"karbon döngüsü\" onclick=\"showVocabBubble(this, event)\">karbon döngüsüdür</span>. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;yı çevreleyen gaz karışımıdır; canlıları korur ve iklim olaylarını sağlar.\n💡 İpucu: Katmanlara ayrılır, en alt katmanı troposferdir.\" data-note=\"atmosfer\" onclick=\"showVocabBubble(this, event)\">Atmosfer</span>, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. <span class=\"vocab-word concept-word\" data-tr=\"Kalsiyum karbonat içeren, genellikle tortul kökenli bir kayaçtır.\n💡 İpucu: Ayrışması karbon açığa çıkarır.\" data-note=\"kireç taşı\" onclick=\"showVocabBubble(this, event)\">kireç taşının</span> ayrışması,\n\nIII. bitkilerin <span class=\"vocab-word concept-word\" data-tr=\"Bitkilerin güneş ışığıyla su ve karbondioksitten besin üretme olayıdır.\n💡 İpucu: Bu olay atmosferdeki karbonu tutar, açığa çıkarmaz.\" data-note=\"fotosentez\" onclick=\"showVocabBubble(this, event)\">fotosentez</span> yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
   },
   {
     "id": 52263,
@@ -952,7 +1029,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52264,
@@ -972,7 +1050,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Cumhuriyet'in ilk yıllarında hemen her alanda olduğu gibi sanayi alanında da önemli yatırımlar yapılmış ve bazı <span class=\"vocab-word concept-word\" data-tr=\"Sanayileşme ve nüfus artışı sonucu köy veya kasabaların büyüyerek şehir hâline gelmesidir.\n💡 İpucu: Kırsal yerleşmenin şehre dönüşmesi, kırsal yerleşmenin şehre dönüşmesi sanayi yatırımları yeni şehirlerin doğuşunu hızlandırır.\" data-note=\"Kırsal Yerleşmenin Şehre Dönüşmesi\" onclick=\"showVocabBubble(this, event)\">kırsal yerleşmeler hızla büyüyerek bir şehre dönüşmüştür</span>.\n\nAşağıdakilerden hangisi bu duruma örnek gösterilebilir?"
   },
   {
     "id": 52265,
@@ -994,8 +1073,9 @@
     "puan": 1.0,
     "kredi": 1,
     "secenekler_xray": {
-      "E": "<span class=\"vocab-word concept-word\" data-tr=\"**Doğadan/topraktan ham madde çıkarma** işidir: tarım, hayvancılık, ormancılık, madencilik, balıkçılık. Az gelişmiş ülkelerde çalışan nüfusun büyük kısmı buradadır — tıpkı Anadolu&#x27;nun &#x27;toprak ana&#x27; kültürü gibi.\n💡 İpucu: Anahtar kelime **&#x27;ham madde / doğadan elde etme&#x27;**; fabrika yok, işleme yok, sadece **toprak ve doğa**.\" data-note=\"Birincil Ekonomik Faaliyetler (Tarım, Maden, Hayvancılık)\" onclick=\"showVocabBubble(this, event)\">Birincil sektördeki</span> istihdam oranının artması"
-    }
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"**Doğadan/topraktan ham madde çıkarma** işidir: tarım, hayvancılık, ormancılık, madencilik, balıkçılık. Az gelişmiş ülkelerde çalışan nüfusun büyük kısmı buradadır — tıpkı Anadolu&#x27;nun &#x27;toprak ana&#x27; kültürü gibi.\n💡 İpucu: Anahtar kelime **&#x27;ham madde / doğadan elde etme&#x27;**; fabrika yok, işleme yok, sadece **toprak ve doğa**.\" data-note=\"Birincil Ekonomik Faaliyetler (Tarım, Maden, Hayvancılık)\" onclick=\"showVocabBubble(this, event)\">Birincil sektördeki</span> <span class=\"vocab-word concept-word\" data-tr=\"Çalışabilecek kişilerin iş bulup çalıştırılması durumudur.\n💡 İpucu: İstihdam sorunu işsizliğin artması demektir.\" data-note=\"istihdam\" onclick=\"showVocabBubble(this, event)\">istihdam</span> oranının artması"
+    },
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Ülkeler arasındaki ekonomik, kültürel ve siyasi bağların giderek güçlenip dünyanın tek bir pazar gibi bütünleşmesi sürecidir.\n💡 İpucu: &#x27;Küre&#x27; kökü, dünyanın bütününü kapsayan bir bütünleşmeyi çağrıştırır.\" data-note=\"Küreselleşme\" onclick=\"showVocabBubble(this, event)\">Küreselleşme</span> ve yüksek teknolojiye bağlı olarak geleceğin ekonomisinde ticari örgütlenmenin artacağı ve dünyanın büyük bir <span class=\"vocab-word concept-word\" data-tr=\"Üretilen malların satılmak üzere sunulduğu ve tüketildiği alandır. Gelişmiş ülkeler hem üretim hem de pazar alanı durumundayken, gelişmekte olan ülkeler genellikle ham madde sunar.\n💡 İpucu: Pazar alanı olabilmek için yer altı zenginliği değil, satın alma gücü yüksek tüketici kitlesi gerekir.\" data-note=\"Pazar Alanı\" onclick=\"showVocabBubble(this, event)\">pazar alanı</span> hâline geleceği öngörülmektedir.\n\nAşağıdakilerden hangisi bu öngörüye uygun değildir?"
   },
   {
     "id": 52266,
@@ -1016,7 +1096,7 @@
     "sekilli": false,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "Bir ekosistemde canlıların yaşamı için gerekli döngülerden biri de karbon döngüsüdür. Atmosfer, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. kireç taşının ayrışması,\n\nIII. bitkilerin fotosentez yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
+    "soru_xray": "Bir <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemde</span> canlıların yaşamı için gerekli döngülerden biri de <span class=\"vocab-word concept-word\" data-tr=\"Karbonun atmosfer, su, canlılar ve yer kabuğu arasında sürekli yer değiştirmesidir.\n💡 İpucu: Yanma ve solunum karbonu atmosfere verir, fotosentez tutar.\" data-note=\"karbon döngüsü\" onclick=\"showVocabBubble(this, event)\">karbon döngüsüdür</span>. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;yı çevreleyen gaz karışımıdır; canlıları korur ve iklim olaylarını sağlar.\n💡 İpucu: Katmanlara ayrılır, en alt katmanı troposferdir.\" data-note=\"atmosfer\" onclick=\"showVocabBubble(this, event)\">Atmosfer</span>, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. <span class=\"vocab-word concept-word\" data-tr=\"Kalsiyum karbonat içeren, genellikle tortul kökenli bir kayaçtır.\n💡 İpucu: Ayrışması karbon açığa çıkarır.\" data-note=\"kireç taşı\" onclick=\"showVocabBubble(this, event)\">kireç taşının</span> ayrışması,\n\nIII. bitkilerin <span class=\"vocab-word concept-word\" data-tr=\"Bitkilerin güneş ışığıyla su ve karbondioksitten besin üretme olayıdır.\n💡 İpucu: Bu olay atmosferdeki karbonu tutar, açığa çıkarmaz.\" data-note=\"fotosentez\" onclick=\"showVocabBubble(this, event)\">fotosentez</span> yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
   },
   {
     "id": 52267,
@@ -1036,7 +1116,10 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "B": "Birincil faaliyetlerde <span class=\"vocab-word concept-word\" data-tr=\"Çalışabilecek kişilerin iş bulup çalıştırılması durumudur.\n💡 İpucu: İstihdam sorunu işsizliğin artması demektir.\" data-note=\"istihdam\" onclick=\"showVocabBubble(this, event)\">istihdam</span> edilen nüfus oranının yükselmesi"
+    }
   },
   {
     "id": 52268,
@@ -1056,7 +1139,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Fırat ve Dicle havzasında sulama ve enerji üretimini amaçlayan çok sektörlü bölgesel kalkınma projesidir.\n💡 İpucu: Güneydoğu bölgesinin adını taşıyan, barajlarla anılan proje.\" data-note=\"Güneydoğu Anadolu Projesi (GAP)\" onclick=\"showVocabBubble(this, event)\">Güneydoğu Anadolu Projesi</span> ile Fırat ve Dicle nehirleri üzerinde kurulacak barajlarla tarım alanlarının sulanması ve <span class=\"vocab-word concept-word\" data-tr=\"Su gücünden yararlanılarak elektrik üretilmesidir.\n💡 İpucu: &#x27;Hidro&#x27; su, &#x27;elektrik&#x27; enerji; akan suyun gücüyle üretim.\" data-note=\"Hidroelektrik\" onclick=\"showVocabBubble(this, event)\">hidroelektrik</span> üretimi hedeflenmiştir. Günümüzde projenin büyük bir bölümü tamamlanmış ve bölge ekonomisindeki etkileri görülmeye başlanmıştır.\n\nBu proje, bölge ekonomisinde aşağıdaki sektörlerden hangisini daha az etkilemiştir?"
   },
   {
     "id": 52269,
@@ -1076,7 +1160,14 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Türkiye'de bölgesel gelişmişlik bakımından bazı farklılıklar bulunmaktadır. Bu gelişmişlik farklılıklarını azaltmak ve kaynakları daha etkin kullanmak için bazı <span class=\"vocab-word concept-word\" data-tr=\"Geri kalmış bölgelerin ekonomik ve sosyal gelişimini hızlandırmak için hazırlanan planlı yatırım programıdır.\n💡 İpucu: &#x27;Bölgesel&#x27; + &#x27;kalkınma&#x27; = bir bölgeyi kalkındırma amacı taşıyan proje.\" data-note=\"Bölgesel Kalkınma Projesi\" onclick=\"showVocabBubble(this, event)\">bölgesel kalkınma projeleri</span> geliştirilmiştir.\n\nAşağıdakilerden hangisi bu projelerden biri değildir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Doğu Karadeniz illerinde doğal kaynakları değerlendirip yaşam kalitesini yükseltmeyi amaçlayan bölgesel kalkınma projesidir.\n💡 İpucu: Karadeniz&#x27;in doğusundaki illeri kapsayan proje.\" data-note=\"Doğu Karadeniz Projesi (DOKAP)\" onclick=\"showVocabBubble(this, event)\">Doğu Karadeniz Projesi</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Yeşilırmak havzasında toprak, su ve diğer kaynakların geliştirilmesini amaçlayan bölgesel kalkınma projesidir.\n💡 İpucu: Yeşilırmak nehri çevresindeki havzayı geliştirme projesi.\" data-note=\"Yeşilırmak Havzası Gelişim Projesi\" onclick=\"showVocabBubble(this, event)\">Yeşilırmak Havzası Gelişim Projesi</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Konya ve çevresinde sulama, tarım ve kırsal kalkınmayı geliştirmeyi hedefleyen bölgesel projedir.\n💡 İpucu: Konya Ovası&#x27;nın adını taşıyan sulama ve kalkınma projesi.\" data-note=\"Konya Ovası Projesi (KOP)\" onclick=\"showVocabBubble(this, event)\">Konya Ovası Projesi</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Doğu Anadolu&#x27;nun tarım, hayvancılık ve altyapı sorunlarını çözmeyi hedefleyen bölgesel kalkınma projesidir.\n💡 İpucu: Doğu Anadolu bölgesinin adını taşıyan kalkınma projesi.\" data-note=\"Doğu Anadolu Projesi (DAP)\" onclick=\"showVocabBubble(this, event)\">Doğu Anadolu Projesi</span>"
+    }
   },
   {
     "id": 52270,
@@ -1096,7 +1187,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Tarıma dayalı ekonominin ön planda olduğu Doğu Anadolu'da; çok parçalı tarım alanlarının, düşük verimliliğin, iklime bağlı olarak özellikle ulaşım hizmetlerinde sorunlar yaşanmasının ve kırsal kesimin pazar ekonomisi ile bütünleşememesinin önüne geçmek için <span class=\"vocab-word concept-word\" data-tr=\"Doğu Anadolu&#x27;nun tarım, hayvancılık ve altyapı sorunlarını çözmeyi hedefleyen bölgesel kalkınma projesidir.\n💡 İpucu: Doğu Anadolu bölgesinin adını taşıyan kalkınma projesi.\" data-note=\"Doğu Anadolu Projesi (DAP)\" onclick=\"showVocabBubble(this, event)\">Doğu Anadolu Projesi</span> geliştirilmiştir.\n\nAşağıdakilerden hangisi bu kalkınma projesinin temel amaçlarından biri değildir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Nüfusun ve ekonomik etkinliklerin kırsaldan kentlere kayması sürecidir.\n💡 İpucu: Sanayi ve hizmet sektörü büyüdükçe kentleşme genellikle artar.\" data-note=\"kentleşme\" onclick=\"showVocabBubble(this, event)\">Kentleşme</span>, altyapı ve çevre sorunlarını azaltmak"
+    }
   },
   {
     "id": 52271,
@@ -1117,7 +1212,7 @@
     "sekilli": false,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "Bir ekosistemde canlıların yaşamı için gerekli döngülerden biri de karbon döngüsüdür. Atmosfer, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. kireç taşının ayrışması,\n\nIII. bitkilerin fotosentez yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
+    "soru_xray": "Bir <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemde</span> canlıların yaşamı için gerekli döngülerden biri de <span class=\"vocab-word concept-word\" data-tr=\"Karbonun atmosfer, su, canlılar ve yer kabuğu arasında sürekli yer değiştirmesidir.\n💡 İpucu: Yanma ve solunum karbonu atmosfere verir, fotosentez tutar.\" data-note=\"karbon döngüsü\" onclick=\"showVocabBubble(this, event)\">karbon döngüsüdür</span>. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;yı çevreleyen gaz karışımıdır; canlıları korur ve iklim olaylarını sağlar.\n💡 İpucu: Katmanlara ayrılır, en alt katmanı troposferdir.\" data-note=\"atmosfer\" onclick=\"showVocabBubble(this, event)\">Atmosfer</span>, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. <span class=\"vocab-word concept-word\" data-tr=\"Kalsiyum karbonat içeren, genellikle tortul kökenli bir kayaçtır.\n💡 İpucu: Ayrışması karbon açığa çıkarır.\" data-note=\"kireç taşı\" onclick=\"showVocabBubble(this, event)\">kireç taşının</span> ayrışması,\n\nIII. bitkilerin <span class=\"vocab-word concept-word\" data-tr=\"Bitkilerin güneş ışığıyla su ve karbondioksitten besin üretme olayıdır.\n💡 İpucu: Bu olay atmosferdeki karbonu tutar, açığa çıkarmaz.\" data-note=\"fotosentez\" onclick=\"showVocabBubble(this, event)\">fotosentez</span> yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
   },
   {
     "id": 52272,
@@ -1137,7 +1232,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Doğu Karadeniz illerinde doğal kaynakları değerlendirip yaşam kalitesini yükseltmeyi amaçlayan bölgesel kalkınma projesidir.\n💡 İpucu: Karadeniz&#x27;in doğusundaki illeri kapsayan proje.\" data-note=\"Doğu Karadeniz Projesi (DOKAP)\" onclick=\"showVocabBubble(this, event)\">Doğu Karadeniz Kalkınma Projesi</span>; kapsamında yer alan illerde doğal kaynakların değerlendirilerek yöre insanının yaşam kalitesini yükseltmeyi, bölge içi ve bölgeler arası gelişim farklılıklarını gidermeyi amaçlayan bir kalkınma projesidir.\n\nAşağıdakilerden hangisi bu proje kapsamında yer alan illerden biri değildir?"
   },
   {
     "id": 52273,
@@ -1157,7 +1253,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Bir coğrafya öğretmeni bölge türleri konusunu işlerken aşağıdaki özelliklere değinmiştir.\n\n• Türkiye'nin tamamını kapsamakta ve üç düzeyden oluşmaktadır.\n\n• \"<span class=\"vocab-word concept-word\" data-tr=\"İstatistik bölge sınıflandırmasında en üst kademeyi oluşturan bölge düzeyidir.\n💡 İpucu: &#x27;Düzey 1&#x27; en geniş kapsamlı, en üst basamaktır.\" data-note=\"Düzey 1 Bölgesi\" onclick=\"showVocabBubble(this, event)\">Düzey 1</span>\" kapsamında yer alan bölgeler, \"<span class=\"vocab-word concept-word\" data-tr=\"İstatistik bölge sınıflandırmasında Düzey 1&#x27;in altındaki, illerin gruplandırılmasıyla oluşan bölge düzeyidir.\n💡 İpucu: &#x27;Düzey 2&#x27;, Düzey 1&#x27;in alt basamağıdır.\" data-note=\"Düzey 2 Bölgesi\" onclick=\"showVocabBubble(this, event)\">Düzey 2</span>\"nin gruplandırılması ile oluşmaktadır.\n\n• \"<span class=\"vocab-word concept-word\" data-tr=\"İstatistik bölge sınıflandırmasında il düzeyindeki en alt kademeyi oluşturan bölge düzeyidir.\n💡 İpucu: &#x27;Düzey 3&#x27; il düzeyinde, en ayrıntılı basamaktır.\" data-note=\"Düzey 3 Bölgesi\" onclick=\"showVocabBubble(this, event)\">Düzey 3</span>\" kapsamında yer alan bölgeler 81 adet olup il düzeyindedir.\n\nÖğretmenin bazı özelliklerini vurguladığı bu bölge aşağıdakilerden hangisidir?",
+    "secenekler_xray": {
+      "E": "Türkiye İstatistik Kurumu <span class=\"vocab-word concept-word\" data-tr=\"Verilerin toplanıp karşılaştırılması için ülkenin düzeylere ayrılarak tanımlandığı bölge türüdür.\n💡 İpucu: &#x27;İstatistik&#x27; kelimesi, veri toplama amacıyla oluşturulan bölgeleri anlatır.\" data-note=\"İstatistik Bölge\" onclick=\"showVocabBubble(this, event)\">istatistik bölgeleri</span>"
+    }
   },
   {
     "id": 52274,
@@ -1178,7 +1278,7 @@
     "sekilli": false,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "Bir ekosistemde canlıların yaşamı için gerekli döngülerden biri de karbon döngüsüdür. Atmosfer, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. kireç taşının ayrışması,\n\nIII. bitkilerin fotosentez yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
+    "soru_xray": "Bir <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemde</span> canlıların yaşamı için gerekli döngülerden biri de <span class=\"vocab-word concept-word\" data-tr=\"Karbonun atmosfer, su, canlılar ve yer kabuğu arasında sürekli yer değiştirmesidir.\n💡 İpucu: Yanma ve solunum karbonu atmosfere verir, fotosentez tutar.\" data-note=\"karbon döngüsü\" onclick=\"showVocabBubble(this, event)\">karbon döngüsüdür</span>. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;yı çevreleyen gaz karışımıdır; canlıları korur ve iklim olaylarını sağlar.\n💡 İpucu: Katmanlara ayrılır, en alt katmanı troposferdir.\" data-note=\"atmosfer\" onclick=\"showVocabBubble(this, event)\">Atmosfer</span>, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. <span class=\"vocab-word concept-word\" data-tr=\"Kalsiyum karbonat içeren, genellikle tortul kökenli bir kayaçtır.\n💡 İpucu: Ayrışması karbon açığa çıkarır.\" data-note=\"kireç taşı\" onclick=\"showVocabBubble(this, event)\">kireç taşının</span> ayrışması,\n\nIII. bitkilerin <span class=\"vocab-word concept-word\" data-tr=\"Bitkilerin güneş ışığıyla su ve karbondioksitten besin üretme olayıdır.\n💡 İpucu: Bu olay atmosferdeki karbonu tutar, açığa çıkarmaz.\" data-note=\"fotosentez\" onclick=\"showVocabBubble(this, event)\">fotosentez</span> yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
   },
   {
     "id": 52275,
@@ -1198,7 +1298,12 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Şifalı sıcak su kaynaklarından yararlanmaya dayanan turizm türüdür.\n💡 İpucu: &#x27;Termal&#x27; kelimesi ısı ve sıcak su kaynağını çağrıştırır.\" data-note=\"Termal Turizm\" onclick=\"showVocabBubble(this, event)\">Termal</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Akarsuların hızlı ve engebeli kesimlerinde botla yapılan doğa sporudur.\n💡 İpucu: Hızlı akan nehirde botla iniş sporu.\" data-note=\"Rafting\" onclick=\"showVocabBubble(this, event)\">Rafting</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Yüksek ve serin platolarda doğa ile iç içe dinlenmeye dayanan turizm türüdür.\n💡 İpucu: &#x27;Yayla&#x27; kelimesi yüksek, serin çayırlık alanları anlatır.\" data-note=\"Yayla Turizmi\" onclick=\"showVocabBubble(this, event)\">Yayla</span>"
+    }
   },
   {
     "id": 52276,
@@ -1218,7 +1323,15 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Ülkelerin sahip olduğu nadir doğal ve kültürel varlıklar, <span class=\"vocab-word concept-word\" data-tr=\"Dünyanın ortak mirası sayılan doğal ve kültürel varlıkları belirleyip koruyan uluslararası kuruluştur.\n💡 İpucu: Kültür ve doğa mirasını listeleyen Birleşmiş Milletler kuruluşu.\" data-note=\"UNESCO Dünya Mirası\" onclick=\"showVocabBubble(this, event)\">UNESCO</span> tarafından <span class=\"vocab-word concept-word\" data-tr=\"UNESCO tarafından belirlenen, evrensel değer taşıyan doğal ve kültürel varlıkların yer aldığı listedir.\n💡 İpucu: Dünyanın ortak kültür mirasının sıralandığı liste.\" data-note=\"Dünya Kültür Mirası Listesi\" onclick=\"showVocabBubble(this, event)\">Dünya Kültür Mirası Listesi</span>'ne alınmaktadır. Bu listeye girecek değerler belirlenirken, doğal özelliklerin yanında, kültürel varlıklar da dikkate alınmaktadır. Türkiye'de, bu listede bulunan çok sayıda eser ve alan bulunmaktadır.\n\nBu listede bulunan aşağıdaki alanlardan hangisinde Türk kültürüne ilişkin unsurlar daha baskındır?",
+    "secenekler_xray": {
+      "A": "Pamukkale-<span class=\"vocab-word concept-word\" data-tr=\"Denizli Pamukkale&#x27;deki travertenlerin yanında kurulu antik kenttir.\n💡 İpucu: Pamukkale travertenlerinin üzerindeki antik kent.\" data-note=\"Hierapolis\" onclick=\"showVocabBubble(this, event)\">Hierapolis</span> (Denizli)",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Geleneksel Türk evleriyle ünlü, Dünya Mirası Listesi&#x27;nde yer alan Karabük ilçesidir.\n💡 İpucu: Tarihi Osmanlı konaklarıyla bilinen şehir.\" data-note=\"Safranbolu\" onclick=\"showVocabBubble(this, event)\">Safranbolu</span> Şehri (Karabük)",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Çanakkale&#x27;de bulunan, Truva Savaşı ile anılan antik kenttir.\n💡 İpucu: Tahta at efsanesiyle bilinen antik kent.\" data-note=\"Troya\" onclick=\"showVocabBubble(this, event)\">Troya</span> Antik Kenti (Çanakkale)",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Adıyaman&#x27;da, Kommagene Krallığı&#x27;na ait dev heykel ve tümülüslerin bulunduğu Dünya Mirası alanıdır.\n💡 İpucu: Zirvesinde dev tanrı heykelleri bulunan dağ.\" data-note=\"Nemrut Dağı\" onclick=\"showVocabBubble(this, event)\">Nemrut Dağı</span> (Adıyaman)",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"İzmir Selçuk&#x27;ta bulunan, antik dönemin önemli liman kenti kalıntılarıdır.\n💡 İpucu: Celsus Kütüphanesi ile anılan antik kent.\" data-note=\"Efes\" onclick=\"showVocabBubble(this, event)\">Efes</span> (İzmir)"
+    }
   },
   {
     "id": 52277,
@@ -1260,8 +1373,11 @@
     "puan": 1.0,
     "kredi": 1,
     "secenekler_xray": {
-      "E": "Konya - <span class=\"vocab-word concept-word\" data-tr=\"İlk insan **suyun, verimli toprağın ve ılıman iklimin** peşinden gitti: Nil (Mısır), Dicle-Fırat (Mezopotamya), İndus-Ganj (Hint), Sarıırmak-Gökırmak (Çin). Anadolu&#x27;nun tapusu ise **Çatalhöyük ve Karain**&#x27;dir.\n💡 İpucu: **Nehir = uygarlık beşiği**; Anadolu&#x27;da ilk yerleşme sorusunda **Çatalhöyük (Konya) ve Karain (Antalya)** kodla.\" data-note=\"İlk Çağ Yerleşim Alanları ve Uygarlıklar\" onclick=\"showVocabBubble(this, event)\">Çatalhöyük</span> <span class=\"vocab-word concept-word\" data-tr=\"İnsanlık nüfusu üç büyük sıçrama yaşadı: **Paleolitik&#x27;te alet** (yırtıcıya karşı hayatta kalma), **Neolitik&#x27;te tarım** (yerleşik hayat ve besin deposu) ve **Sanayi Devrimi&#x27;nde tıp/hijyen** (ölümlerin azalması). Tıpkı bir oyunun seviye atlaması gibi: önce savunma, sonra üretim, en son sağlık kilidi açıldı.\n💡 İpucu: Sıçramaların sırası **Alet → Tarım → Sanayi**; üçüncüsünün anahtarı **ölüm oranının düşmesi**dir (doğum değil!).\" data-note=\"Dünya Nüfusunda Sıçrama Dönemleri\" onclick=\"showVocabBubble(this, event)\">Neolitik</span> Alanı"
-    }
+      "E": "Konya - <span class=\"vocab-word concept-word\" data-tr=\"İlk insan **suyun, verimli toprağın ve ılıman iklimin** peşinden gitti: Nil (Mısır), Dicle-Fırat (Mezopotamya), İndus-Ganj (Hint), Sarıırmak-Gökırmak (Çin). Anadolu&#x27;nun tapusu ise **Çatalhöyük ve Karain**&#x27;dir.\n💡 İpucu: **Nehir = uygarlık beşiği**; Anadolu&#x27;da ilk yerleşme sorusunda **Çatalhöyük (Konya) ve Karain (Antalya)** kodla.\" data-note=\"İlk Çağ Yerleşim Alanları ve Uygarlıklar\" onclick=\"showVocabBubble(this, event)\">Çatalhöyük</span> <span class=\"vocab-word concept-word\" data-tr=\"İnsanlık nüfusu üç büyük sıçrama yaşadı: **Paleolitik&#x27;te alet** (yırtıcıya karşı hayatta kalma), **Neolitik&#x27;te tarım** (yerleşik hayat ve besin deposu) ve **Sanayi Devrimi&#x27;nde tıp/hijyen** (ölümlerin azalması). Tıpkı bir oyunun seviye atlaması gibi: önce savunma, sonra üretim, en son sağlık kilidi açıldı.\n💡 İpucu: Sıçramaların sırası **Alet → Tarım → Sanayi**; üçüncüsünün anahtarı **ölüm oranının düşmesi**dir (doğum değil!).\" data-note=\"Dünya Nüfusunda Sıçrama Dönemleri\" onclick=\"showVocabBubble(this, event)\">Neolitik</span> Alanı",
+      "A": "Edirne - Selimiye Camii ve <span class=\"vocab-word concept-word\" data-tr=\"Camiyi merkez alarak çevresinde medrese, kütüphane, hastane, aşevi ve hamam gibi yapıları barındıran yapılar topluluğudur. Osmanlı şehirlerinin sosyal ve kültürel merkezini oluşturur.\n💡 İpucu: Külliyeler şehrin yalnızca ibadet değil eğitim ve yardım işlevlerini de tek çatı altında toplar.\" data-note=\"Külliye\" onclick=\"showVocabBubble(this, event)\">Külliyesi</span>",
+      "B": "Adıyaman - <span class=\"vocab-word concept-word\" data-tr=\"Adıyaman&#x27;da, Kommagene Krallığı&#x27;na ait dev heykel ve tümülüslerin bulunduğu Dünya Mirası alanıdır.\n💡 İpucu: Zirvesinde dev tanrı heykelleri bulunan dağ.\" data-note=\"Nemrut Dağı\" onclick=\"showVocabBubble(this, event)\">Nemrut Dağı</span>"
+    },
+    "soru_xray": "Bazı iller sahip oldukları doğal veya kültürel varlıklarından dolayı <span class=\"vocab-word concept-word\" data-tr=\"UNESCO&#x27;nun, tüm insanlığın ortak değeri saydığı doğal veya kültürel varlıkları korumak amacıyla oluşturduğu uluslararası listedir. Bir bölgenin bu listeye girebilmesi için evrensel değere sahip olması gerekir.\n💡 İpucu: Türkiye&#x27;den Selimiye Camii, Nemrut Dağı, Göbeklitepe ve Çatalhöyük bu listede yer alır; Erciyes Dağı gibi sadece doğal güzellikler ise genellikle girmez.\" data-note=\"UNESCO Dünya Mirası Listesi\" onclick=\"showVocabBubble(this, event)\">UNESCO Dünya Mirası Listesi</span>'nde yer almaktadır.\n\nAşağıdakilerden hangisi bu duruma örnek gösterilemez?"
   },
   {
     "id": 52279,
@@ -1284,7 +1400,8 @@
     "kredi": 1,
     "secenekler_xray": {
       "A": "Tarımda <span class=\"vocab-word concept-word\" data-tr=\"Akdeniz iklimi yazın sıcak-kurak, kışın ılık-yağışlıdır (Maki); Muson yazın aşırı yağışlıdır; Karasal iklimde sıcaklık farkı yüksektir.\n💡 İpucu: &#x27;Yazı sıcak-kurak, kışı ılık-yağışlı, bitki örtüsü zeytin/maki&#x27; = **Akdeniz İklimi**. &#x27;Yaz yağmuruyla pirinç yetiştirilen Asya&#x27; = **Muson İklimi**.\" data-note=\"İklim Tipleri ve Biyocoğrafya\" onclick=\"showVocabBubble(this, event)\">makineleşme</span>"
-    }
+    },
+    "soru_xray": "Kapladığı alan bakımından dünyanın önemli kültür bölgelerinden birini oluşturan Avrupa <span class=\"vocab-word concept-word\" data-tr=\"İnsanların ortak dil, din, yaşam biçimi ve geleneklerini paylaştıkları geniş coğrafi alanlardır. Sınırları genellikle kademeli geçiş gösterir, keskin çizgilerle ayrılmaz.\n💡 İpucu: Aynı kültür bölgesindeki yerler benzer mimari, kıyafet ve tarım özellikleri taşır.\" data-note=\"Kültür Bölgesi\" onclick=\"showVocabBubble(this, event)\">Kültür Bölgesi</span>, geçmişte sadece Avrupa kıtası ile sınırlı iken daha sonra Amerika, Avustralya ve Yeni Zelanda'yı içine alarak genişlemiştir.\n\nBu kültür bölgesinin genişlemesinde aşağıdakilerden hangisi etkili olmuştur?"
   },
   {
     "id": 52280,
@@ -1304,7 +1421,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Dünyanın en eski kültürlerinden biri olan Türk kültürü, ilk olarak Orta Asya'da şekillenmiş olup <span class=\"vocab-word concept-word\" data-tr=\"İnsanların sürekli bir yerde oturmayıp mevsimlere veya otlak durumuna göre yer değiştirdikleri yaşam biçimidir. Türk kültüründe hayvancılıkla birlikte gelişmiş, Orta Asya&#x27;nın coğrafi özelliklerine uyum sağlamıştır.\n💡 İpucu: Göçebelik, bozkır iklimi ve engebeli arazi gibi coğrafi şartların sonucudur; yerleşik hayata geçiş tarımı beraberinde getirmiştir.\" data-note=\"Göçebe Yaşam Tarzı\" onclick=\"showVocabBubble(this, event)\">göçebe yaşam tarzı</span> ve hayvancılık faaliyetleri bu kültürün önemli ögeleri olarak ön plana çıkmıştır.\n\nBu iki ögenin ön plana çıkmasında aşağıdakilerden hangisi daha fazla etkili olmuştur?"
   },
   {
     "id": 52281,
@@ -1324,7 +1442,14 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "Batı Avrupa <span class=\"vocab-word concept-word\" data-tr=\"İnsanların ortak dil, din, yaşam biçimi ve geleneklerini paylaştıkları geniş coğrafi alanlardır. Sınırları genellikle kademeli geçiş gösterir, keskin çizgilerle ayrılmaz.\n💡 İpucu: Aynı kültür bölgesindeki yerler benzer mimari, kıyafet ve tarım özellikleri taşır.\" data-note=\"Kültür Bölgesi\" onclick=\"showVocabBubble(this, event)\">Kültür Bölgesi</span>",
+      "B": "Slav-Rus <span class=\"vocab-word concept-word\" data-tr=\"İnsanların ortak dil, din, yaşam biçimi ve geleneklerini paylaştıkları geniş coğrafi alanlardır. Sınırları genellikle kademeli geçiş gösterir, keskin çizgilerle ayrılmaz.\n💡 İpucu: Aynı kültür bölgesindeki yerler benzer mimari, kıyafet ve tarım özellikleri taşır.\" data-note=\"Kültür Bölgesi\" onclick=\"showVocabBubble(this, event)\">Kültür Bölgesi</span>",
+      "C": "Latin Amerika <span class=\"vocab-word concept-word\" data-tr=\"İnsanların ortak dil, din, yaşam biçimi ve geleneklerini paylaştıkları geniş coğrafi alanlardır. Sınırları genellikle kademeli geçiş gösterir, keskin çizgilerle ayrılmaz.\n💡 İpucu: Aynı kültür bölgesindeki yerler benzer mimari, kıyafet ve tarım özellikleri taşır.\" data-note=\"Kültür Bölgesi\" onclick=\"showVocabBubble(this, event)\">Kültür Bölgesi</span>",
+      "D": "Afrika <span class=\"vocab-word concept-word\" data-tr=\"İnsanların ortak dil, din, yaşam biçimi ve geleneklerini paylaştıkları geniş coğrafi alanlardır. Sınırları genellikle kademeli geçiş gösterir, keskin çizgilerle ayrılmaz.\n💡 İpucu: Aynı kültür bölgesindeki yerler benzer mimari, kıyafet ve tarım özellikleri taşır.\" data-note=\"Kültür Bölgesi\" onclick=\"showVocabBubble(this, event)\">Kültür Bölgesi</span>",
+      "E": "İslam <span class=\"vocab-word concept-word\" data-tr=\"İnsanların ortak dil, din, yaşam biçimi ve geleneklerini paylaştıkları geniş coğrafi alanlardır. Sınırları genellikle kademeli geçiş gösterir, keskin çizgilerle ayrılmaz.\n💡 İpucu: Aynı kültür bölgesindeki yerler benzer mimari, kıyafet ve tarım özellikleri taşır.\" data-note=\"Kültür Bölgesi\" onclick=\"showVocabBubble(this, event)\">Kültür Bölgesi</span>"
+    }
   },
   {
     "id": 52282,
@@ -1344,7 +1469,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52283,
@@ -1384,7 +1510,10 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Hasattan sonra tarlada kalan sap ve köklerin yakılmasıdır. Toprağın verimini kısa vadede artırsa da uzun vadede toprak yapısını ve organik maddesini bozar.\n💡 İpucu: Anız yakma, geleneksel tarım yöntemlerinin görüldüğü az gelişmiş ülkelerde yaygındır ve çevre kirliliğine yol açar.\" data-note=\"Anız Yakma\" onclick=\"showVocabBubble(this, event)\">Anız yakma</span> ve <span class=\"vocab-word concept-word\" data-tr=\"Tarlanın toprağın verimini geri kazanması için belirli bir süre boş bırakılması uygulamasıdır. Sulamanın yetersiz olduğu az gelişmiş ülkelerde yaygındır.\n💡 İpucu: Nadas, yağışın azlığından dolayı toprakta nem biriktirmek için uygulanır; gelişmiş ülkelerde yerine nöbetleşe ekim yapılır.\" data-note=\"Nadas\" onclick=\"showVocabBubble(this, event)\">nadas</span> uygulamalarına rastlanması"
+    }
   },
   {
     "id": 52285,
@@ -1404,7 +1533,10 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Çalışabilecek kişilerin iş bulup çalıştırılması durumudur.\n💡 İpucu: İstihdam sorunu işsizliğin artması demektir.\" data-note=\"istihdam\" onclick=\"showVocabBubble(this, event)\">İstihdam</span> olanaklarının artması"
+    }
   },
   {
     "id": 52286,
@@ -1427,8 +1559,10 @@
     "kredi": 1,
     "secenekler_xray": {
       "A": "Sürecin başında özellikle İngiltere'den ve diğer ülkelerden ithal edilen <span class=\"vocab-word concept-word\" data-tr=\"Akdeniz iklimi yazın sıcak-kurak, kışın ılık-yağışlıdır (Maki); Muson yazın aşırı yağışlıdır; Karasal iklimde sıcaklık farkı yüksektir.\n💡 İpucu: &#x27;Yazı sıcak-kurak, kışı ılık-yağışlı, bitki örtüsü zeytin/maki&#x27; = **Akdeniz İklimi**. &#x27;Yaz yağmuruyla pirinç yetiştirilen Asya&#x27; = **Muson İklimi**.\" data-note=\"İklim Tipleri ve Biyocoğrafya\" onclick=\"showVocabBubble(this, event)\">makineler</span> taklit edilmiştir.",
-      "C": "Kömür madenleri kullanılarak demir-çelik üretimine önem verilmiş ve <span class=\"vocab-word concept-word\" data-tr=\"**Deniz yolu** en çok yükü en ucuza taşır; **hava yolu** en son gelişen ama en hızlı büyüyen sistemdir; **demir yolu** karada kitle taşımacılığında ekonomiktir. Yani: deniz &#x27;kamyon&#x27;, hava &#x27;jet&#x27;, demir &#x27;toplu taşıma&#x27; gibi.\n💡 İpucu: **En ucuz/en çok yük = deniz**, **en hızlı gelişen = hava**, **karada kitle = demir yolu**. &#x27;Maliyet&#x27; görürsen deniz, &#x27;hız&#x27; görürsen hava!\" data-note=\"Ulaşım Sistemleri (Deniz, Hava, Demir, Kara)\" onclick=\"showVocabBubble(this, event)\">demir yolları</span> geliştirilmiştir."
-    }
+      "C": "Kömür madenleri kullanılarak demir-çelik üretimine önem verilmiş ve <span class=\"vocab-word concept-word\" data-tr=\"**Deniz yolu** en çok yükü en ucuza taşır; **hava yolu** en son gelişen ama en hızlı büyüyen sistemdir; **demir yolu** karada kitle taşımacılığında ekonomiktir. Yani: deniz &#x27;kamyon&#x27;, hava &#x27;jet&#x27;, demir &#x27;toplu taşıma&#x27; gibi.\n💡 İpucu: **En ucuz/en çok yük = deniz**, **en hızlı gelişen = hava**, **karada kitle = demir yolu**. &#x27;Maliyet&#x27; görürsen deniz, &#x27;hız&#x27; görürsen hava!\" data-note=\"Ulaşım Sistemleri (Deniz, Hava, Demir, Kara)\" onclick=\"showVocabBubble(this, event)\">demir yolları</span> geliştirilmiştir.",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Ülkeye giren yabancı mallardan alınan vergidir. Yüksek tutulursa ithal ürünler pahalılaşır ve yerli üretim korunur.\n💡 İpucu: Almanya sanayileşme sürecinde gümrük vergilerini yüksek tutarak yerli sanayisini dış rekabete karşı korumuştur.\" data-note=\"Gümrük Vergisi\" onclick=\"showVocabBubble(this, event)\">Gümrük vergileri</span> yüksek tutularak ülkenin yerli üretimi korunmuş ve <span class=\"vocab-word concept-word\" data-tr=\"Üretimin el emeğinden makineli üretime geçmesi ve sanayinin ekonomide ağırlık kazanması sürecidir. Almanya bu sürece 19. yüzyılın ilk çeyreğinde girerek günümüzün önemli sanayi ülkelerinden biri olmuştur.\n💡 İpucu: Sanayileşmede kömür-demir yolu üçlüsü önemlidir; Almanya bu kaynakları Ruhr Havzası&#x27;nda bolca bulmuştur.\" data-note=\"Sanayileşme\" onclick=\"showVocabBubble(this, event)\">sanayileşme</span> geliştirilmiştir."
+    },
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Avrupa ülkelerinin ekonomik ve siyasi bütünleşme amacıyla oluşturduğu birliktir.\n💡 İpucu: Savaş sonrası Avrupa&#x27;da iş birliği arayışıyla ortaya çıktı.\" data-note=\"Avrupa Birliği\" onclick=\"showVocabBubble(this, event)\">Avrupa Birliği</span>'nin ve G-8'in önemli ülkelerinden biri olan Almanya'da <span class=\"vocab-word concept-word\" data-tr=\"Üretimin el emeğinden makineli üretime geçmesi ve sanayinin ekonomide ağırlık kazanması sürecidir. Almanya bu sürece 19. yüzyılın ilk çeyreğinde girerek günümüzün önemli sanayi ülkelerinden biri olmuştur.\n💡 İpucu: Sanayileşmede kömür-demir yolu üçlüsü önemlidir; Almanya bu kaynakları Ruhr Havzası&#x27;nda bolca bulmuştur.\" data-note=\"Sanayileşme\" onclick=\"showVocabBubble(this, event)\">sanayileşme</span> XIX. yüzyılın ilk çeyreğiyle birlikte başlamıştır. Almanya bu süreçte günümüzün önemli sanayi ülkelerinden biri hâline gelmiştir.\n\nAşağıdakilerden hangisi bu ülkenin <span class=\"vocab-word concept-word\" data-tr=\"Üretimin el emeğinden makineli üretime geçmesi ve sanayinin ekonomide ağırlık kazanması sürecidir. Almanya bu sürece 19. yüzyılın ilk çeyreğinde girerek günümüzün önemli sanayi ülkelerinden biri olmuştur.\n💡 İpucu: Sanayileşmede kömür-demir yolu üçlüsü önemlidir; Almanya bu kaynakları Ruhr Havzası&#x27;nda bolca bulmuştur.\" data-note=\"Sanayileşme\" onclick=\"showVocabBubble(this, event)\">sanayileşme</span> sürecinde yaşanan özelliklerden biri değildir?"
   },
   {
     "id": 52287,
@@ -1468,7 +1602,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Dünyadaki <span class=\"vocab-word concept-word\" data-tr=\"Sanayide işlenmek üzere kullanılan doğal veya yarı işlenmiş maddedir. Sanayi tesislerinin yer seçiminde belirleyici faktörlerden biridir.\n💡 İpucu: Ham madde kaynağına yakın kurulan sanayiler nakliye maliyetini düşürür.\" data-note=\"Ham Madde\" onclick=\"showVocabBubble(this, event)\">ham madde</span>, üretim ve pazar alanlarının özellikleriyle ilgili, öğrenciler arasında şu konuşmalar yaşanmıştır:\n\nÖzge: Kömür, petrol, <span class=\"vocab-word concept-word\" data-tr=\"Yer altından çıkarılan, çoğunluğu metan gazından oluşan fosil yakıttır. Temiz yanması nedeniyle konut ısınması ve sanayide yaygın kullanılır.\n💡 İpucu: Türkiye&#x27;nin en büyük doğal gaz çıkarma tesisi Zonguldak&#x27;ın offshore (deniz içi) sahasındadır.\" data-note=\"Doğal Gaz\" onclick=\"showVocabBubble(this, event)\">doğal gaz</span> gibi kaynakların çıkarıldığı alanlar, enerji kaynağı üretim bölgelerindendir.\n\nAli: Gelişmiş ülkeler, sanayi ürünleri bakımından hem üretim hem de <span class=\"vocab-word concept-word\" data-tr=\"Üretilen malların satılmak üzere sunulduğu ve tüketildiği alandır. Gelişmiş ülkeler hem üretim hem de pazar alanı durumundayken, gelişmekte olan ülkeler genellikle ham madde sunar.\n💡 İpucu: Pazar alanı olabilmek için yer altı zenginliği değil, satın alma gücü yüksek tüketici kitlesi gerekir.\" data-note=\"Pazar Alanı\" onclick=\"showVocabBubble(this, event)\">pazar alanı</span> durumundadır.\n\nBüşra: Tarımsal <span class=\"vocab-word concept-word\" data-tr=\"Sanayide işlenmek üzere kullanılan doğal veya yarı işlenmiş maddedir. Sanayi tesislerinin yer seçiminde belirleyici faktörlerden biridir.\n💡 İpucu: Ham madde kaynağına yakın kurulan sanayiler nakliye maliyetini düşürür.\" data-note=\"Ham Madde\" onclick=\"showVocabBubble(this, event)\">ham madde</span> üretiminin tamamı gelişmekte olan ülkeler tarafından karşılanır.\n\nTuna: Bir bölgenin <span class=\"vocab-word concept-word\" data-tr=\"Üretilen malların satılmak üzere sunulduğu ve tüketildiği alandır. Gelişmiş ülkeler hem üretim hem de pazar alanı durumundayken, gelişmekte olan ülkeler genellikle ham madde sunar.\n💡 İpucu: Pazar alanı olabilmek için yer altı zenginliği değil, satın alma gücü yüksek tüketici kitlesi gerekir.\" data-note=\"Pazar Alanı\" onclick=\"showVocabBubble(this, event)\">pazar alanı</span> olarak nitelendirilebilmesi için yer altı kaynaklarının zengin olması gerekir.\n\nBu öğrencilerin hangileri doğru yorum yapmıştır?"
   },
   {
     "id": 52289,
@@ -1488,7 +1623,10 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "C": "Üretimin çoğunlukla <span class=\"vocab-word concept-word\" data-tr=\"Bir ülkede üretilen mal ve hizmetlerin başka ülkelere satılmasıdır.\n💡 İpucu: &#x27;İhraç etmek&#x27; fiilinden gelir; karşıtı ithalattır.\" data-note=\"ihracat\" onclick=\"showVocabBubble(this, event)\">ihracata</span> yönelik olması"
+    }
   },
   {
     "id": 52290,
@@ -1508,7 +1646,8 @@
     "sinav_adi": "AYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Aşağıdaki haritada bazı alanlar numaralandırılarak gösterilmiştir. Bu alanların hangilerinde ocak ayında sıcaklığın sıfır derecenin altına düşmesi <span class=\"vocab-word concept-word\" data-tr=\"Doğal koşulların çok dışına çıkan, seyrek görülen ve büyük etki bırakan doğa olaylarıdır. Kuraklık, sel, fırtına gibi olaylar buna örnektir.\n💡 İpucu: &quot;Normalin çok ötesinde&quot; anlamına gelen sıfattır.\" data-note=\"ekstrem doğa olayı\" onclick=\"showVocabBubble(this, event)\">ekstrem</span> bir durum olarak kabul edilebilir?"
   },
   {
     "id": 52291,
@@ -1548,7 +1687,15 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "XX. yüzyılda yaşanan iki dünya savaşı ve 1950-1990 yılları arasında yaşanan <span class=\"vocab-word concept-word\" data-tr=\"II. Dünya Savaşı sonrası ABD ile SSCB ve müttefikleri arasında silahlı çatışmaya dönüşmeyen gerginlik dönemidir.\n💡 İpucu: &#x27;Soğuk&#x27; denmesinin nedeni, gerilim yoğun olsa da doğrudan sıcak çatışma yaşanmamasıdır.\" data-note=\"soğuk savaş\" onclick=\"showVocabBubble(this, event)\">soğuk savaş</span> ya da farklı zamanlarda ekonomik, siyasi veya askerî alanlarda görülen uygulamalar, ülkeleri bölgesel ya da küresel çapta bir araya getirerek iş birliği yapmaya zorlamıştır. Bu iş birliğine bağlı olarak dünya üzerinde farklı ülkelerin oluşturduğu küresel veya bölgesel ölçekte örgütler kurulmuştur.\n\nAşağıdaki örgütlerden hangisinin böyle bir süreçten geçerek oluştuğu söylenemez?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"1945&#x27;te kurulmuş, dünya barışını korumak ve ülkeler arası işbirliğini sağlamak için çalışan en kapsamlı uluslararası örgüttür.\n💡 İpucu: İkinci Dünya Savaşı sonrası kuruldu; Türkiye de kurucu üyelerindendir.\" data-note=\"Birleşmiş Milletler (BM)\" onclick=\"showVocabBubble(this, event)\">Birleşmiş Milletler</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"1949&#x27;da kurulmuş, üye ülkelerin ortak savunmasını sağlamayı amaçlayan askeri ittifaktır.\n💡 İpucu: Bir üyeye yapılan saldırı, tüm üyelere yapılmış sayılır.\" data-note=\"Kuzey Atlantik Antlaşması Örgütü (NATO)\" onclick=\"showVocabBubble(this, event)\">NATO</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Çevre sorunlarına dikkat çekmek için kurulmuş uluslararası bir sivil toplum örgütüdür.\n💡 İpucu: Devletler arası iş birliğiyle değil, çevre duyarlılığıyla doğdu; bu yüzden savaş sonrası örgütlenmelerden ayrılır.\" data-note=\"Greenpeace\" onclick=\"showVocabBubble(this, event)\">Greenpeace</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Avrupa ülkelerinin ekonomik ve siyasi bütünleşme amacıyla oluşturduğu birliktir.\n💡 İpucu: Savaş sonrası Avrupa&#x27;da iş birliği arayışıyla ortaya çıktı.\" data-note=\"Avrupa Birliği\" onclick=\"showVocabBubble(this, event)\">Avrupa Birliği</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Petrol ihraç eden ülkelerin petrol üretimini ve fiyatlarını birlikte düzenlemek için kurduğu uluslararası ekonomik örgüttür.\n💡 İpucu: Petrol fiyatlarını kontrol ederek dünya ekonomisinde söz sahibidir.\" data-note=\"Petrol İhraç Eden Ülkeler Örgütü (OPEC)\" onclick=\"showVocabBubble(this, event)\">OPEC</span>"
+    }
   },
   {
     "id": 52293,
@@ -1569,7 +1716,7 @@
     "sekilli": false,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "Bir ekosistemde canlıların yaşamı için gerekli döngülerden biri de karbon döngüsüdür. Atmosfer, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. kireç taşının ayrışması,\n\nIII. bitkilerin fotosentez yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
+    "soru_xray": "Bir <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemde</span> canlıların yaşamı için gerekli döngülerden biri de <span class=\"vocab-word concept-word\" data-tr=\"Karbonun atmosfer, su, canlılar ve yer kabuğu arasında sürekli yer değiştirmesidir.\n💡 İpucu: Yanma ve solunum karbonu atmosfere verir, fotosentez tutar.\" data-note=\"karbon döngüsü\" onclick=\"showVocabBubble(this, event)\">karbon döngüsüdür</span>. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;yı çevreleyen gaz karışımıdır; canlıları korur ve iklim olaylarını sağlar.\n💡 İpucu: Katmanlara ayrılır, en alt katmanı troposferdir.\" data-note=\"atmosfer\" onclick=\"showVocabBubble(this, event)\">Atmosfer</span>, su ve yer kabuğu gibi farklı ortamlardaki karbon çeşitli olaylar sonucu bir ortamdan diğerine geçebilmektedir.\n\nBu döngü sırasında karbonun açığa çıkması;\n\nI. <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> yakıtların yanması,\n\nII. <span class=\"vocab-word concept-word\" data-tr=\"Kalsiyum karbonat içeren, genellikle tortul kökenli bir kayaçtır.\n💡 İpucu: Ayrışması karbon açığa çıkarır.\" data-note=\"kireç taşı\" onclick=\"showVocabBubble(this, event)\">kireç taşının</span> ayrışması,\n\nIII. bitkilerin <span class=\"vocab-word concept-word\" data-tr=\"Bitkilerin güneş ışığıyla su ve karbondioksitten besin üretme olayıdır.\n💡 İpucu: Bu olay atmosferdeki karbonu tutar, açığa çıkarmaz.\" data-note=\"fotosentez\" onclick=\"showVocabBubble(this, event)\">fotosentez</span> yapması\n\nolaylarından hangileri sonucu gerçekleşir?"
   },
   {
     "id": 52294,
@@ -1589,7 +1736,10 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Bir ülkede üretilen mal ve hizmetlerin başka ülkelere satılmasıdır.\n💡 İpucu: &#x27;İhraç etmek&#x27; fiilinden gelir; karşıtı ithalattır.\" data-note=\"ihracat\" onclick=\"showVocabBubble(this, event)\">İhracata</span> konu olan ürünlerin ekonomik değeri"
+    }
   },
   {
     "id": 52295,
@@ -1609,7 +1759,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Nüfusun ve ekonomik etkinliklerin kırsaldan kentlere kayması sürecidir.\n💡 İpucu: Sanayi ve hizmet sektörü büyüdükçe kentleşme genellikle artar.\" data-note=\"kentleşme\" onclick=\"showVocabBubble(this, event)\">Kentleşme</span> oranı artmaktadır.",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Toprağı işleyerek bitkisel ve hayvansal ürün elde etme faaliyetidir.\n💡 İpucu: Tarımın ekonomideki payı azalsa da üretim miktarı her zaman azalmaz; verim artabilir.\" data-note=\"tarımsal üretim\" onclick=\"showVocabBubble(this, event)\">Tarımsal üretim</span> miktarı azalmaktadır."
+    }
   },
   {
     "id": 52296,
@@ -1635,7 +1789,8 @@
       "A": "<span class=\"vocab-word concept-word\" data-tr=\"Küresel ticaretin &#x27;kilit kapıları&#x27;: **Cebelitarık** (Akdeniz-Atlas), **Babülmendep** (Kızıldeniz-Hint), **Hürmüz** (Basra petrolü), **Malakka** (Güneydoğu Asya-Pasifik), **Süveyş** (Akdeniz-Kızıldeniz), **Panama** (Atlas-Pasifik), **Dover** (İngiltere-Fransa). Her biri bir kıtanın &#x27;anahtar deliği&#x27; gibidir.\n💡 İpucu: **Hürmüz = petrol**, **Süveyş = Mısır**, **Panama = Atlas-Pasifik**, **Malakka = Uzak Doğu**. Boğazı ülkeyle eşleştir!\" data-note=\"Küresel Boğazlar ve Kanallar\" onclick=\"showVocabBubble(this, event)\">Malakka Boğazı</span>",
       "B": "<span class=\"vocab-word concept-word\" data-tr=\"Küresel ticaretin &#x27;kilit kapıları&#x27;: **Cebelitarık** (Akdeniz-Atlas), **Babülmendep** (Kızıldeniz-Hint), **Hürmüz** (Basra petrolü), **Malakka** (Güneydoğu Asya-Pasifik), **Süveyş** (Akdeniz-Kızıldeniz), **Panama** (Atlas-Pasifik), **Dover** (İngiltere-Fransa). Her biri bir kıtanın &#x27;anahtar deliği&#x27; gibidir.\n💡 İpucu: **Hürmüz = petrol**, **Süveyş = Mısır**, **Panama = Atlas-Pasifik**, **Malakka = Uzak Doğu**. Boğazı ülkeyle eşleştir!\" data-note=\"Küresel Boğazlar ve Kanallar\" onclick=\"showVocabBubble(this, event)\">Cebelitarık Boğazı</span>",
       "D": "<span class=\"vocab-word concept-word\" data-tr=\"Küresel ticaretin &#x27;kilit kapıları&#x27;: **Cebelitarık** (Akdeniz-Atlas), **Babülmendep** (Kızıldeniz-Hint), **Hürmüz** (Basra petrolü), **Malakka** (Güneydoğu Asya-Pasifik), **Süveyş** (Akdeniz-Kızıldeniz), **Panama** (Atlas-Pasifik), **Dover** (İngiltere-Fransa). Her biri bir kıtanın &#x27;anahtar deliği&#x27; gibidir.\n💡 İpucu: **Hürmüz = petrol**, **Süveyş = Mısır**, **Panama = Atlas-Pasifik**, **Malakka = Uzak Doğu**. Boğazı ülkeyle eşleştir!\" data-note=\"Küresel Boğazlar ve Kanallar\" onclick=\"showVocabBubble(this, event)\">Hürmüz Boğazı</span>",
-      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Küresel ticaretin &#x27;kilit kapıları&#x27;: **Cebelitarık** (Akdeniz-Atlas), **Babülmendep** (Kızıldeniz-Hint), **Hürmüz** (Basra petrolü), **Malakka** (Güneydoğu Asya-Pasifik), **Süveyş** (Akdeniz-Kızıldeniz), **Panama** (Atlas-Pasifik), **Dover** (İngiltere-Fransa). Her biri bir kıtanın &#x27;anahtar deliği&#x27; gibidir.\n💡 İpucu: **Hürmüz = petrol**, **Süveyş = Mısır**, **Panama = Atlas-Pasifik**, **Malakka = Uzak Doğu**. Boğazı ülkeyle eşleştir!\" data-note=\"Küresel Boğazlar ve Kanallar\" onclick=\"showVocabBubble(this, event)\">Dover Boğazı</span>"
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Küresel ticaretin &#x27;kilit kapıları&#x27;: **Cebelitarık** (Akdeniz-Atlas), **Babülmendep** (Kızıldeniz-Hint), **Hürmüz** (Basra petrolü), **Malakka** (Güneydoğu Asya-Pasifik), **Süveyş** (Akdeniz-Kızıldeniz), **Panama** (Atlas-Pasifik), **Dover** (İngiltere-Fransa). Her biri bir kıtanın &#x27;anahtar deliği&#x27; gibidir.\n💡 İpucu: **Hürmüz = petrol**, **Süveyş = Mısır**, **Panama = Atlas-Pasifik**, **Malakka = Uzak Doğu**. Boğazı ülkeyle eşleştir!\" data-note=\"Küresel Boğazlar ve Kanallar\" onclick=\"showVocabBubble(this, event)\">Dover Boğazı</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Güney Amerika&#x27;nın en güneyinde, Atlas ve Büyük Okyanus&#x27;u birbirine bağlayan boğazdır.\n💡 İpucu: Panama Kanalı açılınca gemiler bu uzun ve zorlu yolu kullanmaktan vazgeçti.\" data-note=\"Macellan Boğazı\" onclick=\"showVocabBubble(this, event)\">Macellan Boğazı</span>"
     }
   },
   {
@@ -1656,7 +1811,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52298,
@@ -1676,7 +1832,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52299,
@@ -1696,7 +1853,14 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Afrika, Asya ve Avustralya arasında yer alan okyanustur.\n💡 İpucu: Baharat ve ticaret yollarıyla ilişkilidir; keşiflerle önemi değişen sulardan biridir.\" data-note=\"Hint Okyanusu\" onclick=\"showVocabBubble(this, event)\">Hint Okyanusu</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Yazları sıcak ve kurak, kışları ılık ve yağışlı geçen iklim tipidir. Akdeniz çevresinde ve Ege kıyılarında görülür.\n💡 İpucu: Akdeniz iklimi ılıman iklimler grubundadır.\" data-note=\"Akdeniz iklimi\" onclick=\"showVocabBubble(this, event)\">Akdeniz</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Amerika kıtaları ile Avrupa ve Afrika arasında yer alan büyük okyanustur.\n💡 İpucu: Amerika&#x27;nın keşfiyle bu okyanus üzerinden ticaret arttı, önemi yükseldi.\" data-note=\"Atlas Okyanusu\" onclick=\"showVocabBubble(this, event)\">Atlas Okyanusu</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Afrika ile Arap Yarımadası arasında uzanan, Süveyş Kanalı ile Akdeniz&#x27;e bağlanan denizdir.\n💡 İpucu: Adı renginden değil, kıyılarındaki kızıl alg ve kumlardan gelir.\" data-note=\"Kızıldeniz\" onclick=\"showVocabBubble(this, event)\">Kızıldeniz</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Arap Yarımadası ile Hindistan arasında, Hint Okyanusu&#x27;nun bir parçası olan denizdir.\n💡 İpucu: Basra Körfezi ve Hürmüz Boğazı üzerinden petrol taşımacılığıyla ilişkilidir.\" data-note=\"Umman Denizi\" onclick=\"showVocabBubble(this, event)\">Umman Denizi</span>"
+    }
   },
   {
     "id": 52300,
@@ -1716,7 +1880,13 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Bir alanda yaşayan insan sayısının o alanın yüzölçümüne bölünmesiyle bulunan değerdir.\n💡 İpucu: Kişi/km² olarak ifade edilir; gelişmişlik göstergesi olarak tek başına yeterli değildir.\" data-note=\"nüfus yoğunluğu\" onclick=\"showVocabBubble(this, event)\">Nüfus yoğunluğu</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Bir toplumda nüfusun belirli bir sürede ne kadar arttığını gösteren orandır.\n💡 İpucu: Doğum, ölüm ve göçlerle belirlenir; gelişmişlikle ilişkilendirilen göstergelerden biridir.\" data-note=\"nüfus artış hızı\" onclick=\"showVocabBubble(this, event)\">Nüfus artış hızı</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Bir ülke nüfusunun ne kadarının şehirlerde yaşadığını gösteren yüzdedir.\n💡 İpucu: Gelişmişlik arttıkça genellikle bu oran da yükselir.\" data-note=\"şehirli nüfus oranı\" onclick=\"showVocabBubble(this, event)\">Şehirli nüfus oranı</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Bir ülkedeki nüfusu yaşça küçükten büyüğe sıraladığımızda tam ortada kalan kişinin yaşıdır. Nüfusun genç ya da yaşlı yapısını gösteren önemli bir göstergedir.\n💡 İpucu: Doğurganlık azaldıkça ve sağlık koşulları iyileştikçe ortanca yaş yükselir.\" data-note=\"Ortanca Yaş\" onclick=\"showVocabBubble(this, event)\">Ortanca yaş</span> değeri"
+    }
   },
   {
     "id": 52301,
@@ -1736,7 +1906,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Son yıllarda yeryüzünde;\n\n• göl alanlarının küçülmesi,\n\n• bitkilerin erken çiçek açması,\n\n• göçmen kuşların <span class=\"vocab-word concept-word\" data-tr=\"İnsanların yaşadıkları yeri kalıcı veya geçici olarak değiştirmesidir. İş, doğal afet ve savaş gibi nedenlerle olur.\n💡 İpucu: Kırdan kente iş bulmak için yapılan hareket.\" data-note=\"göç\" onclick=\"showVocabBubble(this, event)\">göç</span> dönemlerinin değişmesi,\n\n• ilkbaharın erken gelmesi, sonbaharın gecikmesi\n\ngibi çevre sorunları daha sık yaşanmaya başlanmıştır.\n\nBu sorunların temel nedeni aşağıdakilerden hangisidir?",
+    "secenekler_xray": {
+      "D": "Çok sayıda <span class=\"vocab-word concept-word\" data-tr=\"Su gücünden yararlanılarak elektrik üretilmesidir.\n💡 İpucu: &#x27;Hidro&#x27; su, &#x27;elektrik&#x27; enerji; akan suyun gücüyle üretim.\" data-note=\"Hidroelektrik\" onclick=\"showVocabBubble(this, event)\">hidroelektrik</span> santral kurulması"
+    }
   },
   {
     "id": 52302,
@@ -1796,7 +1970,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "İnsan faaliyetlerine bağlı olarak doğal sistemlerdeki bazı değişimler gelecekte birçok olumsuz durumun ortaya çıkmasına neden olacaktır. Buna göre; I. <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ortalama sıcaklığının insan faaliyetleri sonucu artmasıdır. Fosil yakıtların kullanılması ve ormanların tahribi bu artışın başlıca nedenlerindendir.\n💡 İpucu: Küresel ısınma buzulların erimesi, deniz seviyesinin yükselmesi gibi iklim değişikliği sonuçlarını beraberinde getirir.\" data-note=\"Küresel Isınma\" onclick=\"showVocabBubble(this, event)\">küresel ısınmaya</span> bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">buzulların hızla erimesi</span>, II. artan nüfusa bağlı olarak <span class=\"vocab-word concept-word\" data-tr=\"Nüfus artışı ve arazi kıtlığı nedeniyle şehirlerin yukarı doğru, çok katlı binalarla büyümesidir.\n💡 İpucu: Dikey büyüme, yerleşmelerin dikey büyümesi deprem riski taşıyan bölgelerde daha büyük can kayıplarına yol açabilir.\" data-note=\"Yerleşmelerin Dikey Büyümesi\" onclick=\"showVocabBubble(this, event)\">yerleşmelerin dikey yönlü büyümesi</span>, III. <span class=\"vocab-word concept-word\" data-tr=\"Ağaçların kesilmesi veya yakılmasıyla orman alanlarının kalıcı olarak azalmasıdır.\n💡 İpucu: Karbon tutan ormanlar yok olunca iklim ve toprak olumsuz etkilenir.\" data-note=\"ormanların yok edilmesi\" onclick=\"showVocabBubble(this, event)\">orman alanlarının hızla yok edilmesi</span>, IV. gelişen teknolojiye bağlı yeni araçların yapılması faaliyetlerinden hangileri bu olumsuz durumlara daha fazla neden olacaktır?"
   },
   {
     "id": 52305,
@@ -1818,8 +1993,11 @@
     "puan": 1.0,
     "kredi": 1,
     "secenekler_xray": {
-      "E": "<span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">Fosil</span> yakıtların tüketimi"
-    }
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">Fosil</span> yakıtların tüketimi",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Isınma, sanayi ve trafik kaynaklı zararlı gazların atmosferde birikmesiyle oluşan çevre sorunudur.\n💡 İpucu: Özellikle kış aylarında kalorifer ve fuel oil kullanımıyla artar.\" data-note=\"Hava kirliliği\" onclick=\"showVocabBubble(this, event)\">Hava kirliliği</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Küresel ısınma nedeniyle buzulların kütle kaybederek suya dönüşmesidir.\n💡 İpucu: Buzul erimesi deniz seviyesini yükseltir.\" data-note=\"Buzulların erimesi\" onclick=\"showVocabBubble(this, event)\">Buzulların erimesi</span>"
+    },
+    "soru_xray": "Dünya genelinde yaşanmakta olan deniz seviyesindeki yükselmeler, kıyı şeritleri ile okyanuslardaki yükseltisi az olan birçok adanın su altında kalma riskini beraberinde getirmiştir. Ayrıca kıyılardaki <span class=\"vocab-word concept-word\" data-tr=\"Bataklık, sazlık, göl ve benzeri sürekli veya mevsimlik su bulunan alanlardır.\n💡 İpucu: Kurutulmaları biyoçeşitliliği azaltır.\" data-note=\"sulak alan\" onclick=\"showVocabBubble(this, event)\">sulak alanların</span> tuzlu su altında kalması, kıyı erozyonunun artması ve deniz suyunun tatlı yer altı sularına karışarak bu suların tuzlanmasına yol açması kıyı bölgelerinde yaşanabilecek sorunlar arasında bulunur.\n\nBu durumun ortaya çıkmasında aşağıdakilerden hangisi doğrudan etkilidir?"
   },
   {
     "id": 52306,
@@ -1841,8 +2019,10 @@
     "puan": 1.0,
     "kredi": 1,
     "secenekler_xray": {
-      "C": "Enerji ihtiyacını karşılamak için <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> enerji kaynaklarının kullanımının yaygınlaştırılması"
-    }
+      "C": "Enerji ihtiyacını karşılamak için <span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">fosil</span> enerji kaynaklarının kullanımının yaygınlaştırılması",
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Tükenmeyen veya hızla yenilenebilen enerji kaynaklarıdır. Güneş, rüzgâr, hidrolik, jeotermal ve biyoenerji bu gruba girer.\n💡 İpucu: Yenilenebilir enerji kaynakları, yenilenebilir enerji kaynakları çevre kirliliği yaratmaz ve tükenme riski taşımaz.\" data-note=\"Yenilenebilir Enerji Kaynakları\" onclick=\"showVocabBubble(this, event)\">Yenilenebilir enerji kaynaklarının</span>, toplam enerji üretimi içindeki payının artırılması"
+    },
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Üretimin el emeğinden makineli üretime geçmesi ve sanayinin ekonomide ağırlık kazanması sürecidir. Almanya bu sürece 19. yüzyılın ilk çeyreğinde girerek günümüzün önemli sanayi ülkelerinden biri olmuştur.\n💡 İpucu: Sanayileşmede kömür-demir yolu üçlüsü önemlidir; Almanya bu kaynakları Ruhr Havzası&#x27;nda bolca bulmuştur.\" data-note=\"Sanayileşme\" onclick=\"showVocabBubble(this, event)\">Sanayileşme</span> ile birlikte artan enerji ve <span class=\"vocab-word concept-word\" data-tr=\"Sanayide işlenmek üzere kullanılan doğal veya yarı işlenmiş maddedir. Sanayi tesislerinin yer seçiminde belirleyici faktörlerden biridir.\n💡 İpucu: Ham madde kaynağına yakın kurulan sanayiler nakliye maliyetini düşürür.\" data-note=\"Ham Madde\" onclick=\"showVocabBubble(this, event)\">ham madde</span> ihtiyacı; doğal kaynakların aşırı ve hızlı tüketimine, buna bağlı olarak pek çok çevre sorununun ortaya çıkmasına yol açmıştır. Bu nedenle doğal kaynakların kullanımında <span class=\"vocab-word concept-word\" data-tr=\"Doğal kaynakları gelecek nesillerin ihtiyaçlarını da gözeterek dengeli kullanma yaklaşımıdır.\n💡 İpucu: Bugünü tüketmeden yarını korumak demektir.\" data-note=\"sürdürülebilirlik\" onclick=\"showVocabBubble(this, event)\">sürdürülebilirlik</span> yaklaşımı giderek daha önemli hâle gelmiştir.\n\nAşağıdakilerden hangisi bu yaklaşıma örnek gösterilemez?"
   },
   {
     "id": 52307,
@@ -1864,8 +2044,10 @@
     "puan": 1.0,
     "kredi": 1,
     "secenekler_xray": {
-      "D": "<span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">Fosil</span> yakıt tüketimini artıran politikaların benimsenmesi"
-    }
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"**Tortul kayaçlar tabakalıdır ve fosil barındırır** (kalker, jips, kömür, kumtaşı); **başkalaşım kayaçları ise yüksek sıcaklık-basınçla** başkalaşır (Kalker→Mermer, Granit→Gnays, Kiltaşı→Şist, Kömür→Elmas). Tıpkı bir belgenin fotokopiyle katman katman çoğalması (tortul) ve yüksek baskı altında elmasa dönüşmesi (başkalaşım) gibi.\n💡 İpucu: **Fosil + Tabaka = Tortul** (sadece tortulda fosil var!). **Kalker→Mermer, Kömür→Elmas** dönüşümleri en çok sorulan başkalaşım eşleştirmeleridir.\" data-note=\"Tortul ve Başkalaşım (Metamorfik) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">Fosil</span> yakıt tüketimini artıran politikaların benimsenmesi",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Kullanılmış atıkların işlenerek yeniden üretime kazandırılmasıdır.\n💡 İpucu: Kâğıt, cam ve plastiği ayrı toplamak geri dönüşümü kolaylaştırır.\" data-note=\"Geri dönüşüm\" onclick=\"showVocabBubble(this, event)\">Geri dönüşüm</span> tesislerinin yaygınlaştırılması"
+    },
+    "soru_xray": "Sürdürülebilir kalkınma; doğal kaynak kullanımının planlanması, <span class=\"vocab-word concept-word\" data-tr=\"Kullanılmış atıkların işlenerek yeniden üretime kazandırılmasıdır.\n💡 İpucu: Kâğıt, cam ve plastiği ayrı toplamak geri dönüşümü kolaylaştırır.\" data-note=\"Geri dönüşüm\" onclick=\"showVocabBubble(this, event)\">geri dönüşüm</span> stratejilerinin benimsenmesi, çevrenin korunması ve gelecek nesillerin ihtiyaçlarının dikkate alınması gibi sosyal ve ekonomik politikaları kapsamaktadır.\n\nAşağıdakilerden hangisinin bu kalkınma politikasına uygun bir yaklaşım olduğu söylenemez?"
   },
   {
     "id": 52308,
@@ -1908,7 +2090,8 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "I. K ülkesindeki ormanların palm yağı üretilecek bitki yetiştirilme alanlarına dönüştürülmesi\n\nII. L ülkesinde biyoçeşitliliğin yüksek olduğu dağlık alanların millî parka dönüştürülmesi\n\nIII. M ülkesindeki büyük bir deltadaki <span class=\"vocab-word concept-word\" data-tr=\"Bataklık, sazlık, göl ve benzeri sürekli veya mevsimlik su bulunan alanlardır.\n💡 İpucu: Kurutulmaları biyoçeşitliliği azaltır.\" data-note=\"sulak alan\" onclick=\"showVocabBubble(this, event)\">sulak alanların</span> tarım alanlarına dönüştürülmesi\n\nYukarıdakilerden hangileri arazinin yanlış kullanımına örnek gösterilebilir?"
   },
   {
     "id": 52310,
@@ -1968,7 +2151,11 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "Tarihî miras alanlarının <span class=\"vocab-word concept-word\" data-tr=\"Doğal ve kültürel değerleri korumak için yasal olarak korunan alandır.\n💡 İpucu: Koruma statüsü, alanın tahribatını engellemeyi amaçlar.\" data-note=\"millî park\" onclick=\"showVocabBubble(this, event)\">millî park</span> hâline getirilmesi",
+      "D": "Bazı <span class=\"vocab-word concept-word\" data-tr=\"Yalnızca belirli bir bölgede doğal olarak yetişen canlı türüdür.\n💡 İpucu: Sadece o yörede bulunur, başka yerde doğal olarak yaşamaz.\" data-note=\"endemik\" onclick=\"showVocabBubble(this, event)\">endemik</span> bitki türlerinin yerel pazarlarda gıda maddesi olarak satılması"
+    }
   },
   {
     "id": 52313,
@@ -1989,7 +2176,10 @@
     "sekilli": false,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Sanayi Devrimi&#x27;yle **kömür-petrol-linyit** gibi fosil yakıtlar bacadan tütmeye başladı; atmosfere dolan **sera gazları** battaniye gibi dünyayı ısıttı ve **küresel iklim değişikliğini** tetikledi.\n💡 İpucu: **Fosil yakıt + sera gazı = iklim değişikliği**; &#x27;Sanayi Devrimi&#x27; kelimesi geçen soruda sebep **fosil yakıt kullanımı**.\" data-note=\"Sanayi Devrimi ve Küresel İklim Değişimi\" onclick=\"showVocabBubble(this, event)\">Küresel iklim değişikliği</span> ile mücadelede bireysel faaliyetlerin rolü yadsınamayacak kadar önemlidir. İnsan etkinlikleri sonucu ortaya çıkan sera gazı miktarı karbon ayak izi olarak ifade edilir. Bireylerin karbon ayak izi ne kadar küçülürse küresel iklim değişimine etkisi o oranda azalmaktadır.\n\nAşağıdakilerden hangisi bu izin azaltılmasına yönelik faaliyetlere örnek gösterilemez?"
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Sanayi Devrimi&#x27;yle **kömür-petrol-linyit** gibi fosil yakıtlar bacadan tütmeye başladı; atmosfere dolan **sera gazları** battaniye gibi dünyayı ısıttı ve **küresel iklim değişikliğini** tetikledi.\n💡 İpucu: **Fosil yakıt + sera gazı = iklim değişikliği**; &#x27;Sanayi Devrimi&#x27; kelimesi geçen soruda sebep **fosil yakıt kullanımı**.\" data-note=\"Sanayi Devrimi ve Küresel İklim Değişimi\" onclick=\"showVocabBubble(this, event)\">Küresel iklim değişikliği</span> ile mücadelede bireysel faaliyetlerin rolü yadsınamayacak kadar önemlidir. İnsan etkinlikleri sonucu ortaya çıkan <span class=\"vocab-word concept-word\" data-tr=\"Atmosferde ısıyı tutarak küresel ısınmaya yol açan gazlardır; karbondioksit ve metan başlıcalarıdır.\n💡 İpucu: &#x27;Sera&#x27; benzetmesi, cam seranın içini ısıtmasından gelir.\" data-note=\"sera gazı\" onclick=\"showVocabBubble(this, event)\">sera gazı</span> miktarı <span class=\"vocab-word concept-word\" data-tr=\"Bir kişinin veya kurumun etkinlikleri sonucu atmosfere salınan sera gazlarının toplam miktarıdır.\n💡 İpucu: &#x27;Ayak izi&#x27; mecazdır; doğrudan salım miktarını düşün.\" data-note=\"karbon ayak izi\" onclick=\"showVocabBubble(this, event)\">karbon ayak izi</span> olarak ifade edilir. Bireylerin <span class=\"vocab-word concept-word\" data-tr=\"Bir kişinin veya kurumun etkinlikleri sonucu atmosfere salınan sera gazlarının toplam miktarıdır.\n💡 İpucu: &#x27;Ayak izi&#x27; mecazdır; doğrudan salım miktarını düşün.\" data-note=\"karbon ayak izi\" onclick=\"showVocabBubble(this, event)\">karbon ayak izi</span> ne kadar küçülürse küresel iklim değişimine etkisi o oranda azalmaktadır.\n\nAşağıdakilerden hangisi bu izin azaltılmasına yönelik faaliyetlere örnek gösterilemez?",
+    "secenekler_xray": {
+      "B": "Konutları aydınlatmada <span class=\"vocab-word concept-word\" data-tr=\"Gereksiz enerji tüketimini azaltarak kaynakların daha verimli kullanılmasıdır.\n💡 İpucu: Yalıtım ve LED ampul kullanımı enerji tasarrufu sağlar.\" data-note=\"Enerji tasarrufu\" onclick=\"showVocabBubble(this, event)\">enerji tasarrufu</span> sağlayan ampulleri kullanmak"
+    }
   },
   {
     "id": 52314,
@@ -2009,7 +2199,12 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Gelişmiş ülkeler; çevre sorunlarının önlenmesine yönelik etkili politikalar, yasal önlemler ve çeşitli uygulamalar geliştirmiştir. Bu politika ve uygulamalar, küresel <span class=\"vocab-word concept-word\" data-tr=\"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde oluşturduğu bütündür.\n💡 İpucu: Canlı ve cansız unsurlar birlikte ekosistemi oluşturur.\" data-note=\"ekosistem\" onclick=\"showVocabBubble(this, event)\">ekosistemin</span> korunması ve sürdürülebilirliği açısından da önemlidir.\n\nAşağıdakilerden hangisi bu ülkelerin uygulamalarına örnek gösterilemez?",
+    "secenekler_xray": {
+      "A": "Çevre sorunlarına karşı bütüncül ve katılıma dayalı bir <span class=\"vocab-word concept-word\" data-tr=\"Çevrenin korunması ve sorunlarının çözümü için devletlerin belirlediği ilke, yasa ve uygulamalar bütünüdür.\n💡 İpucu: Devletin çevre konusundaki yol haritası.\" data-note=\"çevre politikası\" onclick=\"showVocabBubble(this, event)\">çevre politikası</span> geliştirmeleri",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Çevre kirliliğine yol açan kişi veya kuruluşun, temizleme ve zararı karşılama masrafını üstlenmesini öngören ilkedir.\n💡 İpucu: Zararı veren, bedelini de öder.\" data-note=\"kirleten öder ilkesi\" onclick=\"showVocabBubble(this, event)\">Kirleten öder ilkesi</span> gereği çevre sorunlarına neden olanlara yasal yaptırımlar uygulamaları"
+    }
   },
   {
     "id": 52315,
@@ -2029,6 +2224,12 @@
     "sinav_adi": "AYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "Sanayi tesislerinde <span class=\"vocab-word concept-word\" data-tr=\"Güneş, rüzgâr ve su gibi kendini sürekli yenileyen kaynaklardan elde edilen enerjidir.\n💡 İpucu: Tükenmez ve çevreye daha az zarar verir.\" data-note=\"yenilenebilir enerji\" onclick=\"showVocabBubble(this, event)\">yenilenebilir enerji</span> kaynaklarını kullananlara vergi indirimi",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Fosil yakıtların yakılmasıyla atmosfere karbondioksit verilmesidir.\n💡 İpucu: &#x27;Salım&#x27;, atmosfere bırakılan gaz anlamındadır.\" data-note=\"karbon salımı\" onclick=\"showVocabBubble(this, event)\">Karbon salımı</span> düşük olan araç alımlarına destek verilmesi",
+      "D": "Tarım alanlarında su israfının ve <span class=\"vocab-word concept-word\" data-tr=\"Tarımda zararlı böcek ve otlarla mücadele için kullanılan kimyasal maddelerdir.\n💡 İpucu: &#x27;Zararlı öldürücü&#x27; anlamındaki tarım ilacı.\" data-note=\"pestisit\" onclick=\"showVocabBubble(this, event)\">pestisit</span> kullanımının azaltılması",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Atıkların toplanması, ayrıştırılması, geri dönüştürülmesi ve bertaraf edilmesini kapsayan sistemli süreçtir.\n💡 İpucu: Çöpün oluşumundan yok edilmesine kadar tüm aşamalar.\" data-note=\"atık yönetimi\" onclick=\"showVocabBubble(this, event)\">Atık yönetim</span> sistemleriyle atıkların geri dönüşümünün sağlanması"
+    }
   }
 ]

@@ -8,11 +8,15 @@ export type SubjectId =
   | 'TYT_TURKCE' | 'TYT_MAT' | 'TYT_TAR' | 'TYT_COG' | 'TYT_FEL' | 'TYT_DIN' | 'TYT_FIZ' | 'TYT_KIM' | 'TYT_BIO'
   | 'AYT_MAT' | 'AYT_FIZ' | 'AYT_KIM' | 'AYT_BIO' | 'AYT_EDB' | 'AYT_TAR1' | 'AYT_COG1' | 'AYT_TAR2' | 'AYT_COG2' | 'AYT_FEL' | 'AYT_DIN'
   | 'YDT_ING'
+  | 'LGS_TURKCE' | 'LGS_MAT' | 'LGS_FEN' | 'LGS_INKILAP' | 'LGS_DIN' | 'LGS_INGILIZCE'
   | 'ILM_TEMIZLIK' | 'ILM_NAMAZ' | 'ILM_CUMA' | 'ILM_CENAZE' | 'ILM_ORUC' | 'ILM_ZEKAT' | 'ILM_HAC' | 'ILM_HAC_FIKHI' | 'ILM_KURBAN' | 'ILM_DENEME'
   | 'GIR_TEMEL';
 
 export interface Question {
   id: number;
+  variant_id?: string;
+  parent_question_id?: number;
+  tema?: string;
   subject?: SubjectId;
   ders: string;
   ders_kodu?: number;
@@ -37,6 +41,13 @@ export interface Question {
   soru_xray?: string;
   secenekler_xray?: Partial<Record<Choice, string>>;
   dogru_nedeni?: string;
+  source_type?: string;
+  reference_source_id?: string;
+  license_status?: string;
+  provider_used?: string;
+  generator_model?: string;
+  verifier_model?: string;
+  verified?: boolean;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

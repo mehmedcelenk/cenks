@@ -1,9 +1,11 @@
+import { onStateChange, state } from '../../app/state.ts';
 import {
   requestJoinOrganization,
   resolveOrganizationJoinRequest,
   searchOrganizations,
 } from '../../data/organization-requests.ts';
 import { ensureFreshSession } from './cloud-sync.ts';
+import { isStudyGeneration } from './study-session.ts';
 import { renderOrgSearchResultsHtml, type OrganizationCardUiState } from './organization-card-view.ts';
 
 export interface OrgRequestDeps {
@@ -18,45 +20,82 @@ export function createOrgRequestHandlers(deps: OrgRequestDeps): {
   resolveJoinRequest: (requestId: string, approve: boolean) => Promise<void>;
   attachSearchInput: () => void;
 } {
+  let searchAttached = false;
+  let searchSeq = 0;
+  let searchTimer: ReturnType<typeof setTimeout> | null = null;
+  onStateChange('study:changed', () => {
+    searchSeq++;
+    if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; }
+  });
+
   return {
     async sendJoinRequest(orgId: string): Promise<void> {
       const ui = deps.getUiState();
       if (!orgId || ui.busy) return;
+      const generation = state.studyGeneration;
       const session = await ensureFreshSession();
-      if (!session) return;
+      if (!session || !isStudyGeneration(generation)) return;
       deps.setUiState({ busy: true, error: '' });
-      const ok = await requestJoinOrganization(session, orgId);
-      deps.setUiState({ busy: false, requestedOrgId: ok ? orgId : ui.requestedOrgId, error: ok ? '' : 'İstek gönderilemedi.' });
-      if (ok) deps.flashStatus('Katılım isteğin kuruma iletildi.');
+      let ok = false;
+      try {
+        ok = await requestJoinOrganization(session, orgId);
+      } catch {
+        ok = false;
+      } finally {
+        if (isStudyGeneration(generation)) {
+          deps.setUiState({
+            busy: false,
+            requestedOrgId: ok ? orgId : deps.getUiState().requestedOrgId,
+            error: ok ? '' : 'İstek gönderilemedi.',
+          });
+        }
+      }
+      if (ok && isStudyGeneration(generation)) deps.flashStatus('Katılım isteğin kuruma iletildi.');
     },
 
     async resolveJoinRequest(requestId: string, approve: boolean): Promise<void> {
       const ui = deps.getUiState();
       if (!requestId || ui.busy) return;
+      const generation = state.studyGeneration;
       const session = await ensureFreshSession();
-      if (!session) return;
+      if (!session || !isStudyGeneration(generation)) return;
       deps.setUiState({ busy: true, error: '' });
-      const ok = await resolveOrganizationJoinRequest(session, requestId, approve);
-      if (!ok) { deps.setUiState({ busy: false, error: 'İstek işlenemedi.' }); return; }
-      deps.setUiState({ busy: false, joinRequests: (ui.joinRequests ?? []).filter(r => r.id !== requestId) });
+      let ok = false;
+      try {
+        ok = await resolveOrganizationJoinRequest(session, requestId, approve);
+      } catch {
+        ok = false;
+      } finally {
+        if (isStudyGeneration(generation)) {
+          const cur = deps.getUiState();
+          deps.setUiState(ok
+            ? { busy: false, joinRequests: (cur.joinRequests ?? []).filter(r => r.id !== requestId) }
+            : { busy: false, error: 'İstek işlenemedi.' });
+        }
+      }
+      if (!ok || !isStudyGeneration(generation)) return;
       deps.flashStatus(approve ? 'Katılım isteği onaylandı.' : 'Katılım isteği reddedildi.');
       if (approve) deps.reloadMembers();
     },
 
     attachSearchInput(): void {
-      if (typeof document === 'undefined' || typeof document.addEventListener !== 'function') return;
-      let timer: ReturnType<typeof setTimeout> | null = null;
+      if (searchAttached || typeof document === 'undefined' || typeof document.addEventListener !== 'function') return;
+      searchAttached = true;
       document.addEventListener('input', (event) => {
         const target = event.target;
         if (!(target instanceof HTMLInputElement) || target.id !== 'orgSearchInput') return;
         const query = target.value;
+        const seq = ++searchSeq;
+        const generation = state.studyGeneration;
         deps.setUiState({ searchQuery: query }, false);
-        if (timer) clearTimeout(timer);
-        timer = setTimeout(() => {
+        if (searchTimer) clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          searchTimer = null;
           void (async () => {
             const session = await ensureFreshSession();
-            if (!session) return;
-            const results = await searchOrganizations(session, query);
+            if (!session || seq !== searchSeq || !isStudyGeneration(generation)) return;
+            const results = await searchOrganizations(session, query).catch(() => []);
+            if (seq !== searchSeq || !isStudyGeneration(generation)) return;
             deps.setUiState({ searchResults: results }, false);
             const list = document.getElementById('orgSearchResults');
             const cur = deps.getUiState();

@@ -10,13 +10,13 @@ function isChoice(value: unknown): value is Choice {
 
 function isEliminatedChoices(value: unknown): value is Record<number, Choice[]> {
   return isSavedChoicesContainer(value) && Object.entries(value).every(([id, list]) =>
-    /^\d+$/.test(id) && Number.isSafeInteger(Number(id)) && Array.isArray(list) && list.every(isChoice)
+    /^-?\d+$/.test(id) && Number.isSafeInteger(Number(id)) && Array.isArray(list) && list.every(isChoice)
   );
 }
 
 function isEliminatedWrongChoices(value: unknown): value is Record<number, Choice> {
   return isSavedChoicesContainer(value) && Object.entries(value).every(([id, choice]) =>
-    /^\d+$/.test(id) && Number.isSafeInteger(Number(id)) && isChoice(choice)
+    /^-?\d+$/.test(id) && Number.isSafeInteger(Number(id)) && isChoice(choice)
   );
 }
 

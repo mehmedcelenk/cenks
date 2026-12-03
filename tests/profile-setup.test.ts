@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { getCourseCatalogBySubject } from '../src/data/course-catalog.ts';
-import { hasValidCourses, needsTerms, termsValid, SETUP_STEPS, type SetupContext } from '../src/features/welcome/profile-setup.ts';
+import { hasValidCourses, needsTerms, termsValid, renderInlineProfileEditor, SETUP_STEPS, type SetupContext } from '../src/features/welcome/profile-setup.ts';
 import { getSubjectsForProgram } from '../src/features/welcome/profile-screen.ts';
 
 test('setup validates catalog courses and requires a term per selected subject', () => {
@@ -25,4 +25,14 @@ test('single course subjects skip the terms step', () => {
   assert.equal(needsTerms(ctx), false);
   assert.equal(termsValid(ctx), true);
   assert.deepEqual(SETUP_STEPS.filter(step => step.isApplicable(ctx)).map(step => step.id), ['program', 'subjects']);
+});
+
+test('inline editor includes program, courses and save controls without wizard navigation', () => {
+  const subjects = getSubjectsForProgram('TYT');
+  const ctx: SetupContext = { mode: 'TYT', subjects, selectedSubjects: new Set(), selectedCourses: new Set() };
+  const html = renderInlineProfileEditor(ctx);
+  assert.match(html, /profileProgramSelector/);
+  assert.match(html, /toggle-setup-subject/);
+  assert.match(html, /cancel-profile-edit-mode/);
+  assert.doesNotMatch(html, /setup-next-step/);
 });

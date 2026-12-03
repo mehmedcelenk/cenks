@@ -5,6 +5,7 @@ import {
   type AnswerMarkedPayload,
 } from '../../app/state.ts';
 import { readJson } from '../../app/storage.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { isCurrentStudy, scheduleCloudSync } from '../../app/study-context.ts';
 
@@ -30,7 +31,7 @@ export function initLibrary(): void {
   initialized = true;
 
   onStateChange('answer:marked', (payload) => {
-    if (!isAnswerMarkedPayload(payload)) return;
+    if (!isAnswerMarkedPayload(payload) || isInstitutionalStaff(state.organization)) return;
     if (payload.isCorrect) {
       if (state.rematchQuestionIds.has(payload.qid)) {
         removeFromRematch(payload.qid);
@@ -62,7 +63,7 @@ export function saveStarred(): void {
 }
 
 export function saveRematch(): void {
-  if (!isCurrentStudy()) return;
+  if (!isCurrentStudy() || isInstitutionalStaff(state.organization)) return;
   store.setRematchQuestionIds(state.rematchQuestionIds, true);
   updateLibraryBadgeUI();
   scheduleCloudSync();
@@ -82,14 +83,14 @@ export function toggleStarQuestion(id: number): boolean {
 }
 
 export function addToRematch(id: number): void {
-  if (!isCurrentStudy()) return;
+  if (!isCurrentStudy() || isInstitutionalStaff(state.organization)) return;
   store.addRematchQuestion(id, true);
   updateLibraryBadgeUI();
   scheduleCloudSync();
 }
 
 export function removeFromRematch(id: number): void {
-  if (!isCurrentStudy()) return;
+  if (!isCurrentStudy() || isInstitutionalStaff(state.organization)) return;
   store.removeRematchQuestion(id, true);
   updateLibraryBadgeUI();
   scheduleCloudSync();
@@ -99,7 +100,7 @@ export function updateLibraryBadgeUI(): void {
   if (typeof document === 'undefined') return;
   const badge = document.getElementById('lblRematchBadge');
   if (badge) {
-    const count = state.rematchQuestionIds.size;
+    const count = isInstitutionalStaff(state.organization) ? 0 : state.rematchQuestionIds.size;
     badge.textContent = String(count);
     badge.style.display = count > 0 ? 'inline-flex' : 'none';
   }

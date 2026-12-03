@@ -1,0 +1,192 @@
+[
+  {
+    "seviye": "ortaokul",
+    "sinif": "5",
+    "konu": "Sözcükte Anlam"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "5",
+    "konu": "Cümlede Anlam"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "5",
+    "konu": "Parçada Anlam"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "5",
+    "konu": "Yazım Kuralları"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "5",
+    "konu": "Noktalama İşaretleri"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "5",
+    "konu": "Metin Türleri (Bilgilendirici Metinler)"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "6",
+    "konu": "İsimler"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "6",
+    "konu": "Zamirler"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "6",
+    "konu": "Sıfatlar"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "6",
+    "konu": "Edat, Bağlaç, Ünlem"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "7",
+    "konu": "Fiiller"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "7",
+    "konu": "Zarflar"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "7",
+    "konu": "Fiilimsiler"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "7",
+    "konu": "Anlatım Bozuklukları"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "8",
+    "konu": "Cümlenin Ögeleri"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "8",
+    "konu": "Fiilde Çatı"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "8",
+    "konu": "Cümle Türleri"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Edebiyat Nedir?"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Hikaye"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Şiir Bilgisi"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Masal ve Fabl"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Roman"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Tiyatro"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Türk Edebiyatının Dönemleri"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "İslamiyet Öncesi Türk Edebiyatı"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Halk Edebiyatı"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Divan Edebiyatı"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Destan/Efsane"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Tanzimat Edebiyatı"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Servet-i Fünun Edebiyatı"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Fecr-i Ati Edebiyatı"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Milli Edebiyat"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Cumhuriyet Dönemi Türk Edebiyatı"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Modernizm ve Postmodernizm"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "TYT",
+    "konu": "Ses Bilgisi"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "TYT",
+    "konu": "Yazım ve Noktalama Genel Tekrar"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "AYT",
+    "konu": "Edebi Sanatlar"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "AYT",
+    "konu": "Batı Edebiyatı Akımları"
+  }
+]

@@ -7,6 +7,7 @@ export type { Choice, Question, SubjectId, BookletFilterMode, InstitutionQuestio
 import type { OrganizationMembership } from '../shared/entitlements.ts';
 export type { OrganizationMembership } from '../shared/entitlements.ts';
 export type LibraryTab = 'starred' | 'rematch';
+export type QuestionSourceMode = 'original' | 'variants';
 export type ContentViewMode = 'questions' | 'notes';
 
 export interface RoomQuestionStat {
@@ -30,6 +31,8 @@ export interface AppState {
   readonly progressReady: boolean;
   readonly studyGeneration: number;
   readonly allData: readonly Question[];
+  readonly variantData: readonly Question[];
+  readonly questionSourceMode: QuestionSourceMode;
   readonly currentSubject: SubjectId | null;
   readonly programMode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK';
   readonly mascotId: MascotId;
@@ -73,6 +76,8 @@ export interface MutableAppState {
   progressReady: boolean;
   studyGeneration: number;
   allData: Question[];
+  variantData: Question[];
+  questionSourceMode: QuestionSourceMode;
   currentSubject: SubjectId | null;
   programMode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK';
   mascotId: MascotId;

@@ -5542,5 +5542,4034 @@
     "baglam_farki": null,
     "pattern": "\\bRübab-ı\\s+Şikeste\\b",
     "aliases": []
+  },
+  {
+    "id": "tde_44f46450b9344089",
+    "base_id": "tde_44f46450b9344089",
+    "term": "Süleyman Nazif",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Servetifünun dönemi şair ve yazarıdır. Şiirlerinde ağır ve süslü bir dil kullanmasıyla tanınır.\n💡 İpucu: Servetifünun şairleri arasında gösterilir; \"Kavaid-i Osmaniye\" adlı dil bilgisi kitabının yazarıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bSüleyman\\s+Nazif\\b",
+    "aliases": [
+      "Süleyman Nazif"
+    ]
+  },
+  {
+    "id": "tde_877b56005f9d44d4",
+    "base_id": "tde_877b56005f9d44d4",
+    "term": "Ziya Gökalp",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Millî Edebiyat döneminin fikir öncüsü ve Türkçülük akımının kuramcısıdır. \"Türkçülüğün Esasları\" adlı eseriyle Türk milletinin dil, edebiyat ve ahlak birliğini savunmuştur.\n💡 İpucu: Millî Edebiyat'ın oluşmasında en etkili fikir adamıdır; şiirlerini \"Kızıl Elma\", \"Altın Işık\" gibi kitaplarda toplamıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bZiya\\s+Gökalp\\b",
+    "aliases": [
+      "Ziya Gökalp"
+    ]
+  },
+  {
+    "id": "tde_383634d497c71d88",
+    "base_id": "tde_383634d497c71d88",
+    "term": "Bihruz Bey",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Recaizade Mahmut Ekrem'in \"Araba Sevdası\" romanının başkahramanıdır. Yeni Osmanlı tipini temsil eden, Batı'yı yüzeysel taklit eden bir züppe karakterdir.\n💡 İpucu: Tanzimat romanındaki \"züppe tipi\"nin en ünlü örneğidir.",
+    "baglam_farki": null,
+    "pattern": "\\bBihruz\\s+Bey\\b",
+    "aliases": [
+      "Bihruz Bey"
+    ]
+  },
+  {
+    "id": "tde_fc9b55c95292fbf9",
+    "base_id": "tde_fc9b55c95292fbf9",
+    "term": "Efruz Bey",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ömer Seyfettin'in aynı adlı hikâyesinin kahramanıdır. Gösteriş için din adamı, öğretmen, şair gibi farklı kimliklere bürünen sahtekâr bir tiptir.\n💡 İpucu: Ömer Seyfettin'in toplumsal eleştiri yönünü yansıtan tipidir.",
+    "baglam_farki": null,
+    "pattern": "\\bEfruz\\s+Bey\\b",
+    "aliases": [
+      "Efruz Bey"
+    ]
+  },
+  {
+    "id": "tde_8aa40d17b91546e2",
+    "base_id": "tde_8aa40d17b91546e2",
+    "term": "Ali Bey",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Şinasi'nin \"Şair Evlenmesi\" adlı ilk tiyatro eserinin kahramanıdır. Geleneksel evlilik adetlerini eleştiren oyunda âşık olduğu kızla evlenir.\n💡 İpucu: Tanzimat edebiyatının ilk tiyatro eserindeki karakterdir.",
+    "baglam_farki": null,
+    "pattern": "\\bAli\\s+Bey\\b",
+    "aliases": [
+      "Ali Bey"
+    ]
+  },
+  {
+    "id": "tde_ce2d0bb91bf9f365",
+    "base_id": "tde_ce2d0bb91bf9f365",
+    "term": "Rakım Efendi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Recaizade Mahmut Ekrem'in \"Araba Sevdası\" romanının kahramanlarındandır. Bihruz Bey'in aksine Batı'yı özüyle kavrayan ideal bir aydın tipidir.\n💡 İpucu: Tanzimat romanında \"ideal aydın\" tipini temsil eder.",
+    "baglam_farki": null,
+    "pattern": "\\bRakım\\s+Efendi\\b",
+    "aliases": [
+      "Rakım Efendi"
+    ]
+  },
+  {
+    "id": "tde_40b4c866c9dcbcfb",
+    "base_id": "tde_40b4c866c9dcbcfb",
+    "term": "Felatun Bey",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ahmet Mithat Efendi'nin \"Felatun Bey ile Rakım Efendi\" romanının kahramanıdır. Batı kültürünü yüzeysel benimseyen züppe tipini temsil eder.\n💡 İpucu: Rakım Efendi ile karşılaştırılarak ideal aydın ile züppe ayrımı gösterilir.",
+    "baglam_farki": null,
+    "pattern": "\\bFelatun\\s+Bey\\b",
+    "aliases": [
+      "Felatun Bey"
+    ]
+  },
+  {
+    "id": "tde_31852677b9379377",
+    "base_id": "tde_31852677b9379377",
+    "term": "Aka Gündüz",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Millî Edebiyat dönemi romancısıdır. \"Dikmen Kızları\" adlı eseriyle tanınır ve sade dille yazdığı eserlerinde Anadolu'yu anlatmıştır.\n💡 İpucu: Millî Edebiyat romanının toplumsal yönünü temsil eder.",
+    "baglam_farki": null,
+    "pattern": "\\bAka\\s+Gündüz\\b",
+    "aliases": [
+      "Aka Gündüz"
+    ]
+  },
+  {
+    "id": "tde_1b2ce45aac23b541",
+    "base_id": "tde_1b2ce45aac23b541",
+    "term": "Yeşil Gece",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Reşat Nuri Güntekin'in romanıdır. Din ticareti yapanların eleştirildiği, doğu-batı çatışmasının işlendiği bir eserdir.\n💡 İpucu: Reşat Nuri'nin \"Çalıkuşu\"ndan sonra en bilinen romanlarındandır.",
+    "baglam_farki": null,
+    "pattern": "\\bYeşil\\s+Gece\\b",
+    "aliases": [
+      "Yeşil Gece"
+    ]
+  },
+  {
+    "id": "tde_931316c5100f8734",
+    "base_id": "tde_931316c5100f8734",
+    "term": "Küçük Ağa",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tarık Buğra'nın Millî Mücadele dönemini anlattığı romanıdır. Anadolu'nun işgale karşı direnişe geçişini ve aydın-halk ilişkisini işler.\n💡 İpucu: Millî Mücadele'nin romanlaşmış en önemli örneklerinden biridir.",
+    "baglam_farki": null,
+    "pattern": "\\bKüçük\\s+Ağa\\b",
+    "aliases": [
+      "Küçük Ağa"
+    ]
+  },
+  {
+    "id": "tde_e1dc526b2cb1ae3a",
+    "base_id": "tde_e1dc526b2cb1ae3a",
+    "term": "Yorgun Savaşçı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kemal Tahir'in Millî Mücadele dönemini anlattığı romanıdır. İşgal yıllarında Anadolu'da kurulan direniş örgütlerinin mücadelesini konu alır.\n💡 İpucu: Kemal Tahir'in Millî Mücadele romanlarındandır.",
+    "baglam_farki": null,
+    "pattern": "\\bYorgun\\s+Savaşçı\\b",
+    "aliases": [
+      "Yorgun Savaşçı"
+    ]
+  },
+  {
+    "id": "tde_498c7ef0a8b8898d",
+    "base_id": "tde_498c7ef0a8b8898d",
+    "term": "Mithat Cemal Kuntay",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Millî Edebiyat dönemi yazarıdır. Üçleme romanı \"Üç İstanbul\" ile Tanzimat, Meşrutiyet ve Mütareke dönemlerini anlatmıştır.\n💡 İpucu: \"Üç İstanbul\" adlı eseri dönemler romanının örneğidir.",
+    "baglam_farki": null,
+    "pattern": "\\bMithat\\s+Cemal\\s+Kuntay\\b",
+    "aliases": [
+      "Mithat Cemal Kuntay"
+    ]
+  },
+  {
+    "id": "tde_63a255531a5d3c42",
+    "base_id": "tde_63a255531a5d3c42",
+    "term": "Ahmet Hikmet Müftüoğlu",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Millî Edebiyat dönemi yazarıdır. \"Çırağan\" adlı eseriyle tanınır ve eserlerinde doğu kültürünü işleyen mistik bir üslup kullanmıştır.\n💡 İpucu: Millî Edebiyat döneminde doğu-batı sentezini savunan yazarlardandır.",
+    "baglam_farki": null,
+    "pattern": "\\bAhmet\\s+Hikmet\\s+Müftüoğlu\\b",
+    "aliases": [
+      "Ahmet Hikmet Müftüoğlu"
+    ]
+  },
+  {
+    "id": "tde_7b64b4059caf0984",
+    "base_id": "tde_7b64b4059caf0984",
+    "term": "Naim Efendi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Halide Edip Adıvar'ın \"Sinekli Bakkal\" romanındaki karakterdir. Doğu kültürüne bağlı, geleneksel bir Osmanlı paşasıdır.\n💡 İpucu: Sinekli Bakkal'da doğu tarafını temsil eden karakterdir.",
+    "baglam_farki": null,
+    "pattern": "\\bNaim\\s+Efendi\\b",
+    "aliases": [
+      "Naim Efendi"
+    ]
+  },
+  {
+    "id": "tde_8493342f3bcbba43",
+    "base_id": "tde_8493342f3bcbba43",
+    "term": "Seniha",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Halide Edip Adıvar'ın \"Sinekli Bakkal\" romanındaki karakterdir. Batı hayranı, gösterişli ve modern yaşamı benimsemiş bir kadındır.\n💡 İpucu: Sinekli Bakkal'da batı tarafını temsil eden karakterdir.",
+    "baglam_farki": null,
+    "pattern": "\\bSeniha\\b",
+    "aliases": [
+      "Seniha"
+    ]
+  },
+  {
+    "id": "tde_63b590fcac192345",
+    "base_id": "tde_63b590fcac192345",
+    "term": "Nur Baba",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yakup Kadri Karaosmanoğlu'nun romanıdır. Bir Bektaşi tekkesindeki şeyh ile evli bir kadın arasındaki ilişkiyi konu alır.\n💡 İpucu: Yakup Kadri'nin ilk romanıdır ve Bektaşilik eleştirisi içerir.",
+    "baglam_farki": null,
+    "pattern": "\\bNur\\s+Baba\\b",
+    "aliases": [
+      "Nur Baba"
+    ]
+  },
+  {
+    "id": "tde_24236cac49703c6a",
+    "base_id": "tde_24236cac49703c6a",
+    "term": "Celile Bacı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Halide Edip Adıvar'ın \"Sinekli Bakkal\" romanındaki karakterdir. Doğu kültürüne bağlı, geleneksel bir Osmanlı paşasıdır.\n💡 İpucu: Sinekli Bakkal'da doğu tarafını temsil eden karakterdir.",
+    "baglam_farki": null,
+    "pattern": "\\bCelile\\s+Bacı\\b",
+    "aliases": [
+      "Celile Bacı"
+    ]
+  },
+  {
+    "id": "tde_17e2de2bd6a60a69",
+    "base_id": "tde_17e2de2bd6a60a69",
+    "term": "Ahmet Celâl",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yakup Kadri Karaosmanoğlu'nun \"Yaban\" romanının başkahramanıdır. İstanbul'dan köyüne giden aydın bir subaydır ve köylüyle aydın arasındaki uçurumu gözlemler.\n💡 İpucu: Yaban'da aydın-halk çatışmasını temsil eden karakterdir.",
+    "baglam_farki": null,
+    "pattern": "\\bAhmet\\s+Celâl\\b",
+    "aliases": [
+      "Ahmet Celâl"
+    ]
+  },
+  {
+    "id": "tde_74d13e4feeb29eb2",
+    "base_id": "tde_74d13e4feeb29eb2",
+    "term": "Emine",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yakup Kadri Karaosmanoğlu'nun \"Yaban\" romanındaki kadın karakterdir. Ahmet Celâl'in sevdiği köylü kızıdır ve aydınla halk arasındaki kopukluğu gösterir.\n💡 İpucu: Yaban'da köylü tarafını temsil eden karakterdir.",
+    "baglam_farki": null,
+    "pattern": "\\bEmine\\b",
+    "aliases": [
+      "Emine"
+    ]
+  },
+  {
+    "id": "tde_9c5478f7bb7bbedd",
+    "base_id": "tde_9c5478f7bb7bbedd",
+    "term": "Rabia",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Halide Edip Adıvar'ın \"Sinekli Bakkal\" romanının başkadın karakteridir. Karagöz ve meddah oynatan geleneksel sanatların temsilcisidir.\n💡 İpucu: Sinekli Bakkal'da doğu kültürünü temsil eden ana karakterdir.",
+    "baglam_farki": null,
+    "pattern": "\\bRabia\\b",
+    "aliases": [
+      "Rabia"
+    ]
+  },
+  {
+    "id": "tde_6606a63ecaac6460",
+    "base_id": "tde_6606a63ecaac6460",
+    "term": "İhsan",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yakup Kadri Karaosmanoğlu'nun \"Yaban\" romanındaki karakterdir. Ahmet Celâl'in köydeki arkadaşıdır ve aydın-halk ilişkisini yansıtır.\n💡 İpucu: Yaban'da aydın tarafını temsil eden karakterdir.",
+    "baglam_farki": null,
+    "pattern": "\\bİhsan\\b",
+    "aliases": [
+      "İhsan"
+    ]
+  },
+  {
+    "id": "tde_370749e90bceb4b5",
+    "base_id": "tde_370749e90bceb4b5",
+    "term": "Ayşe",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Halide Edip Adıvar' İngilizce öğretmenidir ve \"Ateşten Gömlek\" romanındaki kadın kahramandır.\n💡 İpucu: Ateşten Gömlek'te Millî Mücadele'ye katılan kadın tipini temsil eder.",
+    "baglam_farki": null,
+    "pattern": "\\bAyşe\\b",
+    "aliases": [
+      "Ayşe"
+    ]
+  },
+  {
+    "id": "tde_1c791c67c78f2f95",
+    "base_id": "tde_1c791c67c78f2f95",
+    "term": "Piyale",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ahmet Haşim'in şiir kitabıdır. Şairin ölümünden sonra yayımlanan bu kitapta serbest müstezad denemeleri yer alır.\n💡 İpucu: Türk şiirinde serbest müstezadın ilk örneği sayılır.",
+    "baglam_farki": null,
+    "pattern": "\\bPiyale\\b",
+    "aliases": [
+      "Piyale"
+    ]
+  },
+  {
+    "id": "tde_f576a19d2f675b40",
+    "base_id": "tde_f576a19d2f675b40",
+    "term": "Çile",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Necip Fazıl Kısakürek'in şiir kitabıdır. Şairin bunalım, isyan ve metafizik arayışlarını yansıtan şiirlerini içerir.\n💡 İpucu: Necip Fazıl'ın tek şiir kitabıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bÇile\\b",
+    "aliases": [
+      "Çile"
+    ]
+  },
+  {
+    "id": "tde_cd9a84e18fe93bd7",
+    "base_id": "tde_cd9a84e18fe93bd7",
+    "term": "Safahat",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mehmet Akif Ersoy'un tek şiir kitabıdır. Yedi bölümden oluşur ve toplumsal gerçekleri, İstiklâl Marşı dışındaki şiirlerini içerir.\n💡 İpucu: İstiklâl Marşı bu kitaba alınmamıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bSafahat\\b",
+    "aliases": [
+      "Safahat"
+    ]
+  },
+  {
+    "id": "tde_c988f0d4be815558",
+    "base_id": "tde_c988f0d4be815558",
+    "term": "Oktay Akbal",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cumhuriyet dönemi Türk öykücüsü ve romancısıdır; günlük yaşamı ve bireyin iç dünyasını yalın bir dille anlatır.\n💡 İpucu: 'Akbal' soyadını görünce öykü ve günlük türünü hatırla.",
+    "baglam_farki": null,
+    "pattern": "\\bOktay\\s+Akbal\\b",
+    "aliases": [
+      "Oktay Akbal"
+    ]
+  },
+  {
+    "id": "tde_15d36fb31a3fab4b",
+    "base_id": "tde_15d36fb31a3fab4b",
+    "term": "Aziz Nesin",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Türk edebiyatının en tanınmış mizah ve taşlama yazarlarındandır; öykü ve romanlarında toplumsal aksaklıkları eleştirir.\n💡 İpucu: 'Nesin' adı mizah ve yergiyle birlikte anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bAziz\\s+Nesin\\b",
+    "aliases": [
+      "Aziz Nesin"
+    ]
+  },
+  {
+    "id": "tde_8081a9d76281afaf",
+    "base_id": "tde_8081a9d76281afaf",
+    "term": "Müfide Ferit Tek",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Millî edebiyat dönemi yazarlarındandır; 'Aydemir' romanıyla Türkçülük düşüncesini işlemesiyle bilinir.\n💡 İpucu: 'Aydemir' romanı bu yazara aittir.",
+    "baglam_farki": null,
+    "pattern": "\\bMüfide\\s+Ferit\\s+Tek\\b",
+    "aliases": [
+      "Müfide Ferit Tek"
+    ]
+  },
+  {
+    "id": "tde_604ae5142594e2d9",
+    "base_id": "tde_604ae5142594e2d9",
+    "term": "Leylâ Erbil",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cumhuriyet dönemi öykücü ve romancısıdır; bilinç akışı tekniğiyle bireyin iç dünyasını yenilikçi biçimde işler.\n💡 İpucu: 'Erbil' adı yenilikçi anlatım teknikleriyle anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bLeyl[âa]\\s+Erbil\\b",
+    "aliases": [
+      "Leyla Erbil",
+      "Leylâ Erbil"
+    ]
+  },
+  {
+    "id": "tde_67ee3f3425487077",
+    "base_id": "tde_67ee3f3425487077",
+    "term": "Sevgi Soysal",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cumhuriyet dönemi öykücü ve romancısıdır; kadın sorunları ve toplumsal baskıyı ele alan yapıtlarıyla tanınır.\n💡 İpucu: 'Soysal' adı kadın ve toplum temalı romanlarla anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bSevgi\\s+Soysal\\b",
+    "aliases": [
+      "Sevgi Soysal"
+    ]
+  },
+  {
+    "id": "tde_1a266db38716acae",
+    "base_id": "tde_1a266db38716acae",
+    "term": "Latife Tekin",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cumhuriyet dönemi romancısıdır; 'Sevgili Arsız Ölüm' ile kırsaldan kente göçü ve yoksulluğu anlatır.\n💡 İpucu: 'Sevgili Arsız Ölüm' romanı bu yazara aittir.",
+    "baglam_farki": null,
+    "pattern": "\\bLatife\\s+Tekin\\b",
+    "aliases": [
+      "Latife Tekin"
+    ]
+  },
+  {
+    "id": "tde_8e60557db0593611",
+    "base_id": "tde_8e60557db0593611",
+    "term": "Nazlı Eray",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cumhuriyet dönemi öykücü ve romancısıdır; fantastik ve büyülü gerçekçi anlatımıyla tanınır.\n💡 İpucu: 'Eray' adı fantastik anlatımla birlikte anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bNazl[ıi]\\s+Eray\\b",
+    "aliases": [
+      "Nazlı Eray"
+    ]
+  },
+  {
+    "id": "tde_7f142b1b1e5c585c",
+    "base_id": "tde_7f142b1b1e5c585c",
+    "term": "Pınar Kür",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cumhuriyet dönemi romancısıdır; bireyin psikolojisini ve kadın-erkek ilişkilerini cesur bir dille işler.\n💡 İpucu: 'Kür' adı psikolojik romanlarla anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bPınar\\s+Kür\\b",
+    "aliases": [
+      "Pınar Kür"
+    ]
+  },
+  {
+    "id": "tde_5308aa76652d856c",
+    "base_id": "tde_5308aa76652d856c",
+    "term": "Abdullah Efendi'nin Rüyaları",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ahmet Hamdi Tanpınar'ın hikâye kitabıdır; rüya ile gerçek arasında gidip gelen anlatımıyla bilinir.\n💡 İpucu: Tanpınar'ın hikâye kitabı denince bu eser akla gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bAbdullah\\s+Efendi'?nin\\s+Rüyalar[ıi]\\b",
+    "aliases": [
+      "Abdullah Efendinin Rüyaları"
+    ]
+  },
+  {
+    "id": "tde_6de0ae8ced11ea94",
+    "base_id": "tde_6de0ae8ced11ea94",
+    "term": "XIX. Asır Türk Edebiyatı Tarihi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ahmet Hamdi Tanpınar'ın Tanzimat sonrası Türk edebiyatını incelediği edebiyat tarihi çalışmasıdır.\n💡 İpucu: Tanpınar'ın edebiyat tarihi kitabı olarak bilinir.",
+    "baglam_farki": null,
+    "pattern": "\\bXIX\\.?\\s*Asır\\s+Türk\\s+Edebiyat[ıi]\\s+Tarihi\\b",
+    "aliases": [
+      "19. Asır Türk Edebiyatı Tarihi",
+      "On Dokuzuncu Asır Türk Edebiyatı Tarihi"
+    ]
+  },
+  {
+    "id": "tde_c4cbd437cbf3d050",
+    "base_id": "tde_c4cbd437cbf3d050",
+    "term": "Sahnenin Dışındakiler",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ahmet Hamdi Tanpınar'ın Millî Mücadele dönemini arka planda işleyen romanıdır.\n💡 İpucu: Tanpınar'ın romanları arasında Millî Mücadele'ye değen eserdir.",
+    "baglam_farki": null,
+    "pattern": "\\bSahnenin\\s+Dışındakiler\\b",
+    "aliases": [
+      "Sahnenin Dışındakiler"
+    ]
+  },
+  {
+    "id": "tde_7c09ffbade9075e1",
+    "base_id": "tde_7c09ffbade9075e1",
+    "term": "Saatleri Ayarlama Enstitüsü",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ahmet Hamdi Tanpınar'ın bürokrasiyi ve modernleşmeyi ironiyle eleştirdiği romanıdır.\n💡 İpucu: Tanpınar'ın en çok bilinen romanıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bSaatleri\\s+Ayarlama\\s+Enstitüsü\\b",
+    "aliases": [
+      "Saatleri Ayarlama Enstitüsü"
+    ]
+  },
+  {
+    "id": "tde_263e6cad100c8e05",
+    "base_id": "tde_263e6cad100c8e05",
+    "term": "Bursa'da Zaman",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ahmet Hamdi Tanpınar'ın Bursa'yı ve geçmişi işlediği şiiridir.\n💡 İpucu: Tanpınar'ın şiirleri arasında şehir temalı olanıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bBursa'?da\\s+Zaman\\b",
+    "aliases": [
+      "Bursada Zaman"
+    ]
+  },
+  {
+    "id": "tde_8cba47568969ee78",
+    "base_id": "tde_8cba47568969ee78",
+    "term": "Halit Ziya Uşaklıgil",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Servetifünun döneminin en önemli romancısıdır; 'Aşk-ı Memnu' ve 'Mai ve Siyah' ile Türk romanını Batılı tekniğe yaklaştırır.\n💡 İpucu: 'Aşk-ı Memnu' romanının yazarıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bHalit\\s+Ziya\\s+Uşaklıgil\\b",
+    "aliases": [
+      "Halit Ziya Uşaklıgil"
+    ]
+  },
+  {
+    "id": "tde_04a34da0e92ebbae",
+    "base_id": "tde_04a34da0e92ebbae",
+    "term": "Cahit Külebi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cumhuriyet dönemi şairidir; Anadolu'yu ve halkın yaşamını yalın bir dille işler.\n💡 İpucu: 'Külebi' adı Anadolu temalı şiirlerle anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bCahit\\s+Külebi\\b",
+    "aliases": [
+      "Cahit Külebi"
+    ]
+  },
+  {
+    "id": "tde_efca02a519ba572f",
+    "base_id": "tde_efca02a519ba572f",
+    "term": "Sabahattin Kudret Aksal",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cumhuriyet dönemi şair ve oyun yazarıdır; gündelik yaşamı ve bireyin yalnızlığını işler.\n💡 İpucu: 'Aksal' adı hem şiir hem tiyatroyla anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bSabahattin\\s+Kudret\\s+Aksal\\b",
+    "aliases": [
+      "Sabahattin Kudret Aksal"
+    ]
+  },
+  {
+    "id": "tde_8d5c5498a27042a4",
+    "base_id": "tde_8d5c5498a27042a4",
+    "term": "Enis Behiç Koryürek",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Millî edebiyat dönemi şairidir; hece ölçüsüyle millî ve kahramanlık temalı şiirler yazar.\n💡 İpucu: 'Koryürek' adı Millî edebiyat şairleri arasında geçer.",
+    "baglam_farki": null,
+    "pattern": "\\bEnis\\s+Behiç\\s+Koryürek\\b",
+    "aliases": [
+      "Enis Behiç Koryürek"
+    ]
+  },
+  {
+    "id": "tde_e2f49cdd0c12034d",
+    "base_id": "tde_e2f49cdd0c12034d",
+    "term": "Yusuf Ziya Ortaç",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Beş Hececiler'den şair ve yazardır; hece ölçüsüyle şiirler yazar ve mizah dergisi çıkarır.\n💡 İpucu: 'Ortaç' adı Beş Hececiler topluluğuyla anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bYusuf\\s+Ziya\\s+Ortaç\\b",
+    "aliases": [
+      "Yusuf Ziya Ortaç"
+    ]
+  },
+  {
+    "id": "tde_a96215ca44d2aa56",
+    "base_id": "tde_a96215ca44d2aa56",
+    "term": "Halit Fahri Ozansoy",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Beş Hececiler'den şair ve oyun yazarıdır; hece ölçüsüyle duygusal şiirler yazar.\n💡 İpucu: 'Ozansoy' adı Beş Hececiler arasında geçer.",
+    "baglam_farki": null,
+    "pattern": "\\bHalit\\s+Fahri\\s+Ozansoy\\b",
+    "aliases": [
+      "Halit Fahri Ozansoy"
+    ]
+  },
+  {
+    "id": "tde_5aa81dc0649ede56",
+    "base_id": "tde_5aa81dc0649ede56",
+    "term": "Behçet Kemal Çağlar",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cumhuriyet döneminin coşkulu bir şair ve yazarıdır; Atatürk sevgisi ve millî konuları işlediği şiirleriyle tanınır.\n💡 İpucu: \"Çanakkale\" şiiri ve Atatürk üzerine yazdığı eserleriyle ünlüdür.",
+    "baglam_farki": null,
+    "pattern": "\\bBehçet Kemal Çağlar\\b",
+    "aliases": [
+      "Behcet Kemal Caglar"
+    ]
+  },
+  {
+    "id": "tde_c394a06f6f110914",
+    "base_id": "tde_c394a06f6f110914",
+    "term": "Bedri Rahmi Eyuboğlu",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Şair ve ressamdır; Anadolu halk kültüründen beslenen, resimsel bir dille yazdığı şiirleriyle tanınır.\n💡 İpucu: Kardeşi Sabahattin Eyüboğlu da yazardır; ikisini karıştırmayın.",
+    "baglam_farki": null,
+    "pattern": "\\bBedri Rahmi Eyuboğlu\\b|\\bBedri Rahmi Eyüboğlu\\b",
+    "aliases": [
+      "Bedri Rahmi Eyüboğlu"
+    ]
+  },
+  {
+    "id": "tde_f5deeea4095f1b7b",
+    "base_id": "tde_f5deeea4095f1b7b",
+    "term": "Yaşamın Ucuna Yolculuk",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tomris Uyar'ın öykü kitabıdır; bireyin iç dünyasını ve gündelik yaşamın kırılganlığını anlatır.\n💡 İpucu: Tomris Uyar, öykü türünün önemli isimlerindendir.",
+    "baglam_farki": null,
+    "pattern": "\\bYaşamın Ucuna Yolculuk\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_2e245c862d863123",
+    "base_id": "tde_2e245c862d863123",
+    "term": "Korsan Çıkmazı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tomris Uyar'ın ilk öykü kitabıdır; kent insanının yalnızlığını ve iç dünyasını işler.\n💡 İpucu: Yazarın öykücülüğünün başlangıç ürünüdür.",
+    "baglam_farki": null,
+    "pattern": "\\bKorsan Çıkmazı\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_03103923435823e9",
+    "base_id": "tde_03103923435823e9",
+    "term": "Yenişehir'de Bir Öğle Vakti",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sevgi Soysal'ın romanıdır; 12 Mart döneminde kadın cezaevi ve siyasi tutukluları anlatır.\n💡 İpucu: Adındaki \"Yenişehir\", Ankara'nın bir bölgesidir.",
+    "baglam_farki": null,
+    "pattern": "\\bYenişehir'de Bir Öğle Vakti\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_bda495851769db15",
+    "base_id": "tde_bda495851769db15",
+    "term": "Sevgili Arsız Ölüm",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sevgi Soysal'ın romanıdır; ölüm, hastalık ve toplumsal baskı temalarını işler.\n💡 İpucu: Yazarın en bilinen romanlarından biridir.",
+    "baglam_farki": null,
+    "pattern": "\\bSevgili Arsız Ölüm\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_6ae39a9de16899bc",
+    "base_id": "tde_6ae39a9de16899bc",
+    "term": "Halikarnas Balıkçısı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gerçek adı Cevat Şakir Kabaağaçlı'dır; Bodrum'u anlatan deniz temalı öykü ve romanlarıyla tanınır.\n💡 İpucu: \"Aganta Burina Burinata\" ve \"Merhaba Akdeniz\" önemli eserlerindendir.",
+    "baglam_farki": null,
+    "pattern": "\\bHalikarnas Balıkçısı\\b",
+    "aliases": [
+      "Cevat Şakir Kabaağaçlı"
+    ]
+  },
+  {
+    "id": "tde_38c02dd433581cf4",
+    "base_id": "tde_38c02dd433581cf4",
+    "term": "Özdemir Asaf",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kısa, çarpıcı ve ironik şiirleriyle tanınan Cumhuriyet dönemi şairidir.\n💡 İpucu: \"Lavinia\" şiiri en ünlü eserlerindendir.",
+    "baglam_farki": null,
+    "pattern": "\\bÖzdemir Asaf\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_9e0e5b49557c5aac",
+    "base_id": "tde_9e0e5b49557c5aac",
+    "term": "Devlet Ana",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kemal Tahir'in, Osmanlı'nın kuruluş dönemini anlattığı tarihi romanıdır.\n💡 İpucu: Yazarın \"Devlet Ana\" ile Osmanlı toplum yapısını yorumladığı söylenir.",
+    "baglam_farki": null,
+    "pattern": "\\bDevlet Ana\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_0c74a3f91c975354",
+    "base_id": "tde_0c74a3f91c975354",
+    "term": "Yeni Turan",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Halide Edip Adıvar'ın, idealize edilmiş bir Türkiye hayalini anlattığı romanıdır.\n💡 İpucu: Yazarın toplumsal kurgu denemelerinden biridir.",
+    "baglam_farki": null,
+    "pattern": "\\bYeni Turan\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_08ee5e3bd94b1c78",
+    "base_id": "tde_08ee5e3bd94b1c78",
+    "term": "Yaprak Dökümü",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Reşat Nuri Güntekin'in romanıdır; bir ailenin çöküşünü ve gelenek-modernleşme çatışmasını anlatır.\n💡 İpucu: Ali Rıza Bey karakteri romanın merkezindedir.",
+    "baglam_farki": null,
+    "pattern": "\\bYaprak Dökümü\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_7da7531c70fe0c0a",
+    "base_id": "tde_7da7531c70fe0c0a",
+    "term": "Fazıl Hüsnü Dağlarca",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cumhuriyet döneminin en verimli şairlerindendir; toplumsal ve millî temaları kapsamlı şiirlerde işledi.\n💡 İpucu: \"Çanakkale Şehitlerine\" uzun şiiriyle çok tanınır.",
+    "baglam_farki": null,
+    "pattern": "\\bFazıl Hüsnü Dağlarca\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_771a50e29db7d568",
+    "base_id": "tde_771a50e29db7d568",
+    "term": "Yedi Meşale",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1928'de yedi şairin yayımladığı bildiri ve şiir kitabıyla başlayan edebî topluluktur; yenilik ve özgünlük savunucusudur.\n💡 İpucu: Sabri Esat Siyavuşgil ve Vasfi Mahir Kocatürk bu topluluğun üyelerindendir.",
+    "baglam_farki": null,
+    "pattern": "\\bYedi Meşale\\b",
+    "aliases": [
+      "Yedi Meşaleciler"
+    ]
+  },
+  {
+    "id": "tde_cb2e88cd3113f7e4",
+    "base_id": "tde_cb2e88cd3113f7e4",
+    "term": "Hisar",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Şiirde biçim ve ölçüye bağlı kalan, sakin bir edebiyat anlayışını benimseyen topluluk ve dergisidir.\n💡 İpucu: Mehmet Çınarlı ve İlhan Geçer bu topluluğun önde gelenlerindendir.",
+    "baglam_farki": null,
+    "pattern": "\\bHisar\\b",
+    "aliases": [
+      "Hisarcılar"
+    ]
+  },
+  {
+    "id": "tde_ffc713afba09ba10",
+    "base_id": "tde_ffc713afba09ba10",
+    "term": "Attila İlhan",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Şair ve romancıdır; toplumsal-siyasal eleştiri ile bireyin iç dünyasını şiirlerinde birleştirir.\n💡 İpucu: \"Ben Sana Mecburum\" mısraı ona aittir.",
+    "baglam_farki": null,
+    "pattern": "\\bAttila İlhan\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_80ed9f687ef226c8",
+    "base_id": "tde_80ed9f687ef226c8",
+    "term": "Musahipzade Celal",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tanzimat sonrası tiyatro yazarıdır; geleneksel Türk tiyatrosunu modern sahneyle buluşturan tarihî ve güldürü oyunları yazmıştır.\n💡 İpucu: \"Gülüşerek Ölmek\" adlı oyunuyla tanınır.",
+    "baglam_farki": null,
+    "pattern": "\\bMusahipzade Celal\\b",
+    "aliases": [
+      "Musahipzade Celâl"
+    ]
+  },
+  {
+    "id": "tde_00333adcf2ed86b1",
+    "base_id": "tde_00333adcf2ed86b1",
+    "term": "Tekerleme",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Anonim halk edebiyatında söylenişi güç, uyaklı ve ritimli söz dizileridir; genellikle çocuk oyunlarında ve masal başlarında tekrar edilir.\n💡 İpucu: 'Pireler berber iken develer tellal iken...' gibi sözler tekerleme örneğidir.",
+    "baglam_farki": null,
+    "pattern": "\\bTekerleme(?:ler)?\\b",
+    "aliases": [
+      "tekerlemeler"
+    ]
+  },
+  {
+    "id": "tde_8a2c084a0d788942",
+    "base_id": "tde_8a2c084a0d788942",
+    "term": "Giriş Bölümü",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir metnin veya oyunun başlangıç kısmıdır; konuyu tanıtır ve okuyucuyu/izleyiciyi asıl anlatıma hazırlar.\n💡 İpucu: Karagöz oyununda metnin başına düşen kısım 'giriş' adını alır.",
+    "baglam_farki": null,
+    "pattern": "\\bGiriş\\s*(?:Bölümü)?\\b",
+    "aliases": [
+      "Giriş"
+    ]
+  },
+  {
+    "id": "tde_800af4cccfea5e5e",
+    "base_id": "tde_800af4cccfea5e5e",
+    "term": "Tasvir",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kişiyi, yeri veya ortamı sözcüklerle göz önünde canlandırmaktır; betimleme de denir.\n💡 İpucu: 'Gözleri ela, saçları kara' gibi ifadeler tasvirdir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]asvir(?:ler(?:i|de)?)?\\b",
+    "aliases": [
+      "betimleme",
+      "tavsif"
+    ]
+  },
+  {
+    "id": "tde_41292533b834c93f",
+    "base_id": "tde_41292533b834c93f",
+    "term": "Hayali",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Karagöz oyununu perde arkasından oynatan, hem konuşup hem de tasvirleri yöneten sanatçıdır.\n💡 İpucu: 'Hayalî, oyun bölümlerinin sırasını değiştirerek...' cümlesindeki Hayalî, Karagöz ustasının adıdır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Hh]ayal[iî]?(?:[yY]e)?\\b",
+    "aliases": [
+      "Karagöz oynatıcısı",
+      "hayaliye"
+    ]
+  },
+  {
+    "id": "tde_a3a0a864861e1458",
+    "base_id": "tde_a3a0a864861e1458",
+    "term": "Mensur",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Düz yazı biçiminde, ölçüsü ve kafiyesi olmayan sözlü anlatım biçimidir; nesir ile aynı anlamda kullanılır.\n💡 İpucu: Roman, hikâye gibi türler mensurdur; şiir ise manzumdur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Mm]ensur\\b",
+    "aliases": [
+      "nesir"
+    ]
+  },
+  {
+    "id": "tde_fa51e95428f26d4b",
+    "base_id": "tde_fa51e95428f26d4b",
+    "term": "Manzum",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ölçü (vezin) ve uyak düzenine göre yazılmış, dizelerden oluşan anlatım biçimidir; nazım ile aynı anlamda kullanılır.\n💡 İpucu: Şiir ve destanlar manzum yazılır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Mm]anzum\\b",
+    "aliases": [
+      "nazım"
+    ]
+  },
+  {
+    "id": "tde_c659b881e5b965d1",
+    "base_id": "tde_c659b881e5b965d1",
+    "term": "Nesil Çatışması",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Eski ile yeni kuş arasında düşünce, değer ve yaşam tarzı farklarından doğan anlaşmazlıktır.\n💡 İpucu: Babanın geleneğe, oğlun yeniliğe bağlı olduğu metinlerde nesil çatışması görülür.",
+    "baglam_farki": null,
+    "pattern": "\\b[Nn]esil\\s*[Çç]at[ıi]şmas[ıi]\\b",
+    "aliases": [
+      "kuşak çatışması"
+    ]
+  },
+  {
+    "id": "tde_6bbd11d79cf0467f",
+    "base_id": "tde_6bbd11d79cf0467f",
+    "term": "Olağanüstü Öge",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gerçek dünyada var olmayan, hayal ürünü varlık ve olaylardır; dev, cin, uçan halı gibi unsurlar olağanüstü ögedir.\n💡 İpucu: Masal ve destanlarda sık görülür; 'tek gözlü dev' bir olağanüstü ögedir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Oo]la[ğg]an[üu]st[üu]\\s*[öÖ]ge(?:ye)?\\b",
+    "aliases": [
+      "olağanüstü öğe",
+      "olağanüstü unsur"
+    ]
+  },
+  {
+    "id": "tde_02fa2542d05a372f",
+    "base_id": "tde_02fa2542d05a372f",
+    "term": "Gerçeküstü",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gerçekliğin sınırlarını aşan, hayal ve gerçeği karıştıran niteliktir.\n💡 İpucu: 'Zamanla ilgili unsurlar gerçeküstüdür' derken zamanın akışının doğal olmadığı kastedilir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Gg]er[çc]ek[üu]st[üu](?:d[üu]r)?\\b",
+    "aliases": [
+      "sürreal"
+    ]
+  },
+  {
+    "id": "tde_9da93569482994a2",
+    "base_id": "tde_9da93569482994a2",
+    "term": "Cengiz Han Destanı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Moğolların büyük hükümdarı Cengiz Han'ın hayatını ve fetihlerini anlatan destandır.\n💡 İpucu: Moğol edebiyatının en tanınmış destanıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bCengiz Han Destanı\\b",
+    "aliases": [
+      "Cengiz Han"
+    ]
+  },
+  {
+    "id": "tde_01f12b58bb783b75",
+    "base_id": "tde_01f12b58bb783b75",
+    "term": "Köroğlu Destanı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bolu Beyi'yle mücadele eden Köroğlu ile atı Kırat'ın yiğitliklerini anlatan halk destanıdır.\n💡 İpucu: 'at, kırat' ve 'Bolu Beyi' sözcükleri bu destanın izleridir.",
+    "baglam_farki": null,
+    "pattern": "\\bK[öo]ro[ğg]lu Destanı\\b",
+    "aliases": [
+      "Köroğlu"
+    ]
+  },
+  {
+    "id": "tde_bf59d76b0dd32e43",
+    "base_id": "tde_bf59d76b0dd32e43",
+    "term": "Satuk Buğra Han Destanı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İlk Müslüman Türk hükümdarı Satuk Buğra Han'ın İslam'ı kabulünü ve mücadelesini anlatan destandır.\n💡 İpucu: Türklerin İslamiyet'e geçişini konu alan ilk destan olarak bilinir.",
+    "baglam_farki": null,
+    "pattern": "\\bSatuk Bu[ğg]ra Han Destanı\\b",
+    "aliases": [
+      "Satuk Buğra Han"
+    ]
+  },
+  {
+    "id": "tde_c13011e13eab8238",
+    "base_id": "tde_c13011e13eab8238",
+    "term": "Danişmend Gazi Destanı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Danişmend Gazi'nin Anadolu'daki fetihlerini ve Malazgirt sonrası mücadelelerini anlatan İslami Türk destanıdır.\n💡 İpucu: Anadolu'nun fethini konu alan destanlardandır.",
+    "baglam_farki": null,
+    "pattern": "\\bDani[şs]mend Gazi Destanı\\b",
+    "aliases": [
+      "Danişmendname",
+      "Danişmend Gazi"
+    ]
+  },
+  {
+    "id": "tde_645a72506533efd0",
+    "base_id": "tde_645a72506533efd0",
+    "term": "Kalyanamkara ve Papamkara",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Beydeba'nın Pançatantra'sında yer alan, iki münzevi kardeşin hikâyesini anlatan ünlü bir öyküdür.\n💡 İpucu: Pançatantra'dan çevrilmiş Kelile ve Dimne'nin kaynak öykülerinden biridir.",
+    "baglam_farki": null,
+    "pattern": "\\bKalyanamkara ve Papamkara\\b",
+    "aliases": [
+      "Kalyanamkara-Papamkara"
+    ]
+  },
+  {
+    "id": "tde_c5decdab5805e9ee",
+    "base_id": "tde_c5decdab5805e9ee",
+    "term": "Billur Köşk",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Binbir Gece Masalları'nda geçen, billurdan yapılmış köşk etrafında gelişen ünlü bir masaldır.\n💡 İpucu: Binbir Gece Masalları ile birlikte anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bBillur Köşk\\b",
+    "aliases": [
+      "billur köşk masalı"
+    ]
+  },
+  {
+    "id": "tde_102bb9b0293040af",
+    "base_id": "tde_102bb9b0293040af",
+    "term": "Çekirdek Dönem",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Destanın doğduğu, kahramanlık olaylarının yaşandığı ve anlatının ilk biçimini aldığı asıl dönemdir.\n💡 İpucu: Destan oluşumunun ilk ve en saf aşaması çekirdek dönemdir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Çç]ekirdek\\s*[Dd][öo]nem\\b",
+    "aliases": [
+      "çekirdek dönem"
+    ]
+  },
+  {
+    "id": "tde_abcb56398ec1a7f0",
+    "base_id": "tde_abcb56398ec1a7f0",
+    "term": "Sözlü Gelenek",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir metnin yazıya geçirilmeden kuşaktan kuşağa ağızdan ağıza aktarılmasıdır.\n💡 İpucu: Destan ve masallar önce sözlü gelenekte yaşar, sonra yazıya geçirilir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss][öo]zl[üu]\\s*[Gg]elenek\\b",
+    "aliases": [
+      "sözlü kültür"
+    ]
+  },
+  {
+    "id": "tde_a5141a227096cac5",
+    "base_id": "tde_a5141a227096cac5",
+    "term": "Destan Anlatıcısı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Destanı belleğinde tutup dinleyenlere aktaran, genellikle saz eşliğinde anlatan kişidir.\n💡 İpucu: Ozan, kam, aşık gibi isimler destan anlatıcısıdır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Dd]estan\\s*[Aa]nlat[ıi]c[ıi]s[ıi]\\b",
+    "aliases": [
+      "ozan",
+      "aşık"
+    ]
+  },
+  {
+    "id": "tde_95579d77a064dbe0",
+    "base_id": "tde_95579d77a064dbe0",
+    "term": "Yazıya Geçirilme",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sözlü gelenekte yaşayan bir metnin sonradan yazılı hâle getirilmesidir.\n💡 İpucu: Destanların bugüne ulaşması yazıya geçirilmesiyle olur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Yy]az[ıi]ya\\s*[Gg]e[çc]irilme\\b",
+    "aliases": [
+      "derlenme",
+      "kayda geçme"
+    ]
+  },
+  {
+    "id": "tde_0db7aa3b10772ef2",
+    "base_id": "tde_0db7aa3b10772ef2",
+    "term": "Menkıbe",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Din büyüklerinin ve ermiş kişilerin olağanüstü yaşamlarını anlatan halk edebiyatı türüdür.\n💡 İpucu: Hacı Bektaş Veli'nin menkıbeleri Battalname gibi eserlerde toplanmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Mm]enk[ıi]be\\b",
+    "aliases": [
+      "kıssa",
+      "velayetname"
+    ]
+  },
+  {
+    "id": "tde_612f14433c2d02e3",
+    "base_id": "tde_612f14433c2d02e3",
+    "term": "Manas",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kırgızların kahramanlık destanı ve bu destanın baş kahramanı. Kırgız halkının ortak hafızasını yansıtan en büyük destandır.\n💡 İpucu: Kırgız destanı denince akla Manas gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bManas\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_cc4d60b0baaca08a",
+    "base_id": "tde_cc4d60b0baaca08a",
+    "term": "Danişmend Gazi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Anadolu'nun fethinde rol oynayan bir Türk komutanı ve Danişmendliler beyliğinin kurucusu. Anadolu'da İslamiyet'in yayılmasında etkili olmuştur.\n💡 İpucu: Anadolu'da ilk Türk beylikleri denince Danişmendliler akla gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bDanişmend Gazi\\b",
+    "aliases": [
+      "Danişment Gazi"
+    ]
+  },
+  {
+    "id": "tde_0d1f45b5959f2d8d",
+    "base_id": "tde_0d1f45b5959f2d8d",
+    "term": "Battal Gazi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Anadolu'da Bizans'a karşı savaşan efsanevi bir Türk komutanı. Halk hikâyelerine ve destanlara konu olmuştur.\n💡 İpucu: Battalname adlı halk hikâyesinin kahramanıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bBattal Gazi\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_373944f8b479efdc",
+    "base_id": "tde_373944f8b479efdc",
+    "term": "Satuk Buğra Han",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Karahanlı hükümdarı ve İslamiyet'i kabul eden ilk Türk hükümdarlarından biri. Türklerin İslamiyet'e geçişinde önemli rol oynamıştır.\n💡 İpucu: İlk Müslüman Türk hükümdarı olarak bilinir.",
+    "baglam_farki": null,
+    "pattern": "\\bSatuk Buğra Han\\b",
+    "aliases": [
+      "Satuk Buğra"
+    ]
+  },
+  {
+    "id": "tde_35a7a77558c0ee06",
+    "base_id": "tde_35a7a77558c0ee06",
+    "term": "Köroğlu",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Türk halk edebiyatında yiğitlik ve isyanı simgeleyen destan kahramanı. Hem destan hem halk hikâyesi olarak anlatılır.\n💡 İpucu: Yiğitlik ve başkaldırı denince akla Köroğlu gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bKöroğlu\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_9506ce7ba4288d93",
+    "base_id": "tde_9506ce7ba4288d93",
+    "term": "Fütürizm",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Geçmişe ve geleneğe karşı çıkıp hız, makine ve geleceği yücelten edebiyat akımı. 20. yüzyıl başında İtalya'da doğmuştur.\n💡 İpucu: Hız ve makine hayranlığı denince Fütürizm akla gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bFütürizm\\b",
+    "aliases": [
+      "Fütürizm (Gelecekçilik)"
+    ]
+  },
+  {
+    "id": "tde_0fff5c9bebba0f55",
+    "base_id": "tde_0fff5c9bebba0f55",
+    "term": "Egzistansiyalizm",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsanın varoluşunu, özgürlüğünü ve anlam arayışını merkeze alan felsefe ve edebiyat akımı. Bireyin seçimleri ve sorumluluğu öne çıkar.\n💡 İpucu: Varoluşçuluk olarak da bilinir; bireyin özgürlüğü vurgulanır.",
+    "baglam_farki": null,
+    "pattern": "\\bEgzistansiyalizm\\b",
+    "aliases": [
+      "Egzistansiyalizm (Varoluşçuluk)"
+    ]
+  },
+  {
+    "id": "tde_b26fbbf5b7fc4f15",
+    "base_id": "tde_b26fbbf5b7fc4f15",
+    "term": "Empresyonizm",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Dış dünyanın bireyde bıraktığı izlenimi, anlık duyuşları öne çıkaran edebiyat ve sanat akımı. Nesnel gerçeklik yerine öznel algı önemlidir.\n💡 İpucu: İzlenimcilik olarak da bilinir; anlık duyumlar ön plandadır.",
+    "baglam_farki": null,
+    "pattern": "\\bEmpresyonizm\\b",
+    "aliases": [
+      "Empresyonizm (İzlenimcilik)"
+    ]
+  },
+  {
+    "id": "tde_fdab8c9441233bf9",
+    "base_id": "tde_fdab8c9441233bf9",
+    "term": "Ekspresyonizm",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sanatçının iç dünyasını, duygularını abartılı ve çarpıtılmış biçimde dışa vurduğu akım. Nesnel gerçeklik yerine öznel anlatım esastır.\n💡 İpucu: Dışavurumculuk olarak da bilinir; iç dünyanın abartılı anlatımıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bEkspresyonizm\\b",
+    "aliases": [
+      "Ekspresyonizm (Dışavurumculuk)"
+    ]
+  },
+  {
+    "id": "tde_2b9e116652224e18",
+    "base_id": "tde_2b9e116652224e18",
+    "term": "Tarihî Roman",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Konusunu geçmiş dönemlerden ve tarihte yaşamış kişilerden alan roman türüdür. Türk edebiyatında ilk örneği Namık Kemal'in Cezmi adlı eseridir.\n💡 İpucu: Tarihî romanlarda olay, gerçek tarihi kişilik ve dönemler çevresinde gelişir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]arihî [Rr]oman\\b",
+    "aliases": [
+      "tarihi roman"
+    ]
+  },
+  {
+    "id": "tde_2e73b2eac89b2ebf",
+    "base_id": "tde_2e73b2eac89b2ebf",
+    "term": "Realist Roman",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplumu ve insanları olduğu gibi, gözleme dayalı biçimde anlatan roman türüdür. Türk edebiyatında ilk realist roman Recaizade Mahmut Ekrem'in Araba Sevdası'dır.\n💡 İpucu: Realist romanda süsleme ve hayal yerine gerçek yaşam anlatılır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Rr]ealist [Rr]oman\\b",
+    "aliases": [
+      "gerçekçi roman"
+    ]
+  },
+  {
+    "id": "tde_00cea7decf238a40",
+    "base_id": "tde_00cea7decf238a40",
+    "term": "Köy Romanı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Konusunu köy yaşamından, köylünün sorunlarından alan roman türüdür. Türk edebiyatında ilk köy romanı Nabizade Nazım'ın Karabibik adlı eseridir.\n💡 İpucu: Köy romanında doğa, göç ve toprak temaları öne çıkar.",
+    "baglam_farki": null,
+    "pattern": "\\b[KK]öy [Rr]omanı\\b",
+    "aliases": [
+      "köy edebiyatı romanı"
+    ]
+  },
+  {
+    "id": "tde_e91dd830562ca6dd",
+    "base_id": "tde_e91dd830562ca6dd",
+    "term": "Yerli Roman",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Türk yazar tarafından, Türkçe yazılmış ve Türkiye'de basılmış romandır. Türk edebiyatında ilk yerli roman Şemsettin Sami'nin Taaşşuk-ı Talat ve Fitnat adlı eseridir.\n💡 İpucu: \"Yerli\" sözcüğü romanın çeviri olmadığını vurgular.",
+    "baglam_farki": null,
+    "pattern": "\\b[Yy]erli [Rr]oman\\b",
+    "aliases": [
+      "ilk yerli roman"
+    ]
+  },
+  {
+    "id": "tde_da3a8708f573896f",
+    "base_id": "tde_da3a8708f573896f",
+    "term": "Millî Edebiyat Dönemi Romanı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Millî Edebiyat Dönemi'nde (1911-1923 arası) yazılan, sade Türkçeyle ve millî konularla yazılan romanlardır. Yurt gerçekleri ve Anadolu gözleme dayalı anlatılır.\n💡 İpucu: Bu dönem romanlarında İstanbul dışına çıkılarak Anadolu'ya yönelinmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bMillî Edebiyat Dönemi [Rr]omanı\\b",
+    "aliases": [
+      "Milli Edebiyat romanı"
+    ]
+  },
+  {
+    "id": "tde_401264210f69dd31",
+    "base_id": "tde_401264210f69dd31",
+    "term": "Romatoid Artrit",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Eklemlerde ağrı, şişlik ve zamanla biçim bozukluğuna yol açan kronik bir romatizma hastalığıdır. Ellerde görülünce kavrama hareketlerini güçleştirir.\n💡 İpucu: Metinde kısaltmasıyla \"RA\" olarak da geçebilir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Rr]omatoid [Aa]rtrit\\b",
+    "aliases": [
+      "RA",
+      "romatizmal eklem iltihabı"
+    ]
+  },
+  {
+    "id": "tde_66566508fffe5d4b",
+    "base_id": "tde_66566508fffe5d4b",
+    "term": "Varoluşçuluk",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsanın önceden belirlenmiş bir özü olmadığını, kendi seçimleriyle kendini yarattığını savunan felsefi akımdır.\n💡 İpucu: Sartre ve Camus ile özdeşleşir.",
+    "baglam_farki": null,
+    "pattern": "\\bVaroluşçuluk\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_64afc20850df3f01",
+    "base_id": "tde_64afc20850df3f01",
+    "term": "Absürt",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Dünyanın anlamsızlığı ile insanın anlam arayışı arasındaki çatışmayı konu alan edebi ve felsefi akımdır.\n💡 İpucu: Camus'nün 'Yabancı' eseri temel örnektir.",
+    "baglam_farki": null,
+    "pattern": "\\bAbsürt\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_71c3b505aadecee1",
+    "base_id": "tde_71c3b505aadecee1",
+    "term": "Kral Oidipus",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sophokles'in yazdığı, kaderden kaçışın imkansızlığını işleyen klasik Yunan trajedisidir.\n💡 İpucu: Trajedi türünün en bilinen örneğidir.",
+    "baglam_farki": null,
+    "pattern": "\\bKral Oidipus\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_440369c78c353278",
+    "base_id": "tde_440369c78c353278",
+    "term": "Hamlet",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Shakespeare'in yazdığı, intikam ve varoluşsal sorgulamaları işleyen ünlü İngiliz trajedisidir.\n💡 İpucu: 'Olmak ya da olmamak' repliğiyle meşhurdur.",
+    "baglam_farki": null,
+    "pattern": "\\bHamlet\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_f044c105ab93f120",
+    "base_id": "tde_f044c105ab93f120",
+    "term": "gerçekleşmesi bir şartı gerektiren",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şeyin olmasının başka bir şeye bağlı olduğunu anlatan ifade; yani önce o şartın yerine gelmesi gerekir.\n💡 İpucu: \"...e bağlı\" kalıbı burada \"ancak ... olursa\" anlamı taşır.",
+    "baglam_farki": null,
+    "pattern": "\\bgerçekleşmesi bir şartı gerektiren\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_ae44ab451009251c",
+    "base_id": "tde_ae44ab451009251c",
+    "term": "eleştirel bakış açısı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir bilgiyi olduğu gibi kabul etmeyip sorgulayarak, eksik ve yanlış yanlarını arayan tutumdur.\n💡 İpucu: \"Hemen kabul etmez, şüpheyle yaklaşır\" ifadesi bu tutumu anlatır.",
+    "baglam_farki": null,
+    "pattern": "\\beleştirel bakış açısı\\b",
+    "aliases": [
+      "eleştirel yaklaşım",
+      "şüpheci yaklaşım"
+    ]
+  },
+  {
+    "id": "tde_1cf14e95ac7b699c",
+    "base_id": "tde_1cf14e95ac7b699c",
+    "term": "bilir kişi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mahkemeye uzmanlık gerektiren konularda görüş bildiren, o alanda yetkin kişi.\n💡 İpucu: Doğru yazımı ayrıdır: \"bilir kişi\".",
+    "baglam_farki": null,
+    "pattern": "\\bbilir kişi\\b",
+    "aliases": [
+      "bilirkişi"
+    ]
+  },
+  {
+    "id": "tde_675de2175a3846ab",
+    "base_id": "tde_675de2175a3846ab",
+    "term": "birarada",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "\"Bir arada\" sözünün bitişik yazılmış yanlış biçimi; doğrusu ayrı yazılır.\n💡 İpucu: \"Bir\" ve \"arada\" ayrı yazılır.",
+    "baglam_farki": null,
+    "pattern": "\\bbirarada\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_88ad3427c506f194",
+    "base_id": "tde_88ad3427c506f194",
+    "term": "orijinallik",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir eserin başkasına benzemeyip kendine özgü olma niteliği.\n💡 İpucu: \"Özgünlük\" ile aynı anlamdadır.",
+    "baglam_farki": null,
+    "pattern": "\\borijinallik\\b",
+    "aliases": [
+      "özgünlük"
+    ]
+  },
+  {
+    "id": "tde_e106365b212079be",
+    "base_id": "tde_e106365b212079be",
+    "term": "orojenez",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yer kabuğunun sıkışmasıyla dağların oluştuğu tektonik süreçtir.\n💡 İpucu: \"Oro\" dağ demektir; And Dağları'nın oluşumu tipik bir orojenez örneğidir.",
+    "baglam_farki": null,
+    "pattern": "\\borojenez\\b",
+    "aliases": [
+      "orojenez"
+    ]
+  },
+  {
+    "id": "tde_f1d34b2ba7a43043",
+    "base_id": "tde_f1d34b2ba7a43043",
+    "term": "levha tektoniği",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yer kabuğunun büyük parçalar hâlinde hareket ettiğini açıklayan kuramdır.\n💡 İpucu: Kıtaların kayması, depremler ve dağ oluşumu bu kuramla açıklanır.",
+    "baglam_farki": null,
+    "pattern": "\\blevha tektoniği\\b",
+    "aliases": [
+      "levha tektoniği"
+    ]
+  },
+  {
+    "id": "tde_83283d43ca180973",
+    "base_id": "tde_83283d43ca180973",
+    "term": "alize rüzgârları",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Dönencelerden ekvatora doğru esen sürekli rüzgârlardır.\n💡 İpucu: \"Alize\" adı tropikal kuşağın düzenli rüzgârlarını anlatır; yönü kuzey yarım kürede kuzeydoğudan gelir.",
+    "baglam_farki": null,
+    "pattern": "\\balize rüzg[âa]rlar[ıi]\\b",
+    "aliases": [
+      "alize rüzgârları",
+      "alize rüzgarı"
+    ]
+  },
+  {
+    "id": "tde_8ab5d55fc60af2d6",
+    "base_id": "tde_8ab5d55fc60af2d6",
+    "term": "küçürek hikâye",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çok kısa, yoğun ve şiirsel anlatımlı öykü türüdür.\n💡 İpucu: \"Küçürek\" küçük demektir; birkaç satırda derin bir duygu verir, Ferit Edgü bu türün öncüsüdür.",
+    "baglam_farki": null,
+    "pattern": "\\bküçürek hik[âa]ye\\b",
+    "aliases": [
+      "küçürek hikâye",
+      "küçürek öykü"
+    ]
+  },
+  {
+    "id": "tde_cc499b963e34e8a7",
+    "base_id": "tde_cc499b963e34e8a7",
+    "term": "istifham",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cevap beklenmeden soru sorma yoluyla anlatımı güçlendirme sanatıdır.\n💡 İpucu: \"Sizce de öyle değil midir?\" gibi sorular istifham örneğidir.",
+    "baglam_farki": null,
+    "pattern": "\\bistifham\\b",
+    "aliases": [
+      "istifham"
+    ]
+  },
+  {
+    "id": "tde_22700972bc64e1df",
+    "base_id": "tde_22700972bc64e1df",
+    "term": "teşbih",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir şeyi ortak yönüyle başka bir şeye benzetme sanatıdır.\n💡 İpucu: \"Makine gibi konuşmak\" bir teşbihtir; benzetme edatı varsa teşbih vardır.",
+    "baglam_farki": null,
+    "pattern": "\\bteşbih\\b",
+    "aliases": [
+      "teşbih",
+      "benzetme"
+    ]
+  },
+  {
+    "id": "tde_b2c03d646366b161",
+    "base_id": "tde_b2c03d646366b161",
+    "term": "mübalağa",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir durumu olduğundan çok daha büyük veya küçük gösterme sanatıdır.\n💡 İpucu: \"Acımdan ölecektim\" gibi sözler mübalağadır.",
+    "baglam_farki": null,
+    "pattern": "\\bmübalağa\\b",
+    "aliases": [
+      "mübalağa",
+      "abartma"
+    ]
+  },
+  {
+    "id": "tde_2235f478ac110b7e",
+    "base_id": "tde_2235f478ac110b7e",
+    "term": "anlatım tekniği",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yazarın olayları, düşünceleri veya duyguları okuyucuya aktarma yöntemidir.\n💡 İpucu: Geriye dönüş geçmişe, bilinç akışı ise karakterin zihnindeki dağınık düşüncelere odaklanır.",
+    "baglam_farki": null,
+    "pattern": "\\banlat\\w+\\s+teknik\\w+\\b",
+    "aliases": [
+      "anlatım biçimi"
+    ]
+  },
+  {
+    "id": "tde_1e65cb225b6e695e",
+    "base_id": "tde_1e65cb225b6e695e",
+    "term": "nazım birimi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Şiirde anlam ve ses bütünlüğü taşıyan en küçük yapısal parçadır.\n💡 İpucu: Halk şiirinde dörtlük, divan şiirinde beyit, modern şiirde ise bent yaygındır.",
+    "baglam_farki": null,
+    "pattern": "\\bnaz\\w+\\s+birim\\w+\\b",
+    "aliases": [
+      "dize",
+      "bent"
+    ]
+  },
+  {
+    "id": "tde_1442291e80c76a83",
+    "base_id": "tde_1442291e80c76a83",
+    "term": "bakış açısı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Anlatıcının olayları ve kişileri hangi konumdan ve bilgi düzeyiyle aktardığıdır.\n💡 İpucu: Birinci kişi 'ben' anlatımı öznel, üçüncü kişi 'tanrısal' anlatım ise her şeyi bilir.",
+    "baglam_farki": null,
+    "pattern": "\\bbak\\w+\\s+aç\\w+\\b",
+    "aliases": [
+      "anlatıcı bakış açısı"
+    ]
+  },
+  {
+    "id": "tde_55077d1888ebb8e0",
+    "base_id": "tde_55077d1888ebb8e0",
+    "term": "dramaturg",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tiyatroda oyun metinlerini inceleyip sahnelemeye uygun hâle getiren, metin danışmanlığı yapan uzman.\n💡 İpucu: 'drama' köküyle karıştırma; bu kişi oyunu sahneye hazırlayan danışmandır.",
+    "baglam_farki": null,
+    "pattern": "\\bdramaturg\\b",
+    "aliases": [
+      "dramaturgluk"
+    ]
+  },
+  {
+    "id": "tde_56376efa35e26091",
+    "base_id": "tde_56376efa35e26091",
+    "term": "tragedya",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sonu acıklı biten, soylu kişilerin ağır yazgısını işleyen klasik tiyatro türü.\n💡 İpucu: Komedinin karşıtıdır; 'trajik' sözcüğüyle aynı kökten gelir.",
+    "baglam_farki": null,
+    "pattern": "\\btragedya\\b",
+    "aliases": [
+      "tragedya türü"
+    ]
+  },
+  {
+    "id": "tde_430c3fd6c8ac3ebd",
+    "base_id": "tde_430c3fd6c8ac3ebd",
+    "term": "varoluşsal",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsanın var olma amacı, anlamı ve özgürlüğü gibi temel sorunlarıyla ilgili olan.\n💡 İpucu: 'Var olmak' fiilinden türemiştir; insanın varlık anlamını sorgulayan konuları anlatır.",
+    "baglam_farki": null,
+    "pattern": "\\bvaroluşsal\\b",
+    "aliases": [
+      "varoluşçu"
+    ]
+  },
+  {
+    "id": "tde_2d90c35a60c84893",
+    "base_id": "tde_2d90c35a60c84893",
+    "term": "telmih",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir dizede bilinen bir kişiye, olaya veya hikâyeye kısa bir gönderme yapma sanatı.\n💡 İpucu: 'Hatırlatma' anlamına gelir; Ferhat ile Mecnun gibi tanınmış isimlere değinmek telmihtir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]elmih\\b",
+    "aliases": [
+      "telmih sanatı"
+    ]
+  },
+  {
+    "id": "tde_be1f86b97536b7b4",
+    "base_id": "tde_be1f86b97536b7b4",
+    "term": "tecahülüarif",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bilinen bir şeyi, etkiyi artırmak için bilmiyormuş gibi yapma sanatı.\n💡 İpucu: 'Bilmezden gelme' demektir; şair aslında bildiği hâlde sorar gibi yapar.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]ecahül[üu]?[aâ]rif\\b",
+    "aliases": [
+      "tecahül-i arif",
+      "bilmezden gelme"
+    ]
+  },
+  {
+    "id": "tde_012ccb63b2cd57fa",
+    "base_id": "tde_012ccb63b2cd57fa",
+    "term": "sohbet",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir konuyu, karşıdakiyle konuşuyormuş gibi samimi bir dille anlatan yazı türü.\n💡 İpucu: 'Söyleşi' demektir; okurla sohbet ediyormuş havası taşır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]ohbet\\b",
+    "aliases": [
+      "söyleşi"
+    ]
+  },
+  {
+    "id": "tde_b8d8ee08eb66c3c6",
+    "base_id": "tde_b8d8ee08eb66c3c6",
+    "term": "hikâye",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gerçek ya da tasarlanmış olayları, kişi ve mekânla birlikte anlatan kısa yazı türü.\n💡 İpucu: 'Öykü' demektir; romandan kısadır, genelde tek olay çevresinde gelişir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Hh]ik[âa]ye\\b",
+    "aliases": [
+      "öykü"
+    ]
+  },
+  {
+    "id": "tde_5aebbc0f3b08879b",
+    "base_id": "tde_5aebbc0f3b08879b",
+    "term": "döngüsel ekonomi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kaynakların verimli kullanıldığı, atıkların minimize edildiği ve ürünlerin yeniden kullanıldığı bir üretim-tüketim modelidir.\n💡 İpucu: Çizgisel (al-kullan-at) modelin tersidir.",
+    "baglam_farki": null,
+    "pattern": "\\bdöngüsel\\s+ekonomi\\b",
+    "aliases": [
+      "döngüsel ekonomisi"
+    ]
+  },
+  {
+    "id": "tde_f98cee5e50e44bd7",
+    "base_id": "tde_f98cee5e50e44bd7",
+    "term": "Thomas Munro",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sanatı estetik yaşantılar yaratma becerisi olarak tanımlayan Amerikalı estetikçi ve sanat felsefecisidir.\n💡 İpucu: Sanatın 'doğrulama' değil 'yaşantı' boyutuna vurgu yapar.",
+    "baglam_farki": null,
+    "pattern": "\\bThomas\\s+Munro\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_fa5bb462543c5bb3",
+    "base_id": "tde_fa5bb462543c5bb3",
+    "term": "Metristepe",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnönü Muharebeleri sırasında stratejik öneme sahip, Eskişehir ve Kütahya'yı gören bir tepedir.\n💡 İpucu: Kurtuluş Savaşı'nın dönüm noktalarından biridir.",
+    "baglam_farki": null,
+    "pattern": "\\bMetristepe\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_d5477b01a98e6e1b",
+    "base_id": "tde_d5477b01a98e6e1b",
+    "term": "yeknesak",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Değişiklik göstermeyen, hep aynı biçimde süren; tekdüze.\n💡 İpucu: 'Yek' (tek) + 'nesak' (düzen) kökünden gelir; 'tek düzen' diye düşün.",
+    "baglam_farki": null,
+    "pattern": "\\byeknesak\\b",
+    "aliases": [
+      "tekdüze",
+      "monoton"
+    ]
+  },
+  {
+    "id": "tde_4744684aab2c67bb",
+    "base_id": "tde_4744684aab2c67bb",
+    "term": "tekdüzelik",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hep aynı biçimde sürme durumu; değişiklik ve çeşitlilik göstermeme.\n💡 İpucu: 'Tek' + 'düzen' birleşimi; hep tek düzende gitmek.",
+    "baglam_farki": null,
+    "pattern": "\\btekdüzelik\\b",
+    "aliases": [
+      "yeknesaklık",
+      "monotonluk"
+    ]
+  },
+  {
+    "id": "tde_6ed923969eecaa40",
+    "base_id": "tde_6ed923969eecaa40",
+    "term": "külliyat",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir yazarın bütün eserlerinin bir araya getirildiği toplu yayın.\n💡 İpucu: Arapça 'küll' (bütün) kökünden; 'bütün eserler' demek.",
+    "baglam_farki": null,
+    "pattern": "\\bkülliyat\\b",
+    "aliases": [
+      "toplu eserler",
+      "bütün eserler"
+    ]
+  },
+  {
+    "id": "tde_9206cf5e29cc1acd",
+    "base_id": "tde_9206cf5e29cc1acd",
+    "term": "sağaltıcı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İyileştiren, onaran, rahatsızlığı gideren; tedavi edici.\n💡 İpucu: 'Sağaltmak' (iyileştirmek) fiilinden türemiş; sağlığa kavuşturan.",
+    "baglam_farki": null,
+    "pattern": "\\bsağaltıcı\\b",
+    "aliases": [
+      "tedavi edici",
+      "iyileştirici"
+    ]
+  },
+  {
+    "id": "tde_23d4d255db571d6c",
+    "base_id": "tde_23d4d255db571d6c",
+    "term": "plasebo",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Etkin maddesi olmayan, yalnızca hastanın iyileşeceğine inanmasıyla etki yaratan sahte ilaç.\n💡 İpucu: 'Plasebo etkisi'nde ilacın kimyası değil, beklenti ve inanç iş görür.",
+    "baglam_farki": null,
+    "pattern": "\\bplasebo\\b",
+    "aliases": [
+      "plasebonun",
+      "plaseboya"
+    ]
+  },
+  {
+    "id": "tde_1bdbd99fdee88282",
+    "base_id": "tde_1bdbd99fdee88282",
+    "term": "mazmun",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Divan şiirinde belirli bir anlamı sürekli çağrıştıran, kalıplaşmış söz ve imge.\n💡 İpucu: 'Gül-bülbül' gibi kalıplar birer mazmundur; şairin özgün benzetmesi değil, ortak şifresidir.",
+    "baglam_farki": null,
+    "pattern": "\\bmazmun(lar[ıi]?|ları)?\\b",
+    "aliases": [
+      "mazmunları",
+      "mazmunlar"
+    ]
+  },
+  {
+    "id": "tde_b79c4635a659c8ff",
+    "base_id": "tde_b79c4635a659c8ff",
+    "term": "tasavvuf edebiyatı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tasavvuf düşüncesini, sembol ve mecazlarla işleyen edebiyat geleneği.\n💡 İpucu: Bu edebiyatta görünen anlamın altında çoğu zaman tasavvufi bir karşılık vardır.",
+    "baglam_farki": null,
+    "pattern": "\\btasavvuf edebiyat[ıi](n[ıi]n)?\\b",
+    "aliases": [
+      "tasavvuf edebiyatının"
+    ]
+  },
+  {
+    "id": "tde_3189c30a8a86cd60",
+    "base_id": "tde_3189c30a8a86cd60",
+    "term": "Mona Rosa",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sezai Karakoç'un, modern bir Leyla ile Mecnun denemesi olarak nitelediği şiiri.\n💡 İpucu: Adı 'kızıl maymun' anlamına gelen bu şiir, İkinci Yeni şiirinin önemli örneklerindendir.",
+    "baglam_farki": null,
+    "pattern": "\\bMona\\s+Rosa\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_51362d25989560b8",
+    "base_id": "tde_51362d25989560b8",
+    "term": "Akutagawa Ödülü",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Japonya'da yeni ve genç yazarlara verilen, ülkenin en saygın edebiyat ödüllerinden biri.\n💡 İpucu: Adını Japon yazar Ryūnosuke Akutagawa'dan alır.",
+    "baglam_farki": null,
+    "pattern": "\\bAkutagawa\\s+Ödülü\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_dedb2ad9d0e7eec9",
+    "base_id": "tde_dedb2ad9d0e7eec9",
+    "term": "fantastik",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gerçek dünyanın sınırlarını aşıp olağanüstü ögelere yer veren anlatı türü veya anlayışı.\n💡 İpucu: Hayaletler, büyü ve imkânsız olaylar bu anlatıların doğal parçasıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bfantastik\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_4cf5cde674462698",
+    "base_id": "tde_4cf5cde674462698",
+    "term": "anlatıcı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir edebî metinde olayları okura aktaran, anlatan kişi veya ses.\n💡 İpucu: Yazar ile anlatıcı aynı kişi değildir; anlatıcı metnin içindeki bakış açısıdır.",
+    "baglam_farki": null,
+    "pattern": "\\banlatıcısı(n[ıi]n)?\\b",
+    "aliases": [
+      "anlatıcı"
+    ]
+  },
+  {
+    "id": "tde_e20934abbf261c1e",
+    "base_id": "tde_e20934abbf261c1e",
+    "term": "imge",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Şairin duygu ve düşüncesini okurun zihninde canlandıran, çoğu zaman özgün söz ve hayal.\n💡 İpucu: İmge, sözcüğün alışılmış anlamını aşıp yeni bir çağrışım yaratır.",
+    "baglam_farki": null,
+    "pattern": "\\bimge(ler[ıi]?|leri)?\\b",
+    "aliases": [
+      "imgelerini",
+      "imgeleri"
+    ]
+  },
+  {
+    "id": "tde_776f2b983dd57d03",
+    "base_id": "tde_776f2b983dd57d03",
+    "term": "kurgusal",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gerçekte olmayıp yazarın hayal gücüyle oluşturduğu, kurmaca niteliği taşıyan.\n💡 İpucu: Roman ve öykü kurgusaldır; ansiklopedi maddesi ise kurgusal değildir.",
+    "baglam_farki": null,
+    "pattern": "\\bkurgusal\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_cc976318b9e4c5df",
+    "base_id": "tde_cc976318b9e4c5df",
+    "term": "edebî eser",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sanat değeri taşıyan, dil ve anlatım yoluyla estetik haz veren yazılı yapıt.\n💡 İpucu: Edebî eseri eğitici kitaptan ayıran, bilgi vermekten çok sanat yapmaktır.",
+    "baglam_farki": null,
+    "pattern": "\\bedeb[îi]\\s+eser(ler)?\\b",
+    "aliases": [
+      "edebî eserler"
+    ]
+  },
+  {
+    "id": "tde_e514f38fbb7d8edb",
+    "base_id": "tde_e514f38fbb7d8edb",
+    "term": "Hint Okyanusu",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Asya'nın güneyinde, Afrika ile Avustralya arasında yer alan büyük okyanus.\n💡 İpucu: Dünyanın üçüncü büyük okyanusudur; Tanzanya kıyıları bu okyanusa açılır.",
+    "baglam_farki": null,
+    "pattern": "\\bHint\\s+Okyanusu('nun)?\\b",
+    "aliases": [
+      "Hint Okyanusu'nun"
+    ]
+  },
+  {
+    "id": "tde_2592403ec2b29379",
+    "base_id": "tde_2592403ec2b29379",
+    "term": "mercan resifi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mercanların birikmesiyle oluşan, deniz canlılarına yaşam alanı sağlayan sığ deniz yapısı.\n💡 İpucu: Tropikal denizlerde görülür ve biyolojik çeşitliliğiyle bilinir.",
+    "baglam_farki": null,
+    "pattern": "\\bmercan\\s+resif(ler[ıi]?)?\\b",
+    "aliases": [
+      "mercan resifleri"
+    ]
+  },
+  {
+    "id": "tde_5ae8c5a855500295",
+    "base_id": "tde_5ae8c5a855500295",
+    "term": "Kara Panter",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çizgi roman evreninde Wakanda ülkesinin süper kahramanı olan karakter.\n💡 İpucu: Marvel evreninde geçer; adı bir balık türüne esin kaynağı olmuştur.",
+    "baglam_farki": null,
+    "pattern": "\\bKara\\s+Panter\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_9a14ec915f5ab0e5",
+    "base_id": "tde_9a14ec915f5ab0e5",
+    "term": "Wakanda",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kara Panter çizgi romanlarında yer alan, teknolojisi ileri hayali Afrika ülkesi.\n💡 İpucu: Kurgusal bir ülkedir; gerçek bir devlet değildir.",
+    "baglam_farki": null,
+    "pattern": "\\bWakanda\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_a20341b130a27f09",
+    "base_id": "tde_a20341b130a27f09",
+    "term": "manyetik alan",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mıknatıs veya elektrik akımının çevresinde oluşan, demir gibi maddeleri etkileyen kuvvet alanı.\n💡 İpucu: Dünya'nın kendi manyetik alanı, pusulanın çalışmasını sağlar.",
+    "baglam_farki": null,
+    "pattern": "\\bmanyetik\\s+alan(ı|ındaki|la)?\\b",
+    "aliases": [
+      "manyetik alanındaki",
+      "manyetik alanıyla"
+    ]
+  },
+  {
+    "id": "tde_b2027c0fc914bf95",
+    "base_id": "tde_b2027c0fc914bf95",
+    "term": "kristal",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Atomlarının düzenli bir yapıda dizildiği katı madde.\n💡 İpucu: Tuz ve kar tanesi de birer kristal yapıya sahiptir.",
+    "baglam_farki": null,
+    "pattern": "\\bkristal(ler[ıi]?|lere)?\\b",
+    "aliases": [
+      "kristallerle",
+      "kristaller"
+    ]
+  },
+  {
+    "id": "tde_92e32780901e37f4",
+    "base_id": "tde_92e32780901e37f4",
+    "term": "Diderot",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "18. yüzyıl Fransız düşünürü ve yazarıdır. Yayın yönetmenliğini yaptığı Ansiklopedi ile Fransız aydınlanmasının öncü isimlerinden biri olmuştur.\n💡 İpucu: Soruda Ansiklopedi'nin yayın yönetmeni olarak geçer.",
+    "baglam_farki": null,
+    "pattern": "\\bDiderot(ta)?\\b",
+    "aliases": [
+      "Denis Diderot"
+    ]
+  },
+  {
+    "id": "tde_c15d8468aa43ce8a",
+    "base_id": "tde_c15d8468aa43ce8a",
+    "term": "Ansiklopedi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1751-1777 yılları arasında yayımlanan, yirmi iki ciltlik, Fransız aydınlanmasının en önemli yapıtı kabul edilen eserdir. Amacı, dünyaya dağılmış tüm bilgileri bir araya getirmektir.\n💡 İpucu: Diderot'nun ön sözünde eserin amacını açıkladığı belirtilir.",
+    "baglam_farki": null,
+    "pattern": "\\bAnsiklopedi\\b",
+    "aliases": [
+      "Encyclopédie"
+    ]
+  },
+  {
+    "id": "tde_55db223f02d96fc4",
+    "base_id": "tde_55db223f02d96fc4",
+    "term": "Yüksel Pazarkaya",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Türk şair, yazar ve çevirmendir. Rainer Maria Rilke'nin tüm şiirlerini on iki kitap hâlinde Türkçeye kazandırmasıyla tanınır.\n💡 İpucu: Soruda Rilke çevirmeni olarak geçer.",
+    "baglam_farki": null,
+    "pattern": "\\bYüksel Pazarkaya\\b",
+    "aliases": [
+      "Pazarkaya"
+    ]
+  },
+  {
+    "id": "tde_21e0713c2482168c",
+    "base_id": "tde_21e0713c2482168c",
+    "term": "Rainer Maria Rilke",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "20. yüzyılın başında yaşamış Avusturyalı şairdir. Derin imgeli lirik şiirleriyle modern şiirin en etkili isimlerinden biri sayılır.\n💡 İpucu: Soruda şiirlerinin Pazarkaya tarafından çevrildiği belirtilir.",
+    "baglam_farki": null,
+    "pattern": "\\bRainer Maria Rilke\\b",
+    "aliases": [
+      "Rilke"
+    ]
+  },
+  {
+    "id": "tde_5e7ccaa31be5cbab",
+    "base_id": "tde_5e7ccaa31be5cbab",
+    "term": "Kâmuran Şipal",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Türk yazar ve çevirmendir. Özellikle Rilke'nin yazın çalışmalarını Türkçeye çevirmesiyle tanınır.\n💡 İpucu: Soruda Rilke çevirileriyle anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bKâmuran Şipal\\b",
+    "aliases": [
+      "Şipal"
+    ]
+  },
+  {
+    "id": "tde_111f361d07679af1",
+    "base_id": "tde_111f361d07679af1",
+    "term": "Çeviri Eylemi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir metni bir dilden başka bir dile aktarma işlemidir. Farklı kültürler arasında köprü kurmanın yanı sıra yeni yorumlara da kapı aralayabilir.\n💡 İpucu: Soruda kültürler arası köprü kurmakla eşdeğer gösterilir.",
+    "baglam_farki": null,
+    "pattern": "\\bçeviri eylemi\\b",
+    "aliases": [
+      "çeviri",
+      "tercüme"
+    ]
+  },
+  {
+    "id": "tde_631e3d0ce5051285",
+    "base_id": "tde_631e3d0ce5051285",
+    "term": "Dostoyevski",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "19. yüzyıl Rus romancısıdır. İnsan ruhunun derinliklerini irdeleyen İnsancıklar, Suç ve Ceza gibi eserleriyle dünya edebiyatının en büyük yazarlarından biri kabul edilir.\n💡 İpucu: Soruda İnsancıklar adlı eseriyle anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bDostoyevski\\b",
+    "aliases": [
+      "Fyodor Dostoyevski"
+    ]
+  },
+  {
+    "id": "tde_bfd0e65d4715cd05",
+    "base_id": "tde_bfd0e65d4715cd05",
+    "term": "İnsancıklar",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Dostoyevski'nin ilk romanıdır. Yoksul insanların iç dünyasını mektup biçiminde anlatır ve Gogol'la edebî bir tartışma içerir.\n💡 İpucu: Soruda Gogol'la tartışılan eser olarak geçer.",
+    "baglam_farki": null,
+    "pattern": "\\bİnsancıklar\\b",
+    "aliases": [
+      "Bednye Lyudi"
+    ]
+  },
+  {
+    "id": "tde_f0e79cf5d9c30c0d",
+    "base_id": "tde_f0e79cf5d9c30c0d",
+    "term": "Gogol",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "19. yüzyıl Rus yazarıdır. Ölü Canlar ve Palto gibi eserleriyle Rus edebiyatının kurucu isimlerinden biridir.\n💡 İpucu: Soruda Dostoyevski'nin İnsancıklar'da tartıştığı yazar olarak geçer.",
+    "baglam_farki": null,
+    "pattern": "\\bGogol\\b",
+    "aliases": [
+      "Nikolay Gogol"
+    ]
+  },
+  {
+    "id": "tde_cbbf241eebedba6f",
+    "base_id": "tde_cbbf241eebedba6f",
+    "term": "Kafka",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "20. yüzyıl Almanca yazan Prag doğumlu yazardır. Dönüşüm gibi eserlerinde yabancılaşma ve bireyin çaresizliğini anlatır.\n💡 İpucu: Soruda Dönüşüm adlı eseriyle anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bKafka\\b",
+    "aliases": [
+      "Franz Kafka"
+    ]
+  },
+  {
+    "id": "tde_aed14d2b7fbe8a71",
+    "base_id": "tde_aed14d2b7fbe8a71",
+    "term": "Dönüşüm",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kafka'nın ünlü eseridir. Gregor Samsa'nın bir sabah böceğe dönüşmesini anlatarak yabancılaşma temasını işler.\n💡 İpucu: Soruda 'İnsan mıyım, yoksa böcek mi?' sorusuyla ilişkilendirilir.",
+    "baglam_farki": null,
+    "pattern": "\\bDönüşüm\\b",
+    "aliases": [
+      "Die Verwandlung",
+      "Metamorfoz"
+    ]
+  },
+  {
+    "id": "tde_9853b2501ac7d67e",
+    "base_id": "tde_9853b2501ac7d67e",
+    "term": "Fabri",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Macar film yönetmenidir. Cehennemde İki Devre adlı filmiyle tanınır.\n💡 İpucu: Soruda savaş ve futbol temasını birleştiren filmiyle anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bFabri\\b",
+    "aliases": [
+      "Zoltán Fábri"
+    ]
+  },
+  {
+    "id": "tde_989e7de064dfdbbd",
+    "base_id": "tde_989e7de064dfdbbd",
+    "term": "Cehennemde İki Devre",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fabri'nin yönettiği, savaş sırasında bir Alman toplama kampında futbol maçının kaçış fırsatına dönüştürülmesini anlatan filmdir.\n💡 İpucu: Soruda sinema ve spor ilişkisine örnek gösterilir.",
+    "baglam_farki": null,
+    "pattern": "\\bCehennemde İki Devre\\b",
+    "aliases": [
+      "Két félidő a pokolban"
+    ]
+  },
+  {
+    "id": "tde_67c0aec4c51fa431",
+    "base_id": "tde_67c0aec4c51fa431",
+    "term": "Hitchcock",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İngiliz film yönetmenidir. Gerilim türünün ustası olarak bilinir ve sinema tarihine damga vuran filmler yönetmiştir.\n💡 İpucu: Soruda Trendeki Yabancılar filmiyle anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bHitchcock\\b",
+    "aliases": [
+      "Alfred Hitchcock"
+    ]
+  },
+  {
+    "id": "tde_d6b09936653f4ce0",
+    "base_id": "tde_d6b09936653f4ce0",
+    "term": "Trendeki Yabancılar",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hitchcock'un yönettiği gerilim filmidir. Ünlü tenis sahnesiyle sinema ve spor ilişkisine örnek gösterilir.\n💡 İpucu: Soruda unutulmaz tenis sahnesiyle anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bTrendeki Yabancılar\\b",
+    "aliases": [
+      "Strangers on a Train"
+    ]
+  },
+  {
+    "id": "tde_1a71d8edde41c9fb",
+    "base_id": "tde_1a71d8edde41c9fb",
+    "term": "istifleme bağımlılığı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişinin işe yaramayan eşyaları bile atamayıp biriktirmesiyle süren psikolojik rahatsızlık.\n💡 İpucu: 'İstif' biriktirme demektir; bağımlılık eklenince kontrolsüz toplama anlaşılır.",
+    "baglam_farki": null,
+    "pattern": "\\bistifleme\\s+bağımlılığı\\b",
+    "aliases": [
+      "istifçilik",
+      "biriktirme hastalığı"
+    ]
+  },
+  {
+    "id": "tde_35cd2a634364d106",
+    "base_id": "tde_35cd2a634364d106",
+    "term": "EEG",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Beynin elektriksel etkinliğini kafa derisine yerleştirilen elektrotlarla kaydeden ölçüm yöntemi.\n💡 İpucu: 'Elektro-ensefalo-grafi' = elektrik + beyin + yazma.",
+    "baglam_farki": null,
+    "pattern": "\\bEEG\\b",
+    "aliases": [
+      "elektroensefalografi"
+    ]
+  },
+  {
+    "id": "tde_083584bfe00136df",
+    "base_id": "tde_083584bfe00136df",
+    "term": "aerosol bulutları",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Atmosferde asılı kalan küçük katı veya sıvı parçacıkların oluşturduğu bulutumsu tabaka.\n💡 İpucu: 'Aerosol' havada asılı ince parçacık demektir; güneş ışığını kesip soğumaya yol açabilir.",
+    "baglam_farki": null,
+    "pattern": "\\baerosol\\s+bulutları\\b",
+    "aliases": [
+      "aerosol"
+    ]
+  },
+  {
+    "id": "tde_0f518656900ed362",
+    "base_id": "tde_0f518656900ed362",
+    "term": "Tambora Yanardağı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1815'te büyük bir patlama yaşayan, Endonezya'daki yanardağ.\n💡 İpucu: Patlaması küresel soğumaya ve edebiyata iz bırakmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bTambora\\s+Yanardağı\\b",
+    "aliases": [
+      "Tambora"
+    ]
+  },
+  {
+    "id": "tde_2fef76f13e3b4241",
+    "base_id": "tde_2fef76f13e3b4241",
+    "term": "Frankenstein",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mary Shelley'nin 1818'de yayımlanan ünlü korku romanı.\n💡 İpucu: Yaratılan canavarın adıyla değil, eserin adıyla anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bFrankenstein\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_5df25d7c48ec977c",
+    "base_id": "tde_5df25d7c48ec977c",
+    "term": "Mary Shelley",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Frankenstein romanının İngiliz yazarı.\n💡 İpucu: Eseri, Tambora'nın yol açtığı kapalı günlerde kaleme almıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bMary\\s+Shelley\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_51aa52d494cd1bb5",
+    "base_id": "tde_51aa52d494cd1bb5",
+    "term": "Altın Portakal Film Festivali",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Antalya'da düzenlenen, Türkiye'nin önde gelen film festivallerinden biri.\n💡 İpucu: Adını Antalya'nın portakalından alır.",
+    "baglam_farki": null,
+    "pattern": "\\bAltın\\s+Portakal\\s+Film\\s+Festivali\\b",
+    "aliases": [
+      "Altın Portakal"
+    ]
+  },
+  {
+    "id": "tde_efb737212addf085",
+    "base_id": "tde_efb737212addf085",
+    "term": "Melih Kibar",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hababam Sınıfı filminin unutulmaz müziğini besteleyen müzisyen.\n💡 İpucu: Filmin müziğiyle 'En İyi Film Müziği Ödülü' almıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bMelih\\s+Kibar\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_9f827d91ad9eb0ce",
+    "base_id": "tde_9f827d91ad9eb0ce",
+    "term": "Ertem Eğilmez",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hababam Sınıfı filminin yönetmeni.\n💡 İpucu: Filmin başarısında yazar kadar yönetmenin de payı vardır.",
+    "baglam_farki": null,
+    "pattern": "\\bErtem\\s+Eğilmez\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_cf64b7f982ed045e",
+    "base_id": "tde_cf64b7f982ed045e",
+    "term": "Rıfat Ilgaz",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hababam Sınıfı'nın yazarı.\n💡 İpucu: Eser önce edebiyat, sonra sinema dünyasına geçmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bRıfat\\s+Ilgaz\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_a72f098def64fce3",
+    "base_id": "tde_a72f098def64fce3",
+    "term": "Hababam Sınıfı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Rıfat Ilgaz'ın eserinden sinemaya uyarlanan, kuşaklar boyu sevilen Türk filmi.\n💡 İpucu: Hem edebî eser hem film olarak anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bHababam\\s+Sınıfı\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_298470d1a7062c44",
+    "base_id": "tde_298470d1a7062c44",
+    "term": "hayat ağacı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Eski Türk kültüründe bolluk, bereket ve ölümsüzlüğü simgeleyen ağaç motifi.\n💡 İpucu: Servi ağacı bu simgeyle ilişkilendirilmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bhayat\\s+ağacı\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_478589566decb42b",
+    "base_id": "tde_478589566decb42b",
+    "term": "servi ağacı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yeşilliğini hiç kaybetmeyen, dik gövdesiyle doğruluk ve ölümsüzlüğe sembol olmuş ağaç.\n💡 İpucu: Minareye benzetilir; kültürümüzde sembolik değeri vardır.",
+    "baglam_farki": null,
+    "pattern": "\\bservi\\s+ağacı\\b",
+    "aliases": [
+      "servi"
+    ]
+  },
+  {
+    "id": "tde_92b2163486aa630c",
+    "base_id": "tde_92b2163486aa630c",
+    "term": "Etik",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsan davranışlarının doğru ya da yanlış, iyi ya da kötü olup olmadığını inceleyen felsefe dalıdır.\n💡 İpucu: Yunanca kökenlidir; ahlak felsefesiyle yakından ilişkilidir.",
+    "baglam_farki": null,
+    "pattern": "\\betik\\b",
+    "aliases": [
+      "etik"
+    ]
+  },
+  {
+    "id": "tde_28754b1b84b8cc14",
+    "base_id": "tde_28754b1b84b8cc14",
+    "term": "Kıtlama",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sert kesme şekerden küçük bir parçayı ağızda tutup çayı onunla içme alışkanlığıdır.\n💡 İpucu: Erzurum yöresine özgü, ekonomik bir çay içme biçimidir.",
+    "baglam_farki": null,
+    "pattern": "\\bkıtlama\\b",
+    "aliases": [
+      "kıtlama çay",
+      "kıtlama"
+    ]
+  },
+  {
+    "id": "tde_520b93cc1f023923",
+    "base_id": "tde_520b93cc1f023923",
+    "term": "Descartes",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Modern felsefenin kurucusu sayılan, özne ve akıl kavramlarını merkeze alan Fransız düşünürdür.\n💡 İpucu: \"Düşünüyorum, öyleyse varım\" sözüyle tanınır.",
+    "baglam_farki": null,
+    "pattern": "\\bDescartes\\b",
+    "aliases": [
+      "Descartes"
+    ]
+  },
+  {
+    "id": "tde_06e85cce9b44072c",
+    "base_id": "tde_06e85cce9b44072c",
+    "term": "Aristoteles",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Antik Yunan'da mantık, ahlak ve doğa bilimleri alanında temel eserler veren filozoftur.\n💡 İpucu: Etik kavramının kökeni onun düşüncelerine kadar uzanır.",
+    "baglam_farki": null,
+    "pattern": "\\bAristoteles\\b",
+    "aliases": [
+      "Aristoteles"
+    ]
+  },
+  {
+    "id": "tde_abb9e199fb6b378a",
+    "base_id": "tde_abb9e199fb6b378a",
+    "term": "Abdülhak Hamit Tarhan",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tanzimat ve sonrası Türk edebiyatının yenilikçi şair ve oyun yazarlarından biridir.\n💡 İpucu: Eşinin ölümü üzerine yazdığı Makber adlı şiirle tanınır.",
+    "baglam_farki": null,
+    "pattern": "\\bAbdülhak Hamit\\b",
+    "aliases": [
+      "Abdülhak Hamit Tarhan",
+      "Abdülhak Hamit"
+    ]
+  },
+  {
+    "id": "tde_c9fc9aab825a3ade",
+    "base_id": "tde_c9fc9aab825a3ade",
+    "term": "Ölü",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Abdülhak Hamit'in, Makber'den kısa süre sonra aynı konu ve ruhla yazdığı şiiridir.\n💡 İpucu: Makber'deki feryadın yerini burada sükût ve düşünüş alır.",
+    "baglam_farki": null,
+    "pattern": "\\bÖlü\\b",
+    "aliases": [
+      "Ölü"
+    ]
+  },
+  {
+    "id": "tde_f9ce18633f629f09",
+    "base_id": "tde_f9ce18633f629f09",
+    "term": "Galata Kulesi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İstanbul Beyoğlu'nda bulunan, şehrin simgelerinden biri olan tarihî kuledir.\n💡 İpucu: Kentin tarihine tanıklık eden yapılar arasında anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bGalata Kulesi\\b",
+    "aliases": [
+      "Galata Kulesi"
+    ]
+  },
+  {
+    "id": "tde_da75b9a08ff348c7",
+    "base_id": "tde_da75b9a08ff348c7",
+    "term": "Beyoğlu",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İstanbul'un Avrupa yakasında, tarihî dokusu ve kültürel çeşitliliğiyle bilinen ilçesidir.\n💡 İpucu: Galata Kulesi bu ilçede yer alır.",
+    "baglam_farki": null,
+    "pattern": "\\bBeyoğlu\\b",
+    "aliases": [
+      "Beyoğlu"
+    ]
+  },
+  {
+    "id": "tde_389328d9c6bdaeea",
+    "base_id": "tde_389328d9c6bdaeea",
+    "term": "Anlam enflasyonu",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir sözcüğün çok fazla yerde ve gelişigüzel kullanılması yüzünden anlamının sulanıp değersizleşmesidir.\n💡 İpucu: Çok kullanılan kavramların zamanla \"hiçbir şey ifade etmemesi\" durumudur.",
+    "baglam_farki": null,
+    "pattern": "\\banlam enflasyonu\\b",
+    "aliases": [
+      "anlam enflasyonu"
+    ]
+  },
+  {
+    "id": "tde_e06314011053cdf8",
+    "base_id": "tde_e06314011053cdf8",
+    "term": "Betimleme",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir varlığı, nesneyi ya da durumu göz önünde canlandıracak biçimde ayrıntılarıyla anlatma yöntemidir.\n💡 İpucu: Resim eleştirisinde eserde görülenleri tek tek sıralama aşamasıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bbetimleme\\b",
+    "aliases": [
+      "betimleme"
+    ]
+  },
+  {
+    "id": "tde_9920aab5f0624c29",
+    "base_id": "tde_9920aab5f0624c29",
+    "term": "Çözümleme",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir bütünü, onu oluşturan parçalara ayırıp her birini ayrı ayrı inceleme işidir.\n💡 İpucu: Resim eleştirisinde konum, renk, ton gibi ögelerin nasıl kullanıldığını belirleme basamağıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bçözümleme\\b",
+    "aliases": [
+      "çözümleme"
+    ]
+  },
+  {
+    "id": "tde_ab9faeeb8bcd8acc",
+    "base_id": "tde_ab9faeeb8bcd8acc",
+    "term": "Yorumlama",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir eserin ya da durumun anlamını, verdiği mesajı kendi bakış açısıyla ortaya koyma işidir.\n💡 İpucu: Resim eleştirisinde ressamın vermek istediği mesajı çıkarma aşamasıdır.",
+    "baglam_farki": null,
+    "pattern": "\\byorumlama\\b",
+    "aliases": [
+      "yorumlama"
+    ]
+  },
+  {
+    "id": "tde_16e3a516f90c1c75",
+    "base_id": "tde_16e3a516f90c1c75",
+    "term": "Yargıya varma",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elde edilen verileri bir arada değerlendirip bir sonuca, bir karara ulaşma işidir.\n💡 İpucu: Resim eleştirisinin son basamağı; eserin iyi ya da kötü olduğuna karar verilir.",
+    "baglam_farki": null,
+    "pattern": "\\byargıya varma\\b",
+    "aliases": [
+      "yargıya varma"
+    ]
+  },
+  {
+    "id": "tde_dcbf2c0081512471",
+    "base_id": "tde_dcbf2c0081512471",
+    "term": "id (Freud)",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Freud'un psikanaliz kuramında kişiliğin en ilkel katmanı; içgüdüler ve isteklerden oluşan, bilinçdışında işleyen yapıdır. Kişinin en derin korku ve arzularının kaynağı olarak kabul edilir.\n💡 İpucu: Soruda 'zihnin kanalizasyonları' benzetmesi, id'in bilinçaltının derinliklerinde saklanmasıyla eşleştirilir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ff]reudyen\\b|\\bid\\b|Freud'un id",
+    "aliases": [
+      "Freudyen id",
+      "id kavramı",
+      "Freud'un id kavramı"
+    ]
+  },
+  {
+    "id": "tde_2adea4f78ac82234",
+    "base_id": "tde_2adea4f78ac82234",
+    "term": "bilinçaltı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişinin farkında olmadığı ama davranışlarını etkileyen zihinsel katman; bastırılmış korku, istek ve anıların saklandığı bölgedir.\n💡 İpucu: Seçeneklerde 'bilinçaltının derinliklerinde saklanma' ifadesi id kavramına bağlanır.",
+    "baglam_farki": null,
+    "pattern": "\\bbilinçaltı\\b|\\bbilinçaltındaki\\b",
+    "aliases": [
+      "bilinç altı",
+      "bilinçdışı"
+    ]
+  },
+  {
+    "id": "tde_c987d9c1bbdc0ae6",
+    "base_id": "tde_c987d9c1bbdc0ae6",
+    "term": "ideal tip",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Max Weber'e ait bir yöntem; sosyal olguların temel yönlerini belirginleştirmek için gerçek durumdan yola çıkılarak oluşturulan kavramsal kurgudur. Gerçeğin birebir kopyası olmadığı için doğru ya da yanlış olarak değerlendirilemez.\n💡 İpucu: 'Doğru veya yanlış olduğu söylenemez' ifadesi ideal tipin kurgusal araç niteliğinden kaynaklanır.",
+    "baglam_farki": null,
+    "pattern": "\\bideal tipler?\\b",
+    "aliases": [
+      "ideal tipoloji",
+      "ideal tip kavramı"
+    ]
+  },
+  {
+    "id": "tde_f0bcd52dd8dd8325",
+    "base_id": "tde_f0bcd52dd8dd8325",
+    "term": "senfonik şiir",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir öyküyü, şiirsel düşünceyi ya da doğa manzarasını müzikle anlatan tek bölümlük orkestra eseridir. Franz Liszt bu türün öncüsü kabul edilir.\n💡 İpucu: Richard Strauss'un adı geçtiğinde senfonik şiir türü hatırlanmalı.",
+    "baglam_farki": null,
+    "pattern": "\\bsenfonik şiirler?\\b",
+    "aliases": [
+      "senfonik poem"
+    ]
+  },
+  {
+    "id": "tde_a5b5c415fce550d0",
+    "base_id": "tde_a5b5c415fce550d0",
+    "term": "lied",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Almanca sözlerle yazılmış, piyano eşliğinde söylenen sanat şarkısıdır. Schubert ve Strauss gibi bestecilerle özdeşleşmiştir.\n💡 İpucu: Metinde 'liet' yazımıyla geçen sözcük lied türüne işaret eder.",
+    "baglam_farki": null,
+    "pattern": "\\blietleri?\\b|\\bliedleri?\\b",
+    "aliases": [
+      "lied",
+      "şarkı"
+    ]
+  },
+  {
+    "id": "tde_f79926c01dc6dfc2",
+    "base_id": "tde_f79926c01dc6dfc2",
+    "term": "opera",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sözlerinin büyük bölümü müzikle söylenen, sahne dekoru ve kostümle desteklenen tiyatro türüdür. Müzik ile dramı birleştirir.\n💡 İpucu: Salome ve sahne çalışmaları ifadeleri opera türüne bağlanır.",
+    "baglam_farki": null,
+    "pattern": "\\boperası?\\b|\\boperaları\\b",
+    "aliases": [
+      "opera eseri"
+    ]
+  },
+  {
+    "id": "tde_08866d59e3f69076",
+    "base_id": "tde_08866d59e3f69076",
+    "term": "eleştirel düşünce",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir yargıyı kanıtlara, mantığa ve farklı görüşlere dayanarak sorgulayıp değerlendiren düşünme biçimidir. Sanatta genel kabullerin ötesine geçip eserin derinliğini görmeyi gerektirir.\n💡 İpucu: 'İlk aşamaları oluşturan yargıların ötesine geçemeyenler' ifadesi eleştirel düşüncenin gelişim basamaklarına işaret eder.",
+    "baglam_farki": null,
+    "pattern": "\\beleştirel (düşünce|düşüncenin|bakış|bakışın)\\b",
+    "aliases": [
+      "eleştirel düşünme",
+      "eleştirel bakış"
+    ]
+  },
+  {
+    "id": "tde_3db358eac4e48961",
+    "base_id": "tde_3db358eac4e48961",
+    "term": "anonim halk edebiyatı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yazarı belli olmayan, halkın ortak yaratısı olarak kuşaktan kuşağa aktarılan sözlü edebiyat ürünleridir. Ağıt, mani, türkü ve destan gibi türleri kapsar.\n💡 İpucu: Parçada 'ortaklaşa hazırlanmış yapıtlar' ifadesi anonim üretimin biricikliğini savunmak için örnek verilir.",
+    "baglam_farki": null,
+    "pattern": "\\banonim halk edebiyatı\\b",
+    "aliases": [
+      "anonim edebiyat",
+      "halk edebiyatı"
+    ]
+  },
+  {
+    "id": "tde_8ce1ff60ae5b88ad",
+    "base_id": "tde_8ce1ff60ae5b88ad",
+    "term": "bilim kurgu",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bilimsel ve teknolojik gelişmelerin gelecekteki olası sonuçlarını kurgulayan edebiyat türüdür. Zaman yolculuğu, uzay ve yapay zekâ sık işlenen temalardır.\n💡 İpucu: Zaman makinesi motifi bilim kurgunun klasik konularındandır.",
+    "baglam_farki": null,
+    "pattern": "\\bbilim kurgu\\b",
+    "aliases": [
+      "science fiction",
+      "SF"
+    ]
+  },
+  {
+    "id": "tde_435bbeed7a084f3d",
+    "base_id": "tde_435bbeed7a084f3d",
+    "term": "organoid",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Laboratuvarda kök hücrelerden üretilen, gerçek organın küçük ve basitleştirilmiş kopyası niteliğindeki yapıdır. Organ gelişimi ve hastalıkların incelenmesinde kullanılır.\n💡 İpucu: 'Kalem ucundaki silgi büyüklüğünde' ifadesi organoidlerin ölçeğini anlatır.",
+    "baglam_farki": null,
+    "pattern": "\\borganoidleri?\\b",
+    "aliases": [
+      "beyin organoidi",
+      "mini beyin"
+    ]
+  },
+  {
+    "id": "tde_d1a4ce3589df39fa",
+    "base_id": "tde_d1a4ce3589df39fa",
+    "term": "neofobi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yeni ve tanıdık olmayan şeylerden duyulan aşırı çekingenlik ve korkudur. Besin neofobisi, yeni yiyecekleri denemeye karşı isteksizlik olarak görülür.\n💡 İpucu: Parçada tanımı verilen çizgili ifade besin neofobisini açıklar.",
+    "baglam_farki": null,
+    "pattern": "\\bneofobisi?\\b|\\b[Bb]esin neofobisi\\b",
+    "aliases": [
+      "besin neofobisi",
+      "yeni besin korkusu"
+    ]
+  },
+  {
+    "id": "tde_3f08af13f2f2a054",
+    "base_id": "tde_3f08af13f2f2a054",
+    "term": "sıfır atık",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Atıkları oluşmadan önlemeyi veya yeniden kullanıp dönüştürmeyi amaçlayan yaklaşım.\n💡 İpucu: 'Sıfır' burada hiç atık kalmaması hedefini anlatır.",
+    "baglam_farki": null,
+    "pattern": "\\bsıfır atık\\b",
+    "aliases": [
+      "sıfır atık felsefesi"
+    ]
+  },
+  {
+    "id": "tde_4bb3e15e1fd31190",
+    "base_id": "tde_4bb3e15e1fd31190",
+    "term": "lokal uyku",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Beynin bir bölümü uyanıkken başka bölümlerinin uyuması durumu.\n💡 İpucu: 'Lokal' yerel demektir; uyku beynin tamamına değil bir kısmına yayılır.",
+    "baglam_farki": null,
+    "pattern": "\\blokal uyku\\b",
+    "aliases": [
+      "lokal uykuda",
+      "lokal uykudayken"
+    ]
+  },
+  {
+    "id": "tde_5becc1c425203599",
+    "base_id": "tde_5becc1c425203599",
+    "term": "hibrit zekâ",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsan zekâsı ile yapay zekânın birlikte kullanılmasıyla ortaya çıkan zekâ biçimi.\n💡 İpucu: 'Hibrit' melez demektir; insan ve makine katkısı birleşir.",
+    "baglam_farki": null,
+    "pattern": "\\bhibrit zekâ\\b",
+    "aliases": [
+      "hibrit zekâyı",
+      "hibrit zekâyla"
+    ]
+  },
+  {
+    "id": "tde_3273a933dfc4c714",
+    "base_id": "tde_3273a933dfc4c714",
+    "term": "D Grubu",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1933'te kurulan, Türk resminde modern ve yenilikçi eğilimleri savunan ressamlar topluluğu.\n💡 İpucu: Adı 'D' harfinden gelir; Cumhuriyet sonrası Türk resminin önemli akımlarındandır.",
+    "baglam_farki": null,
+    "pattern": "\\bD Grubu\\b",
+    "aliases": [
+      "D Grubu ressamları"
+    ]
+  },
+  {
+    "id": "tde_bc6d2acb7d512930",
+    "base_id": "tde_bc6d2acb7d512930",
+    "term": "izlenimcilik",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Doğadaki anlık ışık ve renk etkilerini öne çıkaran resim akımı.\n💡 İpucu: 'İzlenim' kelimesinden gelir; sanatçı gördüğü anlık etkiyi yansıtır.",
+    "baglam_farki": null,
+    "pattern": "\\bizlenimcilik\\b",
+    "aliases": [
+      "izlenimcilik akımı"
+    ]
+  },
+  {
+    "id": "tde_720793ead4b0b8d3",
+    "base_id": "tde_720793ead4b0b8d3",
+    "term": "barok",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "17. yüzyılda Avrupa'da görülen, abartılı süsleme ve hareketliliği öne çıkaran sanat üslubu.\n💡 İpucu: Gösterişli ve hareketli biçimleriyle tanınır.",
+    "baglam_farki": null,
+    "pattern": "\\bbarok\\b",
+    "aliases": [
+      "barok üslup"
+    ]
+  },
+  {
+    "id": "tde_3de50cf1428a4db0",
+    "base_id": "tde_3de50cf1428a4db0",
+    "term": "rokoko",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "18. yüzyılda barokun ardından gelen, ince ve kıvrımlı süslemeleriyle bilinen sanat üslubu.\n💡 İpucu: Baroktan daha hafif ve zarif süslemeleriyle ayrılır.",
+    "baglam_farki": null,
+    "pattern": "\\brokoko\\b",
+    "aliases": [
+      "rokoko üslup"
+    ]
+  },
+  {
+    "id": "tde_247838c2510b982d",
+    "base_id": "tde_247838c2510b982d",
+    "term": "duvar bezeme",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Binaların duvarlarını süslemek için yapılan resim ve nakış gibi işlemeler.\n💡 İpucu: 'Bezeme' süsleme demektir; cami ve saray duvarlarında sık görülür.",
+    "baglam_farki": null,
+    "pattern": "\\bduvar bezeme\\b",
+    "aliases": [
+      "duvar bezemeleri",
+      "duvar bezemelerinde"
+    ]
+  },
+  {
+    "id": "tde_ae16d0e09ba3c9c5",
+    "base_id": "tde_ae16d0e09ba3c9c5",
+    "term": "bilişsel yük",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Beynin aynı anda işlemek zorunda kaldığı bilgi miktarı.\n💡 İpucu: Yük arttıkça dikkat dağılır; bu yüzden gereksiz uyaranları azaltmak gerekir.",
+    "baglam_farki": null,
+    "pattern": "\\bbilişsel yük\\b",
+    "aliases": [
+      "bilişsel yükü",
+      "bilişsel yük yönetimi"
+    ]
+  },
+  {
+    "id": "tde_3e575192f7fcdb3f",
+    "base_id": "tde_3e575192f7fcdb3f",
+    "term": "çalışma belleği",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bilgiyi kısa süre akılda tutup aynı anda işlememizi sağlayan sınırlı zihinsel sistem.\n💡 İpucu: Kapasitesi sınırlıdır; çok uyaran dikkati dağıtır.",
+    "baglam_farki": null,
+    "pattern": "\\bçalışma belle(ği|ğinin|ğini|ğine|kte)\\b",
+    "aliases": [
+      "işleyen bellek"
+    ]
+  },
+  {
+    "id": "tde_cb89f47a8ce91482",
+    "base_id": "tde_cb89f47a8ce91482",
+    "term": "akış hâli",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişinin yaptığı işe tam kendini kaptırdığı, zamanın kaybolduğu yoğun odaklanma durumu.\n💡 İpucu: Tek hedef, anlam ve beceriyi zorlama gerekir.",
+    "baglam_farki": null,
+    "pattern": "\\bakış hâl(i|ine|inin|iyle)?\\b",
+    "aliases": [
+      "akış durumu"
+    ]
+  },
+  {
+    "id": "tde_d81eac046551d359",
+    "base_id": "tde_d81eac046551d359",
+    "term": "izlek",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir edebî eserde tekrar eden ana konu veya düşünce örgüsü.\n💡 İpucu: Şiirin 'ne üzerine' kurulduğunu gösterir.",
+    "baglam_farki": null,
+    "pattern": "\\bizlek(lerini|leri|i)?\\b",
+    "aliases": [
+      "tema"
+    ]
+  },
+  {
+    "id": "tde_2d7763bb64baf51e",
+    "base_id": "tde_2d7763bb64baf51e",
+    "term": "metinler arası ilişki",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir metnin başka metinlerle kurduğu alıntı, gönderme veya benzerlik bağı.\n💡 İpucu: Şair başka şiirlerden beslenebilir, bu taklit değildir.",
+    "baglam_farki": null,
+    "pattern": "\\bmetinler arası ilişki(ler)?(in|si)?\\b",
+    "aliases": [
+      "metinlerarasılık"
+    ]
+  },
+  {
+    "id": "tde_61d809a187af5f81",
+    "base_id": "tde_61d809a187af5f81",
+    "term": "belirtme durumu",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Adın '-ı/-i/-u/-ü' ekiyle nesne konumuna girdiğini gösteren durum.\n💡 İpucu: 'Kitabı okudum' derken 'kitabı' belirtme durumundadır.",
+    "baglam_farki": null,
+    "pattern": "\\bbelirtme durumu\\b",
+    "aliases": [
+      "belirtme hâli",
+      "-i hâli"
+    ]
+  },
+  {
+    "id": "tde_a818513b36bdf8d3",
+    "base_id": "tde_a818513b36bdf8d3",
+    "term": "iyelik eki",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Adın kime veya neye ait olduğunu belirten ek.\n💡 İpucu: 'Kitabım' derken '-ım' iyelik ekidir.",
+    "baglam_farki": null,
+    "pattern": "\\biyelik eki\\b",
+    "aliases": [
+      "aitlik eki"
+    ]
+  },
+  {
+    "id": "tde_bc59dfa1ecdcfd07",
+    "base_id": "tde_bc59dfa1ecdcfd07",
+    "term": "sıfat-fiil",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fiilden türeyip sıfat gibi kullanılan, '-an/-ası/-mış/-acak' ekli sözcük.\n💡 İpucu: 'Koşan çocuk' derken 'koşan' sıfat-fiildir.",
+    "baglam_farki": null,
+    "pattern": "\\bsıfat-fiil\\b",
+    "aliases": [
+      "ortaç"
+    ]
+  },
+  {
+    "id": "tde_0b74e4106def67ac",
+    "base_id": "tde_0b74e4106def67ac",
+    "term": "isim kökü",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ek almamış, varlık veya kavram adı bildiren kök.\n💡 İpucu: 'Göz' isim köküdür; 'gözlük' bundan türemiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bisim kök(ü|ünden|üne)?\\b",
+    "aliases": [
+      "ad kökü"
+    ]
+  },
+  {
+    "id": "tde_b799531f6c61df3f",
+    "base_id": "tde_b799531f6c61df3f",
+    "term": "geniş zaman eki",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fiile genel veya alışkanlık bildiren zaman anlamı katan ek.\n💡 İpucu: 'Gelir' derken '-ir' geniş zaman ekidir.",
+    "baglam_farki": null,
+    "pattern": "\\bgeniş zaman eki\\b",
+    "aliases": [
+      "-r eki"
+    ]
+  },
+  {
+    "id": "tde_fe7bca683f41dd0a",
+    "base_id": "tde_fe7bca683f41dd0a",
+    "term": "emir eki",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fiile emir veya istek anlamı katan, kişiye göre değişen ek.\n💡 İpucu: 'Gelsin' derken '-sin' üçüncü tekil kişi emir ekidir.",
+    "baglam_farki": null,
+    "pattern": "\\bemir eki\\b",
+    "aliases": []
+  },
+  {
+    "id": "tde_b23fbcc0733bb4f5",
+    "base_id": "tde_b23fbcc0733bb4f5",
+    "term": "İsim-fiil",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fiil kökünden türeyip isim gibi kullanılan fiilimsi türüdür.\n💡 İpucu: '-mak, -ma, -ış' ekleriyle kurulur; cümlede ad, özne veya nesne olabilir.",
+    "baglam_farki": null,
+    "pattern": "\\bİsim-fiil\\b",
+    "aliases": [
+      "ad-fiil",
+      "mastar",
+      "infinitive"
+    ]
+  },
+  {
+    "id": "tde_bed8dbbf8ad533b4",
+    "base_id": "tde_bed8dbbf8ad533b4",
+    "term": "Zarf-fiil",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fiil kökünden türeyip zarf gibi kullanılan, yüklemi zaman veya durum bakımından belirten fiilimsi türüdür.\n💡 İpucu: '-ken, -alı, -madan, -ınca, -ıp, -arak, -dıkça' ekleriyle kurulur.",
+    "baglam_farki": null,
+    "pattern": "\\bZarf-fiil\\b",
+    "aliases": [
+      "bağ-fiil",
+      "ulaç",
+      "gerund"
+    ]
+  },
+  {
+    "id": "tde_b95eab40d1464820",
+    "base_id": "tde_b95eab40d1464820",
+    "term": "Fiilimsi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fiilden türeyip cümlede isim, sıfat veya zarf görevinde kullanılan sözcüklerin genel adıdır.\n💡 İpucu: İsim-fiil, sıfat-fiil ve zarf-fiil olmak üzere üçe ayrılır.",
+    "baglam_farki": null,
+    "pattern": "\\bFiilimsi\\b",
+    "aliases": [
+      "eylemsi"
+    ]
+  },
+  {
+    "id": "tde_04f555d447475146",
+    "base_id": "tde_04f555d447475146",
+    "term": "Zarf tümleci",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yüklemi zaman, durum, miktar, yer-yön veya sebep bakımından belirten cümle ögesidir.\n💡 İpucu: 'nasıl, ne zaman, ne kadar, neden, nereye' sorularıyla bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\bZarf tümleci\\b",
+    "aliases": [
+      "zarf tamlayıcısı"
+    ]
+  },
+  {
+    "id": "tde_6fec4c81f1b3a783",
+    "base_id": "tde_6fec4c81f1b3a783",
+    "term": "Belirtili İsim Tamlaması",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tamlayan ismin -in, tamlanan ismin de -i ekini aldığı tamlamadır (kapının kolu gibi). Her iki kelime de ek alır.\n💡 İpucu: \"...in ...i\" biçiminde çift ek varsa belirtili isim tamlamasıdır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Bb]elirtili isim tamlaması\\b",
+    "aliases": [
+      "belirtili isim tamlaması"
+    ]
+  },
+  {
+    "id": "tde_7dbc2510d969d593",
+    "base_id": "tde_7dbc2510d969d593",
+    "term": "Belirtisiz İsim Tamlaması",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tamlayan ismin ek almadığı, tamlanan ismin -i ekini aldığı tamlamadır (taş duvar gibi). Sadece tamlanan ek alır.\n💡 İpucu: Tamlayan ek almamışsa belirtisiz isim tamlamasıdır; \"...i\" eki sadece sondaki kelimededir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Bb]elirtisiz isim tamlaması\\b",
+    "aliases": [
+      "belirtisiz isim tamlaması"
+    ]
+  },
+  {
+    "id": "tde_ea4cbf08ab162d84",
+    "base_id": "tde_ea4cbf08ab162d84",
+    "term": "Yer Tamlayıcısı",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cümlede yüklemin yöneldiği, bulunduğu veya çıktığı yeri gösteren ögedir. -e, -de, -den hal eklerini alır.\n💡 İpucu: \"Nereye, nerede, nereden\" sorularına cevap veren sözcük yer tamlayıcısıdır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Yy]er tamlayıcısı\\b",
+    "aliases": [
+      "dolaylı tümleç",
+      "yer tamlayıcısı"
+    ]
+  },
+  {
+    "id": "tde_ba00fe8645d4c727",
+    "base_id": "tde_ba00fe8645d4c727",
+    "term": "Kromofor",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fotosentez sırasında güneş enerjisini tepkime merkezlerine hızlı taşıyan pigment molekülleridir.\n💡 İpucu: Işığın enerjisini soğuran renk verici molekül gruplarına verilen addır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]romofor\\b",
+    "aliases": [
+      "kromofor"
+    ]
+  },
+  {
+    "id": "tde_714144234d26174f",
+    "base_id": "tde_714144234d26174f",
+    "term": "Fotosentez",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bitkilerin güneş ışığını kullanarak karbondioksit ve sudan besin üretmesi olayıdır.\n💡 İpucu: Klorofil pigmenti sayesinde gerçekleşir; bitkilerin besin üretim yoludur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ff]otosentez\\b",
+    "aliases": [
+      "fotosentez"
+    ]
+  },
+  {
+    "id": "tde_43f97003b82eb7f0",
+    "base_id": "tde_43f97003b82eb7f0",
+    "term": "Tepkime Merkezi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fotosentezde kromoforların taşıdığı güneş enerjisinin kimyasal enerjiye dönüştürüldüğü bölgedir.\n💡 İpucu: Bitkide ışık enerjisinin kimyasal enerjiye çevrildiği yerdir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]epkime merkez(?:i|lerine)\\b",
+    "aliases": [
+      "tepkime merkezi"
+    ]
+  },
+  {
+    "id": "tde_56d57b72c4118532",
+    "base_id": "tde_56d57b72c4118532",
+    "term": "Kolajen",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Vücudumuzdaki proteinlerin üçte birini oluşturan, kemik ve deriye dayanıklılık veren proteindir.\n💡 İpucu: Deri, kemik ve kıkırdakların yapısında bulunur; vücudun en bol proteinidir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]olajen\\b",
+    "aliases": [
+      "kolajen"
+    ]
+  },
+  {
+    "id": "tde_02918d67919ef2bc",
+    "base_id": "tde_02918d67919ef2bc",
+    "term": "Radyoaktif",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Işın yayarak enerji salan, maddelere etki eden özellik taşıyan atom veya maddelere verilen sıfattır.\n💡 İpucu: Çizgi romanlarda süper kahramanların güç kazanma nedenlerinden biri olarak geçer.",
+    "baglam_farki": null,
+    "pattern": "\\b[Rr]adyoaktif\\b",
+    "aliases": [
+      "radyoaktif"
+    ]
+  },
+  {
+    "id": "tde_71ad5fb07803bf6d",
+    "base_id": "tde_71ad5fb07803bf6d",
+    "term": "Manzume",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ölçüsü ve uyağı herhangi bir şiir türüne göre düzenlenmiş, şiire benzeyen yazılmış eserdir.\n💡 İpucu: Kurallı biçimde yazılmış şiir benzeri metinlere denir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Mm]anzume(?:si)?\\b",
+    "aliases": [
+      "manzume"
+    ]
+  },
+  {
+    "id": "tde_5727ffc1bc5acb8e",
+    "base_id": "tde_5727ffc1bc5acb8e",
+    "term": "Çeviri",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir metni bir dilden başka bir dile aktarma eylemidir.\n💡 İpucu: Farklı diller arasında köprü kurar; tercüme de denir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Çç]eviri(?:si|ler)?\\b",
+    "aliases": [
+      "tercüme",
+      "çeviri"
+    ]
+  },
+  {
+    "id": "tde_88daeff528430c3b",
+    "base_id": "tde_88daeff528430c3b",
+    "term": "Ender Görülen",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çok nadir olarak rastlanan, az bulunabilen anlamındadır.\n💡 İpucu: \"Eşine az rastlanan\" ifadesiyle aynı anlamdadır.",
+    "baglam_farki": null,
+    "pattern": "\\bender görülen\\b",
+    "aliases": [
+      "eşine az rastlanan"
+    ]
+  },
+  {
+    "id": "tde_0cf56fba5970e74a",
+    "base_id": "tde_0cf56fba5970e74a",
+    "term": "Edebiyat Akımları",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Belirli bir dönemde benzer sanat ve güzellik anlayışını paylaşan yazarların oluşturduğu eğilimlerdir.\n💡 İpucu: Her akımın kendine özgü kuralları ve anlayışı vardır; yazılı olmayabilir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ee]debiyat [Aa]kımları\\b",
+    "aliases": [
+      "edebiyat akımları"
+    ]
+  },
+  {
+    "id": "tde_ef3fca60cc25f032",
+    "base_id": "tde_ef3fca60cc25f032",
+    "term": "Klasik Türk Müziği",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Türk geleneksel müziğinin kurallı ve klasikleşmiş biçimidir.\n💡 İpucu: Kanun, ud gibi geleneksel çalgılarla icra edilir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]lasik Türk müziği\\b",
+    "aliases": [
+      "klasik Türk müziği"
+    ]
+  },
+  {
+    "id": "tde_629c6c295dd11c49",
+    "base_id": "tde_629c6c295dd11c49",
+    "term": "Kanun",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Klasik Türk müziğinde kullanılan telli bir çalgıdır.\n💡 İpucu: Mızrapla çalınan, telli bir Türk müziği çalgısıdır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]anun(?:i)?\\b",
+    "aliases": [
+      "kanun"
+    ]
+  },
+  {
+    "id": "tde_e484fae68fcdcc49",
+    "base_id": "tde_e484fae68fcdcc49",
+    "term": "Boğaziçi",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İstanbul'un iki yakası arasındaki boğaz bölgesidir.\n💡 İpucu: İstanbul'da yer alan ünlü su geçididir.",
+    "baglam_farki": null,
+    "pattern": "\\bBoğaziçi'?[nd]e\\b",
+    "aliases": [
+      "Boğaziçi"
+    ]
+  },
+  {
+    "id": "tde_d7c8473274101387",
+    "base_id": "tde_d7c8473274101387",
+    "term": "Emirgân",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İstanbul'da Boğaziçi'nde yer alan tarihi bir semttir.\n💡 İpucu: Boğaziçi'nde yer alır; tarihi bir İstanbul semtidir.",
+    "baglam_farki": null,
+    "pattern": "\\bEmirgân'da\\b",
+    "aliases": [
+      "Emirgân"
+    ]
+  },
+  {
+    "id": "tde_84ee25c32aa806ec",
+    "base_id": "tde_84ee25c32aa806ec",
+    "term": "Kandilli",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İstanbul'da Boğaziçi'nde yer alan tarihi bir semttir.\n💡 İpucu: Boğaziçi'nde yer alır; tarihi bir İstanbul semtidir.",
+    "baglam_farki": null,
+    "pattern": "\\bKandilli'de\\b",
+    "aliases": [
+      "Kandilli"
+    ]
+  },
+  {
+    "id": "tde_8fe286be3b7bd008",
+    "base_id": "tde_8fe286be3b7bd008",
+    "term": "Musiki",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Seslerin uyumlu biçimde düzenlenmesiyle oluşan sanat dalıdır; müziğin eski adıdır.\n💡 İpucu: \"Müzik\" sözcüğünün Türkçedeki eski kullanımıdır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Mm]usiki\\b",
+    "aliases": [
+      "müzik",
+      "musiki"
+    ]
+  },
+  {
+    "id": "tde_0e76154555df774c",
+    "base_id": "tde_0e76154555df774c",
+    "term": "Çardak",
+    "subject": "TDE",
+    "ders": "TDE",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Üzeri kapalı, yanları açık dinlenme yapısıdır.\n💡 İpucu: Genellikle bağ ve bahçelerde kurulur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Çç]ardaklardaki\\b",
+    "aliases": [
+      "çardak"
+    ]
   }
 ]

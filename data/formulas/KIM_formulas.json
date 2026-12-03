@@ -1,0 +1,1226 @@
+[
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "Döngüsel Adım Hesaplayıcı",
+    "ifade": "T = n \\times a",
+    "ne_zaman_kullanilir": "Bir işlemin belirli bir sayıda tekrarlandığı basit kodlama bloklarında toplam sonucu hesaplamak için kullanılır.",
+    "nasil_bulunur": "Tekrar eden işlem sayısı ile her seferinde yapılan işlem miktarı çarpılarak bulunur.",
+    "ornek": "Bir karakter 4 kez 3 adım ileri gidiyorsa; T = 4 * 3 = 12 adım gider.",
+    "ipucu": "Eğer '5 kez ileri git' komutu varsa, burada 5 tekrar sayısıdır.",
+    "id": "e3ae8b1d9d8cdfcf025a",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "T: Toplam katedilen mesafe veya adım sayısı",
+      "n: Döngünün tekrar sayısı",
+      "a: Her bir döngüde atılan adım miktarı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "Adım Sayısı Hesaplama Kuralı",
+    "ifade": "n = \\frac{b - a}{s} + 1",
+    "ne_zaman_kullanilir": "Bir döngüde (for döngüsü) başlangıçtan bitişe kadar kaç kez tekrar edileceğini bulmak için kullanılır.",
+    "nasil_bulunur": "Bitiş değerinden başlangıç değerini çıkar, adım büyüklüğüne böl ve 1 ekle.",
+    "ornek": "Başlangıç 1, Bitiş 5, Adım 1 ise: (5 - 1) / 1 + 1 = 5 adım.",
+    "ipucu": "Eğer adım büyüklüğü 1 ise, sadece (Bitiş - Başlangıç + 1) yapman yeterlidir.",
+    "id": "80de7914448513de585f",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "n: Adım sayısı (kaç kez tekrarlanacak)",
+      "a: Başlangıç değeri",
+      "b: Bitiş değeri",
+      "s: Adım büyüklüğü (her adımda ne kadar artıyor)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "Tekrarlı İşlem Toplam Formülü",
+    "ifade": "T = n \\times a",
+    "ne_zaman_kullanilir": "Bir kod bloğunda aynı işlemler belirli bir sayıda tekrarlandığında toplam kaç adım atılacağını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Kaç kez tekrar edileceği ile her tekrarda yapılan işlem sayısı çarpılarak bulunur.",
+    "ornek": "Bir robot 4 kez '2 adım ileri git' komutunu uyguluyorsa; T = 4 * 2 = 8 adım gider.",
+    "ipucu": "Eğer '5 kez ileri git' deniliyorsa, burada n=5 ve a=1'dir.",
+    "id": "149e4de73088c1ff29f4",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "T: Toplam işlem sayısı",
+      "n: Döngünün tekrar sayısı",
+      "a: Her döngüde yapılan adım sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "Koşullu Karar Ağacı Mantığı",
+    "ifade": "\\text{Sonuç} = \\begin{cases} \\text{Eylem A}, & \\text{eğer } \\text{Koşul} = \\text{Doğru} \\\\ \\text{Eylem B}, & \\text{eğer } \\text{Koşul} = \\text{Yanlış} \\end{cases}",
+    "ne_zaman_kullanilir": "Bir durumun doğru veya yanlış olmasına göre iki farklı sonuçtan birinin seçilmesi gerektiğinde kullanılır.",
+    "nasil_bulunur": "Önce kontrol edilecek 'Koşul' belirlenir. Koşul doğruysa 'Eylem A', yanlışsa 'Eylem B' seçilir.",
+    "ornek": "Hava yağmurlu mu? (Koşul). Evet ise (Doğru) şemsiye al (Eylem A). Hayır ise (Yanlış) şapka tak (Eylem B).",
+    "ipucu": "Karar verirken 'Eğer ... ise ... değilse ...' cümle yapısını kullanmayı unutma.",
+    "id": "23d7b5514d4551f1e66d",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Koşul",
+      "Eylem A",
+      "Eylem B",
+      "Sonuç"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "Döngüsel Adım Hesaplayıcı",
+    "ifade": "N = \\frac{\\text{Toplam Adım}}{\\text{Tekrar Sayısı}}",
+    "ne_zaman_kullanilir": "Bir döngüde her tekrarda eşit sayıda adım atılıyorsa, tek bir tekrarda kaç adım atılacağını bulmak için kullanılır.",
+    "nasil_bulunur": "Toplam adım sayısını, döngünün tekrar sayısına bölerek bulunur.",
+    "ornek": "Bir robot 12 adımlık bir yolu 3 kez tekrarlayarak tamamlıyorsa, her tekrarda 4 adım atar.",
+    "ipucu": "Bölme işlemi tam sayı çıkmalıdır; aksi halde algoritma hatalı olabilir.",
+    "id": "ac237821adbb4f08dff8",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "N: Her tekrarda atılan adım sayısı",
+      "Toplam Adım: Algoritmanın başından sonuna kadar atılan toplam adım sayısı",
+      "Tekrar Sayısı: Döngünün kaç kez çalıştığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "İç İçe Döngü Toplam Operatörü",
+    "ifade": "T = n \\times m",
+    "ne_zaman_kullanilir": "Bir işlemin içinde başka bir işlemin sürekli tekrarlandığı durumlarda toplam adım sayısını bulmak için kullanılır.",
+    "nasil_bulunur": "Ana görevin kaç kez tekrarlandığı ile bu görevin içindeki alt adımların sayısı çarpılarak bulunur.",
+    "ornek": "Bir öğrenci 3 farklı defterin (dış döngü) her birine 5 tane yıldız (iç döngü) çiziyorsa, toplamda kaç yıldız çizer?",
+    "ipucu": "Sanki bir tablo oluşturuyormuşsun gibi düşün; satır sayısı dış döngü, sütun sayısı iç döngüdür.",
+    "id": "df3ebb22d3932c0d49ea",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "T: Toplam işlem sayısı",
+      "n: Dış döngünün tekrar sayısı",
+      "m: İç döngünün her seferinde yaptığı işlem sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "Tekrarlı Eylem Toplam Maliyeti",
+    "ifade": "T = n \\times m",
+    "ne_zaman_kullanilir": "Bir döngü içinde her adımda birden fazla işlem yapıldığında, toplamda kaç işlem yapıldığını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Döngünün kaç kez çalışacağını (n) ve her çalıştığında kaç işlem yapıldığını (m) belirleyip bunları çarpın.",
+    "ornek": "Bir döngü 5 kez çalışıyor ve her seferinde 3 adım atıyorsa, toplam adım sayısı 5 * 3 = 15'tir.",
+    "ipucu": "Döngü başına düşen işlemleri sayarken, döngü dışındaki işlemleri dahil etmeyin.",
+    "id": "7327068bbace17625c27",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "T: Toplam eylem sayısı",
+      "n: Döngü tekrar sayısı",
+      "m: Her tekrarda yapılan eylem sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "Ardışık Komut Mesafe Belirleyici",
+    "ifade": "M = \\sum_{i=1}^{n} d_i",
+    "ne_zaman_kullanilir": "Bir karakterin veya robotun belirli sayıda ileri gitme komutu aldığı durumlarda toplam ne kadar yol gittiğini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Her bir hareket komutunun değeri toplanarak bulunur.",
+    "ornek": "Bir robot 3 kez '2 birim ilerle' komutu alırsa toplam mesafe 2+2+2=6 olur.",
+    "ipucu": "Eğer tüm adımlar eşit uzunluktaysa, çarpma işlemi yaparak daha hızlı sonuca ulaşabilirsin.",
+    "id": "a27ad0dfe5119a4296c2",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "M: Toplam katedilen mesafe",
+      "n: Toplam komut sayısı",
+      "d_i: Her bir adımın uzunluğu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "Döngüsel Adım Sayısı Hesaplama Formülü",
+    "ifade": "N = \\frac{\\text{Toplam Adım}}{\\text{Tekrar Sayısı}}",
+    "ne_zaman_kullanilir": "Bir döngü yapısında her tekrarın eşit sayıda adım içerdiği durumlarda, toplam adım sayısından tek bir tekrarın maliyetini bulmak için kullanılır.",
+    "nasil_bulunur": "Toplam adım sayısı, döngünün tekrar sayısına bölünerek her bir tekrar için gereken adım sayısı hesaplanır.",
+    "ornek": "Bir robot 12 adımda 3 kez aynı hareketi yapıyorsa, her hareket için 12 / 3 = 4 adım gerekir.",
+    "ipucu": "Bölme işleminin tam sayı çıkması için toplam adım sayısının tekrar sayısına tam bölünmesi gerekir; aksi halde algoritma tasarımı gözden geçirilmelidir.",
+    "id": "1fb2a2e4b5763f9ae6b0",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "N: Her bir tekrar için gereken adım sayısı",
+      "Toplam Adım: Algoritmanın tamamlanması için gereken toplam işlem sayısı",
+      "Tekrar Sayısı: Döngünün kaç kez çalıştığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "Tekrarlı Eylem Toplam Maliyeti",
+    "ifade": "T = n \\times c",
+    "ne_zaman_kullanilir": "Bir eylemin sabit bir maliyetle belirli bir sayıda tekrarlandığı basit döngü senaryolarında toplam maliyeti veya adımı hesaplamak için kullanılır.",
+    "nasil_bulunur": "Her bir tekrarın maliyeti (c) ile tekrar sayısını (n) çarparak toplam değer (T) elde edilir.",
+    "ornek": "Bir robot her adımda 2 birim ilerliyorsa ve 5 adım atıyorsa, toplam mesafe 5 * 2 = 10 birimdir.",
+    "ipucu": "Tekrar sayısı arttıkça toplam maliyet doğrusal olarak artar; bu nedenle çarpma işlemi hızlı bir çözüm sunar.",
+    "id": "cef0c0218c2992ccccd8",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "T: Toplam maliyet veya adım sayısı",
+      "n: Tekrar sayısı (döngü adımı)",
+      "c: Her bir tekrar için sabit maliyet veya adım"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "Döngüsel İşlem Maliyeti Formülü",
+    "ifade": "T = n \\times c",
+    "ne_zaman_kullanilir": "Bir döngünün kaç kez çalışacağını ve her çalışmada ne kadar iş yapıldığını bilerek, toplamda ne kadar kaynak (zaman, adım, enerji) harcandığını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Döngünün başlangıç ve bitiş koşullarından tekrar sayısını (n) belirle. Döngü gövdesindeki temel işlem sayısını veya maliyetini (c) tespit et. Bu iki değeri çarp.",
+    "ornek": "Bir robot 5 adım ileri gidecekse ve her adım 2 saniye sürüyorsa, toplam süre 5 * 2 = 10 saniyedir.",
+    "ipucu": "Döngü içindeki 'iç içe döngü' yoksa, sadece dış döngü sayısını ve tek bir adımdaki işi çarpmak yeterlidir. İç içe döngülerde bu formül her seviye için ayrı ayrı uygulanır.",
+    "id": "ad5b878ca393cc88ca55",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "T: Toplam işlem maliyeti veya adım sayısı",
+      "n: Döngünün tekrar sayısı (iterasyon)",
+      "c: Tek bir döngü adımındaki işlem maliyeti"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "Döngüsel İşlem Adımı Hesaplama Formülü",
+    "ifade": "N = \\frac{\\text{Toplam Adım}}{\\text{Tekrar Sayısı}}",
+    "ne_zaman_kullanilir": "Bir döngüde her tekrar için eşit sayıda adım atılıyorsa, tek bir tekrarın maliyetini bulmak için kullanılır.",
+    "nasil_bulunur": "Toplam adım sayısını, döngünün tekrar sayısına bölerek bulunur.",
+    "ornek": "Bir robot 5 kez aynı hareketi yapıyor ve toplam 20 adım atıyor. Her hareket için kaç adım atıyor?",
+    "ipucu": "Eğer toplam adım sayısı tekrar sayısına tam bölünmüyorsa, algoritma hatalı olabilir veya adımlar eşit dağılmamıştır.",
+    "id": "d14b40be22f926fb8d77",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "N: Her bir tekrar için gereken adım sayısı",
+      "Toplam Adım: Tüm döngü boyunca atılan toplam adım sayısı",
+      "Tekrar Sayısı: Döngünün kaç kez çalıştığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri",
+    "ad": "Döngüsel İşlem Adımı Hesaplama Formülü",
+    "ifade": "N = \\frac{S}{A}",
+    "ne_zaman_kullanilir": "Bir robotun veya karakterin belirli bir mesafeyi kat etmek için kaç adım atması gerektiğini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Toplam mesafe (S), her adımda alınan mesafeye (A) bölünerek toplam adım sayısı (N) bulunur.",
+    "ornek": "Bir robot 10 metrelik bir yolu 2 metrelik adımlarla yürüyorsa, 10 / 2 = 5 adım atar.",
+    "ipucu": "Bölme işleminin tam sayı çıkması için S'nin A'nın katı olduğundan emin olun.",
+    "id": "2f50eaa4558b96be7da8",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "N: Toplam adım sayısı",
+      "S: Toplam mesafe veya iş miktarı",
+      "A: Her adımda alınan mesafe veya yapılan iş miktarı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Güvenli İnternet Kullanımı ve Dijital Vatandaşlık",
+    "ad": "Dijital Parmak İzi Kuralı",
+    "ifade": "\\text{Güvenli Paylaşım} = \\text{Düşün} + \\text{Kontrol Et} + \\text{Sor}",
+    "ne_zaman_kullanilir": "Sosyal medyada fotoğraf, yorum veya bilgi paylaşmadan hemen önce.",
+    "nasil_bulunur": "Paylaşım butonuna basmadan önce durup bu üç adımı zihinden geçirmek.",
+    "ornek": "Bir oyun ekran görüntüsünü paylaşmak istediğinde: 1) Düşün (Bu görüntüde kişisel bilgi var mı?), 2) Kontrol Et (Bu bilgi doğru mu?), 3) Sor (Anne/babam buna izin verir mi?).",
+    "ipucu": "Bu kuralı 'D-K-S' olarak kısaltabilirsin. Her adımda bir saniye dur.",
+    "id": "99084a35ae223fccf38b",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Düşün: Paylaşmadan önce içeriğin kalıcı olacağını hatırla.",
+      "Kontrol Et: Bilginin doğruluğunu ve kaynağını incele.",
+      "Sor: Emin değilsen bir yetişkine danış."
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Problem Çözme",
+    "ad": "Döngü İçinde Birikim (Akümülatör) Kuralı",
+    "ifade": "S_{n} = S_{n-1} + x_{n}",
+    "ne_zaman_kullanilir": "Bir döngü (tekrar bloğu) içinde sayıları, puanları veya nesne sayılarını sürekli toplayarak bir toplam elde etmek gerektiğinde kullanılır.",
+    "nasil_bulunur": "1. Döngü başlamadan önce 'toplam' adında bir değişkeni 0'a eşitle. 2. Döngü bloğunun içine 'toplam = toplam + yeni_değer' mantığını kuran bir blok yerleştir. 3. Döngü bittiğinde 'toplam' değişkeni tüm değerlerin toplamını içerir.",
+    "ornek": "1'den 5'e kadar olan sayıları topla. Başlangıç: toplam=0. Adım 1: 0+1=1. Adım 2: 1+2=3. Adım 3: 3+3=6. Adım 4: 6+4=10. Adım 5: 10+5=15. Sonuç 15.",
+    "ipucu": "Değişkeni döngü içinde sıfırlamamaya dikkat et; sıfırlarsan her seferinde sadece son eklenen değeri tutarsın.",
+    "id": "194d79554eb22a15393d",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "S_n: n. adımdaki toplam değer",
+      "S_{n-1}: bir önceki adımdaki toplam değer",
+      "x_n: n. adımda eklenen yeni değer"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Problem Çözme",
+    "ad": "Sanal Liste İndeksleme Kayması",
+    "ifade": "n_{gercek} = i_{blok} + 1",
+    "ne_zaman_kullanilir": "Bir listedeki belirli bir sıradaki elemana erişmek istendiğinde, programlama dilinin indeksi 0'dan başlatıp başlatmadığını kontrol etmek için kullanılır.",
+    "nasil_bulunur": "İstenen sıra numarasından 1 çıkarılarak bloktaki karşılığı bulunur veya bloktaki sayıya 1 eklenerek gerçek sırası belirlenir.",
+    "ornek": "Listenin 5. elemanını almak istiyorsak, blok içerisine 'indeks 4' yazmalıyız.",
+    "ipucu": "Bilgisayarlar saymaya her zaman 0'dan başlar, insanlar ise 1'den başlar.",
+    "id": "bb2e2704f5b5fa6b5204",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "n_{gercek}: Listenin günlük dildeki sırası (1. eleman, 2. eleman vb.)",
+      "i_{blok}: Yazılım bloklarında kullanılan indeks numarası (0'dan başlayan sistem)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Problem Çözme",
+    "ad": "Koşullu Yönlendirme (If-Then-Else) Mantığı",
+    "ifade": "\\text{Eğer } (\\text{Koşul} = \\text{Doğru}) \\text{ ise } \\text{Blok A} \\text{ çalışır, aksi halde } \\text{Blok B} \\text{ çalışır.}",
+    "ne_zaman_kullanilir": "Programın belirli bir duruma göre farklı yollar izlemesi gerektiğinde kullanılır. Örneğin, bir karakterin duvara çarpıp çarpmadığına göre yön değiştirmesi veya bir sayının pozitif mi negatif mi olduğuna göre farklı mesajlar gösterilmesi.",
+    "nasil_bulunur": "Problemde 'eğer... ise...' veya 'değilse...' gibi ifadeler arandığında bu kuralın uygulanması gerektiği anlaşılır. Akış şemasında bir karar kutusu (elmas şekli) varsa bu kural geçerlidir.",
+    "ornek": "Bir labirent oyununda: 'Eğer kedi kırmızı duvara değdi ise, geri dön ve sola dön. Aksi halde, ileri git.'",
+    "ipucu": "Koşul bloğunun içine yazılan sorgunun her zaman 'Evet' veya 'Hayır' (Doğru/Yanlış) cevabı verdiğinden emin olun. Yanlış koşullar programın beklenmedik davranmasına neden olur.",
+    "id": "6288302b033a5da1bbf9",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Koşul: Doğru veya Yanlış değerini alan bir sorgu (örn: 'Kedi kenara değdi mi?')",
+      "Blok A: Koşul doğru olduğunda çalışacak komutlar kümesi",
+      "Blok B: Koşul yanlış olduğunda çalışacak komutlar kümesi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Problem Çözme",
+    "ad": "Tekrarlı İşlem Toplam Adım Hesaplayıcı",
+    "ifade": "T = n \\times i + s",
+    "ne_zaman_kullanilir": "Bir programdaki toplam komut sayısını hesaplamak veya döngülerin karmaşıklığını analiz etmek için kullanılır.",
+    "nasil_bulunur": "Önce döngünün kaç kez çalıştığı belirlenir, ardından döngü içerisindeki blok sayısı ile çarpılır ve döngü dışında kalan bağımsız bloklar eklenir.",
+    "ornek": "5 kez tekrarla bloğu içinde 2 işlem varsa ve başında 1 hazırlık işlemi varsa: T = 5 * 2 + 1 = 11",
+    "ipucu": "Döngü bloğunun kendisini değil, sadece içindeki işlemleri 'i' olarak sayın.",
+    "id": "6f1e8f459701816a2e56",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "T: Toplam adım sayısı",
+      "n: Döngünün tekrar sayısı",
+      "i: Döngü içindeki işlem bloğu sayısı",
+      "s: Döngü dışındaki başlangıç/bitiş blok sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Problem Çözme",
+    "ad": "Döngü İçinde Değişken Güncelleme (Atama) Kuralı",
+    "ifade": "x \\leftarrow x + \\Delta",
+    "ne_zaman_kullanilir": "Bir döngü içinde bir sayıyı sürekli artırmak (sayma), azaltmak veya birikimli toplam almak gerektiğinde kullanılır. Örneğin, 'toplam = toplam + sayı' bloğu bu kuralın temel örneğidir.",
+    "nasil_bulunur": "Değişkenin yeni değerinin, eski değeri ile bir miktarın toplamı veya farkı olarak hesaplandığı durumlar gözlemlenerek bulunur. Blok tabanlı programlamada 'değişkeni ... kadar değiştir' veya 'değişkeni ... yap' blokları bu kuralı temsil eder.",
+    "ornek": "Bir sayaç değişkeni 'sayac' başlangıçta 0'dır. Her döngü adımında 'sayac = sayac + 1' bloğu çalıştırılır. İlk adımda sayac 1, ikinci adımda 2 olur.",
+    "ipucu": "Atama işleminde soldaki değişken, sağdaki ifadede de yer almalıdır. Örneğin 'x = x + 1' yazarken, x'in eski değeri korunarak üzerine 1 eklenir. Sadece 'x = 1' yazmak eski değeri siler, bu da birikim yapmayı engeller.",
+    "id": "25df43caab917e61ab56",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "x: Güncellenecek değişkenin mevcut değeri",
+      "\\Delta: Eklenen veya çıkarılan miktar (artış/azalış adımı)",
+      "\\leftarrow: Atama operatörü (sağdaki değeri soldaki değişkene kopyalar)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Problem Çözme",
+    "ad": "İç İçe Döngü Toplam Adım Sayısı Kuralı",
+    "ifade": "T = N \\times M",
+    "ne_zaman_kullanilir": "Bir döngünün içinde başka bir döngü (iç içe döngü) olduğunda, programın toplamda kaç kez çalışacağını veya bir işlemin kaç kez tekrarlanacağını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Dış döngünün kaç kez döndüğünü (N) ve iç döngünün her dış döngü turunda kaç kez döndüğünü (M) belirleyin. Bu iki sayıyı çarpın.",
+    "ornek": "Dış döngü 3 kez, iç döngü 4 kez dönüyorsa: T = 3 * 4 = 12 adım.",
+    "ipucu": "Dış döngü 1 kez döndüğünde iç döngü M kez döner. Dış döngü N kez döndüğünde, iç döngü toplamda N * M kez dönmüş olur.",
+    "id": "3c5f81cc173b922c44fc",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "T: Toplam çalıştırılan blok sayısı (veya adım sayısı)",
+      "N: Dış döngünün tekrar sayısı",
+      "M: İç döngünün tekrar sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Problem Çözme",
+    "ad": "Döngü İçinde Koşullu Filtreleme (If-Inside-Loop) Kuralı",
+    "ifade": "\\text{Seçilenler} = \\{ x \\in \\text{Veri} \\mid \\text{Koşul}(x) = \\text{Doğru} \\}",
+    "ne_zaman_kullanilir": "Bir listenin veya dizinin tüm elemanlarını tek tek kontrol edip, sadece belirli bir özelliğe sahip olanları (örneğin; çift sayılar, 10'dan büyük olanlar, 'A' harfi ile başlayanlar) ayıklamak veya saymak gerektiğinde kullanılır.",
+    "nasil_bulunur": "1. Bir 'Her biri için' (For Each) döngüsü bloğu seçilir ve veri kaynağına bağlanır. 2. Döngünün içine bir 'Eğer' (If) bloğu yerleştirilir. 3. 'Eğer' bloğunun koşul kısmına filtreleme kuralı yazılır. 4. Koşul sağlandığında çalışacak işlem (listeye ekleme veya sayacı artırma) 'Eğer' bloğunun içine konur.",
+    "ornek": "Bir sayı listesindeki çift sayıları bulmak için: Döngü her sayıyı alır -> 'Sayı % 2 == 0 mı?' diye sorar -> Evet ise listeye ekler.",
+    "ipucu": "Koşul bloğunu döngünün dışına koymak en sık yapılan hatadır. Koşul, her bir eleman için ayrı ayrı değerlendirilmelidir, bu yüzden mutlaka döngünün içinde olmalıdır.",
+    "id": "e44a5feba0bbd239e1ed",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Veri: Döngü ile gezilen liste veya dizi",
+      "Koşul: Her bir eleman için kontrol edilen mantıksal ifade",
+      "Seçilenler: Koşulu sağlayan elemanların toplandığı yeni liste veya sayaç"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Problem Çözme",
+    "ad": "Ortalama Hesaplama Döngüsü Formülü",
+    "ifade": "\\text{Ortalama} = \\frac{\\sum_{i=1}^{n} x_i}{n}",
+    "ne_zaman_kullanilir": "Bir döngü içerisinde birden fazla sayısal veri toplandığında ve bu verilerin genel ortalaması hesaplanmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Önce 'toplam' adlı bir değişken oluşturulup 0 yapılır. Döngü her çalıştığında yeni gelen sayı bu toplam değişkenine eklenir. Döngü bittiğinde elde edilen toplam, tekrar sayısına bölünür.",
+    "ornek": "5 farklı öğrencinin notlarını alan bir programda; toplam not 400 ise ve öğrenci sayısı 5 ise, ortalama 400 / 5 = 80 olur.",
+    "ipucu": "Bölme işlemini asla döngünün içine koyma; aksi takdirde her adımda yanlış sonuç alırsın. Bölmeyi sadece döngü tamamen bittikten sonra yap.",
+    "id": "1bb66fc6bc6602730c43",
+    "subject": "KIM",
+    "seviye": "ilkokul",
+    "tip": "formul",
+    "degiskenler": [
+      "x_i: Her bir adımda toplanan değer",
+      "n: Tekrar sayısı (döngü sayısı)",
+      "\\sum: Toplam sembolü (biriktirici değişken)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilgi ve İletişim Teknolojileri Temelleri",
+    "ad": "Veri Depolama Kapasite Dönüşüm Formülü",
+    "ifade": "C_{yeni} = C_{eski} \\times 1024^{n}",
+    "ne_zaman_kullanilir": "Dijital veri boyutlarını (Byte, KB, MB, GB, TB) birbirine dönüştürmek gerektiğinde kullanılır.",
+    "nasil_bulunur": "Büyük birimden küçük birime gidiliyorsa her basamak için değer 1024 ile çarpılır; küçükten büyüğe gidiliyorsa bölünür.",
+    "ornek": "2 GB'ın kaç MB olduğunu bulmak için: 2 * 1024^1 = 2048 MB",
+    "ipucu": "Sıralamayı 'B-KB-MB-GB-TB' şeklinde ezberle; sağa gidiş çarpma, sola gidiş bölmedir.",
+    "id": "02ce7944f932694159bb",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "C_{yeni}: Hedef birimdeki kapasite miktarı",
+      "C_{eski}: Mevcut birimdeki kapasite miktarı",
+      "n: Birimler arasındaki basamak farkı (örneğin KB'dan MB'ye geçişte n=-1, MB'den KB'ye geçişte n=1)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilgi ve İletişim Teknolojileri Temelleri",
+    "ad": "İkili Sayıdan Onluk Sayıya Dönüşüm Kuralı",
+    "ifade": "D_{10} = \\sum_{i=0}^{n-1} b_i \\cdot 2^i",
+    "ne_zaman_kullanilir": "Bilgisayarların anladığı ikili (binary) sayı sistemini, insanların kullandığı onluk (decimal) sayı sistemine çevirmek gerektiğinde kullanılır.",
+    "nasil_bulunur": "İkili sayının her bir basamağındaki rakamı, o basamağın yer değerine (2'nin kuvveti) çarpın ve tüm sonuçları toplayın. En sağdaki basamak 2^0, soldaki 2^1, ondan sonraki 2^2 şeklinde ilerler.",
+    "ornek": "1011_2 sayısını onluk tabana çevirelim. Sağdan sola: 1*2^0 + 1*2^1 + 0*2^2 + 1*2^3 = 1 + 2 + 0 + 8 = 11. Sonuç 11'dir.",
+    "ipucu": "Basamakları sağdan sola doğru sayarken, her basamak için 2'nin kuvvetini artırın (1, 2, 4, 8, 16...). Sadece '1' olan basamakların yer değerlerini toplamak yeterlidir.",
+    "id": "98e63f2c580c5ae7b6a7",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "D_{10}: Onluk tabandaki sonuç değeri",
+      "b_i: İkili tabandaki i. basamaktaki rakam (0 veya 1)",
+      "i: Basamak indeksi (sağdan sola doğru 0'dan başlar)",
+      "n: İkili sayının toplam basamak sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilgi ve İletişim Teknolojileri Temelleri",
+    "ad": "Veri Aktarım Hızı Hesaplama Formülü",
+    "ifade": "T = \\frac{S}{V}",
+    "ne_zaman_kullanilir": "Belirli bir miktardaki verinin, belirli bir bant genişliği ile ne kadar sürede transfer edileceğini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Toplam veri miktarı (byte cinsinden ise 8 ile çarpılarak bit'e çevrilir), saniyedeki aktarım hızına bölünerek bulunur.",
+    "ornek": "10 MB boyutundaki bir dosyanın 1 Mbps hızla gönderilmesi durumunda süre: (10 * 1024 * 1024 * 8) / (1 * 10^6) ≈ 83.89 saniye.",
+    "ipucu": "Birimlerin aynı olduğundan emin olun; Byte (Bayt) ile bit (bit) arasındaki farka dikkat edin (1 Byte = 8 bit).",
+    "id": "49892a1e82d6e651d764",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "T: Toplam aktarım süresi (saniye)",
+      "S: Veri boyutu (bit)",
+      "V: Aktarım hızı (bit/saniye)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilgi ve İletişim Teknolojileri Temelleri",
+    "ad": "Onluk Sayıdan İkili Sayıya Dönüşüm Kuralı",
+    "ifade": "n = \\sum_{i=0}^{k} d_i \\cdot 2^i \\implies d_i = \\lfloor \\frac{n}{2^i} \\rfloor \\pmod 2",
+    "ne_zaman_kullanilir": "Bilgisayarların verileri 0 ve 1 olarak işlediği durumlarda, insan tarafından kullanılan onluk sayıların makine diline çevrilmesi gerektiğinde kullanılır.",
+    "nasil_bulunur": "Sayı 2'ye bölünür, kalan not edilir. Bölüm tekrar 2'ye bölünür, yeni kalan not edilir. Bu işlem bölüm 0 olana kadar devam eder. Not edilen kalanlar, sondan başa doğru (en son bulunan kalan en sol basamak olacak şekilde) yazılarak ikili sayı elde edilir.",
+    "ornek": "10 sayısını ikiliye çevirelim: 10/2=5 (kalan 0), 5/2=2 (kalan 1), 2/2=1 (kalan 0), 1/2=0 (kalan 1). Kalanlar sondan başa: 1010.",
+    "ipucu": "Kalanları yazarken 'son kalan en solda' kuralını unutma. Yanlış sıralama en sık yapılan hatadır.",
+    "id": "6656c45b30eaedab167b",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "n: Dönüştürülecek onluk tabandaki tam sayı",
+      "d_i: İkili tabandaki i. basamak değeri (0 veya 1)",
+      "i: Basamak indeksi (0'dan başlar)",
+      "k: En yüksek basamak indeksi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilgi ve İletişim Teknolojileri Temelleri",
+    "ad": "Toplam Veri Boyutu Hesaplama Formülü",
+    "ifade": "V_{toplam} = n \\times b",
+    "ne_zaman_kullanilir": "Birden fazla aynı boyuttaki dosyanın kapladığı toplam alanı veya belirli sayıda karakter içeren bir metnin toplam boyutunu hesaplamak için kullanılır.",
+    "nasil_bulunur": "Dosyaların toplam adedi ile her bir dosyanın sahip olduğu bayt değeri çarpılarak bulunur.",
+    "ornek": "Her biri 500 KB olan 4 adet resim dosyasının toplam boyutu nedir? 4 * 500 = 2000 KB.",
+    "ipucu": "Sonuç çok büyük çıktığında KB, MB veya GB birimlerine dönüştürmek için 1024'e bölmeyi unutmayın.",
+    "id": "02f2ec5c64df9971e59b",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "V_{toplam}: Toplam veri boyutu",
+      "n: Dosya sayısı veya toplam karakter sayısı",
+      "b: Tek bir dosyanın veya karakterin boyutu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilgi ve İletişim Teknolojileri Temelleri",
+    "ad": "İkili Sayıdan Onaltılık Sayıya Dönüşüm Kuralı",
+    "ifade": "Her 4 bitlik grup, 0-15 aralığındaki tek bir onaltılık rakama karşılık gelir.",
+    "ne_zaman_kullanilir": "İkili (binary) sayıların daha kısa ve okunabilir bir formda (hexadecimal) gösterilmesi gerektiğinde, özellikle bellek adresleri veya renk kodları gibi alanlarda.",
+    "nasil_bulunur": "1. İkili sayıyı sağdan sola doğru 4'er bitlik gruplara ayırın. 2. En soldaki grupta eksik bit varsa sola sıfır ekleyerek 4 bit tamamlayın. 3. Her 4 bitlik grubun onluk karşılığını bulun. 4. Bu onluk değerleri onaltılık tabandaki karşılıklarıyla (0-9, A-F) değiştirin.",
+    "ornek": "11010110 ikili sayısını onaltılığa çevirelim. Sağdan sola 4'lü gruplara ayır: 1101 ve 0110. 1101 -> 13 -> D. 0110 -> 6 -> 6. Sonuç: D6.",
+    "ipucu": "4 bitlik gruplar için şu eşleştirmeyi ezberleyin: 0000=0, 0001=1, ..., 1001=9, 1010=A, 1011=B, 1100=C, 1101=D, 1110=E, 1111=F.",
+    "id": "c953632342754d6259a3",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "bit_grubu",
+      "onaltilik_rakam"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Akış Diyagramları",
+    "ad": "Döngü Tekrar Sayısı Hesaplama Kuralı",
+    "ifade": "Tekrar Sayısı = \\left\\lfloor \\frac{\\text{Bitiş Değeri} - \\text{Başlangıç Değeri}}{\\text{Adım Büyüklüğü}} \\right\\rfloor + 1",
+    "ne_zaman_kullanilir": "Bir 'for' döngüsünün veya akış diyagramındaki döngü bloğunun tam olarak kaç kez çalışacağını önceden belirlemek gerektiğinde kullanılır.",
+    "nasil_bulunur": "Döngü değişkeninin başlangıç ve bitiş değerleri ile her adımda ne kadar arttığını (veya azaldığını) tespit edip, bitişten başlangıcı çıkarıp adım büyüklüğüne bölerek ve 1 ekleyerek bulunur.",
+    "ornek": "Başlangıç: 1, Bitiş: 10, Adım: 2 için -> (10-1)/2 = 4.5 -> floor(4.5)=4 -> 4+1=5 tekrar.",
+    "ipucu": "Eğer bölme işlemi tam sayı çıkmazsa, sonucu aşağı yuvarla (floor) ve mutlaka 1 ekle. Döngü değişkeni bitiş değerine eşit olduğunda da döngü çalışır.",
+    "id": "21084cee8f059ddde9cb",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Başlangıç Değeri",
+      "Bitiş Değeri",
+      "Adım Büyüklüğü",
+      "Tekrar Sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Akış Diyagramları",
+    "ad": "Döngü Sonu Koşul Değeri Hesaplama Kuralı",
+    "ifade": "S_{son} = S_{bas} + (N \\times A)",
+    "ne_zaman_kullanilir": "Bir 'for' döngüsünün veya 'while' döngüsünün kaç kez çalışacağını veya döngü bitiminde sayaç değişkeninin hangi değere ulaşacağını önceden belirlemek için kullanılır. Özellikle döngü koşullarını doğru yazmak ve sonsuz döngüleri önlemek için kritiktir.",
+    "nasil_bulunur": "Başlangıç değerini, tekrar sayısını ve artış miktarını belirleyip formülde yerine koyarak hesaplanır. Örneğin, 1'den başlayıp 5'er artan bir döngü 10 kez çalışıyorsa, son değer 1 + (10 * 5) = 51 olur.",
+    "ornek": "Bir sayaç 0'dan başlıyor, her adımda 3 artıyor ve 5 kez çalışıyor. Son değer: 0 + (5 * 3) = 15.",
+    "ipucu": "Döngü koşulu genellikle 'S < Hedef' veya 'S <= Hedef' şeklinde kurulur. Bu formül, hedef değerin aşılmaması için N'nin (tekrar sayısının) ne olması gerektiğini tersine mühendislik yaparak bulmanıza da yardımcı olur.",
+    "id": "4176af6d7198fe93cff4",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "S_{son}: Döngü tamamlandığında sayaç değişkeninin alacağı son değer",
+      "S_{bas}: Sayaç değişkeninin başlangıç değeri",
+      "N: Döngünün toplam çalışma (tekrar) sayısı",
+      "A: Her adımda sayaç değişkenine eklenen artış miktarı (artış)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Algoritmik Düşünme ve Akış Diyagramları",
+    "ad": "Karar Yapısı Karmaşıklık Analizi Kuralı",
+    "ifade": "C_{toplam} = \\sum_{i=1}^{n} (P_i \times Y_i)",
+    "ne_zaman_kullanilir": "Bir akış diyagramındaki farklı dallanmaların toplamda ortalama kaç adım süreceğini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Her bir karar okuna bir olasılık atanır ve o okun gittiği bloktaki işlem sayısı ile çarpılıp tüm yollar için toplanır.",
+    "ornek": "Bir algoritmada %70 ihtimalle 2 adımlık A yolu, %30 ihtimalle 5 adımlık B yolu izleniyorsa: (0.7 * 2) + (0.3 * 5) = 1.4 + 1.5 = 2.9 adım.",
+    "ipucu": "Olasılıkların toplamının her zaman 1 olması gerektiğini unutmayın.",
+    "id": "8e24b7d93087c67733fc",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "C_{toplam}: Toplam işlem maliyeti/karmaşıklığı",
+      "n: Karar düğümlerinin sayısı",
+      "P_i: i. karar yolunun seçilme olasılığı",
+      "Y_i: i. yoldaki işlem adımlarının sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Robotik Kodlama",
+    "ad": "Servo Açı-Yüzde Dönüşüm Formülü",
+    "ifade": "\\text{Açı} = \\frac{\\text{Değer} \\times 180}{1023}",
+    "ne_zaman_kullanilir": "Bir analog sensörden (potansiyometre vb.) alınan 0-1023 arası değerlerin, bir servo motorun anlayacağı 0-180 derece arasına oranlanması gerektiğinde kullanılır.",
+    "nasil_bulunur": "Giriş aralığının maksimum değeri ile çıkış aralığının maksimum değeri arasındaki oran kurularak hesaplanır.",
+    "ornek": "Sensörden 512 değeri geliyorsa: (512 * 180) / 1023 ≈ 90 derece.",
+    "ipucu": "Bu işlem blok tabanlı programlamada genellikle 'eşle' (map) bloğu ile yapılır ancak arka planda bu matematiksel formül çalışır.",
+    "id": "768f143e2fed5a7694bd",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "Açı: Servonun döneceği derece (0-180)",
+      "Değer: Sensörden gelen ham veri (0-1023)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Robotik Kodlama",
+    "ad": "Döngü İçinde Hızlı İleri Hareket Mesafesi",
+    "ifade": "d = v \\times t",
+    "ne_zaman_kullanilir": "Robotun belirli bir hızda ne kadar süreyle hareket edeceğini veya belirli bir mesafeyi kat etmek için ne kadar süre gerekeceğini hesaplamak için kullanılır. Özellikle 'bekle' blokları ve 'motoru çalıştır' bloklarının koordinasyonunda kritik öneme sahiptir.",
+    "nasil_bulunur": "Hız (v) ve süre (t) değerleri çarpılarak toplam mesafe (d) elde edilir. Eğer mesafe ve hız biliniyorsa, süre t = d / v formülüyle bulunur.",
+    "ornek": "Bir robot 50 hız birimiyle (5 cm/s karşılığı) 4 saniye boyunca ileri giderse, kat ettiği mesafe 5 * 4 = 20 cm olur.",
+    "ipucu": "Blok tabanlı programlamada hız genellikle 0-100 arası bir yüzde veya 0-10 arası bir sayı olarak verilir. Bu değerlerin fiziksel birimlere (cm/s) dönüşüm katsayısını robotunuzun kılavuzundan kontrol edin. Genellikle 100 hız = 10 cm/s gibi basit oranlar kullanılır.",
+    "id": "924fba9cc09863fb51dd",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "d: Toplam hareket mesafesi (cm veya birim)",
+      "v: Motor hızı (birim/saniye veya blok hız birimi)",
+      "t: Hareket süresi (saniye)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Robotik Kodlama",
+    "ad": "Sensör Eşik Değeri Normalizasyon Kuralı",
+    "ifade": "V_{norm} = \\frac{S_{anlik} - S_{min}}{S_{max} - S_{min}} \\times 100",
+    "ne_zaman_kullanilir": "Ham sensör verilerini (örneğin LDR ışık sensörü veya potansiyometre) %0 ile %100 arasında standart bir ölçeğe dönüştürüp motor hızı veya LED parlaklığına bağlamak istendiğinde kullanılır.",
+    "nasil_bulunur": "Anlık okuma değerinden minimum değer çıkarılır, ardından bu sonuç toplam aralığa (maksimum eksi minimum) bölünerek 100 ile çarpılır.",
+    "ornek": "Bir ışık sensörü 200 (karanlık) ile 800 (aydınlık) arası değerler veriyor. Anlık okuma 500 ise: ((500-200)/(800-200))*100 = %50",
+    "ipucu": "Eğer V_{norm} sonucu 100'den büyük çıkıyorsa S_{max} değeri yanlış belirlenmiş demektir.",
+    "id": "726cfddf778b8de52db6",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "V_{norm}: Normalize edilmiş yüzde değer",
+      "S_{anlik}: Sensörden okunan anlık ham veri",
+      "S_{min}: Sensörün ölçebildiği en düşük anlamlı değer",
+      "S_{max}: Sensörün ölçebildiği en yüksek anlamlı değer"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Robotik Kodlama",
+    "ad": "Hız-Zaman Mesafe Hesaplama Formülü",
+    "ifade": "M = V \\times T",
+    "ne_zaman_kullanilir": "Robotun belirli bir mesafeyi kat etmesi için bloklardaki 'Süre' parametresinin kaç saniyeye ayarlanması gerektiğini hesaplarken kullanılır.",
+    "nasil_bulunur": "Hedeflenen mesafe, robotun mevcut hızına bölünerek gerekli süre bulunur ($T = M / V$).",
+    "ornek": "Hızı 20 cm/sn olan bir robotun 100 cm ilerlemesi için gereken süre: $100 / 20 = 5$ saniyedir.",
+    "ipucu": "Eğer robot hedefi geçiyorsa hızı düşürmeli veya süreyi azaltmalısın; kısa kalıyorsa süreyi artırmalısın.",
+    "id": "f1a12ea64b16c900a468",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "M: Kat edilen toplam mesafe (cm)",
+      "V: Motorların sabit hızı (cm/sn)",
+      "T: Çalışma süresi (saniye)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Robotik Kodlama",
+    "ad": "Motor Dönüş Sayısı ile Mesafe İlişkisi Formülü",
+    "ifade": "d = \\frac{n \\cdot \\pi \\cdot d_{\\text{lastik}}}{360}",
+    "ne_zaman_kullanilir": "Robotun belirli bir açıyla dönen motorlarla ne kadar yol alacağını önceden hesaplamak veya hedeflenen bir mesafeyi gitmek için motorun kaç derece dönmesi gerektiğini bulmak için kullanılır.",
+    "nasil_bulunur": "Tekerleğin çevresi (pi * çap), 360 derecelik tam bir dönüşe karşılık gelir. Bu nedenle, n derecelik bir dönüş için kat edilen mesafe, tam çevrenin n/360 oranına eşittir.",
+    "ornek": "Çapı 5.6 cm olan bir tekerlek 180 derece döndüğünde robot yaklaşık 8.8 cm yol alır.",
+    "ipucu": "Motor bloklarında genellikle 'derece' cinsinden değer girilir. Hesaplamalarda tekerlek çapını cm cinsinden kullanırsan sonuç cm çıkar. Metre istiyorsan sonucu 100'e böl.",
+    "id": "2267bc5dec994efe1a26",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "d: Robotun kat ettiği mesafe (cm)",
+      "n: Motorun dönüş açısı (derece)",
+      "d_lastik: Tekerleğin çapı (cm)",
+      "pi: Pi sayısı (yaklaşık 3.14)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Robotik Kodlama",
+    "ad": "Ultrasonik Sensör Mesafe Düzeltme Katsayısı",
+    "ifade": "d = \\frac{t \\times v}{2}",
+    "ne_zaman_kullanilir": "Robotun önündeki engeli algılamak için ultrasonik sensörden gelen ham zaman verisini santimetre cinsinden mesafeye dönüştürmek gerektiğinde kullanılır.",
+    "nasil_bulunur": "Ses hızının sıcaklığa bağlı sabit değeri, toplam süreyle çarpılır ve ses hem gidip hem geldiği için sonuç ikiye bölünür.",
+    "ornek": "Süre t = 580 µs ise; d = (580 * 0.0343) / 2 ≈ 9.94 cm",
+    "ipucu": "Eğer robotunuz engelleri çok geç fark ediyorsa, ortam sıcaklığına göre 'v' değerini küçük miktarlarda güncelleyebilirsiniz.",
+    "id": "a83275689d5a2dc176f3",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "d: Ölçülen mesafe (cm)",
+      "t: Ses dalgasının gidiş-dönüş süresi (mikrosaniye)",
+      "v: Ses hızı (yaklaşık 0.0343 cm/µs)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Blok Tabanlı Programlama ve Robotik Kodlama",
+    "ad": "Ortalama Filtreleme Yumuşatma Kuralı",
+    "ifade": "V_{yeni} = \\frac{\\sum_{i=1}^{n} S_i}{n}",
+    "ne_zaman_kullanilir": "Sensörden gelen veriler çok dalgalıysa (gürültülüyse) ve daha kararlı, sabit bir değer elde etmek isteniyorsa kullanılır.",
+    "nasil_bulunur": "Belirli bir zaman aralığında veya döngü içerisinde n tane ölçüm yapılır, bu ölçümler toplanır ve toplam sayıya bölünür.",
+    "ornek": "Bir ışık sensöründen 3 kez okuma yapıldığında değerlerin 100, 110 ve 90 olduğunu varsayalım. Ortalama: (100+110+90)/3 = 100.",
+    "ipucu": "Örneklem sayısı (n) arttıkça veri daha pürüzsüz olur ancak tepki süresi yavaşlar.",
+    "id": "121cf69f7d99f06bd6c9",
+    "subject": "KIM",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "V_yeni: Filtrelenmiş güncel değer",
+      "S_i: Ardışık alınan sensör okumaları",
+      "n: Örneklem sayısı (kaç adet veri toplandığı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilişim Teknolojileri ve Yazılım Dersine Giriş",
+    "ad": "Veri İşleme Döngüsü Kapasite Formülü",
+    "ifade": "V_{toplam} = \\sum_{i=1}^{n} (G_{i} \\times T_{i})",
+    "ne_zaman_kullanilir": "Bir bilişim sisteminde farklı veri tiplerinin toplamda ne kadar depolama alanı kaplayacağını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Her bir veri grubunun birim boyutu ile adet sayısı çarpılır ve tüm gruplar için elde edilen sonuçlar toplanır.",
+    "ornek": "5 tane 2 KB'lık metin dosyası ve 2 tane 10 KB'lık görsel dosyasının toplam boyutu: (5 * 2) + (2 * 10) = 30 KB",
+    "ipucu": "Hesaplama yaparken tüm birimleri aynı cinsden (örneğin hepsini Byte) yazdığınızdan emin olun.",
+    "id": "c1feba3539fc4e849e77",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "V_{toplam}: Toplam veri hacmi",
+      "G_{i}: i. veri türünün boyutu",
+      "T_{i}: i. veri türünden olan öğe sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilişim Teknolojileri ve Yazılım Dersine Giriş",
+    "ad": "İkili Sistem Ağırlık Toplamı Kuralı",
+    "ifade": "D_{10} = \\sum_{i=0}^{n-1} b_i \\cdot 2^i",
+    "ne_zaman_kullanilir": "Bir ikili (binary) sayının onluk (decimal) tabandaki karşılığını manuel olarak hesaplamak veya ikili sistem mantığını anlamak istendiğinde kullanılır.",
+    "nasil_bulunur": "İkili sayıdaki her bir '1' rakamı için, o rakamın bulunduğu basamağın 2'nin kuvveti ile çarpılır. '0' olan basamaklar 0 ile çarpılacağı için toplama etkisi yoktur. Tüm bu çarpımlar toplanarak onluk değer elde edilir.",
+    "ornek": "1011_2 sayısını onluğa çevirelim. Sağdan sola: 1*2^0 + 1*2^1 + 0*2^2 + 1*2^3 = 1 + 2 + 0 + 8 = 11_10",
+    "ipucu": "Sağdan sola doğru 1, 2, 4, 8, 16, 32... şeklinde artan 'ağırlık' değerlerini ezberleyin. Sadece '1' olan yerlerdeki ağırlıkları toplayın.",
+    "id": "97ed5faa7d3dce13f99c",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "D_{10}: Onluk tabandaki (decimal) sayısal değer",
+      "b_i: i. basamaktaki ikili (binary) rakam (0 veya 1)",
+      "i: Basamak indeksi (sağdan sola, 0'dan başlayarak)",
+      "n: İkili sayının toplam basamak sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilişim Teknolojileri ve Yazılım Dersine Giriş",
+    "ad": "Bit Bayt Dönüşüm Zinciri Kuralı",
+    "ifade": "1 \\text{ Byte} = 8 \\text{ bit}",
+    "ne_zaman_kullanilir": "Dosya boyutlarını, bellek kapasitelerini veya veri aktarım hızlarını bit cinsinden bayt cinsine (veya tam tersi) çevirirken kullanılır.",
+    "nasil_bulunur": "Temel bilgisayar bilimi tanımına göre, bir bayt (byte) 8 bitten oluşur. Bu sabit bir dönüşüm katsayısıdır.",
+    "ornek": "16 bit'lik bir renk derinliği, 2 bayt'a eşittir (16 / 8 = 2).",
+    "ipucu": "Bayt'ı bit'e çevirmek için 8 ile çarp, bit'i bayt'a çevirmek için 8'e böl.",
+    "id": "82aaff67a333ef518fda",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Byte (Bayt)",
+      "bit (bit)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilişim Teknolojileri ve Yazılım Dersine Giriş",
+    "ad": "İkili Sayıdan Onlu Sayıya Geçişte Basamak Ağırlığı Kuralı",
+    "ifade": "D_{10} = \\sum_{i=0}^{n-1} b_i \\cdot 2^i",
+    "ne_zaman_kullanilir": "Bilgisayarın anladığı ikili (binary) tabandaki bir sayıyı, insanın kullandığı onluk (decimal) tabana çevirmek gerektiğinde kullanılır. Örneğin, bir baytın (8 bit) onluk karşılığını bulmak için.",
+    "nasil_bulunur": "İkili sayıdaki her bir bit, sağdan sola doğru 0, 1, 2, 3... şeklinde indekslenir. Her bit değeri (0 veya 1), o basamağın ağırlığı olan 2'nin indeks kuvveti ile çarpılır. Tüm bu çarpımlar toplanarak onluk değer elde edilir.",
+    "ornek": "İkili sayı 1011 olsun. Sağdan sola: 1*2^0 + 1*2^1 + 0*2^2 + 1*2^3 = 1 + 2 + 0 + 8 = 11. Yani 1011_2 = 11_{10}.",
+    "ipucu": "Sağdan sola doğru giderken her basamak için 2'nin kuvvetini bir artır (2^0=1, 2^1=2, 2^2=4, 2^3=8...). Sadece '1' olan bitleri topla, '0' olanları atla.",
+    "id": "e63cd0b00dcf21675047",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "D_{10}: Onluk tabandaki sonuç değeri",
+      "b_i: İkili tabandaki i. basamaktaki bit değeri (0 veya 1)",
+      "i: Basamak indeksi (sağdan sola doğru 0'dan başlar)",
+      "n: İkili sayının toplam basamak sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilişim Teknolojileri ve Yazılım Dersine Giriş",
+    "ad": "Dijital Veri Depolama Hacmi Hesaplama Formülü",
+    "ifade": "V = \\sum_{i=1}^{n} (m_i \\cdot b_i)",
+    "ne_zaman_kullanilir": "Bir depolama aygıtındaki farklı boyutlardaki dosyaların toplam kapladığı alanı hesaplamak için kullanılır.",
+    "nasil_bulunur": "Her bir dosya grubu için adet ile boyut çarpılır ve tüm grupların sonuçları toplanır.",
+    "ornek": "5 adet 2MB'lık resim ve 2 adet 10MB'lık video varsa: (5 * 2) + (2 * 10) = 30MB",
+    "ipucu": "Hesaplama yaparken tüm birimlerin (KB, MB, GB) aynı olduğundan emin olun.",
+    "id": "11d84c5e257fa50b84ae",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "V: Toplam veri hacmi",
+      "m: Dosya sayısı",
+      "b: Birim dosya boyutu",
+      "n: Farklı dosya türü sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilişim Teknolojileri ve Yazılım Dersine Giriş",
+    "ad": "İkili Sistemde Basamak Değeri Toplama Kuralı",
+    "ifade": "D_{10} = \\sum_{i=0}^{n-1} b_i \\cdot 2^i",
+    "ne_zaman_kullanilir": "Bir ikili (binary) sayının onluk (decimal) tabandaki karşılığını bulmak istediğinizde kullanılır.",
+    "nasil_bulunur": "İkili sayının her bir basamağındaki rakamı (0 veya 1), o basamağın 2'nin kuvveti olan ağırlığı ile çarpın ve tüm sonuçları toplayın.",
+    "ornek": "1011_2 sayısını onluğa çevirelim. Sağdan sola: 1*2^0 + 1*2^1 + 0*2^2 + 1*2^3 = 1 + 2 + 0 + 8 = 11_10.",
+    "ipucu": "Sağdan sola doğru 2^0, 2^1, 2^2... şeklinde ilerleyin. Sadece '1' olan basamakların ağırlıklarını toplamak yeterlidir, '0' olanlar sonucu etkilemez.",
+    "id": "b06750178af7a5d24d16",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "D_{10}: Onluk tabandaki sayısal değer",
+      "b_i: i. basamaktaki ikili rakam (0 veya 1)",
+      "i: Basamak indeksi (sağdan sola, 0'dan başlar)",
+      "n: Toplam basamak sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Programlama Dillerine Giriş ve Algoritmalar",
+    "ad": "Döngü İçinde Birikimli Toplam Formülü",
+    "ifade": "S_n = \\sum_{i=1}^{n} a_i",
+    "ne_zaman_kullanilir": "Bir dizinin veya ardışık sayıların toplamını iteratif olarak hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Başlangıç değeri 0 olan bir değişken tanımlanır, döngü içinde her adımda mevcut değer eklenerek güncellenir.",
+    "ornek": "1'den 5'e kadar sayıların toplamı: 1+2+3+4+5 = 15",
+    "ipucu": "Toplam değişkenini döngüden önce sıfırlamayı unutmayın.",
+    "id": "7c2f520160deceecfced",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "S_n: n. adımdaki birikimli toplam",
+      "a_i: i. adımdaki eklenecek değer",
+      "n: döngü tekrar sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Programlama Dillerine Giriş ve Algoritmalar",
+    "ad": "Döngü Değişkeni Sınır Kontrolü (Off-by-One) Kuralı",
+    "ifade": "n = \\text{son} - \\text{baslangic} + 1",
+    "ne_zaman_kullanilir": "For döngülerinde veya while döngülerinde, belirli bir aralıktaki elemanların kaç kez işleneceğini veya dizinin kaç elemanına erişileceğini hesaplamak gerektiğinde kullanılır. Özellikle 'kapsayan' (inclusive) aralıklar için kritik öneme sahiptir.",
+    "nasil_bulunur": "Döngünün bitiş değeri ile başlangıç değeri arasındaki farkı bulun, ardından başlangıç değerinin de dahil olduğunu unutmamak için 1 ekleyin. Eğer bitiş değeri hariç (exclusive) ise 1 eklemeyin.",
+    "ornek": "for i = 1 to 10 döngüsü 10 kez çalışır. Hesap: 10 - 1 + 1 = 10. Eğer for i = 0 to 9 döngüsü ise: 9 - 0 + 1 = 10 kez çalışır.",
+    "ipucu": "Hafızada tutmak için: 'Kapsayan aralıkta uç noktalar da sayılır, bu yüzden farka 1 ekle.' Basit bir test için 1'den 3'e kadar saymayı deneyin: 1, 2, 3 (3 sayı). 3-1=2, 2+1=3. Doğru.",
+    "id": "43715dbea54193dd3086",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "n: Döngünün toplam çalışma sayısı (iterasyon sayısı)",
+      "baslangic: Döngü değişkeninin başlangıç değeri",
+      "son: Döngü değişkeninin dahil olduğu son değer (kapanış değeri)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Programlama Dillerine Giriş ve Algoritmalar",
+    "ad": "Aritmetik Seri Toplamı Karmaşıklık Formülü",
+    "ifade": "\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}",
+    "ne_zaman_kullanilir": "İç içe döngülerde, içteki döngünün sınırının dıştaki döngü değişkenine bağlı olarak doğrusal şekilde azaldığı veya arttığı durumlarda toplam işlem sayısını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Sayıların toplamı şeklinde ilerleyen algoritma adımları analiz edilerek n değeri belirlenir ve formüle yerleştirilir.",
+    "ornek": "Bir dizi içerisindeki tüm çiftleri karşılaştıran bir algoritmada, ilk eleman n-1 ile, ikinci eleman n-2 ile... son eleman ise 0 ile karşılaştırılır.",
+    "ipucu": "Eğer döngü 1'den n'e kadar gidiyorsa, toplam işlem sayısı yaklaşık olarak $n^2 / 2$ olur, bu da Big O notasyonunda $O(n^2)$ karmaşıklığa karşılık gelir.",
+    "id": "0de341d0b3b809748e91",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Döngünün toplam tekrar sayısı",
+      "i: Mevcut adım indeksi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Veri Yapıları ve Nesne Yönelimli Programlama",
+    "ad": "Dinamik Dizi Kapasite Genişleme Oranı",
+    "ifade": "C_{yeni} = C_{eski} \\times k",
+    "ne_zaman_kullanilir": "Bir dinamik dizi (ArrayList, Vector vb.) dolduğunda ve yeni bir eleman eklenmek istendiğinde bellek tahsisini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Mevcut toplam kapasitenin belirlenen büyüme katsayısı ile çarpılmasıyla bulunur.",
+    "ornek": "Kapasitesi 4 olan bir dizi dolduğunda, k=2 ise yeni kapasite 8 olur.",
+    "ipucu": "Büyüme faktörünün 2 seçilmesi, amortize zaman karmaşıklığının O(1) kalmasını sağlar.",
+    "id": "d6ec6b78ab01eaae53c1",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "C_{yeni}: Yeni kapasite",
+      "C_{eski}: Mevcut kapasite",
+      "k: Büyüme faktörü (genellikle 2)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Veri Yapıları ve Nesne Yönelimli Programlama",
+    "ad": "Hash Tablosu Yükleme Faktörü (Load Factor) Eşiği",
+    "ifade": "\\alpha = \\frac{n}{m}",
+    "ne_zaman_kullanilir": "Hash tablosunda çakışma (collision) oranını izlemek ve tablonun yeniden boyutlandırılması (rehashing) gerekip gerekmediğini belirlemek için kullanılır.",
+    "nasil_bulunur": "Tablodaki mevcut eleman sayısını, tablonun o anki toplam kapasitesine bölerek hesaplanır.",
+    "ornek": "100 elemanlı bir hash tablosu 128 yuvaya sahipse, \\alpha = 100/128 \\approx 0.78 olur. Bu değer 0.75 eşiğini aştığı için tablonun yeniden boyutlandırılması gerekir.",
+    "ipucu": "Genellikle \\alpha > 0.75 olduğunda performans düşer ve tablo büyütülmelidir. Bu eşik, bellek kullanımı ile arama hızı arasındaki dengeyi sağlar.",
+    "id": "051dba921cd13ed721e3",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Tablodaki dolu yuva sayısı (eleman sayısı)",
+      "m: Tablonun toplam yuva kapasitesi (bucket sayısı)",
+      "\\alpha: Yükleme faktörü (0 ile 1 arası veya üzeri değer)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Veri Yapıları ve Nesne Yönelimli Programlama",
+    "ad": "İkili Arama Ağacı (BST) Maksimum Düğüm Sayısı",
+    "ifade": "N_{max} = 2^{h+1} - 1",
+    "ne_zaman_kullanilir": "Belirli bir yüksekliğe sahip mükemmel bir ikili ağacın kapasitesini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Ağacın derinliği belirlenir, 2'nin kuvveti alınır ve sonuçtan 1 çıkarılır.",
+    "ornek": "Yüksekliği 3 olan bir BST'de en fazla kaç düğüm olabilir? N = 2^(3+1) - 1 = 15.",
+    "ipucu": "Her seviye, bir önceki seviyenin iki katı kadar düğüm ekler; bu geometrik bir seridir.",
+    "id": "6485f3458f3d37ee5a0a",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "N_{max}: Toplam maksimum düğüm sayısı",
+      "h: Ağacın yüksekliği (root seviyesi 0 kabul edildiğinde)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Veri Yapıları ve Nesne Yönelimli Programlama",
+    "ad": "Bağlı Liste (Linked List) Bellek Maliyeti Hesaplaması",
+    "ifade": "M_{toplam} = n \\times (S_{veri} + S_{pointer})",
+    "ne_zaman_kullanilir": "Tek yönlü bağlı bir listenin bellekte kapladığı toplam alanı hesaplamak için kullanılır.",
+    "nasil_bulunur": "Listenin toplam eleman sayısı ile her bir düğümün (veri + adres bilgisi) toplam boyutunun çarpılmasıyla bulunur.",
+    "ornek": "4 byte'lık tamsayılar içeren 10 elemanlı bir listede, pointer boyutunun 8 byte olduğu durumda: 10 * (4 + 8) = 120 byte.",
+    "ipucu": "Dizilerin aksine, bağlı listelerde sadece veri değil, her eleman için ek bir adres saklandığını unutmayın.",
+    "id": "83d8729975beae32c255",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "M_{toplam}: Toplam bellek kullanımı",
+      "n: Eleman sayısı",
+      "S_{veri}: Tek bir veri öğesinin boyutu",
+      "S_{pointer}: Bir sonraki düğümü gösteren işaretçinin boyutu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Veri Yapıları ve Nesne Yönelimli Programlama",
+    "ad": "Sıralı İkili Ağaç (AVL) Yükseklik Dengesi Kriteri",
+    "ifade": "|h_{sol} - h_{sag}| \\le 1",
+    "ne_zaman_kullanilir": "Bir ikili arama ağacının AVL dengesinde olup olmadığını kontrol etmek veya rotasyon gerekip gerekmediğini belirlemek için kullanılır.",
+    "nasil_bulunur": "Her düğüm için sol çocuktan gelen maksimum derinlik ile sağ çocuktan gelen maksimum derinlik farkı hesaplanır.",
+    "ornek": "Sol alt ağaç yüksekliği 3, sağ alt ağaç yüksekliği 2 ise: |3-2| = 1 (Dengeli). Eğer sol 4, sağ 2 ise: |4-2| = 2 (Dengesiz).",
+    "ipucu": "Fark 2 veya -2 olduğu anda ağaç dengesizleşmiş demektir ve hemen rotasyon uygulanmalıdır.",
+    "id": "2320fe3b93e616bd77ed",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "h_{sol}: Sol alt ağacın yüksekliği",
+      "h_{sag}: Sağ alt ağacın yüksekliği"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Veri Yapıları ve Nesne Yönelimli Programlama",
+    "ad": "Büyük O Notasyonu İçin En Yüksek Dereceli Terim Kuralı",
+    "ifade": "T(n) = O(n^k) \\text{ if } \\lim_{n \\to \\infty} \\frac{T(n)}{n^k} = c, c > 0",
+    "ne_zaman_kullanilir": "Algoritmanın asimptotik karmaşıklığını (büyük O gösterimi) belirlerken, özellikle polinomiyal zaman karmaşıklığına sahip döngü iç içe geçmiş yapıları analiz ederken kullanılır.",
+    "nasil_bulunur": "Algoritmanın çalışma zamanını ifade eden polinomiyal fonksiyondaki en yüksek dereceli terimi bulun. Katsayıları ve düşük dereceli terimleri ihmal edin. En yüksek dereceli terim, algoritmanın büyük O gösterimini verir.",
+    "ornek": "T(n) = 3n^3 + 2n^2 + 5n + 100 için büyük O gösterimi O(n^3)'tür. Çünkü n çok büyük olduğunda 3n^3 terimi diğerlerinden çok daha baskın hale gelir.",
+    "ipucu": "Döngülerin iç içe geçme derinliğine bakın. İç içe iki döngü genellikle O(n^2), üç döngü O(n^3) verir. Sabit katsayılar (örn: 5n^2) büyük O gösteriminde ihmal edilir, sadece dereceler önemlidir.",
+    "id": "38e8c65673b13a825667",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "T(n): Algoritmanın çalışma zamanı fonksiyonu",
+      "n: Girdi boyutu",
+      "k: En yüksek dereceli terimin üssü",
+      "c: Pozitif sabit"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Veri Yapıları ve Nesne Yönelimli Programlama",
+    "ad": "Yığın Tabanlı Özyineleme Uzay Karmaşıklığı Hesabı",
+    "ifade": "S(n) = O(d \\cdot m)",
+    "ne_zaman_kullanilir": "Özyinelemeli (recursive) fonksiyonların bellek tüketimini analiz ederken kullanılır.",
+    "nasil_bulunur": "Fonksiyonun taban durumuna ulaşana kadar kaç kez kendini çağırdığı belirlenir ve her çağrıda bellekte ayrılan sabit yerel veri miktarı ile çarpılır.",
+    "ornek": "Derinliği 10 olan bir özyinelemede, her adımda 4 byte'lık bir tamsayı saklanıyorsa toplam maliyet 40 byte olur.",
+    "ipucu": "Eğer kuyruk optimizasyonu (tail call optimization) yoksa, her recursive çağrı yığında yeni bir katman oluşturur.",
+    "id": "b523436a390d9d743093",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "S(n): Toplam uzay karmaşıklığı",
+      "d: Rekürsiyon derinliği (maksimum çağrı sayısı)",
+      "m: Her bir yığın çerçevesinde (stack frame) tutulan yerel değişkenlerin boyutu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Veri Yapıları ve Nesne Yönelimli Programlama",
+    "ad": "Tam İkili Ağaç (Complete Binary Tree) Dizi İndeksleme İlişkisi",
+    "ifade": "L(i) = 2i + 1, R(i) = 2i + 2",
+    "ne_zaman_kullanilir": "Bir ikili ağacın (özellikle Heap yapılarının) işaretçiler yerine bir dizi (array) içerisinde saklandığı durumlarda kullanılır.",
+    "nasil_bulunur": "Kök düğüm indeks 0 kabul edildiğinde, herhangi bir düğümün çocuklarının konumunu hesaplamak için uygulanır.",
+    "ornek": "İndeksi 2 olan bir düğümün sol çocuğu $2*2+1=5$, sağ çocuğu ise $2*2+2=6$. indeksindedir.",
+    "ipucu": "Eğer kök indeks 1'den başlasaydı formüller $2i$ ve $2i+1$ olurdu; ancak modern programlama dillerinde standart olan 0 tabanlı indeksleme için bu versiyon kullanılır.",
+    "id": "4146d18be852064200f0",
+    "subject": "KIM",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "i: Mevcut düğümün dizi üzerindeki indeksi",
+      "L(i): Sol çocuk düğümün indeksi",
+      "R(i): Sağ çocuk düğümün indeksi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayısal Mantık ve Problem Çözme",
+    "ad": "Aritmetik Dizi Ortalama-Toplam İlişkisi",
+    "ifade": "S_n = n \\cdot \\frac{a_1 + a_n}{2}",
+    "ne_zaman_kullanilir": "Aritmetik bir dizide (ardışık sayılar, eşit aralıklı sayılar vb.) terimlerin toplamını hızlıca hesaplamak gerektiğinde kullanılır. Özellikle terim sayısı ve uç noktalar biliniyorsa, tüm terimleri tek tek toplamak yerine bu formül tercih edilir.",
+    "nasil_bulunur": "Gauss'un toplam formülü olarak da bilinir. Dizinin baştan ve sondan simetrik terimlerinin toplamının sabit olduğu gözlemlenerek türetilir. İlk terim ile son terimin toplamı, dizinin ortalamasını verir; bu ortalama terim sayısı ile çarpıldığında toplam bulunur.",
+    "ornek": "1'den 100'e kadar olan tam sayıların toplamını bulalım. Burada a_1 = 1, a_n = 100, n = 100'dür. S_100 = 100 * (1 + 100) / 2 = 100 * 101 / 2 = 5050.",
+    "ipucu": "Formülü hatırlamak için 'Terim Sayısı çarpı Ortalama' kuralını düşünün. Ortalama, (İlk + Son) / 2'dir. Eğer dizideki sayılar ardışık tam sayılarsa (1'den n'e kadar), formül S_n = n(n+1)/2 haline gelir.",
+    "id": "cfa4cd3610fbf86ad3cc",
+    "subject": "KIM",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "S_n: Dizinin ilk n teriminin toplamı",
+      "n: Terim sayısı",
+      "a_1: Dizinin ilk terimi",
+      "a_n: Dizinin n. terimi (son terim)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayısal Mantık ve Problem Çözme",
+    "ad": "Aritmetik Dizi Terim Sayısı ve Ortalama İlişkisi",
+    "ifade": "n = \\frac{2S}{a_1 + a_n}",
+    "ne_zaman_kullanilir": "Aritmetik bir dizinin toplamı, ilk terimi ve son terimi biliniyor ancak terim sayısı (n) veya ortak fark (d) bilinmiyorsa, terim sayısını doğrudan bulmak için kullanılır.",
+    "nasil_bulunur": "Aritmetik dizi toplam formülü S = \\frac{n(a_1 + a_n)}{2} eşitliğinden n değişkenini yalnız bırakarak türetilir.",
+    "ornek": "İlk terimi 5, son terimi 15 olan aritmetik bir dizinin toplamı 60 ise terim sayısı kaçtır? Çözüm: n = (2 * 60) / (5 + 15) = 120 / 20 = 6.",
+    "ipucu": "Ortalama terim değeri (a_1 + a_n)/2 ile toplam S arasındaki ilişkiyi hatırlayın; toplam, ortalama terim ile terim sayısının çarpımıdır.",
+    "id": "ead2969e450fbc1e1661",
+    "subject": "KIM",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Terim sayısı",
+      "S: Dizinin toplamı",
+      "a_1: İlk terim",
+      "a_n: Son terim"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayısal Mantık ve Problem Çözme",
+    "ad": "Aritmetik Dizi Ortalama-Terim Sayısı Çarpımı",
+    "ifade": "S_n = n \\cdot \\frac{a_1 + a_n}{2}",
+    "ne_zaman_kullanilir": "Bir aritmetik dizinin toplamını bulmak için, dizinin ilk ve son terimleri ile terim sayısı bilindiğinde, ortak farkı (d) ayrıca hesaplamaya gerek kalmadan hızlıca toplamı bulmak için kullanılır.",
+    "nasil_bulunur": "Aritmetik dizilerin simetrik özelliğinden türetilir. Dizinin baştan ve sondan eşit uzaklıktaki terimlerinin toplamı sabittir (a_1 + a_n = a_2 + a_{n-1} = ...). Bu sabit toplam, n/2 kez tekrarlandığı için toplam, terim sayısı ile ortalamanın çarpımına eşittir.",
+    "ornek": "İlk terimi 5, son terimi 25 olan ve 11 terimden oluşan bir aritmetik dizinin toplamı: S_11 = 11 * (5 + 25) / 2 = 11 * 15 = 165.",
+    "ipucu": "Ortak farkı (d) bulmak zorunda değilsiniz. Sadece 'ilk terim + son terim' toplamını bulup, bunu terim sayısının yarısı ile çarpmanız yeterlidir. Bu yöntem, özellikle son terimin açıkça verildiği veya kolayca bulunabildiği durumlarda zamandan tasarruf sağlar.",
+    "id": "11b9e0f5b05233e82dbb",
+    "subject": "KIM",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "S_n: Dizinin ilk n teriminin toplamı",
+      "n: Terim sayısı",
+      "a_1: Dizinin ilk terimi",
+      "a_n: Dizinin n. terimi (son terim)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayısal Mantık ve Problem Çözme",
+    "ad": "Ardışık Tam Sayılar Toplamı - Orta Nokta Yöntemi",
+    "ifade": "T = \\frac{(s_{ilk} + s_{son}) \\cdot n}{2}",
+    "ne_zaman_kullanilir": "Belirli bir artış miktarına sahip ardışık sayıların toplamını hızlıca hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "İlk ve son terimin ortalaması alınır ve bu değer toplam terim sayısı ile çarpılır.",
+    "ornek": "1'den 10'a kadar olan sayıların toplamı: ((1+10)*10)/2 = 55",
+    "ipucu": "Eğer terim sayısı çift ise orta nokta bir tam sayı olmayabilir ancak çarpım her zaman tam sayı çıkar.",
+    "id": "445d496de3b3d6ce12f8",
+    "subject": "KIM",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "T: Toplam değer",
+      "s_{ilk}: Serideki ilk terim",
+      "s_{son}: Serideki son terim",
+      "n: Terim sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayısal Mantık ve Problem Çözme",
+    "ad": "Ardışık Tam Sayılar Toplamı - Orta Nokta Yöntemi",
+    "ifade": "S = n \\cdot m",
+    "ne_zaman_kullanilir": "Ardışık tam sayıların toplamının verildiği ve terim sayısı veya ortanca değerin sorulduğu problemlerde kullanılır.",
+    "nasil_bulunur": "Ardışık tam sayı dizisinde toplam, terim sayısı ile ortanca değerin çarpımına eşittir. Ortanca değer, dizinin en küçük ve en büyük elemanlarının aritmetik ortalamasıdır.",
+    "ornek": "5 ardışık tam sayının toplamı 75 ise ortanca sayı kaçtır? Çözüm: S = n * m => 75 = 5 * m => m = 15.",
+    "ipucu": "Terim sayısı tek ise ortanca değer dizideki bir sayıdır; çift ise ortanca değer iki sayının ortasındaki ondalıklı sayıdır. Toplamı terim sayısına bölerek ortanca değeri bulabilirsiniz.",
+    "id": "5778a488dbc27800b7d8",
+    "subject": "KIM",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "S: Ardışık tam sayıların toplamı",
+      "n: Terim sayısı (adet)",
+      "m: Orta nokta (ortanca değer)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayısal Mantık ve Problem Çözme",
+    "ad": "Hızlı El Sıkışma ve Eşleşme Kombinasyonu",
+    "ifade": "\\text{Toplam Etkileşim} = \\frac{n(n-1)}{2}",
+    "ne_zaman_kullanilir": "Bir grup içindeki her bireyin diğer tüm bireylerle sadece bir kez etkileşime girdiği (el sıkışma, maç yapma, diyagonal çizgi oluşturma) problemlerde kullanılır.",
+    "nasil_bulunur": "Her kişinin kendisi hariç n-1 kişiyle eşleştiği varsayılır; ancak A'nın B ile el sıkışması B'nin A ile el sıkışmasıyla aynı olduğu için sonuç ikiye bölünür.",
+    "ornek": "6 kişinin bulunduğu bir odada herkes birbiriyle birer kez el sıkışırsa toplam kaç tokalaşma gerçekleşir? n=6 için 6*5/2 = 15.",
+    "ipucu": "Soruda 'herkes birbiriyle birer kez...' ifadesini gördüğünüzde bu kombinasyon mantığını uygulayın.",
+    "id": "ec0cbd8d5a114e2c6386",
+    "subject": "KIM",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Grup içerisindeki toplam kişi veya nesne sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sayısal Mantık ve Problem Çözme",
+    "ad": "Ardışık Tam Sayıların Kareler Toplamı Formülü",
+    "ifade": "\\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6}",
+    "ne_zaman_kullanilir": "1'den n'e kadar olan ardışık tam sayıların karelerinin toplamını hızlıca hesaplamak gerektiğinde kullanılır. Örneğin, 1^2 + 2^2 + ... + n^2 işlemlerinde.",
+    "nasil_bulunur": "Bu formül, matematiksel tümevarım veya diferansiyel yöntemlerle türetilir. Ezberlemek için: 'n çarpı n artı 1 çarpı 2n artı 1 bölü 6' şeklinde ritmik bir cümle kurulabilir.",
+    "ornek": "1^2 + 2^2 + 3^2 + 4^2 + 5^2 toplamını bulalım. n=5 için formül: (5 * 6 * 11) / 6 = 55. Kontrol: 1+4+9+16+25 = 55.",
+    "ipucu": "Paydadaki 6 sayısı, formülün simetrisinden gelir. Hesaplama yaparken önce n(n+1) kısmını hesaplayıp, sonra (2n+1) ile çarpıp en son 6'ya bölmek işlem hatasını azaltır. Ayrıca n(n+1) her zaman çift sayıdır, bu da bölme işleminin tam sayı çıkacağını garanti eder.",
+    "id": "f1663c717e2ba78fb3b3",
+    "subject": "KIM",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "n: Ardışık tam sayıların son terimi (veya terim sayısı, 1'den başlıyorsa)",
+      "k: İndeks değişkeni (1'den n'e kadar)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilişim Teknolojileri Alan Bilgisi",
+    "ad": "Hamming Mesafesi ve Hata Tespit Kapasitesi İlişkisi",
+    "ifade": "d_{min} \\ge 2t + 1",
+    "ne_zaman_kullanilir": "Bir blok kodunun kaç bitlik hatayı tespit edebileceği veya düzeltebileceği hesaplanırken kullanılır.",
+    "nasil_bulunur": "Kod sözleri arasındaki minimum farklı bit sayısı (Hamming distance) belirlenir ve bu değer t değişkeni üzerinden çözümlenir.",
+    "ornek": "Minimum Hamming mesafesi 5 olan bir sistemde, t = (5-1)/2 = 2 bitlik hata düzeltilebilir.",
+    "ipucu": "Hata düzeltme kapasitesi her zaman hata tespit kapasitesinden daha düşüktür; çünkü düzeltmek için hatanın nerede olduğundan emin olmak gerekir.",
+    "id": "c17e4a5f7c88258fccc5",
+    "subject": "KIM",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "d_{min}: Minimum Hamming mesafesi",
+      "t: Düzeltilebilen maksimum hata sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bilişim Teknolojileri Alan Bilgisi",
+    "ad": "Nyquist Örnekleme Teoremi",
+    "ifade": "f_s \\ge 2 \\cdot f_{max}",
+    "ne_zaman_kullanilir": "Analog sinyallerin dijital ortama aktarılması (sayısallaştırma) sırasında, sinyalin orijinal halinin bozulmadan (aliasing olmadan) yeniden oluşturulabilmesi için minimum örnekleme hızını belirlemek amacıyla kullanılır.",
+    "nasil_bulunur": "Sinyalin spektral analizini yaparak veya bilinen bant genişliğini kullanarak sinyaldeki en yüksek frekans bileşenini (f_max) tespit edin. Bu değeri 2 ile çarparak minimum örnekleme frekansını (Nyquist hızı) bulun.",
+    "ornek": "İnsan kulağının duyabileceği en yüksek frekans yaklaşık 20 kHz'dir. Bu nedenle CD kalitesinde ses kaydı için standart örnekleme frekansı 44.1 kHz'dir (20 kHz * 2 = 40 kHz, güvenlik payı ile 44.1 kHz seçilmiştir).",
+    "ipucu": "Nyquist hızının altında örnekleme yapılırsa 'aliasing' (takma ad) hatası oluşur ve yüksek frekanslı sinyaller düşük frekanslı gibi algılanır. Güvenli bir örnekleme için genellikle Nyquist hızının biraz üzerinde (örneğin 2.2x - 2.5x) örnekleme tercih edilir.",
+    "id": "7d5e7c63d2bfc92afc03",
+    "subject": "KIM",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [
+      "f_s: Örnekleme frekansı (Hz)",
+      "f_max: Sinyaldeki en yüksek frekans bileşeni (Hz)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  }
+]

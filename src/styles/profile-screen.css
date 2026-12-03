@@ -1,269 +1,105 @@
-/* Adanmış Profil Ekranı — Editoryal, Tek Sütunlu, Alt Bar Uyumlu */
 body.profile-active #welcomePortal,
 body.profile-active #bookletPagesContainer,
 body.profile-active .top-center-badge-container,
 body.profile-active #studyModeChipsBar,
-body.profile-active #bookletZoomIndicator {
-  display: none !important;
-}
+body.profile-active #bookletZoomIndicator { display: none !important; }
 
 .profile-screen {
   width: 100%;
   min-height: 100vh;
-  padding: calc(20px + var(--safe-top)) 16px calc(108px + var(--safe-bottom));
+  padding: calc(18px + var(--safe-top)) 16px calc(108px + var(--safe-bottom));
   display: flex;
   justify-content: center;
   background: var(--ambient-bg);
   color: var(--paper-text);
 }
+.profile-screen[hidden] { display: none !important; }
+.ps-container { width: min(560px, 100%); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ps-topbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.ps-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.02em; text-align: center; }
+.ps-topbar-spacer { width: 64px; }
+.ps-container button[hidden] { display: none; }
+.ps-container button { cursor: pointer; touch-action: manipulation; }
+.ps-container button:focus-visible, .ps-container input:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; }
 
-.profile-screen[hidden] {
-  display: none !important;
+.ps-back-btn, .ps-edit-toggle-btn, .ps-link-btn, .ps-signout-btn {
+  min-height: 40px; padding: 0 14px; border: 0; border-radius: 9999px;
+  background: transparent; color: var(--paper-text); font: inherit; font-size: 14px; font-weight: 750;
 }
-
-.ps-container {
-  width: min(560px, 100%);
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.ps-topbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--paper-border);
-}
-
 .ps-back-btn {
-  min-height: 36px;
-  padding: 0 10px;
-  margin-left: -10px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--brand-accent);
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: manipulation;
+  justify-self: start;
+  width: 40px; height: 40px; padding: 0;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--paper-text) 7%, transparent);
+  color: var(--paper-text);
 }
-
-.ps-back-btn:hover {
-  background: color-mix(in srgb, var(--brand-accent) 10%, transparent);
-}
-
-.ps-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
+.ps-back-btn:hover { background: color-mix(in srgb, var(--paper-text) 13%, transparent); }
+.ps-back-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .ps-edit-toggle-btn {
-  margin-left: auto;
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--paper-border);
-  border-radius: 9px;
-  background: transparent;
-  color: var(--brand-accent);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.ps-edit-toggle-btn:hover {
-  border-color: var(--brand-accent);
-  background: color-mix(in srgb, var(--brand-accent) 10%, transparent);
-}
-
-.ps-program-pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 4px 12px;
-  border-radius: 9999px;
+  justify-self: end;
   background: color-mix(in srgb, var(--brand-accent) 14%, transparent);
   color: var(--brand-accent);
-  font-size: 12.5px;
-  font-weight: 800;
 }
-
-.ps-readonly-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.ps-readonly-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 2px;
-  border-bottom: 1px solid color-mix(in srgb, var(--paper-border) 50%, transparent);
-  font-size: 13.5px;
-  font-weight: 700;
-}
-
-.ps-readonly-item:last-child {
-  border-bottom: 0;
-}
+.ps-edit-toggle-btn:hover { background: color-mix(in srgb, var(--brand-accent) 22%, transparent); }
 
 .ps-section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid color-mix(in srgb, var(--paper-border) 60%, transparent);
+  display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; min-width: 0;
+  border: 1px solid var(--paper-border); border-radius: 20px; background: var(--paper-bg);
 }
+.ps-section-label { margin: 0; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--paper-text-muted); }
 
-.ps-courses-section {
-  border-bottom: 0;
-  padding-bottom: 0;
+/* Instagram / WhatsApp tarzı ortalanmış profil üst kartı */
+.ps-hero { align-items: center; text-align: center; gap: 8px; padding: 26px 20px 22px; }
+.ps-avatar {
+  flex: none; display: grid; place-items: center; width: 82px; height: 82px; border-radius: 50%;
+  background: color-mix(in srgb, var(--brand-accent) 16%, var(--paper-bg));
+  border: 2px solid color-mix(in srgb, var(--brand-accent) 36%, transparent);
+  color: var(--brand-accent); font-size: 28px; font-weight: 850; margin-bottom: 4px;
 }
-
-.ps-section-label {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--paper-text-muted);
+.ps-identity-name { font-size: 22px; font-weight: 850; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.ps-subtitle, .ps-lead { color: var(--paper-text-muted); font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.ps-hero-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+.ps-program-pill, .ps-meta-pill {
+  display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
 }
-
-.ps-identity-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 40px;
-}
-
-.ps-identity-name {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--paper-text);
-}
-
-.ps-edit-name-btn,
-.ps-link-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 10px;
-  border: 1px solid var(--paper-border);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--paper-text-muted);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.ps-edit-name-btn svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ps-edit-name-btn:hover,
-.ps-link-btn:hover {
-  border-color: var(--brand-accent);
-  color: var(--brand-accent);
-}
-
-#displayNameEditor:not([hidden]) ~ .ps-edit-name-btn {
-  display: none;
-}
+.ps-program-pill { background: color-mix(in srgb, var(--brand-accent) 14%, transparent); color: var(--brand-accent); }
+.ps-meta-pill { background: color-mix(in srgb, var(--paper-text) 7%, transparent); color: var(--paper-text-muted); }
 
 .ps-name-inline-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; width: 100%;
+  margin-top: 12px; padding: 12px; text-align: left;
+  border: 1px solid var(--paper-border); border-radius: 14px;
+  background: color-mix(in srgb, var(--brand-accent) 4%, var(--paper-bg));
 }
+.ps-name-inline-wrap label, .ps-name-inline-wrap .welcome-name-error { grid-column: 1 / -1; font-size: 12px; font-weight: 700; color: var(--paper-text-muted); }
+.ps-name-inline-wrap .welcome-name-error { margin: 0; color: var(--danger-accent); font-size: 13px; }
+.ps-name-input { min-width: 0; width: 100%; height: 40px; padding: 0 12px; border: 1.5px solid var(--paper-border); border-radius: 10px; background: var(--paper-bg); color: var(--paper-text); font: inherit; font-weight: 600; }
+.ps-name-save-btn { height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--brand-accent); color: white; font-weight: 750; }
 
-.ps-name-input {
-  flex: 1;
-  min-width: 140px;
-  height: 38px;
-  padding: 0 12px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--paper-text);
-  background: var(--paper-bg);
-  border: 1.5px solid var(--brand-accent);
-  border-radius: 9px;
-  outline: none;
-}
+.ps-theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ps-theme-btn { min-height: 42px; padding: 0 14px; border: 1.5px solid var(--paper-border); border-radius: 12px; background: transparent; color: var(--paper-text); font: inherit; font-size: 13.5px; font-weight: 750; transition: border-color 0.15s ease, background 0.15s ease; }
+.ps-theme-btn.is-active { border-color: var(--brand-accent); background: color-mix(in srgb, var(--brand-accent) 12%, transparent); color: var(--brand-accent); }
+.ps-swatch-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ps-swatch-btn { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 2px solid var(--paper-bg); background: var(--swatch); box-shadow: 0 0 0 1.5px var(--paper-border); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.ps-swatch-btn:hover { transform: scale(1.12); box-shadow: 0 0 0 2px var(--swatch); }
 
-.ps-name-save-btn {
-  height: 38px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 9px;
-  background: var(--brand-accent);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
+.ps-readonly-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ps-readonly-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--paper-border); border-radius: 12px; font-size: 13px; font-weight: 700; }
+.ps-term { color: var(--paper-text-muted); font-size: 12px; }
+.ps-lead { margin: 0; }
+.ps-footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid var(--paper-border); }
+.ps-inline-editor { display: flex; flex-direction: column; gap: 12px; }
+.ps-inline-editor h3 { margin: 8px 0 0; font-size: 14px; }
 
-.ps-name-inline-wrap .welcome-name-error {
-  flex-basis: 100%;
-  margin: 0;
-  font-size: 11.5px;
-  color: var(--danger-accent);
-}
+.ps-account-footer { padding: 8px; }
+.ps-signout-btn, .ps-link-btn { width: 100%; border-radius: 14px; min-height: 44px; }
+.ps-signout-btn { color: var(--danger-accent); }
+.ps-signout-btn:hover { background: rgba(239, 68, 68, 0.1); }
+.ps-link-btn { color: var(--brand-accent); }
+.ps-link-btn:hover { background: color-mix(in srgb, var(--brand-accent) 10%, transparent); }
 
-.ps-courses-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.ps-lead {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--paper-text-muted);
-}
-
-.ps-footer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--paper-border);
-}
-
-.ps-container button:focus-visible {
-  outline: 2px solid var(--brand-accent);
-  outline-offset: 2px;
-}
-
-.ps-signout-btn {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--paper-border);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--danger-accent);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: manipulation;
+@media (max-width: 380px) {
+  .profile-screen { padding-left: 12px; padding-right: 12px; }
+  .ps-section { padding: 16px; }
+  .ps-avatar { width: 68px; height: 68px; font-size: 24px; }
 }

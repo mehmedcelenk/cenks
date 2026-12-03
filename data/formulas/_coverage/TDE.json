@@ -1,0 +1,163 @@
+{
+  "subject": "TDE",
+  "konu_sayisi": 38,
+  "kayit_sayisi": 29,
+  "bos_konular": [
+    {
+      "seviye": "ortaokul",
+      "sinif": "5",
+      "konu": "Sözcükte Anlam"
+    },
+    {
+      "seviye": "ortaokul",
+      "sinif": "5",
+      "konu": "Metin Türleri (Bilgilendirici Metinler)"
+    },
+    {
+      "seviye": "ortaokul",
+      "sinif": "6",
+      "konu": "Sıfatlar"
+    },
+    {
+      "seviye": "ortaokul",
+      "sinif": "6",
+      "konu": "Edat, Bağlaç, Ünlem"
+    },
+    {
+      "seviye": "ortaokul",
+      "sinif": "7",
+      "konu": "Zarflar"
+    },
+    {
+      "seviye": "ortaokul",
+      "sinif": "8",
+      "konu": "Cümlenin Ögeleri"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "9",
+      "konu": "Edebiyat Nedir?"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "9",
+      "konu": "Hikaye"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "9",
+      "konu": "Şiir Bilgisi"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "9",
+      "konu": "Masal ve Fabl"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "9",
+      "konu": "Tiyatro"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "10",
+      "konu": "Türk Edebiyatının Dönemleri"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "10",
+      "konu": "Halk Edebiyatı"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "10",
+      "konu": "Divan Edebiyatı"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "10",
+      "konu": "Destan/Efsane"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "11",
+      "konu": "Tanzimat Edebiyatı"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "11",
+      "konu": "Fecr-i Ati Edebiyatı"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "12",
+      "konu": "Cumhuriyet Dönemi Türk Edebiyatı"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "12",
+      "konu": "Modernizm ve Postmodernizm"
+    },
+    {
+      "seviye": "yks",
+      "sinif": "TYT",
+      "konu": "Ses Bilgisi"
+    },
+    {
+      "seviye": "yks",
+      "sinif": "TYT",
+      "konu": "Yazım ve Noktalama Genel Tekrar"
+    },
+    {
+      "seviye": "yks",
+      "sinif": "AYT",
+      "konu": "Edebi Sanatlar"
+    },
+    {
+      "seviye": "yks",
+      "sinif": "AYT",
+      "konu": "Batı Edebiyatı Akımları"
+    }
+  ],
+  "tamamlanan_konular": 0,
+  "incomplete_topics": {
+    "ortaokul|Sözcükte Anlam": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Cümlede Anlam": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Parçada Anlam": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Yazım Kuralları": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Noktalama İşaretleri": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Metin Türleri (Bilgilendirici Metinler)": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|İsimler": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Zamirler": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Sıfatlar": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Edat, Bağlaç, Ünlem": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Fiiller": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Zarflar": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Fiilimsiler": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Anlatım Bozuklukları": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Cümlenin Ögeleri": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Fiilde Çatı": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Cümle Türleri": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Edebiyat Nedir?": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Hikaye": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Şiir Bilgisi": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Masal ve Fabl": "Aday yanıtı beş denemede de ayrıştırılamadı.",
+    "lise|Roman": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Tiyatro": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Türk Edebiyatının Dönemleri": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|İslamiyet Öncesi Türk Edebiyatı": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Halk Edebiyatı": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Divan Edebiyatı": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Destan/Efsane": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Tanzimat Edebiyatı": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Servet-i Fünun Edebiyatı": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Fecr-i Ati Edebiyatı": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Milli Edebiyat": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Cumhuriyet Dönemi Türk Edebiyatı": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Modernizm ve Postmodernizm": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Ses Bilgisi": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Yazım ve Noktalama Genel Tekrar": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Edebi Sanatlar": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Batı Edebiyatı Akımları": "Art arda beş aday reddedildi; konu tamamlanmadı."
+  }
+}

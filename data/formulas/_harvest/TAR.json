@@ -1,0 +1,103 @@
+[
+  {
+    "title": "Petrol Yasası",
+    "text": "1954'te Demokrat Parti Dönemi'nde çıkarılan, yabancı sermayenin petrol arama ve çıkarmada yatırım yapmasını kolaylaştıran yasaktır. Türkiye'de madencilik ve enerji alanındaki gelişmelerin öncüsü olmuştur.\n💡 İpucu: 1954 tarihli, yabancı sermayeyi petrol sektörüne çeken Demokrat Parti yasasıdır.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "Anayasa Mahkemesi",
+    "text": "Kanunların anayasaya uygunluğunu denetleyen, 1961 Anayasası ile kurulan yüksek mahkemedir.\n💡 İpucu: Anayasa Mahkemesi ve Cumhuriyet Senatosu, 1961 Anayasası'nın klasik kurumlarıdır.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "Cumhuriyet Senatosu",
+    "text": "1961 Anayasası ile kurulan, TBMM'yi oluşturan iki meclisten biridir. 1980 darbesiyle kaldırılmıştır.\n💡 İpucu: Çift meclis sistemi (Millet Meclisi + Cumhuriyet Senatosu) 1961 Anayasası'nın ayırt edici özelliğidir.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "Yükseköğretim Kurulu",
+    "text": "Üniversiteleri denetleyen ve düzenleyen, 1982 Anayasası ile kurulan kurumdur.\n💡 İpucu: YÖK, 1980 darbesi sonrası kurulmuştur; 1961 Anayasası kurumları arasında sayılmaz.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "Kanun-ı Esasi",
+    "text": "1876'da ilan edilen, Osmanlı Devleti'nin ilk anayasasıdır.\n💡 İpucu: 'Esas' temel demektir; devletin temel kanunu, yani anayasadır.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "Teokrasi",
+    "text": "Siyasi iktidarın dinî otoriteye dayandığı ve yönetimin din adamlarının elinde olduğu yönetim biçimidir. Devlet işleri din kurallarına göre yürütülür.\n💡 İpucu: 'Theos' tanrı, 'kratos' iktidar demektir; yönetim din adına yapılır.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "Veraset sistemi",
+    "text": "Tahta kimin geçeceğini belirleyen kurallar bütünü.\n💡 İpucu: I. Ahmet döneminde değiştirilmiştir.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "Polonya Anayasası",
+    "text": "3 Mayıs 1791'de ilan edilen ve Avrupa'nın ilk modern anayasası kabul edilen Polonya anayasasıdır. Kralın yetkilerini sınırlayarak meclisle paylaştırmıştır.\n💡 İpucu: Avrupa'da ilk modern anayasa olarak bilinir; Fransa'nınkinden öncedir.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "Teşrifat usulü",
+    "text": "Osmanlı'da devlet törenlerinde ve resmî görüşmelerde uyulması gereken protokol kurallarıdır.\n💡 İpucu: \"Teşrifat\" ağırlama ve protokol demektir; kimin nerede duracağını belirler.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "ekberiyet sistemi",
+    "text": "Osmanlı'da tahta hanedanın en yaşlı ve en olgun üyesinin geçmesini öngören veraset kuralı.\n💡 İpucu: I. Ahmet Dönemi'nde getirilmiş; taht kavgalarını azaltmayı amaçlamıştır.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "Cengiz Han Yasası",
+    "text": "Moğol İmparatorluğu'nda Cengiz Han tarafından oluşturulan, devlet yönetimi ve toplum düzenini belirleyen hukuk kurallarıdır.\n💡 İpucu: Moğol devlet geleneğinin temelidir.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "Hitit Kanunları",
+    "text": "Hititlerin çivi yazılı tabletlerle günümüze ulaşan, cezalarda daha çok tazminat esasına dayanan hukuk kurallarıdır.\n💡 İpucu: Kısasa kısas yerine bedel ödetmeyi öngörür.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "1921 Anayasası",
+    "text": "Kanun-i Esasi'den sonra kabul edilen, egemenliği ilk kez millete veren ve kuvvetler birliğine dayanan anayasadır.\n💡 İpucu: 23 Ocak 1921'de kabul edilmiş, millî mücadele döneminin anayasasıdır.",
+    "source": "data/concepts/TAR_concepts.json"
+  },
+  {
+    "title": "Osmanlı-Venedik Antlaşması (1479)",
+    "text": "Osmanlı-Venedik Antlaşması (1479), Osmanlı Devleti ile Venedik Cumhuriyeti arasında 25 Ocak 1479 tarihinde imzalanmış bir barış ve ticaret antlaşmasıdır.\nOsmanlıların Balkanlarda kazanmış oldukları topraklar Osmanlıları Venediklilerle komşu haline getirdi. Osmanlıların Ege adalarını ele geçirmeleri Venediklilerin işine gelmedi ve savaş patlak verdi. Bu savaşlar 16 yıl sürdü (1463-1479). Bu savaşlar boyunca Osmanlılar Eğriboz başta olmak üzere birçok adaları ellerine geçirdiler. Savaşın sonunda Osmanlılarla Venedikliler arasında barış yapıldı.\nBu antlaşmanın bazı şartları şunlardır:\n\nVenedikliler, Osmanlı sularında ticaret yapma hakkını kazandılar ve bunun karşılığı olarak Osmanlılara her yıl 10.000 altın ödemeyi kabul ettiler.\nVenedikliler İstanbul'da balyos (elçi) bulundurabileceklerdi.\nVenedikliler Osmanlılara savaş tazminatı vereceklerdi.\nAntlaşmanın bir diğer şartına göre Venedik Cumhuriyeti en tecrübeli ressamlarından birini Fatih Sultan Mehmet'in tablosunu yapmak üzere İstanbul'a gönderecekti. Bu amaçla ressam Gentile Bellini İstanbul'a geldi ve İstanbul'da Fatih Sultan Mehmet'in ünlü tablosu başta olmak üzere birçok eserler yaptı.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 73494
+  },
+  {
+    "title": "Osmanlı İmparatorluğu'nun antlaşmaları listesi",
+    "text": "Osmanlı İmparatorluğu'nun antlaşmaları listesi, Osmanlı İmparatorluğu'nun teşkilinden saltanatın kaldırılmasına dek taraf olduğu tüm devletlerarası antlaşmaların derlendiği liste.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1108011
+  },
+  {
+    "title": "Osmanlı Devleti'nin 16-18. yüzyıllarda imzaladığı antlaşmalar",
+    "text": "Kanuni Sultan Süleyman döneminde en güçlü dönemini yaşayan Osmanlı Devleti, sonraki iki asırda birçok devletle hayati öneme sahip antlaşmalar imzalamıştır. Bunlar şöyledir:",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 3604791
+  },
+  {
+    "title": "Mustafa Kemal Atatürk kronolojisi",
+    "text": "Mustafa Kemal Atatürk'ün biyografik kronolojisidir.\n\n1881 - Osmanlı İmparatorluğu'nun Selanik şehrinde Ali Rıza Efendi ve Zübeyde Hanım'ın oğlu olarak doğdu.\n1893 - Selânik Askerî Rüştiyesi'ne yazıldı ve öğretmeni Mustafa Sabri Efendi, kendisine Kemal ikinci adını verdi.\n1895 - Manastır Askeri İdadisi'ne girdi.\n18 Mart 1899 - İstanbul'da Harp Okulu piyade sınıfına yazıldı.\n1902 - Harp Akademisi'ne girdi.\n11 Ocak 1905 - Kurmay yüzbaşı olarak Harp Akademisi'ni bitirdi. Merkezi Şam'da bulunan 5. Ordu'da göreve başladı.\nEkim 1906 - Arkadaşlarıyla birlikte Şam'da gizli Vatan ve Hürriyet Cemiyeti'ni kurdu.\n20 Haziran 1907 - Rütbesi Kolağası rütbesine yükseltildi.\nEylül 1907-3. Ordu'ya atanarak Selanik'e gitti.\n13 Nisan 1909 - 31 Mart Ayaklanması'nı bastırmak üzere Hareket Ordusu'nda kurmay oldu.\n1910 - Mahmud Şevket Paşa'nın kurmay başkanı olarak Arnavutluk isyanının bastırılmasında görev aldı.\n13 Eylül 1911 İstanbul'da genelkurmayda göreve atandı.\n27 Kasım 1911 Binbaşılığa yükseltildi.\n18 Aralık 1911 Trablusgarp'ta Şark Gönüllüleri komutanlığına atandı.\n9 Ocak 1912 Trablusgarp'ta Tobruk Savaşı'nı yönetti.\n27 Ekim 1913 Sofya'ya askeri ateşe atandı.\n1 Mart 1914 Yarbaylığa yükseltildi.\nŞub",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 3548
+  },
+  {
+    "title": "Pars Tuğlacı",
+    "text": "Parseğ Tuğlacıyan (Ermenice: Բարսեղ Թուղլաճեան) ya da bilinen adıyla Pars Tuğlacı (d. 1 Nisan 1933 - ö. 12 Aralık 2016), Türkiye Ermenisi yazar, dil ve tarih araştırmacısı.\nİstanbul'da doğdu. İlk öğreninimi İstanbul'da Hintyan Nor Tıbrots'ta, orta öğrenimini Kıbrıs'ta, yüksek öğrenimini ABD'de, Michigan Üniversitesi'nde yaptı. 1955 yılında Türkiye'ye döndü. İstanbul'da 3 lisede ve Ankara'da Gülhane Askeri Tıp Akademisi'nde İngilizce öğretmenliği yaptı. Türkçedeki ilk tıp terimleri sözlüğünü hazırladı. 3 Türkiye Cumhuriyeti Cumhurbaşkanı (İsmet İnönü, Cevdet Sunay ve Fahri Korutürk) tarafından Çankaya Köşkü'ne davet edilerek Türk diline olan katkılarından dolayı kutlandı. İstanbul, Viyana, Moskova, Paris, Montreal, Toronto, Detroit, New York, Los Angeles ve San Francisco kentlerinde dil ve tarih konularıyla ilgili konferanslar verdi. Türk ve Osmanlı tarihi, Türk diliyle ilgili birçok kitap, makale, sözlük ve ansiklopedi yayınladı. Pars Tuğlacı, Türkiye Yazarlar Sendikası ile Türk Basın Birliği üyesidir.\nİstanbul'da 1989 Türkiye yerel seçimlerinde Adalar için DYP'den aday gösterilmiş ve %19,18 oy almıştır.",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 74907
+  },
+  {
+    "title": "Atatürk Devrimleri",
+    "text": "Atatürk Devrimleri, Atatürk İnkılâpları, Kemalist Devrim ya da Türk Devrimi, Mustafa Kemal Atatürk'ün liderliğinde Kemalist çerçeve doğrultusunda gerçekleştirilen; Türkiye Cumhuriyeti'ni laik ve modern bir ulus devlete dönüştürmeyi amaçlayan siyasal, hukuksal, dinî, kültürel, toplumsal ve ekonomik düzenlemeler bütünüdür. Bu dönemde temel siyasal güç olan Cumhuriyet Halk Partisi, çok partili hayata geçiş yönünde yapılan bazı girişimlere rağmen, 1923'ten 1945'e kadar Türkiye'yi tek parti yönetimi altında idare etti. 1938'de Atatürk'ün ölümünün ardından yerine geçen İsmet İnönü, liderliği devralarak Kemalist reformları sürdürdü ve geliştirdi. Ancak bu süreç, II. Dünya Savaşı'nın yarattığı koşullar nedeniyle sekteye uğradı. Nihayetinde Cumhuriyet Halk Partisi, 1950 genel seçimlerini Demokrat Parti'ye kaybederek iktidardan düştü ve bu gelişme, Türk Devrimi sürecinin sona ermesi olarak değerlendirildi.\nReformların merkezinde, Türk toplumunun modernleşmesi gerektiği düşüncesi yer alıyordu; bu doğrultuda yalnızca siyasal alanda değil, ekonomik, toplumsal, eğitsel ve hukuksal alanlarda da kapsamlı değişiklikler gerçekleştirildi. Bu reformlar, yüzyıllar boyunca şekillenmiş karmaşık yapıyı çö",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 81117
+  }
+]

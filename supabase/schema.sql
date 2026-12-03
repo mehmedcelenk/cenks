@@ -31,6 +31,13 @@ CREATE TABLE IF NOT EXISTS questions (
     kredi SMALLINT,                                   -- Ders kredisi (örn: 2)
     sinav_soru_sayisi SMALLINT,                       -- Dönem sınavındaki soru adedi (örn: 10 veya 20)
     ipucu TEXT,                                       -- Soruya özel ipucu metni
+    source_type TEXT,                                 -- ai_generated veya başka kaynak türü
+    reference_source_id TEXT,                         -- Yerel kaynak izi kimliği
+    license_status TEXT,                              -- Kaynak/yeniden kullanım durumu
+    provider_used TEXT,                               -- Üretim sağlayıcısı
+    generator_model TEXT,                             -- Üretim modeli
+    verifier_model TEXT,                              -- Bağımsız doğrulama modeli
+    verified BOOLEAN,                                 -- Çift model doğrulama sonucu
     sekilli BOOLEAN NOT NULL DEFAULT false,           -- Görsel/şekilli soru bayrağı
     soru_tr TEXT,                                     -- İngilizce sorular için Türkçe çeviri
     soru_ar TEXT,                                     -- Kelam/AÖF için Arapça orijinal metin

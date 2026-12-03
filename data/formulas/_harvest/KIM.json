@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Lewis Nokta Yapısı, Oktet ve Dublet Kuralı",
+    "text": "Lewis Nokta Yapısı, bir atomun yalnızca son katmanındaki (değerlik) elektronlarının element sembolü etrafında noktalarla gösterilmesidir; bu gösterimde atomların soy gazlara benzemek için son katmanını 2'ye tamamlaması Dublet (Helyum gibi), 8'e tamamlaması ise Oktet kuralı olarak adlandırılır.\n💡 İpucu: Atomların soy gazlara benzemek için son katmanını **$2$'ye tamamlamasına Dublet** (Helyum gibi), **$8$'e tamamlamasına Oktet** kuralı denir.",
+    "source": "data/concepts/KIM_concepts.json"
+  },
+  {
+    "title": "Kimyanın Temel Kanunları (Kütlenin Korunumu, Sabit ve Katlı Oranlar)",
+    "text": "1) **Kütlenin Korunumu (Lavoisier):** Tepkimeye girenlerin toplam kütlesi çıkanlara tam eşittir.\n2) **Sabit Oranlar (Proust):** Bileşikteki elementlerin kütle oranı değişmez.\n3) **Katlı Oranlar (Dalton):** İki element birden fazla bileşik yapıyorsa ($\\text{CO}$ ve $\\text{CO}_2$) birinin sabit miktarına karşılık diğerinin katlı oranıdır.\n💡 İpucu: Katlı oran aranırken bileşiklerde **aynı iki tür element** olmalı ve **basit formülleri farklı** olmalıdır ($\\text{NO}_2$ ile $\\text{N}_2\\text{O}_4$'ün basit formülü aynı olduğu için katlı oran aranmaz!).",
+    "source": "data/concepts/KIM_concepts.json"
+  },
+  {
+    "title": "elektron dizilimi",
+    "text": "Bir atomdaki elektronların orbitallere hangi sırayla ve kaçar kaçar yerleştiğini gösteren yazımdır.\n💡 İpucu: Aufbau kuralına göre enerjisi düşük orbital önce dolar.",
+    "source": "data/concepts/KIM_concepts.json"
+  },
+  {
+    "title": "ideal gaz",
+    "text": "Tanecikler arası etkileşimin ve tanecik hacminin ihmal edildiği, PV = nRT bağıntısına uyan varsayımsal gaz modelidir.\n💡 İpucu: Düşük basınç ve yüksek sıcaklıkta gerçek gazlar ideale yaklaşır.",
+    "source": "data/concepts/KIM_concepts.json"
+  },
+  {
+    "title": "Difüzyon hızı",
+    "text": "Gaz moleküllerinin rastgele hareketle bir ortamda yayılma hızıdır; aynı sıcaklıkta mol kütlesi küçük olan gaz daha hızlı yayılır.\n💡 İpucu: Graham yasasına göre hız, mol kütlesinin kareköküyle ters orantılıdır.",
+    "source": "data/concepts/KIM_concepts.json"
+  },
+  {
+    "title": "metan",
+    "text": "Tek karbonlu, dörtyüzlü geometriye sahip en basit alkan bileşiğidir.\n💡 İpucu: Formülü CH₄'tür; karbon sp³ hibitleşmesi yapar.",
+    "source": "data/concepts/KIM_concepts.json"
+  },
+  {
+    "title": "Kimyasal denge",
+    "text": "Kimyasal denge, iki yönlü bir tepkimede ürünlerin meydana geliş hızının, ürünlerden tekrar tepkimeye girenlerin meydana geliş hızına eşit olduğu durumdur.   Böyle denklemlerde tepkimenin her iki tarafa olabileceğini göstermek için çift yönlü ok ↔ kullanılır. Genel olarak şöyle göstermek mümkündür:\n\nA+B↔C+D\nBurada A ve B tepkimeye giren başlangıç maddeleri, C ve D ise meydana gelen ürünlerdir. Bir denge tepkimesinde çoğu zaman ileri ve geri tepkime hızları birbirine eşittir ve sıfır değildir.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 26026
+  },
+  {
+    "title": "Reaksiyon hızı",
+    "text": "Tepkime hızı, bir kimyasal tepkimenin gerçekleşme hızıdır. Belirli zaman aralığında, ürünlerin derişimindeki artma veya reaktantların derişimindeki azalma ile saptanır. Örneğin bir demir parçasının havadaki oksijenin etkisiyle paslanması yıllar alırken, bir kâğıdın yanması saniyeler içinde olur.\nKimyasal kinetik, fiziksel kimyanın tepkime hızlarıyla ilgilenen alt dalıdır. Kimyasal kinetiğin kavramları; kimyagerlik, kimya mühendisliği, enzim bilimi ve çevre mühendisliği gibi pek çok alanda kullanılır.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1688194
+  },
+  {
+    "title": "Kimyasal kinetik",
+    "text": "Reaksiyon kinetiği olarak da bilinen kimyasal kinetik, kimyasal reaksiyonların hızlarını ve mekanizmalarını araştırmakla ilgilenen bir fiziksel kimya dalıdır. Bir sürecin gerçekleştiği yön ile ilgilenen ancak gerçekleşme hızları hakkında bir bilgi vermeyen termodinamik ile karıştırılmamalıdır. Kimyasal kinetik, deneysel koşulların kimyasal reaksiyonların hızı üzerine etkilerini, reaksiyon mekanizmaları ile geçiş hâllerinin verim bilgilerini ve kimyasal reaksiyonların karakteristiklerini tanımlayan matematiksel modellerin çıkarılmasını kapsayan bir bilim alanıdır.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 2531129
+  },
+  {
+    "title": "Mol",
+    "text": "Avogadro sayısı (6,02×1023) kadar atom ya da molekül içeren maddeye 1 mol denir. Mol, hiçbir zaman belli bir kütleyi ifade etmez.\n\"Mol\" terimi, 20. yüzyılın başında Alman kimyager Wilhelm Ostwald tarafından kimya literatürüne kazandırılmıştır. Ostwald, molü bir maddenin moleküler veya atomik ölçeklerdeki temel yapı taşlarının sayısını ifade eden bir birim olarak tanımlamıştır. \nMol, kimyasal madde miktarının birimidir. Bir mol, bir maddenin moleküler veya atomik ölçeğindeki temel yapı taşlarının sayısını ifade eder. Bir mol, Avogadro sayısı olarak bilinen 6,02 x 10^23 adet yapı taşı içerir.\nÖrneğin, bir mol suyun molekülleri, iki mol hidrojen atomu ve bir mol oksijen atomu içerir. Bir mol karbon dioksit gazı molekülleri, bir mol karbon atomu ve iki mol oksijen atomu içerir.\nMol, birçok kimyasal hesaplamada ve ölçümlerde kullanılır. Örneğin, bir kimyasal reaksiyonun verimliliğinin hesaplanmasında veya bir çözeltinin konsantrasyonunun belirlenmesinde kullanılabilir. Mol, uluslararası birim sistemi (SI) tarafından tanımlanmıştır ve birim sembolü \"mol\" ile gösterilir.\n\n1 mol hidrojen (H) atomunun kütlesi = 1 g\n1 mol oksijen (O) atomunun kütlesi = 16 g\n1 mol su (H2 + ½O2) molekülünün kü",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 93931
+  },
+  {
+    "title": "Ekson",
+    "text": "Ekson, RNA işlemlenmesi sonucu oluşan ergin RNA'da yer alan bir nükleik asit dizisidir. Bir RNA transkriptinden uçbirleştirme işlemi ile çıkartılmayıp, bir mesajcı RNA (mRNA) veya protein kodlamayan fonksiyonel bir RNA'dan (tRNA veya rRNA gibi) bulunan dizilere ekson denir, ayrıca, iki veya daha çok öncül RNA'da trans-uçbirleştirme yoluyla birbirlerine bağlanan diziler de eksondur. Kullanıma göre, ekson, DNA'daki dizi ya da o dizinin RNA transkriptindeki karşılığı anlamına gelir.",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 522952
+  },
+  {
+    "title": "Örümcek Kadının Öpücüğü (film)",
+    "text": "Örümcek Kadının Öpücüğü, 1985 Brezilya - ABD ortak yapımı dramatik filmdir. Özgün adı Kiss of the Spider Woman olan filmin Portekizce adı O Beijo da Mulher Aranha dır.\nCinema Novo akımının önemli temsilcisi, Arjantin doğumlu Brezilyalı sinemacı Hector Babenco'nun yönettiği filmin senaryosunu Leonard Schrader, Arjantinli yazar Manuel Puig'in 1976'da yayımladığı aynı adlı romandan uyarlayıp yazmıştır (Özgün İspanyolca adı El beso de la mujer araña). Manuel Puig'in romanı Türkiye'de ilk kez 1986'da \"Öykü Yayın\" tarafından Nihal Yeğinobalı'nın çevirisiyle yayımlanmıştı. Can Yayınları 1990'da romanın yeni baskısını yaptı (ISBN 978-975-510-218-4).\nBaşrollerinde William Hurt ve Raul Julia'nın oynadıkları filmin çekimleri Brezilya'nın São Paulo kentinde gerçekleştirilmiştir.\nFilmde askeri diktatörlük rejiminin hüküm sürdüğü yıllarda (1970'li yıllar) Brezilya'da aynı dar ve iğrenç hapishane hücresini paylaşan militan bir solcu eylemciyle (Raul Julia), apolitik gibi gözüken romantik travesti/eşçinselin (William Hurt) dokunaklı ilişkileri anlatılır. Başlangıçta hiçbir ortak noktaları yokmuş gibi gözüken ayrı dünyalara ait bu iki insanın nezdinde işkence ve baskının hüküm sürdüğü bu Faşist Gün",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1006206
+  },
+  {
+    "title": "İdeal gaz yasası",
+    "text": "İdeal gaz yasası, sadece teoride olan ideal gazların durumları hakkında denklemler sağlayan bir yasadır. Bir miktar gazın durumu; basıncı, hacmi ve sıcaklığına göre belli olur. Bu denklem aşağıdaki gibidir:\n\n pV=nRT\nP paskal olarak basınç,\nV kübik metre olarak hacim,\nn gazın mol sayısı,\nR gaz sabiti (8.3145 J/(mol K))\nT Kelvin olarak sıcaklık\nİdeal gaz sabiti (R), kullanılan birimlere göre değişir. Yukarıda verilen değer (8.3145), SI birimleri için, yani paskal-kübik metre-molar-kelvin için hesaplanmıştır.\nİdeal gaz yasası, en çok monatomik gazlar için geçerlidir ve yüksek sıcaklık, alçak basınçlarda daha iyi sonuçlar verir. Bu formül, her gaz molekülünün boyutunu ya da moleküller arası bağları dikkate almadığından, bunları da dikkate alan van der Waals denklemi daha iyi sonuçlar verir.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 51243
+  },
+  {
+    "title": "Gaz yasaları",
+    "text": "Gaz yasaları, gazlardaki termodinamik sıcaklık (T), basınç (P) ve hacim (V) aralarındaki ilişkileri açıklayan bir takım kanundur. Rönesans'ın geç dönemleriyle 19. yüzyıl arasındaki dönemde bulunmuş birkaç yasadan oluşur.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 199391
+  },
+  {
+    "title": "Charles yasası",
+    "text": "Charles yasası, gaz yasalarından biridir. Bu yasaya göre, sabit basınçta, herhangi bir miktardaki ideal gazın hacminin azalıp çoğalması, aynı oranda sıcaklığının da azalıp çoğalmasını etkiler.\nYasa, ilk defa, Joseph Louis Gay-Lussac tarafından 1802'de yayımlanmıştır. Ancak bu yayımda, 1787'de yazılıp yayımlanmayan Jacques Charles'ın bir yapıtına referansta bulunmuştur. Bu nedenle de, yasa, Charles'ın adıyla anılmaktadır. Gazların arasındaki ilişki, 1702'de Guillaume Amontons tarafından da keşfedilmişti..\nYasanın formülü:\n\nVT=k\nV kübik metre olarak hacim,\nk gaz sabiti (8.3145 J/(mol K))\nT de Kelvin olarak sıcaklıktır.\nBir gaz, sabit basınçta ısıtılırken, k sabitini elde etmek için hacim artmalıdır. Aynı şekilde gaz, sabit basınçta soğutulurken, hacim azalmalıdır. Sabitin tam değeri, yasanın kullanılabilmesi için gerekli değildir.\n\nV1T1=V2T2orV2V1=T2T1orV1T2=V2T1.\nKısacası, sıcaklık artarsa basınç artar.\nCharles yasası, aynı zamanda Charles ve Gay-Lussac yasası olarak da bilinir, çünkü Charles, Gay-Lussac'ın Gay-Lussac yasasını bularak elde ettiği sonuçlarını kullanarak yasayı bulmuştur. Ancak yakın zamanlarda, Gay-Lussac'ın kendi yasasına adı verildiğinden, Charles yasası kullanımı ",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 199761
+  },
+  {
+    "title": "Psikolojiye Giriş/Klinik ve Danışmanlık Psikolojisi",
+    "text": "GİRİŞ :\n\nÇocuğunuz  olduğu  zaman  başka meslekte eşi görülmemiş  ,  günde yirmi dört saat süren  bir işi üstlenmiş olursunuz :  Annelik\nAnneliği kısaca tanımlarsak mutlu ve aklı başında insanlar yetiştirmek için bilimin çocuk psikolojisi konusunda altı yaşındaki çocuklar bruceinden hoşlanmıyor ak üzülürler bütün verilerinden , şefkatli  ve sevecen bir tutum içinde yararlanmak  diyebiliriz.gerel\nBilgi Rum bizni illa\nÇocuk yetiştirmek güç ve karmaşık bir iştir. Ne var ki , dünyanın en mutluluk   getiren , insana huzur veren en tatlı uğraşlarından biridir. Bir annenin dünyaya sunacağı en önemli armağan , mutlu  ve güvenli bir insan olarak yetiştirmiş çocuklarıdır.\nAnnelik etmek , anne sevecenliği ile bilimsel  verileri kaynaştırmak demektir. Kendisini  , çocuğunun kafasının içindekiler hakkında bilimin getirdiği verilerle donatmış sevecen ve düşünceli bir anne , çocuğunu mutlu ve aklı başında bir insan olarak nasıl yetiştirebileceğini hemen öğrenir. \nAnnelik etmek , özel bir tür psikolog olmak ve özel bir tür öğretmen olmak demektir. Çocuklarınızın psikolojisini anlayabilmek için çocuk psikoloğu olursunuz. Ama becerseniz de beceremeseniz de isteseniz de istemeseniz de , artık çocuk p",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 5123
+  }
+]

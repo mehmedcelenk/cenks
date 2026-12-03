@@ -10,6 +10,7 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 |---|---|
 | Başlangıç akışı | `src/app/bootstrap.js` |
 | Karşılama portalı ve giriş akışları | `src/features/welcome/init.ts`, `welcome-view.ts` & `src/styles/welcome.css`, `src/styles/welcome-auth.css` |
+| Oturum & kimlik köprüsü (Jenga sınırı) | `src/app/auth-bridge.ts` |
 | `data-action` kaydı ve olay delegasyonu | `src/app/actions.ts`, `src/app/events.js` & özelliklerin `init.ts` modülleri |
 | Çalışma ekranı alt gezinme çubuğu | `index.html` & `src/styles/bottom-nav.css`; eylemler ilgili `welcome`, `subjects`, `booklet`, `classroom` ve `appearance` modüllerinde |
 | Paylaşılan durum, tipler ve olay omurgası | `src/app/state.ts`, `src/app/store/`, `state-types.ts` & `state-events.ts` |
@@ -19,6 +20,7 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 | PDF ders kitabını Markdown/JSON'a çevirme | `scripts/core/pdf_to_book.py` & `scripts/core/evren_client.py` |
 | EVREN (SSYZ) GPU & AI Entegrasyon Rehberi | `docs/EVREN_ENTEGRASYON_REHBERI.md` |
 | EVREN İstemcisi | `scripts/core/evren_client.py` |
+| LGS kaynak toplama, özel referans OCR'ı ve özgün soru havuzu üretimi | `scripts/lgs/collect_sources.py`, `ocr_sources.py`, `prepare_references.py`, `generate_pool.py`, `generate_all.py` & `data/lgs/` |
 | MEB Kitap İndirme & Dönem Markdown Dilimleme | `scripts/core/download_all_courses.py` & `scripts/core/organize_course_folders.py` |
 | Hassas Kavram & Formül Katalogları | `scripts/core/*_precise_catalog.py` & `data/concepts/` |
 | JSON yükleme & Supabase Hibrit Fallback | `src/data/questions.js` & `src/data/supabase-client.ts` |
@@ -28,8 +30,10 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 | Ders adları/kodları | `src/data/subjects.js` |
 | Arama ekranı | `src/features/search/search.js` |
 | Türkçe arama eşleştirmesi | `src/shared/search.ts` |
-| Ders/kademe seçimi | `src/features/subjects/selection.js` & `selection-model.ts` |
+| Ders/kademe seçimi | `src/features/subjects/selection.js`, `selection-model.ts` & `source-toggle.ts` |
 | Ortak konu anahtarı | `src/shared/topic.ts` |
+| Kök branş normalleştirme | `src/shared/subject-base.ts` |
+| Kütüphane katalogları & soru yardımcıları | `src/features/library/catalog-init.ts`, `catalog-view.ts`, `catalog-model.ts`, `catalog-filter.ts`, `catalog-cards.ts`, `catalog-list.ts`, `question-aids.ts`, `question-aids-match.ts` & `src/data/library-catalog.ts`, `library-manifest.ts` |
 | Kayıtlı cevap doğrulama | `src/shared/saved-choices.ts` |
 | Konu gruplama/kesişim | `src/features/subjects/topic-model.js` |
 | Konu listesi | `src/features/subjects/topics.js` |
@@ -49,7 +53,7 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 | Tema, vurgu rengi, sütun/zoom | `src/features/appearance/` |
 | Yazdırma/PDF | `src/features/print/print.js` |
 | Ezan sayacı | `src/features/prayer/prayer.js` |
-| Sınıf oturumu & görünürlük takibi | `src/features/classroom/room-service.ts`, `focus-tracker.ts`, `teacher-view.ts`; RPC istemcisi `src/data/classroom.ts`, şema `supabase/migrations/` |
+| Sınıf oturumu & görünürlük takibi | `src/features/classroom/room-service.ts`, `room-ui.ts`, `room-ui-actions.ts`, `focus-tracker.ts`, `teacher-view.ts`; RPC istemcisi `src/data/classroom.ts`, şema `supabase/migrations/` |
 | Tahta görünümü & etkileşimleri | `src/features/board/board-mode.ts` & `board-view.ts` |
 | CSS | `src/styles/` altında ilgili özellik dosyası; büyük stil girişleri sıralı `@import` ile bileşen parçalarını yükler |
 
@@ -99,5 +103,7 @@ Bu düzen AI değişikliklerini kontrol edilebilir hale getirir; otomatik kontro
 `npm run dev`, HTML girişindeki üretim işaretçilerini `src/main.js` ve `src/styles/index.css` kaynaklarına yönlendirir. Böylece geliştirme önizlemesi eski `dist/assets/app.js` veya `styles.css` dosyalarına bağlı kalmaz. `npm run preview` ise üretilen `dist/` çıktısını sunar.
 
 Üretim HTML dosyaları, Vite'ın o derlemede ürettiği içerik özetli JavaScript ve CSS dosyalarına işaret eder. `emptyOutDir: false`, aynı `dist/` üzerinde ardışık derlemelerde eski varlıkları korur; yayın öncesinde `dist/` temizlenmemeli ve farklı bir makineden yayınlanacaksa önce önceki yayın çıktısındaki `assets/` dosyaları taşınmalıdır. Aksi halde eski sekmelerin sonradan istediği parçalar sunucuda bulunmayabilir. `sw.js` bildirim işlevini korur; güncelleme sırasında açık sayfayı yenilemez.
+
+Her derlemenin benzersiz sürümü `version.json` ve istemciye yazılır. `src/app/update.ts`, dosyayı önbelleği atlayarak başlangıçta, görünürlüğe dönüşte ve açıkken beş dakikada bir kontrol eder. Oda dışında başlangıçta veya sayfaya dönüşte yeni sürüme geçer; kullanım sırasında güncelleme düğmesi gösterir. Bağlanılan veya aktif sınıfta otomatik yenileme yapılmaz, düğme oturum bitince etkinleşir. Eski HTML yanıtında sonsuz yenileme engellenir. Bu davranış yalnızca onu içeren sürümü en az bir kez açmış istemcilerde çalışır.
 
 `npm run deploy:surge` yayından önce canlı `release-assets.json` kaydındaki bütün eski varlıkların yerel `dist/assets/` içinde aynı içerikle bulunduğunu doğrular; eksiklik, bozuk kayıt veya bağlantı hatasında yayını durdurur. Manifesti olmayan ilk eski yayında, eksiksiz eski yayın çıktısı `CENKS_PREVIOUS_DIST` ile belirtilir; HTML'in canlı sürümle eşleşmesi ve eski varlıkların yeni çıktıda bulunması zorunludur. Bu kaynak, daha eski açık sekmeler için de korunması gereken tüm önceki `assets/` dosyalarını içermelidir.

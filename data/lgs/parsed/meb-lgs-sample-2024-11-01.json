@@ -1,0 +1,21 @@
+{
+  "source_id": "meb-lgs-sample-2024-11",
+  "file": "meb-lgs-sample-2024-11-01.pdf",
+  "sha256": "0beabfb185c90fe3ac75c55add11638c959a57e3f55c7f900006be748d1da911",
+  "questions": [
+    {
+      "reference_source_id": "meb-lgs-sample-2024-11:meb-lgs-sample-2024-11-01.pdf:p1:q1",
+      "source_id": "meb-lgs-sample-2024-11",
+      "source_file": "meb-lgs-sample-2024-11-01.pdf",
+      "source_url": "https://meb.ai/NrEYs7",
+      "license_status": "verify_before_republication",
+      "page": 1,
+      "source_question_no": null,
+      "subject": null,
+      "text": "TÜRK STANDARDLARI ENSTİTÜSÜ\n\nBİLGİ GÜVENLİĞİ YÖNETİM SİSTEMİ BELGESİ\n\nKuruluş Adı ve Adresi\nOrganization Name and Address\n\nMİLLİ EĞİTİM BAKANLIĞI ÖLÇME DEĞERLENDİRME VE SİNAV HİZMETLERİ GENEL MÜDÜRLÜĞÜ\n\nEMNİYET MAHALLESİ MILAS SOKAK NO:8 YENİMAHALLE-ANKARA\n\nTESİS I: GÖLBAŞI ADNAN GÜNEŞOĞLU KAMPÜSÜ BALLIKPINAR MAHALLESİ NO:159 GÖLBAŞI-ANKARA\n\nTESİS II: MEHMET RÜŞTÜ UZEL MESLEKİ VE TEKNİK ANADOLU LİSESİ EK BİNA ABANT 2 CAD. NO:13\nYENİMAHALLE-ANKARA TÜRKİYE\n\nKAPSAM: TS EN ISO / IEC 27001:2017\n\nSınav Hizmetleri Planlama ve Hazırlık Hizmetleri, Sınav Kitapçığı Oluşturma ve Soru Geliştirme Hizmetleri, Sınav Yerleştirme ve Sınav Evrakları Tasarım Hizmetleri, Baskı ve Sevk Hizmetleri, Sınav Yönetimi ve Güvenliği Hizmetleri, Sınav Soru ve Cevap Anahtarlarının Oluşturulması ve Yayımlanması Hizmetleri, Sınav Ölçme ve Değerlendirme Hizmetleri, E-Sınav Hizmetleri, Ulusal ve Uluslar arası İzleme ve Değerlendirme Hizmetleri, Ar-Ge Projeleri Yönetim Hizmetleri, Destekleme ve Yetiştirme Kursları Koordinasyon Hizmetleri, Sözlü Sınav Hizmetleri sunumu.\n\nUygulanabilirlik Bildirgesi Tarihi: 23.03.2022 Rev 4\n\nSCOPE: TS EN ISO / IEC 27001:2017\n\nDelivery of: Exam Services Planning and Preparation Services, Exam Booklet Creation and Question Development Services, Exam Placement and Exam Documents Design Services, Printing and Referral Services, Exam Management and Security Services, Exam Question and Answer Keys Creation and Publication Services, Exam Measurement and Evaluation Services, E-Exam Services, National and International Monitoring and Evaluation Services, R&D Projects Management Services, Support and Training Courses Coordination Services, Oral Examination Services.\n\nDate of Statement of Applicability: 23.03.2022 Rev 4\n\n<table><thead><tr><td>Belge No / Certificate No</td><td>Belge Tarihi / Date of Certificate</td><td>Geçerlilik Tarihi / Valid Until</td><td>Revizyon Tarihi / Date of Revision</td></tr></thead><tbody><tr><td>BYS-183/19</td><td>20.12.2022</td><td>20.12.2025</td><td>06.01.2023</td></tr></tbody></table>\n\nBu belge belgelendirme şartlarına uygunluk sağlandığı sürece geçerlidir.\nThis certificate is valid provided that compliance with the certification requirement is maintained.\n\nBilişim Teknolojileri Belgelendirme Müdürü\nDirector of IT Certification Department\n\nMerve Hatice KARATAŞ\n\n1152002202302541028",
+      "extract_method": "cached_ocr",
+      "needs_visual": false,
+      "image_count_on_page": 1
+    }
+  ]
+}

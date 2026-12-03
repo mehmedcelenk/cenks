@@ -1,5 +1,5 @@
 import { onStateChange, state } from '../../app/state.ts';
-import { getActiveSession, isGuest } from './study-session.ts';
+import { getActiveSession, isGuest, isStudyGeneration } from './study-session.ts';
 import { renderOrganizationCardSection } from './organization-card-view.ts';
 import { getOrganizationCardState } from './organization-controller.ts';
 import type { OpenRoom } from '../../data/classroom.ts';
@@ -18,6 +18,7 @@ export interface OnlineRoomActions {
   readonly onJoinRoom: (target: { roomId?: string; name?: string }) => Promise<void>;
 }
 
+let initialized = false;
 let controllerActions: OnlineRoomActions | null = null;
 let lastTrigger: HTMLElement | null = null;
 let listGeneration = 0;
@@ -48,8 +49,10 @@ function renderOrganization(): void {
 
 export function initOnlineRoomController(actions: OnlineRoomActions): void {
   controllerActions = actions;
+  if (initialized) return;
   const modal = ensureOnlineRoomModal();
   if (!modal) return;
+  initialized = true;
   onStateChange('organization:changed', () => { if (!modal.hidden) renderOrganization(); });
   onStateChange('welcome:home', closeOnlineRoomModal);
   onStateChange('study:changed', closeOnlineRoomModal);
@@ -130,19 +133,26 @@ export function closeOnlineRoomModal(): void {
 
 async function runRoomSubmit(mode: 'create' | 'join', task: () => Promise<void>): Promise<void> {
   if (!controllerActions || modalState.pendingAction) return;
+  const generation = state.studyGeneration;
   modalState.pendingAction = mode;
   modalState.actionError = '';
   render();
   try {
     await task();
+    if (!isStudyGeneration(generation)) return;
     lastTrigger = null;
     closeOnlineRoomModal();
   } catch (error) {
+    if (!isStudyGeneration(generation)) return;
     modalState.actionError = error instanceof Error ? error.message : 'İşlem tamamlanamadı.';
     void refreshOpenRooms();
   } finally {
-    modalState.pendingAction = null;
-    render();
+    if (isStudyGeneration(generation)) {
+      modalState.pendingAction = null;
+      render();
+    } else {
+      modalState.pendingAction = null;
+    }
   }
 }
 

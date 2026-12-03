@@ -1,0 +1,2230 @@
+[
+  {
+    "konu": "Fizik Bilimine Giriş",
+    "ad": "Ölçüm Belirsizliği ve Göreli Hata Kuralı",
+    "ifade": "\\text{Göreli Hata} = \\frac{\\Delta x}{x} \\times 100\\%",
+    "ne_zaman_kullanilir": "Bir fiziksel büyüklüğün ölçümünün ne kadar güvenilir olduğunu yüzde cinsinden ifade etmek ve farklı büyüklükteki ölçümleri karşılaştırmak için kullanılır.",
+    "nasil_bulunur": "Ölçüm aletinin hassasiyetinden veya tekrarlanan ölçümlerin sapmasından elde edilen mutlak hata (\\Delta x), ölçülen değere (x) bölünür ve 100 ile çarpılır.",
+    "ornek": "Bir cetvel ile 20.0 cm uzunluğunda bir çubuk ölçüldüğünde, cetvelin hassasiyeti 0.1 cm ise mutlak hata \\Delta x = 0.1 cm'dir. Göreli hata = (0.1 / 20.0) * 100 = %0.5'tir.",
+    "ipucu": "Mutlak hata küçük olsa bile, ölçülen değer çok küçükse göreli hata büyük olabilir. Bu nedenle 'en hassas' ölçüm, göreli hatası en küçük olan ölçümdür.",
+    "id": "a7c4948075e3ba3f6bc8",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "x: Ölçülen büyüklüğün değeri",
+      "\\Delta x: Ölçüm belirsizliği (hata payı)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik Bilimine Giriş",
+    "ad": "Ölçümde Anlamlı Rakam Sayma Kuralı",
+    "ifade": "N_{\\text{anlamlı}} = \\text{Sayılan tüm basamaklar} - \\text{Baştaki sıfırlar}",
+    "ne_zaman_kullanilir": "Fiziksel büyüklüklerin ölçüm sonuçlarını raporlarken, hesaplamalarda hassasiyeti korumak ve gereksiz basamakları atmak için kullanılır.",
+    "nasil_bulunur": "1. Sayının başındaki sıfırları (ondalık virgülden önceki veya sayının başındaki) atlayın. 2. İlk anlamlı rakamdan (1-9 arası) başlayarak son anlamlı rakama kadar olan tüm basamakları sayın. 3. Ondalık virgül varsa, sondaki sıfırlar anlamlıdır; yoksa sondaki sıfırlar belirsiz olabilir (genellikle anlamsız kabul edilir).",
+    "ornek": "0.00450 sayısında baştaki üç sıfır anlamsızdır. 4, 5 ve sondaki 0 anlamlıdır. Toplam 3 anlamlı rakam vardır.",
+    "ipucu": "Baştaki sıfırlar 'süslü' gibidir, anlamsızdır. Sondaki sıfırlar (ondalık varsa) 'güvenilir' gibidir, anlamlıdır. Aradaki sıfırlar her zaman anlamlıdır.",
+    "id": "56296d4fd410e3a498db",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "N_{\\text{anlamlı}}: Anlamlı rakam sayısı",
+      "\\text{Sayılan tüm basamaklar}: Sayının toplam basamak sayısı",
+      "\\text{Baştaki sıfırlar}: Ondalık virgülden önceki veya sayının başındaki anlamsız sıfırlar"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik Bilimine Giriş",
+    "ad": "Boyut Analizi ile Birim Dönüşümü",
+    "ifade": "\\text{Hedef Birim} = \\text{Verilen Değer} \\times \\left( \\frac{\\text{İstenen Birim}}{\\text{Mevcut Birim}} \\right)",
+    "ne_zaman_kullanilir": "Fiziksel büyüklüklerin birimlerini (örneğin km/s'den m/s'ye) değiştirmek gerektiğinde veya formüllerde birimlerin tutarlılığını kontrol etmek için kullanılır.",
+    "nasil_bulunur": "Dönüştürmek istediğiniz birim çifti için standart eşitlikleri (örn. 1 km = 1000 m) yazın. İstenen birimi paya, mevcut birimi paydaya alarak kesir oluşturun. Bu kesir 1'e eşit olduğu için sayısal değeri değiştirmez, sadece birimi dönüştürür.",
+    "ornek": "72 km/s hızını m/s cinsine çevirelim. 1 km = 1000 m ve 1 saat = 3600 s olduğunu biliyoruz. 72 \\times \\frac{1000 \\text{ m}}{1 \\text{ km}} \\times \\frac{1 \\text{ saat}}{3600 \\text{ s}} = 20 \\text{ m/s}.",
+    "ipucu": "Birimleri cebirsel değişkenler gibi düşünün; payda ve paydaki aynı birimler birbirini götürür (sadeleşir). Sonuçta sadece istediğiniz birim kalmalıdır.",
+    "id": "e6870d6327a651ed8724",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Verilen Değer: Dönüştürülecek sayısal büyüklük",
+      "Mevcut Birim: Verilen değerin birimi",
+      "İstenen Birim: Dönüştürülmek istenen birim",
+      "Dönüşüm Faktörü: Birimlerin oranı (1'e eşit)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik Bilimine Giriş",
+    "ad": "Ölçüm Aletlerinin Okuma Belirsizliği Kuralı",
+    "ifade": "\\Delta x = \\frac{\\text{En Küçük Bölme Aralığı}}{2}",
+    "ne_zaman_kullanilir": "Cetvel, termometre, mezür gibi analog (gösterge ibreli veya çizgili) ölçüm aletlerinden yapılan tek bir ölçümün belirsizliğini belirlemek için kullanılır.",
+    "nasil_bulunur": "Ölçüm aletinin üzerindeki en küçük bölme aralığı tespit edilir. Bu değer ikiye bölünerek okuma belirsizliği bulunur. Sonuç, ölçüm değeriyle birlikte 'Değer ± Belirsizlik' formatında yazılır.",
+    "ornek": "Milimetrik cetvel ile bir kalemin uzunluğu 12,4 cm olarak ölçülmüştür. Cetvelin en küçük bölme aralığı 1 mm (0,1 cm) olduğuna göre, okuma belirsizliği \\Delta x = 0,1 / 2 = 0,05 cm'dir. Sonuç 12,40 \\pm 0,05 cm olarak raporlanır.",
+    "ipucu": "Dijital ekranlı aletlerde bu kural genellikle uygulanmaz; dijital aletlerde belirsizlik genellikle son basamaktaki birimdir. Analog aletlerde ise gözün ibreyi veya menisküsü ortalamaya çalışma yeteneği nedeniyle belirsizlik bölme aralığının yarısı kabul edilir.",
+    "id": "dc672c793004dffb2b1b",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\Delta x: Okuma belirsizliği (mutlak hata)",
+      "\\text{En Küçük Bölme Aralığı}: Ölçüm aletinin cetvelindeki iki komşu çizgi arasındaki değer"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik Bilimine Giriş",
+    "ad": "Bilimsel Gösterim ve Üstel Toplama Kuralı",
+    "ifade": "a \\times 10^n + b \\times 10^n = (a + b) \\times 10^n",
+    "ne_zaman_kullanilir": "Farklı büyüklüklerdeki fiziksel nicelikleri (kütle, uzunluk, zaman vb.) toplayıp veya çıkarırken, sayıları bilimsel gösterimle ifade edip işlem hatasını en aza indirmek için kullanılır.",
+    "nasil_bulunur": "1. Toplanacak veya çıkarılacak sayıların üslerini (10'un kuvvetlerini) eşitleyin. 2. Üsler eşitlendikten sonra sadece katsayıları (10'dan önceki sayıları) toplayın veya çıkarın. 3. Sonucu tekrar standart bilimsel gösterim formatına (1 <= katsayı < 10) getirin.",
+    "ornek": "Bir cismin kütlesi $2.5 \\times 10^3$ gram, diğerinin kütlesi $4.0 \\times 10^2$ gram ise toplam kütle: $2.5 \\times 10^3 + 0.4 \\times 10^3 = 2.9 \\times 10^3$ gramdır.",
+    "ipucu": "Üsleri eşitlemek için küçük üslü sayının katsayısını 10 ile çarpıp üssünü 1 azaltın (veya tam tersi). Örneğin $2 \\times 10^3$ ile $5 \\times 10^4$ toplanacaksa, $2 \\times 10^3$ yerine $0.2 \\times 10^4$ yazın.",
+    "id": "195733aa10da693b7669",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "a: İlk sayının katsayısı",
+      "b: İkinci sayının katsayısı",
+      "n: Ortak üs (kuvvet)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik Bilimine Giriş",
+    "ad": "Ölçümde Kesirli Hata ve Yüzde Hata İlişkisi",
+    "ifade": "\\text{Yüzde Hata} = \\left( \\frac{\\Delta x}{x} \\right) \\times 100",
+    "ne_zaman_kullanilir": "Bir ölçümün doğruluğunu veya hassasiyetini yüzde cinsinden ifade etmek gerektiğinde, özellikle farklı büyüklükteki ölçümleri karşılaştırırken.",
+    "nasil_bulunur": "Önce mutlak hatayı (ölçüm aletinin hassasiyeti veya tekrarlı ölçümlerden bulunan sapma) ölçülen değere bölerek kesirli hatayı bulun. Sonra bu sonucu 100 ile çarparak yüzde hataya dönüştürün.",
+    "ornek": "Bir cetvel ile 25.0 cm uzunluğunda bir cisim ölçülüyor ve cetvelin hassasiyeti 0.1 cm ise, mutlak hata \\Delta x = 0.1 cm'dir. Yüzde hata = (0.1 / 25.0) * 100 = 0.4% olur.",
+    "ipucu": "Kesirli hata birimsizdir. Yüzde hata hesaplanırken pay ve paydanın aynı birimde olduğundan emin olun.",
+    "id": "ac37cf5ad661d2066893",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\Delta x: Mutlak hata (ölçüm belirsizliği)",
+      "x: Ölçülen değer (veya kabul edilen referans değer)",
+      "\\frac{\\Delta x}{x}: Kesirli hata (göreli hata)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik Bilimine Giriş",
+    "ad": "Çarpma ve Bölmede Anlamlı Rakam Kuralı",
+    "ifade": "N_{sonuc} = \\min(N_1, N_2, \\dots, N_k)",
+    "ne_zaman_kullanilir": "Fiziksel büyüklüklerin çarpımı veya bölümü alındığında, sonucun anlamlı rakam sayısını belirlemek için kullanılır. Toplama/çıkarma işlemlerinde değil, sadece çarpma/bölme işlemlerinde geçerlidir.",
+    "nasil_bulunur": "1. İşleme giren her bir sayının anlamlı rakam sayısını ayrı ayrı sayın. 2. Bu sayılar arasındaki en küçük değeri bulun. 3. Hesaplanan ham sonucu, bu en küçük anlamlı rakam sayısına yuvarlayarak yazın.",
+    "ornek": "Bir dikdörtgenin kenar uzunlukları 2.5 cm (2 anlamlı rakam) ve 3.14 cm (3 anlamlı rakam) ise alanı hesaplayalım. Ham sonuç: 2.5 * 3.14 = 7.85 cm². En az anlamlı rakam sayısı 2 olduğu için sonuç 2 anlamlı rakama yuvarlanır: 7.9 cm².",
+    "ipucu": "Toplama/çıkarmada 'ondalık basamak' sayısı belirleyiciyken, çarpma/bölmede 'anlamlı rakam' sayısı belirleyicidir. En zayıf halka (en az anlamlı rakam) zinciri belirler.",
+    "id": "4f4ba6c403fab696f913",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "N_{sonuc}: Sonucun anlamlı rakam sayısı",
+      "N_1, N_2, \\dots, N_k: İşleme giren her bir ölçümün anlamlı rakam sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Madde ve Özellikleri",
+    "ad": "Kütle-Hacim Orantısı (Yoğunluk Tanımı)",
+    "ifade": "\\rho = \\frac{m}{V}",
+    "ne_zaman_kullanilir": "Bir maddenin birim hacimdeki kütlesini hesaplamak, maddenin saflığını kontrol etmek veya farklı maddeleri yoğunluklarına göre ayırt etmek için kullanılır.",
+    "nasil_bulunur": "Maddenin kütlesi (m) biliniyorsa ve hacmi (V) ölçülebilir veya hesaplanabilirse, kütle hacme bölünerek yoğunluk bulunur. Birim uyumuna dikkat edilmelidir (örn: gram ve cm³ birlikte kullanılmalıdır).",
+    "ornek": "Kütlesi 200 g olan bir metal parçasının hacmi 25 cm³ ise yoğunluğu: \\rho = 200 / 25 = 8 g/cm³ olur.",
+    "ipucu": "Yoğunluk, maddenin ayırt edici bir özelliğidir. Aynı maddenin farklı miktarları için yoğunluk değişmez, ancak kütle ve hacim doğru orantılı olarak değişir.",
+    "id": "838e6d70e26451f23ad9",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\rho: Yoğunluk (g/cm³ veya kg/m³)",
+      "m: Kütle (g veya kg)",
+      "V: Hacim (cm³ veya m³)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Madde ve Özellikleri",
+    "ad": "Özgül Isı ile Isı Enerjisi İlişkisi",
+    "ifade": "Q = m \\cdot c \\cdot \\Delta T",
+    "ne_zaman_kullanilir": "Bir maddenin sıcaklığını değiştirmek için gereken ısı miktarını hesaplamak veya verilen bir ısı miktarının madde sıcaklığını ne kadar değiştireceğini bulmak için kullanılır.",
+    "nasil_bulunur": "Maddenin kütlesi (m), özgül ısısı (c) ve sıcaklık değişimi (\\Delta T) çarpılarak toplam ısı enerjisi (Q) elde edilir. Sıcaklık artıyorsa Q pozitif (ısı alma), azalıyorsa Q negatif (ısı verme) olarak yorumlanır.",
+    "ornek": "2 kg suyun sıcaklığını 10°C artırmak için gereken enerji, 2 kg demirin sıcaklığını 10°C artırmak için gereken enerjiden çok daha fazladır çünkü suyun özgül ısısı demirinkinden yüksektir.",
+    "ipucu": "Özgül ısı (c), maddenin 'ısıl ataleti' gibidir. c değeri büyük olan maddeler (su gibi) aynı kütle ve sıcaklık değişimi için çok daha fazla enerjiye ihtiyaç duyar. Formülü ezberlerken 'm-c-T' sıralamasını 'Miktar-Çeşit-Terfi' olarak kodlayabilirsiniz.",
+    "id": "5c6d12ce6374605a9207",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "Q: Alınan veya verilen ısı enerjisi (Joule, J)",
+      "m: Maddenin kütlesi (kilogram, kg)",
+      "c: Maddenin özgül ısısı (J/kg·°C veya J/kg·K)",
+      "\\Delta T: Sıcaklık değişimi (°C veya K), \\Delta T = T_{son} - T_{ilk}"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fizik Bilimine Giriş",
+    "ad": "Ölçümde Mutlak Hata ve Sınırlar Kuralı",
+    "ifade": "x_{min} \\le x \\le x_{max} \\quad \\text{ve} \\quad \\Delta x = \\frac{x_{max} - x_{min}}{2}",
+    "ne_zaman_kullanilir": "Bir ölçüm aletiyle yapılan tek bir ölçümün güvenilirlik aralığını belirlemek ve sonucun hangi sınırlar arasında değişebileceğini ifade etmek için kullanılır. Özellikle dijital olmayan analog aletlerde (cetvel, termometre vb.) okuma hatası tahmin edilirken tercih edilir.",
+    "nasil_bulunur": "Ölçüm aletinin en küçük bölme aralığı (skala değeri) belirlenir. Genellikle mutlak hata, en küçük bölme aralığının yarısı olarak kabul edilir. Ölçülen değer x ise, alt sınır x - \\Delta x, üst sınır x + \\Delta x olur. Bu kural, ölçümün 'x \\pm \\Delta x' şeklinde raporlanmasının temelini oluşturur.",
+    "ornek": "Bir cetvel ile bir kalemin uzunluğu 12.4 cm olarak ölçülmüştür. Cetvelin en küçük bölmesi 1 mm (0.1 cm) ise, mutlak hata \\Delta x = 0.05 cm'dir. Bu durumda kalemin uzunluğu 12.35 cm ile 12.45 cm arasındadır.",
+    "ipucu": "Mutlak hata, ölçümün hassasiyetini gösterir; hata ne kadar küçükse ölçüm o kadar hassastır. Analog aletlerde göz hizasına dikkat edilmezse (paralaks hatası) bu sınırlar geçersiz hale gelir.",
+    "id": "839e9e25ba8963c5a69e",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "x: Ölçülen fiziksel büyüklüğün gerçek değeri",
+      "x_{min}: Ölçümün alabileceği en küçük değer (alt sınır)",
+      "x_{max}: Ölçümün alabileceği en büyük değer (üst sınır)",
+      "\\Delta x: Mutlak hata (belirsizlik)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Madde ve Özellikleri",
+    "ad": "Genleşme Miktarı Hesabı",
+    "ifade": "\\Delta L = L_0 \\cdot \\alpha \\cdot \\Delta T",
+    "ne_zaman_kullanilir": "Katı maddelerin sıcaklık değişimi sonucu boyutlarında (uzunluk, genişlik, yükseklik) meydana gelen değişimi hesaplamak için kullanılır.",
+    "nasil_bulunur": "Maddenin başlangıç uzunluğu, malzemenin çizgisel genleşme katsayısı ve sıcaklık farkı çarpılarak bulunur.",
+    "ornek": "20°C'de 100 m uzunluğundaki bir çelik tel, 70°C'ye ısıtıldığında ne kadar uzar? (Çelik için \\alpha = 12 \\times 10^{-6} 1/°C)",
+    "ipucu": "Sıcaklık artarsa \\Delta L pozitif (genleşme), sıcaklık azalırsa \\Delta L negatif (büzülme) olur. Birimlerin uyumlu olduğundan emin olun (örn. metre ve °C).",
+    "id": "f36e03055a6eb77af210",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\Delta L: Uzunluk değişimi (m)",
+      "L_0: Başlangıç uzunluğu (m)",
+      "\\alpha: Çizgisel genleşme katsayısı (1/°C veya 1/K)",
+      "\\Delta T: Sıcaklık değişimi (°C veya K)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Madde ve Özellikleri",
+    "ad": "Adhezyon-Kohezyon Yüzey Gerilimi Dengesi",
+    "ifade": "\\text{Yüzey Gerilimi} \\propto \\text{Kohezyon}",
+    "ne_zaman_kullanilir": "Sıvıların damla şekli, kılcallık etkisi ve suyun yüzeyinde bazı cisimlerin batmadan durması durumlarını açıklarken kullanılır.",
+    "nasil_bulunur": "Moleküller arası etkileşim türüne bakılarak belirlenir; kohezyon arttıkça yüzey gerilimi artar.",
+    "ornek": "Cıvanın yüksek kohezyon nedeniyle çok güçlü bir yüzey gerilimine sahip olması ve küre şeklinde toplanması.",
+    "ipucu": "Su damlasının küresel olması kohezyonun (yüzey geriliminin) sonucudur; camın ıslanması ise adhezyonun sonucudur.",
+    "id": "8ee50033721a0ef7fb88",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Yüzey Gerilimi: Sıvının yüzeyini mümkün olduğunca küçültme eğilimi",
+      "Kohezyon: Aynı cins moleküller arasındaki çekim kuvveti"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Madde ve Özellikleri",
+    "ad": "Kaldırma Kuvveti ve Batan Cisim Dengesi",
+    "ifade": "F_{k} = V_{batan} \\cdot d_{sıvı} \\cdot g",
+    "ne_zaman_kullanilir": "Bir cismin sıvı içinde ne kadar kısmının battığını, sıvının kaldırma kuvvetini veya cismin sıvı içindeki ağırlığını (görünür ağırlık) hesaplamak için kullanılır.",
+    "nasil_bulunur": "Arşimet Prensibi'ne göre, sıvı içindeki bir cisme etki eden kaldırma kuvveti, cismin sıvı içinde kalan hacmi kadar sıvının ağırlığına eşittir. Bu nedenle formülde cismin toplam hacmi değil, sadece sıvı içinde kalan (batan) hacmi kullanılır.",
+    "ornek": "Özkütlesi 1000 kg/m^3 olan suya tamamen batırılan 0.002 m^3 hacmindeki bir cismin maruz kaldığı kaldırma kuvveti (g=10 m/s^2 için): F_k = 0.002 * 1000 * 10 = 20 N.",
+    "ipucu": "Cisim tamamen batmışsa V_batan = V_cisim olur. Cisim yüzüyorsa V_batan < V_cisim olur ve F_k = G_cisim (ağırlık) eşitliği kurulabilir.",
+    "id": "44cea12605b8943370ea",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F_k: Kaldırma kuvveti (Newton)",
+      "V_batan: Sıvı içinde kalan cisim hacmi (m^3)",
+      "d_sıvı: Sıvının özkütlesi (kg/m^3)",
+      "g: Yerçekimi ivmesi (m/s^2)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Madde ve Özellikleri",
+    "ad": "Kılcallık Yükselme Seviyesi Oranı",
+    "ifade": "h \\propto \\frac{\\gamma \\cos(\\theta)}{\rho g r}",
+    "ne_zaman_kullanilir": "İnce borularda sıvının yükselme veya alçalma miktarını etkileyen faktörlerin analizinde kullanılır.",
+    "nasil_bulunur": "Yüzey gerilimi kuvvetinin yukarı yönlü bileşeni ile sıvı sütununun ağırlığı dengelendiğinde elde edilir.",
+    "ornek": "Aynı sıvı iki farklı kılcal boruya konulduğunda, yarıçapı 1 mm olan borudaki yükselme miktarı, yarıçapı 2 mm olanın iki katıdır.",
+    "ipucu": "Boru ne kadar inceyse (r küçüldükçe) sıvı o kadar yükseğe çıkar; ters orantıyı unutma.",
+    "id": "3a975ff091fb8c3e3a06",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "h: Sıvının yükselme yüksekliği",
+      "\\gamma: Yüzey gerilimi katsayısı",
+      "\\theta: Temas açısı",
+      "\\rho: Sıvının yoğunluğu",
+      "g: Yerçekimi ivmesi",
+      "r: Borunun yarıçapı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Madde ve Özellikleri",
+    "ad": "Sıvı Basıncı Derinlik İlişkisi",
+    "ifade": "P = h \\cdot d \\cdot g",
+    "ne_zaman_kullanilir": "Bir sıvının içinde belirli bir derinlikte oluşan basıncı hesaplamak için kullanılır. Sıvının şekli veya kabın genişliği sonucu etkilemez, sadece derinlik ve özkütle belirleyicidir.",
+    "nasil_bulunur": "Formüldeki değişkenler sırasıyla: Derinlik (h), Özkütle (d) ve Yerçekimi (g) çarpılır. Birimlerin SI birim sisteminde (m, kg/m³, m/s²) olduğundan emin olunmalıdır.",
+    "ornek": "Su (d=1000 kg/m³) ile dolu bir havuzun 2 metre derinliğindeki bir noktadaki basınç (g=10 m/s² için): P = 2 * 1000 * 10 = 20.000 Pa.",
+    "ipucu": "Basınç, sıvının ağırlığından kaynaklanır. Daha derine indikçe üzerinizdeki sıvı sütununun ağırlığı artar, bu yüzden basınç artar. 'h' her zaman serbest yüzeyden ölçülür.",
+    "id": "185087b8c4b8f9fdf11d",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "P: Sıvı basıncı (Pascal, Pa)",
+      "h: Sıvı yüzeyinden derinlik (metre, m)",
+      "d: Sıvının özkütlesi (kg/m³)",
+      "g: Yerçekimi ivmesi (m/s², genelde 10 veya 9.8)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Madde ve Özellikleri",
+    "ad": "Sıvı Kaldırma Kuvveti (Arşimet) Formülü",
+    "ifade": "F_{k} = V_{b} \\cdot d_{s} \\cdot g",
+    "ne_zaman_kullanilir": "Bir cisim sıvı içine kısmen veya tamamen batırıldığında, sıvının cisme yukarı yönlü uyguladığı net kuvveti hesaplamak için kullanılır.",
+    "nasil_bulunur": "Cismin sıvı içindeki hacmi, sıvının özkütlesi ve yerçekimi ivmesi çarpılarak bulunur. Cisim tamamen batmışsa V_b cismin toplam hacmine eşittir; kısmen batmışsa sadece batan kısmın hacmi alınır.",
+    "ornek": "Özkütlesi 1000 kg/m^3 olan suya tamamen batırılan, hacmi 0.002 m^3 olan bir taşın maruz kaldığı kaldırma kuvveti (g=10 m/s^2 için): F_k = 0.002 * 1000 * 10 = 20 N.",
+    "ipucu": "Kaldırma kuvveti, cismin ağırlığından bağımsızdır; sadece yer değiştiren sıvının ağırlığına bağlıdır. 'Yer değiştiren sıvı ağırlığı' ifadesini hatırla.",
+    "id": "db464468e8fdf1081780",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F_k: Sıvının cisme uyguladığı kaldırma kuvveti (Newton)",
+      "V_b: Cismin sıvı içinde kalan hacmi (m^3)",
+      "d_s: Sıvının özkütlesi (kg/m^3)",
+      "g: Yerçekimi ivmesi (m/s^2)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Madde ve Özellikleri",
+    "ad": "Kütlece Yüzde Derişim Formülü",
+    "ifade": "m_{\\text{çözünen}} = \\frac{m_{\\text{çözelti}} \\cdot \\%_{\\text{derişim}}}{100}",
+    "ne_zaman_kullanilir": "Bir çözeltinin kütlece yüzde derişimi ve toplam kütlesi bilindiğinde, içindeki çözünen maddenin kütlesini bulmak için kullanılır.",
+    "nasil_bulunur": "Çözeltinin toplam kütlesi ile yüzde derişim değeri çarpılır, sonuç 100'e bölünür.",
+    "ornek": "200 gram %10'luk tuzlu su çözeltisinde kaç gram tuz vardır? m_{\\text{çözünen}} = \\frac{200 \\cdot 10}{100} = 20 \\text{ gram}",
+    "ipucu": "Yüzde ifadesini ondalık sayıya çevirip doğrudan çözmek yerine, formüldeki 100'e bölme adımını atlamamak için birim kontrolü yapın. 'Kütlece' ifadesi, hacim değil kütle bazlı olduğunu hatırlatır.",
+    "id": "a289f71d72c75da692ac",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "m_{\\text{çözünen}}: Çözünen maddenin kütlesi (gram)",
+      "m_{\\text{çözelti}}: Çözeltinin toplam kütlesi (gram)",
+      "\\%_{\\text{derişim}}: Kütlece yüzde derişim (%)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Madde ve Özellikleri",
+    "ad": "Ortalama Yoğunluk Karışım Kuralı",
+    "ifade": "\\rho_{ort} = \\frac{\\rho_1 V_1 + \\rho_2 V_2}{V_1 + V_2}",
+    "ne_zaman_kullanilir": "Birbirine karışan veya homojen dağılan iki farklı yoğunluktaki maddeyle oluşturulan yeni karışımın toplam yoğunluğunu hesaplamak için kullanılır.",
+    "nasil_bulunur": "Toplam kütlenin ($\\rho_1 V_1 + \\rho_2 V_2$), toplam hacme ($V_1 + V_2$) bölünmesiyle bulunur.",
+    "ornek": "0.8 g/cm³ yoğunlukta 100 cm³ alkol ile 1 g/cm³ yoğunlukta 100 cm³ su karıştırılırsa oluşan sıvının yoğunluğu nedir?",
+    "ipucu": "Karışımın yoğunluğu her zaman en düşük yoğunluklu madde ile en yüksek yoğunluklu madde arasında bir değer alır.",
+    "id": "8f20f08a1ef6b143728e",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\rho_{ort}: Karışımın ortalama yoğunluğu",
+      "\\rho_1: Birinci maddenin yoğunluğu",
+      "V_1: Birinci maddenin hacmi",
+      "\\rho_2: İkinci maddenin yoğunluğu",
+      "V_2: İkinci maddenin hacmi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hareket ve Kuvvet",
+    "ad": "Sabit İvmeli Harekette Ortalama Hız Formülü",
+    "ifade": "v_{ort} = \\frac{v_0 + v}{2}",
+    "ne_zaman_kullanilir": "Sabit ivmeli doğrusal hareket yapan bir cismin, ilk ve son hızları bilindiğinde, yol boyunca ortalama hızını hesaplamak için kullanılır. Bu formül, ivmenin sabit olduğu durumlarda geçerlidir.",
+    "nasil_bulunur": "Sabit ivmeli harekette hız-zaman grafiği doğrusal bir çizgidir. Ortalama hız, bu doğrunun başlangıç ve bitiş noktalarının aritmetik ortalamasıdır. Yani, ilk hız ile son hızın toplamının yarısı alınır.",
+    "ornek": "Bir araba 10 m/s hızla hareket ederken sabit ivme ile hızlanarak 30 m/s hıza ulaşıyor. Ortalama hızı nedir?",
+    "ipucu": "Bu formül sadece ivmenin sabit olduğu durumlarda geçerlidir. Değişken ivmeli hareketlerde bu yöntem kullanılamaz.",
+    "id": "f43674e084aa3a78ebfb",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "v_{ort}: Ortalama hız (m/s)",
+      "v_0: İlk hız (m/s)",
+      "v: Son hız (m/s)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hareket ve Kuvvet",
+    "ad": "Sürtünmeli Yüzeyde Net Kuvvet Dengesi",
+    "ifade": "F_{net} = F_{uygulanan} - \\mu \\cdot m \\cdot g",
+    "ne_zaman_kullanilir": "Yatay düzlemde hareket eden bir cisme dışarıdan bir kuvvet uygulandığında ve yüzey sürtünmeli olduğunda net kuvveti hesaplamak için kullanılır.",
+    "nasil_bulunur": "Uygulanan itme kuvvetinden, normal kuvvete bağlı olan sürtünme kuvvetinin çıkarılmasıyla bulunur.",
+    "ornek": "5 kg kütleli bir cisme 20 N kuvvet uygulanıyor. Sürtünme katsayısı 0.2 ve g=10 ise; F_{net} = 20 - (0.2 * 5 * 10) = 10 N.",
+    "ipucu": "Eğer sonuç negatif çıkarsa veya sıfıra eşitse cisim harekete geçmez veya durmaya devam eder.",
+    "id": "8ef2695f88a88299ba93",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F_{net}: Net kuvvet (Newton)",
+      "F_{uygulanan}: Uygulanan dış kuvvet (Newton)",
+      "\\mu: Sürtünme katsayısı (birimsiz)",
+      "m: Kütle (kg)",
+      "g: Yerçekimi ivmesi (m/s^2)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hareket ve Kuvvet",
+    "ad": "İvme-Kuvvet İlişkisiyle Zaman Hesabı",
+    "ifade": "t = \\frac{m \\cdot v}{F}",
+    "ne_zaman_kullanilir": "Durgun halden belirli bir hıza ulaşmak için gereken sürenin, sabit net kuvvet altında hesaplanması gerektiğinde kullanılır.",
+    "nasil_bulunur": "Newton'un ikinci yasası olan F=m.a ile ivmenin tanımı olan a=v/t formülleri birbirine entegre edilerek türetilmiştir.",
+    "ornek": "5 kg kütleli bir cisme 10 N kuvvet uygulanarak 4 m/s hıza ulaştırılması istenirse süre kaç saniyedir?",
+    "ipucu": "Hızın sıfırdan başladığı durumlarda 'hız değişimi' doğrudan son hız değerine eşittir.",
+    "id": "c348e8de289752657dcc",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "t: Zaman (saniye)",
+      "m: Kütle (kilogram)",
+      "v: Hız değişimi (metre/saniye)",
+      "F: Uygulanan net kuvvet (Newton)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hareket ve Kuvvet",
+    "ad": "Sürtünmesiz Ortamda Duruş Mesafesi Karesel İlişkisi",
+    "ifade": "x = \\frac{v^2}{2a}",
+    "ne_zaman_kullanilir": "Bir cismin sabit bir negatif ivmeyle tamamen durması için gereken mesafeyi hesaplamak istediğimizde kullanılır.",
+    "nasil_bulunur": "Zamansız hız formülü olan v² = v₀² + 2ax ifadesinde son hızın sıfır alınmasıyla türetilir.",
+    "ornek": "10 m/s hızla giden ve 2 m/s² ivme ile yavaşlayan bir aracın durma mesafesi nedir?",
+    "ipucu": "Hız iki katına çıkarsa, duruş mesafesi dört katına çıkar çünkü hızın karesi ile orantılıdır.",
+    "id": "6fa9c340e90f13ac0653",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "x: Durana kadar alınan yol (metre)",
+      "v: İlk hız (m/s)",
+      "a: Sabit yavaşlama ivmesi (m/s²)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hareket ve Kuvvet",
+    "ad": "Eğik Düzlemde Sabit Hızlı Çıkış İçin Minimum Kuvvet",
+    "ifade": "F = mg(\\sin\\theta + \\mu \\cos\\theta)",
+    "ne_zaman_kullanilir": "Bir cismin sürtünmeli bir eğik düzlem üzerinde sabit hızla (ivmesiz) yukarı doğru çekilmesi veya itilmesi durumunda, uygulanan kuvvetin büyüklüğünü bulmak için kullanılır.",
+    "nasil_bulunur": "Newton'un Birinci Yasası gereği sabit hızda net kuvvet sıfırdır. Eğik düzleme paralel yönde; uygulanan kuvvet (F), yerçekiminin eğik düzleme paralel bileşeni (mg sinθ) ve kinetik sürtünme kuvvetine (f_k = μN = μmg cosθ) karşı koyar. Bu nedenle F = mg sinθ + μmg cosθ eşitliği kurulur ve ortak çarpan mg parantezine alınarak ifade elde edilir.",
+    "ornek": "Kütlesi 10 kg olan bir kutu, sürtünme katsayısı 0.2 olan, yatayla 30 derece açı yapan bir eğik düzlem üzerinde sabit hızla yukarı çekilmektedir. (g=10 m/s², sin30=0.5, cos30≈0.866). F = 10*10*(0.5 + 0.2*0.866) = 100*(0.5 + 0.1732) = 67.32 N bulunur.",
+    "ipucu": "Sürtünme katsayısı (μ) sıfır ise formül F = mg sinθ'ye dönüşür. Açı 90 derece ise (dikey çekme) sin90=1, cos90=0 olur ve F=mg olur. Açı 0 derece ise (yatay çekme) sin0=0, cos0=1 olur ve F=μmg olur. Bu sınır durumları formülün doğruluğunu kontrol etmek için kullanılabilir.",
+    "id": "37531c9ede321573af85",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F: Uygulanan paralel kuvvet (Newton)",
+      "m: Cismin kütlesi (kg)",
+      "g: Yerçekimi ivmesi (m/s²)",
+      "\\theta: Eğik düzlemin yatayla yaptığı açı (derece veya radyan)",
+      "\\mu: Kinetik sürtünme katsayısı (boyutsuz)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hareket ve Kuvvet",
+    "ad": "Ortalama Hız ile Toplam Yol İlişkisi",
+    "ifade": "x = \\frac{(v_{ilk} + v_{son})}{2} \\cdot t",
+    "ne_zaman_kullanilir": "Sabit ivmeli hareketlerde, ivme değeri bilinmediğinde ancak ilk hız, son hız ve zaman verildiğinde yolu hesaplamak için kullanılır.",
+    "nasil_bulunur": "Hız-zaman grafiğinin altında kalan alanın (yamuk alanı) hesaplanmasıyla elde edilir.",
+    "ornek": "İlk hızı 2 m/s olan bir araç, sabit ivmeyle 4 saniye sonra 10 m/s hıza ulaşıyorsa aldığı yol nedir? x = ((2+10)/2)*4 = 6*4 = 24m.",
+    "ipucu": "Bu formül aslında sabit ivmeli hareketteki ortalama hızı bulup zamanla çarpmaktır.",
+    "id": "4ad00dcfdd7a8c9a71cf",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "x: Alınan toplam yol",
+      "v_{ilk}: İlk hız",
+      "v_{son}: Son hız",
+      "t: Geçen süre"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hareket ve Kuvvet",
+    "ad": "Newton'un Üçüncü Yasası: Etki-Tepki Çifti Kuralı",
+    "ifade": "\\vec{F}_{A \\to B} = -\\vec{F}_{B \\to A}",
+    "ne_zaman_kullanilir": "İki cisim birbirine temas ettiğinde veya aralarında bir kuvvet etkileşimi (çekme/itme) olduğunda, kuvvetlerin büyüklük ve yön ilişkisini belirlemek için kullanılır. Özellikle çarpışma, itme veya çekme problemlerinde kuvvetlerin eşit büyüklükte ve zıt yönlü olduğunu hatırlamak için gereklidir.",
+    "nasil_bulunur": "Bir cismin diğerine uyguladığı kuvveti tanımladığınızda, diğer cismin de ilk cisme tam tersi yönde ve aynı büyüklükte bir kuvvet uyguladığını varsayın. Bu kuvvetler asla aynı cisme etki etmez, bu yüzden birbirini dengelemezler.",
+    "ornek": "Bir duvara elinizle 50 N kuvvetle ittiğinizde, duvar da elinize 50 N büyüklüğünde ve tam tersi yönde bir kuvvet uygular. Elinizin ağrıması, duvarın size uyguladığı bu tepki kuvveti nedeniyle olur.",
+    "ipucu": "Etki ve tepki kuvvetleri her zaman farklı cisimler üzerindedir. Bu nedenle, bir cismin hareketini incelerken sadece o cisme etki eden kuvvetleri toplarsınız; etki-tepki çifti aynı serbest cisim diyagramında yer almaz.",
+    "id": "a0c9e471885b953b02df",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\vec{F}_{A \\to B}: A cisminin B cismine uyguladığı kuvvet vektörü",
+      "\\vec{F}_{B \\to A}: B cisminin A cismine uyguladığı kuvvet vektörü"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hareket ve Kuvvet",
+    "ad": "Sürtünmeli Yatay Zeminde Durma Süresi Formülü",
+    "ifade": "t = \\frac{m v_0}{k m g} = \\frac{v_0}{k g}",
+    "ne_zaman_kullanilir": "Bir cismin sürtünmeli yatay bir yüzeyde ilk hızıyla harekete başladıktan sonra tamamen durması için geçen süreyi hesaplamak istediğimizde kullanılır.",
+    "nasil_bulunur": "Net kuvvetin sadece sürtünme kuvvetine eşit olduğu ($F_{net} = -k mg$) ve Newton'un ikinci yasasının ($F=ma$) uygulanıp, ardından hız denkleminin ($v = v_0 + at$) sıfır hız için çözülmesiyle bulunur.",
+    "ornek": "İlk hızı 10 m/s olan bir cisim, sürtünme katsayısının 0.2 ve yerçekiminin 10 m/s² olduğu bir zeminde kaç saniyede durur? $t = 10 / (0.2 * 10) = 5$ saniye.",
+    "ipucu": "Formülde kütlelerin birbirini götürdüğüne dikkat et; yani durma süresi cismin ağırlığına değil, yüzeyin pürüzlülüğüne ve başlangıç hızına bağlıdır.",
+    "id": "a40c02870561df9653e1",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "t: Durma süresi (s)",
+      "v_0: İlk hız (m/s)",
+      "k: Sürtünme katsayısı",
+      "g: Yerçekimi ivmesi (m/s²)",
+      "m: Kütle (kg)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hareket ve Kuvvet",
+    "ad": "Sürtünmeli Eğik Düzlemde Aşağı Doğru İvme Formülü",
+    "ifade": "a = g(\\sin\\theta - \\mu\\cos\\theta)",
+    "ne_zaman_kullanilir": "Bir cismin sürtünmeli bir eğik düzlem üzerinde aşağıya doğru hızlanarak hareket ettiği durumlarda net ivmeyi hesaplamak için kullanılır.",
+    "nasil_bulunur": "Cisme etki eden paralel bileşen olan mg sin(θ) değerinden, harekete zıt yönlü sürtünme kuvvetinin ivme karşılığı olan μmg cos(θ) çıkarılarak bulunur.",
+    "ornek": "Yerçekimi ivmesinin 10 m/s², açının 37° (sin37=0.6, cos37=0.8) ve sürtünme katsayısının 0.2 olduğu bir durumda ivme hesabı.",
+    "ipucu": "Eğer sin(θ) < μcos(θ) ise cisim aşağı doğru hareket etmez, statik dengede kalır.",
+    "id": "edb84319e32de6e7d8f2",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a: İvme (m/s²)",
+      "g: Yerçekimi ivmesi (m/s²)",
+      "θ: Eğik düzlemin yatayla yaptığı açı",
+      "μ: Sürtünme katsayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Enerji",
+    "ad": "Esneklik Potansiyel Enerjisi",
+    "ifade": "E_{ep} = \\frac{1}{2}kx^2",
+    "ne_zaman_kullanilir": "Bir yay sıkıştırıldığında veya gerildiğinde depolanan enerjiyi hesaplamak için kullanılır.",
+    "nasil_bulunur": "Yay sabitinin yarısı ile deformasyon miktarının karesi çarpılarak bulunur.",
+    "ornek": "Yay sabiti 200 N/m olan bir yay 0.1 metre sıkıştırılırsa enerjisi nedir?",
+    "ipucu": "Sıkışma ve uzama aynı sonucu verir çünkü x'in karesi alınır; yönün önemi yoktur.",
+    "id": "546b12d5b15d45feb3bc",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "E_{ep}: Esneklik potansiyel enerjisi (Joule)",
+      "k: Yay sabiti (N/m)",
+      "x: Sıkışma veya uzama miktarı (metre)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Enerji",
+    "ad": "Sürtünme Kuvvetinin Yaptığı İş ve Isı Dönüşümü",
+    "ifade": "W_{s\\ddot{u}rt\\ddot{u}nme} = -f_k \\cdot d = -\\mu_k \\cdot N \\cdot d",
+    "ne_zaman_kullanilir": "Bir cisim yatay veya eğik bir yüzey üzerinde hareket ederken, sürtünme kuvvetinin mekanik enerjiyi ne kadar azalttığını veya ne kadar ısı enerjisine dönüştürdüğünü hesaplamak için kullanılır.",
+    "nasil_bulunur": "Sürtünme kuvveti hareket yönüne zıt olduğu için iş negatif işaretlidir. Formül, sürtünme katsayısı, normal kuvvet ve alınan yolun çarpımının negatif değerini verir. Bu değer, sistemin toplam mekanik enerjisindeki azalmaya eşittir.",
+    "ornek": "Kütlesi 2 kg olan bir kutu, sürtünme katsayısı 0.3 olan yatay bir zeminde 5 metre kaydırılıyor. Normal kuvvet N = m*g = 2*9.8 = 19.6 N'dir. Sürtünme kuvveti f_k = 0.3 * 19.6 = 5.88 N'dir. Sürtünmenin yaptığı iş W = -5.88 * 5 = -29.4 J'dir. Yani 29.4 Joule mekanik enerji ısıya dönüşmüştür.",
+    "ipucu": "İşin negatif çıkması, enerjinin sistemden 'kaybolduğunu' değil, mekanik enerjiden ısı enerjisine dönüştüğünü gösterir. Hesaplamalarda mutlak değer alarak kaybolan enerji miktarını bulabilirsiniz.",
+    "id": "242fa178016de88e5ec3",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "W_{s\\ddot{u}rt\\ddot{u}nme}: Sürtünme kuvvetinin yaptığı iş (Joule)",
+      "f_k: Kinetik sürtünme kuvveti (Newton)",
+      "\\mu_k: Kinetik sürtünme katsayısı (boyutsuz)",
+      "N: Normal kuvvet (Newton)",
+      "d: Cismin hareket ettiği yol (metre)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Hal Değişimi Enerji Hesabı",
+    "ifade": "Q = m \\cdot L",
+    "ne_zaman_kullanilir": "Bir maddenin sıcaklığı sabit kalırken katıdan sıvıya (erime) veya sıvıdan gaza (buharlaşma) geçtiği durumlarda kullanılır.",
+    "nasil_bulunur": "Kütle ile maddeye özgü hal değişim ısısının çarpımıyla hesaplanır.",
+    "ornek": "0°C'deki 100 gram buzun tamamen erimesi için gereken ısı miktarı (L=80 cal/g ise): Q = 100 * 80 = 8000 cal.",
+    "ipucu": "Sıcaklık değişmiyorsa 'mcΔT' değil, 'mL' formülü uygulanır.",
+    "id": "11f8bef56abdb684c8b0",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "Q: Alınan veya verilen ısı (Joule veya Kalori)",
+      "m: Maddenin kütlesi (kg veya g)",
+      "L: Hal değişim ısısı / Gizli ısı (J/kg veya cal/g)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Karışım Denge Sıcaklığı Formülü",
+    "ifade": "T_{denge} = \\frac{m_1 c_1 T_1 + m_2 c_2 T_2}{m_1 c_1 + m_2 c_2}",
+    "ne_zaman_kullanilir": "Farklı sıcaklıklardaki iki veya daha fazla maddenin, dışarıya ısı vermeden veya almadan (yalıtılmış sistemde) karıştırıldığı durumlarda son denge sıcaklığını bulmak için kullanılır.",
+    "nasil_bulunur": "Isı alan maddenin aldığı ısı, ısı veren maddenin verdiği ısıya eşittir (Q_alınan = Q_verilen). Bu eşitlikten T_{denge} çekilerek formül türetilir.",
+    "ornek": "100 g su (c=1 cal/g°C, 20°C) ile 100 g su (c=1 cal/g°C, 80°C) karıştırıldığında denge sıcaklığı 50°C olur.",
+    "ipucu": "Özgül ısılar (c) aynı ise formül ağırlıklı ortalamaya dönüşür: T_{denge} = \\frac{m_1 T_1 + m_2 T_2}{m_1 + m_2}. Birimlerin (kütle ve özgül ısı) her iki madde için de tutarlı olmasına dikkat edin.",
+    "id": "1106ea4611cf3d4fee73",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "T_{denge}: Karışımın son denge sıcaklığı (°C veya K)",
+      "m_1, m_2: Birinci ve ikinci maddenin kütleleri (kg veya g)",
+      "c_1, c_2: Birinci ve ikinci maddenin özgül ısıları (J/kg·°C veya J/g·°C)",
+      "T_1, T_2: Birinci ve ikinci maddenin başlangıç sıcaklıkları (°C veya K)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Özgül Isı Kapasitesi ile Alınan/Verilen Isı İlişkisi",
+    "ifade": "Q = m \\cdot c \\cdot \\Delta T",
+    "ne_zaman_kullanilir": "Bir maddenin sıcaklığını değiştirmek için gereken ısıyı hesaplarken veya verilen ısı miktarıyla sıcaklığın ne kadar değişeceğini bulmak için kullanılır.",
+    "nasil_bulunur": "Kütle, özgül ısı ve sıcaklık farkı çarpılarak toplam enerjiye ulaşılır.",
+    "ornek": "100 gram suyun sıcaklığını 20°C'den 30°C'ye çıkarmak için gereken ısı (su için c=1 cal/g°C).",
+    "ipucu": "Sadece sıcaklık değişimi varsa bu formül kullanılır; hal değişimi başladığında ΔT sıfır olur ve farklı bir formüle geçilir.",
+    "id": "ab566396f72d4fd5365a",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "Q: Transfer edilen ısı enerjisi (Joule veya Kalori)",
+      "m: Maddenin kütlesi (kg veya g)",
+      "c: Özgül ısı kapasitesi (J/kg°C veya cal/g°C)",
+      "ΔT: Sıcaklık değişimi (Tson - Tilk)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Genleşme Katsayıları Arasındaki İlişki",
+    "ifade": "\\gamma \\approx 3\\alpha",
+    "ne_zaman_kullanilir": "Katı maddelerin ısıl genleşme problemlerinde, sadece çizgisel genleşme katsayısı verildiğinde hacimsel genleşme miktarını veya hacim değişimini hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Küçük genleşmeler için hacim genleşme katsayısı, çizgisel genleşme katsayısının yaklaşık üç katıdır. Bu ilişki, küpün kenar uzunluğunun (1+\\alpha\\Delta T) ile artması ve hacmin (1+\\alpha\\Delta T)^3 \\approx 1+3\\alpha\\Delta T olması yaklaşımından türetilir.",
+    "ornek": "Bir metal çubuğun çizgisel genleşme katsayısı \\alpha = 2 \\times 10^{-5} \\, ^\\circ\\text{C}^{-1} ise, aynı maddeden yapılmış küpün hacimsel genleşme katsayısı \\gamma \\approx 3 \\times (2 \\times 10^{-5}) = 6 \\times 10^{-5} \\, ^\\circ\\text{C}^{-1} olur.",
+    "ipucu": "Çizgisel genleşme tek boyutlu, hacimsel genleşme üç boyutludur. Bu nedenle katsayılar arasında 1'e 3 oranı vardır. Sıvılar için genellikle sadece hacimsel genleşme katsayısı verilir, katılar için bu dönüşüm sıkça sorulur.",
+    "id": "5d7a1353c551f7f219f6",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\gamma: Hacimsel genleşme katsayısı (1/°C veya 1/K)",
+      "\\alpha: Çizgisel genleşme katsayısı (1/°C veya 1/K)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Sıvıların Termal Genleşme Hacim İlişkisi",
+    "ifade": "\\Delta V = V_0 \\cdot \\beta \\cdot \\Delta T",
+    "ne_zaman_kullanilir": "Bir sıvının sıcaklığı arttığında hacminin ne kadar genişlediğini hesaplamak için kullanılır.",
+    "nasil_bulunur": "İlk hacim, maddenin kendine has genleşme katsayısı ve sıcaklıktaki değişim miktarı çarpılarak bulunur.",
+    "ornek": "100 ml su, 0.0002 K^-1 genleşme katsayısına sahipse ve sıcaklığı 10 derece artarsa hacim değişimi nedir?",
+    "ipucu": "Sıvılarda genellikle sadece hacimsel genleşme dikkate alınır; boyca genleşme ihmal edilir.",
+    "id": "0ef2406ced3ef27393d4",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\Delta V: Hacim değişimi",
+      "V_0: İlk hacim",
+      "\\beta: Hacimsel genleşme katsayısı",
+      "\\Delta T: Sıcaklık değişimi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Sıcaklık Ölçekleri Arası Dönüşüm Formülü",
+    "ifade": "C = \\frac{5}{9}(F - 32) = \\frac{5}{9}(K - 273.15)",
+    "ne_zaman_kullanilir": "Farklı sıcaklık ölçekleri (Celsius, Fahrenheit, Kelvin) arasındaki değerleri birbirine dönüştürmek gerektiğinde kullanılır.",
+    "nasil_bulunur": "Fahrenheit'ten Celsius'a geçerken 32 çıkarılır ve 5/9 ile çarpılır. Kelvin'den Celsius'a geçerken 273.15 çıkarılır. Tersine çevirirken işlemler ters sırayla yapılır.",
+    "ornek": "Bir oda sıcaklığı 68°F ise, Celsius cinsinden kaç derece olduğunu bulalım. C = (5/9) * (68 - 32) = (5/9) * 36 = 20°C.",
+    "ipucu": "Kelvin ölçeğinde negatif sıcaklık yoktur (mutlak sıfır 0 K'dır). Fahrenheit'te suyun donma noktası 32°F, kaynama noktası 212°F'dir; Celsius'ta ise 0°C ve 100°C'dir. Bu farklar formüldeki sabitleri hatırlamaya yardımcı olur.",
+    "id": "d6a245581fdc53957764",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "C: Celsius (Santigrat) sıcaklık değeri",
+      "F: Fahrenheit sıcaklık değeri",
+      "K: Kelvin sıcaklık değeri"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "İdeal Gazlarda Basınç-Sıcaklık Doğrusallık Kuralı",
+    "ifade": "\\frac{P_1}{T_1} = \\frac{P_2}{T_2}",
+    "ne_zaman_kullanilir": "Hacmi sabit tutulan ideal bir gazın sıcaklığı değiştiğinde oluşan yeni basıncı hesaplamak için kullanılır.",
+    "nasil_bulunur": "Gaz yasalarından Gay-Lussac Yasası'ndan türetilmiştir; hacim ve madde miktarı sabitken basıncın mutlak sıcaklıkla doğru orantılı olduğu prensibine dayanır.",
+    "ornek": "Sabit hacimli bir kapta 300K sıcaklıktaki gazın basıncı 2 atm ise, sıcaklık 600K'ye çıkarıldığında basınç kaç atm olur? Cevap: 4 atm.",
+    "ipucu": "Sıcaklık değerlerini asla Celsius (°C) olarak kullanma, mutlaka Kelvin (K = °C + 273) birimine çevir.",
+    "id": "61695de448a1867b9a38",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "P1: İlk basınç",
+      "T1: İlk sıcaklık (Kelvin)",
+      "P2: Son basınç",
+      "T2: Son sıcaklık (Kelvin)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Katılarda Doğrusal Genleşme Uzunluk Formülü",
+    "ifade": "\\Delta L = L_0 \\cdot \\alpha \\cdot \\Delta T",
+    "ne_zaman_kullanilir": "Bir katı maddenin sıcaklığı arttığında boyunun ne kadar uzayacağını hesaplamak için kullanılır.",
+    "nasil_bulunur": "İlk uzunluk, maddenin cinsine özgü genleşme katsayısı ve sıcaklık farkının çarpımıyla bulunur.",
+    "ornek": "2 metre uzunluğundaki bir demir çubuğun sıcaklığı 10 derece artırıldığında, genleşme katsayısının 0.000012 olduğu varsayılırsa boyca uzama miktarı nedir?",
+    "ipucu": "Boyut artışı her zaman ilk uzunluğa ve sıcaklık farkına doğru orantılıdır.",
+    "id": "dd1db94649bb31b6e518",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\Delta L: Boydaki değişim miktarı",
+      "L_0: İlk uzunluk",
+      "\\alpha: Doğrusal genleşme katsayısı",
+      "\\Delta T: Sıcaklık değişimi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Saf Maddelerin Hal Değişiminde Sıcaklık Sabitliği Kuralı",
+    "ifade": "T_{\\text{hal değişimi}} = \\text{sabit}",
+    "ne_zaman_kullanilir": "Saf bir madde erime, donma, kaynama veya yoğuşma gibi bir hal değişimi sürecinden geçerken sıcaklığın nasıl davrandığını belirlemek için kullanılır.",
+    "nasil_bulunur": "Isı verildiği veya alındığı halde sıcaklık değerinin değişmediği gözlemlenir. Bu durum, enerjinin moleküller arası bağları kırmak veya kurmak için harcandığını gösterir.",
+    "ornek": "Buz 0°C'de erirken, dışarıdan ısı alsa bile sıcaklığı 0°C'de kalır. Tüm buz eridikten sonra sıcaklık yükselmeye başlar.",
+    "ipucu": "Hal değişimi sırasında termometre okuması durur; enerji 'sıcaklık' yerine 'durum' değiştirmek için kullanılır.",
+    "id": "ba2fb141f93f512c7435",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "T: Maddenin sıcaklığı",
+      "Q: Alınan veya verilen ısı enerjisi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Hacimsel Genleşme Genel Formülü",
+    "ifade": "\\Delta V = V_0 \\cdot \\beta \\cdot \\Delta T",
+    "ne_zaman_kullanilir": "Bir maddenin sıcaklığı arttığında toplam hacmindeki artışı hesaplamak için kullanılır.",
+    "nasil_bulunur": "İlk hacmin, maddenin cinsine özgü hacimsel genleşme katsayısı ve sıcaklık farkı ile çarpılmasıyla bulunur.",
+    "ornek": "Başlangıç hacmi 100 cm³ olan bir sıvının, genleşme katsayısı 0.001 /°C iken sıcaklığı 10°C artırılırsa hacim değişimi nedir?",
+    "ipucu": "Katılar için hacimsel genleşme katsayısı (\\beta), doğrusal genleşme katsayısının (\\alpha) yaklaşık üç katıdır (\\beta \\approx 3\\alpha).",
+    "id": "5a181d744814258dea9b",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\Delta V: Hacim değişimi",
+      "V_0: İlk hacim",
+      "\\beta: Hacimsel genleşme katsayısı",
+      "\\Delta T: Sıcaklık değişimi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Isı İletim Hızı (Fourier Yasası)",
+    "ifade": "Q/t = \\frac{k \\cdot A \\cdot \\Delta T}{d}",
+    "ne_zaman_kullanilir": "Bir malzemenin (duvar, cam, metal çubuk vb.) iki yüzeyi arasındaki sıcaklık farkı nedeniyle birim zamanda ne kadar ısı ilettiğini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Isı iletim hızı, malzemenin ısıl iletkenliği ve kesit alanı ile doğru orantılı; sıcaklık farkı ile doğru orantılı; ancak malzemenin kalınlığı ile ters orantılıdır.",
+    "ornek": "Kalınlığı 0.1 m, ısıl iletkenliği 0.04 W/m·K olan bir yalıtım levhasının 2 m²'lik kesitinden, yüzeyler arası sıcaklık farkı 20°C ise geçen ısı hızı: (0.04 * 2 * 20) / 0.1 = 16 W'tır.",
+    "ipucu": "Kalınlık (d) paydada olduğu için, yalıtım malzemelerinin kalınlığını artırmak ısı kaybını azaltır. Isıl iletkenliği (k) düşük olan malzemeler (yün, köpük) iyi yalıtkandır.",
+    "id": "ac83f2deb24405546b5f",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "Q/t: Isı iletim hızı (W veya J/s)",
+      "k: Isıl iletkenlik katsayısı (W/m·K)",
+      "A: Kesit alanı (m²)",
+      "\\Delta T: Sıcaklık farkı (K veya °C)",
+      "d: Malzeme kalınlığı (m)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Kritik Isı Dengesi Toplam Enerjisi",
+    "ifade": "\\sum Q_{alınan} = \\sum Q_{verilen}",
+    "ne_zaman_kullanilir": "Farklı sıcaklıklardaki maddeler ısı alışverişi yaparak ortak bir denge sıcaklığına ulaştığında kullanılır.",
+    "nasil_bulunur": "Sisteme dışarıdan ısı girmediği varsayılırsa, sıcaklığı artan maddelerin aldığı toplam ısının, sıcaklığı azalan maddelerin verdiği toplam ısıya eşit olduğu prensibiyle kurulur.",
+    "ornek": "100g 80°C su ile 100g 20°C su karıştırıldığında denge sıcaklığının bulunması.",
+    "ipucu": "Denklemi kurarken her madde için ayrı ayrı m.c.ΔT hesaplayıp toplayın; sıcaklığı düşen maddenin ΔT'sini (Tson - Tilk) şeklinde yazarsanız işaret hatasını önlersiniz.",
+    "id": "ea1b557091d028341809",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "Q: Isı enerjisi (Joule veya Kalori)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Sıfırıncı Termodinamik Yasası ve Termal Denge Kuralı",
+    "ifade": "T_A = T_B \\text{ ve } T_B = T_C \\implies T_A = T_C",
+    "ne_zaman_kullanilir": "İki cismin doğrudan temas etmeden, üçüncü bir cisim (termometre) aracılığıyla termal dengede olup olmadığını belirlemek veya sıcaklık ölçümünün fiziksel temelini anlamak için kullanılır.",
+    "nasil_bulunur": "Bu bir deneysel gözleme dayanan temel fizik yasasıdır. A ve B cisimleri ayrı ayrı C cismi ile termal dengeye ulaştığında, A ve B'nin birbirine temas ettirildiğinde de termal dengeye ulaşacağı kabul edilir.",
+    "ornek": "Bir termometre (C) önce su (A) ile dengeye gelir, sonra alkol (B) ile dengeye gelir. Eğer termometre her iki durumda da aynı sıcaklığı gösteriyorsa, su ve alkol de termal dengededir (aynı sıcaklıktadır).",
+    "ipucu": "Termometrenin neden çalıştığını açıklayan yasadır. 'A = B ve B = C ise A = C' mantığı, sıcaklığın ölçülebilir bir nicelik olmasını sağlar.",
+    "id": "8f0c5cdad0eac3a0aea6",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "T_A: A cisminin sıcaklığı",
+      "T_B: B cisminin sıcaklığı",
+      "T_C: C cisminin sıcaklığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Sıcaklık Farkı ile Isı Akışı Yönü Kuralı",
+    "ifade": "Q_{net} > 0 \\iff T_{kaynak} > T_{hedef}",
+    "ne_zaman_kullanilir": "İki veya daha fazla cisim termal temas halinde olduğunda, ısı enerjisinin hangi yönde akacağını belirlemek için kullanılır. Termodinamiğin ikinci yasasının temel bir uygulamasıdır.",
+    "nasil_bulunur": "Cisimlerin sıcaklıkları karşılaştırılır. Yüksek sıcaklığa sahip cisimden düşük sıcaklığa sahip cisme doğru ısı akışı gerçekleşir. Bu akış, iki cismin sıcaklıkları eşitlenene (termal dengeye ulaşılana) kadar devam eder.",
+    "ornek": "50°C'deki bir metal çubuk, 20°C'deki suya daldırıldığında, metalin kütlesi suyun kütlesinden çok daha az olsa bile, ısı metalden suya doğru akar. Çünkü T_metal > T_su.",
+    "ipucu": "Isı, sıcaklık değildir. Sıcaklık bir durum değişkeni, ısı ise enerji transferidir. Isı akışı yönü sadece sıcaklık farkına bağlıdır, cisimlerin kütlesine veya özgül ısılarına bağlı değildir (ancak denge sıcaklığı bunlara bağlıdır).",
+    "id": "56bb96558731cd8bd00e",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Q_{net}: Net ısı transferi (Joule)",
+      "T_{kaynak}: Isıyı veren cismin sıcaklığı (Kelvin veya Celsius)",
+      "T_{hedef}: Isıyı alan cismin sıcaklığı (Kelvin veya Celsius)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Isı ve Sıcaklık",
+    "ad": "Sıcaklık Farkı ile Mutlak Sıcaklık Orantısı",
+    "ifade": "\\Delta T_{^\\circ C} = \\Delta T_{K}",
+    "ne_zaman_kullanilir": "Bir cismin veya ortamın sıcaklık değişimi (artış veya azalış miktarı) Celsius ve Kelvin ölçeklerinde karşılaştırıldığında veya bir ölçekten diğerine geçişte sıcaklık farkı hesaplanırken kullanılır.",
+    "nasil_bulunur": "Celsius ve Kelvin ölçekleri arasındaki dönüşüm formülü T_K = T_C + 273.15'tir. İki farklı durum arasındaki fark alındığında (T_{K2} - T_{K1}) = (T_{C2} + 273.15) - (T_{C1} + 273.15) = T_{C2} - T_{C1} olur. Sabit terimler birbirini götürür.",
+    "ornek": "Bir suyun sıcaklığı 20°C'den 80°C'ye çıkarsa, sıcaklık farkı 60°C'dir. Aynı değişim Kelvin cinsinden 293.15 K'den 353.15 K'ye çıkış olarak ifade edilir ve fark yine 60 K'dir.",
+    "ipucu": "Sıcaklık *değerleri* farklıdır (273 farkı var), ancak sıcaklık *farkları* (delta T) her iki ölçek için de sayısal olarak aynıdır. 'Fark' kelimesine dikkat et.",
+    "id": "b08378ba93729efe0cca",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\Delta T_{^\\circ C}: Celsius ölçeğinde sıcaklık farkı",
+      "\\Delta T_{K}: Kelvin ölçeğinde sıcaklık farkı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Elektrik ve Manyetizma",
+    "ad": "Manyetik Kuvvet Vektörel Çarpım İlişkisi",
+    "ifade": "F = q \\cdot v \\cdot B \\cdot \\sin(\theta)",
+    "ne_zaman_kullanilir": "Üzeri yüklü bir parçacık, dış bir manyetik alana belirli bir açıyla girdiğinde üzerine etki eden manyetik kuvveti hesaplamak için kullanılır.",
+    "nasil_bulunur": "Yükün büyüklüğü, hızının değeri ve manyetik alanın şiddeti çarpılır; ardından bu değer hız ile alan arasındaki açının sinüsü ile çarpılarak bileşen etkisi bulunur.",
+    "ornek": "2 Coulomb yüklü bir parçacık 3 m/s hızla, 4 Tesla'lık bir manyetik alana 90 dereceyle girerse F = 2 * 3 * 4 * sin(90) = 24 N olur.",
+    "ipucu": "Eğer parçacık manyetik alana paralel ($\theta=0^\\circ$) girerse kuvvet sıfırdır; dik ($\theta=90^\\circ$) girerse maksimumdur.",
+    "id": "b87294ccb18041156e07",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F: Manyetik kuvvet (Newton)",
+      "q: Yük miktarı (Coulomb)",
+      "v: Parçacığın hızı (m/s)",
+      "B: Manyetik alan şiddeti (Tesla)",
+      "θ: Hız vektörü ile manyetik alan arasındaki açı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Sıvı Basıncı Dengesi Kuralı",
+    "ifade": "P_{sıvı} = h \\cdot d \\cdot g",
+    "ne_zaman_kullanilir": "Bir sıvı içerisinde belirli bir derinlikteki noktanın maruz kaldığı hidrostatik basıncı hesaplamak için kullanılır.",
+    "nasil_bulunur": "Derinlik, yoğunluk ve yerçekimi ivmesinin çarpımı ile bulunur.",
+    "ornek": "10 metre derinlikte, özkütlesi 1000 kg/m^3 olan suyun basıncı (g=10 alınırsa): 10 * 1000 * 10 = 100.000 Pa.",
+    "ipucu": "H-D-G şeklinde kodlayarak hatırlayabilirsin; 'Hadi Düşün Gözlemle'.",
+    "id": "d2fd8138fbe5ce4066a3",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "P_{sıvı}: Sıvının uyguladığı basınç (Pascal)",
+      "h: Derinlik (metre)",
+      "d: Sıvının özkütlesi (kg/m^3)",
+      "g: Yerçekimi ivmesi (m/s^2)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Batma Oranı Kuralı",
+    "ifade": "\\frac{V_{batan}}{V_{cisim}} = \\frac{\\rho_{cisim}}{\\rho_{sivi}}",
+    "ne_zaman_kullanilir": "Özkütlesi sıvının özkütlesinden küçük olan bir cismin, sıvı içinde dengede yüzerken ne kadarının batmış olduğunu veya ne kadarının dışarıda kaldığını bulmak için kullanılır.",
+    "nasil_bulunur": "Arşimet prensibi (Kaldırma Kuvveti = Cismin Ağırlığı) eşitliğinden türetilir. $F_k = G$ ise $\\rho_{sivi} \\cdot V_{batan} \\cdot g = \\rho_{cisim} \\cdot V_{cisim} \\cdot g$ olur. $g$'ler sadeleşir ve oran elde edilir.",
+    "ornek": "Özkütlesi 0.6 g/cm³ olan bir tahta parçası suya (1 g/cm³) atıldığında, hacminin %60'ı batar, %40'ı dışarıda kalır.",
+    "ipucu": "Cismin özkütlesi sıvının özkütlesine ne kadar yakınsa, cisim o kadar çok batar. Özkütleler eşitse cisim tamamen batar (askıda kalır).",
+    "id": "5987d9f63d3c6dc7f145",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "V_{batan}: Cismin sıvı içinde kalan hacmi",
+      "V_{cisim}: Cismin toplam hacmi",
+      "\\rho_{cisim}: Cismin özkütlesi",
+      "\\rho_{sivi}: Sıvının özkütlesi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Yüzme-Askıda Kalma Karşılaştırma İlkesi",
+    "ifade": "\\frac{\\rho_{cisim}}{\\rho_{sıvı}} < 1 \\implies \\text{Yüzme}, \\quad \\frac{\\rho_{cisim}}{\\rho_{sıvı}} = 1 \\implies \\text{Askıda Kalma}",
+    "ne_zaman_kullanilir": "Bir cismin sıvı içerisindeki konumunun (yüzme, askıda kalma veya batma) sadece yoğunluk değerlerine bakılarak hızlıca belirlenmesi gerektiğinde kullanılır.",
+    "nasil_bulunur": "Cismin özkütlesinin sıvının özkütlesine oranı hesaplanır; sonuç 1'den küçükse yüzer, 1'e eşitse askıda kalır.",
+    "ornek": "Özkütlesi $0.8 \text{ g/cm}^3$ olan bir cisim, özkütlesi $1 \text{ g/cm}^3$ olan suda yüzeyde kalır çünkü oran $0.8/1 = 0.8 < 1$'dir.",
+    "ipucu": "Oran 1'den büyük çıkarsa cisim dibe çöker (batar).",
+    "id": "9daf656c526719204621",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\rho_{cisim}: Cismin özkütlesi",
+      "\\rho_{sıvı}: Sıvının özkütlesi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Hidrostatik Basınç Derinlik Orantısı",
+    "ifade": "P = \\rho \\cdot g \\cdot h",
+    "ne_zaman_kullanilir": "Bir sıvının içinde belirli bir derinlikte oluşan basıncı hesaplamak için kullanılır. Dalgıçların, baraj duvarlarının veya su tanklarının alt kısımlarındaki basıncı belirlemek için idealdir.",
+    "nasil_bulunur": "Sıvının özkütlesi, yerçekimi ivmesi ve derinlik değerleri çarpılarak bulunur. Basınç, sıvının miktarından veya kabın şeklinden bağımsızdır; sadece derinliğe ve özkütleye bağlıdır.",
+    "ornek": "Özkütlesi 1000 kg/m³ olan suyun 5 metre derinliğindeki basıncı (g=10 m/s² alınırsa): P = 1000 * 10 * 5 = 50.000 Pa.",
+    "ipucu": "Derinlik (h) her zaman sıvının en üst yüzeyinden (serbest yüzeyden) aşağıya doğru ölçülür, kabın tabanından yukarıya doğru değil.",
+    "id": "9dd5b5614e63376b4296",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "P: Sıvı basıncı (Pascal, Pa)",
+      "\\rho: Sıvının özkütlesi (kg/m³)",
+      "g: Yerçekimi ivmesi (m/s², genelde 9.8 veya 10 alınır)",
+      "h: Sıvı yüzeyinden olan derinlik (m)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Kaldırma Kuvveti Hacimsel Paylaşım Yasası",
+    "ifade": "F_k = \rho_{sıvı} \\cdot V_{batan} \\cdot g",
+    "ne_zaman_kullanilir": "Bir cismin sıvı içerisindeki dengesini hesaplarken veya sıvının cisme uyguladığı yukarı yönlü net kuvveti bulmak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Sıvının yoğunluğu ile cismin yer değiştirdiği (battığı) hacim çarpılıp yerçekimi ivmesiyle genişletilerek bulunur.",
+    "ornek": "Yoğunluğu 1000 kg/m^3 olan suya 0.02 m^3 hacmiyle batan bir cismin kaldırma kuvvetini hesaplayınız. (g=10)",
+    "ipucu": "Cisim tamamen batmışsa V_{batan}, cismin toplam hacmine eşittir; ancak yüzüyorsa sadece suyun altında kalan kısım alınmalıdır.",
+    "id": "c24bd36638032b79cbc4",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F_k: Kaldırma kuvveti (Newton)",
+      "rho_{sıvı}: Sıvının özkütlesi (kg/m^3)",
+      "V_{batan}: Cismin sıvıya batan kısmının hacmi (m^3)",
+      "g: Yerçekimi ivmesi (m/s^2)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Özkütle Tabanlı Batma Derinliği Oranı",
+    "ifade": "\\frac{V_{batan}}{V_{toplam}} = \\frac{\\rho_{cisim}}{\\rho_{sıvı}}",
+    "ne_zaman_kullanilir": "Yüzen bir cismin toplam hacminin ne kadarının sıvı altında kaldığını hesaplamak veya karşılaştırmak için kullanılır.",
+    "nasil_bulunur": "Cismin özkütlesinin sıvının özkütlesine oranlanmasıyla batma oranı bulunur.",
+    "ornek": "Özkütlesi 0.6 g/cm³ olan bir cisim, 1 g/cm³ özkütleli suda yüzüyorsa, hacminin %60'ı batmış olur.",
+    "ipucu": "Eğer sonuç 1'den küçükse cisim yüzer, 1 ise askıda kalır, 1'den büyükse batar.",
+    "id": "02d0e4eb36686efb1872",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "V_batan: Cismin sıvıya gömülü olan hacmi",
+      "V_toplam: Cismin toplam hacmi",
+      "rho_cisim: Cismin özkütlesi",
+      "rho_sıvı: Sıvının özkütlesi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Yarı Batık Cisimlerin Denge Koşulu",
+    "ifade": "\\frac{V_{bat}}{V_{top}} = \\frac{\\rho_{cisim}}{\\rho_{sıvı}}",
+    "ne_zaman_kullanilir": "Bir cismin sıvı içerisinde yüzdüğü (denge durumunda olduğu) ve hangi oranla battığının hesaplanması gerektiği durumlarda kullanılır.",
+    "nasil_bulunur": "Cismin ağırlığı ile ona etki eden kaldırma kuvvetinin birbirine eşitlenmesi ($\text{G} = \text{F}_k$) sonucu türetilir.",
+    "ornek": "Özkütlesi $0.7 \\, \text{g/cm}^3$ olan bir buz kalıbı, özkütlesi $1 \\, \text{g/cm}^3$ olan suda yüzüyorsa, hacminin %70'i batmış olur.",
+    "ipucu": "Hacim oranı her zaman özkütle oranına eşittir; eğer $\\rho_{cisim}$ sıvının yarısı kadarsa, cismin yarısı batar.",
+    "id": "6bbb51967f03ca949b42",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "V_{bat}: Cismin sıvıya batan hacmi",
+      "V_{top}: Cismin toplam hacmi",
+      "\\rho_{cisim}: Cismin özkütlesi",
+      "\\rho_{sıvı}: Sıvının özkütlesi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Açık Hava Basıncı ve Sıvı Derinliği Dönüşüm Kuralı",
+    "ifade": "P_{toplam} = P_{atm} + \\rho g h",
+    "ne_zaman_kullanilir": "Bir sıvının içindeki bir noktanın mutlak basıncını hesaplamak veya açık hava basıncının etkisini sıvı basıncına eklemek gerektiğinde kullanılır. Özellikle dalış, barometre veya kapalı kaplardaki basınç hesaplamalarında geçerlidir.",
+    "nasil_bulunur": "Sıvının sadece kendi ağırlığından kaynaklanan basınç (Gauge Basınç, \\rho g h) ile ortamın açık hava basıncı (P_{atm}) toplanır. Eğer soruda 'gauge basınç' veya 'fazla basınç' istenirse P_{atm} ihmal edilir veya çıkarılır; 'mutlak basınç' istenirse eklenir.",
+    "ornek": "Deniz seviyesinde (P_{atm} = 101325 Pa) suyun 10 metre derinliğindeki mutlak basıncı hesaplayınız. (Su özkütlesi \\rho = 1000 kg/m^3, g = 10 m/s^2).",
+    "ipucu": "Soruda 'mutlak basınç' veya 'toplam basınç' kelimeleri geçiyorsa mutlaka P_{atm} eklenmelidir. Sadece 'sıvı basıncı' deniyorsa genellikle \\rho g h yeterlidir. Birimlerin SI sisteminde (Pa, kg/m^3, m/s^2, m) olduğundan emin olun.",
+    "id": "29020834e34b7c2c9466",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "P_{toplam}: Mutlak (Toplam) Basınç (Pa)",
+      "P_{atm}: Açık Hava Basıncı (Pa)",
+      "\\rho: Sıvının Özkütlesi (kg/m^3)",
+      "g: Yerçekimi İvmesi (m/s^2)",
+      "h: Sıvı Yüzeyinden Derinlik (m)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Açık Uçlu Kollarda Sıvı Yüksekliği Farkı Kuralı",
+    "ifade": "h_1 = h_2 \\cdot \\frac{\\rho_2}{\\rho_1}",
+    "ne_zaman_kullanilir": "İki farklı özkütleli sıvının, U borusu gibi açık uçlu bir kapta veya birbirine bağlı kaplarda dengede olduğu durumlarda, sıvı seviyeleri arasındaki ilişkiyi bulmak için kullanılır.",
+    "nasil_bulunur": "Denge noktasında (genellikle iki sıvının temas ettiği yatay düzlemde) her iki koldaki basınçların eşit olduğu varsayılır. P_1 = P_2 eşitliğinden \\rho_1 \\cdot g \\cdot h_1 = \\rho_2 \\cdot g \\cdot h_2 bağıntısı elde edilir. g (yerçekimi ivmesi) sadeleşerek h_1 \\cdot \\rho_1 = h_2 \\cdot \\rho_2 kuralına ulaşılır.",
+    "ornek": "Bir U borusunda su (\\rho=1000 kg/m^3) ve cıva (\\rho=13600 kg/m^3) dengededir. Cıva kolundaki yükseklik 10 cm ise, su kolundaki yükseklik h_su = 10 \\cdot \\frac{13600}{1000} = 136 cm olur.",
+    "ipucu": "Özkütlesi büyük olan sıvının yüksekliği daha az, özkütlesi küçük olan sıvının yüksekliği daha fazladır. 'Ağır sıvı alçak durur' şeklinde ezberlenebilir.",
+    "id": "fb5479166a0631f3535c",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "h_1: 1. sıvının yüksekliği (m)",
+      "h_2: 2. sıvının yüksekliği (m)",
+      "\\rho_1: 1. sıvının özkütlesi (kg/m^3)",
+      "\\rho_2: 2. sıvının özkütlesi (kg/m^3)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Hapsedilmiş Gaz Basıncı - Hacim Ters Orantı İlişkisi",
+    "ifade": "P_1 \\cdot V_1 = P_2 \\cdot V_2",
+    "ne_zaman_kullanilir": "Sabit sıcaklıkta, kapalı bir kap içerisindeki gazın hacmi veya basıncı değiştirildiğinde yeni durumu hesaplamak için kullanılır.",
+    "nasil_bulunur": "Gazın başlangıçtaki basınç ve hacminin çarpımı, son durumdaki basınç ve hacmin çarpımına eşittir.",
+    "ornek": "2 atm basınç altındaki 4 litrelik bir gaz örneğinin basıncı 4 atm'ye çıkarılırsa hacmi kaç litre olur? (Cevap: 2 L)",
+    "ipucu": "Basınç artarsa hacim aynı oranda azalır; bu ters orantılı bir ilişkidir.",
+    "id": "0d9e84f99746b712a69a",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "P1: İlk basınç",
+      "V1: İlk hacim",
+      "P2: Son basınç",
+      "V2: Son hacim"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Görünür Ağırlık ve Özkütle Orantısı Kuralı",
+    "ifade": "G_{\\text{görünür}} = G_{\\text{gerçek}} \\cdot \\left( 1 - \\frac{d_{\\text{sıvı}}}{d_{\\text{cisim}}} \\right)",
+    "ne_zaman_kullanilir": "Bir cismin havadaki ağırlığı ve özkütlesi biliniyorken, belirli bir sıvı içindeki görünür ağırlığını (dinamometre okumasını) hızlıca bulmak için kullanılır. Özellikle cismin tamamen batık olduğu durumlar için idealdir.",
+    "nasil_bulunur": "Arşimet prensibinden türetilir. Kaldırma kuvveti $F_k = V \\cdot d_{\\text{sıvı}} \\cdot g$ ve cismin ağırlığı $G = V \\cdot d_{\\text{cisim}} \\cdot g$ olduğundan, $F_k = G \\cdot \\frac{d_{\\text{sıvı}}}{d_{\\text{cisim}}}$ olur. Görünür ağırlık $G_{\\text{görünür}} = G - F_k$ olduğundan, $G$ parantezine alınırsa ifade elde edilir.",
+    "ornek": "Havadaki ağırlığı 100 N olan, özkütlesi 5 g/cm³ olan bir taş, özkütlesi 1 g/cm³ olan suya tamamen batırıldığında dinamometre kaç N okur?",
+    "ipucu": "Özkütleler aynı birimde olmalıdır. Eğer cismin özkütlesi sıvınınkinden büyükse parantez içi pozitif kalır ve cisim batar. Cismin özkütlesi sıvıya eşitse görünür ağırlık sıfır olur (askıda kalma).",
+    "id": "26d39697b234caa7d984",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "G_görünür: Cismin sıvı içindeki tartılan ağırlığı (N)",
+      "G_gerçek: Cismin havadaki ağırlığı (N)",
+      "d_sıvı: Sıvının özkütlesi (g/cm³ veya kg/m³)",
+      "d_cisim: Cismin özkütlesi (g/cm³ veya kg/m³)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Kaldırma Kuvveti ve Ağırlık Dengesi Eşitliği",
+    "ifade": "F_k = G_{cisim} \\iff \\rho_{sivi} \\cdot V_{batan} \\cdot g = m_{cisim} \\cdot g",
+    "ne_zaman_kullanilir": "Bir cisim sıvı içinde dengede kaldığında (yüzüyor veya askıda kalıyor) ve cismin kütlesi veya sıvının özkütlesi bilinirken, batan hacim veya diğer değişkenler sorulduğunda kullanılır.",
+    "nasil_bulunur": "Cisim dengede olduğu için net kuvvet sıfırdır. Yukarı yönlü kaldırma kuvveti (F_k) aşağı yönlü ağırlık kuvvetine (G) eşitlenir. F_k = \\rho_{sivi} \\cdot V_{batan} \\cdot g ve G = m \\cdot g formülleri birbirine eşitlenerek g'ler sadeleştirilir ve istenen değişken çekilir.",
+    "ornek": "Kütlesi 500 g olan bir tahta parçası suyun içinde yüzüyor. Suyun özkütlesi 1000 kg/m^3 olduğuna göre, tahtanın su içinde kalan hacmi kaç cm^3'tür? (g=10 m/s^2 alınsa da sadeleşir).",
+    "ipucu": "g (yerçekimi ivmesi) her iki tarafta da olduğu için sadeleşir. Bu nedenle denge durumunda cismin kütlesi ile sıvının özkütlesi ve batan hacim arasındaki ilişki g'den bağımsızdır. Birimlerin SI sisteminde (kg, m^3, N) olduğundan emin olun.",
+    "id": "03e7034c7a7e7c6909cc",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F_k: Kaldırma kuvveti (N)",
+      "G_{cisim}: Cismin ağırlığı (N)",
+      "\\rho_{sivi}: Sıvının özkütlesi (kg/m^3)",
+      "V_{batan}: Cismin sıvı içinde kalan hacmi (m^3)",
+      "g: Yerçekimi ivmesi (m/s^2)",
+      "m_{cisim}: Cismin kütlesi (kg)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Kaldırma Kuvveti ve Basınç Farkı İlişkisi",
+    "ifade": "F_k = (P_{alt} - P_{ust}) \\cdot A",
+    "ne_zaman_kullanilir": "Cismin tamamen veya kısmen sıvı içinde olduğu durumlarda, kaldırma kuvvetini doğrudan basınç farkı üzerinden hesaplamak istendiğinde kullanılır. Özellikle cismin derinliği veya üst-alt yüzey basınçları verildiğinde pratik bir yöntemdir.",
+    "nasil_bulunur": "Kaldırma kuvveti, sıvının cismin alt yüzeyine yukarı doğru uyguladığı kuvvet ile üst yüzeyine aşağı doğru uyguladığı kuvvet arasındaki farktır. Kuvvet = Basınç x Alan olduğundan, net kaldırma kuvveti (P_alt - P_ust) x A formülüyle bulunur. Bu, Arşimet prensibinin (F_k = V_batık * d_sıvı * g) basınç tanımı üzerinden türetilmiş halidir.",
+    "ornek": "Bir küpün üst yüzeyi su yüzeyinden 2 m derinde, alt yüzeyi 3 m derinde olsun. Küpün taban alanı 0.5 m^2 ise kaldırma kuvveti nedir? (d_su = 1000 kg/m^3, g = 10 N/kg). P_ust = 1000*10*2 = 20000 Pa, P_alt = 1000*10*3 = 30000 Pa. F_k = (30000 - 20000) * 0.5 = 5000 N.",
+    "ipucu": "Basınç derinlikle arttığı için P_alt her zaman P_ust'tan büyüktür. Cismin yan yüzeylerindeki basınç kuvvetleri yatay yönde birbirini götürür, bu nedenle sadece alt ve üst yüzeyler arasındaki dikey basınç farkı kaldırma kuvvetini oluşturur.",
+    "id": "65764629be27de83e57f",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F_k: Kaldırma kuvveti (N)",
+      "P_{alt}: Cismin alt yüzeyindeki basınç (Pa)",
+      "P_{ust}: Cismin üst yüzeyindeki basınç (Pa)",
+      "A: Cismin yatay kesit alanı (m^2)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basınç ve Kaldırma Kuvveti",
+    "ad": "Daldırılan Cisimlerin Toplam Kaldırma Kuvveti Kat sayısı",
+    "ifade": "F_{toplam} = \\sum_{i=1}^{n} (V_{batik, i} \\cdot d_{sıvı} \\cdot g)",
+    "ne_zaman_kullanilir": "Birden fazla cismin aynı sıvı içerisinde bulunduğu ve toplam yukarı yönlü itkinin hesaplanması gerektiği durumlarda kullanılır.",
+    "nasil_bulunur": "Her bir cismin yer değiştirdiği sıvının ağırlığı ayrı ayrı hesaplanıp toplanarak bulunur.",
+    "ornek": "0.1 m³ ve 0.2 m³ hacmindeki iki cisim suyun (d=1000 kg/m³) içine tamamen batırılırsa toplam kaldırma kuvveti nedir? (g=10)",
+    "ipucu": "Eğer tüm cisimler tamamen batmışsa, toplam batan hacim üzerinden tek seferde işlem yapılabilir.",
+    "id": "fb4f517839cc2cbb6957",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F_toplam: Toplam kaldırma kuvveti",
+      "V_batik: Her bir cismin sıvıya batan hacmi",
+      "d_sıvı: Sıvının özkütlesi",
+      "g: Yerçekimi ivmesi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Optik",
+    "ad": "Küresel Aynalarda Görüntü Konumu ve Boyutu İlişkisi",
+    "ifade": "\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}",
+    "ne_zaman_kullanilir": "Çukur veya tümsek aynalarda, cismin konumuna göre görüntünün nerede oluşacağını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Aynanın odak uzaklığı ile cisim ve görüntü mesafeleri arasındaki ters toplam ilişkisinden türetilmiştir.",
+    "ornek": "Odak uzaklığı 10 cm olan çukur aynada, aynadan 15 cm uzağa konulan bir cismin görüntüsü nerededir?",
+    "ipucu": "Tümsek aynalar için f değeri negatif, çukur aynalar için pozitif alınmalıdır. Sanal görüntülerde di negatif değer alır.",
+    "id": "89a06353a7de97214d05",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "f: Odak uzaklığı",
+      "do: Nesnenin aynaya olan uzaklığı",
+      "di: Görüntünün aynaya olan uzaklığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Optik",
+    "ad": "İnce Kenarlı Merceklerde Güç ve Odak Uzaklığı İlişkisi",
+    "ifade": "P = \\frac{1}{f}",
+    "ne_zaman_kullanilir": "Merceklerin ışığı kırma yeteneğini (gücünü) hesaplamak veya odak uzaklığından güç, güçten odak uzaklığı bulmak gerektiğinde kullanılır. Özellikle gözlük camı numaraları (diyoptri) ile odak uzaklığı arasındaki dönüşümlerde temel formüldür.",
+    "nasil_bulunur": "Mercek gücü (P), odak uzaklığının (f) tersidir. Odak uzaklığı metre cinsinden verilmelidir. Eğer odak uzaklığı santimetre veya milimetre cinsinden verilmişse, önce metreye çevrilmelidir. Pozitif odak uzaklığı yakınsak (ince kenarlı) merceği, negatif odak uzaklığı ıraksak (kalın kenarlı) merceği gösterir; bu durumda güç de aynı işareti taşır.",
+    "ornek": "Odak uzaklığı 20 cm olan ince kenarlı bir merceğin gücü nedir? f = 20 cm = 0.2 m. P = 1 / 0.2 = 5 D.",
+    "ipucu": "Birim hatası yapmamak için 'f' her zaman metre cinsinden olmalıdır. 1 D = 1 m⁻¹. Odak uzaklığı küçüldükçe mercek gücü artar (daha güçlü kırma).",
+    "id": "bbe6d7c6186b90b9d54b",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "P: Mercek gücü (Diyoptri, D)",
+      "f: Odak uzaklığı (Metre, m)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Vektörler",
+    "ad": "Vektörün Bileşenleri Üzerinden Yönlü Açısı (Atan2 Kuralı)",
+    "ifade": "\\theta = \\operatorname{atan2}(y, x)",
+    "ne_zaman_kullanilir": "Bir vektörün x ve y bileşenleri bilindiğinde, vektörün standart konumda (başlangıç noktası orijin) pozitif x-ekseni ile yaptığı açıyı doğru çeyrekte bulmak için kullanılır. Basit arctan(y/x) kullanıldığında çeyrek belirsizliği oluşur; bu kural bunu giderir.",
+    "nasil_bulunur": "Vektörün x ve y bileşenleri alınır. atan2(y, x) fonksiyonu, x ve y'nin işaretlerine bakarak açının hangi çeyrekte olduğunu otomatik olarak belirler. Sonuç genellikle (-π, π] veya (-180°, 180°] aralığında döner.",
+    "ornek": "Vektör v = (-3, 4) olsun. x=-3, y=4. Basit arctan(4/-3) ≈ -53.13° verir (4. çeyrek), ancak vektör 2. çeyrektedir. atan2(4, -3) ≈ 126.87° verir. Bu, doğru açıdır.",
+    "ipucu": "Basit arctan(y/x) sadece 1. ve 4. çeyrekler için doğrudur. x negatifse (2. ve 3. çeyrekler), basit arctan yanlış çeyreği verir. atan2(y, x) kullanmak, 'x negatifse 180 derece ekle' gibi ek kontrolleri otomatikleştirir. Hesap makinesinde atan2 fonksiyonu yoksa, x<0 ise arctan(y/x)+180° (veya +π) kuralını elle uygulayın.",
+    "id": "8d1f7961fadb0920d001",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\theta: Vektörün pozitif x-ekseni ile yaptığı saat yönünün tersine açı (radyan veya derece)",
+      "x: Vektörün x bileşeni",
+      "y: Vektörün y bileşeni",
+      "\\operatorname{atan2}: Dört çeyreği ayırt eden ters tanjant fonksiyonu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Vektörler",
+    "ad": "İki Vektör Arasındaki Açının Kosinüs Teoremi Yaklaşımı",
+    "ifade": "\\cos(\\theta) = \\frac{\\vec{A} \\cdot \\vec{B}}{|\\vec{A}| |\\vec{B}|}",
+    "ne_zaman_kullanilir": "İki vektörün bileşenleri verildiğinde, bu iki vektör arasında kalan dar veya geniş açıyı bulmak için kullanılır.",
+    "nasil_bulunur": "Pay kısmına vektörlerin karşılıklı bileşenlerinin çarpımlarının toplamı yazılır; payda kısmına ise her iki vektörün boylarının çarpımı yazılarak oranlanır.",
+    "ornek": "A(3, 0) ve B(0, 4) vektörleri için cos(θ) = (3*0 + 0*4) / (3 * 4) = 0 olur, yani açı 90 derecedir.",
+    "ipucu": "Eğer sonuç 0 çıkarsa vektörler diktir, 1 çıkarsa aynı yönlüdür, -1 çıkarsa zıt yönlüdür.",
+    "id": "10f9c5e999f12271a2ff",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\theta: İki vektör arasındaki açı",
+      "\\vec{A} \\cdot \\vec{B}: A ve B vektörlerinin skaler çarpımı",
+      "|\\vec{A}|: A vektörünün büyüklüğü",
+      "|\\vec{B}|: B vektörünün büyüklüğü"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bağıl Hareket",
+    "ad": "Bağıl Hız Vektör Toplama Kuralı",
+    "ifade": "\\vec{v}_{A/B} = \\vec{v}_A - \\vec{v}_B",
+    "ne_zaman_kullanilir": "İki cismin birbirine göre hareketini (yaklaşma, uzaklaşma veya yan geçme hızını) hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Gözlemci olarak kabul edilen cismin (B) hızı, diğer cismin (A) hızından vektörel olarak çıkarılır. İşaretler, seçilen pozitif yön dikkate alınarak belirlenir.",
+    "ornek": "A arabası doğuya 20 m/s, B arabası doğuya 15 m/s hızla gidiyorsa, A'nın B'ye göre hızı 20 - 15 = 5 m/s (doğu) olur.",
+    "ipucu": "Formülü ezberlerken 'Gözlemci B ise, B'yi A'dan çıkar' mantığını kur. Eğer cisimler aynı yönde gidiyorsa hızları farkı, zıt yönde gidiyorsa hızları toplamı alınır.",
+    "id": "719b281fadf24a281b2b",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\vec{v}_{A/B}: A cisminin B cismine göre bağıl hızı",
+      "\\vec{v}_A: A cisminin yer gözlemcisine göre hızı",
+      "\\vec{v}_B: B cisminin yer gözlemcisine göre hızı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Newton'un Hareket Yasaları",
+    "ad": "Net Kuvvet ve İvme İlişkisi",
+    "ifade": "F_{net} = m \\cdot a",
+    "ne_zaman_kullanilir": "Bir cismin üzerine etki eden toplam kuvvet bilindiğinde veya hesaplanmak istendiğinde, bu kuvvetin cisimde oluşturduğu ivmeyi bulmak için kullanılır.",
+    "nasil_bulunur": "Cisme etki eden tüm vektörel kuvvetlerin toplamı alınır ve kütle ile ivmenin çarpımına eşitlenir.",
+    "ornek": "5 kg kütleli bir cisme 20 N'luk net kuvvet uygulanırsa ivmesi 4 m/s^2 olur.",
+    "ipucu": "Kuvvet ve ivme her zaman aynı yönlüdür; net kuvvet sıfırsa ivme de sıfırdır.",
+    "id": "7ef8e49ef5e98db22d8e",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F_{net}: Net kuvvet (Newton)",
+      "m: Kütle (kg)",
+      "a: İvme (m/s^2)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Newton'un Hareket Yasaları",
+    "ad": "Sürtünmeli Yüzeyde Net Kuvvet Dengesi",
+    "ifade": "F_{net} = F_{uygulanan} - \\mu \\cdot m \\cdot g \\cdot \\cos(\theta)",
+    "ne_zaman_kullanilir": "Bir cismin sürtünmeli bir yüzey üzerinde hareket ettirilmeye çalışıldığı veya hareket halindeki net kuvvetin hesaplanması gerektiği durumlarda kullanılır.",
+    "nasil_bulunur": "Uygulanan kuvvetten, normal kuvvet ile sürtünme katsayısının çarpımı olan sürtünme kuvveti çıkarılarak bulunur.",
+    "ornek": "5 kg kütleli bir cisme yatayda 20 N kuvvet uygulanıyor, sürtünme katsayısı 0.2 ve g=10 ise; F_{net} = 20 - (0.2 * 5 * 10) = 10 N.",
+    "ipucu": "Yatay düzlemde theta 0 olduğu için cos(0)=1 olur ve formül sadeleşir.",
+    "id": "9331ab99ba02c0ae0418",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F_{net}: Net kuvvet (N)",
+      "F_{uygulanan}: Uygulanan dış kuvvet (N)",
+      "\\mu: Sürtünme katsayısı",
+      "m: Kütle (kg)",
+      "g: Yerçekimi ivmesi (m/s^2)",
+      "heta: Eğik düzlem açısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Newton'un Hareket Yasaları",
+    "ad": "İvme-Kuvvet Orantısı ve Kütle Sabitliği",
+    "ifade": "a = \\frac{F_{net}}{m}",
+    "ne_zaman_kullanilir": "Bir cismin kütlesi ve üzerine etki eden net kuvvet bilindiğinde, cismin ivmesini hesaplamak için kullanılır. Ayrıca, kütle sabitken kuvvet ile ivme arasındaki doğrusal ilişkiyi analiz etmek için tercih edilir.",
+    "nasil_bulunur": "Newton'un İkinci Yasası'nın temel formülü F_net = m * a eşitliğinden, ivmeyi (a) yalnız bırakmak için her iki tarafın kütle (m) değerine bölünmesiyle elde edilir.",
+    "ornek": "5 kg kütleli bir kutuya 20 N net kuvvet uygulandığında ivme: a = 20 / 5 = 4 m/s² olur.",
+    "ipucu": "Kütle arttıkça aynı kuvvet altında ivme azalır; bu nedenle ivme, kütle ile ters orantılıdır. Hesaplama yaparken birimlerin SI sisteminde (kg, N, m/s²) olduğundan emin olun.",
+    "id": "e2b8105108b700a1bf95",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "a: İvme (m/s²)",
+      "F_net: Cisim üzerine etki eden net kuvvet (N)",
+      "m: Cismin kütlesi (kg)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Newton'un Hareket Yasaları",
+    "ad": "Asansör İçindeki Görünür Ağırlık Hesabı",
+    "ifade": "N = m(g \\pm a)",
+    "ne_zaman_kullanilir": "Bir asansör içerisinde bulunan kişinin veya cismin zemine uyguladığı baskının (normal kuvvetin) hesaplanması gerektiğinde kullanılır.",
+    "nasil_bulunur": "Net kuvvet yasası ($\\sum F = ma$) uygulanarak; yukarı yönlü hareketlerde yerçekimine ivme eklenir (+), aşağı yönlü hareketlerde çıkarılır (-).",
+    "ornek": "80 kg kütleli bir kişi, $2\text{ m/s}^2$ ivme ile yukarı çıkan bir asansördeyse; $N = 80(10 + 2) = 960\text{ N}$ olur.",
+    "ipucu": "Hızlanma yönü yukarıysa kişi kendini daha ağır, aşağıyaysa daha hafif hisseder.",
+    "id": "8fbc0803aa13610b67d1",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "N: Normal kuvvet (Görünür ağırlık)",
+      "m: Cismin kütlesi",
+      "g: Yerçekimi ivmesi",
+      "a: Asansörün ivmesi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Newton'un Hareket Yasaları",
+    "ad": "İç Kuvvetlerin Net Etkisi Sıfırlığı",
+    "ifade": "\\sum \\vec{F}_{iç} = 0",
+    "ne_zaman_kullanilir": "Bir sistemdeki cisimlerin birbirine uyguladığı kuvvetlerin (iç kuvvetlerin) sistemin toplam momentumunu veya kütle merkezi ivmesini değiştirip değiştirmediğini analiz ederken kullanılır.",
+    "nasil_bulunur": "Newton'un Üçüncü Yasası'na göre, her etki kuvvetine eşit büyüklükte ve zıt yönde bir tepki kuvveti vardır. Sistem içindeki tüm çiftler toplandığında vektörel toplam sıfır olur.",
+    "ornek": "İki buz patencisi birbirini ittiğinde, her biri diğerine eşit ve zıt kuvvet uygular. Bu iç kuvvetler toplam momentumu korur; sistem dışarıdan bir kuvvet görmedikçe kütle merkezi hızı değişmez.",
+    "ipucu": "İç kuvvetler sistemin 'iç düzenini' (şekil, iç gerilme) değiştirebilir ancak sistemin 'dış hareketini' (kütle merkezi ivmesi) doğrudan değiştiremez. Dış kuvvet yoksa kütle merkezi ivmesi sıfırdır.",
+    "id": "ce782efee6a268231647",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\vec{F}_{iç}: Sistem içindeki cisimler arasında etkileşen kuvvetler",
+      "\\sum: Toplam sembolü"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bir Boyutta Sabit İvmeli Hareket",
+    "ad": "Zamansız Hız-Yol İlişkisi",
+    "ifade": "v_{son}^2 = v_{ilk}^2 + 2 \\cdot a \\cdot \\Delta x",
+    "ne_zaman_kullanilir": "Soru içerisinde zaman (t) değişkeni verilmediğinde ve istenmediğinde, hız ile yer değiştirme arasındaki ilişkiyi bulmak için kullanılır.",
+    "nasil_bulunur": "Hız denklemi olan v=v0+at'den t çekilip konum denkleminde yerine yazılarak türetilir.",
+    "ornek": "İlk hızı 10 m/s olan bir araç, 2 m/s² ivme ile hızlanarak 24 metre yol aldığında son hızı kaç olur? (10^2 + 2*2*24 = 100 + 96 = 196 -> v=14)",
+    "ipucu": "Eğer cisim yavaşlıyorsa ivme (a) değerini negatif almayı unutmayın.",
+    "id": "0baf0a2526274ddacea5",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "v_{son}: Son hız",
+      "v_{ilk}: İlk hız",
+      "a: Sabit ivme",
+      "Δx: Yer değiştirme"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bir Boyutta Sabit İvmeli Hareket",
+    "ad": "Ortalama Hız Yöntemi ile Yol Hesabı",
+    "ifade": "x = \\frac{v_0 + v}{2} \\cdot t",
+    "ne_zaman_kullanilir": "İvme (a) değeri bilinmediğinde veya hesaplanmak istenmediğinde, ancak ilk hız, son hız ve süre biliniyorsa yol uzunluğunu bulmak için kullanılır.",
+    "nasil_bulunur": "Sabit ivmeli harekette hız-zaman grafiği altında kalan alan (trapez alanı) alınan yola eşittir. Trapez alanı formülü (tabanlar toplamı x yükseklik / 2) kullanılarak türetilir.",
+    "ornek": "Bir araç 10 m/s hızla hareket ederken sabit ivme ile 30 m/s hıza ulaşıyor. Bu hızlanma 5 saniye sürdüğüne göre aracın aldığı yol kaç metredir?",
+    "ipucu": "İvme soruda verilmediyse veya sorulmadıysa, bu formül 'zamansız' veya 'ivmesiz' yol formülü olarak düşünülebilir. Hızların ortalaması alınarak süre ile çarpılır.",
+    "id": "7339e93ceacfa1d27021",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "x: Alınan yol (m)",
+      "v_0: İlk hız (m/s)",
+      "v: Son hız (m/s)",
+      "t: Geçen süre (s)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bir Boyutta Sabit İvmeli Hareket",
+    "ad": "Sıfırıncı Saniye Yer Değiştirme Kuralı",
+    "ifade": "\\Delta x_n = v_0 + \\frac{(2n-1)a}{2}",
+    "ne_zaman_kullanilir": "Toplam süre yerine sadece belirli bir saniye aralığındaki (örneğin sadece 5. saniyede alınan yol) yer değiştirmeyi bulmak istendiğinde kullanılır.",
+    "nasil_bulunur": "t=n anındaki konumdan t=(n-1) anındaki konumun çıkarılmasıyla türetilir.",
+    "ornek": "İlk hızı 2 m/s ve ivmesi 4 m/s² olan araç 3. saniyede kaç metre yol alır? n=3 için: 2 + ((2*3-1)*4)/2 = 2 + 10 = 12m.",
+    "ipucu": "Tüm sürenin toplam yolu değil, sadece o 'dilimdeki' hareketi hesaplar.",
+    "id": "d4c9ed968070317ffc36",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\Delta x_n: n. saniyedeki yer değiştirme",
+      "v_0: İlk hız",
+      "n: Saniyenin sırası (1., 2., ...)",
+      "a: Sabit ivme"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Bir Boyutta Sabit İvmeli Hareket",
+    "ad": "Ardışık Saniyeler Yer Değiştirme Oranı",
+    "ifade": "\\Delta x_{n} = v_0 + \\frac{(2n-1)a}{2}",
+    "ne_zaman_kullanilir": "Toplam süre yerine sadece belirli bir saniye aralığında (örneğin 'sadece 4. saniyede') alınan yer değiştirmeyi bulmak istendiğinde kullanılır.",
+    "nasil_bulunur": "n saniye sonundaki toplam yoldan (n-1) saniye sonundaki toplam yol çıkarılarak türetilir.",
+    "ornek": "İlk hızı 0 m/s ve ivmesi 2 m/s² olan bir araç 3. saniyede kaç metre yol alır? $\\Delta x_{3} = 0 + ((2*3-1)*2)/2 = 5$ metre.",
+    "ipucu": "Eğer cisim durgun halden başlıyorsa ($v_0=0$), ardışık saniyelerde alınan yollar $1, 3, 5, 7...$ şeklinde tek sayıların katları oranında artar.",
+    "id": "d119a3c89dfebdc48a1c",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\Delta x_{n}: n. saniyede alınan yol",
+      "v_0: İlk hız",
+      "a: Sabit ivme",
+      "n: Saniyenin sırası (1., 2., ...)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İki Boyutta Hareket",
+    "ad": "Yörünge Denkleminin Türevi ile Anlık Hız Bileşenleri",
+    "ifade": "v_x = \\frac{dx}{dt}, \\quad v_y = \\frac{dy}{dt} = \\frac{dy}{dx} \\cdot v_x",
+    "ne_zaman_kullanilir": "Cismin yörünge denklemi y=f(x) olarak verildiğinde ve x eksenindeki hızı bilindiğinde, y eksenindeki anlık hızı doğrudan bulmak için kullanılır. Zaman değişkeni t açıkça verilmediğinde veya yörünge geometrisi üzerinden hız analizi yapıldığında tercih edilir.",
+    "nasil_bulunur": "1. Yörünge denklemi y=f(x) ise, bu ifadenin x'e göre türevi alınır (dy/dx). 2. Bu türev, yörünge üzerindeki herhangi bir noktadaki teğet eğimini verir. 3. Zincir kuralı gereği v_y = (dy/dx) * v_x formülü uygulanır. 4. v_x değeri yerine konularak v_y hesaplanır.",
+    "ornek": "Bir cismin yörüngesi y = 2x^2 - 3x olarak verilmiştir. x=2 m konumunda v_x = 5 m/s ise v_y kaç m/s'dir? Çözüm: dy/dx = 4x - 3. x=2 için dy/dx = 4(2)-3 = 5. v_y = 5 * 5 = 25 m/s.",
+    "ipucu": "Yörünge denklemi parabolik (atış hareketi) ise dy/dx türevi, o noktadaki hız vektörünün yatay bileşene oranını verir. Eğim pozitifse v_y pozitif, negatifse v_y negatiftir.",
+    "id": "2aaea15fd5f09cf46cd3",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "v_x: x eksenindeki anlık hız bileşeni (m/s)",
+      "v_y: y eksenindeki anlık hız bileşeni (m/s)",
+      "x: yatay konum (m)",
+      "y: düşey konum (m)",
+      "t: zaman (s)",
+      "\\frac{dy}{dx}: Yörünge eğrisinin teğetinin eğimi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İki Boyutta Hareket",
+    "ad": "Eğik Atışta Maksimum Menzil ve Yükseklik Oranı İlişkisi",
+    "ifade": "\\frac{H_{max}}{R} = \\frac{\\tan(\\theta)}{4}",
+    "ne_zaman_kullanilir": "Bir cismin eğik atış hareketinde, maksimum yüksekliği ile yatayda aldığı yol arasındaki oran verildiğinde veya fırlatma açısı hesaplanmak istendiğinde kullanılır.",
+    "nasil_bulunur": "Maksimum yükseklik formülü (v_0^2 sin^2θ / 2g) ve menzil formülünün (v_0^2 sin(2θ) / g) birbirine oranlanmasıyla elde edilir.",
+    "ornek": "45 derecelik açıyla atılan bir taşın maksimum yüksekliği 5 metre ise, menzili kaç metredir? tan(45)=1 olduğu için R = 4 * 5 = 20m.",
+    "ipucu": "Açı 45 derece olduğunda tan(45)=1 olur, bu durumda menzil yüksekliğin tam 4 katıdır.",
+    "id": "1eb2afeb29c12dba9bdc",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "H_{max}: Maksimum yükseklik",
+      "R: Yatay menzil",
+      "\\theta: Fırlatılış açısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İki Boyutta Hareket",
+    "ad": "Atışlarda Uçuş Süresi ve Yatay Yer Değiştirme Korelasyonu",
+    "ifade": "x = v_{0x} \\cdot \\frac{2v_{0y}}{g}",
+    "ne_zaman_kullanilir": "Bir cismin aynı seviyeye geri döndüğü eğik atış hareketlerinde, uçuş süresini ayrıca hesaplamadan doğrudan toplam yatay yer değiştirmeyi bulmak için kullanılır.",
+    "nasil_bulunur": "Dikey eksende toplam süre $t = 2v_{0y}/g$ formülü ile bulunur; bu süre yataydaki sabit hızlı hareket denkleminde ($x=v_x t$) yerine yazılarak elde edilir.",
+    "ornek": "İlk hızı yatayda 10 m/s, dikeyde 20 m/s olan bir taşın g=10 m/s² için menzili nedir?",
+    "ipucu": "Sadece kalkış ve iniş noktaları aynı yükseklikteyse geçerlidir.",
+    "id": "5f88edba55e092c9ef1d",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "x: Toplam yatay menzil",
+      "v_{0x}: İlk hızın yatay bileşeni",
+      "v_{0y}: İlk hızın dikey bileşeni",
+      "g: Yerçekimi ivmesi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İki Boyutta Hareket",
+    "ad": "Eğik Atışta Maksimum Yükseklikte Hız ve İvme Vektörlerinin Dikliği",
+    "ifade": "\\vec{v}_{max} \\perp \\vec{a}",
+    "ne_zaman_kullanilir": "Eğik atış hareketinde cismin en tepe noktasına ulaştığı anın kinematik özelliklerini analiz ederken veya vektörel ilişkileri sorgulayan sorularda kullanılır.",
+    "nasil_bulunur": "Eğik atışta dikey hız bileşeni ($v_y$) tepe noktasında sıfır olur. Bu nedenle hız vektörü sadece yatay bileşenden ($v_x$) oluşur ve yataydır. İvme vektörü ise her zaman düşey aşağı yönlüdür ($\\vec{g}$). Yatay bir vektör ile düşey bir vektör birbirine diktir.",
+    "ornek": "Bir top eğik atıldığında en yüksek noktada hızı 10 m/s (yatay) ve ivmesi 9.8 m/s² (düşey) ise, bu iki vektörün skaler çarpımı sıfırdır ve birbirlerine diktir.",
+    "ipucu": "Tepe noktasında hız 'yatay', ivme 'düşey' olduğu için aralarındaki açı her zaman 90 derecedir. Bu durum, hareketin parabolik doğasının vektörel bir kanıtıdır.",
+    "id": "133f561efdd74e9c595a",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\vec{v}_{max}: Maksimum yükseklik anındaki hız vektörü",
+      "\\vec{a}: İvme vektörü (yerçekimi ivmesi)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İki Boyutta Hareket",
+    "ad": "Eğik Atışta Kalkış ve İniş Hızı Simetrisi Kuralı",
+    "ifade": "v_{son} = \\sqrt{v_{0x}^2 + (-v_{0y})^2} = v_0",
+    "ne_zaman_kullanilir": "Hava sürtünmesinin ihmal edildiği eğik atış hareketlerinde, cismin fırlatıldığı yükseklikle aynı seviyeye geri döndüğü durumların analizinde kullanılır.",
+    "nasil_bulunur": "Enerjinin korunumu yasasından veya yatay hızın sabit kalıp dikey hızın sadece yön değiştirmesi prensibinden yola çıkılarak bulunur.",
+    "ornek": "20 m/s hızla 37 derece açıyla fırlatılan bir taş, aynı seviyedeki yere düştüğünde hızı yine 20 m/s olur.",
+    "ipucu": "Aynı seviyede başlayan ve biten atışlarda hızın büyüklüğü değişmez, sadece vektörel yönü değişir.",
+    "id": "9ba37aef66be8d405da1",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "v_{son}: Yere çarpma anındaki hız büyüklüğü",
+      "v_{0x}: İlk hızın yatay bileşeni",
+      "v_{0y}: İlk hızın dikey bileşeni",
+      "v_0: Başlangıç hızı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İki Boyutta Hareket",
+    "ad": "Eğik Atışta Menzil-Maksimum Yükseklik Geometrik Bağıntısı",
+    "ifade": "R = 4h \\tan(\\theta)",
+    "ne_zaman_kullanilir": "Bir eğik atış hareketinde fırlatma açısı biliniyorken, maksimum yüksekliğe bakarak yatay menzili veya tersi durumda menzile bakarak maksimum yüksekliği hızlıca hesaplamak için kullanılır.",
+    "nasil_bulunur": "Menzil formülü $R = \\frac{v_0^2 \\sin(2\\theta)}{g}$ ve maksimum yükseklik formülü $h = \\frac{v_0^2 \\sin^2(\\theta)}{2g}$ ifadelerinin birbirine oranlanmasıyla elde edilir.",
+    "ornek": "45 derecelik açıyla atılan bir cismin maksimum yüksekliği 10 metre ise, menzili kaç metredir? $\\tan(45)=1$ olduğundan $R = 4 * 10 * 1 = 40$ m olur.",
+    "ipucu": "Bu bağıntı başlangıç hızına ($v_0$) ve yerçekimi ivmesine ($g$) bağımlılığı ortadan kaldırır, sadece geometriye odaklanır.",
+    "id": "b4f0dfcf424e64aac634",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "R: Yatay menzil",
+      "h: Maksimum yükseklik",
+      "\\theta: Fırlatılış açısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İki Boyutta Hareket",
+    "ad": "Hız Vektörünün Zamanla Değişim Açısı Formülü",
+    "ifade": "\\tan(\\theta_t) = \\frac{v_{0y} - gt}{v_{0x}}",
+    "ne_zaman_kullanilir": "Bir eğik atış hareketinde, belirli bir zaman anında cismin hız vektörünün yer düzlemiyle yaptığı açıyı bulmak için kullanılır.",
+    "nasil_bulunur": "Anlık hız bileşenlerinin oranı alınarak ($\\tan\\theta = v_y / v_x$) türetilmiştir.",
+    "ornek": "İlk hızı 50 m/s olan bir taş $37^\\circ$ açıyla fırlatılıyor ($v_{0x}=40$, $v_{0y}=30$). 2 saniye sonraki açının tanjantını hesaplayalım ($g=10$). $\\tan(\\theta) = (30 - 10*2)/40 = 10/40 = 0.25$.",
+    "ipucu": "Açı negatif çıkarsa, hız vektörü aşağı yönlüdür.",
+    "id": "66bc67a75b84c2712a85",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "theta_t: t anındaki hız vektörünün yatayla yaptığı açı",
+      "v_{0y}: İlk hızın dikey bileşeni",
+      "g: Yerçekimi ivmesi",
+      "t: Geçen süre",
+      "v_{0x}: İlk hızın yatay bileşeni"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Enerji ve Güç",
+    "ad": "Ortalama Güç İlişkisi",
+    "ifade": "P = \\frac{\\Delta E}{\\Delta t}",
+    "ne_zaman_kullanilir": "Birim zamanda harcanan enerji miktarını veya bir sistemin iş yapma hızını hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Toplam enerji değişimi veya toplam iş miktarı, bu işlemin gerçekleştiği toplam süreye bölünerek bulunur.",
+    "ornek": "100 Joule enerji harcayarak 5 saniyede çalışan bir cihazın gücü P = 100 / 5 = 20 Watt olur.",
+    "ipucu": "Güç, enerjinin 'hızıdır'. Eğer soru 'saniyede şu kadar' diyorsa doğrudan gücü veriyor demektir.",
+    "id": "69ae8b7d53955bdeb593",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "P: Güç (Watt)",
+      "ΔE: Enerji değişimi veya yapılan iş (Joule)",
+      "Δt: Geçen süre (Saniye)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İtme ve Çizgisel Momentum",
+    "ad": "Momentum Değişimi - İtme İlişkisi",
+    "ifade": "I = \\Delta P = m(v_{son} - v_{ilk})",
+    "ne_zaman_kullanilir": "Bir cisme belirli bir süre boyunca kuvvet uygulandığında meydana gelen momentum değişimini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Net kuvvet ile zamanın çarpımıyla veya son momentumdan ilk momentumun çıkarılmasıyla bulunur.",
+    "ornek": "2 kg kütleli bir top 5 m/s hızla duvara çarpıp aynı hızla geri dönüyorsa toplam itme miktarı nedir?",
+    "ipucu": "Hız vektörel bir büyüklüktür; cisim ters yönde hareket etmeye başlarsa ilk hızı negatif alınmalıdır.",
+    "id": "b222251a894125ebd1f4",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "I: İtme (N.s)",
+      "ΔP: Momentum değişimi (kg.m/s)",
+      "m: Kütle (kg)",
+      "v_{son}: Son hız (m/s)",
+      "v_{ilk}: İlk hız (m/s)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İtme ve Çizgisel Momentum",
+    "ad": "Ortalama Net Kuvvetle İtme Hesabı",
+    "ifade": "I = F_{net} \\cdot \\Delta t",
+    "ne_zaman_kullanilir": "Bir cisme belirli bir süre boyunca sabit veya ortalama bir net kuvvet uygulandığında toplam itmeyi hesaplamak için kullanılır.",
+    "nasil_bulunur": "Net kuvvet değeri ile bu kuvvetin etkili olduğu zaman aralığı çarpılarak bulunur.",
+    "ornek": "5 Newtonluk net kuvvetle 3 saniye boyunca itilen bir cismin aldığı itme miktarı nedir?",
+    "ipucu": "İtme vektörel bir büyüklüktür; kuvvetin yönüyle aynı yöndedir.",
+    "id": "ec1702fca3b008a5e9a5",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "I: İtme (N.s veya kg.m/s)",
+      "F_{net}: Cisme etki eden net kuvvet (N)",
+      "Δt: Kuvvetin uygulama süresi (s)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İtme ve Çizgisel Momentum",
+    "ad": "Sabit Kuvvet Altında İtme-Momentum Teoremi",
+    "ifade": "J = F \\cdot \\Delta t = \\Delta p = m \\cdot \\Delta v",
+    "ne_zaman_kullanilir": "Bir cisme etki eden net kuvvetin sabit olduğu ve bu kuvvetin belirli bir süre boyunca uygulandığı durumlarda, cismin hızındaki değişimi veya uygulanan kuvvetin büyüklüğünü bulmak için kullanılır.",
+    "nasil_bulunur": "Newton'un ikinci yasasından (F = m·a) ve ivmenin tanımı (a = Δv/Δt) türetilir. F = m·(Δv/Δt) denklemi her iki taraf Δt ile çarpılarak F·Δt = m·Δv elde edilir. Sol taraf itme (J), sağ taraf momentum değişimidir.",
+    "ornek": "2 kg kütleli bir topa 10 N sabit bir kuvvet 3 saniye boyunca uygulanırsa, topun hız değişimi ne olur? Çözüm: J = F·Δt = 10·3 = 30 N·s. Δp = m·Δv => 30 = 2·Δv => Δv = 15 m/s.",
+    "ipucu": "İtme vektörel bir büyüklüktür ve yönü uygulanan net kuvvetin yönüyle aynıdır. Momentum değişimi de aynı yöndedir. Kuvvet sabit değilse integral alınması gerekir, ancak lise seviyesinde genellikle sabit kuvvet varsayılır.",
+    "id": "0b23ae175ba5f620d34a",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "J: İtme (N·s)",
+      "F: Sabit net kuvvet (N)",
+      "\\Delta t: Zaman aralığı (s)",
+      "\\Delta p: Momentum değişimi (kg·m/s)",
+      "m: Kütle (kg)",
+      "\\Delta v: Hız değişimi (m/s)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İtme ve Çizgisel Momentum",
+    "ad": "Esnek Çarpışmalarda Hız Korunumu Dengesi",
+    "ifade": "m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1s} + m_2 v_{2s}",
+    "ne_zaman_kullanilir": "Dış kuvvetlerin etkisiz olduğu çarpışma anlarında toplam momentumun korunduğunu hesaplamak için kullanılır.",
+    "nasil_bulunur": "Sistemin başlangıçtaki toplam momentumunun, çarpışma sonrası toplam momentuma eşitlenmesiyle bulunur.",
+    "ornek": "2 kg'lık bir cisim 3 m/s ile giderken duran 1 kg'lık cisme çarptığında sistemin toplam momentumu korunur.",
+    "ipucu": "Hız vektörel bir büyüklüktür; yön değiştirilen hızların işareti mutlaka ters alınmalıdır.",
+    "id": "4d221c7a4086969ebb38",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "m1: 1. cismin kütlesi",
+      "m2: 2. cismin kütlesi",
+      "v1i: 1. cismin ilk hızı",
+      "v2i: 2. cismin ilk hızı",
+      "v1s: 1. cismin son hızı",
+      "v2s: 2. cismin son hızı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Tork ve Denge",
+    "ad": "Net Tork Dengesi Koşulu",
+    "ifade": "\\sum \\tau = 0 \\implies \\sum (F_i \\cdot d_i \\cdot \\sin(\\theta_i)) = 0",
+    "ne_zaman_kullanilir": "Bir cismin herhangi bir eksen etrafında dönmeden dengede kalması gerektiği durumlarda kullanılır.",
+    "nasil_bulunur": "Sistemdeki tüm saat yönündeki torkların toplamı, saat yönünün tersindeki torkların toplamına eşitlenerek bulunur.",
+    "ornek": "5 metre uzunluğundaki bir tahterevallinin merkezinden 2 metre uzağına 50N'luk bir ağırlık konulduğunda, karşı taraftan 1 metre uzağa kaç N uygulanmalıdır? (Cevap: 100N)",
+    "ipucu": "Dönme eksenini, bilinmeyen kuvvetlerin geçtiği noktadan seçmek denklemi sadeleştirir çünkü o noktalardaki tork sıfır olur.",
+    "id": "d00f78c5220073752db6",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\tau: Tork",
+      "F: Uygulanan kuvvet",
+      "d: Dönme eksenine olan dik uzaklık (moment kolu)",
+      "\\theta: Kuvvet ile moment kolu arasındaki açı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Tork ve Denge",
+    "ad": "Dönme Eğilimi Oranı",
+    "ifade": "\\tau = F \\cdot d \\cdot \\sin(\\theta)",
+    "ne_zaman_kullanilir": "Bir cismin belirli bir eksen etrafında döndürme etkisini hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Kuvvet miktarı, dönme noktasına olan dik uzaklıkla çarpılarak bulunur.",
+    "ornek": "5 Newtonluk bir kuvvet, 2 metrelik bir kola 90 derece açıyla uygulandığında tork 10 Nm olur.",
+    "ipucu": "Eğer kuvvet kola dik uygulanıyorsa sin(90)=1 olduğu için doğrudan F*d işlemi yapılır.",
+    "id": "af3cffcfe84d521d0a74",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\tau: Tork (Nm)",
+      "F: Uygulanan kuvvet (N)",
+      "d: Dönme merkezine olan uzaklık (m)",
+      "\\theta: Kuvvet ile kol arasındaki açı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Tork ve Denge",
+    "ad": "Kuvvet Kolu Etki İlkesi",
+    "ifade": "\\tau = F \\cdot d \\cdot \\sin(\\theta)",
+    "ne_zaman_kullanilir": "Bir cismin belirli bir eksen etrafındaki dönme etkisini hesaplamak veya denge durumunu analiz etmek için kullanılır.",
+    "nasil_bulunur": "Uygulanan kuvvetin büyüklüğü, kuvvetin uygulama noktasının destek noktasına olan dik uzaklığı ile çarpılarak bulunur.",
+    "ornek": "5 Newtonluk bir kuvvet, 2 metrelik bir kola 30 derece açıyla uygulandığında oluşan tork nedir?",
+    "ipucu": "Eğer kuvvet kola dik uygulanıyorsa sin(90)=1 olduğu için doğrudan F*d işlemi yapılır.",
+    "id": "72d4d29357c33260d700",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\tau: Tork (Nm)",
+      "F: Uygulanan kuvvet (N)",
+      "d: Dönme merkezinden kuvvet uygulama noktasına olan uzaklık (m)",
+      "\\theta: Kuvvet ile kol arasındaki açı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Tork ve Denge",
+    "ad": "Denge Noktası Konum Formülü",
+    "ifade": "x = \\frac{m_2 \\cdot d}{m_1 + m_2}",
+    "ne_zaman_kullanilir": "İki farklı kütlenin bir kiriş üzerinde dengede kalması için destek noktasının nereye yerleştirilmesi gerektiğini bulmak için kullanılır.",
+    "nasil_bulunur": "Tork dengesinden (m1*g*x = m2*g*(d-x)) türetilir. g (yerçekimi ivmesi) her iki tarafta sadeleşir. Denklem x için çözülerek formül elde edilir.",
+    "ornek": "m1=2kg, m2=4kg, d=6m ise x = (4*6)/(2+4) = 24/6 = 4m. Destek noktası 2kg'lık kütleden 4m uzakta olmalıdır.",
+    "ipucu": "Destek noktası her zaman daha ağır olan kütleye daha yakın olur. Formüldeki payda (m1+m2) toplam kütledir; pay ise karşı taraftaki kütlenin momentidir.",
+    "id": "6a1cc7484a9d689b5df3",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "x: Destek noktasının (fulcrum) m1 kütlesine olan uzaklığı",
+      "m1: Sol taraftaki kütle",
+      "m2: Sağ taraftaki kütle",
+      "d: İki kütle arasındaki toplam mesafe"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kütle Merkezi ve Basit Makineler",
+    "ad": "Kaldıraçta Denge ve Kuvvet Kazancı İlişkisi",
+    "ifade": "F_1 \\cdot d_1 = F_2 \\cdot d_2 \\quad \\Rightarrow \\quad \\text{Kuvvet Kazancı} = \\frac{F_2}{F_1} = \\frac{d_1}{d_2}",
+    "ne_zaman_kullanilir": "Dengede olan veya dengede olması istenen birinci tür kaldıraçlarda, kuvvet ve yük kollarının uzunlukları ile kuvvetler arasındaki ilişkiyi hesaplamak için kullanılır.",
+    "nasil_bulunur": "Destek noktası etrafında döndürme momentlerinin eşitliği prensibinden (Moment1 = Moment2) türetilir. Kuvvet kazancı ise yükün kuvvete oranı veya kuvvet kolunun yük koluna oranı olarak bulunur.",
+    "ornek": "Destek noktasından 2 metre uzaktaki 100 N'luk bir yükü, destek noktasından 4 metre uzaktan kaldırmak için uygulanan kuvveti bulalım.",
+    "ipucu": "Kuvvet kolu (d1) ne kadar uzunsa, uygulamanız gereken kuvvet (F1) o kadar azalır. 'Uzun kol, az kuvvet' kuralını hatırlayın.",
+    "id": "69786a51918d5f696d76",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F_1: Uygulanan kuvvet (N)",
+      "d_1: Uygulanan kuvvetin destek noktasına uzaklığı (m)",
+      "F_2: Kaldırılan yükün ağırlığı (N)",
+      "d_2: Yükün destek noktasına uzaklığı (m)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kütle Merkezi ve Basit Makineler",
+    "ad": "Makara Sistemlerinde İdeal Kuvvet Hesabı",
+    "ifade": "F = \\frac{P}{2n}",
+    "ne_zaman_kullanilir": "Sürtünmesiz ve ağırlıksız ideal hareketli makaraların bulunduğu sistemlerde gereken çekme kuvvetini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Yükü taşıyan toplam ip sayısı belirlenir; her bir hareketli makara yükü ikiye böldüğü için toplam hareketli makara sayısı ile 2 çarpılarak payda oluşturulur.",
+    "ornek": "100 N'lık bir yükü 2 adet hareketli makara kullanarak kaldırmak isteyen bir kişi ne kadar kuvvet uygular? F = 100 / (2 * 2) = 25 N.",
+    "ipucu": "İp sayısı arttıkça kuvvet azalır ancak çekilen ip uzunluğu artar.",
+    "id": "6b4b3414964f6fc5ab16",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F: Uygulanan kuvvet (N)",
+      "P: Yükün ağırlığı (N)",
+      "n: Hareketli makara sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kütle Merkezi ve Basit Makineler",
+    "ad": "Eğik Düzlemde İdeal Mekanik Avantaj ve Kuvvet İlişkisi",
+    "ifade": "F = \\frac{G \\cdot h}{L}",
+    "ne_zaman_kullanilir": "Sürtünmesiz ideal bir eğik düzlemde, bir cismi sabit hızla yukarı çıkarmak için gereken minimum kuvveti hesaplamak veya mekanik avantajı belirlemek için kullanılır.",
+    "nasil_bulunur": "İş prensibine dayanır. Sürtünme yoksa, eğik düzlem boyunca yapılan iş (F * L), cismi dikey olarak kaldırırken yapılan işe (G * h) eşittir. Bu eşitlikten F çekilir.",
+    "ornek": "200 N ağırlığındaki bir kutu, 2 metre yüksekliğindeki bir platforma, 5 metre uzunluğundaki sürtünmesiz bir rampa ile çıkarılmak isteniyor. Gereken kuvvet: F = (200 * 2) / 5 = 80 N.",
+    "ipucu": "Eğik düzlem ne kadar uzun (L büyük) ve ne kadar az dik (h küçük) ise, uygulamanız gereken kuvvet (F) o kadar azalır. 'Uzunluk artarsa kuvvet azalır' mantığını unutmayın.",
+    "id": "ecc871a55217ad2f5037",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F: Eğik düzlem boyunca uygulanan kuvvet (N)",
+      "G: Cismin ağırlığı (N)",
+      "h: Eğik düzlemin yüksekliği (m)",
+      "L: Eğik düzlemin uzunluğu (m)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kütle Merkezi ve Basit Makineler",
+    "ad": "Bileşik Sistemin Kütle Merkezi Konumu",
+    "ifade": "X_{km} = \\frac{\\sum (m_i \\cdot x_i)}{\\sum m_i}",
+    "ne_zaman_kullanilir": "Birden fazla kütleden oluşan düzlemsel veya doğrusal sistemlerin denge noktasını belirlemek için kullanılır.",
+    "nasil_bulunur": "Her bir kütlenin seçilen başlangıç noktasına göre momentleri toplanır ve toplam kütleye bölünür.",
+    "ornek": "Bir tel üzerinde 2 kg'lık kütle 0 cm'de, 3 kg'lık kütle ise 10 cm'de ise; X_{km} = (2*0 + 3*10) / (2+3) = 30/5 = 6 cm olur.",
+    "ipucu": "Referans noktasını en soldaki veya en alttaki cismin üzerine seçmek hesaplamaları kolaylaştırır.",
+    "id": "cfb0bfe88bcfe2a0d9c2",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "X_{km}: Sistemin toplam kütle merkezinin konumu",
+      "m_i: i. parçanın kütlesi",
+      "x_i: i. parçanın referans noktasına olan uzaklığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kütle Merkezi ve Basit Makineler",
+    "ad": "Vidalı Kaldıraçta İdeal Mekanik Avantaj",
+    "ifade": "MA = \\frac{2\\pi L}{p}",
+    "ne_zaman_kullanilir": "Vidalı bir mekanizma (vida, cıvata, mengene) kullanılarak kuvvet kazancı hesaplanmak istendiğinde ve sürtünme ihmal edildiğinde kullanılır.",
+    "nasil_bulunur": "Vida kolunun bir tam tur dönmesiyle uygulanan kuvvetin kat ettiği yol (2πL), yükün yükseldiği mesafe (vida adımı p) oranlanarak bulunur. Enerjinin korunumu ilkesinden (W_girdi = W_cikti) türetilir.",
+    "ornek": "20 cm uzunluğunda bir kola sahip, adımı 2 mm olan bir vida için ideal mekanik avantaj hesaplanırsa: L=0.2 m, p=0.002 m. MA = (2 * π * 0.2) / 0.002 ≈ 628. Bu, uygulanan kuvvetin yaklaşık 628 katına eşit bir yük kaldırma kapasitesi anlamına gelir (sürtünme yoksa).",
+    "ipucu": "Kol ne kadar uzun, vida adımı ne kadar küçükse mekanik avantaj o kadar büyük olur. 'Uzun kol, sık diş = Büyük kazanç' şeklinde ezberlenebilir.",
+    "id": "67501b3e8b901a885eb6",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "MA: İdeal Mekanik Avantaj (birimsiz)",
+      "L: Kol uzunluğu (metre)",
+      "p: Vida adımı (vida dişleri arasındaki eksenel mesafe, metre)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kütle Merkezi ve Basit Makineler",
+    "ad": "Kaldıraçta Kuvvet Kolu ile Yük Kolu Oranından İstenilen Kuvvetin Hesaplanması",
+    "ifade": "F = \\frac{W \\cdot d_L}{d_F}",
+    "ne_zaman_kullanilir": "Birinci tür kaldıraçlarda, yükün ağırlığı ve her iki kolun uzunlukları bilindiğinde, yükü dengelemek veya kaldırmak için uygulanması gereken minimum kuvveti bulmak için kullanılır.",
+    "nasil_bulunur": "Kaldıraç dengesinin temel prensibi olan 'Kuvvet x Kuvvet Kolu = Yük x Yük Kolu' eşitliğinden, bilinmeyen kuvvet F'yi yalnız bırakarak elde edilir.",
+    "ornek": "Bir tahta kaldıraçta yük 100 N ağırlığında ve yük kolu 0.5 m'dir. Kuvvet kolu 2 m ise, yükü kaldırmak için gereken kuvvet F = (100 * 0.5) / 2 = 25 N'dir.",
+    "ipucu": "Kuvvet kolu (d_F) ne kadar uzunsa, uygulanması gereken kuvvet (F) o kadar azalır. Bu, kaldıraçların neden 'uzun saplı' aletlerle daha kolay çalıştığını açıklar.",
+    "id": "96bbf682141d5233965d",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F: Uygulanan kuvvet (N)",
+      "W: Yükün ağırlığı (N)",
+      "d_L: Yük kolu uzunluğu (m)",
+      "d_F: Kuvvet kolu uzunluğu (m)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kütle Merkezi ve Basit Makineler",
+    "ad": "Homojen Çubuk Üzerinde Çoklu Kütlelerin Ağırlık Merkezi Koordinatı",
+    "ifade": "X_{km} = \\frac{\\sum (m_i \\cdot x_i)}{\\sum m_i}",
+    "ne_zaman_kullanilir": "Bir sistemdeki birden fazla noktasal kütlenin veya homojen cisimlerin ortak denge noktasını belirlemek gerektiğinde kullanılır.",
+    "nasil_bulunur": "Her bir kütle kendi konumuyla çarpılır, elde edilen toplam değer tüm kütlelerin toplamına bölünerek bulunur.",
+    "ornek": "0 cm'de 2 kg ve 10 cm'de 3 kg kütle bulunan bir çubuğun kütle merkezi: ((2*0) + (3*10)) / (2+3) = 30 / 5 = 6 cm.",
+    "ipucu": "Referans noktasını en soldaki kütlenin olduğu yere seçmek hesaplamaları kolaylaştırır çünkü ilk terim sıfır olur.",
+    "id": "abf499460858686f956b",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "X_{km}: Kütle merkezinin konumu",
+      "m_i: i. kütlenin büyüklüğü",
+      "x_i: i. kütlenin referans noktasına olan uzaklığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kütle Merkezi ve Basit Makineler",
+    "ad": "Kaldıraçta Denge Durumunda Kuvvet ve Kol Uzunlukları Çarpımı Eşitliği",
+    "ifade": "F_1 \\cdot d_1 = F_2 \\cdot d_2",
+    "ne_zaman_kullanilir": "Bir kaldıraç sisteminin dengede olduğu veya dönmeye başladığı anlarda, bilinen üç değişkenden dördüncüsünü bulmak için kullanılır.",
+    "nasil_bulunur": "Dönme noktasına göre saat yönündeki momentler toplamı, saat yönünün tersindeki momentler toplamına eşitlenir. Basit bir kaldıraçta bu durum F_1*d_1 = F_2*d_2 eşitliğini verir.",
+    "ornek": "Bir kaldıraçta 20 N'luk bir kuvvet, 2 metrelik bir kola uygulanıyorsa, 1 metrelik kola asılı olan yükün ağırlığı nedir?",
+    "ipucu": "Kuvvet ile kol uzunluğu ters orantılıdır; kol uzadıkça uygulanan kuvvet azalır. Birimlerin tutarlı olduğundan emin olun (N ve m).",
+    "id": "727aeae11555bc8ae4db",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F_1: Uygulanan kuvvet (Newton)",
+      "d_1: Uygulanan kuvvetin dönme noktasına olan dik uzaklığı (metre)",
+      "F_2: Yük kuvveti (Newton)",
+      "d_2: Yükün dönme noktasına olan dik uzaklığı (metre)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Elektriksel Alan ve Potansiyel",
+    "ad": "Potansiyelden Alana Geçiş İlişkisi",
+    "ifade": "E = -\\frac{\\Delta V}{\\Delta x}",
+    "ne_zaman_kullanilir": "Düzgün elektrik alan içerisinde iki nokta arasındaki potansiyel farkı verildiğinde elektrik alanın büyüklüğünü bulmak için kullanılır.",
+    "nasil_bulunur": "Birim uzunluk başına düşen potansiyel değişiminin negatif değeri alınarak bulunur.",
+    "ornek": "İki paralel levha arasında 100V potansiyel fark varsa ve levhalar arası mesafe 0.05m ise E = 100 / 0.05 = 2000 V/m olur.",
+    "ipucu": "Eksi işareti, elektrik alan vektörünün her zaman yüksek potansiyelden düşük potansiyele doğru olduğunu gösterir.",
+    "id": "1d4f7a31962ef176a8d9",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "E: Elektrik alan şiddeti (V/m veya N/C)",
+      "ΔV: Potansiyel farkı (Volt)",
+      "Δx: İki nokta arasındaki mesafe (metre)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Manyetik Alan ve İndüksiyon",
+    "ad": "Faraday-Lenz İndüksiyon Yasası",
+    "ifade": "\\varepsilon = -N \\frac{\\Delta\\Phi}{\\Delta t}",
+    "ne_zaman_kullanilir": "Bir bobinden geçen manyetik akının zamanla değiştiği durumlarda oluşan indüksiyon EMK'sını hesaplamak için kullanılır.",
+    "nasil_bulunur": "Akı değişiminin zamana oranı bulunur ve sarım sayısı ile çarpılır. Baştaki eksi işareti Lenz yasasını temsil eder.",
+    "ornek": "100 sarımlı bir bobinden geçen akı 2 saniyede 0.5 Wb'den 0.1 Wb'ye düşerse; EMK = -100 * ((0.1 - 0.5) / 2) = 20V olur.",
+    "ipucu": "Eğer mıknatıs bobine yaklaştırılıyorsa akı artar, uzaklaştırılıyorsa azalır. Akı sabitse EMK sıfırdır.",
+    "id": "23cb5fd8510813cf4ddb",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\varepsilon: İndüklenen elektromotor kuvvet (EMK) - Volt",
+      "N: Bobindeki sarım sayısı",
+      "\\Delta\\Phi: Manyetik akı değişimi - Weber",
+      "\\Delta t: Zaman aralığı - Saniye"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Manyetik Alan ve İndüksiyon",
+    "ad": "Manyetik Akı Değişim Hızı İlişkisi",
+    "ifade": "\\varepsilon = -N \\frac{\\Delta\\Phi}{\\Delta t}",
+    "ne_zaman_kullanilir": "Bir bobinin içinden geçen manyetik akının zamanla değiştiği durumlarda oluşan indüklenmiş gerilimi hesaplamak için kullanılır.",
+    "nasil_bulunur": "Akı değişim miktarı toplam zamana bölünür, sarım sayısı ile çarpılır ve yön belirlemek için önüne eksi işareti eklenir.",
+    "ornek": "100 sarımlı bir bobinde 0.1 saniyede manyetik akı 0.5 Weber azalırsa oluşan EMK nedir?",
+    "ipucu": "Eğer mıknatıs hızlandırılıyorsa \\Delta t küçülür, bu da indüklenen EMK'nın artmasına neden olur.",
+    "id": "8cf3c1e2e9e4c0af3de2",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\varepsilon: İndüksiyon elektromotor kuvveti (EMK)",
+      "N: Bobindeki sarım sayısı",
+      "\\Delta\\Phi: Manyetik akıdaki değişim",
+      "\\Delta t: Zaman aralığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Manyetik Alan ve İndüksiyon",
+    "ad": "Hareketli İletkenlerde Dinamik EMK (V = B·L·v)",
+    "ifade": "\\mathcal{E} = B \\cdot L \\cdot v",
+    "ne_zaman_kullanilir": "Düz bir iletken çubuk, homojen bir manyetik alan içinde, alan çizgilerine ve kendi uzunluğuna dik olarak sabit hızla hareket ettiğinde oluşan indüksiyon gerilimini hesaplamak için kullanılır.",
+    "nasil_bulunur": "Faraday Yasası'ndan türetilir. Çubuk t saniye içinde x = v·t kadar yol alır. Taranan alan değişimi \\Delta A = L \\cdot (v \\cdot t) olur. Akı değişimi \\Delta \\Phi = B \\cdot L \\cdot v \\cdot t olur. EMK, akı değişim hızı olduğundan \\mathcal{E} = \\frac{\\Delta \\Phi}{\\Delta t} = \\frac{B \\cdot L \\cdot v \\cdot t}{t} = B \\cdot L \\cdot v bulunur.",
+    "ornek": "2 T'lık manyetik alan içinde, 0.5 m uzunluğundaki bir bakır çubuk, alana dik olarak 4 m/s hızla hareket ederse indüklenen gerilim \\mathcal{E} = 2 \\cdot 0.5 \\cdot 4 = 4 Volt olur.",
+    "ipucu": "Bu formül, 'kesme' (cutting) yöntemi olarak bilinir. Alan çizgilerini fiziksel olarak kesen iletkenlerde doğrudan uygulanır. Hız veya alan yönü değişirse sinüs faktörü eklenir, ancak diklik durumunda sin(90)=1 olduğu için formül sade haliyle kalır.",
+    "id": "8d5d204d924d75df8d08",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\mathcal{E}: İndüklenen elektromotor kuvvet (Volt)",
+      "B: Manyetik alan şiddeti (Tesla)",
+      "L: İletkenin manyetik alana dik olan uzunluğu (Metre)",
+      "v: İletkenin manyetik alana dik olan hızı (m/s)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Manyetik Alan ve İndüksiyon",
+    "ad": "Self-İndüksiyon Enerji Depolama Formülü",
+    "ifade": "W = \\frac{1}{2} L I^2",
+    "ne_zaman_kullanilir": "Bir bobinin içinde depolanan toplam manyetik enerjiyi hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Bobinden geçen akımın karesi ile öz-indüktans değerinin çarpımının yarısı alınarak bulunur.",
+    "ornek": "Öz-indüktansı 2 Henry olan bir bobinden 3 Amper akım geçiyorsa depolanan enerji nedir?",
+    "ipucu": "Bu formül yapısal olarak kinetik enerji ($\frac{1}{2}mv^2$) formülüne benzer; burada 'L' kütle, 'I' ise hız rolündedir.",
+    "id": "999213d3c89318503841",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "W: Manyetik enerji (Joule)",
+      "L: Öz-indüktans katsayısı (Henry)",
+      "I: Devreden geçen akım şiddeti (Amper)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Manyetik Alan ve İndüksiyon",
+    "ad": "Solenoid İçindeki Manyetik Alan Şiddeti",
+    "ifade": "B = \\mu_0 \\cdot \\frac{N}{L} \\cdot I",
+    "ne_zaman_kullanilir": "Uzun bir bobinin (solenoid) merkez ekseni boyunca oluşan düzgün manyetik alanı hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Birim uzunluktaki sarım sayısı (n=N/L) ile akımın ve ortamın geçirgenlik katsayısının çarpımıyla bulunur.",
+    "ornek": "Uzunluğu 0.5 m olan ve 1000 sarımlı bir solenoidden 2 A akım geçirilirse merkezdeki B alanı nedir?",
+    "ipucu": "Eğer soru 'birim uzunluktaki sarım sayısı' şeklinde verilmişse N/L yerine doğrudan n yazabilirsin.",
+    "id": "75ba1babfbe5b9f10105",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "B: Manyetik alan şiddeti (Tesla)",
+      "μ₀: Boşluğun manyetik geçirgenliği (4π×10⁻⁷ T·m/A)",
+      "N: Toplam sarım sayısı",
+      "L: Solenoid uzunluğu (metre)",
+      "I: Akım şiddeti (Amper)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Manyetik Alan ve İndüksiyon",
+    "ad": "Lenz Yasası Yön Belirleme Kuralı",
+    "ifade": "\\vec{\\varepsilon} = -\\frac{d\\Phi_B}{dt}",
+    "ne_zaman_kullanilir": "Bir devrede manyetik akı değiştiğinde indüklenen akımın veya EMK'nın yönünü belirlemek için kullanılır.",
+    "nasil_bulunur": "1. Manyetik akının arttığını mı azaldığını mı belirle. 2. Akı artıyorsa, indüklenen manyetik alan dış manyetik alana zıt yönde; akı azalıyorsa aynı yönde olmalıdır. 3. Sağ el kuralı ile indüklenen akım yönünü bul.",
+    "ornek": "Bir mıknatısın N kutbunu bir bobine yaklaştırdığınızda, bobin manyetik akıyı azaltmak için mıknatısı iten bir manyetik alan oluşturur. Bu da bobinin mıknatısa bakan yüzeyinin N kutbu gibi davranmasını sağlar.",
+    "ipucu": "Lenz Yasası, enerjinin korunumu ilkesinin bir sonucudur. İndüklenen akım, onu oluşturan değişime 'karşı koyar'.",
+    "id": "309599c3831929e308d5",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "\\vec{\\varepsilon}: İndüklenen EMK (Elektromotor Kuvvet) vektörü",
+      "\\Phi_B: Manyetik akı",
+      "t: Zaman",
+      "-: Lenz Yasası'nı temsil eden negatif işaret (yönü belirtir)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Manyetik Alan ve İndüksiyon",
+    "ad": "Karşılıklı İndüksiyon Katsayısı ve Akı Bağlantısı",
+    "ifade": "\\Phi_{21} = M \\cdot I_1",
+    "ne_zaman_kullanilir": "İki ayrı bobinin birbirine yakın olduğu ve birindeki akım değişiminin diğerinde gerilim indüklediği sistemlerde kullanılır.",
+    "nasil_bulunur": "Birinci bobinden geçen akımın, ikinci bobinde oluşturduğu toplam manyetik akı hesaplanarak bulunur.",
+    "ornek": "Birinci bobinden 2A akım geçtiğinde, karşılıklı indüksiyon katsayısı 0.5H olan ikinci bobinde oluşan manyetik akı nedir?",
+    "ipucu": "Bu ilişki transformatörlerin çalışma prensibinin temelini oluşturur; M değeri bobinlerin sarım sayısı ve geometrisine bağlıdır.",
+    "id": "5f7b4a00b6b735a8e2c0",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\Phi_{21}: 1. bobinin oluşturduğu akının 2. bobinden geçiş miktarı (Weber)",
+      "M: Karşılıklı indüksiyon katsayısı (Henry)",
+      "I_1: Birinci bobinden geçen elektrik akımı (Amper)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Manyetik Alan ve İndüksiyon",
+    "ad": "Dairesel Tel Döngüsünde Merkezdeki Manyetik Alan",
+    "ifade": "B = \\frac{\\mu_0 I}{2R}",
+    "ne_zaman_kullanilir": "Akım taşıyan dairesel bir tel halkasının tam merkez noktasındaki toplam manyetik alanı hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Biot-Savart yasasının dairesel bir geometriye uygulanmasıyla türetilir.",
+    "ornek": "Yarıçapı 0.5 m olan dairesel bir telden 2 A akım geçiyorsa, merkezdeki B alanı μ₀ * 2 / (2 * 0.5) = 2μ₀ olur.",
+    "ipucu": "Yarıçap arttıkça merkezdeki alan azalır; akım arttıkça alan doğrusal olarak artar.",
+    "id": "310c5022fa94da82f9f2",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "B: Manyetik alan şiddeti (Tesla)",
+      "μ₀: Boşluğun manyetik geçirgenliği (4π×10⁻⁷ T·m/A)",
+      "I: Telden geçen akım (Amper)",
+      "R: Dairenin yarıçapı (Metre)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Manyetik Alan ve İndüksiyon",
+    "ad": "Yüklerin Manyetik Kuvvet Vektörel Çarpım Modülü",
+    "ifade": "F = q \\cdot v \\cdot B \\cdot \\sin(\theta)",
+    "ne_zaman_kullanilir": "Üzerinden akım geçen bir tel yerine, manyetik alan içerisinde hareket eden yüklü bir parçacığa etki eden kuvveti hesaplamak için kullanılır.",
+    "nasil_bulunur": "Parçacığın yük miktarı, hızının büyüklüğü, ortamdaki manyetik alan şiddeti ve bu ikisinin arasındaki açının sinüsü çarpılarak bulunur.",
+    "ornek": "2 Coulomb yüklü bir parçacık, 3 m/s hızla, 4 Tesla'lık bir manyetik alana dik (90°) girdiğinde oluşan kuvvet nedir?",
+    "ipucu": "Eğer parçacık manyetik alana paralel veya antiparalel girerse (0° veya 180°), sin(θ) sıfır olacağı için kuvvet oluşmaz.",
+    "id": "bf1467bdb444a7e2d587",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "F: Manyetik kuvvet (Newton)",
+      "q: Elektriksel yük (Coulomb)",
+      "v: Parçacığın hızı (m/s)",
+      "B: Manyetik alan şiddeti (Tesla)",
+      "θ: Hız vektörü ile manyetik alan arasındaki açı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Manyetik Alan ve İndüksiyon",
+    "ad": "Uzun Doğrusal Akımın Manyetik Alan Şiddeti",
+    "ifade": "B = \\frac{\\mu_0 I}{2\\pi r}",
+    "ne_zaman_kullanilir": "Sonsuz uzunlukta kabul edilebilecek düz bir telin etrafında, telin belirli bir dik uzaklıktaki noktasında oluşan manyetik alanın büyüklüğünü hesaplamak için kullanılır.",
+    "nasil_bulunur": "Amper Yasası veya Biot-Savart Yasası'nın sonsuz uzunluktaki düz bir tel için uygulanmasıyla türetilir. Manyetik alan çizgileri telin etrafında eşmerkezli çemberler oluşturur ve alan şiddeti uzaklıkla ters orantılı olarak azalır.",
+    "ornek": "I = 10 A akım geçen bir telin 0.05 m (5 cm) uzağındaki manyetik alanı hesaplayalım.",
+    "ipucu": "Formüldeki \\pi'ler sadeleşir. \\mu_0 = 4\\pi \\times 10^{-7} olduğu için, hesaplamalarda \\frac{4\\pi}{2\\pi} = 2 olarak alınabilir. Yani pratik formül: B = \\frac{2 \\times 10^{-7} \\cdot I}{r}",
+    "id": "1ee37022c25da82fa188",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "B: Manyetik alan şiddeti (Tesla)",
+      "\\mu_0: Boşluğun manyetik geçirgenliği (4\\pi \\times 10^{-7} \\, \\text{T}\\cdot\\text{m/A})",
+      "I: Akım şiddeti (Amper)",
+      "r: Akım taşıyan tele olan dik uzaklık (Metre)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basit Harmonik Hareket",
+    "ad": "Enerji Dönüşüm Oranı Kuralı",
+    "ifade": "\\frac{E_{pot}}{E_{top}} = \\left( \\frac{x}{A} \\right)^2",
+    "ne_zaman_kullanilir": "Sistemin toplam enerjisinin bilindiği ve belirli bir konumdaki potansiyel enerjinin toplam enerjiye oranının sorulduğu durumlarda kullanılır.",
+    "nasil_bulunur": "Potansiyel enerji formülü (1/2 k x^2) ile toplam enerji formülünün (1/2 k A^2) birbirine oranlanmasıyla elde edilir.",
+    "ornek": "Genliği 4 cm olan bir yaylı sistemde, denge noktasından 2 cm uzaklaşıldığında potansiyel enerjinin toplam enerjiye oranı nedir? (2/4)^2 = 1/4 olur.",
+    "ipucu": "Konumun genliğe oranı karesi alındığında direkt enerji oranını verir; hızla ilgili işlem yapmaya gerek kalmaz.",
+    "id": "bebbed778377f8938ea4",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "E_{pot}: Anlık potansiyel enerji",
+      "E_{top}: Toplam mekanik enerji",
+      "x: Uzaklaşma miktarı (genlikten sapma)",
+      "A: Maksimum genlik"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Basit Harmonik Hareket",
+    "ad": "Hız-Genlik Bağıntısı (Vmax Formülü)",
+    "ifade": "v_{max} = \\omega A",
+    "ne_zaman_kullanilir": "Bir basit harmonik hareket yapan cismin denge konumundan geçerken sahip olduğu maksimum hızı hesaplamak veya genlik/açısal frekans ilişkisini kurmak için kullanılır.",
+    "nasil_bulunur": "Konum denklemi x(t) = A \\cos(\\omega t + \\phi)'nin zamana göre türevi alınarak hız denklemi v(t) = -A\\omega \\sin(\\omega t + \\phi) elde edilir. Sinüs fonksiyonunun maksimum değeri 1 olduğundan, hızın büyüklüğü en fazla A\\omega olur.",
+    "ornek": "Genliği 0.2 m ve açısal frekansı 5 rad/s olan bir yay sarkacı için maksimum hız: v_{max} = 5 \\times 0.2 = 1 m/s.",
+    "ipucu": "Maksimum hız her zaman denge noktasında (x=0) oluşur. Cisim uç noktalarda (x=\\pm A) dururken, ortada en hızlıdır.",
+    "id": "aa4bb36520ed7f531d09",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "v_{max}: Maksimum hız (m/s)",
+      "\\omega: Açısal frekans (rad/s)",
+      "A: Genlik (m)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Dalga Mekaniği",
+    "ad": "Dalga Hızı, Frekans ve Dalga Boyu İlişkisi",
+    "ifade": "v = f \\cdot \\lambda",
+    "ne_zaman_kullanilir": "Bir dalganın yayılma hızını, frekansını veya dalga boyunu bulmak için kullanılır. Özellikle ses dalgaları, su dalgaları ve elektromanyetik dalgaların temel kinematik özelliklerini hesaplamak için gereklidir.",
+    "nasil_bulunur": "Dalga hızı, birim zamanda kat edilen mesafedir. Frekans, birim zamandaki titreşim sayısıdır. Dalga boyu ise ardışık iki tepe noktası arasındaki mesafedir. Bu üç büyüklük birbirine bağlıdır; biri bilinirse diğerleri bu formülle bulunabilir.",
+    "ornek": "Bir ses dalgasının frekansı 440 Hz ve dalga boyu 0.78 m ise, hızı v = 440 * 0.78 = 343.2 m/s'dir.",
+    "ipucu": "Hız (v) sabit ise (örneğin aynı ortamda ses), frekans arttıkça dalga boyu azalır. Ters orantıyı hatırlamak için 'Hız = Frekans çarpı Dalga Boyu' kuralını ezberleyin.",
+    "id": "2525f3b13d39b2c127a3",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "v: Dalga hızı (m/s)",
+      "f: Frekans (Hz)",
+      "\\lambda: Dalga boyu (m)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Modern Fizik",
+    "ad": "De Broglie Dalga Boyu Pratik İlişkisi",
+    "ifade": "\\lambda = \\frac{h}{p} = \\frac{h}{m v}",
+    "ne_zaman_kullanilir": "Bir madde parçacığının (elektron, proton vb.) dalga özelliğini ve buna bağlı dalga boyunu hesaplamak gerektiğinde kullanılır.",
+    "nasil_bulunur": "Planck sabiti ile momentumun ters orantılı olduğu prensibinden türetilmiştir.",
+    "ornek": "Kütlesi 1 kg olan bir cisim 10 m/s hızla hareket ederken dalga boyu h/(1*10) olur.",
+    "ipucu": "Hız arttıkça veya kütle büyüdükçe dalga boyunun küçüldüğünü, yani dalga özelliğinin azaldığını unutmayın.",
+    "id": "4348b42ebec227c8de22",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "\\lambda: De Broglie dalga boyu (m)",
+      "h: Planck sabiti (J s)",
+      "p: Momentum (kg m/s)",
+      "m: Parçacığın kütlesi (kg)",
+      "v: Parçacığın hızı (m/s)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Modern Fizik",
+    "ad": "Fotoelektrik Enerji Dengesi Kısayolu",
+    "ifade": "E_{foton} = \\Phi + E_{k(max)}",
+    "ne_zaman_kullanilir": "Bir metal yüzeye ışık düştüğünde kopan elektronların hızını veya gereken minimum frekansı hesaplamak için kullanılır.",
+    "nasil_bulunur": "Enerjinin korunumu yasasından türetilmiştir; gelen toplam enerji, metali terk etmek için harcanan enerji ile hareket enerjisinin toplamına eşittir.",
+    "ornek": "Eşik enerjisi 2eV olan bir metale 5eV'luk fotonlar gönderilirse, kopan elektronun maksimum kinetik enerjisi 3eV olur.",
+    "ipucu": "Birimlere dikkat et! Eğer enerji eV cinsinden verilmişse h.f hesaplarken 1.6e-19 ile çarpmayı unutma.",
+    "id": "e3f3c92c7e6b8653d01b",
+    "subject": "FIZ",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "E_{foton}: Gelen ışığın enerjisi (J veya eV)",
+      "\\Phi: Metalin eşik enerjisi / iş fonksiyonu (J veya eV)",
+      "E_{k(max)}: Kopan elektronun maksimum kinetik enerjisi (J veya eV)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  }
+]

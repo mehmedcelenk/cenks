@@ -1,0 +1,162 @@
+[
+  {
+    "id": "gen_1047_1",
+    "parent_question_id": 1047,
+    "subject": "MAT",
+    "tema": "duz",
+    "soru": "A ve B kümeleri için, s(A ∪ B) = 28, s(A - B) = 3 · s(B - A) ve s(A ∩ B) = 8'dir.\n\nBuna göre, s(B) kaçtır?",
+    "secenekler": {
+      "A": "20",
+      "B": "13",
+      "C": "23",
+      "D": "5"
+    },
+    "dogru_cevap": "B",
+    "varyant_tohumu": 20261129,
+    "source": "evren:1047"
+  },
+  {
+    "id": "gen_10973_1",
+    "parent_question_id": 10973,
+    "subject": "MAT",
+    "tema": "duz",
+    "soru": "Kenar uzunlukları 51 m ve 27 m olan dikdörtgen biçiminde bir parkın çevresine, eşit aralıklarla aydınlatma direği dikilecektir. Parkın köşelerine de dikmek şartıyla bu iş için en az kaç adet aydınlatma direği gerekir?",
+    "secenekler": {
+      "A": "54",
+      "B": "52",
+      "C": "51",
+      "D": "53"
+    },
+    "dogru_cevap": "B",
+    "varyant_tohumu": 20261129,
+    "source": "evren:10973"
+  },
+  {
+    "id": "gen_1185_1",
+    "parent_question_id": 1185,
+    "subject": "MAT",
+    "tema": "duz",
+    "soru": "$P(2x - 3) = 2x^3 - 3x + 1$ polinomu veriliyor.\n\nBuna göre, $P(-3)$ kaçtır?",
+    "secenekler": {
+      "A": "1",
+      "B": "2",
+      "C": "0",
+      "D": "-1"
+    },
+    "dogru_cevap": "A",
+    "varyant_tohumu": 20261129,
+    "source": "evren:1185"
+  },
+  {
+    "id": "gen_2038_1",
+    "parent_question_id": 2038,
+    "subject": "MAT",
+    "tema": "duz",
+    "soru": "Bir çiftlikte 46 tavuk ve bu tavuklara 52 gün yetecek kadar yem vardır. Tavuklara her gün eşit miktarda yem verilecektir. Tavuklara yem verilmeye başlandıktan 14 gün sonra bu çiftlikteki tavuklardan kaçı satılırsa geriye kalan yem, satılmayan tavuklara 46 gün yeter?",
+    "secenekler": {
+      "A": "7",
+      "B": "9",
+      "C": "8",
+      "D": "10"
+    },
+    "dogru_cevap": "C",
+    "varyant_tohumu": 20261129,
+    "source": "evren:2038"
+  },
+  {
+    "id": "gen_2565_1",
+    "parent_question_id": 2565,
+    "subject": "MAT",
+    "tema": "duz",
+    "soru": "Almanca, İngilizce ve Türkçeden en az birini bilenlerden oluşan 39 kişilik bir toplulukta, Almanca bilenlerin tümü İngilizce, İngilizce bilenlerin tümü Türkçe bilmektedir. Bu toplulukta Almanca bilen 2 kişi ve yalnız Türkçe bilen 21 kişi olduğuna göre, İngilizce bilip Almanca bilmeyen kaç kişi vardır?",
+    "secenekler": {
+      "A": "18",
+      "B": "16",
+      "C": "23",
+      "D": "20"
+    },
+    "dogru_cevap": "B",
+    "varyant_tohumu": 20261129,
+    "source": "evren:2565"
+  },
+  {
+    "id": "gen_2704_1",
+    "parent_question_id": 2704,
+    "subject": "MAT",
+    "tema": "duz",
+    "soru": "$P(x) = 5x^2 + 6x + 6$ polinomu veriliyor. Buna göre, $P(x - 2)$ polinomunun $x - 3$ ile bölümünden kalan kaçtır?",
+    "secenekler": {
+      "A": "17",
+      "B": "69",
+      "C": "5",
+      "D": "161"
+    },
+    "dogru_cevap": "A",
+    "varyant_tohumu": 20261129,
+    "source": "evren:2704"
+  },
+  {
+    "id": "gen_3516_1",
+    "parent_question_id": 3516,
+    "subject": "MAT",
+    "tema": "duz",
+    "soru": "Bir sınıftaki 30 öğrenciden 11 tanesi erkektir. Erkeklerin 6 tanesi, kızların ise 4 tanesi gözlüklüdür.\n\nBuna göre, bu sınıftan rastgele seçilecek bir öğrencinin gözlüksüz erkek öğrenci olma olayının olasılık değeri aşağıdakilerden hangisidir?",
+    "secenekler": {
+      "A": "17/30",
+      "B": "1/2",
+      "C": "1/6",
+      "D": "5/19"
+    },
+    "dogru_cevap": "C",
+    "varyant_tohumu": 20261129,
+    "source": "evren:3516"
+  },
+  {
+    "id": "gen_4893_1",
+    "parent_question_id": 4893,
+    "subject": "MAT",
+    "tema": "duz",
+    "soru": "Gösterimdeki bir filmi izleyen seyirci sayıları ile oluşturulan veri grubuna ait kutu grafiğinin en küçük değeri 102, birinci çeyrek değeri 166, medyanı 167, üçüncü çeyrek değeri 299 ve en büyük değeri 385 değerleridir. Buna göre, bu veri grubunun açıklığı aşağıdakilerden hangisidir?",
+    "secenekler": {
+      "A": "283",
+      "B": "133",
+      "C": "86",
+      "D": "197"
+    },
+    "dogru_cevap": "A",
+    "varyant_tohumu": 20261129,
+    "source": "evren:4893"
+  },
+  {
+    "id": "gen_6271_1",
+    "parent_question_id": 6271,
+    "subject": "MAT",
+    "tema": "duz",
+    "soru": "Bir dikdörtgenler prizmasının hacmini hesaplayan algoritmanın işleyişini gösteren akış şeması aşağıda verilmiştir.\n\nBaşla → Taban ayrıt uzunluklarını (x, y) ve cisim yüksekliğini (h) gir → H ← x * y * h → Hacim H birimküp olur → Bitir\n\nBu akış şemasına göre x için 7, y için 3 ve h için 2 girilirse çıktı olarak yazdırılan H kaç birimküp olur?",
+    "secenekler": {
+      "A": "82",
+      "B": "23",
+      "C": "12",
+      "D": "42"
+    },
+    "dogru_cevap": "D",
+    "varyant_tohumu": 20261129,
+    "source": "evren:6271"
+  },
+  {
+    "id": "gen_6275_1",
+    "parent_question_id": 6275,
+    "subject": "MAT",
+    "tema": "duz",
+    "soru": "Bir galeride bir haftada sadece A ve B markalarına ait benzinli ve elektrikli araçlar satılmıştır. Satılan benzinli ve elektrikli araçların markalarına göre sayıları tabloda verilmiştir.\n\nBenzinli: A Marka 8, B Marka 4 | Elektrikli: A Marka 7, B Marka 1\n\nBuna göre, bu galeriden satın alınan bir aracın A marka veya benzinli araç olma olayının olasılık değeri aşağıdakilerden hangisidir?",
+    "secenekler": {
+      "A": "3/5",
+      "B": "1",
+      "C": "3/4",
+      "D": "19/20"
+    },
+    "dogru_cevap": "D",
+    "varyant_tohumu": 20261129,
+    "source": "evren:6275"
+  }
+]

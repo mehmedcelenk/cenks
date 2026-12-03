@@ -1,0 +1,21 @@
+{
+  "scope": "full",
+  "done": [],
+  "next_index": 197,
+  "incomplete_topics": {
+    "ilkokul|Okuma Yazma Öğrenimi": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ilkokul|Temel Matematik İşlemleri": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ilkokul|Hayat Bilgisi ve Çevre": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ilkokul|Sosyal Bilgiler Giriş": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Sayılar ve İşlemler": "Aday yanıtı beş denemede de ayrıştırılamadı.",
+    "ortaokul|Oran ve Orantı": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Rasyonel Sayılar": "Aday yanıtı beş denemede de ayrıştırılamadı.",
+    "ortaokul|Çarpanlar ve Katlar": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Mantık ve Kümeler": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Fonksiyonlar": "Aday yanıtı beş denemede de ayrıştırılamadı.",
+    "lise|Trigonometri": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Türev ve İntegral": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Problem Çözme Stratejileri": "Aday yanıtı beş denemede de ayrıştırılamadı.",
+    "yks|Limit ve Süreklilik": "Aday yanıtı beş denemede de ayrıştırılamadı."
+  }
+}

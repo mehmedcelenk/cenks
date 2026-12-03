@@ -1,7 +1,9 @@
 import { defineConfig, loadEnv } from 'vite';
-import { cpSync, existsSync, createReadStream, statSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, createReadStream, statSync, readFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { libraryManifest } from './src/data/library-manifest.ts';
 import { writeAssetManifest } from './scripts/release-assets.ts';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -16,8 +18,10 @@ export default defineConfig(({ mode }) => {
   if (env.ELEVENLABS_API_KEY) process.env.ELEVENLABS_API_KEY = env.ELEVENLABS_API_KEY;
   if (env.ELEVENLABS_VOICE_ID) process.env.ELEVENLABS_VOICE_ID = env.ELEVENLABS_VOICE_ID;
   if (env.ELEVENLABS_VOICE_ID_MALE) process.env.ELEVENLABS_VOICE_ID_MALE = env.ELEVENLABS_VOICE_ID_MALE;
+  const releaseId = randomUUID();
 
   return {
+  define: { __APP_BUILD__: JSON.stringify(String(Math.floor(Date.now() / 1000))), __APP_RELEASE__: JSON.stringify(releaseId) },
   base: './',
   publicDir: false,
   build: {
@@ -149,14 +153,25 @@ export default defineConfig(({ mode }) => {
         .replace('./dist/assets/app.js', `./${app.fileName}`);
       this.emitFile({ type: 'asset', fileName: 'index.html', source: html });
       this.emitFile({ type: 'asset', fileName: '200.html', source: html });
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ release: releaseId }) });
     },
     closeBundle() {
       // Sadece çalışma anında (runtime) tarayıcının ihtiyaç duyduğu veri ve varlıkları kopyala
       if (existsSync(`${root}data/subjects`)) {
         cpSync(`${root}data/subjects`, `${root}dist/data/subjects`, { recursive: true });
       }
+      if (existsSync(`${root}data/games/variants`)) {
+        cpSync(`${root}data/games/variants`, `${root}dist/data/games/variants`, { recursive: true });
+      }
       if (existsSync(`${root}data/lessons`)) {
         cpSync(`${root}data/lessons`, `${root}dist/data/lessons`, { recursive: true });
+      }
+      for (const source of libraryManifest) {
+        const src = path.join(root, source.path);
+        if (!existsSync(src)) continue;
+        const destination = path.join(root, 'dist', source.path);
+        mkdirSync(path.dirname(destination), { recursive: true });
+        cpSync(src, destination);
       }
       writeAssetManifest(`${root}dist`);
       for (const name of ['audio', 'CNAME', 'manifest.json', 'sw.js']) {

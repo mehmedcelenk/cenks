@@ -41,7 +41,8 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
         <h2 id="authRecoveryTitle" hidden>Yeni Şifre Belirle</h2>
         <p class="welcome-auth-lead" id="authNoticeText">Hesabınla giriş yap veya misafir olarak çalış.</p>
         <div class="welcome-auth-fields">
-          <input id="authUsernameInput" type="text" maxlength="30" autocomplete="username" placeholder="Kullanıcı Adınız (örn: emin)" aria-label="Kullanıcı Adı" hidden>
+          <input id="authFullNameInput" type="text" maxlength="60" autocomplete="name" placeholder="Adınız Soyadınız (örn: Emin Yılmaz)" aria-label="Ad Soyad" hidden>
+          <input id="authUsernameInput" type="text" maxlength="24" autocomplete="username" placeholder="Kullanıcı Adı (sadece harf/rakam)" aria-label="Kullanıcı Adı" hidden>
           <input id="authEmailInput" type="text" autocomplete="username email" placeholder="Kullanıcı adı veya E-posta" aria-label="Kullanıcı adı veya E-posta">
           <input id="authPasswordInput" type="password" autocomplete="current-password" placeholder="Şifreniz" aria-label="Şifre">
           <input id="authPasswordConfirmInput" type="password" autocomplete="new-password" placeholder="Şifrenizi Tekrar Girin" aria-label="Şifre Tekrarı" hidden>
@@ -53,7 +54,7 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
             <span id="authSwitchLabel">Hesabın yok mu?</span>
             <span id="authSwitchCta" class="welcome-auth-switch-cta">Kayıt ol</span>
           </button>
-          <button type="button" id="btnForgotPassword" class="welcome-auth-link" data-action="welcome-set-auth-forgot">Şifremi unuttum</button>
+          <button type="button" id="btnForgotPassword" class="welcome-auth-link" data-action="welcome-set-auth-forgot" hidden>Şifremi unuttum</button>
           <button type="button" id="btnAuthBackToSignin" class="welcome-auth-link" data-action="welcome-set-auth-signin" hidden>Giriş ekranına dön</button>
         </div>
         <div class="welcome-auth-divider" aria-hidden="true"></div>

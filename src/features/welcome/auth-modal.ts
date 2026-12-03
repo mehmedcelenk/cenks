@@ -1,9 +1,11 @@
 import { getPendingRecoveryToken, submitRecovery } from './auth-recovery.ts';
 import { reconcileRequiredSetup, requireResponsibleCourses } from './profile-screen.ts';
 import { state, onStateChange } from '../../app/state.ts';
+import { registerAuthUiProvider } from '../../app/auth-bridge.ts';
 import { canStudyLocally, isGuest, isStudyGeneration } from './study-session.ts';
 import { writeString } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
+import { formatUserIdentity, STRICT_USERNAME_RE } from '../../shared/user-identity.ts';
 import {
   signInWithEmail,
   signUpWithEmail,
@@ -46,7 +48,7 @@ export function setAuthMode(mode: AuthMode): void {
     if (el) el.hidden = hidden;
   };
   setHidden('btnAuthModeSwitch', !isSign && !isSignup);
-  setHidden('btnForgotPassword', !isSign);
+  setHidden('btnForgotPassword', true);
   setHidden('btnAuthBackToSignin', mode !== 'forgot' && mode !== 'reset');
   setHidden('btnGuestContinue', mode === 'reset');
   setHidden('authRecoveryTitle', mode !== 'reset');
@@ -56,6 +58,7 @@ export function setAuthMode(mode: AuthMode): void {
   if (switchLabel) switchLabel.textContent = isSignup ? 'Hesabın var mı?' : 'Hesabın yok mu?';
   if (switchCta) switchCta.textContent = isSignup ? 'Giriş yap' : 'Kayıt ol';
 
+  const fullNameInput = document.getElementById('authFullNameInput') as HTMLInputElement | null;
   const userInput = document.getElementById('authUsernameInput') as HTMLInputElement | null;
   const emailInput = document.getElementById('authEmailInput') as HTMLInputElement | null;
   const passInput = document.getElementById('authPasswordInput') as HTMLInputElement | null;
@@ -66,14 +69,15 @@ export function setAuthMode(mode: AuthMode): void {
 
   if (errorEl) errorEl.textContent = '';
   noticeEl?.classList?.remove('is-success');
+  if (fullNameInput) fullNameInput.hidden = mode !== 'signup';
   if (userInput) userInput.hidden = mode !== 'signup';
   if (passConfirmInput) {
     passConfirmInput.hidden = mode !== 'signup' && mode !== 'reset';
     passConfirmInput.placeholder = mode === 'reset' ? 'Yeni şifrenizi tekrar girin' : 'Şifrenizi Tekrar Girin';
   }
   if (emailInput) {
-    emailInput.hidden = mode === 'reset';
-    emailInput.placeholder = mode === 'forgot' ? 'Kayıtlı e-posta adresiniz' : isSign ? 'Kullanıcı adı veya E-posta' : 'E-posta adresiniz (örn: emin@mail.com)';
+    emailInput.hidden = mode === 'reset' || mode === 'signup';
+    emailInput.placeholder = mode === 'forgot' ? 'Kayıtlı e-posta adresiniz' : 'Kullanıcı adı veya E-posta';
   }
   if (passInput) {
     passInput.hidden = mode === 'forgot';
@@ -127,6 +131,7 @@ export async function submitAuth(): Promise<void> {
   const generation = state.studyGeneration;
   const emailInput = document.getElementById('authEmailInput') as HTMLInputElement | null;
   const passInput = document.getElementById('authPasswordInput') as HTMLInputElement | null;
+  const fullNameInput = document.getElementById('authFullNameInput') as HTMLInputElement | null;
   const userInput = document.getElementById('authUsernameInput') as HTMLInputElement | null;
   const passConfirmInput = document.getElementById('authPasswordConfirmInput') as HTMLInputElement | null;
   const errorEl = document.getElementById('authDialogError');
@@ -135,6 +140,7 @@ export async function submitAuth(): Promise<void> {
 
   const identifier = emailInput?.value.trim() || '';
   const password = passInput?.value || '';
+  const fullName = fullNameInput?.value.trim() || '';
   const username = userInput?.value.trim() || '';
   const passwordConfirm = passConfirmInput?.value || '';
 
@@ -144,14 +150,14 @@ export async function submitAuth(): Promise<void> {
   };
 
   if (authMode === 'signup') {
+    if (fullName.length < 2 || fullName.length > 60) {
+      return showError('Lütfen gerçek adınızı ve soyadınızı yazın (2–60 karakter).', fullNameInput);
+    }
     if (!username) return showError('Lütfen bir kullanıcı adı belirleyin.', userInput);
     const cleanUser = username.toLowerCase();
-    if (cleanUser.length < 3 || cleanUser.length > 30) return showError('Kullanıcı adı 3 ile 30 karakter arasında olmalıdır.', userInput);
-    if (!/^[a-zA-Z0-9_\u00C0-\u017F-]+$/.test(username)) {
-      return showError('Kullanıcı adı boşluk içeremez; harf, rakam, alt çizgi ve tire kullanılabilir.', userInput);
+    if (!STRICT_USERNAME_RE.test(cleanUser)) {
+      return showError('Kullanıcı adı 3–24 karakter, sadece İngilizce harf ve rakam olmalı (boşluk/özel karakter yok).', userInput);
     }
-    if (!identifier) return showError('Lütfen e-posta adresinizi girin.', emailInput);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier)) return showError('Lütfen geçerli bir e-posta adresi girin (örn: adiniz@mail.com).', emailInput);
     if (!password || password.length < 6) return showError('Şifreniz en az 6 karakter olmalıdır.', passInput);
     if (password !== passwordConfirm) return showError('Girdiğiniz şifreler eşleşmiyor. Lütfen tekrar kontrol edin.', passConfirmInput);
 
@@ -184,9 +190,12 @@ export async function submitAuth(): Promise<void> {
 
   try {
     const isSignupFlow = authMode === 'signup';
+    const cleanUser = username.toLowerCase();
+    const signupEmail = `${cleanUser}@users.anlatansorular.com`;
+    const combinedDisplay = formatUserIdentity(fullName, cleanUser);
     const res = authMode === 'signin'
       ? await signInWithEmail(identifier, password)
-      : await signUpWithEmail(identifier, password, username.toLowerCase(), username);
+      : await signUpWithEmail(signupEmail, password, cleanUser, combinedDisplay);
 
     if (!isStudyGeneration(generation)) return;
     if (res.error) {
@@ -197,7 +206,7 @@ export async function submitAuth(): Promise<void> {
     if (!res.data) {
       if (isSignupFlow) {
         setAuthMode('signin');
-        if (noticeEl) noticeEl.textContent = 'Kaydınız oluşturuldu! Lütfen e-postanızı onaylayıp giriş yapın.';
+        if (noticeEl) noticeEl.textContent = 'Kaydınız oluşturuldu! Kullanıcı adınız ve şifrenizle giriş yapabilirsiniz.';
       } else if (errorEl) {
         errorEl.textContent = 'Giriş yapılamadı. Lütfen bilgilerinizi kontrol edin.';
       }
@@ -268,3 +277,5 @@ onStateChange('study:changed', () => {
   }
   document.body.classList.add('welcome-active');
 });
+
+registerAuthUiProvider({ isAuthenticated, showAuthModal });

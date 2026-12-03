@@ -401,5 +401,2109 @@
     "pattern": "\\byanma\\s+tepkime[a-zçğıöşü]*\\b|\\bsentez\\s+tepkime[a-zçğıöşü]*\\b|\\banaliz\\s+tepkime[a-zçğıöşü]*\\b|\\bnötralleşme\\b|\\bYanma\\b|\\bSentez\\b|\\bAnaliz\\b|\\bNötralleşme\\b",
     "aliases": [],
     "option_only_pattern": "^Yanma$|^Sentez$|^Analiz$|^Nötralleşme$"
+  },
+  {
+    "id": "kim_e13f833596393383",
+    "base_id": "kim_e13f833596393383",
+    "term": "baş kuantum sayısı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektronun bulunduğu temel enerji düzeyini gösteren sayıdır; n ile gösterilir ve 1, 2, 3... gibi pozitif tam sayı değerleri alır.\n💡 İpucu: n büyüdükçe elektron çekirdekten uzaklaşır ve enerjisi artar.",
+    "baglam_farki": null,
+    "pattern": "\\bbaş\\s+kuantum\\s+sayısı\\b",
+    "aliases": [
+      "n"
+    ]
+  },
+  {
+    "id": "kim_a4234253d3ace890",
+    "base_id": "kim_a4234253d3ace890",
+    "term": "açısal momentum kuantum sayısı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Orbitalin şeklini belirleyen kuantum sayısıdır; ℓ ile gösterilir ve 0'dan (n−1)'e kadar değer alır.\n💡 İpucu: ℓ = 0 → s, 1 → p, 2 → d, 3 → f orbitalini gösterir.",
+    "baglam_farki": null,
+    "pattern": "\\baçısal\\s+momentum\\s+kuantum\\s+sayısı\\b",
+    "aliases": [
+      "ℓ",
+      "l kuantum sayısı"
+    ]
+  },
+  {
+    "id": "kim_d1b22757e9730c93",
+    "base_id": "kim_d1b22757e9730c93",
+    "term": "manyetik kuantum sayısı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Orbitalin uzaydaki yönelimini belirleyen kuantum sayısıdır; mℓ ile gösterilir ve −ℓ ile +ℓ arasındaki tam sayı değerlerini alır.\n💡 İpucu: Her ℓ değeri için (2ℓ+1) tane mℓ değeri vardır.",
+    "baglam_farki": null,
+    "pattern": "\\bmanyetik\\s+kuantum\\s+sayısı\\b",
+    "aliases": [
+      "mℓ",
+      "m_l"
+    ]
+  },
+  {
+    "id": "kim_a24e63c5bef69d67",
+    "base_id": "kim_a24e63c5bef69d67",
+    "term": "orbital",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektronun çekirdek çevresinde bulunma olasılığının yüksek olduğu bölgedir; s, p, d, f harfleriyle adlandırılır.\n💡 İpucu: Her orbital en fazla iki elektron barındırabilir.",
+    "baglam_farki": null,
+    "pattern": "\\borbital(?:de|i|inde|lerinde|in)?\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_95eaf400bbf3b632",
+    "base_id": "kim_95eaf400bbf3b632",
+    "term": "elektron dizilimi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir atomdaki elektronların orbitallere hangi sırayla ve kaçar kaçar yerleştiğini gösteren yazımdır.\n💡 İpucu: Aufbau kuralına göre enerjisi düşük orbital önce dolar.",
+    "baglam_farki": null,
+    "pattern": "\\belektron\\s+dizilimi(?:yle|nde|ni)?\\b",
+    "aliases": [
+      "elektron konfigürasyonu"
+    ]
+  },
+  {
+    "id": "kim_6ccffe3c92733c6a",
+    "base_id": "kim_6ccffe3c92733c6a",
+    "term": "değerlik elektronları",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Atomun en dış enerji düzeyinde bulunan ve kimyasal tepkimelere katılan elektronlardır.\n💡 İpucu: Değerlik elektron sayısı, elementin periyodik tablodaki grup numarasıyla ilişkilidir.",
+    "baglam_farki": null,
+    "pattern": "\\bdeğerlik\\s+elektronlar(?:ı|ının)?\\b",
+    "aliases": [
+      "değerlik elektronu"
+    ]
+  },
+  {
+    "id": "kim_ac049e5d9fb2d358",
+    "base_id": "kim_ac049e5d9fb2d358",
+    "term": "iyon yarıçapı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir iyonun çekirdeği ile en dış elektron bulutu arasındaki uzaklıktır; aynı elektron sayısına sahip iyonlarda çekirdek yükü arttıkça yarıçap küçülür.\n💡 İpucu: İzoelektronik iyonlarda proton sayısı büyük olanın yarıçapı daha küçüktür.",
+    "baglam_farki": null,
+    "pattern": "\\biyonlarının\\s+yarıçaplar(?:ı|ının)?\\b",
+    "aliases": [
+      "iyon yarıçapı"
+    ]
+  },
+  {
+    "id": "kim_2c9e8ba75c327d54",
+    "base_id": "kim_2c9e8ba75c327d54",
+    "term": "yükseltgenme basamağı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir atomun bileşikteki elektronlarını ne ölçüde kazandığını ya da kaybettiğini gösteren sayıdır.\n💡 İpucu: Nötr bir bileşikte yükseltgenme basamaklarının toplamı sıfırdır.",
+    "baglam_farki": null,
+    "pattern": "\\byükseltgenme\\s+basamağı\\b",
+    "aliases": [
+      "oksidasyon basamağı"
+    ]
+  },
+  {
+    "id": "kim_5f90d239a87163b1",
+    "base_id": "kim_5f90d239a87163b1",
+    "term": "ideal gaz",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tanecikler arası etkileşimin ve tanecik hacminin ihmal edildiği, PV = nRT bağıntısına uyan varsayımsal gaz modelidir.\n💡 İpucu: Düşük basınç ve yüksek sıcaklıkta gerçek gazlar ideale yaklaşır.",
+    "baglam_farki": null,
+    "pattern": "\\bideal\\s+gaz\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_042ecac7eecb397b",
+    "base_id": "kim_042ecac7eecb397b",
+    "term": "mol kütlesi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir maddenin bir molünün gram cinsinden kütlesidir; g/mol birimiyle ifade edilir.\n💡 İpucu: Bileşiğin mol kütlesi, atomların mol kütleleri toplanarak bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\bmol\\s+kütlesi\\b",
+    "aliases": [
+      "molar kütle"
+    ]
+  },
+  {
+    "id": "kim_725268202dd686ce",
+    "base_id": "kim_725268202dd686ce",
+    "term": "molarite",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir litre çözeltide çözünmüş maddenin mol sayısını gösteren derişim birimidir; mol/L olarak ifade edilir.\n💡 İpucu: Molarite = çözünenin mol sayısı / çözeltinin hacmi (L).",
+    "baglam_farki": null,
+    "pattern": "\\bmolaritesi\\b",
+    "aliases": [
+      "molar derişim"
+    ]
+  },
+  {
+    "id": "kim_ac552a6459e8552c",
+    "base_id": "kim_ac552a6459e8552c",
+    "term": "molalite",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kilogram çözücüde çözünmüş maddenin mol sayısını gösteren derişim birimidir; mol/kg olarak ifade edilir.\n💡 İpucu: Molalite çözücü kütlesine, molarite ise çözelti hacmine bağlıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bmolaldır\\b",
+    "aliases": [
+      "molal derişim"
+    ]
+  },
+  {
+    "id": "kim_6d42118ba0a89ad1",
+    "base_id": "kim_6d42118ba0a89ad1",
+    "term": "kütlece yüzde derişim",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "100 gram çözeltide çözünmüş maddenin gram cinsinden miktarını gösteren derişim ifadesidir.\n💡 İpucu: Kütlece % derişimden molariteye geçerken çözeltinin yoğunluğundan yararlanılır.",
+    "baglam_farki": null,
+    "pattern": "\\bkütlece\\s+%\\s*\\d+",
+    "aliases": [
+      "yüzde derişim"
+    ]
+  },
+  {
+    "id": "kim_beb71a2239b87f46",
+    "base_id": "kim_beb71a2239b87f46",
+    "term": "iyonlarına ayrışma",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir bileşiğin suda çözünürken iyonlarına ayrılması olayıdır.\n💡 İpucu: Tuzlar suda genellikle tamamen iyonlarına ayrışır.",
+    "baglam_farki": null,
+    "pattern": "\\biyonlarına\\s+ayrış(?:arak|ma)\\b",
+    "aliases": [
+      "dissosiyasyon"
+    ]
+  },
+  {
+    "id": "kim_ae29329d85b092ad",
+    "base_id": "kim_ae29329d85b092ad",
+    "term": "iyonlaşma",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir maddenin suda çözünürken iyonlarına ayrılması olayıdır.\n💡 İpucu: Tuzlar suda tamamen iyonlaşırsa tanecik sayısı artar, bu da kaynama noktasını yükseltir ve donma noktasını düşürür.",
+    "baglam_farki": null,
+    "pattern": "\\biyonlaş\\w*",
+    "aliases": [
+      "iyonlarına ayrışma"
+    ]
+  },
+  {
+    "id": "kim_0c3fc1d40d2e057b",
+    "base_id": "kim_0c3fc1d40d2e057b",
+    "term": "kaynama noktası yükselmesi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Uçucu olmayan bir maddenin çözünmesiyle çözeltinin kaynama noktasının saf çözücüye göre artmasıdır.\n💡 İpucu: Yükselme miktarı molalite ve tanecik sayısıyla doğru orantılıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bkaynama noktası yükselmesi\\b",
+    "aliases": [
+      "ebülyoskopi"
+    ]
+  },
+  {
+    "id": "kim_a1f6e76c6d13125f",
+    "base_id": "kim_a1f6e76c6d13125f",
+    "term": "donma noktası alçalması",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çözünen maddenin çözeltinin donma noktasını saf çözücüye göre düşürmesidir.\n💡 İpucu: Kışın yollara tuz dökülmesinin nedeni bu olaydır.",
+    "baglam_farki": null,
+    "pattern": "\\bdonma noktası alçalması\\b",
+    "aliases": [
+      "kriyoskopi"
+    ]
+  },
+  {
+    "id": "kim_73e030737e7702c8",
+    "base_id": "kim_73e030737e7702c8",
+    "term": "hız eşitliği",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tepkime hızının girenlerin derişimlerine bağlılığını gösteren matematiksel ifadedir.\n💡 İpucu: Katsayılar hız eşitliğinde kesir olarak yer alır.",
+    "baglam_farki": null,
+    "pattern": "\\bhız eşitliği\\b",
+    "aliases": [
+      "hız ifadesi"
+    ]
+  },
+  {
+    "id": "kim_c5478c8a27409081",
+    "base_id": "kim_c5478c8a27409081",
+    "term": "aktivasyon enerjisi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tepkimenin başlaması için girenlerin aşması gereken en düşük enerji miktarıdır.\n💡 İpucu: Aktivasyon enerjisi küçüldükçe tepkime hızlanır.",
+    "baglam_farki": null,
+    "pattern": "\\baktivasyon enerjisi\\b",
+    "aliases": [
+      "etkinleşme enerjisi"
+    ]
+  },
+  {
+    "id": "kim_6e22ad720ff5c1d9",
+    "base_id": "kim_6e22ad720ff5c1d9",
+    "term": "entalpi değişimi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir tepkimede ürünlerin toplam entalpisi ile girenlerin toplam entalpisi arasındaki farktır.\n💡 İpucu: ΔH negatifse tepkime ısı verir, pozitifse ısı alır.",
+    "baglam_farki": null,
+    "pattern": "\\bentalpi değişimi\\b",
+    "aliases": [
+      "ΔH"
+    ]
+  },
+  {
+    "id": "kim_3db40577398acfbe",
+    "base_id": "kim_3db40577398acfbe",
+    "term": "aktifleşmiş kompleks",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tepkime sırasında oluşan ve en yüksek enerjiye sahip kararsız ara yapıdır.\n💡 İpucu: Potansiyel enerji grafiğindeki tepe noktası aktifleşmiş kompleksi gösterir.",
+    "baglam_farki": null,
+    "pattern": "\\baktifleşmiş kompleks\\b",
+    "aliases": [
+      "geçiş hâli"
+    ]
+  },
+  {
+    "id": "kim_e8b28b60c5e2d754",
+    "base_id": "kim_e8b28b60c5e2d754",
+    "term": "birinci derece tepkime",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hızı yalnızca bir girenin derişiminin birinci kuvvetine bağlı olan tepkimedir.\n💡 İpucu: Birinci derece tepkimelerde hız = k·[A] şeklinde yazılır.",
+    "baglam_farki": null,
+    "pattern": "\\bbirinci derece\\w*",
+    "aliases": [
+      "1. derece"
+    ]
+  },
+  {
+    "id": "kim_1e0345b91f358be9",
+    "base_id": "kim_1e0345b91f358be9",
+    "term": "elektroliz",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektrik enerjisi kullanılarak kendiliğinden gerçekleşmeyen kimyasal tepkimelerin yürütülmesidir.\n💡 İpucu: Katotta indirgenme (metal birikmesi), anotta yükseltgenme olur.",
+    "baglam_farki": null,
+    "pattern": "\\belektroliz\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_1c371888fb252146",
+    "base_id": "kim_1c371888fb252146",
+    "term": "Difüzyon hızı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gaz moleküllerinin rastgele hareketle bir ortamda yayılma hızıdır; aynı sıcaklıkta mol kütlesi küçük olan gaz daha hızlı yayılır.\n💡 İpucu: Graham yasasına göre hız, mol kütlesinin kareköküyle ters orantılıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bdifüzyon\\s+hız[ıi]\\b",
+    "aliases": [
+      "difüzyon hızları",
+      "difüzyon hızının",
+      "difüzyon hızlarını"
+    ]
+  },
+  {
+    "id": "kim_e60e19762c872e79",
+    "base_id": "kim_e60e19762c872e79",
+    "term": "Standart oluşum entalpisi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1 mol bileşiğin, elementlerinin standart hâllerinden oluşması sırasındaki entalpi değişimidir.\n💡 İpucu: Elementlerin standart oluşum entalpisi sıfır kabul edilir.",
+    "baglam_farki": null,
+    "pattern": "\\bstandart\\s+oluşum\\s+entalpisi\\b",
+    "aliases": [
+      "oluşum entalpisi"
+    ]
+  },
+  {
+    "id": "kim_52e7bcc4e96fe6f9",
+    "base_id": "kim_52e7bcc4e96fe6f9",
+    "term": "Standart entalpi değişimi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir tepkimenin standart koşullarda gerçekleşirken aldığı veya verdiği ısı miktarıdır.\n💡 İpucu: Ürünlerin oluşum entalpileri toplamından girenlerinki çıkarılarak bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\bstandart\\s+entalpi\\s+değişimi\\b",
+    "aliases": [
+      "entalpi değişimi",
+      "ΔH°"
+    ]
+  },
+  {
+    "id": "kim_c6a77cfa6629fb12",
+    "base_id": "kim_c6a77cfa6629fb12",
+    "term": "Doygun çözelti",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Belirli bir sıcaklıkta çözebileceği maksimum maddeyi çözmüş olan çözeltidir; fazla madde çözünmeden kalır.\n💡 İpucu: Sıcaklık değişince doygunluk sınırı da değişir.",
+    "baglam_farki": null,
+    "pattern": "\\bdoygun\\s+(sulu\\s+)?çözelti\\b",
+    "aliases": [
+      "doygun hâle",
+      "doygun hale"
+    ]
+  },
+  {
+    "id": "kim_b3668c0bf12363b6",
+    "base_id": "kim_b3668c0bf12363b6",
+    "term": "Çözünürlük",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Belirli sıcaklıkta 100 g çözücüde çözünebilen maddenin gram cinsinden miktarıdır.\n💡 İpucu: Katıların çözünürlüğü genellikle sıcaklıkla artar.",
+    "baglam_farki": null,
+    "pattern": "\\bçözünürlük\\b",
+    "aliases": [
+      "çözünürlük değerleri",
+      "çözünürlüğü"
+    ]
+  },
+  {
+    "id": "kim_d4fc0fe2923254ff",
+    "base_id": "kim_d4fc0fe2923254ff",
+    "term": "katot",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektroliz hücresinde indirgenmenin (elektron alımının) gerçekleştiği elektrottur.\n💡 İpucu: Katotta genellikle metal iyonları indirgenip metal birikir.",
+    "baglam_farki": null,
+    "pattern": "\\bkatot\\w*\\b",
+    "aliases": [
+      "katotta"
+    ]
+  },
+  {
+    "id": "kim_9cc9fa94fec5b684",
+    "base_id": "kim_9cc9fa94fec5b684",
+    "term": "anot",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektroliz hücresinde yükseltgenmenin (elektron vermenin) gerçekleştiği elektrottur.\n💡 İpucu: Anotta genellikle anyonlar yükseltgenir; örneğin klorürden Cl₂ gazı açığa çıkar.",
+    "baglam_farki": null,
+    "pattern": "\\banot\\w*\\b",
+    "aliases": [
+      "anotta"
+    ]
+  },
+  {
+    "id": "kim_9210a121750c382d",
+    "base_id": "kim_9210a121750c382d",
+    "term": "Faraday sabiti",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir mol elektronun taşıdığı yük miktarıdır ve yaklaşık 96500 C/mol değerindedir.\n💡 İpucu: Elektrolizde geçen yükü mol elektrona çevirmek için kullanılır.",
+    "baglam_farki": null,
+    "pattern": "\\bFaraday\\s+sabiti\\b",
+    "aliases": [
+      "1 F"
+    ]
+  },
+  {
+    "id": "kim_60f0fc7e62525fcf",
+    "base_id": "kim_60f0fc7e62525fcf",
+    "term": "spin kuantum sayısı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektronun kendi ekseni etrafındaki dönüş yönünü belirten sayıdır.\n💡 İpucu: Yalnızca +1/2 veya -1/2 değerini alır.",
+    "baglam_farki": null,
+    "pattern": "\\bspin\\s+kuantum\\s+sayıs\\w*\\b",
+    "aliases": [
+      "ms"
+    ]
+  },
+  {
+    "id": "kim_09ca20b26ff66797",
+    "base_id": "kim_09ca20b26ff66797",
+    "term": "soy gaz elektron dizilimi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir iyonun en yakın soy gazın elektron dizilimine ulaşması durumudur.\n💡 İpucu: Kararlı yapıyı gösterir; katyonlar elektron vererek, anyonlar alarak ulaşır.",
+    "baglam_farki": null,
+    "pattern": "\\bsoy\\s+gaz\\s+elektron\\s+dizilim\\w*\\b",
+    "aliases": [
+      "soy gaz elektron dizilimine"
+    ]
+  },
+  {
+    "id": "kim_5dbded93d82dbd37",
+    "base_id": "kim_5dbded93d82dbd37",
+    "term": "ortalama kinetik enerji",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gaz moleküllerinin sıcaklığa bağlı ortalama hareket enerjisidir.\n💡 İpucu: Aynı sıcaklıktaki tüm ideal gazların ortalama kinetik enerjisi eşittir.",
+    "baglam_farki": null,
+    "pattern": "\\bortalama\\s+kinetik\\s+enerji\\w*\\b",
+    "aliases": [
+      "ortalama kinetik enerjisi"
+    ]
+  },
+  {
+    "id": "kim_8cf203a2ff410012",
+    "base_id": "kim_8cf203a2ff410012",
+    "term": "ayrışma denge sabiti",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir zayıf asidin suda iyonlaşma dengesinin denge sabitidir; asidin kuvvetini gösterir.\n💡 İpucu: Ka büyüdükçe asit kuvvetlenir; ürünlerin derişim çarpımı girenin derişimine bölünür.",
+    "baglam_farki": null,
+    "pattern": "\\bayrışma\\s+denge\\s+sabiti\\b",
+    "aliases": [
+      "Ka",
+      "asitlik sabiti"
+    ]
+  },
+  {
+    "id": "kim_86d92fec90cfaacc",
+    "base_id": "kim_86d92fec90cfaacc",
+    "term": "galvanik hücre",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kendiliğinden gerçekleşen bir redoks tepkimesinden elektrik enerjisi üreten düzenektir.\n💡 İpucu: Anotta yükseltgenme, katotta indirgenme olur; elektronlar dış devreden akar.",
+    "baglam_farki": null,
+    "pattern": "\\bgalvanik\\s+hücre\\b",
+    "aliases": [
+      "voltaik hücre"
+    ]
+  },
+  {
+    "id": "kim_8877176fa9861c3b",
+    "base_id": "kim_8877176fa9861c3b",
+    "term": "tuz köprüsü",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki yarı hücreyi birleştirerek elektrik devresini tamamlayan ve yük dengesini sağlayan iletken köprüdür.\n💡 İpucu: Anyonlar anot tarafına, katyonlar katot tarafına göç eder.",
+    "baglam_farki": null,
+    "pattern": "\\btuz\\s+köprüsü\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_cb61f4dbeb34fe0a",
+    "base_id": "kim_cb61f4dbeb34fe0a",
+    "term": "hücre potansiyeli",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir galvanik hücrenin iki elektrodu arasındaki gerilim farkıdır; volt cinsinden ifade edilir.\n💡 İpucu: Pozitif değer tepkimenin kendiliğinden olduğunu gösterir.",
+    "baglam_farki": null,
+    "pattern": "\\bhücre\\s+potansiyeli\\b",
+    "aliases": [
+      "E hücre"
+    ]
+  },
+  {
+    "id": "kim_f6a8cde249f14553",
+    "base_id": "kim_f6a8cde249f14553",
+    "term": "standart indirgenme potansiyeli",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1 M derişim ve 1 atm basınçta bir yarı tepkimenin indirgenme eğilimini gösteren potansiyel değeridir.\n💡 İpucu: Değeri büyük olan tür indirgenmeye daha yatkındır.",
+    "baglam_farki": null,
+    "pattern": "\\bstandart\\s+indirgenme\\s+potansiyeli\\b",
+    "aliases": [
+      "E°"
+    ]
+  },
+  {
+    "id": "kim_c03205d97d04f330",
+    "base_id": "kim_c03205d97d04f330",
+    "term": "indirgenme",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir türün elektron alarak yükseltgenme basamağının azaldığı tepkimedir.\n💡 İpucu: Elektron alan tür indirgenir; katotta gerçekleşir.",
+    "baglam_farki": null,
+    "pattern": "\\bindirgenme\\b",
+    "aliases": [
+      "redüksiyon"
+    ]
+  },
+  {
+    "id": "kim_e30c5d321c88ff21",
+    "base_id": "kim_e30c5d321c88ff21",
+    "term": "inert gaz",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tepkimeye girmeyen, kimyasal olarak kararlı gazdır; denge sistemlerinde basınç değişimi yaratmak için kullanılır.\n💡 İpucu: Sabit hacimde inert gaz eklemek kısmi basınçları değiştirmez.",
+    "baglam_farki": null,
+    "pattern": "\\binert\\s+gaz\\b",
+    "aliases": [
+      "soy gaz"
+    ]
+  },
+  {
+    "id": "kim_76a60f2b477f8394",
+    "base_id": "kim_76a60f2b477f8394",
+    "term": "denge",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İleri ve geri tepkime hızlarının eşit olduğu, madde derişimlerinin sabit kaldığı durumdur.\n💡 İpucu: Denge dinamiktir; tepkime durmaz, sadece net değişim olmaz.",
+    "baglam_farki": null,
+    "pattern": "\\bdenge\\b",
+    "aliases": [
+      "kimyasal denge"
+    ]
+  },
+  {
+    "id": "kim_380c8448dfc5618a",
+    "base_id": "kim_380c8448dfc5618a",
+    "term": "denge sabiti",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir tepkime dengeye ulaştığında ürünlerin ve girenlerin kısmi basınç ya da derişimleri arasındaki sabit oranı gösteren değerdir. Sıcaklık değişmedikçe bu değer değişmez.\n💡 İpucu: Gaz tepkimelerinde kısmi basınçlarla yazılan denge sabiti Kp ile gösterilir.",
+    "baglam_farki": null,
+    "pattern": "\\bdenge sabiti\\b",
+    "aliases": [
+      "Kp",
+      "Kd",
+      "denge sabiti Kp"
+    ]
+  },
+  {
+    "id": "kim_042cac310808e442",
+    "base_id": "kim_042cac310808e442",
+    "term": "kimyasal denge",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İleri ve geri tepkime hızlarının eşit olduğu, madde miktarlarının artık değişmediği durumdur. Denge hızı sıfır değildir; iki yönlü tepkime devam eder.\n💡 İpucu: Denge kurulduktan sonra derişimler sabit kalır ama tepkime durmaz.",
+    "baglam_farki": null,
+    "pattern": "\\bdenge(?:ye|nin|si|de|deği| durumunda)?\\b",
+    "aliases": [
+      "denge durumu",
+      "kimyasal denge",
+      "dengeye ulaşma"
+    ]
+  },
+  {
+    "id": "kim_54736b8a09247026",
+    "base_id": "kim_54736b8a09247026",
+    "term": "Le Chatelier ilkesi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Dengedeki bir sisteme yapılan etkiyi azaltacak yönde denge kayar. Sıcaklık, basınç, hacim ve derişim değişimleri dengeyi etkiler.\n💡 İpucu: Hacim azalırsa denge, mol sayısı az olan tarafa kayar.",
+    "baglam_farki": null,
+    "pattern": "\\bdengeyi\\s+(?:etkiler|kaydırır|bozar)\\b|\\bhacim değişimi\\s+denge\\b",
+    "aliases": [
+      "denge kayması",
+      "dengeyi etkileyen faktörler",
+      "Le Chatelier prensibi"
+    ]
+  },
+  {
+    "id": "kim_f48e111e23e1cff6",
+    "base_id": "kim_f48e111e23e1cff6",
+    "term": "titrasyon",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir çözeltinin derişimini, derişimi bilinen başka bir çözeltiyle tepkimeye sokarak ölçme yöntemidir. Dönüm noktasında asit ve baz mol sayıları eşittir.\n💡 İpucu: Dönüm noktasında harcanan çözeltinin hacmi, bilinmeyen derişimi hesaplamak için kullanılır.",
+    "baglam_farki": null,
+    "pattern": "\\bti(?:trasyon|tre\\s+ediliyor)\\b",
+    "aliases": [
+      "asit baz titrasyonu",
+      "hacimsel analiz",
+      "nötralleşme titrasyonu"
+    ]
+  },
+  {
+    "id": "kim_19ddc7ba2ff7111a",
+    "base_id": "kim_19ddc7ba2ff7111a",
+    "term": "tampon çözelti",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kendisine az miktarda asit veya baz eklendiğinde pH değerini neredeyse sabit tutan çözeltidir. Zayıf asit ve onun tuzundan ya da zayıf baz ve tuzundan oluşur.\n💡 İpucu: Tampon çözeltiler zayıf asit-baz çiftlerinden oluşur; kuvvetli asit-baz çifti tampon oluşturmaz.",
+    "baglam_farki": null,
+    "pattern": "\\btampon\\s*çözelti\\b",
+    "aliases": [
+      "tampon"
+    ]
+  },
+  {
+    "id": "kim_505c6ccba2442142",
+    "base_id": "kim_505c6ccba2442142",
+    "term": "monoprotik asit",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çözündüğünde ortama yalnızca bir tane H+ iyonu verebilen asittir. HCl ve HF gibi asitler monoprotiktir.\n💡 İpucu: Monoprotik asitler nötralleşmede asit başına bir baz molü harcar.",
+    "baglam_farki": null,
+    "pattern": "\\bmonoprotik\\s*(?:bir\\s*)?asid\\w*\\b",
+    "aliases": [
+      "tek protonlu asit",
+      "tek değerlikli asit"
+    ]
+  },
+  {
+    "id": "kim_bdcd4c1fa4623f38",
+    "base_id": "kim_bdcd4c1fa4623f38",
+    "term": "çözünürlük çarpımı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çözünmeyen ya da az çözünen bir tuzun doymuş çözeltisindeki iyon derişimlerinin çarpımıdır. Sıcaklık sabitken bu değer değişmez.\n💡 İpucu: Ortamda ortak iyon varsa tuzun çözünürlüğü azalır.",
+    "baglam_farki": null,
+    "pattern": "\\bçözünürlük\\s*(?:çarpımı|çarpımını)\\b",
+    "aliases": [
+      "Kçç",
+      "çözünürlük çarpımı Kçç",
+      "Ksp"
+    ]
+  },
+  {
+    "id": "kim_4efe45cce467a141",
+    "base_id": "kim_4efe45cce467a141",
+    "term": "iyonlaşma oranı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir asit ya da bazın çözeltide iyonlarına ayrışan kısmının toplam miktarına oranıdır. Kuvvetli asitlerde bu oran neredeyse tam, zayıf asitlerde azdır.\n💡 İpucu: Aynı derişimde pH'ı küçük olan asit daha çok iyonlaşmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\biyonlaşma\\s*oran\\w*\\b",
+    "aliases": [
+      "iyonlaşma yüzdesi",
+      "ayrışma oranı"
+    ]
+  },
+  {
+    "id": "kim_aca865dc27a7d137",
+    "base_id": "kim_aca865dc27a7d137",
+    "term": "kuvvetli asit",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Suda tamamen iyonlaşarak tüm moleküllerini H+ iyonuna veren asittir. HCl ve HNO3 gibi asitler kuvvetlidir.\n💡 İpucu: Kuvvetli asidin derişimi doğrudan H+ derişimine eşittir.",
+    "baglam_farki": null,
+    "pattern": "\\bkuvvetli\\s*asid\\w*\\b",
+    "aliases": [
+      "güçlü asit",
+      "kuvvetli asitler"
+    ]
+  },
+  {
+    "id": "kim_08f8761e5c472075",
+    "base_id": "kim_08f8761e5c472075",
+    "term": "kuvvetli baz",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Suda tamamen iyonlaşarak OH- iyonu veren bazdır. NaOH ve KOH gibi bazlar kuvvetlidir.\n💡 İpucu: Kuvvetli bazın derişimi doğrudan OH- derişimine eşittir.",
+    "baglam_farki": null,
+    "pattern": "\\bkuvvetli\\s*baz\\w*\\b",
+    "aliases": [
+      "güçlü baz",
+      "kuvvetli bazlar"
+    ]
+  },
+  {
+    "id": "kim_fae416b826ffff9e",
+    "base_id": "kim_fae416b826ffff9e",
+    "term": "buhar basıncı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kapalı kapta sıvının buharıyla sıvısı arasındaki dengedeki gaz basıncıdır. Sıcaklık arttıkça buhar basıncı artar.\n💡 İpucu: Su üzerinde toplanan gazda toplam basınçtan suyun buhar basıncı çıkarılır.",
+    "baglam_farki": null,
+    "pattern": "\\bbuhar\\s*basıncı\\b",
+    "aliases": [
+      "su buharı basıncı"
+    ]
+  },
+  {
+    "id": "kim_0fd735f0a55c14b2",
+    "base_id": "kim_0fd735f0a55c14b2",
+    "term": "pOH",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çözeltideki OH- iyonu derişiminin negatif logaritmasıdır. pH ile toplamı 25 °C'de 14 eder.\n💡 İpucu: pOH 7'den büyükse çözelti baziktir.",
+    "baglam_farki": null,
+    "pattern": "\\bpOH\\b",
+    "aliases": [
+      "pOH değeri"
+    ]
+  },
+  {
+    "id": "kim_3f1d48758222295f",
+    "base_id": "kim_3f1d48758222295f",
+    "term": "standart hücre potansiyeli",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tüm maddelerin standart koşullarda (1 M, 1 atm, 25 °C) bulunduğu hücrenin potansiyelidir.\n💡 İpucu: Katot potansiyelinden anot potansiyeli çıkarılarak bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\bstandart\\s+hücre\\s+potansiyeli\\b",
+    "aliases": [
+      "E° hücre"
+    ]
+  },
+  {
+    "id": "kim_0fe8c95ceca5c933",
+    "base_id": "kim_0fe8c95ceca5c933",
+    "term": "yarı hücre",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir elektrot ve onun daldırıldığı çözeltiden oluşan hücrenin tek bölümüdür.\n💡 İpucu: Her yarı hücrede bir yükseltgenme ya da indirgenme olayı olur.",
+    "baglam_farki": null,
+    "pattern": "\\byarı\\s+hücre\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_a9889ce074cbb4c3",
+    "base_id": "kim_a9889ce074cbb4c3",
+    "term": "elektrot",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir çözeltiye daldırılan ve elektron alışverişinin gerçekleştiği iletken çubuktur.\n💡 İpucu: Metal, grafit veya platin gibi iletkenlerden yapılır.",
+    "baglam_farki": null,
+    "pattern": "\\belektrot\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_71eb654eaa457750",
+    "base_id": "kim_71eb654eaa457750",
+    "term": "tükenme hızı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir tepkenin birim zamanda azalan miktarıdır.\n💡 İpucu: Katsayıya bölünerek tepkime hızına dönüştürülür.",
+    "baglam_farki": null,
+    "pattern": "\\btükenme\\s+hızı\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_638b6c8171761b21",
+    "base_id": "kim_638b6c8171761b21",
+    "term": "oluşma hızı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir ürünün birim zamanda artan miktarıdır.\n💡 İpucu: Tepkime hızına çevrilirken ürünün katsayısına bölünür.",
+    "baglam_farki": null,
+    "pattern": "\\boluşma\\s+hızı\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_f655b40050239fe0",
+    "base_id": "kim_f655b40050239fe0",
+    "term": "anorganik bileşik",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Genellikle karbon iskeleti içermeyen, mineral kökenli bileşiklerdir.\n💡 İpucu: Karbonat, amonyum tuzları gibi bazı karbonlular da anorganik sayılır.",
+    "baglam_farki": null,
+    "pattern": "\\banorganik\\s+bileşik\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_bab3016dcd6a4fdf",
+    "base_id": "kim_bab3016dcd6a4fdf",
+    "term": "elmas",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Karbon atomlarının sp³ hibitleşmesiyle oluşan, en sert doğal maddedir.\n💡 İpucu: Her karbon dört komşuya bağlıdır; bu yüzden çok serttir.",
+    "baglam_farki": null,
+    "pattern": "\\belmas\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_11796ae6bbe0cf91",
+    "base_id": "kim_11796ae6bbe0cf91",
+    "term": "grafit",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Karbon atomlarının altıgen tabakalar hâlinde dizildiği, yumuşak ve elektriği ileten allotroptur.\n💡 İpucu: Tabakalar arası zayıf bağlar kayganlık sağlar.",
+    "baglam_farki": null,
+    "pattern": "\\bgrafit\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_c98e2021546fa64c",
+    "base_id": "kim_c98e2021546fa64c",
+    "term": "fulleren",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Karbon atomlarının beşgen ve altıgen halkalardan oluşturduğu yapay allotroptur.\n💡 İpucu: Futbol topuna benzeyen C₆₀ en bilinen örneğidir.",
+    "baglam_farki": null,
+    "pattern": "\\bfulleren\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_cd40c39f414d20a0",
+    "base_id": "kim_cd40c39f414d20a0",
+    "term": "sp2 hibitleşmesi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir s ve iki p orbitalinin karışmasıyla oluşan, düzlem üçgen geometri veren hibitleşmedir.\n💡 İpucu: Çift bağ içeren karbonlarda görülür.",
+    "baglam_farki": null,
+    "pattern": "\\bsp\\^?2\\b",
+    "aliases": [
+      "sp² hibritleşmesi"
+    ]
+  },
+  {
+    "id": "kim_e8348192b2d09745",
+    "base_id": "kim_e8348192b2d09745",
+    "term": "sp3 hibitleşmesi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir s ve üç p orbitalinin karışmasıyla oluşan, dörtyüzlü geometri veren hibitleşmedir.\n💡 İpucu: Tek bağlı doymuş karbonlarda görülür.",
+    "baglam_farki": null,
+    "pattern": "\\bsp\\^?3\\b",
+    "aliases": [
+      "sp³ hibritleşmesi"
+    ]
+  },
+  {
+    "id": "kim_91fa8409844587c5",
+    "base_id": "kim_91fa8409844587c5",
+    "term": "metan",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tek karbonlu, dörtyüzlü geometriye sahip en basit alkan bileşiğidir.\n💡 İpucu: Formülü CH₄'tür; karbon sp³ hibitleşmesi yapar.",
+    "baglam_farki": null,
+    "pattern": "\\bmetan\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_aa2d196e12440a70",
+    "base_id": "kim_aa2d196e12440a70",
+    "term": "molekül geometrisi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir molekülde atomların uzaydaki üç boyutlu dizilimidir.\n💡 İpucu: Hibitleşme türü ve bağ açıları geometriyi belirler.",
+    "baglam_farki": null,
+    "pattern": "\\bmolekül\\s+geometrisi\\b",
+    "aliases": []
+  },
+  {
+    "id": "kim_b346a00cf55f3ed5",
+    "base_id": "kim_b346a00cf55f3ed5",
+    "term": "Karbon tetraklorür",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Karbon ve klor atomlarından oluşan, suda çözünmeyen ve sudan daha yoğun (ağır) bir sıvı bileşiktir.\n💡 İpucu: Ayırma hunisinde dibe çöktüğü için musluktan önce karbon tetraklorür akar.",
+    "baglam_farki": null,
+    "pattern": "\\bkarbon\\s*tetraklorür\\b",
+    "aliases": [
+      "CCl4",
+      "CCl 4"
+    ]
+  },
+  {
+    "id": "kim_b00ff909a8c5cc6a",
+    "base_id": "kim_b00ff909a8c5cc6a",
+    "term": "Yoğunluk",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir maddenin belirli bir hacminin ne kadar ağırlıkta olduğunu gösteren değerdir; birim hacimdeki kütle demektir.\n💡 İpucu: Ayırma hunisinde yoğun olan sıvı dibe, hafif sıvı üste toplanır.",
+    "baglam_farki": null,
+    "pattern": "\\byoğunluğu?\\b",
+    "aliases": [
+      "öz kütle"
+    ]
+  },
+  {
+    "id": "kim_4bc98e237d9276c3",
+    "base_id": "kim_4bc98e237d9276c3",
+    "term": "Özütleme",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir maddenin, içinde bulunduğu karışımdan onu iyi çözen başka bir çözücüyle çekilip ayrılması yöntemidir.\n💡 İpucu: Çay demlemek bir özütlemedir; suda iyi çözünen kısım çay yaprağından çekilir.",
+    "baglam_farki": null,
+    "pattern": "\\bözütleme\\b",
+    "aliases": [
+      "ekstraksiyon"
+    ]
+  },
+  {
+    "id": "kim_342f64694ed4c02b",
+    "base_id": "kim_342f64694ed4c02b",
+    "term": "Sönmüş kireç",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kireç taşı ısıtılınca oluşan kalsiyum oksidin (CaO) su ile tepkimeye girmesiyle oluşan kalsiyum hidroksittir.\n💡 İpucu: CaO + H₂O → Ca(OH)₂ tepkimesiyle sönmüş kireç meydana gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bsönmüş\\s*kireç\\b",
+    "aliases": [
+      "kalsiyum hidroksit",
+      "Ca(OH)2",
+      "Ca(OH) 2",
+      "sönmemiş kireç"
+    ]
+  },
+  {
+    "id": "kim_f13e507d7a34ab11",
+    "base_id": "kim_f13e507d7a34ab11",
+    "term": "Hidroksit iyonu",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir oksijen ve bir hidrojen atomundan oluşan, eksi yüklü (OH⁻) iyondur.\n💡 İpucu: Bazlar suda çözündüğünde ortama hidroksit iyonu verir.",
+    "baglam_farki": null,
+    "pattern": "\\bhidroksit\\s*iyonu\\b",
+    "aliases": [
+      "OH iyonu",
+      "OH⁻",
+      "OH -"
+    ]
+  },
+  {
+    "id": "kim_f302a6a44a278694",
+    "base_id": "kim_f302a6a44a278694",
+    "term": "Tuz",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Asit ile bazın nötralleşmesi sonucu oluşan, asidin hidrojenini ve bazın hidroksit grubunu kaybetmiş bileşiktir.\n💡 İpucu: Asidin anyonu ile bazın katyonu birleşerek tuzu oluşturur.",
+    "baglam_farki": null,
+    "pattern": "\\btuzun?\\b",
+    "aliases": [
+      "tuz formülü"
+    ]
+  },
+  {
+    "id": "kim_c19ffe382157bb38",
+    "base_id": "kim_c19ffe382157bb38",
+    "term": "Asit yağmuru",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Havadaki ametal oksitlerin su buharı ile birleşip asit oluşturmasıyla pH'ı düşük (asidik) hâle gelen yağmurdur.\n💡 İpucu: Kükürt ve azot oksitleri fabrika ve araç egzozlarından çıkıp asit yağmuruna yol açar.",
+    "baglam_farki": null,
+    "pattern": "\\basit\\s*yağmuru?\\b",
+    "aliases": [
+      "asit yağmurları",
+      "asit yağmurlarına"
+    ]
+  },
+  {
+    "id": "kim_b343f0397d80fbc7",
+    "base_id": "kim_b343f0397d80fbc7",
+    "term": "Dezenfektan",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yüzey ve ortamdaki mikroorganizmaları öldürerek hijyen sağlayan maddedir.\n💡 İpucu: Çamaşır suyu ve kireç kaymağı yaygın dezenfektanlardır.",
+    "baglam_farki": null,
+    "pattern": "\\bdezenfektan\\b",
+    "aliases": [
+      "mikrop öldürücü"
+    ]
+  },
+  {
+    "id": "kim_c6a41ccbf87ab99e",
+    "base_id": "kim_c6a41ccbf87ab99e",
+    "term": "Naylon",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yapay (sentetik) polimerlerden üretilen, dayanıklı ve esnek bir lif malzemedir.\n💡 İpucu: Çorap ve balık oltası gibi ürünlerin yapımında kullanılır.",
+    "baglam_farki": null,
+    "pattern": "\\bnaylon\\b",
+    "aliases": [
+      "poliamid"
+    ]
+  },
+  {
+    "id": "kim_108d00e657de9fbc",
+    "base_id": "kim_108d00e657de9fbc",
+    "term": "Vinterize yağ",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sıvı yağın soğutulmasıyla içindeki katı parçacıkların ayrılması sonucu elde edilen yağdır.\n💡 İpucu: Buzdolabında bekletilen sıvı yağda katılaşan kısım ayrılarak vinterize yağ elde edilir.",
+    "baglam_farki": null,
+    "pattern": "\\bvinterize\\s*yağ\\b",
+    "aliases": [
+      "vinterizasyon"
+    ]
+  },
+  {
+    "id": "kim_2a70c15130c753e9",
+    "base_id": "kim_2a70c15130c753e9",
+    "term": "Natürel sızma zeytinyağı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Zeytinlerin yalnızca preslenmesiyle, hiçbir kimyasal işlem görmeden elde edilen doğal zeytinyağıdır.\n💡 İpucu: Asitliği düşüktür ve en doğal zeytinyağı çeşidi sayılır.",
+    "baglam_farki": null,
+    "pattern": "\\bnatürel\\s*sızma\\s*zeytinyağı\\b",
+    "aliases": [
+      "sızma zeytinyağı",
+      "sızma yağ"
+    ]
+  },
+  {
+    "id": "kim_a5ae13fc48296eaf",
+    "base_id": "kim_a5ae13fc48296eaf",
+    "term": "Rafine yağ",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kimyasal ve fiziksel işlemlerle (rafinasyon) arıtılıp temizlenmiş yağdır.\n💡 İpucu: Rafine yağ ile sızma yağ karıştırılınca riviera yağ elde edilir.",
+    "baglam_farki": null,
+    "pattern": "\\brafine\\s*yağ\\b",
+    "aliases": [
+      "rafine zeytinyağı",
+      "rafinasyon"
+    ]
+  },
+  {
+    "id": "kim_d4e0ca66072f4ac4",
+    "base_id": "kim_d4e0ca66072f4ac4",
+    "term": "Riviera yağı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Rafine zeytinyağı ile natürel sızma zeytinyağının karıştırılmasıyla elde edilen zeytinyağı çeşididir.\n💡 İpucu: Adı 'karışım' mantığıyla hatırlanır: rafine + sızma = riviera.",
+    "baglam_farki": null,
+    "pattern": "\\bRiviera\\s*yağı\\b",
+    "aliases": [
+      "riviera zeytinyağı"
+    ]
+  },
+  {
+    "id": "kim_886c6c9390653ccb",
+    "base_id": "kim_886c6c9390653ccb",
+    "term": "Anyon",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Eksi (−) yüklü iyon demektir; atom elektron aldığında anyon hâline gelir.\n💡 İpucu: Anyon kelimesindeki 'a' harfi 'eksi' yükü çağrıştırır.",
+    "baglam_farki": null,
+    "pattern": "\\banyon\\b",
+    "aliases": [
+      "eksi yüklü iyon"
+    ]
+  },
+  {
+    "id": "kim_3ab6b96856f9c545",
+    "base_id": "kim_3ab6b96856f9c545",
+    "term": "İyon-indüklenmiş dipol etkileşimi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir iyonun, kendine yaklaşan apolar molekülün elektron bulutunda geçici kutuplanma oluşturmasıyla ortaya çıkan zayıf çekim kuvvetidir.\n💡 İpucu: İyon + apolar molekül bir araya gelirse bu etkileşim devreye girer.",
+    "baglam_farki": null,
+    "pattern": "\\b[İi]yon[-\\s]?indüklenmiş\\s+dipol\\s+etkileşim\\w*",
+    "aliases": [
+      "iyon-indüklenmiş dipol etkileşimi"
+    ]
+  },
+  {
+    "id": "kim_616c1af8cc7f4556",
+    "base_id": "kim_616c1af8cc7f4556",
+    "term": "Ppm",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çözeltideki derişimi milyonda birim cinsinden veren çok küçük derişim ölçüsüdür; 1 ppm, 1 milyon tanecikten 1 tanesinin çözünen olması demektir.\n💡 İpucu: Çok seyreltik çözeltilerde yüzde yerine ppm kullanılır.",
+    "baglam_farki": null,
+    "pattern": "\\bppm\\b",
+    "aliases": [
+      "ppm",
+      "milyonda bir"
+    ]
+  },
+  {
+    "id": "kim_97a825290ed3047f",
+    "base_id": "kim_97a825290ed3047f",
+    "term": "Seyreltik çözelti",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İçindeki çözünen miktarı az olan, derişimi düşük çözeltidir; çözeltiye su eklenmesi veya çözülenin buharlaştırılmasıyla elde edilir.\n💡 İpucu: Su eklersen ya da suyu azaltırsan derişim düşer, çözelti seyrelir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]eyreltik\\b|\\b[Ss]eyrelt\\w*",
+    "aliases": [
+      "seyreltik",
+      "seyreltme"
+    ]
+  },
+  {
+    "id": "kim_3f95ee486a5d078f",
+    "base_id": "kim_3f95ee486a5d078f",
+    "term": "Balon joje",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İçindeki sıvının kesin hacmini ölçmek ve belirli hacimde çözelti hazırlamak için kullanılan, uzun boyunlu laboratuvar cam malzemesidir.\n💡 İpucu: Boyundaki çizgiye kadar doldurulduğunda üzerinde yazan hacim elde edilir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Bb]alon\\s+joje\\w*",
+    "aliases": [
+      "balon joje",
+      "hacimli balon"
+    ]
+  },
+  {
+    "id": "kim_c9e95672c862f3b9",
+    "base_id": "kim_c9e95672c862f3b9",
+    "term": "Asetik asit",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sirkenin ana maddesi olan, suda çözünen zayıf bir organik asittir; formülü CH₃COOH'tur.\n💡 İpucu: Sirke kokusu duyduğunda orada asetik asit vardır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]setik\\s+asit\\w*",
+    "aliases": [
+      "asetik asit",
+      "etanoik asit",
+      "sirke asidi"
+    ]
+  },
+  {
+    "id": "kim_ffdd4d77f09d446d",
+    "base_id": "kim_ffdd4d77f09d446d",
+    "term": "Hacimce yüzde",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çözeltinin toplam hacminin yüz bölünmüşünde çözünenin kapladığı hacim miktarıdır; %V/V şeklinde gösterilir.\n💡 İpucu: Çözünen hacmi ÷ toplam hacim × 100 formülüyle hesaplanır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Hh]acimce\\s+yüzde\\b|\\b[Hh]acimce\\s+%\\b",
+    "aliases": [
+      "hacimce yüzde",
+      "hacim yüzdesi"
+    ]
+  },
+  {
+    "id": "kim_cf0cea213d8a4dd7",
+    "base_id": "kim_cf0cea213d8a4dd7",
+    "term": "Etil alkol",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki karbonlu, suda çok iyi çözünen ve alkollü içeceklerin etkili maddesi olan sıvı alkoldür; formülü C₂H₅OH'tur.\n💡 İpucu: Kolonya ve el antiseptiğindeki uçucu madde etil alkoldür.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ee]til\\s+alkol\\w*",
+    "aliases": [
+      "etil alkol",
+      "etanol"
+    ]
+  },
+  {
+    "id": "kim_1e748b66f5002cda",
+    "base_id": "kim_1e748b66f5002cda",
+    "term": "Süzme",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Katı-sıvı karışımlarındaki katıyı, sıvıyı filtre kâğıdından geçirerek ayırma yöntemidir.\n💡 İpucu: Katı çözünmemişse süzme işe yarar; çözünmüşse yaramaz.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]üzme\\b|\\b[Ss]üzü?l\\w*",
+    "aliases": [
+      "süzme",
+      "filtrasyon"
+    ]
+  },
+  {
+    "id": "kim_ffa3bba0fddba496",
+    "base_id": "kim_ffa3bba0fddba496",
+    "term": "Lehim",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Metalleri birleştirmek için kullanılan, düşük erime noktalı metal karışımıdır; alaşım olduğu için bileşenleri erime noktası farkıyla ayrılabilir.\n💡 İpucu: Lehim bir karışımdır; saf madde gibi tek erime noktası yoktur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ll]ehim\\w*",
+    "aliases": [
+      "lehim"
+    ]
+  },
+  {
+    "id": "kim_17cc0a9f4d58a956",
+    "base_id": "kim_17cc0a9f4d58a956",
+    "term": "Kireç",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sert suda biriken, kalsiyum ve magnezyum bileşiklerinden oluşan beyaz tortudur; asitlerle tepkimeye girerek çözünür.\n💡 İpucu: Çaydanlıktaki beyaz tabaka kireçtir; asitli maddeler onu temizler.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]ireç\\w*",
+    "aliases": [
+      "kireç",
+      "kalsiyum karbonat tortusu"
+    ]
+  },
+  {
+    "id": "kim_4468806be212faf4",
+    "base_id": "kim_4468806be212faf4",
+    "term": "Kabartma tozu",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yemeklerde hamurun kabarmasını sağlayan, sodyum bikarbonat esaslı hafif bazik maddedir.\n💡 İpucu: Isıtılınca CO₂ gazı açığa çıkarır, bu yüzden hamur kabarır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]abartma\\s+tozu\\w*",
+    "aliases": [
+      "kabartma tozu",
+      "sodyum bikarbonat"
+    ]
+  },
+  {
+    "id": "kim_0b2d79e1e4d7d69a",
+    "base_id": "kim_0b2d79e1e4d7d69a",
+    "term": "Kostik",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sodyum hidroksit esaslı, yağları güçlü şekilde parçalayan tehlikeli bir bazdır; gider açıcı ve temizlik ürünlerinde bulunur.\n💡 İpucu: Kostik deriyi yakar; kullanırken mutlaka eldiven giyilmelidir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]ostik\\w*",
+    "aliases": [
+      "kostik",
+      "sodyum hidroksit"
+    ]
+  },
+  {
+    "id": "kim_841d61a6b62fcdc6",
+    "base_id": "kim_841d61a6b62fcdc6",
+    "term": "Sert su",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İçinde çözünmüş kalsiyum ve magnezyum iyonları bol bulunan, sabunun köpürmesini engelleyen sudur.\n💡 İpucu: Sert suda sabun köpürmez, çünkü sabun sertlik iyonlarıyla çöker.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]ert\\s+su\\w*|\\b[Ss]ertlik\\b",
+    "aliases": [
+      "sert su",
+      "su sertliği"
+    ]
+  },
+  {
+    "id": "kim_a26c628d5a0d7c95",
+    "base_id": "kim_a26c628d5a0d7c95",
+    "term": "Asidik boya",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yapısında asidik gruplar bulunduran, yün ve ipek gibi liflere tutunan boya türüdür.\n💡 İpucu: Asidik boyalar bazik ortamda life daha iyi bağlanır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]sidik\\s+boy\\w*",
+    "aliases": [
+      "asidik boya"
+    ]
+  },
+  {
+    "id": "kim_b803b57b457affb8",
+    "base_id": "kim_b803b57b457affb8",
+    "term": "Kohezyon Kuvveti",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aynı maddenin molekülleri arasındaki birbirini çekme kuvvetidir. Sıvının kendi içindeki tanecikleri bir arada tutar.\n💡 İpucu: Kohezyon zayıfsa sıvı yüzeye yayılır ve madde ıslatıcı olur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]ohezyon(\\s+[Kk]uvveti)?\\b",
+    "aliases": [
+      "kohezyon kuvveti",
+      "kohezyon"
+    ]
+  },
+  {
+    "id": "kim_5009e5c97435079d",
+    "base_id": "kim_5009e5c97435079d",
+    "term": "Adezyon Kuvveti",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Farklı maddelerin tanecikleri arasındaki çekme kuvvetidir; örneğin sıvı ile cam tüp yüzeyi arasındaki çekimdir.\n💡 İpucu: Adezyon kohezyondan büyükse sıvı, temas ettiği yüzeyi iyi ıslatır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]dezyon(\\s+[Kk]uvvetleri)?\\b",
+    "aliases": [
+      "adezyon kuvveti",
+      "adezyon"
+    ]
+  },
+  {
+    "id": "kim_d140fd47c4919b1a",
+    "base_id": "kim_d140fd47c4919b1a",
+    "term": "Yüzey Gerilimi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sıvının yüzeyindeki moleküllerin, yüzeyi olabildiğince küçük tutma eğilimidir; birim uzunluğa düşen kuvvet olarak ölçülür.\n💡 İpucu: Sıcaklık arttıkça yüzey gerilimi azalır; çözeltiye katılan tuz ise onu değiştirir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Yy]üzey\\s+[Gg]erilimi\\b",
+    "aliases": [
+      "yüzey gerilimi"
+    ]
+  },
+  {
+    "id": "kim_79f41278f1b50d7d",
+    "base_id": "kim_79f41278f1b50d7d",
+    "term": "Metalik Bağ",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Metal katyonları ile serbestçe hareket edebilen valans elektronları arasındaki çekim kuvvetidir.\n💡 İpucu: Katyon yükü ve serbest elektron sayısı arttıkça metalik bağ kuvveti büyür.",
+    "baglam_farki": null,
+    "pattern": "\\b[Mm]etalik\\s+[Bb]ağ\\b",
+    "aliases": [
+      "metalik bağ",
+      "metalik bağın kuvveti"
+    ]
+  },
+  {
+    "id": "kim_7f872c1bacbf28d9",
+    "base_id": "kim_7f872c1bacbf28d9",
+    "term": "Elektrostatik Çekim Kuvveti",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Zıt yüklü tanecikler arasındaki elektriksel çekme kuvvetidir; örneğin artı yüklü katyon ile eksi yüklü iyon arasındaki çekim.\n💡 İpucu: İyonik bağın temeli, zıt yüklerin bu çekim kuvvetidir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ee]lektrostatik\\s+[Çç]ekim(\\s+[Kk]uvveti)?\\b",
+    "aliases": [
+      "elektrostatik çekim kuvveti",
+      "elektrostatik çekim"
+    ]
+  },
+  {
+    "id": "kim_efe92bf2402c9c4c",
+    "base_id": "kim_efe92bf2402c9c4c",
+    "term": "Ortaklanmamış Elektron Çifti",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bağ yapmamış, yalnızca tek bir atoma ait olan elektron çiftidir; Lewis yapısında merkez atomun üstüne çift hâlinde yazılır.\n💡 İpucu: Azot ve oksijen gibi valans elektron sayısı dörtten büyük atomlarda bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Oo]rtaklanmamış\\s+[Ee]lektron(\\s+[Çç]ifti)?\\b",
+    "aliases": [
+      "ortaklanmamış elektron çifti",
+      "ortaklanmamış e- çiftleri"
+    ]
+  },
+  {
+    "id": "kim_aac028b9a37adf32",
+    "base_id": "kim_aac028b9a37adf32",
+    "term": "Valans Elektron",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir atomun en dış enerji düzeyinde bulunan ve kimyasal bağları yapan elektronlardır.\n💡 İpucu: A grubu elementlerinde valans elektron sayısı grup numarasına eşittir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Vv]alans\\s+[Ee]lektron(lar)?\\b",
+    "aliases": [
+      "valans elektron",
+      "valans e-",
+      "valans elektron sayısı"
+    ]
+  },
+  {
+    "id": "kim_18caac1545055e8d",
+    "base_id": "kim_18caac1545055e8d",
+    "term": "Katyon",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektron kaybederek artı (+) yüklü hâle gelen atom veya iyon grubudur; örneğin Mg²⁺ gibi.\n💡 İpucu: Metaller elektron vererek katyon, ametaller elektron alarak anyon olur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]atyon(lar)?(ı|ın|ları|larından)?\\b",
+    "aliases": [
+      "katyon",
+      "katyonları",
+      "katyonların",
+      "katyonu"
+    ]
+  },
+  {
+    "id": "kim_477c74f3489a5ed9",
+    "base_id": "kim_477c74f3489a5ed9",
+    "term": "Stokiyometri",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tepkime denklemindeki katsayıların, tepken ve ürünlerin mol sayıları arasındaki oranı göstermesidir. Yani katsayılar kadar mol harcanır ve oluşur.\n💡 İpucu: Grafikte mol değişimlerini katsayı oranı gibi karşılaştır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]tokiyometrik?\\b",
+    "aliases": [
+      "stokiyometrik ilişki"
+    ]
+  },
+  {
+    "id": "kim_a2af427e1ebc3ccf",
+    "base_id": "kim_a2af427e1ebc3ccf",
+    "term": "Artansız tepkime",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tepkimenin sonunda hiçbir tepkenin artmadan tamamen ürünlere dönüşmesidir.\n💡 İpucu: Artansız tepkimede tüm tepkenler tükenir, hiçbiri fazlalıkta kalmaz.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]rtansız\\b",
+    "aliases": [
+      "artansız gerçekleşme"
+    ]
+  },
+  {
+    "id": "kim_2970ad53bbdcd782",
+    "base_id": "kim_2970ad53bbdcd782",
+    "term": "Sınırlayıcı bileşen",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tepkimede ilk olarak tükenen ve ürün miktarını belirleyen tepkendir.\n💡 İpucu: Mol/katsayı oranı en küçük olan bileşen sınırlayıcıdır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ss]ınırlayıcı bileşen\\b",
+    "aliases": [
+      "sınırlayıcı reaktif"
+    ]
+  },
+  {
+    "id": "kim_addb1cfb55062717",
+    "base_id": "kim_addb1cfb55062717",
+    "term": "Yanma tepkimesi",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir maddenin oksijenle birleşerek ısı ve ışık veren tepkimesidir.\n💡 İpucu: Yanma tepkimelerinde oksijen genellikle tepkendir ve ürünler oksitlerdir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Yy]anma tepkimesi\\b",
+    "aliases": [
+      "yanma"
+    ]
+  },
+  {
+    "id": "kim_a904a54e00d43558",
+    "base_id": "kim_a904a54e00d43558",
+    "term": "Heterojen karışım",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Farklı yerlerinde farklı özellik gösteren, birden fazla fazlı karışımdır.\n💡 İpucu: Çözünmeyen maddeler heterojen karışım oluşturur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Hh]eterojen karışım\\b",
+    "aliases": [
+      "heterojen"
+    ]
+  },
+  {
+    "id": "kim_0cd5c4351dec848b",
+    "base_id": "kim_0cd5c4351dec848b",
+    "term": "Hidratasyon",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İyonların su molekülleri tarafından kuşatılması, yani su moleküllerinin iyon çevresinde toplanmasıdır.\n💡 İpucu: İyonik bileşikler suda çözünürken iyonlarına ayrışır ve hidratasyon görülür.",
+    "baglam_farki": null,
+    "pattern": "\\b[Hh]idratasyon\\b",
+    "aliases": [
+      "hidratlanma"
+    ]
+  },
+  {
+    "id": "kim_cc514dabadcef6ab",
+    "base_id": "kim_cc514dabadcef6ab",
+    "term": "Moleküler çözünme",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Maddenin suda iyonlarına ayrışmadan molekül hâlinde çözünmesidir.\n💡 İpucu: Şeker gibi moleküler bileşikler suda molekül olarak çözünür, elektrik akımını iletmez.",
+    "baglam_farki": null,
+    "pattern": "\\b[Mm]oleküler çözünme\\b",
+    "aliases": [
+      "moleküler çözünme örneği"
+    ]
+  },
+  {
+    "id": "kim_2442083b2d8cacac",
+    "base_id": "kim_2442083b2d8cacac",
+    "term": "Boyle Yasası",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sabit sıcaklıkta belirli miktarda gazın basıncı ile hacmi ters orantılıdır (P·V = sabit).\n💡 İpucu: Basınç artarsa hacim azalır, ikisinin çarpımı değişmez.",
+    "baglam_farki": null,
+    "pattern": "\\bBoyle Yasası\\b",
+    "aliases": [
+      "Boyle-Mariotte yasası"
+    ]
+  },
+  {
+    "id": "kim_4073dbf3b666c5cc",
+    "base_id": "kim_4073dbf3b666c5cc",
+    "term": "Charles Yasası",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sabit basınçta belirli miktarda gazın hacmi ile mutlak (Kelvin) sıcaklığı doğru orantılıdır.\n💡 İpucu: Sıcaklık Kelvin cinsinden alınır; T artarsa V de artar.",
+    "baglam_farki": null,
+    "pattern": "\\bCharles Yasası\\b",
+    "aliases": [
+      "Charles yasası"
+    ]
+  },
+  {
+    "id": "kim_2b29d478fa2d2efe",
+    "base_id": "kim_2b29d478fa2d2efe",
+    "term": "Gay-Lussac Yasası",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sabit hacimde belirli miktarda gazın basıncı ile mutlak sıcaklığı doğru orantılıdır.\n💡 İpucu: Kapalı ve sabit hacimli kapta ısınan gazın basıncı artar.",
+    "baglam_farki": null,
+    "pattern": "\\bGay\\s*Lussac Yasası\\b",
+    "aliases": [
+      "Gay Lussac yasası",
+      "Amontons yasası"
+    ]
+  },
+  {
+    "id": "kim_1a232409521cbd2b",
+    "base_id": "kim_1a232409521cbd2b",
+    "term": "Avogadro Yasası",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sabit sıcaklık ve basınçda gazın hacmi ile mol sayısı doğru orantılıdır.\n💡 İpucu: Mol sayısı artarsa gazın kapladığı hacim de aynı oranda artar.",
+    "baglam_farki": null,
+    "pattern": "\\bAvogadro Yasası\\b",
+    "aliases": [
+      "Avogadro yasası"
+    ]
+  },
+  {
+    "id": "kim_1aeb3e3820e040e9",
+    "base_id": "kim_1aeb3e3820e040e9",
+    "term": "Normal koşullar",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "0 °C sıcaklık ve 1 atm basınç değerine sahip gaz ölçüm koşullarıdır.\n💡 İpucu: Normal koşullarda 1 mol her gaz 22,4 L yer kaplar.",
+    "baglam_farki": null,
+    "pattern": "\\b0\\s*°C\\b",
+    "aliases": [
+      "NK",
+      "standart koşullar"
+    ]
+  },
+  {
+    "id": "kim_105d261af78a4b9c",
+    "base_id": "kim_105d261af78a4b9c",
+    "term": "Polar çözücü",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektronları eşit paylaşmayan, artı ve eksi uçları olan moleküldür; polar maddeler polar çözücülerde iyi çözünür.\n💡 İpucu: \"Benzer benzeri çözer\" kuralı geçerlidir; su polar bir çözücüdür.",
+    "baglam_farki": null,
+    "pattern": "\\b[Pp]olar yapılı\\b",
+    "aliases": [
+      "polar sıvı",
+      "polar molekül"
+    ]
+  },
+  {
+    "id": "kim_ed5e9270eab86c1f",
+    "base_id": "kim_ed5e9270eab86c1f",
+    "term": "Apolar çözücü",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektronları eşit paylaşılan, ucu bulunmayan moleküldür; apolar maddeler apolar çözücülerde iyi çözünür.\n💡 İpucu: Benzen ve hekzan gibi apolar sıvılar suda çözünmez.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]polar yapılı\\b",
+    "aliases": [
+      "apolar sıvı",
+      "apolar molekül"
+    ]
+  },
+  {
+    "id": "kim_2d4b5061908071f3",
+    "base_id": "kim_2d4b5061908071f3",
+    "term": "Amonyum iyonu",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Amonyak molekülünün bir hidrojen iyonu almasıyla oluşan, artı yüklü NH₄ grubudur.\n💡 İpucu: Amonyak suda çözünürken amonyum ve hidroksit iyonları oluşur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]monyum iyonu\\b",
+    "aliases": [
+      "NH₄⁺",
+      "NH4+ iyonu"
+    ]
+  },
+  {
+    "id": "kim_3c066a9b5c257ef9",
+    "base_id": "kim_3c066a9b5c257ef9",
+    "term": "Çözücü",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çözeltide fazla miktarda bulunan ve çözüneni çözen maddedir.\n💡 İpucu: Çözeltilerde çözücü genellikle sudur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Çç]özücü\\b",
+    "aliases": [
+      "çözücü-çözünen"
+    ]
+  },
+  {
+    "id": "kim_70fc3bdbec4a466f",
+    "base_id": "kim_70fc3bdbec4a466f",
+    "term": "Basınç",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gaz taneciklerinin kap çeperlerine birim alana uyguladığı kuvvettir.\n💡 İpucu: Boş kaba açılan gaz genişler, basıncı azalır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Bb]asınç\\b",
+    "aliases": [
+      "gaz basıncı"
+    ]
+  },
+  {
+    "id": "kim_de2746da9f1fad43",
+    "base_id": "kim_de2746da9f1fad43",
+    "term": "Mol sayısı",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Maddenin tanecik sayısını Avogadro sayısına bölerek bulunan miktardır.\n💡 İpucu: Kapalı kapda musluk açılsa bile gazın toplam mol sayısı değişmez.",
+    "baglam_farki": null,
+    "pattern": "\\b[Mm]ol sayısı\\b",
+    "aliases": [
+      "mol sayıları"
+    ]
+  },
+  {
+    "id": "kim_e9009da1be39aebe",
+    "base_id": "kim_e9009da1be39aebe",
+    "term": "Tam verim",
+    "subject": "KIM",
+    "ders": "KIM",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tepkimenin hiç kayıp olmadan, tüm tepkenleri ürünlere dönüştürerek gerçekleşmesidir.\n💡 İpucu: Tam verimde ürün miktarı denklemden doğrudan hesaplanır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]am verimle\\b",
+    "aliases": [
+      "tam verim"
+    ]
   }
 ]

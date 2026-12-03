@@ -1,0 +1,338 @@
+[
+  {
+    "id": "cog_ec6579bcb4ea7eba",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "Külliye",
+    "term_b": "Medrese",
+    "pattern_a": "(?<!\\w)külliye(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)medrese(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Külliye cami merkezli çok işlevli yapılar topluluğu iken, Medrese yalnızca eğitim amaçlı kullanılan tek bir yapı türüdür.",
+    "concept_ids": [
+      "cog_4ed4e53d75ce05f5",
+      "cog_5a22ad765f993147",
+      "cog_a15d9c82601260b9",
+      "cog_b0a70fbf7ece7715"
+    ],
+    "source": "data/subjects/COG.json#8216,8216",
+    "ipucu": "Külliye bütündür, Medrese onun bir parçasıdır."
+  },
+  {
+    "id": "cog_f2d341f1292d0858",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "kuraklık",
+    "term_b": "çölleşme",
+    "pattern_a": "(?<!\\w)kuraklık(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)çölleşme(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kuraklık yağışın uzun süre az olması durumu iken, çölleşme kuraklığın etkisiyle verimli toprakların çöl özelliği kazanması sürecidir.",
+    "concept_ids": [
+      "cog_4570e797a37263d1",
+      "cog_99f9673993ac8fbe",
+      "cog_ba20a3e1adba216a",
+      "cog_c6c5ca92d0f41ccd",
+      "cog_da7f86c3c358a6fa"
+    ],
+    "source": "data/subjects/COG.json#86,1606,2670,4096,6354,6355",
+    "ipucu": "Kuraklık iklim olayı, çölleşme arazi bozulmasıdır."
+  },
+  {
+    "id": "cog_00a1a84e97534d63",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "Taş Kömürü",
+    "term_b": "Linyit",
+    "pattern_a": "(?<!\\w)taş kömürü(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)linyit(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "İkisi de fosil yakıt ve kömür türüdür. Kalori, sertlik ve kullanım alanı (kok vs termik) farkları sıkça karıştırılır.",
+    "concept_ids": [
+      "cog_bc59dd7887449ba1",
+      "cog_ccb0cce0da08a528"
+    ],
+    "source": "data/subjects/COG.json#616,6353,615,616,1157",
+    "ipucu": "Taş kömürü yüksek kalorili/sert, Linyit düşük kalorili/yumuşaktır."
+  },
+  {
+    "id": "cog_f10653ea415fce20",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "çölleşme",
+    "term_b": "erozyon",
+    "pattern_a": "(?<!\\w)çölleşme(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)erozyon(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Erozyon toprak kaybı süreciyken, çölleşme kurak alanlarda ekolojik bozulmadır. Neden-sonuç ilişkisi karıştırılır.",
+    "concept_ids": [
+      "cog_746aa246221d170d",
+      "cog_c012d3335ee85696",
+      "cog_da7f86c3c358a6fa"
+    ],
+    "source": "data/subjects/COG.json#4096,6354,6355,4096,6354,6355",
+    "ipucu": "Erozyon çölleşmeyi hızlandırır ama ikisi aynı şey değildir."
+  },
+  {
+    "id": "cog_6dc0dfc38189f1f7",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "tektonik deprem",
+    "term_b": "kütle hareketi",
+    "pattern_a": "(?<!\\w)tektonik deprem(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)kütle hareketi(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "İkisi de yer kabuğu hareketidir. Deprem sismik dalga, kütle hareketi (heyelan) yerçekimiyle kütle kaymasıdır.",
+    "concept_ids": [
+      "cog_837bebef7cd380cd",
+      "cog_9a7b0b4e9eaa1b13"
+    ],
+    "source": "data/subjects/COG.json#4096,6355,8213,9573,10956",
+    "ipucu": "Deprem titreşim, heyelan toprak/kaya kaymasıdır."
+  },
+  {
+    "id": "cog_816f52a1b682a918",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "NATO",
+    "term_b": "Avrupa Birliği",
+    "pattern_a": "(?<!\\w)nato(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)avrupa birliği(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "NATO askerî savunma ittifakıdır; AB ekonomik ve siyasi bütünleşme birliğidir.",
+    "concept_ids": [
+      "cog_5cae49b1fea5b5b9",
+      "cog_66b57794d4d8f227",
+      "cog_c3bd2c148cbb6b67"
+    ],
+    "source": "data/subjects/COG.json#2132,2132,6356,7736",
+    "ipucu": "NATO kalkan, AB pazardır."
+  },
+  {
+    "id": "cog_c2548626278cb560",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "nüfus yoğunluğu",
+    "term_b": "nüfus artış hızı",
+    "pattern_a": "(?<!\\w)nüfus yoğunluğu(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)nüfus artış hızı(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Yoğunluk kişi/km² (dağılış), artış hızı ise doğum-ölüm-göçle belirlenen yıllık değişim oranıdır.",
+    "concept_ids": [
+      "cog_3611437e1b2b2818",
+      "cog_bdc22080ca063714"
+    ],
+    "source": "data/subjects/COG.json#2128,2129,2676,1159,3591,4968",
+    "ipucu": "Yoğunluk haritadaki sıkışıklık, artış hızı zaman içindeki büyüme."
+  },
+  {
+    "id": "cog_4934e97289fd382e",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "çekirdek aile",
+    "term_b": "geniş aile",
+    "pattern_a": "(?<!\\w)çekirdek aile(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)geniş aile(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Çekirdek aile anne-baba-çocuktan oluşur ve kentleşmeyle yaygınlaşır; geniş aile üç kuşağı içerir ve kırsaldadır.",
+    "concept_ids": [
+      "cog_618b673eae4eea74",
+      "cog_bb09d8d9185e8c3b"
+    ],
+    "source": "data/subjects/COG.json#1159,1159",
+    "ipucu": "Şehirleşme arttıkça çekirdek aile oranı yükselir."
+  },
+  {
+    "id": "cog_443acf392e657796",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "karasal iklim",
+    "term_b": "tundra iklimi",
+    "pattern_a": "(?<!\\w)karasal iklim(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)tundra iklimi(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Karasal iklim ılıman grupta, tundra ise soğuk iklim grubundadır; tundra kutuplara daha yakındır.",
+    "concept_ids": [
+      "cog_bfe6dce06082b317",
+      "cog_f17e4e067275ebca",
+      "cog_f5a52915c8183a5c"
+    ],
+    "source": "data/subjects/COG.json#1160,1606,7256,1606,3596",
+    "ipucu": "Karasal iç bölgelerde, tundra kutup çevresinde görülür."
+  },
+  {
+    "id": "cog_a11c28940bd97c1f",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "poyraz",
+    "term_b": "lodos",
+    "pattern_a": "(?<!\\w)poyraz(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)lodos(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Poyraz kuzeyden esen soğuk rüzgâr, lodos güneybatıdan esen ılık rüzgârdır.",
+    "concept_ids": [
+      "cog_1ec062134286d343",
+      "cog_66dc0f04a48132ee",
+      "cog_a15668e809de13e6"
+    ],
+    "source": "data/subjects/COG.json#1603,4495,1603,4495",
+    "ipucu": "Kuzey soğutur (poyraz), güney ısıtır (lodos)."
+  },
+  {
+    "id": "cog_76864db44b14049f",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "ölçek",
+    "term_b": "gerçek uzaklık",
+    "pattern_a": "(?<!\\w)ölçek(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)gerçek uzaklık(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Ölçek harita ile gerçek arasındaki oran, gerçek uzaklık ise bu oranla hesaplanan somut mesafedir.",
+    "concept_ids": [
+      "cog_05bf6ea651365807",
+      "cog_9fdd78e17d7d87c5",
+      "cog_cfcd34fa45676427"
+    ],
+    "source": "data/subjects/COG.json#82,1601,3111,1601,1602,7248",
+    "ipucu": "Gerçek uzaklık = Harita uzunluğu x Ölçek paydası."
+  },
+  {
+    "id": "cog_22bd6bb8fdb8d90b",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "Higrometre",
+    "term_b": "Barometre",
+    "pattern_a": "(?<!\\w)higrometre(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)barometre(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Higrometre havadaki nemi, barometre atmosfer basıncını ölçer.",
+    "concept_ids": [
+      "cog_d36df7ce90259321",
+      "cog_dcf88de22b56baab"
+    ],
+    "source": "data/subjects/COG.json#3113,3113",
+    "ipucu": "Higro=nem, Baro=basınç."
+  },
+  {
+    "id": "cog_85bc070d1a3c15db",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "korokromatik harita",
+    "term_b": "izometrik harita",
+    "pattern_a": "(?<!\\w)korokromatik harita(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)izometrik harita(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Korokromatik yükseltiyi renklerle, izometrik ise eş değerli noktaları birleştiren çizgilerle gösterir.",
+    "concept_ids": [
+      "cog_480afab02e031d28",
+      "cog_7e5ca369885cb0b8"
+    ],
+    "source": "data/subjects/COG.json#5868,9978,5868",
+    "ipucu": "Renk vs. Çizgi ayrımı."
+  },
+  {
+    "id": "cog_46ea63faa90e0354",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "halomorfik toprak",
+    "term_b": "kalsimorfik toprak",
+    "pattern_a": "(?<!\\w)halomorfik toprak(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)kalsimorfik toprak(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Halomorfik tuzlu, kalsimorfik ise kireç bakımından zengin topraklardır.",
+    "concept_ids": [
+      "cog_6a82505705130d33",
+      "cog_8906d772cbe65ee1"
+    ],
+    "source": "data/subjects/COG.json#4085,4085",
+    "ipucu": "Halo=tuz, Kalsi=kireç."
+  },
+  {
+    "id": "cog_e20cc009116aeec2",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "karstik şekil",
+    "term_b": "falez",
+    "pattern_a": "(?<!\\w)karstik şekil(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)falez(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Karstik şekiller kimyasal çözünmeyle, falez ise dalga aşındırmasıyla oluşur.",
+    "concept_ids": [
+      "cog_13ed41f133c4ecca",
+      "cog_b1d5f47a83a0968e"
+    ],
+    "source": "data/subjects/COG.json#1146,2664,2666,1146,2664,4494",
+    "ipucu": "Çözünme vs. Aşınma."
+  },
+  {
+    "id": "cog_f838fab2af6dba4a",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "karayel",
+    "term_b": "poyraz",
+    "pattern_a": "(?<!\\w)karayel(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)poyraz(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Karayel kuzeybatıdan, poyraz kuzeydoğudan esen soğuk rüzgârlardır.",
+    "concept_ids": [
+      "cog_1ec062134286d343",
+      "cog_66dc0f04a48132ee",
+      "cog_a15668e809de13e6"
+    ],
+    "source": "data/subjects/COG.json#4495,1603,4495",
+    "ipucu": "Yön farkı: KB vs. KD."
+  },
+  {
+    "id": "cog_e67b3d6090a8c80f",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "izohips",
+    "term_b": "izobar",
+    "pattern_a": "(?<!\\w)izohips(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)izobar(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "İzohips eş yükselti, izobar ise eş basınç noktalarını birleştiren eğridir.",
+    "concept_ids": [
+      "cog_480afab02e031d28",
+      "cog_4f83eab88173fafc",
+      "cog_538c31331ffc0522",
+      "cog_99af998819bd949c",
+      "cog_b1d5f47a83a0968e",
+      "cog_c60d4167c067ce2a"
+    ],
+    "source": "data/subjects/COG.json#4494,7249,8610,5868,5873",
+    "ipucu": "Yükselti vs. Basınç."
+  },
+  {
+    "id": "cog_4bc73e18aa01e471",
+    "relation_type": "opposite",
+    "domain": "COG",
+    "term_a": "horst",
+    "term_b": "graben",
+    "pattern_a": "(?<!\\w)horst(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)graben(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Horst faylar arasında yükselen blok, graben ise çöken çukur alandır. Batı Anadolu'da yan yana görülürler.",
+    "concept_ids": [
+      "cog_def794edd56ac6a0",
+      "cog_edab786c5277a54f"
+    ],
+    "source": "data/subjects/COG.json#1146,2664,5458,1146,2664,5458",
+    "ipucu": "Yükselen blok vs. Çöken hendek"
+  },
+  {
+    "id": "cog_02182bec682b0304",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "orojenez",
+    "term_b": "horst",
+    "pattern_a": "(?<!\\w)orojenez(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)horst(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Orojenez kıvrılma/kırılma süreci (dağ oluşumu), horst ise kırılma sonucu oluşan yükselen blok şeklidir.",
+    "concept_ids": [
+      "cog_e106365b212079be",
+      "cog_edab786c5277a54f"
+    ],
+    "source": "data/subjects/COG.json#1146,2664,5458,1146,2664,5458",
+    "ipucu": "Süreç vs. Şekil"
+  },
+  {
+    "id": "cog_fb129f8e2e2f2ac1",
+    "relation_type": "confused",
+    "domain": "COG",
+    "term_a": "kimyasal çözünme",
+    "term_b": "erozyon",
+    "pattern_a": "(?<!\\w)kimyasal çözünme(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)erozyon(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Kimyasal çözünme kayaçların ayrışması, erozyon ise toprağın su/rüzgarla taşınmasıdır.",
+    "concept_ids": [
+      "cog_1d9c08db7162c973",
+      "cog_746aa246221d170d",
+      "cog_c012d3335ee85696"
+    ],
+    "source": "data/subjects/COG.json#8203,9571,9572,4096,6354,6355",
+    "ipucu": "Ayrışma vs. Taşınma"
+  }
+]

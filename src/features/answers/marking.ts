@@ -1,5 +1,5 @@
 import { isCurrentStudy, scheduleCloudSync } from '../../app/study-context.ts';
-import { state, store, onStateChange, notifyStateChange } from '../../app/state.ts';
+import { state, store, onStateChange, notifyStateChange, findQuestionById } from '../../app/state.ts';
 import {
   getActiveQuestionCard,
   getCardActionElements,
@@ -31,7 +31,7 @@ onStateChange('study:changed', () => {
 /** Optik şık baloncuğuna tıklama eylemini yönetir. */
 export function handleSelectOpticalBubble(qid: number, letter: Choice, sourceEl?: HTMLElement | null): void {
   if (!isCurrentStudy()) return;
-  const targetQ = state.allData.find(x => x.id === qid);
+  const targetQ = findQuestionById(qid);
   if (targetQ && targetQ.sekilli) return; // Görselli/şekilli soru pasif, tıklanamaz
   if (state.revealedAnswers.has(qid)) return; // Cevap anahtarı açıkken işaretleme yapılamaz
   const isReviewMode = state.bookletFilterMode === 'review';
@@ -179,7 +179,7 @@ export function clearAllMarks(): void {
 
 /** Tek bir sorunun doğru cevabını gösterir veya gizler. */
 export function toggleSingleAnswerReveal(qid: number, sourceEl?: HTMLElement | null): void {
-  const q = state.allData.find(item => item.id === qid);
+  const q = findQuestionById(qid);
   if (q && q.sekilli) return;
 
   const wasRevealed = state.revealedAnswers.has(qid);

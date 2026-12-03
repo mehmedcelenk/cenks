@@ -1,0 +1,316 @@
+[
+  {
+    "konu": "Türkiye Cumhuriyeti Tarihi - 1950'ler Ekonomisi",
+    "ad": "Petrol Yasası ve Yabancı Sermaye",
+    "ifade": "1954 = DP + Petrol + Yabancı Sermaye",
+    "ne_zaman_kullanilir": "1950'lerde Türkiye'nin enerji politikaları ve yabancı sermaye yatırımları sorulduğunda.",
+    "nasil_bulunur": "Tarih (1954) ile siyasi iktidar (Demokrat Parti) ve sektör (Petrol) arasındaki ilişkiyi hatırlayarak.",
+    "ornek": "1954'te çıkarılan Petrol Yasası, yabancı sermayenin Türkiye'de petrol arama ve çıkarmasını kolaylaştırmıştır.",
+    "ipucu": "Yasayı çıkaran parti ile sektörü eşleştirin: DP döneminde petrol kapıları açıldı.",
+    "id": "6803a28440ab4a0dabde",
+    "subject": "TAR",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "1954",
+      "Demokrat Parti",
+      "Petrol Yasası",
+      "Yabancı Sermaye"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Türkiye Cumhuriyeti Tarihi - 1961 Anayasası",
+    "ad": "1961 Anayasası'nın İki Temel Kurumu",
+    "ifade": "1961 Anayasası \\rightarrow \\{Anayasa Mahkemesi, Cumhuriyet Senatosu\\}",
+    "ne_zaman_kullanilir": "Hangi kurumun hangi anayasayla kurulduğunu ayırt etmeniz gerektiğinde.",
+    "nasil_bulunur": "1961 Anayasası'nın getirdiği yenilikleri (çift meclis ve yargı denetimi) hatırlayarak.",
+    "ornek": "Anayasa Mahkemesi ve Cumhuriyet Senatosu, 1961 Anayasası ile kurulan kurumlardır.",
+    "ipucu": "1961 = Çift Meclis (Senato) + Yargı Denetimi (AYM).",
+    "id": "22543ea893b46a5e109e",
+    "subject": "TAR",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "1961 Anayasası",
+      "Anayasa Mahkemesi",
+      "Cumhuriyet Senatosu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Türkiye Cumhuriyeti Tarihi - 1980 Sonrası",
+    "ad": "YÖK ve 1982 Anayasası",
+    "ifade": "YÖK \\in 1982 Anayasası \\quad \\text{ve} \\quad YÖK \\notin 1961 Anayasası",
+    "ne_zaman_kullanilir": "Yükseköğretim Kurulu'nun hangi anayasal düzenle kurulduğunu belirlerken.",
+    "nasil_bulunur": "YÖK'ün 1980 darbesi sonrası, 1982 Anayasası ile kurulduğunu bilerek.",
+    "ornek": "Yükseköğretim Kurulu (YÖK), 1982 Anayasası ile üniversiteleri denetlemek üzere kurulmuştur.",
+    "ipucu": "YÖK, 1980 sonrası dönemin ürünüdür; 1961 kurumları arasında yer almaz.",
+    "id": "07e1d7e3b3413ca63778",
+    "subject": "TAR",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "YÖK",
+      "1982 Anayasası",
+      "1961 Anayasası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Osmanlı Tarihi - Kanun-ı Esasi",
+    "ad": "Kanun-ı Esasi'nin Anlamı",
+    "ifade": "\\text{Esas} = \\text{Temel} \\rightarrow \\text{Kanun-ı Esasi} = \\text{Temel Kanun} = \\text{Anayasa}",
+    "ne_zaman_kullanilir": "Osmanlı Devleti'nin ilk anayasasının adını ve anlamını soran sorularda.",
+    "nasil_bulunur": "'Esas' kelimesinin 'temel' anlamına geldiğini hatırlayarak.",
+    "ornek": "1876'da ilan edilen Kanun-ı Esasi, Osmanlı Devleti'nin ilk anayasasıdır.",
+    "ipucu": "Esas = Temel. Temel Kanun = Anayasa.",
+    "id": "5511363ddc83dc3b876a",
+    "subject": "TAR",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Kanun-ı Esasi",
+      "1876",
+      "Anayasa",
+      "Osmanlı Devleti"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Yönetim Biçimleri",
+    "ad": "Teokrasi Kavramı",
+    "ifade": "\\text{Theos (Tanrı)} + \\text{Kratos (İktidar)} = \\text{Teokrasi}",
+    "ne_zaman_kullanilir": "Yönetim biçimlerinin tanımlarını eşleştirirken.",
+    "nasil_bulunur": "Kelimenin kökenini (Yunanca) analiz ederek.",
+    "ornek": "Teokrasi, siyasi iktidarın dinî otoriteye dayandığı yönetim biçimidir.",
+    "ipucu": "Tanrı'nın iktidarı = Teokrasi. Yönetim din adamlarındadır.",
+    "id": "7b1ca60ee1d845231fc6",
+    "subject": "TAR",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Teokrasi",
+      "Theos",
+      "Kratos",
+      "Din Adamları"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Türkiye Cumhuriyeti Tarihi - Yasama Organları",
+    "ad": "Cumhuriyet Senatosu'nun Ömrü",
+    "ifade": "\\text{Cumhuriyet Senatosu}: 1961 \\text{ (Kuruluş)} \\rightarrow 1980 \\text{ (Kaldırılış)}",
+    "ne_zaman_kullanilir": "Cumhuriyet Senatosu'nun hangi tarihler arasında faaliyet gösterdiğini soran sorularda.",
+    "nasil_bulunur": "1961 Anayasası ile kurulan çift meclis sisteminin 1980 darbesiyle sona erdiğini bilerek.",
+    "ornek": "Cumhuriyet Senatosu, 1961 Anayasası ile kurulmuş ve 1980 darbesiyle kaldırılmıştır.",
+    "ipucu": "1961'de doğdu, 1980'de öldü (kaldırıldı).",
+    "id": "b4276f2a8456c64d3707",
+    "subject": "TAR",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Cumhuriyet Senatosu",
+      "1961",
+      "1980",
+      "TBMM"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Anadolu Uygarlıkları Hukuku",
+    "ad": "Hitit Tazminat İlkesi",
+    "ifade": "\\text{Ceza} \\neq \\text{Kısas} \\rightarrow \\text{Tazminat}",
+    "ne_zaman_kullanilir": "Hitit kanunlarının genel karakteristiğini anlamak için kullanılır.",
+    "nasil_bulunur": "Suç karşılığında fiziksel ceza yerine maddi bedel ödenmesiyle bulunur.",
+    "ornek": "Birine zarar veren kişinin belirli bir miktar gümüş ödemesi.",
+    "ipucu": "Kanla değil, malla çözüm.",
+    "id": "aa3ce1c54ddcdf2962fa",
+    "subject": "TAR",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Osmanlı Devlet Yönetimi",
+    "ad": "Teşrifat Mantığı",
+    "ifade": "\\text{Teşrifat} = \\text{Protokol} + \\text{Hiyerarşi}",
+    "ne_zaman_kullanilir": "Devlet törenleri ve resmi kabullerle ilgili konularda kullanılır.",
+    "nasil_bulunur": "Resmi görüşmedeki konumlandırma ve ağırlama kurallarıyla tespit edilir.",
+    "ornek": "Saraydaki elçi kabul törenindeki sıralamalar.",
+    "ipucu": "Kim nerede duracak?",
+    "id": "7af10760bbfe3cc14b28",
+    "subject": "TAR",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Asya Tarihi",
+    "ad": "Yasa Temelli Yönetim",
+    "ifade": "\\text{Moğol Düzeni} \\propto \\text{Cengiz Han Yasaları}",
+    "ne_zaman_kullanilir": "Moğol İmparatorluğu'nun yönetim yapısı incelenirken kullanılır.",
+    "nasil_bulunur": "Toplum düzeninin kaynağına bakılarak bulunur.",
+    "ornek": "Ordu ve toplum disiplininin bu yasalarla sağlanması.",
+    "ipucu": "Moğollar için yasa demek, Cengiz Han yasası demektir.",
+    "id": "6bd2c435b032091132f0",
+    "subject": "TAR",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "\\propto : Doğru orantılı/bağımlı olma"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Türkiye Cumhuriyeti Tarihi - Anayasalar",
+    "ad": "1921 Anayasası'nın Temel Özellikleri",
+    "ifade": "1921 Anayasası = Egemenlik Milletindir + Kuvvetler Birliği",
+    "ne_zaman_kullanilir": "1921 Anayasası'nın Kanun-i Esasi'den farkını veya temel ilkelerini soran sorularda.",
+    "nasil_bulunur": "Metinde 'egemenliği ilk kez millete veren' ve 'kuvvetler birliğine dayanan' ifadeleri aranır.",
+    "ornek": "1921 Anayasası, egemenliğin kayıtsız şartsız millete ait olduğunu kabul eden ilk anayasadır.",
+    "ipucu": "Kanun-i Esasi'de egemenlik padişaha aitti; 1921'de bu ilke değişti.",
+    "id": "6c75f2673faf2bd87bf8",
+    "subject": "TAR",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Egemenlik",
+      "Millet",
+      "Kuvvetler Birliği"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Türkiye Cumhuriyeti Tarihi - Anayasalar",
+    "ad": "1921 Anayasası Kabul Tarihi",
+    "ifade": "23 Ocak 1921",
+    "ne_zaman_kullanilir": "1921 Anayasası'nın kabul tarihini soran çoktan seçmeli veya boşluk doldurma sorularında.",
+    "nasil_bulunur": "Kaynak metindeki '23 Ocak 1921'de kabul edilmiş' ifadesi kullanılır.",
+    "ornek": "TBMM, 1921 Anayasası'nı 23 Ocak 1921 tarihinde kabul etmiştir.",
+    "ipucu": "Millî Mücadele'nin en zorlu kış aylarından birinde kabul edilmiştir.",
+    "id": "2bb30f1ff92687281b00",
+    "subject": "TAR",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "23",
+      "Ocak",
+      "1921"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Osmanlı Tarihi - Dış İlişkiler",
+    "ad": "Osmanlı-Venedik Savaş Süresi",
+    "ifade": "1479 - 1463 = 16 \\text{ yıl}",
+    "ne_zaman_kullanilir": "Osmanlı-Venedik savaşlarının ne kadar sürdüğünü hesaplamada veya doğrulamada.",
+    "nasil_bulunur": "Savaşın başlangıç (1463) ve bitiş (1479) yılları arasındaki fark alınır.",
+    "ornek": "1463'te başlayan ve 1479'da antlaşmayla biten savaş 16 yıl sürmüştür.",
+    "ipucu": "Savaş, Ege adalarının ele geçirilmesiyle başlayan süreçtir.",
+    "id": "8cc97e2b33cc52731bab",
+    "subject": "TAR",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "1479",
+      "1463",
+      "16"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Osmanlı Tarihi - Dış İlişkiler",
+    "ad": "1479 Antlaşması Yıllık Ödeme",
+    "ifade": "\\text{Yıllık Ödeme} = 10.000 \\text{ altın}",
+    "ne_zaman_kullanilir": "1479 Osmanlı-Venedik Antlaşması'nın maddi şartlarını soran sorularda.",
+    "nasil_bulunur": "Metinde 'her yıl 10.000 altın ödemeyi kabul ettiler' ifadesi yer alır.",
+    "ornek": "Venedikliler, Osmanlı sularında ticaret yapma hakkı için yılda 10.000 altın ödemiştir.",
+    "ipucu": "Venedik, ticaret hakkı karşılığında bu parayı ödemiştir.",
+    "id": "cf0393cef11726bdd252",
+    "subject": "TAR",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "10.000",
+      "altın"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Osmanlı Tarihi - Kültür ve Sanat",
+    "ad": "Gentile Bellini ve Fatih Portresi",
+    "ifade": "1479 Antlaşması \\rightarrow Gentile Bellini \\rightarrow Fatih Portresi",
+    "ne_zaman_kullanilir": "Osmanlı-Venedik ilişkilerindeki kültürel etkileşimi veya Fatih'in portresinin kaynağını soran sorularda.",
+    "nasil_bulunur": "Antlaşma şartları arasında 'en tecrübeli ressamlardan birini... gönderme' maddesi bulunur.",
+    "ornek": "1479 Antlaşması gereği Venedik, ressam Gentile Bellini'yi İstanbul'a göndermiş ve Fatih'in ünlü portresi yapılmıştır.",
+    "ipucu": "Bu antlaşma sadece siyasi değil, sanatsal bir sonuç da doğurmuştur.",
+    "id": "f9fe9053363461748104",
+    "subject": "TAR",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "1479 Antlaşması",
+      "Gentile Bellini",
+      "Fatih Sultan Mehmet"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Atatürk'ün Hayatı",
+    "ad": "Atatürk'ün Doğum Yılı",
+    "ifade": "1881",
+    "ne_zaman_kullanilir": "Mustafa Kemal Atatürk'ün doğum yılını soran temel tarih sorularında.",
+    "nasil_bulunur": "Kronolojide '1881 - ... doğdu' ifadesi yer alır.",
+    "ornek": "Mustafa Kemal, 1881 yılında Selanik'te doğmuştur.",
+    "ipucu": "Selanik'te doğmuştur.",
+    "id": "36cf8fd34091cf566af0",
+    "subject": "TAR",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "1881"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Atatürk'ün Hayatı",
+    "ad": "Kemal Adının Verilişi",
+    "ifade": "1893 \\rightarrow \\text{Selanik Askeri Rüştiyesi} \\rightarrow \\text{Kemal Adı}",
+    "ne_zaman_kullanilir": "Atatürk'e 'Kemal' adının ne zaman ve nerede verildiğini soran sorularda.",
+    "nasil_bulunur": "Kronolojide 1893 yılı ve 'öğretmeni Mustafa Sabri Efendi... Kemal ikinci adını verdi' ifadesi bulunur.",
+    "ornek": "1893'te Selanik Askeri Rüştiyesi'nde okurken öğretmeni tarafından kendisine 'Kemal' adı verilmiştir.",
+    "ipucu": "Matematik dersindeki başarısı nedeniyle verilmiştir (kaynakta belirtilmese de genel bilgiyle desteklenir, ancak kaynakta sadece öğretmenin verdiği yazar).",
+    "id": "5b1b6c71d4c724f7f5fe",
+    "subject": "TAR",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "1893",
+      "Selanik Askeri Rüştiyesi",
+      "Mustafa Sabri Efendi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Atatürk'ün Hayatı",
+    "ad": "Harp Akademisi Mezuniyeti",
+    "ifade": "11 Ocak 1905",
+    "ne_zaman_kullanilir": "Atatürk'ün Harp Akademisi'nden kurmay yüzbaşı olarak mezuniyet tarihini soran sorularda.",
+    "nasil_bulunur": "Kronolojide '11 Ocak 1905 - Kurmay yüzbaşı olarak Harp Akademisi'ni bitirdi' ifadesi yer alır.",
+    "ornek": "Mustafa Kemal, 11 Ocak 1905 tarihinde Harp Akademisi'nden kurmay yüzbaşı olarak mezun olmuştur.",
+    "ipucu": "Mezuniyetten sonra ilk görev yeri Şam'dır.",
+    "id": "debd4a85489feb39211f",
+    "subject": "TAR",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "11",
+      "Ocak",
+      "1905"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  }
+]

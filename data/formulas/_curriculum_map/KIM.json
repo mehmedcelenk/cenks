@@ -1,0 +1,72 @@
+[
+  {
+    "seviye": "ilkokul",
+    "sinif": "1",
+    "konu": "Temel Bilgisayar Okuryazarlığı ve Güvenli İnternet Kullanımı"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "2",
+    "konu": "Algoritmik Düşünme ve Basit Kodlama Etkinlikleri"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "3",
+    "konu": "Güvenli İnternet Kullanımı ve Dijital Vatandaşlık"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "4",
+    "konu": "Blok Tabanlı Programlama ve Problem Çözme"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "5",
+    "konu": "Bilgi ve İletişim Teknolojileri Temelleri"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "6",
+    "konu": "Güvenli İnternet Kullanımı ve Dijital Ayak İzi"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "7",
+    "konu": "Algoritmik Düşünme ve Akış Diyagramları"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "8",
+    "konu": "Blok Tabanlı Programlama ve Robotik Kodlama"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Bilişim Teknolojileri ve Yazılım Dersine Giriş"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Programlama Dillerine Giriş ve Algoritmalar"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Veri Yapıları ve Nesne Yönelimli Programlama"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Yazılım Geliştirme Süreçleri ve Proje Yönetimi"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "TYT",
+    "konu": "Sayısal Mantık ve Problem Çözme"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "AYT",
+    "konu": "Bilişim Teknolojileri Alan Bilgisi"
+  }
+]

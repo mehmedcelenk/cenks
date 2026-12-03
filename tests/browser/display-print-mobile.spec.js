@@ -4,10 +4,12 @@ import { StorageKeys } from '../../src/shared/storage-keys.ts';
 
 test.beforeEach(async ({ page }) => {
   await isolateRemoteData(page);
-  await page.addInitScript(key => localStorage.setItem(key, JSON.stringify({
-    accessToken: 'token', refreshToken: 'refresh', expiresAt: Math.floor(Date.now() / 1000) + 86400,
-    user: { id: 'user-1', username: 'ali', displayName: 'Ali' },
-  })), StorageKeys.AUTH_SESSION);
+  await page.addInitScript(key => {
+    if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({
+      accessToken: 'token', refreshToken: 'refresh', expiresAt: Math.floor(Date.now() / 1000) + 86400,
+      user: { id: 'user-1', username: 'ali', displayName: 'Ali' },
+    }));
+  }, StorageKeys.AUTH_SESSION);
 });
 
 test('kitapçık ve yazdırma akışı cevap anahtarı sunmaz', async ({ page }) => {
@@ -87,4 +89,24 @@ test('dar pencerede sütunlar okunabilir kalırken tercih ve yazdırma korunur',
   await expect.poll(() => grid.evaluate(element =>
     getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
   )).toBe(4);
+});
+
+test('profilde görünen ad kaydedilir ve iki görünüm güncellenir', async ({ page }) => {
+  await page.route('**/auth/v1/user', async route => {
+    const body = route.request().postDataJSON();
+    await route.fulfill({ json: { id: 'user-1', user_metadata: { display_name: body.data.display_name } } });
+  });
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/');
+  await page.locator('#btnMasterConsole').click();
+  await page.locator('#btnOpenProfileScreen').click();
+  await page.locator('#profileScreen [data-action="welcome-edit-name"]').click();
+  await page.locator('#profileDisplayNameInput').fill('  Ayşe Yılmaz  ');
+  await page.locator('#btnProfileNameSave').click();
+  await expect(page.locator('#profileUserNameDisplay')).toHaveText('Ayşe Yılmaz');
+  await expect(page.locator('#authUserNameDisplay')).toHaveText('Ayşe Yılmaz');
+  await expect(page.locator('#displayNameEditor')).toBeHidden();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.reload();
+  await expect(page.locator('#authUserNameDisplay')).toHaveText('Ayşe Yılmaz');
 });

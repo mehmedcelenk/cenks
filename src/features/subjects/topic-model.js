@@ -8,7 +8,8 @@ export function getAggregatedTopics() {
   const map = {};
   const examPeriods = new Set();
 
-  state.allData.forEach(q => {
+  const pool = state.questionSourceMode === 'variants' ? state.variantData : state.allData;
+  pool.forEach(q => {
     if (state.selectedCourses.size > 0) {
       if (!state.selectedCourses.has(q.ders)) return;
     } else {

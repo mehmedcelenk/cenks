@@ -1,6 +1,7 @@
 import { state, store, onStateChange, notifyStateChange } from '../../app/state.ts';
 import { isCurrentStudy } from '../../app/study-context.ts';
 import { loadSubjectData } from '../../data/questions.js';
+import { loadVariantQuestions } from '../../data/variant-loader.ts';
 import { matchesSubject } from '../../data/subjects.js';
 import { updateCourseModeToggleVisibility, setCourseFilterMode } from './filters.ts';
 import { saveSessionSnapshot } from '../booklet/resume.ts';
@@ -8,6 +9,7 @@ import { renderDrawerTopics } from './topics.js';
 import { renderSubjectRowsHtml } from './subject-rows.ts';
 import { getProgramSubjectList, getActiveSubjects, getSubjectCourses } from './selection-model.ts';
 import { closeAllSubjectDropdowns } from './dropdown.ts';
+import { syncQuestionSourceButtons } from './source-toggle.ts';
 
 export { getActiveSubjects } from './selection-model.ts';
 export { toggleSubjectDropdown } from './dropdown.ts';
@@ -28,7 +30,15 @@ export async function setSubject(subj, preferredCourses) {
   try {
     const questions = await loadSubjectData(subj);
     if (!isCurrentStudy()) return false;
+    if (version !== selectionVersion) return false;
     store.appendQuestions(questions);
+    if (state.questionSourceMode === 'variants') {
+      const variants = await loadVariantQuestions(subj, questions);
+      if (version !== selectionVersion || !isCurrentStudy()) return false;
+      store.setVariantData(variants);
+    } else if (state.variantData.length > 0) {
+      store.setVariantData([]);
+    }
   } catch (error) {
     if (version !== selectionVersion) return false;
     const container = document.getElementById('drawerTopicList');
@@ -84,7 +94,14 @@ export async function addSubjectRow(subjId) {
   try {
     const questions = await loadSubjectData(targetId);
     if (!isCurrentStudy()) return false;
+    if (version !== selectionVersion) return false;
     store.appendQuestions(questions);
+    if (state.questionSourceMode === 'variants') {
+      const variants = await loadVariantQuestions(targetId, questions);
+      if (version !== selectionVersion || !isCurrentStudy()) return false;
+      const seen = new Set(state.variantData.map(q => q.id));
+      store.setVariantData([...state.variantData, ...variants.filter(q => !seen.has(q.id))]);
+    }
   } catch (error) {
     if (version !== selectionVersion) return false;
     return false;
@@ -110,6 +127,9 @@ export function removeSubjectRow(subjId) {
 
   const coursesToRemove = Array.from(state.selectedCourses).filter(c => matchesSubject({ ders: c }, subjId));
   coursesToRemove.forEach(c => store.removeSelectedCourse(c));
+  if (state.variantData.length > 0) {
+    store.setVariantData(state.variantData.filter(q => q.subject !== subjId));
+  }
 
   const remaining = getActiveSubjects();
   if (state.currentSubject === subjId && remaining.length > 0) {
@@ -128,7 +148,13 @@ export async function switchRowSubject(oldSubjId, newSubjId) {
   try {
     const questions = await loadSubjectData(newSubjId);
     if (!isCurrentStudy()) return;
+    if (version !== selectionVersion) return;
     store.appendQuestions(questions);
+    if (state.questionSourceMode === 'variants') {
+      const variants = await loadVariantQuestions(newSubjId, questions);
+      if (version !== selectionVersion || !isCurrentStudy()) return;
+      store.setVariantData([...state.variantData.filter(q => q.subject !== oldSubjId), ...variants]);
+    }
   } catch (error) {
     if (version !== selectionVersion) return;
   }
@@ -174,6 +200,7 @@ export function renderDrawerSelectorBar() {
   if (normalContainer) normalContainer.style.display = 'block';
   if (bannerContainer) bannerContainer.style.display = 'none';
 
+  syncQuestionSourceButtons();
   const currentList = getProgramSubjectList();
   const activeSubjs = getActiveSubjects();
   const rowsContainer = document.getElementById('drawerSubjectRowsContainer');

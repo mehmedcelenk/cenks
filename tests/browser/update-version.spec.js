@@ -10,7 +10,7 @@ import { createClassroomServer, setPageVisibility } from './fixtures/classroom.j
 
 test.use({ serviceWorkers: 'allow' });
 
-test('iki gerçek derleme arasında oda kapanmaz, normal yenileme güncel sürümü açar', async ({ page, context }) => {
+test('yeni sürüm odada bekler, oda dışında uygulamaya dönüşte yüklenir', async ({ page, context, browser }) => {
   test.setTimeout(90000);
   const dir = mkdtempSync(join(tmpdir(), 'cenks-browser-release-'));
   const originalDist = resolve('dist');
@@ -25,12 +25,14 @@ test('iki gerçek derleme arasında oda kapanmaz, normal yenileme güncel sürü
     build();
     const dist = join(dir, 'dist');
     const oldHtml = readFileSync(join(dist, 'index.html'));
+    const oldVersion = readFileSync(join(dist, 'version.json'));
     const oldApp = oldHtml.toString().match(/assets\/app-[\w-]+\.js/)[0];
     const oldCss = oldHtml.toString().match(/assets\/styles-[\w-]+\.css/)[0];
     appendFileSync(join(dir, 'src/main.js'), '\nconsole.info("release-test-v2");\n');
     appendFileSync(join(dir, 'src/styles/index.css'), '\n.release-test-v2 { color: #123456; }\n');
     build();
     const newHtml = readFileSync(join(dist, 'index.html'));
+    const newVersion = readFileSync(join(dist, 'version.json'));
     const newApp = newHtml.toString().match(/assets\/app-[\w-]+\.js/)[0];
     const newCss = newHtml.toString().match(/assets\/styles-[\w-]+\.css/)[0];
     expect(newApp).not.toBe(oldApp);
@@ -45,6 +47,9 @@ test('iki gerçek derleme arasında oda kapanmaz, normal yenileme güncel sürü
       if (path === '/' || path === '/index.html') {
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         bytes = version === 1 ? oldHtml : newHtml;
+      } else if (path === '/version.json') {
+        res.setHeader('Content-Type', 'application/json');
+        bytes = version === 1 ? oldVersion : newVersion;
       } else {
         const root = path.startsWith('/data/') ? originalDist : dist;
         const file = resolve(root, `.${path}`);
@@ -62,6 +67,10 @@ test('iki gerçek derleme arasında oda kapanmaz, normal yenileme güncel sürü
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     const classroom = createClassroomServer();
     await classroom.install(context, { id: '00000000-0000-4000-8000-000000000001', name: 'Öğretmen' });
+    const otherContext = await browser.newContext({ serviceWorkers: 'allow' });
+    const otherPage = await otherContext.newPage();
+    await otherPage.goto(`http://127.0.0.1:${server.address().port}/`);
+    await otherPage.evaluate(() => { window.__documentToken = 'old-document'; });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.locator('#topRoomPill').click();
     await page.locator('#onlineRoomNameInput').fill('12-A');
@@ -74,8 +83,16 @@ test('iki gerçek derleme arasında oda kapanmaz, normal yenileme güncel sürü
     await setPageVisibility(page, false);
     await setPageVisibility(page, true);
     await expect.poll(() => classroom.requests.filter(r => r.rpc === 'update_room_member').length).toBeGreaterThan(previousUpdates);
+    await expect(page.locator('.app-update')).toContainText('Sınıf oturumu bittikten sonra');
+    await expect(page.getByRole('button', { name: 'Güncelle', exact: true })).toBeDisabled();
     expect(await page.evaluate(() => window.__documentToken)).toBe('same-document');
     await expect(page.locator('#topRoomPill')).toHaveAttribute('data-role', 'host');
+    await setPageVisibility(otherPage, false);
+    const updated = otherPage.waitForURL(/_app_release=/, { waitUntil: 'load' });
+    await setPageVisibility(otherPage, true);
+    await updated;
+    expect(await otherPage.evaluate(() => window.__documentToken)).toBeUndefined();
+    await otherContext.close();
     await page.reload();
     await expect(page.locator('#topRoomPill')).toHaveAttribute('data-role', 'host');
     expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), StorageKeys.USER_CHOICES)).toEqual({ 969: 'A' });

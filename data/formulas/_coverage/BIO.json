@@ -1,0 +1,44 @@
+{
+  "subject": "BIO",
+  "konu_sayisi": 20,
+  "kayit_sayisi": 88,
+  "bos_konular": [
+    {
+      "seviye": "lise",
+      "sinif": "10",
+      "konu": "Evrim"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "12",
+      "konu": "Biyolojik Çeşitlilik"
+    },
+    {
+      "seviye": "yks",
+      "sinif": "AYT",
+      "konu": "Biyolojik Çeşitlilik"
+    }
+  ],
+  "tamamlanan_konular": 0,
+  "incomplete_topics": {
+    "lise|Biyolojiye Giriş ve Canlıların Ortak Özellikleri": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Hücre": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Canlılar Dünyası": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Ekosistem Ekolojisi": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Günlük Hayatta Biyoloji": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Hücre Bölünmeleri ve Üreme": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Kalıtım": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Evrim": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|İnsan Fizyolojisi": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Biyolojik Çeşitlilik": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Canlıların Ortak Özellikleri": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Canlılar Dünyası": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Ekosistem Ekolojisi": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Hücre": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Hücre Bölünmeleri ve Üreme": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Kalıtım": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Evrim": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|İnsan Fizyolojisi": "Aday yanıtı beş denemede de ayrıştırılamadı.",
+    "yks|Biyolojik Çeşitlilik": "Art arda beş aday reddedildi; konu tamamlanmadı."
+  }
+}

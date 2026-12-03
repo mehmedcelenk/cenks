@@ -1,0 +1,167 @@
+[
+  {
+    "konu": "Ekosistem ve Enerji Akışı",
+    "ad": "Yüzde On Kuralı",
+    "ifade": "E_{n+1} = E_n \\times 0.1",
+    "ne_zaman_kullanilir": "Besin zincirinde enerjinin bir basamaktan diğerine geçerken ne kadarının aktarıldığını hesaplamak için.",
+    "nasil_bulunur": "Bir basamaktaki enerji miktarını 10 ile çarparak veya 10'a bölerek bir üst basamağa geçen enerji bulunur.",
+    "ornek": "Üreticilerde 1000 birim enerji varsa, birincil tüketicilere 100 birim enerji geçer.",
+    "ipucu": "Her basamakta enerjinin sadece %10'u bir üste geçer, geri kalanı ısı olarak kaybolur.",
+    "id": "c5b86e18cffef70c8007",
+    "subject": "BIO",
+    "seviye": "ortaokul",
+    "tip": "formul",
+    "degiskenler": [
+      "E_n: Bir trofik basamaktaki toplam enerji",
+      "E_{n+1}: Bir üst trofik basamağa aktarılan enerji"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ekosistem Dinamikleri",
+    "ad": "Piramit Üçlüsü Ezberi",
+    "ifade": "Yukarı Çık: Enerji ↓, Birey ↓, Zehir ↑",
+    "ne_zaman_kullanilir": "Besin piramidinin tabanından tepesine doğru gidildikçe değişen parametreleri hatırlamak için.",
+    "nasil_bulunur": "Piramidin tabanı üreticiler, tepesi yırtıcılardır. Tabandan tepeye doğru yöneldiğinizde enerji ve birey sayısı azalırken, zehirli madde birikimi artar.",
+    "ornek": "Bir göl ekosisteminde, en tepedeki balıkçıl kuşta DDT birikimi, en alttaki planktonlardan daha fazladır.",
+    "ipucu": "Taban (Bitki) → Tepe (Yırtıcı): Yukarı çıktıkça **Enerji AZALIR, Zehir ARTAR, Birey sayısı AZALIR**.",
+    "id": "eb214bfa17bb93e56112",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Enerji: Aktarılan kimyasal enerji miktarı",
+      "Birey: Popülasyon büyüklüğü",
+      "Zehir: Biyolojik birikim (biyomagnifikasyon)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Genetik Temelleri",
+    "ad": "Genetik Kelime Kökü",
+    "ifade": "Genetik \\leftarrow Genetikos \\leftarrow Genesis",
+    "ne_zaman_kullanilir": "Genetik biliminin etimolojik kökenini ve anlamını hatırlamak için.",
+    "nasil_bulunur": "Kelimenin Yunanca kökenine inerek 'köken' anlamına gelen 'genesis' kelimesinden türediğini bilirsin.",
+    "ornek": "Mendel'in çalışmalarıyla modern genetik, kalıtımın 'köken' mekanizmalarını anlamaya başlamıştır.",
+    "ipucu": "Genetik, 'köken' (genesis) ile ilgilidir; kalıtım birimlerinin kökenini inceler.",
+    "id": "100ba7cacd7d9aa731c2",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Genetik: Kalıtım bilimi",
+      "Genetikos: Yunanca 'genitif' veya 'doğumla ilgili'",
+      "Genesis: Yunanca 'köken' veya 'başlangıç'"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Moleküler Biyoloji",
+    "ad": "DNA Tamamlayıcılığı",
+    "ifade": "A \\leftrightarrow T, \\quad G \\leftrightarrow C",
+    "ne_zaman_kullanilir": "DNA replikasyonu sırasında yeni iplikçiklerin nasıl oluştuğunu anlamak için.",
+    "nasil_bulunur": "DNA'nın iki zincirli yapısında, bir iplikçikteki nükleotitler diğerini tamamlar. Adenin her zaman Timin ile, Guanin her zaman Sitozin ile eşleşir.",
+    "ornek": "Bir DNA iplikçiğinde 'AGCT' dizisi varsa, tamamlayıcı iplikçik 'TCGA' olur.",
+    "ipucu": "Her iplikçik, kendine eş yeni bir iplikçik oluşturmak için bir kalıp olabilme özelliğine sahiptir.",
+    "id": "4ffe59ff8c68ea3864fd",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "A: Adenin",
+      "T: Timin",
+      "G: Guanin",
+      "C: Sitozin"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Evrim Teorileri",
+    "ad": "Lamarkizm Temel Varsayımı",
+    "ifade": "Kullanılan Organ \\rightarrow Gelişir \\rightarrow Kalıtılır",
+    "ne_zaman_kullanilir": "Lamarck'ın evrim görüşünü, Darwin'in doğal seçiliminden ayırt etmek için.",
+    "nasil_bulunur": "Lamarck'a göre canlılar yaşam boyu edindikleri özellikleri (kullanma/kullanmama sonucu) yavrularına aktarır.",
+    "ornek": "Lamarck'a göre, zürafaların yüksek dallara ulaşmak için boyunlarını zorlaması sonucu boyunları uzamış ve bu özellik sonraki nesillere aktarılmıştır.",
+    "ipucu": "Zürafa örneği: Boyun uzatma çabası sonucu boyun uzar ve bu özellik yavruya geçer (Bilimsel olarak yanlış ama Lamarkizm'in özü budur).",
+    "id": "659c2a6efd2ee48fc97d",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Kullanılan Organ: Yaşam boyu aktif kullanılan yapı",
+      "Gelişir: Organın büyümesi veya güçlenmesi",
+      "Kalıtılır: Bu özelliğin yavrulara aktarılması"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Genetik ve Çevre",
+    "ad": "Niceliksel Özellik Tanımı",
+    "ifade": "Niceliksel Özellik = Poligenik Etki + Çevre",
+    "ne_zaman_kullanilir": "Boy, kilo, ten rengi gibi sürekli varyasyon gösteren özelliklerin nedenini açıklamak için.",
+    "nasil_bulunur": "Bu özellikler tek bir gene bağlı değildir; birden fazla gen (poligenik) ve çevresel faktörler birlikte etki eder.",
+    "ornek": "Bir insanın boyu, birçok genin etkisi ve beslenme (çevre) koşullarına bağlı olarak değişir.",
+    "ipucu": "Niceliksel özellikler 'derecesine göre' değişir ve çevre ile etkileşim halindedir.",
+    "id": "303465253e2ae850f610",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Niceliksel Özellik: Boy, kilo gibi dereceli değişen fenotip",
+      "Poligenik Etki: Birden fazla genin etkisi",
+      "Çevre: Dış faktörlerin etkisi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fotosentez",
+    "ad": "Anoksijenik Fotosentez Farkı",
+    "ifade": "\\text{Girdi} \\neq H_{2}O \\implies \\text{Çıktı} \\neq O_{2}",
+    "ne_zaman_kullanilir": "Bakteriyel anoksijenik fotosentezi standart oksijenli fotosentezden ayırmak için kullanılır.",
+    "nasil_bulunur": "Süreçte su yerine başka bir madde (örneğin $H_{2}S$) kullanılıp kullanılmadığına bakılarak belirlenir.",
+    "ornek": "Hidrojen sülfür kullanımı sonucu elementel kükürt oluşumu.",
+    "ipucu": "An-oksijenik kelimesinin başındaki 'an-' eki 'yokluk' bildirir, yani oksijen çıkışı yoktur.",
+    "id": "7b596ce98fa28a0c5646",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Girdi: İndirgeyici madde",
+      "Çıktı: Yan ürün"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Hücre Bölünmesi",
+    "ad": "Simetri ve Kader İlişkisi",
+    "ifade": "\\text{Simetrik Bölünme} \\propto \\text{Eş Değer Kader}",
+    "ne_zaman_kullanilir": "Hücre bölünmesinin sonucunda oluşan yavru hücrelerin benzerliği analiz edilirken kullanılır.",
+    "nasil_bulunur": "Bölünme sonrası hücrelerin aynı mı yoksa farklı görevlere mi yöneldiği gözlemlenir.",
+    "ornek": "Normal doku onarımındaki simetrik bölünmeler.",
+    "ipucu": "Ayna görüntüsü gibi aynıysa, görevleri de genellikle aynıdır.",
+    "id": "65f65a0c474cc20c2b74",
+    "subject": "BIO",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Simetri: Fiziksel paylaşım oranı",
+      "Kader: Hücrenin gelecekteki fonksiyonu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Kök Hücre Dinamiği",
+    "ad": "Asimetrik Bölünme Dengesi",
+    "ifade": "1 \\text{ Kök Hücre} \\xrightarrow{\\text{asimetrik}} 1 \\text{ Kök Hücre} + 1 \\text{Farklılaşmış Hücre}",
+    "ne_zaman_kullanilir": "Kök hücre havuzunun korunması ve aynı zamanda yeni hücre üretiminin açıklanmasında kullanılır.",
+    "nasil_bulunur": "Ana hücrenin sayısı değişmeden yeni bir hücre tipi eklenmişse asimetrik bölünme gerçekleşmiştir.",
+    "ornek": "Bir kök hücrenin kendini yenileyip yanına bir uzmanlaşmış hücre vermesi.",
+    "ipucu": "Havuz azalmasın ama üretim devam etsin.",
+    "id": "1bd9813862a05a450ed2",
+    "subject": "BIO",
+    "seviye": "yks",
+    "tip": "formul",
+    "degiskenler": [],
+    "kaynak": "EVREN-çift-doğrulama"
+  }
+]

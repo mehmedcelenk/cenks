@@ -1,5 +1,6 @@
 import { state, notifyStateChange } from '../../app/state.ts';
 import { isCurrentStudy } from '../../app/study-context.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { getCardActionElements, getQuestionCards } from '../booklet/card-query.ts';
 import { toggleStarQuestion, addToRematch, saveLibraryToStorage } from './library-model.ts';
 
@@ -31,8 +32,10 @@ export function toggleStarQuestionUI(questionId: number, event?: Event): void {
 
 export function handleRematchDontKnow(questionId: number): void {
   if (!isCurrentStudy()) return;
-  addToRematch(questionId);
-  saveLibraryToStorage();
+  if (!isInstitutionalStaff(state.organization)) {
+    addToRematch(questionId);
+    saveLibraryToStorage();
+  }
   notifyStateChange('answer:reveal', { questionId });
 
   getQuestionCards(questionId).forEach(card => {

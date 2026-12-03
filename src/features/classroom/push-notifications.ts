@@ -1,5 +1,5 @@
 import { getSupabaseConfig } from '../../data/supabase-client.ts';
-import { ensureFreshSession } from '../welcome/cloud-sync.ts';
+import { ensureFreshSession } from '../../app/auth-bridge.ts';
 
 function getVapidPublicKey(): string {
   const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;

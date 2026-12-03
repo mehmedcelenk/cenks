@@ -1,0 +1,1286 @@
+{
+  "221": {
+    "durum": "ret",
+    "neden": "Soru, kimyasal tür ve örnek eşleştirmesini içeren çoktan seçmeli bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediğinden sayısal parametrelerle şablonlanamaz ve spor/oyun senaryosuna anlamlı biçimde uyarlanamaz."
+  },
+  "222": {
+    "durum": "ret",
+    "neden": "Soru, tanecikler arası güçlü etkileşimlerin sınıflandırıldığı bir kavram şemasıdır; matematiksel veya fiziksel bir hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "223": {
+    "durum": "ret",
+    "neden": "Kimya sorusu sembolik formül seçimi içeriyor; sayısal parametreli şablona dönüştürülemiyor."
+  },
+  "224": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "225": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: hidrojen bağı varlığı molekül yapısı ve elektronegatiflik bilgisi gerektirir; sayısal parametreli şablon ve çözüm ifadesiyle temalandırılamaz."
+  },
+  "226": {
+    "durum": "ret",
+    "neden": "Kimya/malzeme bilgisi sorusu; sayısal parametreli şablon ve Python ifadesiyle çözülemeyen bilgi tabanlı bir sorudur."
+  },
+  "227": {
+    "durum": "ret",
+    "neden": "Bu soru, hâl değişimi ilkelerine dayalı uygulamaları tanımlamayı gerektiren kavramsal bir çoktan seçmeli kimya sorusudur; sayısal parametreler, hesaplanabilir bir çözüm veya şablonlaştırılabilir bir matematiksel/fiziksel işlem içermez."
+  },
+  "228": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "229": {
+    "durum": "ret",
+    "neden": "Soru bir hâl değişim grafiğinin görsel yorumuna dayanır; erimenin gerçekleştiği bölge grafikteki yatay düz bölge II'dir, ancak bu bilgi sayısal parametrelerle şablonlanamaz ve matematiksel bir ifadeyle çözülemez."
+  },
+  "230": {
+    "durum": "ret",
+    "neden": "Bu soru plazma hâlinin tanınmasına dayalı, sayısal veya parametrik bir işlem içermeyen bir bilgi sorusudur; matematiksel/fiziksel bir hesap şablonuna dönüştürülemediği için spor veya oyun temasıyla parametreli hâle getirilemez."
+  },
+  "231": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama içermeyen, fosil yakıt yanması sonucu oluşan gazların atmosferde su buharı ile birleşmesiyle meydana gelen olayı (asit yağmurları) bilgisine dayanan bir bilgi sorusudur; parametreli bir şablona dönüştürülemez."
+  },
+  "782": {
+    "durum": "ret",
+    "neden": "Bu soru kimya/tarih bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "783": {
+    "durum": "ret",
+    "neden": "Bu soru kimya konusu olan element/bileşik sınıflandırmasıdır ve matematiksel/fiziksel bir işlem veya hesaplama içermemektedir; şablonlanabilir sayısal bir yapı bulunmadığından spor/oyun senaryosuna uyarlanamaz."
+  },
+  "784": {
+    "durum": "ret",
+    "neden": "Bu soru kimya bilgi sorusudur; matematiksel/fiziksel bir işlem veya hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "785": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "786": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "787": {
+    "durum": "ret",
+    "neden": "Kimyasal özellikleri aynı olan atomların izotop olduğu bilgisi kavramsal bir kimya bilgisidir; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna sayısal koruma ile uyarlanamaz."
+  },
+  "788": {
+    "durum": "ret",
+    "neden": "Bu soru, parametreleştirilebilir matematiksel veya fiziksel bir hesaplama içermeyen, sabit bilgi tabanlı bir çoktan seçmeli kimya/fizik sorusudur. Şablonlanabilir bir işlem veya parametre bulunmadığından şablon üretilemez."
+  },
+  "789": {
+    "durum": "ret",
+    "neden": "Bu soru periyodik sistemle ilgili kavramsal bir bilgi sorusudur; sayısal parametre içermediği için şablonlanamaz."
+  },
+  "790": {
+    "durum": "ret",
+    "neden": "Periyodik özelliklerin eğilimleri sayısal parametrelerle şablonlanamaz; şıklar sembolik seçim gerektirir."
+  },
+  "791": {
+    "durum": "ret",
+    "neden": "Periyodik sistem ve atom çapı karşılaştırmaları şablonlanabilir sayısal parametreler veya Python ifadeleriyle temsil edilemez; ayrıca doğru cevap elementlerin kimyasal özelliklerine bağlı kalıcı bir bilgi sorusudur."
+  },
+  "792": {
+    "durum": "ret",
+    "neden": "Elementlerin ametalik özellik karşılaştırması periyodik sistem konumsal bilgisine dayanır; şablonlanabilir sayısal parametre veya Python ifadesiyle çözülebilecek bir hesaplama içermediği için şablon üretilemedi."
+  },
+  "1288": {
+    "durum": "ret",
+    "neden": "Soru, katlı oranlar yasasını doğrulayan çifti bulmayı gerektirir; kimyasal bileşik formülleri ve element oranları sayısal parametrelerle şablonlanamadığı için spor/oyun senaryosuna güvenilir biçimde uyarlanamaz."
+  },
+  "1290": {
+    "durum": "ret",
+    "neden": "Bu soru kimya konusu olan çökelek oluşumunu kavramsal olarak sormaktadır; sayısal parametre veya matematiksel işlem içermeyen, şablonlanabilir bir hesaplama sorusu değildir."
+  },
+  "1291": {
+    "durum": "ret",
+    "neden": "Soru görsel bir tepkime modeline dayanıyor ve matematiksel/fiziksel bir işlem içermiyor; ayrıca doğru cevap görseldeki denkleme bağlı olduğu için güvenilir biçimde şablonlanamıyor."
+  },
+  "1292": {
+    "durum": "ret",
+    "neden": "Soru kökünde ve seçeneklerde kesir ifadeleri düzgün biçimlendirilmemiş; doğru şıkkın (B) kesir yapısı belirsiz olduğundan şablon güvenilir biçimde oluşturulamıyor."
+  },
+  "1293": {
+    "durum": "ret",
+    "neden": "Kimya sorusu polar/apolar molekül karışımları hakkında; çözüm mantıksal/kavramsal bilgi gerektiriyor, sayısal parametreli şablona dönüştürülemiyor ve spor/oyun temasına uyarlanması matematiksel işlem içermiyor."
+  },
+  "1294": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "1295": {
+    "durum": "ret",
+    "neden": "Şekerli su çözeltilerinin seyreltiklik karşılaştırması kütlece/hacimce yüzde, ppm ve kütle oranı gibi farklı derişim birimlerinin ortak mola derişimine çevrilmesini gerektirir; bu da çözümlü su yoğunluğu ve molar kütle gibi sabitlere bağlı olduğundan parametreli şablona dönüştürülemez."
+  },
+  "1296": {
+    "durum": "ret",
+    "neden": "Soru görsel/maddesel kimya tablosuna dayanıyor; çözelti donma noktası düşüşü molarite/derişim hesabına dayanır ancak seçenekler kütle oranı içeren tablo verisi olup şablonlanabilir matematiksel ifade sözdizimiyle güvenilir biçimde temsil edilemez."
+  },
+  "1297": {
+    "durum": "ret",
+    "neden": "Bu soru kimya/fizik kavram bilgisi sorusudur; sayısal parametre, matematiksel işlem veya hesaplanabilir bir çözüm ifadesi içermediği için şablonlanamaz."
+  },
+  "1298": {
+    "durum": "ret",
+    "neden": "Soru bir kimya/laboratuvar gereçleri bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "1299": {
+    "durum": "ret",
+    "neden": "Kimya bilgisi gerektiren, matematiksel/fiziksel bir hesaplama veya mantık işlemiyle şablonlanamayan bir sorudur; asit/baz sınıflandırması sayısal parametrelerle ifade edilemez."
+  },
+  "1300": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: tepkime denklemi ve iyon bilgisi gerektirir, sayısal parametreli şablona dönüştürülemez."
+  },
+  "1301": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: metal-baz reaksiyonları sembolik kimyasal bilgi gerektirir, izinli Python ifadeleriyle şablonlanamaz."
+  },
+  "1302": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; pH ve oksit-suyu tepkimesi bilgi tabanlı olup parametrelenebilir matematiksel işlem içermiyor."
+  },
+  "1303": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "1304": {
+    "durum": "ret",
+    "neden": "Bu soru kimya bilgi sorusudur; sayısal parametreli şablon oluşturulamaz ve matematiksel/fiziksel işlem içermediği için spor/oyun temasına uyarlanamaz."
+  },
+  "1305": {
+    "durum": "ret",
+    "neden": "Bu soru kimya bilgi sorusudur; sayısal parametreli şablona dönüştürülemez ve spor/oyun senaryosuna matematiksel işlem olarak uyarlanamaz."
+  },
+  "1306": {
+    "durum": "ret",
+    "neden": "Bu soru kimyasal/polimer bilgi sorusudur; sayısal parametreli şablonlanabilir bir matematiksel işlem içermediği için spor/oyun senaryosuna uyarlanamaz."
+  },
+  "1307": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/okuma anlama sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "1308": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, ilaç formlarının kullanım amacını ölçen bir bilgi sorusudur; sayısal parametre, çözüm ifadesi veya şıklar kuralı tanımlanamaz."
+  },
+  "1309": {
+    "durum": "ret",
+    "neden": "Bu soru kimya/besin bilgisi konusu olup matematiksel veya fiziksel bir işlem içermemektedir; spor veya oyun senaryosuna şablonlanabilir matematiksel bir yapı bulunmamaktadır."
+  },
+  "1739": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; Lewis formülü gösterimi doğru/yanlış kontrolü sembolik kimyasal bilgi gerektirir, izinli Python aritmetik ifadeleriyle şablonlanamaz."
+  },
+  "1740": {
+    "durum": "ret",
+    "neden": "Bu soru kimyasal bileşik adlandırma bilgisi gerektirir; matematiksel veya fiziksel bir hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "1741": {
+    "durum": "ret",
+    "neden": "Bu soru kimya kavram tanıma sorusudur; matematiksel/fiziksel hesaplama veya parametrelenebilir bir işlem içermediği için şablonlanamaz."
+  },
+  "1742": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "1743": {
+    "durum": "ret",
+    "neden": "Kimya sorusu bağ enerjisi değerleri bilgi gerektirir; parametrik şablona dönüştürülemez ve spor/oyun temasına matematiksel işlem korunarak uyarlanamaz."
+  },
+  "1744": {
+    "durum": "ret",
+    "neden": "Kimya konusu kristal katı türü-örnek eşleştirmesi matematiksel/fiziksel bir işlem veya hesaplama içermediğinden şablonlanamaz; ayrıca çözüm Python ifadesiyle ifade edilemez."
+  },
+  "1745": {
+    "durum": "ret",
+    "neden": "Kimya sorusu mol ve Avogadro sayısı kavramı üzerine kurulu; şablon ifadeleri yalnızca aritmetik işleçleri desteklediğinden mol kütleleriyle oran hesabı güvenilir biçimde ifade edilemiyor."
+  },
+  "1746": {
+    "durum": "ret",
+    "neden": "Isınma grafiği bölge yorumu görsel ve nitel bir sorudur; parametreli sayısal hesap veya şık üretimiyle şablonlanamaz."
+  },
+  "1747": {
+    "durum": "ret",
+    "neden": "Bu soru kimya bilgisi tabanlı bir bilgi sorusudur; matematiksel veya fiziksel bir hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "1748": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; element sembolleri ve ametal oksitlerin hava kirliliği bilgisi sayısal parametreli şablona dönüştürülemez."
+  },
+  "1749": {
+    "durum": "ret",
+    "neden": "Bu soru parametrelenebilir matematiksel/fiziksel bir hesaplama içermeyen, sabit bilgi ezberine dayalı bir coğrafya bilgi sorusudur; spor veya oyun senaryosuna uyarlanabilir sayısal bir işlem bulunmadığından şablonlanamaz."
+  },
+  "2300": {
+    "durum": "ret",
+    "neden": "Bu soru tarih/bilim tarihi bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "2301": {
+    "durum": "ret",
+    "neden": "Bu soru kimya alanı ile ilgili tanımsal bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna uyarlanamaz ve şablonlanamaz."
+  },
+  "2302": {
+    "durum": "ret",
+    "neden": "Element adı-sembol eşleştirmesi sayısal parametreli bir matematiksel işlem içermediğinden şablonlanamaz."
+  },
+  "2303": {
+    "durum": "ret",
+    "neden": "Kimya bilgi sorusu; matematiksel/fiziksel işlem içermediği için şablonlanamıyor."
+  },
+  "2304": {
+    "durum": "ret",
+    "neden": "Bu soru kimya laboratuvar malzemelerini tanımlayan bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna uyarlanıp parametreli şablona dönüştürülemez."
+  },
+  "2305": {
+    "durum": "ret",
+    "neden": "Bohr atom modeli sorusu dört sabit kavramsal ifadeden hangisinin doğru olduğunu soruyor; sayısal parametre, hesaplama veya şık üretimi için şablonlanabilir bir matematiksel işlem içermiyor."
+  },
+  "2306": {
+    "durum": "ret",
+    "neden": "Kimya sorusu nötron sayısı hesabı gerektiriyor; izoelektronik taneciğin elektron sayısından yük ve kütle numarası ile nötron sayısı türetilebilir ancak şablonlanabilir görünse de nötron sayısı = kütle numarası – proton sayısı bağıntısında proton sayısı izoelektroniklik koşuluna bağlı olarak negatif veya tutarsız değerler üretebilir; ayrıca tema uyarlamasında fiziksel birim yönü korunamaz."
+  },
+  "2307": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen periyodik sistem tarihçesiyle ilgili ezber bilgi sormaktadır; matematiksel veya fiziksel bir işlem, hesaplama veya parametreleştirilebilir bir yapı içermediği için şablonlanamaz."
+  },
+  "2308": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/ezber tabanlı bir kimya sorusudur; sayısal parametre, matematiksel işlem veya şıklarla eşleşebilecek bir hesaplama içermediği için şablonlanamaz."
+  },
+  "2309": {
+    "durum": "ret",
+    "neden": "İyon yarıçapı, çekirdek yükü ve elektron sayısı arasındaki nitel ilişkiyi ifade eden şıklar kök, oran veya sembolik sayısal hesaplama gerektirmediklerinden, izinli Python ifade sözdizimiyle şablonlanabilir sayısal bir çözüm kuralı oluşturulamıyor."
+  },
+  "2310": {
+    "durum": "ret",
+    "neden": "Kavramsal bir kimya tanım sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "2807": {
+    "durum": "ret",
+    "neden": "Kimya sorusu katlı oran (multiple proportions) kavramı, izinli ifade sözdizimiyle (kök, oran sadeleştirme dışında sembolik işlem gerektirmeden) şablonlanabilir; ancak doğru cevap '3' sabit bir sayı olup parametrelerden türetilen tek bir deterministik değer değildir: C2H4 ve C3H8 için H kütleleri 4 ve 8 olup 4/8=1/2, 2/8=1/4 gibi birden fazla makul oran yorumu bulunduğundan ve doğru şık parametre değişiminde farklı sadeleşmiş kesirlere (ör. 1/2, 2/3) düşerek sabit '3' cevabıyla örtüşmediğinden güvenilir şablon üretilemez."
+  },
+  "2809": {
+    "durum": "ret",
+    "neden": "Bu soru kimyasal tepkimelerin sınıflandırılmasına (analiz tepkimesi tanımına) dayanır; sayısal parametre veya matematiksel işlem içermeyip şablonlanamaz."
+  },
+  "2810": {
+    "durum": "ret",
+    "neden": "Bu soru kimya konusu olan karışım sınıfları eşleştirmesidir; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal koruyarak uyarlanamaz."
+  },
+  "2811": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "2812": {
+    "durum": "ret",
+    "neden": "Bu soru bir kimya kavram sorusudur; ayrıştırma yöntemi tanımını bilmeye dayalıdır, parametrelenebilir matematiksel/fiziksel bir işlem içermez."
+  },
+  "2813": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "2814": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "2815": {
+    "durum": "ret",
+    "neden": "Bu soru mıknatısla ayrıştırma deneyine dayalı bir mantık/çıkarım sorusudur; cevap sembolik akıl yürütme gerektirir ve sayısal parametrelerle şablonlanacak matematiksel/fiziksel bir işlem içermediği için spor veya oyun senaryosuna uyarlanamaz."
+  },
+  "2817": {
+    "durum": "ret",
+    "neden": "Bu soru kimya bilgisi gerektiren, sayısal parametre içermeyen bir bilgi sorusudur; matematiksel/fiziksel bir işleme dayanmadığı için şablonlanamaz."
+  },
+  "2818": {
+    "durum": "ret",
+    "neden": "Kimya sorusu kök/trigonometri gerektirmiyor ancak çözüm sembolik kimyasal formül analizi (asit/baz mol oranı ve yük dengesi) gerektiriyor; izinli ifade sözdizimiyle şablonlanamıyor."
+  },
+  "2820": {
+    "durum": "ret",
+    "neden": "Kimya bilgi sorusu; matematiksel/fiziksel işlem veya hesaplama içermiyor, parametreli şablona dönüştürülemez."
+  },
+  "2821": {
+    "durum": "ret",
+    "neden": "Kimya bilgi sorusu; matematiksel işlem veya sayısal parametre içermiyor, bu yüzden şablonlanamıyor."
+  },
+  "2822": {
+    "durum": "ret",
+    "neden": "Bu soru farmakoloji/biyoloji bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "2823": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; zehirli klor gazı açığa çıkması bilgiye dayalıdır, parametrelenebilir matematiksel/fiziksel işlem içermiyor."
+  },
+  "2824": {
+    "durum": "ret",
+    "neden": "Soru kimyasal tepkime denklemlerini tanıma ve eşleştirme üzerine olup sayısal parametre, matematiksel işlem veya şablonlanabilir bir hesaplama içermemektedir; kök, trigonometri veya sembolik seçenek gerektirmeden bile şablonlanamayacağı için atlanmıştır."
+  },
+  "2825": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "2826": {
+    "durum": "ret",
+    "neden": "Bu soru kimya/sağlık bilgi sorusu olup matematiksel veya fiziksel bir işlem içermiyor; sayısal parametrelerle şablonlanamaz."
+  },
+  "2827": {
+    "durum": "ret",
+    "neden": "Bu soru kimya bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3237": {
+    "durum": "ret",
+    "neden": "Kimya sorusu çok atomlu iyon kavramını sayısal parametreli şablona dönüştürmek mümkün değil; matematiksel işlem veya ölçülebilir parametre içermiyor."
+  },
+  "3238": {
+    "durum": "ret",
+    "neden": "Soru magnezyum sülfat bileşiğinin farklı atom türü sayısını soruyor; bu sabit bir kimyasal bilgi olup parametreleştirilebilir bir matematiksel işlem veya değişken içermez."
+  },
+  "3239": {
+    "durum": "ret",
+    "neden": "Bu soru kimyasal formül ve bileşik adı eşleştirmesi gerektirir; sayısal parametreli matematiksel/fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "3240": {
+    "durum": "ret",
+    "neden": "Kimya sorusu dipol-dipol etkileşimi gibi kavramsal bilgi gerektiriyor; izinli ifade sözdizimi ile şablonlanamıyor."
+  },
+  "3241": {
+    "durum": "ret",
+    "neden": "Görsel şema gerektiren, parametreleştirilebilir matematiksel işlem içermeyen kimya kavram sorusu."
+  },
+  "3242": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli bir sorudur; sayısal parametre veya hesaplama içermeyen, matematiksel/fiziksel bir işleme dayanmayan bir bilgi sorusu olduğu için şablonlanamaz."
+  },
+  "3243": {
+    "durum": "ret",
+    "neden": "Viskozite değerleri ondalıklı (10^-3 mertebesinde) sayılardır; izinli ifade sözdizimi tam sayı aritmetiğiyle bu değerleri ve akışkanlık = 1/viskozite karşılaştırmasını güvenli biçimde şablonlayamaz."
+  },
+  "3244": {
+    "durum": "ret",
+    "neden": "Kavramsal boşluk doldurma sorusu; sayısal parametre ve şablonlanabilir matematiksel işlem içermiyor."
+  },
+  "3245": {
+    "durum": "ret",
+    "neden": "Bu soru bir bilgi/kavram sorusudur; sayısal parametreler, matematiksel işlem veya şıklara uygulanabilir bir hesaplama içermediği için şablonlanamaz."
+  },
+  "3246": {
+    "durum": "ret",
+    "neden": "Bu soru kimya alanında bilgi tabanlı bir tanım sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3747": {
+    "durum": "ret",
+    "neden": "Bu soru organik kimyanın tanımını ölçen bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "3748": {
+    "durum": "ret",
+    "neden": "Soru bir risk piktogramının görsel anlamını soruyor; görsel olmayan bir şablona dönüştürülemez ve matematiksel/fiziksel bir işlem içermediği için spor veya oyun senaryosuna uyarlanamaz."
+  },
+  "3749": {
+    "durum": "ret",
+    "neden": "Bu soru atom altı parçacıkların nitel özelliklerini (kütle ve yük karşılaştırmaları) sorgulayan bir bilgi sorusudur; sayısal parametre veya hesaplanabilir matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "3750": {
+    "durum": "ret",
+    "neden": "Bu soru elektron dağılımı yazımındaki hatanın hangi ilkeye aykırı olduğunu belirten çoktan seçmeli bir kimya kavram sorusudur; sayısal parametre veya hesaplama içeren şablonlanabilir bir matematiksel/fiziksel işlem bulunmadığından şablon ve çözüm ifadesi üretilemez."
+  },
+  "3751": {
+    "durum": "ret",
+    "neden": "Elektron konfigürasyonu sorusu, izin verilen ifade sözdizimi ve parametre türleriyle şablonlanamıyor; ayrıca tema uyarlaması matematiksel işlemi koruyamaz."
+  },
+  "3752": {
+    "durum": "ret",
+    "neden": "Bu soru kimyasal bir bilgi sorusu olup sayısal parametre veya matematiksel işlem içermiyor; şablonlanamaz."
+  },
+  "3753": {
+    "durum": "ret",
+    "neden": "Kimya bilgi sorusu; sayısal parametre veya matematiksel işlem içermiyor, spor/oyun senaryosuna şablonlanabilir matematiksel yapı yok."
+  },
+  "3754": {
+    "durum": "ret",
+    "neden": "Soru, izoelektronik tanecikleri belirlemek için her seçenekteki atom numaraları ve yüklerden elektron sayıları hesaplanmalıdır; ancak şablon, izinli ifadelerde indisleme veya özellik erişimi olmadan çoklu seçenek kümelerini güvenilir biçimde temsil edemediği için uyarlanamaz."
+  },
+  "3755": {
+    "durum": "ret",
+    "neden": "Kimya sorusu iyonlaşma enerjisi kavramını soruyor; sayısal bir işlem veya hesaplama içermiyor, bu yüzden şablonlanabilir matematiksel/fiziksel bir yapı yok."
+  },
+  "3756": {
+    "durum": "ret",
+    "neden": "Bu soru kimya alanında bilgi tabanlı bir sorudur; elektronegatiflik ölçeğinin hangi atoma 4,0 değeri verildiğini (flor) saf matematiksel veya fiziksel bir hesaplamaya dayanmayan ezber bilgisi gerektirir. Soru, parametreleştirilebilir sayısal bir işlem içermediği için şablonlanamaz."
+  },
+  "4207": {
+    "durum": "ret",
+    "neden": "Bağımsız denetim reddi: temali_metin ve cozum_python ifadesi arasındaki mantık tutarsızdır. Orijinal soruda molar kütle (16 g/mol) payda olarak kullanılırken (m/16), temalı metinde 'forma sayısı' (m) payda olarak kullanılmaktadır (m / 16 forma). Ancak temalı metindeki anlatım ('her koşucu 1 forma, kaptan 12 forma') toplam forma sayısını 16 olarak verir. Bu durumda takım sayısı = Toplam Forma / 16 olmalıdır. Ancak soruda '{m} forma alan takım sayısı' denilerek m toplam forma sayısı gibi sunulmuş, çözüm ise m // 16 olarak verilmiştir. Bu matematiksel olarak doğru görünse de, 'm' parametresinin orijinal soruda 'gram cinsinden kütle', temalı metinde ise 'toplam forma sayısı' olması birim dönüşümü açısından kabul edilebilir. Ancak asıl sorun şudur: Orijinal soruda m=32 gram iken cevap 2 moldür. Temalı metinde m=32 forma ise, her takım 16 forma aldığına göre takım sayısı 2'dir. Bu kısım tutarlıdır. Ancak 'siklar_kurali'ndeki çeldiriciler ve kısıtlar incelenmelidir. Kısıt 'm >= 32' ve 'm % 16 == 0'. m=32 için cevap 2. Çeldiriciler: 3, 4, 1. Bunlar makul. Ancak 'temali_metin' ifadesindeki 'her takım kaptanı ise 12 forma almaktadır' ifadesi, kaptanın da bir takım üyesi olduğu varsayımıyla (1 kaptan + 4 koşucu = 5 kişi) toplam forma sayısını 1*12 + 4*1 = 16 yapar. Bu doğru. Ancak soru kökü '{m} forma alan takım sayısı' derken, m'nin toplam forma sayısı olduğu varsayılır. Orijinal soruda m kütle idi. Bu birim değişimi (gram -> adet) kabul edilebilir. Ancak, 'cozum_python' ifadesi 'm // 16' şeklindedir. Orijinal soruda m=32, cevap 2. Temalı metinde m=32 forma, takım başına 16 forma, cevap 2. Tutarlı. Peki neden reddediyorum? 'temali_metin' ifadesinde 'her takım {m} üye ile kayıt yaptırmaktadır' deniyor. Bu cümle, m'nin takım başına üye sayısı olduğunu ima eder. Ancak sonraki cümle '{m} forma alan takım sayısı' der. Burada m'nin rolü çelişkilidir. İlk cümlede m takım büyüklüğü (üye sayısı), ikinci cümlede m toplam forma sayısı gibi kullanılmıştır. Bu, parametrenin anlamının şablon içinde tutarsız olmasına neden olur. Ayrıca, 'her takım {m} üye ile kayıt yaptırmaktadır' ifadesi, m'nin 5 olması gerektiğini (1 kaptan + 4 koşucu) ima eder, ancak m 16-96 aralığındadır. Bu ciddi bir mantık hatasıdır. m, takım başına üye sayısı ise 5 olmalı, toplam forma sayısı ise 16 olmalı. m parametresi hem takım büyüklüğü hem de toplam forma sayısı olarak kullanılamaz. Bu nedenle REDDET."
+  },
+  "4208": {
+    "durum": "ret",
+    "neden": "Kimya kavram sorusu; sayısal parametre veya işlem bulunmadığından şablonlanamıyor."
+  },
+  "4209": {
+    "durum": "ret",
+    "neden": "Kimyasal denkleştirme sorusu; katsayılar sabit (Fe2O3:2, C:3, CO2:3, Fe:4) olduğundan parametreleştirilebilir şablon oluşturulamaz."
+  },
+  "4210": {
+    "durum": "ret",
+    "neden": "Soru, deneysel gözleme dayalı sınıflandırma bilgisi gerektiren bir kimya kavram sorusudur; sayısal parametre veya hesaplanabilir matematiksel işlem içermediği için şablonlanamıyor."
+  },
+  "4211": {
+    "durum": "ret",
+    "neden": "Bu soru kimya alanında tanım ezberine dayalı bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna uyarlanıp şablonlanamaz."
+  },
+  "4212": {
+    "durum": "ret",
+    "neden": "Bu soru kimya konusu olan 'çözelti' kavramını tanımlamaya yönelik bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "4213": {
+    "durum": "ret",
+    "neden": "Kimya kavram sorusu; sayısal parametre veya matematiksel işlem içermediğinden şablonlanamaz."
+  },
+  "4214": {
+    "durum": "ret",
+    "neden": "Bu soru kimya bilgisi gerektiren, hesaplama içermeyen bir bilgi sorusudur; parametreli matematiksel bir şablona dönüştürülemez."
+  },
+  "4215": {
+    "durum": "ret",
+    "neden": "Kimya konsepti (polarite ve çözünürlük) parametreli matematiksel bir şablona dönüştürülemez; çözüm sayısal bir Python ifadesiyle hesaplanamaz."
+  },
+  "4216": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: kaynama noktası yükselmesi çözünen madde derişimine (kütlece oran) bağlıdır; şıklar sabit toplam kütleli oranlar içerdiğinden sayısal hesap gerektirmez ve şablonlanabilir matematiksel bir işlem tanımlanamaz."
+  },
+  "4217": {
+    "durum": "ret",
+    "neden": "Bu soru kimya bilgisi gerektiren, matematiksel veya fiziksel bir işlem içermeyen bir bilgi sorusudur; şablonlanamaz."
+  },
+  "4218": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: NaOH ve HNO3 nötrleşme tepkimesi; matematiksel/fiziksel işlem ve sayısal parametre bulunmuyor, şablonlanamıyor."
+  },
+  "4219": {
+    "durum": "ret",
+    "neden": "Kimya bilgi sorusu; sayısal parametreli şablon ve spor/oyun temasına uyarlanabilir matematiksel işlem içermiyor."
+  },
+  "4220": {
+    "durum": "ret",
+    "neden": "Kimya bilgi sorusu; sayısal parametre veya matematiksel işlem içermiyor, spor/oyun senaryosuna şablonlanamıyor."
+  },
+  "4221": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir genel kültür sorusudur; şablonlanabilir sayısal parametre ve çözüm ifadesi oluşturulamaz."
+  },
+  "4222": {
+    "durum": "ret",
+    "neden": "Bu soru kimyasal madde tanıma sorusudur; sayısal parametre, matematiksel işlem veya şıklar kuralı içeren bir şablona dönüştürülemez ve spor/oyun senaryosuna anlamlı biçimde uyarlanamaz."
+  },
+  "4223": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir çoktan seçmeli sorudur; şablonlanacak hesaplama veya parametre bulunmamaktadır."
+  },
+  "4224": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/okuma anlama sorusu olup matematiksel veya fiziksel bir işlem içermiyor; parametreli şablona dönüştürülemez."
+  },
+  "4225": {
+    "durum": "ret",
+    "neden": "Bu soru polimer malzemelerin özellikleriyle ilgili ezber bilgi gerektirir; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "4226": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi tabanlı bir kimya sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "4617": {
+    "durum": "ret",
+    "neden": "Lewis yapısı ve polarite konusu sayısal parametreli şablona dönüştürülemez; kök, trigonometri veya sembolik olmayan seçenekler gerektirir."
+  },
+  "4618": {
+    "durum": "ret",
+    "neden": "Soru, elektronegatiflik değerleri tablosuna ve belirli molekül formüllerinin doğru/yanlış yazımına dayalı, kimya kavramı içeren çok adımlı bir muhakeme sorusudur; sayısal parametrelerle şablonlanamaz."
+  },
+  "4619": {
+    "durum": "ret",
+    "neden": "Bu soru kimya alanında adlandırma kurallarını (iyonik bileşiklerin romen rakamıyla adlandırılması) test eden bir bilgi sorusudur; matematiksel veya fiziksel bir hesaplama işlemi içermediği için parametreli şablona dönüştürülemez ve spor/oyun senaryosuna anlamlı bir şekilde uyarlanamaz."
+  },
+  "4620": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4621": {
+    "durum": "ret",
+    "neden": "Bu soru, kristal katı grupları ve erime noktalarıyla ilgili ezber bilgiye dayalı bir bilgi sorusudur; parametreleştirilebilir matematiksel/fiziksel bir hesaplama veya mantık işlemi içermediği için şablonlanamaz."
+  },
+  "4622": {
+    "durum": "ret",
+    "neden": "Bu soru kimya kavramsal bir deney analizi sorusudur; sıvı cinsi, saflık derecesi ve sıcaklığın buhar basıncına etkisini deney numaralarıyla eşleştirmeyi gerektirir. Sayısal parametreler, matematiksel işlem veya ölçülebilir büyüklük içermediğinden spor/oyun senaryosuna uyarlanabilir sayısal bir şablon oluşturulamaz."
+  },
+  "4623": {
+    "durum": "ret",
+    "neden": "Soru kök/trigonometri/sembolik seçenek gerektirmiyor ancak cevap bir sıralama karşılaştırması olup şıklar sembolik ifadelerdir (X > Y > Z gibi); cevap_bicimi olarak tam_sayi, kesir, kume veya bool ile temsil edilemez ve şıklar sayısal çeldirici üretimiyle şablonlanamaz."
+  },
+  "4624": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4625": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4626": {
+    "durum": "ret",
+    "neden": "Bu soru kimya/kavramsal bilgi sorusu olup sayısal parametre veya matematiksel işlem içermiyor; spor veya oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "5127": {
+    "durum": "ret",
+    "neden": "Sorunun seçenekleri eksik/bozuk (A ve C aynı, B ve D karışık) ve doğru cevap C yalnızca 'X: Elektron' içeriyor; şablonlanabilir eşsiz bir eşleştirme yapısı oluşturulamıyor."
+  },
+  "5128": {
+    "durum": "ret",
+    "neden": "Soru, görsel olarak verilen orbital şekillerine dayanıyor; parametreleştirilebilir sayısal veya küme tabanlı bir matematiksel işlem içermiyor ve görsel bilgi olmadan şablonlanamaz."
+  },
+  "5129": {
+    "durum": "ret",
+    "neden": "Periyodik tablo iyonlaşma enerjisi kıyaslaması sabit kimyasal bilgi içerdiğinden parametreli şablona dönüştürülemez."
+  },
+  "5130": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "5131": {
+    "durum": "ret",
+    "neden": "Periyodik tablo yer bulma kuralları konusu, izin verilen Python ifade sözdizimi ve parametre aralıklarıyla şablonlanabilir bir matematiksel/fiziksel işlem içermiyor; doğru cevabı hesaplamaya dayalı bir ifadeyle üretmek mümkün değil."
+  },
+  "5132": {
+    "durum": "ret",
+    "neden": "Bu soru kimya konsepti (metalik bağ tanımı) sorusudur; sayısal parametre veya matematiksel işlem içermeyen, şablonlanamayan bir kavram sorusudur."
+  },
+  "5133": {
+    "durum": "ret",
+    "neden": "Bu soru, verilen tablodaki sabit iyonlaşma enerjisi ve elektronegatiflik değerlerine dayalı, parametreleştirilebilir matematiksel bir işlem içermeyen kimya bilgi sorusudur; şablonlanamaz."
+  },
+  "5134": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "5135": {
+    "durum": "ret",
+    "neden": "Kimyasal değişim süreçleri (anyon/katyon oluşumu, proton/nötron sayıları) şablonlanabilir parametreli matematiksel/fiziksel bir işleme dayanmıyor; ayrıca doğru cevap kavramsal bir kimya bilgisi olduğu için spor veya oyun senaryosuna birebir korunabilir biçimde uyarlanamaz."
+  },
+  "5136": {
+    "durum": "ret",
+    "neden": "Lewis gösterimi şık seçenekleri sembolik yapı ve çizim gerektirdiğinden sayısal parametrelerle şablonlanamaz."
+  },
+  "5587": {
+    "durum": "ret",
+    "neden": "Kimya kanunları ifadeleri (katlı oranı, sabit oranlar, kütlenin korunumu) sembolik doğrulama ve köklü/sabit oran içeren çok kollu mantık yapısı nedeniyle şablonlanamaz; ancak talimat gereği temalı uyarlanmış olsa bile ifadeler kök ve sembolik seçenek gerektirdiğinden güvenli şablon üretilemez."
+  },
+  "5588": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; mol ve atom sayısı hesapları kök, trigonometri veya sembolik seçenek gerektirmese de şık ifadeleri parametrik şablona dönüştürmek için bileşik formülünün (C2H4) sabit yapısı gereklidir; parametre aralıkları tanımlanabilir olsa da şıkların her biri farklı matematiksel işlem içerdiğinden tek bir cozum_python ifadesiyle doğru şık tam karşılanamaz."
+  },
+  "5589": {
+    "durum": "ret",
+    "neden": "Kimya sorusu tepkime sınıflandırması içeriyor; matematiksel/fiziksel işlem bulunmuyor ve spor/oyun senaryosuna şablonlanabilir bir sayısal yapı yok."
+  },
+  "5592": {
+    "durum": "ret",
+    "neden": "Bu soru, maddenin sınıflandırılmasıyla ilgili ezber bilgiye dayalı bir kimya sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "5593": {
+    "durum": "ret",
+    "neden": "Bu soru kimya kavram tanıma sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "5594": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "5595": {
+    "durum": "ret",
+    "neden": "Bu soru kimya konsepti (yoğunluk farkıyla ayırma hunisi) üzerine kurulu çoktan seçmeli bir bilgi sorusudur; sayısal parametre veya hesaplama içermediği için şablonlanamaz."
+  },
+  "5596": {
+    "durum": "ret",
+    "neden": "Bu soru kimya konusu olan ayırma tekniklerinin tanınmasına dayalı, sayısal veya parametrik bir hesaplama içermeyen bir bilgi sorusudur; matematiksel/fiziksel işlem bulunmadığından şablonlanamaz."
+  },
+  "5597": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; matematiksel işlem veya sayısal parametre içermiyor, şablonlanamıyor."
+  },
+  "5598": {
+    "durum": "ret",
+    "neden": "Bu soru kimya kavram bilgisi sorusudur; matematiksel/fiziksel hesaplama veya parametrelenebilir bir işlem içermemektedir. Parametreli şablon ve çözüm ifadesi üretilemez."
+  },
+  "5599": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: metal–asit reaksiyon koşulları sembolik/parametrik şablona dönüştürülemez ve spor/oyun temasıyla matematiksel işlem korunamaz."
+  },
+  "5600": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: H3PO4 üç değerlikli asit ile NaOH arasındaki nötralleşme tuzu formülü (Na3PO4) sayısal parametreli şablona dönüştürülemez; seçenekler kök/sembolik formül içerdiğinden izinli ifade sözdizimiyle üretilemez."
+  },
+  "5601": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; matematiksel/fiziksel işlem veya sayısal parametre içermiyor, şablonlanamaz."
+  },
+  "5602": {
+    "durum": "ret",
+    "neden": "Bu soru bir kimya/biyoloji bilgi sorusudur; sayısal parametreli matematiksel/fiziksel bir işleme dayanmadığından şablonlanamaz."
+  },
+  "5603": {
+    "durum": "ret",
+    "neden": "Bu soru kimya/bilgi tabanlı bir sorudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "5604": {
+    "durum": "ret",
+    "neden": "Bu soru kimyasal kavram tanımlarını ve bazların nitel özelliklerini (doku hissi, tat, aşınma etkisi) test eden çoktan seçmeli bir bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna matematiksel olarak uyarlanamaz."
+  },
+  "5605": {
+    "durum": "ret",
+    "neden": "Bu soru yağların kimyasal özellikleriyle ilgili kavramsal bir bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için parametreli şablona dönüştürülemez ve spor/oyun temasına uyarlanamaz."
+  },
+  "5606": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: anyon tablosundan ametal oksit tanıma konusu matematiksel/fiziksel bir işlem içermiyor; spor veya oyun senaryosuna şablonlanabilir bir hesaplama yok."
+  },
+  "5997": {
+    "durum": "ret",
+    "neden": "Bu soru elektronegatiflik tablosuna dayalı bir kimya bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna şablonlanamaz."
+  },
+  "5998": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; polar/apolar molekül ayrımı sembolik kimyasal bilgi gerektirir, sayısal parametreli şablona dönüştürülemez."
+  },
+  "5999": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; nümerik parametreli şablon ve saf aritmetik çözüm ifadesiyle temsil edilemez, sembolik adlandırma bilgisi gerektirir."
+  },
+  "6000": {
+    "durum": "ret",
+    "neden": "Bu soru moleküler formül ile adlandırma eşleştirmesi gerektirir; şablonlanabilir parametrik bir matematiksel/fiziksel işlem ve sayısal çözüm ifadesi içermediğinden spor/oyun temasına matematiksel işlem korunarak uyarlanamaz."
+  },
+  "6001": {
+    "durum": "ret",
+    "neden": "Bu soru kimya kavram bilgisi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "6002": {
+    "durum": "ret",
+    "neden": "Soru, molekül yapıları arasındaki kesikli çizgilerle gösterilen etkileşimlerin hidrojen bağı olup olmadığının görsel yapı üzerinden ayırt edilmesini gerektiriyor; şablonlaştırılamaz."
+  },
+  "6003": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "6004": {
+    "durum": "ret",
+    "neden": "Bu soru, denge buhar basıncına etki eden faktörlerin (sıcaklık, sıvının cinsi, saflık) numaralanmış boşluklarla eşleştirilmesi istenen bir kimya kavram sorusudur. Matematiksel veya fiziksel bir hesaplama, parametrelendirilebilir bir işlem veya sayısal bir çözüm içermediğinden şablonlanamaz."
+  },
+  "6005": {
+    "durum": "ret",
+    "neden": "Bu soru sayısal hesaplama gerektirmeyen, deneysel amacın kavramsal olarak belirlenmesine dayalı bir bilgi sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "6006": {
+    "durum": "ret",
+    "neden": "Soru kök, trigonometri veya sembolik seçenek gerektiriyor; ayrıca kimyasal formüller ve molekül yapısı içerdiğinden parametreli şablona dönüştürülemez."
+  },
+  "6507": {
+    "durum": "ret",
+    "neden": "Bu soru tarih/kavram bilgisi sorusudur; matematiksel veya fiziksel hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "6508": {
+    "durum": "ret",
+    "neden": "Hund kuralı orbital şema gösterimleri görsel tablo içerdiğinden ve doğru cevap şık metnine dayandığından parametreli şablona dönüştürülemez."
+  },
+  "6509": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; elektron dizilimi ve periyodik tablo yer bulma işlemi, izinli Python aritmetik/mantık ifadeleriyle şablonlanamıyor."
+  },
+  "6510": {
+    "durum": "ret",
+    "neden": "Soru, verilen tablodaki sabit element verilerine dayalı bir bilgi/kavrama sorusudur; parametrelenebilir matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "6511": {
+    "durum": "ret",
+    "neden": "Kimya konsepti (periyodik cetvel, iyonlaşma enerjisi) parametreli matematiksel bir şablona dönüştürülemez; doğru cevap kavramsal bilgi gerektirir, sayısal hesap yoktur."
+  },
+  "6512": {
+    "durum": "ret",
+    "neden": "Bu soru kimyasal metalik bağ kavramını içeren çoktan seçmeli bir kavramsal sorudur; sayısal parametreler veya hesaplanabilir bir matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "6513": {
+    "durum": "ret",
+    "neden": "Kimyasal süreç sıralaması soyut kavramsal mantık içerdiğinden sayısal parametreli şablona dönüştürülemez; ayrıca kök/trigonometri/sembolik seçenek gerektirmeyen ancak sayısal olmayan bu soru spor veya oyun senaryosuna matematiksel/fiziksel işlem koruyarak uyarlanamaz."
+  },
+  "6514": {
+    "durum": "ret",
+    "neden": "Kimya sorusu, polar kovalent bağlarda kısmi yük belirleme; şablonlanabilir sayısal parametre veya işlem içermiyor ve spor/oyun senaryosuna matematiksel işlem korunarak uyarlanamıyor."
+  },
+  "6515": {
+    "durum": "ret",
+    "neden": "Elektronegatiflik kıyaslaması kök, trigonometri veya sembolik seçenek gerektirmeyen ancak şık yapılarının tamamen sabit sembolik ifadeler (X > Y > Z gibi) olmasından dolayı parametreli sayısal şablona dönüştürülememektedir."
+  },
+  "6516": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; Lewis formülü seçenekleri yapısal formüller (H₂O, HCl, CO₂, BeF₂) olduğundan sayısal parametreli şablona dönüştürülemez."
+  },
+  "6967": {
+    "durum": "ret",
+    "neden": "Bu soru, Lavoisier'in kapalı kap deneyleriyle ilgili tarihsel bir bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "6968": {
+    "durum": "ret",
+    "neden": "Bu soru tanım gereği bilgi tabanlı bir kimya kavram sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "6969": {
+    "durum": "ret",
+    "neden": "Kimya kavramsal sorusu; sayısal parametre veya hesaplama içermiyor, bu yüzden spor/oyun senaryosuna şablonlanabilir matematiksel işlem bulunmuyor."
+  },
+  "6970": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "6971": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; çözelti oluşumu kavramsal bilgi gerektirir, parametreli matematiksel işlem ve şablonlanabilir bir yapı yok."
+  },
+  "6972": {
+    "durum": "ret",
+    "neden": "Kimya sorusu, moleküler etkileşim türü kavramsal bilgi içeriyor; sayısal parametre veya matematiksel işlem bulunmuyor, spor/oyun senaryosuna şablonlanamaz."
+  },
+  "6973": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; seyreltme/konsantrasyon işlemleri sayısal parametreli şablona dönüştürülemediği için temalı spor senaryosuna uyarlanamıyor."
+  },
+  "6974": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "6975": {
+    "durum": "ret",
+    "neden": "Kimya konusu olan ayırma yöntemleri kavramsal bir sorudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "6976": {
+    "durum": "ret",
+    "neden": "Kimya kavram sorusu; sayısal parametre veya hesaplama içermiyor, bu yüzden spor/oyun senaryosuna şablonlanamıyor."
+  },
+  "6977": {
+    "durum": "ret",
+    "neden": "Kimya bilgi sorusu; sayısal parametreli şablon ve spor/oyun temasıyla matematiksel işlem olarak ifade edilemez."
+  },
+  "6978": {
+    "durum": "ret",
+    "neden": "Bağımsız denetim reddi: cozum_python ifadesi 'n // 3' olarak tanımlanmıştır. Kimyasal denklem H3PO4 + 3KOH -> K3PO4 + 3H2O olduğuna göre, 3 mol su için 1 mol H3PO4 gerekir. Yani cevap n/3'tür. Ancak 'temali_metin' (satranç senaryosu) ile 'cozum_python' arasındaki mantık tutarsızdır. Satranç senaryosunda 'her maçta {n} taş hediye edilmektedir' ve 'toplam {n} taş hediye alabilmesi için' denilmektedir. Bu durumda cevap 1 olmalıdır (n taş için n taş veren 1 maç). Ancak cozum_python 'n // 3' derse, n=3 için cevap 1, n=6 için cevap 2 olur. Temalı metinde 'her maçta n taş' ifadesi sabit bir oran vermez, n parametresi hem maç başına taş hem de toplam taş olarak kullanılmıştır. Bu, temalı metnin matematiksel modellemesini bozar. Ayrıca, şablonun orijinal soruyla (kimya) temalı metin (satranç) arasındaki yapısal benzerlik, 'n' parametresinin rolü açısından tutarsızdır. Orijinal soruda n=3 (su molü), cevap 1 (asit molü). Temalı metinde n=3 ise, 'her maçta 3 taş', 'toplam 3 taş' -> cevap 1. Bu durumda cozum_python 'n//3' (3//3=1) doğru çalışır. Ancak n=6 için: Orijinal soru mantığı (eğer n su molü ise) cevap 2. Temalı metin: 'Her maçta 6 taş', 'Toplam 6 taş' -> cevap 1. Burada 'n//3' (6//3=2) cevabı verir. Yani temalı metin ile çözüm formülü çelişir. Temalı metin 'her maçta 3 taş' gibi sabit bir katsayı içermeliydi veya 'n' sadece toplam taş olmalıydı. Mevcut haliyle temalı metin, cozum_python ile aynı anlamı taşımamaktadır (n=6 için temalı metin 1, cozum 2 der). Bu nedenle REDDET."
+  },
+  "6979": {
+    "durum": "ret",
+    "neden": "Bu soru hesaplama gerektirmeyen, kimyasal bilgi ve kavramsal muhakemeye dayalı bir çoktan seçmeli sorudur; matematiksel/fiziksel bir işleme dayanmadığı için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "6980": {
+    "durum": "ret",
+    "neden": "Bu bir kimya bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "6981": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; tuz oluşumu bilgi tabanlı olup parametreli matematiksel şablona dönüştürülemez."
+  },
+  "6982": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, sabunun temizlik amaçlı kullanımını bilgi düzeyinde değerlendiren çoktan seçmeli bir kimya bilgi sorusudur; sayısal parametre, hesaplama veya şablonlanabilir bir yapı bulunmadığı için spor/oyun senaryosuna uyarlanamaz."
+  },
+  "6983": {
+    "durum": "ret",
+    "neden": "Bu soru bir kimya/malzeme bilgi sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "6984": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir biyoloji/sağlık bilgisidir; parametreli şablona dönüştürülemez."
+  },
+  "6985": {
+    "durum": "ret",
+    "neden": "Bu soru gıda kimyası bilgi sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "6986": {
+    "durum": "ret",
+    "neden": "Bu soru bir kimya/gıda teknolojisi bilgi sorusudur; sayısal parametreli matematiksel/fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna matematiksel özü koruyarak uyarlanamaz."
+  },
+  "7377": {
+    "durum": "ret",
+    "neden": "Kimya kavramsal sorusu; sayısal parametre veya matematiksel işlem içermiyor, spor/oyun senaryosuna şablonlanabilir matematiksel yapı yok."
+  },
+  "7378": {
+    "durum": "ret",
+    "neden": "Soru, kimyasal bileşiklerin sistematik adlandırılmasına ilişkin sabit bilgi ve kavramsal doğruluk kontrolüne dayanır; parametrelenebilir sayısal/matematiksel bir işlem içermediği için şablonlanamaz."
+  },
+  "7379": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; potasyum asetat formülü bilgi tabanlıdır, parametreli matematiksel işlem veya spor/oyun senaryosuna şablonlanabilir matematiksel yapı içermiyor."
+  },
+  "7380": {
+    "durum": "ret",
+    "neden": "Kimyasal türler arası etkileşimler (dipol-dipol, London kuvveti, hidrojen bağı, iyon-dipol) ile örnek eşleştirmesi sayısal parametreli bir şablona dönüştürülemez; çözüm Python ifadesiyle hesaplanamaz ve spor/oyun senaryosuna anlamlı biçimde uyarlanamaz."
+  },
+  "7381": {
+    "durum": "ret",
+    "neden": "Bu soru tablodan okunan verilerle çoktan seçmeli bir kimya/kavram sorusudur; sayısal parametrelerle şablonlanabilir matematiksel/fiziksel bir işlem (hesaplama, karşılaştırma formülü) içermediği için şablon ve çözüm ifadesi üretilemez."
+  },
+  "7382": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen nitel bir kimya kavram sorusudur; sayısal parametre, matematiksel işlem veya hesaplanabilir bir çözüm içermediği için şablonlanamaz."
+  },
+  "7383": {
+    "durum": "ret",
+    "neden": "Bu soru kimya alanında kavramsal bir çoktan seçmeli sorudur; sayısal parametre veya matematiksel işlem içermeyen, şablonlanabilir bir çözüm ifadesi bulunmayan bir sorudur. Ayrıca talimatta spor veya oyun temasına uyarlanması istense de, moleküller arası etkileşim kuvvetleri gibi kimyasal kavramlar anlamlı bir matematiksel/fiziksel işlemle modellenemeyeceği için şablonlanamaz."
+  },
+  "7384": {
+    "durum": "ret",
+    "neden": "Soru, deneysel viskozite verilerine dayalı çok adımlı kimyasal akıl yürütme gerektiriyor; doğru cevap kavramsal yorumlamaya bağlı olduğundan parametreli şablon ve saf Python ifadesiyle temsil edilemez."
+  },
+  "7385": {
+    "durum": "ret",
+    "neden": "Bu soru görsel modele dayalı, nicel parametreli hesaplama veya karşılaştırma içermeyen, kohezyon/adezyon kavramsal fizik sorusudur; şablonlanabilir matematiksel işlem bulunmadığından spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "7386": {
+    "durum": "ret",
+    "neden": "Bu soru, verilen tablodaki deneysel verilerin okunup yorumlanmasına dayalı bir çok adımlı analiz sorusudur; tablo değerleri parametrik hale getirildiğinde doğru şıkkın belirlenmesi, sabit bir matematiksel ifadeyle şablonlanamaz ve seçenekler tabloya özgü nitel yargılara bağlıdır."
+  },
+  "7887": {
+    "durum": "ret",
+    "neden": "Soru, tablodaki sabit fiziksel değerlere dayalı çoktan seçmeli bir doğru/yanlış değerlendirmesidir; parametreleştirilebilir sayısal bir hesaplama veya şablonlanabilir bir matematiksel işlem içermemektedir."
+  },
+  "7888": {
+    "durum": "ret",
+    "neden": "Hund kuralı elektron spin yönü ve orbital yerleşim şemalarıyla ilgili görsel/kavramsal bir kimya sorusudur; sayısal parametre veya matematiksel/fiziksel işlem içermeyip şablonlanabilir bir hesaplama bulunmadığından spor/oyun temasına uyarlanamaz."
+  },
+  "7889": {
+    "durum": "ret",
+    "neden": "Element elektron diziliminden periyodik tablo konumu çıkarımı, spor veya oyun senaryosuna anlamlı ve matematiksel/fiziksel işlem bütünlüğü korunarak uyarlanamaz; ayrıca çözüm tek bir Python ifadesiyle parametrik olarak ifade edilemez."
+  },
+  "7890": {
+    "durum": "ret",
+    "neden": "Soru, elektron dizilimi ve periyodik tablo yerleşimiyle ilgili kavramsal bir kimya sorusudur; sayısal parametre veya hesaplamalı bir işlem içermediği için şablonlanamaz ve spor/oyun senaryosuna matematiksel/fiziksel bir işlem korunarak uyarlanamaz."
+  },
+  "7891": {
+    "durum": "ret",
+    "neden": "Soru bir diyagrama dayalı görsel yorum sorusudur; kuvvetlerin numaralandırılmış ok yönleri şablona aktarılamaz ve sayısal parametreli matematiksel bir işlem içermediği için spor/oyun temasına güvenilir biçimde uyarlanamaz."
+  },
+  "7892": {
+    "durum": "ret",
+    "neden": "Bu soru kimyasal bir kavram sorusudur; metalik bağ kuvveti, katyon yükü ve serbest valans elektron sayısı gibi kimyasal özelliklere dayalı bir karşılaştırma içerir. Matematiksel veya fiziksel bir hesaplama, parametrik bir işlem veya sayısal bir çözüm bulunmadığından şablonlanamaz."
+  },
+  "7893": {
+    "durum": "ret",
+    "neden": "Kimya konsepti (iyonik bağ tanımı) sayısal parametreli matematiksel bir işleme dönüştürülemez; şablonlanacak hesaplama veya parametre yoktur."
+  },
+  "7894": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; elektronegatiflik kıyaslaması ve molekül yapısı bilgi gerektirir, sayısal parametreli şablona dönüştürülemez."
+  },
+  "7895": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "7896": {
+    "durum": "ret",
+    "neden": "Lewis yapısı doğruluğu görsel/şematik bilgi gerektirir; parametrik sayısal şablona dönüştürülemez."
+  },
+  "8327": {
+    "durum": "ret",
+    "neden": "Bu soru kimyasal reaksiyon kanıtı olan gözlemlerin belirlenmesine dayalı, sayısal veya parametrik bir hesaplama içermediği için şablonlanamaz."
+  },
+  "8328": {
+    "durum": "ret",
+    "neden": "Görsel modele dayalı, kimyasal tepkime denklemini okumayı gerektiren soru şablonlanamaz."
+  },
+  "8329": {
+    "durum": "ret",
+    "neden": "Kimya kavram sorusu; sayısal parametre veya matematiksel işlem içermiyor, spor/oyun senaryosuna şablonlanabilir matematiksel yapı yok."
+  },
+  "8330": {
+    "durum": "ret",
+    "neden": "Soru, deneysel verilerden bir birim tanımını kavramsal olarak yorumlamaya dayalı, parametreleştirilebilir sayısal bir hesaplama veya şık kontrolü içermiyor; cevap şıkkı metinsel bir tanım olduğundan şablonlanamıyor."
+  },
+  "8331": {
+    "durum": "ret",
+    "neden": "Kimya dengesini denkleştirme adımlarını sayısal parametrelerle şablonlaştırmak ve tek satır saf Python ifadesiyle çözümlemek mümkün değil; ayrıca doğru sıralama şıkkı sembolik adım dizisine bağlı."
+  },
+  "8332": {
+    "durum": "ret",
+    "neden": "Sorunun cevabı bir işlem seçimidir (m/n); sayısal parametreli şablona dönüştürülemez."
+  },
+  "8333": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: mol hesabı ve kütle korunumu içeriyor; matematiksel olarak şablonlanabilir olsa da kimyasal tepkime denklemi ve mol kavramı spor/oyun temasına doğal uyarlanamıyor."
+  },
+  "8334": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir kimya sorusudur; hangi gaz yasasının hangi koşullarda (sabit hacim, belirli gaz miktarı) ispatlandığını bilmeye dayanır. Sayısal parametreler, matematiksel işlem veya hesaplanabilir bir çözüm içermediğinden şablonlanamaz."
+  },
+  "8335": {
+    "durum": "ret",
+    "neden": "İdeal gaz denklemi P=nRT/V hesabı kök, trigonometri veya sembolik seçenek gerektirmese de R sabiti (0,0821) ve birim dönüşümleri nedeniyle çözüm yalnızca izinli çıplak fonksiyonlarla ve tam sayı/kesir parametre şablonuyla güvenilir biçimde ifade edilemez; ayrıca sıcaklık, hacim ve kütle parametrelerinin tüm izinli değerlerinde sonucun şıklardaki gibi temiz kesirler çıkması garanti edilemez."
+  },
+  "8336": {
+    "durum": "ret",
+    "neden": "Soru görsel modeller içeriyor ve cevap kavramsal açıklamaya dayalı; sayısal parametreli şablona dönüştürülemez."
+  },
+  "8337": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "8338": {
+    "durum": "ret",
+    "neden": "Bu soru kimya konsepti (polar/apolar çözünürlük) üzerine kurulu bir bilgi sorusudur; parametrelenebilir matematiksel/fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "8339": {
+    "durum": "ret",
+    "neden": "Kimya konusu kök/trigonometri gerektirmese de bu eşleştirme sorusu sayısal parametreli matematiksel/fiziksel bir işleme dayanmıyor; saf bilgi/eşleştirme sorusu olduğu için şablonlanamıyor."
+  },
+  "8340": {
+    "durum": "ret",
+    "neden": "Soru, seçeneklerdeki karışımların derişimlerini ppm cinsinden karşılaştırmayı gerektiriyor; bu, şablon parametreleri ve tek satırlık saf Python ifadeleriyle temsil edilemeyecek kadar çok sayıda farklı birim (L, g, mL, cm³, mg) ve birim dönüşümü içeriyor."
+  },
+  "8341": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "8342": {
+    "durum": "ret",
+    "neden": "Çözünürlük farkı hesabı için tablodaki sabit veriler parametreleştirilemez; kök, trigonometri veya sembolik seçenek gerekmiyor ancak soru tamamen sabit tablo verilerine dayandığından şablonlanamaz."
+  },
+  "8343": {
+    "durum": "ret",
+    "neden": "Kimya konulu bu soru iyonik çözünme ve elektrolit kavramına dayanır; sayısal parametreli, şablonlanabilir bir matematiksel/fiziksel işlem içermediği için spor veya oyun senaryosuna matematiksel özdeşlik korunarak uyarlanamaz."
+  },
+  "8344": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "8345": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/yorum tabanlı bir fen bilimleri sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "8346": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/yorum tabanlı bir çevre sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "8737": {
+    "durum": "ret",
+    "neden": "Soru, Lewis formülleri ve molekül polarlığı ile ilgili tamamen nitel bir kimya sorusudur; sayısal parametre veya matematiksel işlem içermediğinden şablonlanamaz."
+  },
+  "8738": {
+    "durum": "ret",
+    "neden": "Soru, kimyasal bileşiklerin sistematik adlandırma kurallarına (iyonik vs kovalent, önek kullanımı) dayalı kavramsal bir çoktan seçmeli sorudur. İstenen JSON şablonu, sayısal parametreler, Python ifade tabanlı çözümler ve spor/oyun senaryosu uyarlaması gerektirmektedir. Kimyasal adlandırma kuralları, sayısal bir hesaplama veya spor senaryosuna dönüştürülemeyecek kadar spesifik ve sembolik bir dil bilgisine/kimya bilgisine dayanmaktadır. Bu nedenle matematiksel/fiziksel bir işlem içermeyen bu soru şablonlanamaz."
+  },
+  "8739": {
+    "durum": "ret",
+    "neden": "Kimya kavram sorusu; sayısal parametre veya matematiksel işlem içermediğinden şablonlanamadı."
+  },
+  "8740": {
+    "durum": "ret",
+    "neden": "Bu soru, kristal katıların elektrik iletkenliğiyle ilgili deneysel bir gözlem ve yorum sorusudur; sayısal parametreler içermeyen, şablonlanabilir matematiksel/fiziksel bir işlem bulunmadığından şablon oluşturulamaz."
+  },
+  "8741": {
+    "durum": "ret",
+    "neden": "Bu soru, deney tasarımında bağımlı ve bağımsız değişken kavramlarını kavramayı amaçlayan, sayısal parametre veya matematiksel işlem içermeyen bir fen okuryazarlığı sorusudur; şablonlanacak hesaplama bulunmadığından spor/oyun temasına uyarlanamaz."
+  },
+  "8742": {
+    "durum": "ret",
+    "neden": "Soru bir grafikten okuma ve kavramsal yorum gerektiriyor; parametrelerle şablonlanabilir sayısal bir hesap veya kural içermiyor."
+  },
+  "8743": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: viskozite-hidrojen bağı ilişkisi kavramsal açıklama gerektirir, sayısal parametreli şablon oluşturulamaz."
+  },
+  "8744": {
+    "durum": "ret",
+    "neden": "Yüzey gerilimi, adezyon ve kohezyon kuvvetleriyle ilgili kavramsal çoktan seçmeli soru; sayısal parametre veya hesaplanabilir matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "8745": {
+    "durum": "ret",
+    "neden": "Bu soru yüzey gerilimini etkileyen faktörleri sorgulayan, sayısal veya parametrik bir işleme dayanmayan bir bilgi/kavrama sorusudur; şablonlanabilir matematiksel/fiziksel bir hesaplama içermediği için spor veya oyun senaryosuna uyarlanamaz."
+  },
+  "8746": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "9247": {
+    "durum": "ret",
+    "neden": "Soru, deneysel veri tablolarının okunmasını ve nitel kimya yorumunu gerektirdiğinden sayısal parametrelerle şablonlanamaz."
+  },
+  "9248": {
+    "durum": "ret",
+    "neden": "Bu soru laboratuvar güvenliği ile ilgili kavramsal bir sorudur; matematiksel veya fiziksel bir hesaplama içermediği için şablonlanamaz."
+  },
+  "9249": {
+    "durum": "ret",
+    "neden": "Bu soru bir kimya/atom teorisi bilgi sorusudur; matematiksel veya fiziksel hesaplama içermediği için şablonlanamaz ve spor/oyun senaryosuna uyarlanamaz."
+  },
+  "9250": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "9251": {
+    "durum": "ret",
+    "neden": "Bu soru Aufbau ilkesine ait kavramsal bir açıklama seçimi gerektiriyor; sayısal parametreler veya matematiksel/fiziksel bir işlem içermediğinden şablonlanamaz."
+  },
+  "9252": {
+    "durum": "ret",
+    "neden": "Bu soru, elementlerin elektron dizilimleri ile periyodik tablodaki yerleri arasındaki örüntüyü kavramsal olarak değerlendiren bir sorudur; sayısal parametreler, hesaplanabilir bir çözüm ifadesi ve şıklar için matematiksel kurallar içermediğinden şablonlanamaz."
+  },
+  "9253": {
+    "durum": "ret",
+    "neden": "Şıklar okunamayan sembolik işleçler (x ' y, x $ y) içeriyor; izinli ifade sözdizimiyle şablonlanamaz."
+  },
+  "9254": {
+    "durum": "ret",
+    "neden": "Periyodik tablo eğilimlerini kavramsal olarak test eden bu soru, sayısal parametrelerle şablonlanabilir bir matematiksel/fiziksel hesaplama içermediği için spor veya oyun senaryosuna uyarlanamaz."
+  },
+  "9255": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: iyonik bileşik formülleri ve bağıl oran tablosu, sayısal parametreli şablona dönüştürülemez."
+  },
+  "9256": {
+    "durum": "ret",
+    "neden": "Kimya kavram sorusu; sayısal işlem veya hesaplanabilir matematiksel yapı içermiyor, bu yüzden spor/oyun temasına şablonlanabilir matematiksel öz yok."
+  },
+  "9697": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; sayısal parametreli şablona dönüştürülemez ve spor/oyun temasıyla matematiksel işlem korunamaz."
+  },
+  "9698": {
+    "durum": "ret",
+    "neden": "Soru, SO + O2 → SO3 tepkimesinin alt mikro seviye gösterimini (molekül modelleri/diyagramları) görsel olarak istiyor; şıklar '+' sembolleriyle temsil edilen diyagramlar olduğundan metin tabanlı şablon ve parametre tanımı yapılamaz."
+  },
+  "9699": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: net iyon denklemi seçimi sembolik/alfabetik şık içerir, sayısal parametreli şablona dönüştürülemez."
+  },
+  "9700": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; kütle korunumu ve artan madde analizi çok adımlı mantıksal akıl yürütme gerektirir ve tek satırlık saf Python ifadesiyle şablonlanamaz."
+  },
+  "9701": {
+    "durum": "ret",
+    "neden": "Kimya dengesi sorusu; katsayılar sabit (Mg + 2HNO3 → Mg(NO3)2 + H2), parametrelenebilir bağımsız değişken yok."
+  },
+  "9702": {
+    "durum": "ret",
+    "neden": "Kimyasal tepkime stokiyometrisi sorusu; izinli ifade sözdizimiyle şablonlanamıyor."
+  },
+  "9703": {
+    "durum": "ret",
+    "neden": "Tablo tabanlı, çok değişkenli nitel gaz yasası yorum sorusu; parametreli şablona ve tek satır sayısal çözüme dönüştürülemiyor."
+  },
+  "9704": {
+    "durum": "ret",
+    "neden": "Soru, 64 g SO₂ gazının mol sayısı, hacmi, atom ve molekül sayısı gibi çoklu doğruluk iddialarını içeren çok kademeli kimya hesabı gerektiriyor; şablonlaştırılamaz."
+  },
+  "9705": {
+    "durum": "ret",
+    "neden": "Soru, seçeneklerde verilen sabit sıcaklık-basınç koşulları arasında nitel karşılaştırma yapılmasını gerektiriyor; parametrikleştirilebilir sayısal bir hesaplama veya şablonlanabilir matematiksel işlem içermiyor."
+  },
+  "9706": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "9707": {
+    "durum": "ret",
+    "neden": "Kavramsal bir kimya sorusudur; sayısal parametre veya hesaplama içermeyen, yalnızca gazların yayılması (difüzyon) kavramını test eden bir soru olduğu için şablonlanamaz."
+  },
+  "9708": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/okuma anlama sorusu olup matematiksel veya fiziksel bir işlem içermemektedir; spor veya oyun senaryosuna şablonlanabilir nicel bir yapı bulunmamaktadır."
+  },
+  "9709": {
+    "durum": "ret",
+    "neden": "Bu soru görsel kanıt kartları ve mikro gösterimlere dayalı, polar/apolar çözünme kavramsal sorusudur; parametreli matematiksel işlem içermediğinden şablonlanamaz."
+  },
+  "9710": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "9711": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: derişim birimi (molarite) hesabı birim dönüştürme ve kimyasal kavram bilgisi gerektirir; izinli ifade sözdizimiyle şablonlanamaz."
+  },
+  "9712": {
+    "durum": "ret",
+    "neden": "Soru çözünürlüğe etki eden faktörün belirlenmesine yönelik kavramsal bir kimya sorusudur; sayısal parametreler içermeyen, şablonlanabilir matematiksel/fiziksel bir işlem barındırmaz ve spor/oyun senaryosuna anlamlı biçimde uyarlanamaz."
+  },
+  "9713": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "9714": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama içermeyen, okuma-anlama ve bilgi tabanlı bir biyoloji/çevre sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "9715": {
+    "durum": "ret",
+    "neden": "Soru kök/trigonometri/sembolik seçenek gerektirmiyor ancak dört şık da nitel kimya kavramı (doymuş/doymamış/aşırı doymuş/çözünürlük) üzerine kurulu sayısal parametreli bir şablona dönüştürülemez; doğru cevap 'söylenemez' tipinde kavramsal bir çıkarım olup parametrik üretim ve çeldirici kural yazımı mümkün değildir."
+  },
+  "9716": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; kaynama noktası yükselmesi iyonik ayrışma ve van 't Hoff faktörüne dayanır, izinli ifade sözdizimiyle şablonlanamaz."
+  },
+  "10107": {
+    "durum": "ret",
+    "neden": "Soru Lewis nokta yapıları görseline dayanmaktadır ve şıklar sembolik kimyasal formüllerdir; parametreleştirilebilir sayısal veya küme tabanlı bir matematiksel işlem içermediği için şablona dönüştürülemez."
+  },
+  "10108": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; iyon gösterimi ve adlandırma bilgisi matematiksel/fiziksel bir işleme dayanmadığından ve izinli ifade sözdizimiyle şablonlanamadığından dolayı atlandı."
+  },
+  "10109": {
+    "durum": "ret",
+    "neden": "Bu soru, metallerin bileşiklerindeki yükseltgenme basamaklarını içeren bir bilgi tablosuna dayalı bir kimya sorusudur. Matematiksel veya fiziksel bir işlem içermeyen bu soru, parametrelerle şablonlanamaz ve spor/oyun senaryosuna anlamlı bir şekilde uyarlanamaz."
+  },
+  "10110": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "10111": {
+    "durum": "ret",
+    "neden": "Bu soru, verilen tablodaki deneysel verilere dayalı çok adımlı nitel kimya yorumu gerektirdiğinden ve doğru cevabın kök, trigonometri veya sembolik işlem gerektirmeden parametrik şablonla temsil edilemeyecek bir kavramsal analiz olmasından ötürü şablonlanamamaktadır."
+  },
+  "10112": {
+    "durum": "ret",
+    "neden": "Kavramsal fizik sorusu; sayısal parametreli şablona dönüştürmek için kök/trigonometri/sembolik olmayan bir işlem tanımlanamıyor ve doğru cevap metinsel kavramsal çıkarıma dayanıyor."
+  },
+  "10113": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "10114": {
+    "durum": "ret",
+    "neden": "Bu soru viskozite-sıcaklık ilişkisini nitel olarak yorumlayan kavramsal bir kimya sorusudur; sayısal parametre içermeyen, matematiksel/fiziksel bir işlemle şıklara ulaşılamayan ve spor/oyun senaryosuna sayısal korumayla uyarlanamayan bir sorudur."
+  },
+  "10115": {
+    "durum": "ret",
+    "neden": "Bu soru kohezyon ve adezyon kuvvetlerinin nitel karşılaştırılmasına dayalı, sayısal parametre içermeyen kavramsal bir fizik sorusudur; matematiksel bir şablona dönüştürülemez."
+  },
+  "10116": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama içermeyen, okuma-anlama ve yorum tabanlı bir bilgi sorusudur; şablonlanabilir sayısal parametreler, çözüm ifadesi ve şıklar kuralı üretilemez."
+  },
+  "10617": {
+    "durum": "ret",
+    "neden": "Bu soru, deneysel verilerden bir kimyasal kavram (sıcaklık artışının reaksiyon hızını artırması) çıkarılmasını ve bunun günlük yaşam olaylarıyla kavramsal olarak eşleştirilmesini gerektirmektedir. Matematiksel veya fiziksel bir hesaplama, parametrik bir işlem veya sayısal bir çözüm içermeyen bu kavramsal eşleştirme sorusu, parametreli şablon ve Python çözüm ifadesiyle modellenemez."
+  },
+  "10618": {
+    "durum": "ret",
+    "neden": "Bu soru laboratuvar güvenlik kurallarını kavramsal olarak değerlendiren bir kimya sorusudur; sayısal parametre, matematiksel işlem veya ölçülebilir nicelik içermediği için şablonlanamaz. Yine de talimata rağmen spor/oyun temasına uyarlanması mümkün değildir çünkü sorunun özü sayısal olmayan bir kural ihlali tespitidir."
+  },
+  "10619": {
+    "durum": "ret",
+    "neden": "Bu soru tarih/kimya bilgi sorusudur; matematiksel veya fiziksel hesaplama içeren, parametreli bir şablona dönüştürülemez ve spor/oyun senaryosuna sayısal işlem koruyarak uyarlanamaz."
+  },
+  "10620": {
+    "durum": "ret",
+    "neden": "Hund kuralı gösterimleri görsel ok/ok yönü dizilimleriyle temsil edilemez; şablonlanabilir parametrik bir matematiksel/fiziksel işlem içermez."
+  },
+  "10621": {
+    "durum": "ret",
+    "neden": "Soru periyodik tablo bilgisi ve elektron dizilimi okuma becerisine dayalı, parametreleştirilebilir sayısal bir işlem içermiyor; şablonlanabilir matematiksel/fiziksel bir hesaplama yok."
+  },
+  "10622": {
+    "durum": "ret",
+    "neden": "Bu soru periyodik tablodaki elektron dizilimi örüntüsünü kavramsal olarak yorumlamaya yöneliktir; sayısal parametrelerle şablonlanabilir matematiksel/fiziksel bir işlem içermez ve spor/oyun temasına aktarılabilir somut bir hesaplama yoktur."
+  },
+  "10623": {
+    "durum": "ret",
+    "neden": "Bu soru, görsel içeren ve metalik bağ/erime noktası kavramsal bilgisine dayalı çoktan seçmeli bir kimya sorusudur; sayısal parametre veya hesaplama içermediği için şablonlanamaz."
+  },
+  "10624": {
+    "durum": "ret",
+    "neden": "Bu soru bir kimya kavram sorusudur; sayısal parametre, hesaplama veya şıklar arasında matematiksel/fiziksel bir işlem bulunmadığından şablonlanamaz."
+  },
+  "10625": {
+    "durum": "ret",
+    "neden": "Bu soru, iki hidrojen atomu arasındaki kovalent bağ oluşumunu gösteren diyagramlara dayalı, parametreleştirilebilir sayısal bir işlem içermeyen kavramsal bir kimya sorusudur. Matematiksel/fiziksel bir hesaplama veya parametrik yapı bulunmadığından şablonlanamaz."
+  },
+  "10626": {
+    "durum": "ret",
+    "neden": "Kimya/Lewis nokta yapısı sorusu sembolik seçenekler içeriyor ve matematiksel/fiziksel bir hesaplama şablonuna dönüştürülemez; ayrıca spor/oyun temasına uyarlanabilir somut sayısal işlem bulunmuyor."
+  },
+  "11067": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; molekül modeli görsel/uzamsal muhakeme gerektirir ve sayısal parametreli şablona dönüştürülemez."
+  },
+  "11068": {
+    "durum": "ret",
+    "neden": "Kimya kavram sorusu; sayısal parametre veya matematiksel işlem içermediğinden şablonlanamaz."
+  },
+  "11069": {
+    "durum": "ret",
+    "neden": "Kimya sorusu; mol, Avogadro sayısı ve atom sayısı hesabı kök/sembolik seçenek gerektirmeden şablonlanabilir gibi görünse de, kütle oranı (oksijen kütlesinin karbon kütlesinin iki katı) gibi ifadeler kesirli/çok adımlı çeldirici üretimini ve birim yönü korumayı güvenilir kılmadığından atlandı."
+  },
+  "11070": {
+    "durum": "ret",
+    "neden": "Kimyasal denklem denkleştirme sorusu, parametreli şablona dönüştürülebilir nitelikte değil; katsayılar sabit ve seçenekler kök/sembolik içerik gerektirmiyor."
+  },
+  "11071": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "11072": {
+    "durum": "ret",
+    "neden": "Kimya sorusu: mol oranı ve sınırlayıcı bileşen analizi, izin verilen saf aritmetik ifade sözdizimi ile şık kuralları olarak güvenilir biçimde şablonlanamıyor."
+  },
+  "11073": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "11074": {
+    "durum": "ret",
+    "neden": "İdeal gaz kanunu hacim hesabı çözümü kök, trigonometri veya sembolik seçenek gerektirmese de sonuç 44,8 L gibi ondalıklı bir değer üretir; cevap_bicimi tam_sayi, kesir, kume veya bool ile uyumlu değil ve şıklar sabit ondalıklı sayılar olduğu için parametreleştirilemez."
+  },
+  "11075": {
+    "durum": "ret",
+    "neden": "Kavramsal doğru/yanlış sorusu; parametreli sayısal hesap ve şablonlanabilir matematiksel işlem içermiyor."
+  },
+  "11076": {
+    "durum": "ret",
+    "neden": "Soru, bilimsel süreç/hipotez kurma becerisiyle ilgili nitel bir fen sorusudur; sayısal parametreler ve deterministik bir hesaplama içermediği için şablonlanamaz."
+  },
+  "11077": {
+    "durum": "ret",
+    "neden": "Bu soru kimya bilgisi gerektiren, sayısal parametre içermeyen kavramsal bir çözünürlük sorusudur; matematiksel/fiziksel bir işleme dayanmadığı için şablonlanamaz."
+  },
+  "11078": {
+    "durum": "ret",
+    "neden": "Kimya kavram sorusu; sayısal parametre veya hesaplama içermiyor, spor/oyun senaryosuna uyarlanabilir matematiksel işlem bulunmuyor."
+  },
+  "11079": {
+    "durum": "ret",
+    "neden": "Kimya kavram sorusu; sayısal parametre veya matematiksel işlem içermiyor, şablonlanamıyor."
+  },
+  "11080": {
+    "durum": "ret",
+    "neden": "Bu soru kimyasal tanecik eşleştirmesi gerektirir; moleküler çözünme kavramı sayısal parametrelerle şablonlanamaz ve spor/oyun senaryosuna matematiksel işlem olarak dönüştürülemez."
+  },
+  "11081": {
+    "durum": "ret",
+    "neden": "Kimya sorusu olmasına rağmen talimat gereği spor temasına uyarlanabilir; ancak çözüm M1*V1 = M2*V2 seyreltme formülüyle M2 = 6*500/2000 = 1,5 bulunur ve bu değer kesirli (ondalıklı) olduğu için cevap_bicimi tam_sayi, kesir, kume veya bool seçenekleriyle şablonlanamaz."
+  },
+  "11082": {
+    "durum": "ret",
+    "neden": "Kimya sorusu, çözünürlük hesabı sayısal şablonlanabilir olsa da seçenekler kavramsal ifadeler içeriyor ve doğru cevabın üretilmesi koşullu mantık gerektiriyor; izinli ifade sözdizimiyle güvenilir şablon üretilemez."
+  },
+  "11083": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "11084": {
+    "durum": "ret",
+    "neden": "Bu soru Graham difüzyon yasası ile ilgili kavramsal bir sorudur; karşılaşma noktası oranları ve sıcaklık etkisi sembolik/kavramsal muhakeme gerektirir, sayısal parametrelerle şablonlanamaz."
+  },
+  "11085": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli bir kimya sorusudur; sayısal parametre veya hesaplanabilir bir çözüm ifadesi içermez, bu yüzden şablonlanamaz."
+  },
+  "11086": {
+    "durum": "ret",
+    "neden": "Bu soru tanım gereği şablonlanamaz: çözümü sayısal veya mantıksal bir ifadeyle hesaplanmayan, sabit bir bilgi/kavram (karbon ayak izi) sorusudur; parametre, Python ifadesi veya şık kuralı üretilemez."
+  }
+}

@@ -15,7 +15,7 @@ def main():
     args = parser.parse_args()
     if args.workers != 1 or args.limit < 1:
         parser.error('workers 1 ve limit pozitif olmalı')
-    run(EvrenClient(timeout=60), args.subject, args.limit, args.pilot, args.dry_run)
+    run(EvrenClient(timeout=25), args.subject, args.limit, args.pilot, args.dry_run)
 
 
 if __name__ == '__main__':

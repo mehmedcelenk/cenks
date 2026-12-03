@@ -72,10 +72,13 @@ test('tek dönemli programda dönem adımı atlanır ve profil düzenlemesi ipta
   await page.locator('#btnOpenProfileScreen').click();
   await page.locator('#btnProfileEditMode').click();
   await page.locator('[data-program="TYT"]').click();
-  await page.locator('[data-action="setup-next-step"]').click();
+  await expect(page.locator('body')).not.toHaveClass(/setup-required-active/);
+  await expect(page.locator('#profileScreen .ps-inline-editor')).toBeVisible();
   await page.locator('[data-action="toggle-setup-subject"]').first().click();
   await expect(page.locator('#btnSaveResponsibleCourses')).toBeEnabled();
   await page.locator('#btnSaveResponsibleCourses').click();
+  await expect(page.locator('#profileActiveProgramLabel')).toHaveText('TYT');
+  await page.locator('#btnCloseProfileScreen').click();
   await page.locator('#btnUnifiedTrigger').click();
   await page.locator('#btnBottomQuestions').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();

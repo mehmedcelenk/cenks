@@ -23,8 +23,14 @@ export function renderInstitutionalCourseSummaryHtml(
             <span>Kurs Çözümlerine Git</span>
             <span aria-hidden="true">→</span>
           </button>
-          <button type="button" class="ps-link-btn" data-action="set-filter-mode" data-mode="all">Tüm Sorulara Git</button>
-          <button type="button" class="ps-link-btn" data-action="welcome-open-online">Çevrim İçi</button>
+          <button type="button" class="arena-cta-btn" data-action="set-filter-mode" data-mode="all">
+            <span>Tüm Sorulara Git</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="arena-cta-btn" data-action="welcome-open-online">
+            <span>Çevrim İçi</span>
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
       </div>
     </div>

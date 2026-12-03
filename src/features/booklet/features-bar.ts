@@ -167,37 +167,46 @@ export async function copyQuestionText(qId: number | string, event?: Event): Pro
 export const svgXraySoundOn = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"/></svg>`;
 export const svgXraySoundOff = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2" opacity="0.45"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`;
 
+const soundOpenQuestionIds = new Set<number>();
+
+export function isQuestionSoundOpen(qId: number): boolean {
+  return soundOpenQuestionIds.has(qId);
+}
+
+export function clearQuestionSoundOpen(): void {
+  soundOpenQuestionIds.clear();
+}
+
 export function syncXraySoundOptionVisibility(): void {
   if (typeof document === 'undefined') return;
   const consoleBtn = document.getElementById('btnConsoleXraySound');
-  if (!consoleBtn) return;
-  const isQuestionsView = state.contentViewMode === 'questions';
-  const isTde = state.currentSubject === 'TDE';
-  consoleBtn.hidden = !(isQuestionsView && isTde);
+  if (consoleBtn) consoleBtn.hidden = true;
 }
 
 /**
- * Ses olayları (ünlü/ünsüz) katmanını tüm sorularda global olarak açar / kapatır.
+ * Ses olayları (ünlü/ünsüz) katmanını soru bazında açar / kapatır.
  */
-export function toggleGrammarLayer(_qId?: number | string, layer: 'syntax' | 'pos' | 'sound' = 'sound', event?: Event): void {
+export function toggleGrammarLayer(qId?: number | string, layer: 'syntax' | 'pos' | 'sound' = 'sound', event?: Event): void {
   if (event) {
     event.stopPropagation();
     event.preventDefault();
   }
   if (layer !== 'sound') return;
+  const id = Number(qId);
+  if (!Number.isSafeInteger(id)) return;
 
-  const isEnabled = store.toggleXraySound();
+  const isNowOpen = !soundOpenQuestionIds.has(id);
+  if (isNowOpen) soundOpenQuestionIds.add(id);
+  else soundOpenQuestionIds.delete(id);
   if (typeof document === 'undefined') return;
 
-  document.querySelectorAll<HTMLElement>('.booklet-question').forEach(card => {
-    card.classList.toggle('hide-sound', !isEnabled);
+  getQuestionCards(id).forEach(card => {
+    card.classList.toggle('hide-sound', !isNowOpen);
+    getCardActionElements(card, 'toggle-xray-sound').forEach(btn => {
+      btn.classList.toggle('active', isNowOpen);
+      btn.setAttribute('aria-pressed', String(isNowOpen));
+    });
   });
-  const consoleBtn = document.getElementById('btnConsoleXraySound');
-  if (consoleBtn) {
-    consoleBtn.setAttribute('aria-pressed', String(isEnabled));
-    const label = consoleBtn.querySelector('span');
-    if (label) label.textContent = isEnabled ? 'Ses Olayları: Açık' : 'Ses Olayları: Kapalı';
-  }
 }
 
 

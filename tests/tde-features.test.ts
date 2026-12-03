@@ -48,38 +48,38 @@ test('renderCardStem TDE sorusunda soru_xray varsa öncelikle onu kullanır', as
   assert.ok(rendered.includes('class="xray-verb">yazdı</span>'), 'soru_xray içindeki yüklem etiketi render edilmeli');
 });
 
-test('renderCardHeader: ÖZ ve SF kaldırılmıştır, ses olayları Lucide ikonuyla varsayılan açık ve globaldir', async () => {
+test('renderCardHeader: ÖZ ve SF kaldırılmıştır, ses olayları varsayılan kapalıdır ve soru bazında açılır', async () => {
   const { renderCardHeader, renderQuestionCardHtml } = await import('../src/features/booklet/question-card.ts');
+  const { toggleGrammarLayer, clearQuestionSoundOpen } = await import('../src/features/booklet/features-bar.ts');
   const { store } = await import('../src/app/state.ts');
   store.setFeaturesExpanded(false);
   store.clearExpandedQuestions();
-  store.setXraySoundEnabled(true);
+  clearQuestionSoundOpen();
 
   const dummyQ = {
     id: 88888,
     ders: 'TÜRK DİLİ VE EDEBİYATI – 1',
     soru: 'Örnek soru',
-    soru_xray: '<span class="pos-word pos-adj">güzel</span> bir gün',
+    soru_xray: '<span class="sound-word">gitti</span> bir gün',
     secenekler: { A: '1', B: '2', C: '3', D: '4' },
     dogru_cevap: 'A' as const
   };
 
   const headerHtml = renderCardHeader(dummyQ, 1, false);
-  const onCardHtml = renderQuestionCardHtml(dummyQ, 1);
+  const defaultCardHtml = renderQuestionCardHtml(dummyQ, 1);
   assert.ok(!headerHtml.includes('q-features-drawer is-expanded'), 'Çekmece varsayılan olarak kapalı olmalı');
   assert.ok(headerHtml.includes('class="q-features-drawer"'), 'Kapalı q-features-drawer sınıfı bulunmalı');
   assert.ok(headerHtml.includes('features-toggle-icon">›<'), 'Açma oku › olmalı');
   assert.ok(!headerHtml.includes('btn-xray-syntax'), 'ÖZ butonu kullanıcıya kapalı olmalı');
   assert.ok(!headerHtml.includes('btn-xray-pos'), 'SF butonu kullanıcıya kapalı olmalı');
   assert.ok(!headerHtml.includes('btn-copy-question'), 'Kopyalama butonu özellik çubuğundan kaldırılmış olmalı');
-  assert.ok(!headerHtml.includes('btn-xray-sound'), 'Ses olayları butonu kart başlığından kaldırılmış olmalı (genel ayar)');
-  assert.ok(!onCardHtml.includes('hide-sound'), 'Açık durumda kart hide-sound sınıfı içermemeli');
+  assert.ok(headerHtml.includes('btn-xray-sound'), 'Ses olayları butonu özellik çubuğunda yer almalı');
+  assert.ok(defaultCardHtml.includes('hide-sound'), 'Varsayılan olarak ses olayları gizli olmalı');
 
-  // Kapatıldığında tüm sorularda global olarak kapanır
-  store.toggleXraySound();
-  const offCardHtml = renderQuestionCardHtml(dummyQ, 1);
-  assert.ok(offCardHtml.includes('hide-sound'), 'Kart hide-sound sınıfı almalı');
-  store.setXraySoundEnabled(true);
+  toggleGrammarLayer(88888, 'sound');
+  const openCardHtml = renderQuestionCardHtml(dummyQ, 1);
+  assert.ok(!openCardHtml.includes('hide-sound'), 'Soru bazında açıldığında hide-sound kalkmalı');
+  clearQuestionSoundOpen();
 });
 
 test('features-bar: toggleQuestionFeatures tek tıkla açar, ikinci tıkla kapatır', async () => {

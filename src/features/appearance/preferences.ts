@@ -137,9 +137,13 @@ export function setBookletCanvasScale(scale: number) {
   scheduleContainerTransformUpdate();
 }
 
+let canvasZoomInitialized = false;
+
 export function initBookletCanvasZoom() {
+  if (canvasZoomInitialized) return;
   const container = document.getElementById('bookletPagesContainer');
   if (!container) return;
+  canvasZoomInitialized = true;
 
   window.addEventListener('wheel', (e) => {
     if (!e.ctrlKey && !e.metaKey) return;

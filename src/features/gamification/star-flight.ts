@@ -1,3 +1,5 @@
+import { state } from '../../app/state.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { getActiveQuestionCard } from '../booklet/card-query.ts';
 import { renderWhiteStarSvg } from '../../shared/sky-rank.ts';
 
@@ -41,6 +43,7 @@ function pulseStarBank(pill: HTMLElement): void {
  * rastgele ivme ve kavislerle hızlı, akıcı beyaz yıldızlar uçurur.
  */
 export function launchStarsToBank(qid: number, earnedStars: number): void {
+  if (isInstitutionalStaff(state.organization)) return;
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
   if (typeof requestAnimationFrame !== 'function' || prefersReducedMotion()) return;
 

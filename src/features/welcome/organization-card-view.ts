@@ -176,16 +176,22 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
     : '';
 
   const canInvite = (organization.role === 'owner' || organization.role === 'teacher') && Boolean(organization.inviteCode);
+  const copyIcon = ui.copied
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
   const shareBtn = ui.canShare
-    ? `<button type="button" class="ps-link-btn ps-org-share-btn" data-action="org-share-link">Paylaş</button>`
+    ? `<button type="button" class="ps-org-icon-btn" data-action="org-share-link" aria-label="Paylaş" title="Paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>`
     : '';
   const inviteRow = canInvite
     ? `
       <div class="ps-org-invite-row">
-        <span class="ps-org-invite-text">${organization.role === 'owner' ? 'Öğretmen ve öğrencileri kurumuna davet et' : 'Öğrencilerini kuruma davet et'}</span>
+        <button type="button" class="ps-org-primary-btn" data-action="start-org-room">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>Tüm Kurumda Sınıf Başlat</span>
+        </button>
         <div class="ps-org-invite-actions">
-          <button type="button" class="ps-edit-name-btn ps-org-copy-btn" data-action="org-copy-link">${ui.copied ? 'Link Kopyalandı ✓' : 'Davet Linkini Kopyala'}</button>
-          <button type="button" class="ps-link-btn ps-org-share-btn" data-action="org-show-qr">QR Göster</button>
+          <button type="button" class="ps-org-icon-btn ${ui.copied ? 'is-copied' : ''}" data-action="org-copy-link" aria-label="${ui.copied ? 'Davet linki kopyalandı' : 'Davet linkini kopyala'}" title="${ui.copied ? 'Link Kopyalandı' : 'Davet Linkini Kopyala'}">${copyIcon}</button>
+          <button type="button" class="ps-org-icon-btn" data-action="org-show-qr" aria-label="QR kodu göster" title="QR Göster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg></button>
           ${shareBtn}
         </div>
       </div>

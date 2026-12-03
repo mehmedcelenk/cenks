@@ -4,10 +4,12 @@ import { choices, type Choice } from '../../data/question.ts';
 import { parseSavedChoicesValue } from '../../shared/saved-choices.ts';
 import type { AuthSession, UserProgressData } from '../../data/supabase-auth.ts';
 import { fetchInstitutionQuestionStats } from '../../data/institution-stats.ts';
+import { recordWrongAttempt } from '../../data/org-room.ts';
 import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
 import { signOutFromSupabase, fetchUserProgressFromSupabase,
   saveUserProgressToSupabase, refreshTokenUsingSupabase } from '../../data/supabase-auth.ts';
 import { store, state, notifyStateChange, onStateChange } from '../../app/state.ts';
+import { registerAuthSessionProvider } from '../../app/auth-bridge.ts';
 import { getActiveSession, saveActiveSession, isAuthenticated, isStudyGeneration } from './study-session.ts';
 import { isSessionSnapshot } from '../booklet/resume.ts';
 export { getActiveSession, saveActiveSession, isAuthenticated } from './study-session.ts';
@@ -222,3 +224,14 @@ export async function syncCloudProgress(): Promise<void> {
   void refreshInstitutionStats();
   await saveCloudProgress();
 }
+
+registerAuthSessionProvider({ ensureFreshSession, getActiveSession });
+
+onStateChange('answer:marked', payload => {
+  if (!payload || typeof payload !== 'object') return;
+  const p = payload as { qid?: number; isCorrect?: boolean };
+  if (p.isCorrect === false && typeof p.qid === 'number' && p.qid > 0) {
+    const session = getActiveSession();
+    if (session) void recordWrongAttempt(session, p.qid);
+  }
+});

@@ -194,7 +194,7 @@ export function buildStudyMetrics(
 
   for (const [idKey, userChoice] of Object.entries(choices)) {
     const qid = Number(idKey);
-    if (!Number.isSafeInteger(qid)) continue;
+    if (!Number.isSafeInteger(qid) || qid <= 0) continue;
     totalSolved++;
     const info = questionLookup.get(qid);
     if (!info) continue;

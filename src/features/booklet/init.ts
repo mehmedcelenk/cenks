@@ -62,8 +62,8 @@ export function initBooklet(): void {
     'toggle-xray-pos': (el, ev) => {
       if (el.dataset.qid) toggleGrammarLayer(Number(el.dataset.qid), 'pos', ev);
     },
-    'toggle-xray-sound': (_el, ev) => {
-      toggleGrammarLayer(undefined, 'sound', ev);
+    'toggle-xray-sound': (el, ev) => {
+      if (el.dataset.qid) toggleGrammarLayer(Number(el.dataset.qid), 'sound', ev);
     },
   });
 }

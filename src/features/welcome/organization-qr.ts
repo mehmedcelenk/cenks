@@ -37,3 +37,11 @@ export async function showOrganizationQrDialog(orgName: string, inviteUrl: strin
   if (typeof dialog.showModal === 'function') dialog.showModal();
   else dialog.setAttribute('open', '');
 }
+
+/** Açık kurum davet karekodu penceresini kapatır. */
+export function closeOrganizationQrDialog(): void {
+  if (typeof document === 'undefined') return;
+  const dialog = document.querySelector<HTMLDialogElement>('.org-qr-dialog');
+  if (dialog?.open) dialog.close();
+  else dialog?.removeAttribute('open');
+}

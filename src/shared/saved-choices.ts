@@ -10,7 +10,7 @@ export function parseSavedChoicesValue(value: unknown): Record<number, Choice> {
   const result: Record<number, Choice> = {};
   for (const [id, choice] of Object.entries(value)) {
     const validChoice = choices.find(candidate => candidate === choice);
-    if (/^\d+$/.test(id) && Number.isSafeInteger(Number(id)) && validChoice) {
+    if (/^-?\d+$/.test(id) && Number.isSafeInteger(Number(id)) && validChoice) {
       result[Number(id)] = validChoice;
     }
   }

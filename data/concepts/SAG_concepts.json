@@ -163,5 +163,712 @@
     "pattern": "\\bkalp\\s+masajı\\b|\\bsuni\\s+solunum\\b|\\btemel\\s+yaşam\\s+desteği\\b|\\bheimlich\\b|\\bKalp masajı\\b|\\bSuni solunum\\b|\\bTemel Yaşam Desteği\\b",
     "aliases": [],
     "option_only_pattern": "^Kalp masajı$|^Suni solunum$|^Temel Yaşam Desteği$"
+  },
+  {
+    "id": "sag_4ac211a640a2c2ff",
+    "base_id": "sag_4ac211a640a2c2ff",
+    "term": "Tıbbi rehabilitasyon",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hastalık veya yaralanma sonrası kişinin kaybettiği bedensel işlevlerini geri kazanması için yapılan tedavi ve egzersiz sürecidir.\n💡 İpucu: Koruyucu değil, tedavi edici hizmetler içinde yer alır.",
+    "baglam_farki": null,
+    "pattern": "\\bTıbbi\\s+rehabilitasyon\\b",
+    "aliases": [
+      "tıbbi rehabilitasyon"
+    ]
+  },
+  {
+    "id": "sag_d6b823d853c1889a",
+    "base_id": "sag_d6b823d853c1889a",
+    "term": "Konut sağlığı",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Evlerin ısı, ışık, havalandırma ve temizlik gibi koşullarının insan sağlığına uygun hâle getirilmesidir.\n💡 İpucu: Çevreye yönelik koruyucu sağlık hizmetlerindendir.",
+    "baglam_farki": null,
+    "pattern": "\\bKonut\\s+sağlığı\\b",
+    "aliases": [
+      "konut sağlığı"
+    ]
+  },
+  {
+    "id": "sag_6b7ed53ddd430f9a",
+    "base_id": "sag_6b7ed53ddd430f9a",
+    "term": "Aile planlaması",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çiftlerin istedikleri sayıda ve zamanlamada çocuk sahibi olabilmesi için gebeliği önleyici yöntemlerin kullanılmasıdır.\n💡 İpucu: Koruyucu sağlık hizmetleri kapsamında değerlendirilir.",
+    "baglam_farki": null,
+    "pattern": "\\bAile\\s+planlaması\\b",
+    "aliases": [
+      "aile planlaması"
+    ]
+  },
+  {
+    "id": "sag_725aa0fa0237687b",
+    "base_id": "sag_725aa0fa0237687b",
+    "term": "Bağışıklama",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aşı yoluyla vücudun hastalıklara karşı direnç kazanmasını sağlayan koruyucu sağlık uygulamasıdır.\n💡 İpucu: En bilinen koruyucu sağlık hizmetidir.",
+    "baglam_farki": null,
+    "pattern": "\\bBağışıklama\\b",
+    "aliases": [
+      "bağışıklama"
+    ]
+  },
+  {
+    "id": "sag_0d0a044ce13d54bb",
+    "base_id": "sag_0d0a044ce13d54bb",
+    "term": "Zoonoz",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hayvanlardan insanlara bulaşabilen hastalıklara verilen genel addır.\n💡 İpucu: Kuduz, brusella ve kuş gribi bu gruba girer.",
+    "baglam_farki": null,
+    "pattern": "\\bzoonoz\\b",
+    "aliases": [
+      "zoonoz",
+      "zoonotik"
+    ]
+  },
+  {
+    "id": "sag_f82ca8732ec441e7",
+    "base_id": "sag_f82ca8732ec441e7",
+    "term": "Beden kitle indeksi",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişinin kilogram cinsinden ağırlığının, metre cinsinden boyunun karesine bölünmesiyle bulunan değerdir.\n💡 İpucu: 30 ve üzeri değerler obezite (şişmanlık) olarak kabul edilir.",
+    "baglam_farki": null,
+    "pattern": "\\bBeden\\s+kitle\\s+indeksi\\b",
+    "aliases": [
+      "BKİ",
+      "beden kitle indeksi"
+    ]
+  },
+  {
+    "id": "sag_1001b23c78ef3dc4",
+    "base_id": "sag_1001b23c78ef3dc4",
+    "term": "Teknoloji bağımlılığı",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bilgisayar, telefon gibi cihazlardan uzak kalınca gerginlik ve boşluk hissi yaşanmasına yol açan kontrolsüz kullanımdır.\n💡 İpucu: Yüz yüze görüşmek yerine sanal iletişimi tercih etmek belirtilerindendir.",
+    "baglam_farki": null,
+    "pattern": "\\bTeknoloji\\s+bağımlılığı\\b",
+    "aliases": [
+      "teknoloji bağımlılığı"
+    ]
+  },
+  {
+    "id": "sag_9eede3f56053bb69",
+    "base_id": "sag_9eede3f56053bb69",
+    "term": "ABC kuralı",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İlk yardımda hava yolu (Airway), solunum (Breathing) ve dolaşım (Circulation) sırasını hatırlatan uygulama kuralıdır.\n💡 İpucu: 'B' harfi solunumun değerlendirilmesini ifade eder.",
+    "baglam_farki": null,
+    "pattern": "\\bABC\\b",
+    "aliases": [
+      "ABC kuralları"
+    ]
+  },
+  {
+    "id": "sag_f8facd555b42820c",
+    "base_id": "sag_f8facd555b42820c",
+    "term": "Koma pozisyonu",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bilinci kapalı ama solunumu ve nabzı olan hastanın yan yatırılarak soluk yolunun açık tutulduğu ilk yardım pozisyonudur.\n💡 İpucu: Solunumu olmayan hastaya uygulanmaz.",
+    "baglam_farki": null,
+    "pattern": "\\bKoma\\s+pozisyonu\\b",
+    "aliases": [
+      "koma pozisyonu"
+    ]
+  },
+  {
+    "id": "sag_aa07cd2c60cfab54",
+    "base_id": "sag_aa07cd2c60cfab54",
+    "term": "Kalp masajı",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kalbi durmuş kişide göğüs kemiğine ritmik baskı uygulanarak kan dolaşımının sürdürülmeye çalışılmasıdır.\n💡 İpucu: Solunum ve nabız yoksa uygulanır.",
+    "baglam_farki": null,
+    "pattern": "\\bKalp\\s+masajı\\b",
+    "aliases": [
+      "kalp masajı"
+    ]
+  },
+  {
+    "id": "sag_af7f1d8882b729b1",
+    "base_id": "sag_af7f1d8882b729b1",
+    "term": "Yapay solunum",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Solunumu durmuş kişiye dışarıdan hava verilerek akciğerlerin çalıştırılmasıdır.\n💡 İpucu: Solunumu olan hastaya uygulanmaz.",
+    "baglam_farki": null,
+    "pattern": "\\bYapay\\s+solunum\\b",
+    "aliases": [
+      "yapay solunum"
+    ]
+  },
+  {
+    "id": "sag_467a7dc6dee75b49",
+    "base_id": "sag_467a7dc6dee75b49",
+    "term": "Burun kanaması",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Burun içindeki damarların yırtılmasıyla kanın dışarı akması durumudur.\n💡 İpucu: İlk yardımda burun kanatları iki parmakla en az 5 dakika sıkılır.",
+    "baglam_farki": null,
+    "pattern": "\\bBurun\\s+kanaması\\b",
+    "aliases": [
+      "burun kanaması"
+    ]
+  },
+  {
+    "id": "sag_e7470a699ed18084",
+    "base_id": "sag_e7470a699ed18084",
+    "term": "Empati",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kişinin kendini karşısındakinin yerine koyarak onun duygularını anlamaya çalışmasıdır.\n💡 İpucu: Trafikte sabırlı ve anlayışlı davranmayı sağlar.",
+    "baglam_farki": null,
+    "pattern": "\\bEmpati\\b",
+    "aliases": [
+      "empati"
+    ]
+  },
+  {
+    "id": "sag_2ded5005e7dfc851",
+    "base_id": "sag_2ded5005e7dfc851",
+    "term": "Çapraz bulaşma",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bakterilerin, temiz yiyeceklere besin olmayan veya bakteri içeren etmenlerden (çapraz temas) bulaşması durumudur.\n💡 İpucu: Çiğ et ile pişmiş yiyeceklerin aynı bıçakta temas etmesi örnek verilebilir.",
+    "baglam_farki": null,
+    "pattern": "\\bÇapraz bulaşma\\b",
+    "aliases": []
+  },
+  {
+    "id": "sag_f700ad8c8774b488",
+    "base_id": "sag_f700ad8c8774b488",
+    "term": "Genetiği değiştirilmiş organizmalar",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Laboratuvar ortamında gen yapısı değiştirilerek istenen özellikler kazandırılan canlılardır.\n💡 İpucu: Mısır, soya ve pamuk gibi ürünlerde sıkça karşılaşılan bir teknolojidir.",
+    "baglam_farki": null,
+    "pattern": "\\bGenetiği değiştirilmiş organizmalar\\b",
+    "aliases": [
+      "GDO"
+    ]
+  },
+  {
+    "id": "sag_18bc9395687bbff2",
+    "base_id": "sag_18bc9395687bbff2",
+    "term": "Âdemelması",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ergenlik döneminde erkeklerde ses kalınlaşmasıyla birlikte gırtlakta belirginleşen kıkırdak çıkıntısıdır.\n💡 İpucu: Halk arasında 'elma' olarak da bilinir.",
+    "baglam_farki": null,
+    "pattern": "\\bâdemelması\\b",
+    "aliases": [
+      "Adem elması"
+    ]
+  },
+  {
+    "id": "sag_365b583d5b9dd120",
+    "base_id": "sag_365b583d5b9dd120",
+    "term": "pastörizasyon",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sütün zararlı mikroplarını yok etmek için belirli sıcaklıkta ısıtılıp soğutulması işlemidir.\n💡 İpucu: Pastörize süt, brusella gibi hastalıklardan korunmanın en kolay yoludur.",
+    "baglam_farki": null,
+    "pattern": "\\bpast[oö]riz(e|asyon|asyonu|asyonun|e edilmi[sş])\\w*",
+    "aliases": [
+      "pastörize"
+    ]
+  },
+  {
+    "id": "sag_ff899534ac340e8b",
+    "base_id": "sag_ff899534ac340e8b",
+    "term": "radyoaktif madde",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Etrafına zararlı ışınlar (radyasyon) yayan, canlılarda hücre hasarına ve hastalıklara yol açabilen maddelerdir.\n💡 İpucu: Radyoaktif maddelere uzun süre maruz kalmak kanser riskini artırır.",
+    "baglam_farki": null,
+    "pattern": "\\bradyoaktif\\w*",
+    "aliases": [
+      "radyasyon",
+      "radyoaktivite"
+    ]
+  },
+  {
+    "id": "sag_1965f274397a283b",
+    "base_id": "sag_1965f274397a283b",
+    "term": "asosyal",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsanlardan ve sosyal ortamlardan uzak durma eğilimi gösteren davranış biçimidir.\n💡 İpucu: Aşırı teknoloji kullanımı bireyi gerçek arkadaş ortamından kopararak asosyal yapabilir.",
+    "baglam_farki": null,
+    "pattern": "\\basosyal\\b",
+    "aliases": [
+      "sosyal ortamdan uzaklaşma"
+    ]
+  },
+  {
+    "id": "sag_4fe0240001bf286e",
+    "base_id": "sag_4fe0240001bf286e",
+    "term": "hayati tehlike",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kişinin yaşamını doğrudan tehdit eden, ölümle sonuçlanabilecek acil durumdur.\n💡 İpucu: İlk yardımın öncelikli amaçlarından biri hayati tehlikeyi ortadan kaldırmaktır.",
+    "baglam_farki": null,
+    "pattern": "\\bhayati tehlikey?i?\\b",
+    "aliases": [
+      "yaşamsal tehlike",
+      "ölüm riski"
+    ]
+  },
+  {
+    "id": "sag_5f7954a184eedf55",
+    "base_id": "sag_5f7954a184eedf55",
+    "term": "şok pozisyonu",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Şoktaki yaralıyı sırtüstü yatırıp ayaklarını 30 cm yukarı kaldırarak kanın beyne gitmesini sağlayan pozisyondur.\n💡 İpucu: Cildi solgun, terleyen ve nabzı hızlanan kanamalı yaralıya şok pozisyonu uygulanır.",
+    "baglam_farki": null,
+    "pattern": "\\b[sş]ok pozisyonu\\b",
+    "aliases": [
+      "şok pozisyonu (sırtüstü ayaklar yukarı)"
+    ]
+  },
+  {
+    "id": "sag_05c825acf38ba18a",
+    "base_id": "sag_05c825acf38ba18a",
+    "term": "takip mesafesi",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aynı yönde ilerleyen araçlar arasında çarpışmayı önlemek için bırakılması gereken güvenli uzaklıktır.\n💡 İpucu: Takip mesafesine uymamak arkadan çarpmaların başlıca nedenidir.",
+    "baglam_farki": null,
+    "pattern": "\\btakip mesafesi\\w*",
+    "aliases": [
+      "izleme mesafesi",
+      "takip mesafesine uyma"
+    ]
+  },
+  {
+    "id": "sag_3c6329b4831b4488",
+    "base_id": "sag_3c6329b4831b4488",
+    "term": "yönlendirme işareti",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sürücüleri doğru yöne sevk etmek için kullanılan trafik işaret ve levhalarıdır.\n💡 İpucu: Yol çalışması bölgelerinde yönlendirme işaretlerine uymak trafiğin güvenli akışını sağlar.",
+    "baglam_farki": null,
+    "pattern": "\\by[oö]nlendirme i[şs]aretleri?\\w*",
+    "aliases": [
+      "yönlendirme levhası",
+      "trafik işareti"
+    ]
+  },
+  {
+    "id": "sag_e29f81e432237242",
+    "base_id": "sag_e29f81e432237242",
+    "term": "kasisli/kaygan yol levhası",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yolun tümsekli veya kaygan olduğunu bildirerek sürücüyü yavaşlatması için uyaran tehlike işaretidir.\n💡 İpucu: Bu levha yol koşullarından kaynaklanan tehlikeleri bildiren işaretlerdendir.",
+    "baglam_farki": null,
+    "pattern": "\\bkasisli\\s*\\/?\\s*kaygan yol levhas[ıi]\\b",
+    "aliases": [
+      "kaygan yol levhası",
+      "kasisli yol levhası"
+    ]
+  },
+  {
+    "id": "sag_629ea9e36e5236a2",
+    "base_id": "sag_629ea9e36e5236a2",
+    "term": "kontrollü demiryolu geçidi",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bariyer, ışık veya görevli kontrolüyle tren geçişinin güvenle sağlandığı yol kesimidir.\n💡 İpucu: Kontrollü geçitlerde bariyer ve ışık uyarılarına mutlaka uyulmalıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bkontroll[uü] demiryolu ge[çc]idi\\b",
+    "aliases": [
+      "demiryolu geçidi",
+      "hemzemin geçit"
+    ]
+  },
+  {
+    "id": "sag_d45b71a58d11fc12",
+    "base_id": "sag_d45b71a58d11fc12",
+    "term": "Baş geri-çene yukarı pozisyonu",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bilinci kapalı kişinin hava yolunu açmak için bir elin alna, diğer elin parmaklarının çeneye konularak başın geriye itilip çenenin yukarı kaldırıldığı ilk yardım pozisyonudur.\n💡 İpucu: Solunumu duran kişide temel yaşam desteğine başlamadan önce hava yolunu açmak için uygulanır.",
+    "baglam_farki": null,
+    "pattern": "\\bBaş geri[\\s\\-]?çene yukarı pozisyonu\\b",
+    "aliases": [
+      "baş geri çene yukarı"
+    ]
+  },
+  {
+    "id": "sag_60edbec3703d9a59",
+    "base_id": "sag_60edbec3703d9a59",
+    "term": "Sırtüstü yatırma",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hasta/yaralının yüzü yukarı bakacak biçimde düz bir zemine yatırılmasıdır.\n💡 İpucu: Bilinci yerinde olan hastaların taşınması veya dinlendirilmesi sırasında tercih edilen pozisyondur.",
+    "baglam_farki": null,
+    "pattern": "\\bSırtüstü yatırıp\\b",
+    "aliases": [
+      "sırtüstü yatırmak"
+    ]
+  },
+  {
+    "id": "sag_6b13025b2606bc4f",
+    "base_id": "sag_6b13025b2606bc4f",
+    "term": "Koruma",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İlk yardımın temel adımlarından biri olup olay yerinde güvenliği sağlayarak yeni kazaların ve yaralanmaların önlenmesidir.\n💡 İpucu: İlk yardımın 6M kuralında 'Koruma' adımı, değerlendirme ve müdahaleden önce gelir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]oruma\\b",
+    "aliases": [
+      "koruma kapsamı"
+    ]
+  },
+  {
+    "id": "sag_83134745fa1512b4",
+    "base_id": "sag_83134745fa1512b4",
+    "term": "Öksürmeye teşvik",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tam tıkanıklık gelişmeden önce havayolundaki yabancı cismin atılabilmesi için kişinin kendiliğinden öksürmesinin desteklenmesidir.\n💡 İpucu: Kısmi tıkanıklıkta kişi konuşabiliyorsa öksürmesi teşvik edilir; tam tıkanıklıkta Heimlich uygulanır.",
+    "baglam_farki": null,
+    "pattern": "\\bÖksürmeye teşvik edilmesi\\b",
+    "aliases": [
+      "öksürmeye teşvik etme"
+    ]
+  },
+  {
+    "id": "sag_d1356f83f9a4c923",
+    "base_id": "sag_d1356f83f9a4c923",
+    "term": "Yaşam bulguları",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hasta/yaralının bilinç durumu, solunumu ve dolaşımı (nabzı) gibi hayati işaretlerinin tümüdür.\n💡 İpucu: İlk yardımda bilinç, solunum ve dolaşım sırasıyla kontrol edilir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Yy]aşam bulgularının\\b",
+    "aliases": [
+      "yaşam bulguları"
+    ]
+  },
+  {
+    "id": "sag_7267a58f644f1743",
+    "base_id": "sag_7267a58f644f1743",
+    "term": "Kusturma",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Zehirli maddenin vücuttan atılabilmesi için kişinin kusmasının sağlanmasıdır.\n💡 İpucu: Bilinci kapalı veya ağız yolu yanmış zehirlenme hastası kesinlikle kusturulmaz.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]usturulmaya çalışılması\\b",
+    "aliases": [
+      "kusturulması",
+      "kusturma"
+    ]
+  },
+  {
+    "id": "sag_a71c6f03ecbf09ae",
+    "base_id": "sag_a71c6f03ecbf09ae",
+    "term": "Uzun far",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aracın önünü en güçlü ve en uzağa aydınlatan, karşıdan gelen sürücüleri rahatsız edebilen far türüdür.\n💡 İpucu: Yerleşim yeri içinde ve karşıdan araç gelirken uzun far kullanmak trafikte öfke ve kaza nedenidir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Uu]zun farları\\b",
+    "aliases": [
+      "uzun far",
+      "uzun farlar"
+    ]
+  },
+  {
+    "id": "sag_7f94d3b40fd085b4",
+    "base_id": "sag_7f94d3b40fd085b4",
+    "term": "Geçiş üstünlüğü",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ambulans, itfaiye ve polis gibi görev anındaki araçların, trafiğin durdurulması dâhil diğer araçlardan önce geçme hakkıdır.\n💡 İpucu: Geçiş üstünlüğü olan araçların geçişi engellenirse ceza uygulanır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Gg]eçiş üstünlüğüne\\b",
+    "aliases": [
+      "geçiş üstünlüğü"
+    ]
+  },
+  {
+    "id": "sag_6d80f45ba3542f4a",
+    "base_id": "sag_6d80f45ba3542f4a",
+    "term": "Kesik yol çizgisi",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yolun ortasında bulunan ve kurallara uyulmak şartıyla şerit değiştirme ile öndeki aracı geçme hakkı veren çizgi türüdür.\n💡 İpucu: Kesik çizgi 'geçebilirsin' der; devamlı çizgi 'geçme' der.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]esik yol çizgisi\\b",
+    "aliases": [
+      "kesik çizgi"
+    ]
+  },
+  {
+    "id": "sag_7acd26b930c7e00e",
+    "base_id": "sag_7acd26b930c7e00e",
+    "term": "Devamlı yol çizgisi",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Şerit değiştirmenin ve öndeki aracı geçmenin yasak olduğunu bildiren kesintisiz yol çizgisidir.\n💡 İpucu: Yan yana iki devamlı çizgi, geçiş yasağının en kesin biçimidir.",
+    "baglam_farki": null,
+    "pattern": "\\b[Dd]evamlı yol çizgisi\\b",
+    "aliases": [
+      "devamlı çizgi",
+      "sürekli çizgi"
+    ]
+  },
+  {
+    "id": "sag_deeb82e1b5a60010",
+    "base_id": "sag_deeb82e1b5a60010",
+    "term": "Yan yana iki devamlı yol çizgisi",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Karşı yönden gelen trafik akışını ayıran ve her iki yönde de geçişin tamamen yasaklandığını gösteren çift kesintisiz çizgidir.\n💡 İpucu: Bu çizgide şerit değiştirmek ve sollamak kesinlikle yasaktır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Yy]an yana iki devamlı yol çizgisi\\b",
+    "aliases": [
+      "çift devamlı çizgi"
+    ]
+  },
+  {
+    "id": "sag_54dd3e0dfbe9a19e",
+    "base_id": "sag_54dd3e0dfbe9a19e",
+    "term": "Gevşek Şev",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yamaçtan taş ve toprak düşebileceğini bildiren üçgen şeklindeki tehlike uyarı işaretidir.\n💡 İpucu: Bu levhayı gören sürücü hızını azaltır ve yamacın bulunduğu taraftan dikkatli geçer.",
+    "baglam_farki": null,
+    "pattern": "\\b[Gg]evşek [Şş]ev\\b",
+    "aliases": [
+      "gevşek şev levhası"
+    ]
+  },
+  {
+    "id": "sag_43bee16f720924a0",
+    "base_id": "sag_43bee16f720924a0",
+    "term": "Kasisli yol",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yolda tümsek (kasis) bulunduğunu ve hızın azaltılması gerektiğini bildiren tehlike uyarı işaretidir.\n💡 İpucu: Kasis levhası genellikle okul ve hastane çevresindeki yollarda bulunur.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]asisli yol levhası\\b",
+    "aliases": [
+      "kasis levhası"
+    ]
+  },
+  {
+    "id": "sag_c708330deba2a76b",
+    "base_id": "sag_c708330deba2a76b",
+    "term": "Kaygan yol",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yol yüzeyinin kaygan olduğunu ve dikkatli sürülmesi gerektiğini bildiren tehlike uyarı işaretidir.\n💡 İpucu: Kaygan yol levhasını gören sürücü hızını azaltır ve ani fren yapmaktan kaçınır.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]aygan yol levhası\\b",
+    "aliases": [
+      "kaygan yol"
+    ]
+  },
+  {
+    "id": "sag_d9adf7e0307ad5d0",
+    "base_id": "sag_d9adf7e0307ad5d0",
+    "term": "Güvenlik şeridi",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Raylı sistem istasyonlarında yolcuların platform kenarına yaklaşmasını engelleyen sarı/beyaz çizgili alandır.\n💡 İpucu: Araç yokken bile güvenlik şeridi ihlâl edilmemelidir; trenin geçiş anı öngörülemez.",
+    "baglam_farki": null,
+    "pattern": "\\b[Gg]üvenlik şeridini\\b",
+    "aliases": [
+      "güvenlik şeridi",
+      "sarı/beyaz güvenlik şeridi"
+    ]
+  },
+  {
+    "id": "sag_708f0e494641ec8f",
+    "base_id": "sag_708f0e494641ec8f",
+    "term": "İlk geçiş hakkı",
+    "subject": "SAG",
+    "ders": "SAG",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kavşaklarda ve dar yollarda hangi aracın önce geçeceğinin belirlendiği trafik kuralıdır.\n💡 İpucu: Kavşakta geçiş hakkı olmayan sürücü, yolu önce geçecek araca bırakmak zorundadır.",
+    "baglam_farki": null,
+    "pattern": "\\bilk geçiş hakkı\\b",
+    "aliases": [
+      "ilk geçiş hakkı kuralı"
+    ]
   }
 ]

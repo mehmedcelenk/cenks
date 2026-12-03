@@ -19,7 +19,14 @@ export async function updateDisplayName(session: AuthSession, name: string): Pro
     if (!user || typeof user !== 'object' || !('id' in user) || user.id !== session.user.id
       || !('user_metadata' in user) || !user.user_metadata || typeof user.user_metadata !== 'object'
       || !('display_name' in user.user_metadata)) return false;
-    return user.user_metadata.display_name === name;
+    if (user.user_metadata.display_name !== name) return false;
+    await fetch(`${config.url}/rest/v1/user_profiles?id=eq.${encodeURIComponent(session.user.id)}`, {
+      method: 'PATCH',
+      headers: { apikey: config.anonKey, Authorization: `Bearer ${session.accessToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ display_name: name }),
+      signal: controller.signal,
+    }).catch(() => {});
+    return true;
   } catch { return false; }
   finally { clearTimeout(timer); }
 }

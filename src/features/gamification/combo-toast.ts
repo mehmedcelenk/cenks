@@ -1,3 +1,5 @@
+import { state } from '../../app/state.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { evaluateCombo, type ComboState, type ComboEvent } from '../../shared/combo.ts';
 
 let comboState: ComboState = {
@@ -19,6 +21,7 @@ export function resetComboState(): void {
  * Kullanıcı bir soruya cevap verdiğinde çağrılır.
  */
 export function recordAnswerForCombo(isCorrect: boolean): ComboEvent | null {
+  if (isInstitutionalStaff(state.organization)) return null;
   const result = evaluateCombo(comboState, isCorrect);
   comboState = result.nextState;
 
@@ -33,7 +36,7 @@ export function recordAnswerForCombo(isCorrect: boolean): ComboEvent | null {
  * Ekranın üst-orta kısmında gösterişli bir rozet / toast bildirimi patlatır.
  */
 export function showComboToast(event: ComboEvent): void {
-  if (typeof document === 'undefined') return;
+  if (typeof document === 'undefined' || isInstitutionalStaff(state.organization)) return;
 
   let toast = document.getElementById('comboToastContainer');
   if (!toast) {

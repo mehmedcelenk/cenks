@@ -1,5 +1,6 @@
 import { state, store, notifyStateChange, onStateChange, BookletFilterMode } from '../../app/state.ts';
-import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
+import { canUseInstitutionalFeature, isInstitutionalStaff } from '../../shared/entitlements.ts';
+import { LIBRARY_CATALOG_ENABLED } from '../../shared/library-catalog-config.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
 import { matchesSubject } from '../../data/subjects.js';
 import { Question } from '../../data/question.ts';
@@ -11,9 +12,9 @@ export type UnifiedMode = 'all' | 'rematch' | 'review' | 'starred' | 'notes' | '
 
 const MODE_META: Record<UnifiedMode, { label: string; icon: string; title: string }> = {
   all: {
-    label: 'Sorular',
+    label: 'Tüm Sorular',
     title: 'Tüm Sorular (Test Modu)',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`
+    icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`
   },
   rematch: {
     label: 'Rövanş',
@@ -21,28 +22,28 @@ const MODE_META: Record<UnifiedMode, { label: string; icon: string; title: strin
     icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/></svg>`
   },
   review: {
-    label: 'Tekrar',
-    title: 'Tekrar (Doğru Çözülenleri Yeniden Dene)',
+    label: 'Tekrar Çöz',
+    title: 'Tekrar Çöz (Doğru Çözülenleri Yeniden Dene)',
     icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`
   },
   starred: {
-    label: 'Kayıtlı',
+    label: 'Kaydedilenler',
     title: 'Kaydedilen Sorular',
     icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
   },
   institution: {
-    label: 'Kurs',
-    title: 'Kurs Yanlışları (En Çok Hata Yapılanlar)',
+    label: 'Medrese',
+    title: 'Medrese Yanlışları (En Çok Hata Yapılanlar)',
     icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`
   },
   room: {
-    label: 'Oda',
-    title: 'Oda Yanlışları (Canlı Sınıf Hataları)',
+    label: 'Sınıf',
+    title: 'Sınıf Yanlışları (Canlı Sınıf Hataları)',
     icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
   },
   notes: {
-    label: 'Notlar',
-    title: 'Ders Notları',
+    label: 'Kütüphane',
+    title: 'Kütüphane',
     icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
   }
 };
@@ -83,6 +84,11 @@ if (typeof document !== 'undefined') {
 
 export function setUnifiedMode(mode: UnifiedMode): void {
   closeUnifiedDropdown();
+  if (mode === 'notes' && !LIBRARY_CATALOG_ENABLED) return;
+  if (mode === 'rematch' && isInstitutionalStaff(state.organization)) {
+    setUnifiedMode('all');
+    return;
+  }
   if (mode === 'institution' && !canUseInstitutionalFeature(state.organization, 'course_analytics')) {
     showInstitutionalUpgradeNotice('course_analytics');
     return;
@@ -128,7 +134,7 @@ export function getFilterCounts(): { rematch: number; review: number; starred: n
   let institution = 0;
   let room = 0;
 
-  const dataset = state.allData;
+  const dataset = state.questionSourceMode === 'variants' ? state.variantData : state.allData;
   dataset.forEach((q: Question) => {
     if (state.currentSubject && !matchesSubject(q, state.currentSubject)) return;
     if (state.currentSubject && state.selectedCourses.size > 0 && !state.selectedCourses.has(q.ders)) return;
@@ -159,7 +165,8 @@ export function updateUnifiedToggleUI(): void {
   const currentView = state.contentViewMode || 'questions';
   let currentFilter = state.bookletFilterMode || 'all';
 
-  if (!state.isRoomActive && currentFilter === 'room') {
+  const isStaff = isInstitutionalStaff(state.organization);
+  if ((!state.isRoomActive && currentFilter === 'room') || (isStaff && currentFilter === 'rematch')) {
     store.setBookletFilterMode('all');
     currentFilter = 'all';
   }
@@ -209,43 +216,46 @@ export function updateUnifiedToggleUI(): void {
   const roomItemHtml = state.isRoomActive ? `
         <button type="button" class="unified-dropdown-item ${activeMode === 'room' ? 'is-selected' : ''}" id="btnUnifiedRoom" data-action="set-unified-mode" data-mode="room" role="menuitem">
           ${MODE_META.room.icon}
-          <span class="top-unified-label">Oda</span>
+          <span class="top-unified-label">Sınıf</span>
           ${roomBadge}
         </button>` : '';
 
+  const rematchItemHtml = isStaff ? '' : `
+        <button type="button" class="unified-dropdown-item ${activeMode === 'rematch' ? 'is-selected' : ''}" id="btnUnifiedRematch" data-action="set-unified-mode" data-mode="rematch" role="menuitem">
+          <svg class="revans-flame" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          <span class="top-unified-label">Rövanş</span>
+          ${rematchBadge}
+        </button>`;
+
   if (pill) {
     pill.innerHTML = `
-      <button type="button" class="btn-top-unified btn-top-unified-trigger ${!document.body.classList.contains('welcome-active') || isLibraryActive ? 'is-active-tab active' : ''} ${isDropdownOpen ? 'is-expanded' : ''}" id="btnUnifiedTrigger" data-action="toggle-unified-dropdown" data-mode="${activeMode}" title="Kayıtlar: Rövanş, Tekrar, Kayıtlı, Kurs ve Notlar" aria-expanded="${isDropdownOpen}" aria-haspopup="menu">
+      <button type="button" class="btn-top-unified btn-top-unified-trigger ${!document.body.classList.contains('welcome-active') || isLibraryActive ? 'is-active-tab active' : ''} ${isDropdownOpen ? 'is-expanded' : ''}" id="btnUnifiedTrigger" data-action="${activeMode === 'notes' ? 'set-content-view' : 'toggle-unified-dropdown'}" data-view="questions" data-mode="${activeMode}" title="${activeMode === 'notes' ? 'Sorulara dön' : `Kayıtlar: ${isStaff ? 'Tüm Sorular, Medrese, Sınıf' : 'Rövanş, Tekrar Çöz, Kaydedilenler, Medrese'}${LIBRARY_CATALOG_ENABLED ? ' ve Kütüphane' : ''}`}" aria-label="${activeMode === 'notes' ? 'Sorulara dön' : 'Kayıtlar'}" ${activeMode === 'notes' ? '' : `aria-expanded="${isDropdownOpen}" aria-haspopup="menu"`}>
         ${MODE_META.all.icon}
         <span class="top-unified-label">Kayıtlar</span>
         ${activeBadge}
       </button>
       <div class="unified-dropdown-menu ${isDropdownOpen ? 'is-open' : ''}" id="unifiedDropdownMenu" role="menu">
-        <button type="button" class="unified-dropdown-item ${activeMode === 'all' ? 'is-selected' : ''}" id="btnBottomQuestions" data-action="bottom-nav-questions" data-mode="all" role="menuitem">${MODE_META.all.icon}<span class="top-unified-label">Sorular</span></button>
-        <button type="button" class="unified-dropdown-item ${activeMode === 'rematch' ? 'is-selected' : ''}" id="btnUnifiedRematch" data-action="set-unified-mode" data-mode="rematch" role="menuitem">
-          ${MODE_META.rematch.icon}
-          <span class="top-unified-label">Rövanş</span>
-          ${rematchBadge}
-        </button>
+        <button type="button" class="unified-dropdown-item ${activeMode === 'all' ? 'is-selected' : ''}" id="btnBottomQuestions" data-action="bottom-nav-questions" data-mode="all" role="menuitem">${MODE_META.all.icon}<span class="top-unified-label">Tüm Sorular</span></button>
+        ${rematchItemHtml}
         <button type="button" class="unified-dropdown-item ${activeMode === 'review' ? 'is-selected' : ''}" id="btnUnifiedReview" data-action="set-unified-mode" data-mode="review" role="menuitem">
           ${MODE_META.review.icon}
-          <span class="top-unified-label">Tekrar</span>
+          <span class="top-unified-label">Tekrar Çöz</span>
           ${reviewBadge}
         </button>
         <button type="button" class="unified-dropdown-item ${activeMode === 'starred' ? 'is-selected' : ''}" id="btnUnifiedStarred" data-action="set-unified-mode" data-mode="starred" role="menuitem">
           ${MODE_META.starred.icon}
-          <span class="top-unified-label">Kayıtlı</span>
+          <span class="top-unified-label">Kaydedilenler</span>
           ${starredBadge}
         </button>
         <button type="button" class="unified-dropdown-item ${activeMode === 'institution' ? 'is-selected' : ''} ${canCourseAnalytics ? '' : 'is-locked'}" id="btnUnifiedInstitution" data-action="set-unified-mode" data-mode="institution" role="menuitem" ${canCourseAnalytics ? '' : 'title="Kurumsal paket özelliği"'}>
           ${MODE_META.institution.icon}
-          <span class="top-unified-label">Kurs</span>
+          <span class="top-unified-label">Medrese</span>
           ${instBadge}
         </button>
         ${roomItemHtml}
-        <button type="button" class="unified-dropdown-item ${activeMode === 'notes' ? 'is-selected' : ''}" id="btnUnifiedNotes" data-action="set-unified-mode" data-mode="notes" role="menuitem">
+        <button type="button" class="unified-dropdown-item ${activeMode === 'notes' ? 'is-selected' : ''}" id="btnUnifiedNotes" data-action="set-unified-mode" data-mode="notes" role="menuitem" ${LIBRARY_CATALOG_ENABLED ? '' : 'hidden'}>
           ${MODE_META.notes.icon}
-          <span class="top-unified-label">Notlar</span>
+          <span class="top-unified-label">Kütüphane</span>
         </button>
       </div>
     `;

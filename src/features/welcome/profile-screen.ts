@@ -1,4 +1,5 @@
 import { isAuthenticated } from './study-session.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { saveSessionSnapshot } from '../booklet/resume.ts';
 import { registerActions } from '../../app/actions.ts';
 import { notifyStateChange, onStateChange, state, store } from '../../app/state.ts';
@@ -72,7 +73,7 @@ export function hasActiveResponsibleCourses(): boolean {
 }
 
 export function requireResponsibleCourses(action?: () => void): boolean {
-  if (!isAuthenticated() || hasActiveResponsibleCourses()) return false;
+  if (!isAuthenticated() || isInstitutionalStaff(state.organization) || hasActiveResponsibleCourses()) return false;
   pendingAction = action ?? null;
   required = true;
   openProfileScreen(true);
@@ -195,11 +196,11 @@ export function initProfileScreen(onSaved: () => void): void {
   }
 
   onStateChange('study:changed', () => {
+    pendingAction = null;
     reconcileRequiredSetup();
-    if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) {
-      resetDraftFromState();
-      renderProfileScreen();
-    }
+    resetDraftFromState();
+    resetSubjects();
+    if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) renderProfileScreen();
   });
 
   onStateChange('mascot:changed', () => {

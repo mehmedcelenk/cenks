@@ -5,6 +5,7 @@ import { renderMathWithXray } from '../../shared/math-render.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import type { Question, Choice } from '../../data/question.ts';
 import { renderQuestionStatBadge } from './card-stat-badge.ts';
+import { isQuestionSoundOpen, svgXraySoundOn } from './features-bar.ts';
 import {
   applyStemHooks,
   renderBelowExtraHooks,
@@ -15,6 +16,13 @@ import {
 const svgBoard = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>`;
 const svgBookmark = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
 const svgEliminate = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>`;
+function hasSoundEvents(q: Question): boolean {
+  return Boolean(
+    (q.soru_xray && (q.soru_xray.includes('sound-word') || q.soru_xray.includes('has-sound')))
+    || Object.values(q.secenekler_xray || {}).some(v => v && (v.includes('sound-word') || v.includes('has-sound')))
+  );
+}
+
 /** Soru kartının üst başlık satırını ve araç butonlarını üretir. */
 export function renderCardHeader(q: Question, globalIdx: number, isPassive: boolean): string {
   const soonBadge = isPassive ? '<span class="q-soon-badge">🔒 Yakında</span>' : '';
@@ -49,6 +57,14 @@ export function renderCardHeader(q: Question, globalIdx: number, isPassive: bool
     </button>
   `;
 
+  const hasSound = hasSoundEvents(q);
+  const isSoundOpen = hasSound && isQuestionSoundOpen(q.id);
+  const soundBtnHtml = hasSound ? `
+    <button class="btn-companion-icon btn-xray-sound ${isSoundOpen ? 'active' : ''}" data-action="toggle-xray-sound" data-qid="${q.id}" aria-pressed="${isSoundOpen}" title="Ses Olaylarını Göster/Gizle">
+      ${svgXraySoundOn}
+    </button>
+  ` : '';
+
   const isExpanded = Boolean(state.isFeaturesExpanded) || (Boolean(state.expandedQuestionIds) && state.expandedQuestionIds.has(q.id));
   const pointsStr = typeof q.puan === 'number' ? q.puan.toFixed(2) : '5.00';
   const krediStr = q.kredi ? String(q.kredi) : '2';
@@ -70,6 +86,7 @@ export function renderCardHeader(q: Question, globalIdx: number, isPassive: bool
       </button>
       <div class="${isExpanded ? 'q-features-drawer is-expanded' : 'q-features-drawer'}">
         <span class="q-toolbar-extras" data-role="toolbar-extras">${toolbarExtraHtml}</span>
+        ${soundBtnHtml}
         ${eliminateWrongBtnHtml}
         ${starBtnHtml}
         ${boardBtnHtml}
@@ -129,8 +146,8 @@ export function renderSoonBanner(isPassive: boolean): string {
 
 /** Soru için optik şık kartlarını ve durum sınıflarını üretir. */
 export function renderCardOptions(q: Question, isPassive: boolean): string {
-  const isReviewMode = state.bookletFilterMode === 'review';
-  const userMark = isReviewMode ? undefined : state.userMarkedChoices[q.id];
+  const hidePriorAnswer = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'room';
+  const userMark = hidePriorAnswer ? undefined : state.userMarkedChoices[q.id];
   const pendingMark = !userMark ? state.pendingMarkedChoices[q.id] : undefined;
   const isRevealed = state.revealedAnswers.has(q.id);
   const isMath = (state.currentSubject === 'MAT') || Boolean(q.ders && q.ders.includes('MATEMATİK'));
@@ -190,8 +207,8 @@ export function renderCardOptions(q: Question, isPassive: boolean): string {
 
 /** Soru kartının cevap anahtarı afişini üretir. */
 export function renderCardBanners(q: Question, _isPassive: boolean): string {
-  const isReviewMode = state.bookletFilterMode === 'review';
-  const userMark = isReviewMode ? undefined : state.userMarkedChoices[q.id];
+  const hidePriorAnswer = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'room';
+  const userMark = hidePriorAnswer ? undefined : state.userMarkedChoices[q.id];
   const isRevealed = state.revealedAnswers.has(q.id);
   const isRematchOrMistakes = (state.bookletFilterMode === 'incorrect' || (state.isLibraryMode && state.libraryTab === 'rematch'));
   const isWrongAnswered = Boolean(userMark && userMark !== q.dogru_cevap && !isRematchOrMistakes);
@@ -217,11 +234,11 @@ export function renderQuestionCardHtml(q: Question, globalIdx: number): string {
   if (stemHtml.includes('class="interlinear-word"')) {
     questionClass += ' has-interlinear';
   }
-  if (state.isXraySoundEnabled === false) {
+  if (hasSoundEvents(q) && !isQuestionSoundOpen(q.id)) {
     questionClass += ' hide-sound';
   }
-  const isReviewMode = state.bookletFilterMode === 'review';
-  const effectiveMark = isReviewMode ? undefined : state.userMarkedChoices[q.id];
+  const hidePriorAnswer = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'room';
+  const effectiveMark = hidePriorAnswer ? undefined : state.userMarkedChoices[q.id];
   const userMark = effectiveMark || state.pendingMarkedChoices[q.id] || '';
   const isRevealed = state.revealedAnswers.has(q.id);
   const statusAttr = effectiveMark
@@ -237,6 +254,7 @@ export function renderQuestionCardHtml(q: Question, globalIdx: number): string {
       <div class="q-optical-options">
         ${renderCardOptions(q, isPassive)}
       </div>
+      ${q.tema && q.tema !== 'duz' ? `<span class="variant-theme" data-role="variant-theme">${escapeHtml(q.tema)}</span>` : ''}
       ${renderCardSourceTag(q)}
       ${renderCardBanners(q, isPassive)}
       ${renderBelowExtraHooks(q)}

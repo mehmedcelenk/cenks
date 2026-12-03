@@ -1,27 +1,23 @@
 import { updateTeacherFeed, updateTeacherStats } from './teacher-view.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
-import { consumePendingRoomJoinFromUrl, peekPendingRoomJoin, showRoomQrDialog, takePendingRoomJoin } from './room-qr.ts';
-import { closeMiniRoomQr, toggleMiniRoomQr } from './mini-qr.ts';
-import { focusRoomOnQuestion, jumpToNextUnsolvedQuestion, kickRoomMember, scrollToQuestionCard, setRoomMemberHost } from './room-actions.ts';
-import { toggleQuestionChoiceDist } from './choice-dist.ts';
-import { cycleQuestionDrawingReplay, toggleQuestionDrawEditor } from './question-drawing.ts';
-import { isAuthenticated, showAuthModal } from '../welcome/auth-modal.ts';
-import { disableRoomPushNotifications, enableRoomPushNotifications, isPushSubscribed } from './push-notifications.ts';
-import { registerActions } from '../../app/actions.ts';
+import { consumePendingRoomJoinFromUrl, peekPendingRoomJoin, takePendingRoomJoin } from './room-qr.ts';
+import { isAuthenticated, showAuthModal } from '../../app/auth-bridge.ts';
+import { isPushSubscribed } from './push-notifications.ts';
 import { state as appState, store, notifyStateChange, onStateChange } from '../../app/state.ts';
 import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
-import { roomService } from './room-service.ts';
-import type { RoomState } from './types.ts';
+import { roomService, type RoomState } from './room-service.ts';
 import { initFocusTracker } from './focus-tracker.ts';
 import { initRoomAnswerEvents } from './room-answer-events.ts';
 import { initClassroomCardHook } from './card-hook.ts';
+import { initOrgAutoJoin } from './org-auto-join.ts';
+import { initRoomPulse } from './room-pulse.ts';
+import { closeRoomOverlays, setupRoomEvents } from './room-ui-actions.ts';
 
 let initialized = false;
 let lastMetrics = '';
 let actionError = '';
 let lastFocusedQuestionId: number | null = null;
-let closeConfirmArmed = false;
 
 function canManageRoom(room: RoomState): boolean {
   return room.isHost && canUseInstitutionalFeature(appState.organization, 'classroom_manage');
@@ -30,13 +26,26 @@ function canManageRoom(room: RoomState): boolean {
 export function initRoomFeature(): void {
   initRoomAnswerEvents();
   initClassroomCardHook();
+  initOrgAutoJoin();
+  initRoomPulse();
   if (initialized || typeof document === 'undefined') return;
   initialized = true;
   consumePendingRoomJoinFromUrl();
   initFocusTracker();
-  setupRoomEvents();
+  setupRoomEvents({
+    toggleRoomDrawer,
+    closeTeacherDrawer,
+    closeStudentDrawer,
+    switchTab,
+    runRoomAction,
+    sendAnnouncement,
+    syncPushButtonState,
+  });
   onStateChange('organization:changed', () => renderRoom(roomService.getState()));
-  onStateChange('study:changed', () => { void tryAutoJoinPendingRoom(); });
+  onStateChange('study:changed', () => {
+    void syncPushButtonState();
+    void tryAutoJoinPendingRoom();
+  });
   roomService.subscribe(renderRoom);
   void tryAutoJoinPendingRoom();
   void syncPushButtonState();
@@ -88,13 +97,17 @@ function renderRoom(state: RoomState): void {
     store.setRoomQuestionStats(roomStats);
     notifyStateChange('filter:updated');
   }
-  if (!state.roomId || !managed) { closeTeacherDrawer(); closeMiniRoomQr(); }
+  if (!state.roomId || !managed) { closeTeacherDrawer(); closeRoomOverlays(); }
   if (!state.roomId || managed) closeStudentDrawer();
   if (!state.isHost && state.focusQuestionId && state.focusQuestionId !== lastFocusedQuestionId) {
     lastFocusedQuestionId = state.focusQuestionId;
-    scrollToQuestionCard(state.focusQuestionId);
+    document.querySelector<HTMLElement>(`.booklet-question[data-qid="${state.focusQuestionId}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
-  if (!state.roomId) lastFocusedQuestionId = null;
+  if (!state.roomId) {
+    lastFocusedQuestionId = null;
+    actionError = '';
+    closeRoomOverlays();
+  }
   updateTopRoomPill(state);
   renderStatus(state);
   updateStudentDrawer(state);
@@ -109,8 +122,8 @@ function updateTopRoomPill(state: RoomState): void {
   const profileBtn = document.getElementById('btnMasterConsole');
   if (profileBtn) {
     profileBtn.classList.toggle('is-in-room', inRoom);
-    profileBtn.title = inRoom ? `Seçenekler • Oturum: ${state.roomName}` : 'Seçenekler';
-    profileBtn.setAttribute('aria-label', inRoom ? `Seçenekler — Canlı Oturum: ${state.roomName}` : 'Seçenekler');
+    profileBtn.title = inRoom ? `Seçenekler • Sınıf: ${state.roomName}` : 'Seçenekler';
+    profileBtn.setAttribute('aria-label', inRoom ? `Seçenekler — Canlı Sınıf: ${state.roomName}` : 'Seçenekler');
   }
 
   const pill = document.getElementById('topRoomPill');
@@ -128,7 +141,7 @@ function updateTopRoomPill(state: RoomState): void {
       const fullDetail = `${state.roomName} • ${role} • ${state.participantCount} kişi${pending}`;
       text.textContent = `${state.roomName} • ${state.participantCount} kişi`;
       pill.title = state.error || fullDetail;
-      pill.setAttribute('aria-label', `Oturum: ${fullDetail}`);
+      pill.setAttribute('aria-label', `Sınıf: ${fullDetail}`);
     } else {
       text.textContent = 'Çevrim İçi';
       pill.title = 'Çevrim İçi Odalar';
@@ -175,7 +188,11 @@ export function toggleRoomDrawer(): void {
   document.getElementById('consoleMenuPopup')?.classList.remove('open');
   document.getElementById('btnMasterConsole')?.setAttribute('aria-expanded', 'false');
   const drawer = document.getElementById(canManageRoom(state) ? 'teacherDrawerOverlay' : 'studentDrawerOverlay');
-  if (drawer) drawer.style.display = drawer.style.display === 'flex' ? 'none' : 'flex';
+  if (drawer) {
+    const nextOpen = drawer.style.display !== 'flex';
+    drawer.style.display = nextOpen ? 'flex' : 'none';
+    if (nextOpen) void syncPushButtonState();
+  }
 }
 
 export function closeTeacherDrawer(): void {
@@ -226,59 +243,5 @@ async function sendAnnouncement(button: HTMLElement | null): Promise<void> {
   await runRoomAction(button, async () => {
     await roomService.broadcastAnnouncement(text);
     input.value = '';
-  });
-}
-
-function setupRoomEvents(): void {
-  registerActions({
-    'toggle-teacher-drawer': () => toggleRoomDrawer(),
-    'close-teacher-drawer': () => closeTeacherDrawer(),
-    'close-student-drawer': () => closeStudentDrawer(),
-    'switch-room-tab': el => switchTab(el.dataset.tab || 'feed'),
-    'open-room-qr': () => { const s = roomService.getState(); if (s.roomId) void showRoomQrDialog(s.roomId, s.roomName); },
-    'toggle-mini-room-qr': () => { const s = roomService.getState(); if (s.roomId) void toggleMiniRoomQr(s.roomId, s.roomName); },
-    'room-kick-member': el => { const uid = el.dataset.targetUserId; if (uid) return runRoomAction(el, () => kickRoomMember(uid)); },
-    'room-toggle-host': el => { const uid = el.dataset.targetUserId; if (uid) return runRoomAction(el, () => setRoomMemberHost(uid, el.dataset.nextHost === 'true')); },
-    'room-focus-question': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) return runRoomAction(el, () => focusRoomOnQuestion(qid)); },
-    'room-toggle-choice-dist': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) toggleQuestionChoiceDist(qid, el, roomService.getState()); },
-    'question-draw-toggle': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) toggleQuestionDrawEditor(qid, el); },
-    'question-draw-replay': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) cycleQuestionDrawingReplay(qid, el); },
-    'next-unsolved-question': () => { closeTeacherDrawer(); closeStudentDrawer(); jumpToNextUnsolvedQuestion(); },
-    'room-dismiss-feed': el => { const id = el.dataset.dismissId; if (id) roomService.dismissFeedItem(id); },
-    'room-clear-feed': () => roomService.clearAllFeedItems(),
-    'room-toggle-push': el => runRoomAction(el, async () => {
-      const active = await isPushSubscribed();
-      const res = active ? await disableRoomPushNotifications() : await enableRoomPushNotifications();
-      if (!res.ok) throw new Error(res.message);
-      await syncPushButtonState();
-    }),
-    'send-broadcast-message': el => sendAnnouncement(el),
-    'close-room-globally': el => {
-      if (!roomService.isHost()) return;
-      if (!closeConfirmArmed) {
-        closeConfirmArmed = true;
-        el.textContent = 'Emin misin? Tekrar bas';
-        setTimeout(() => { closeConfirmArmed = false; el.textContent = 'Odayı bitir'; }, 3500);
-        return;
-      }
-      closeConfirmArmed = false;
-      el.textContent = 'Odayı bitir';
-      return runRoomAction(el, () => roomService.closeRoomGlobally());
-    },
-    'leave-current-room': el => runRoomAction(el, async () => {
-      await roomService.leaveRoom();
-      document.getElementById('consoleMenuPopup')?.classList.remove('open');
-      document.querySelector<HTMLElement>('[data-action="welcome-home"]')?.click();
-    }),
-  });
-  document.getElementById('inputBroadcastMsg')?.addEventListener('keydown', event => {
-    if (event.key !== 'Enter') return;
-    event.preventDefault();
-    void sendAnnouncement(document.querySelector('[data-action="send-broadcast-message"]'));
-  });
-  document.addEventListener('click', event => {
-    if (!(event.target instanceof HTMLElement)) return;
-    if (event.target.id === 'teacherDrawerOverlay') closeTeacherDrawer();
-    if (event.target.id === 'studentDrawerOverlay') closeStudentDrawer();
   });
 }

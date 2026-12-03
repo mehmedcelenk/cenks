@@ -1,0 +1,136 @@
+[
+  {
+    "title": "büyük harflerin yazımı",
+    "text": "Özel adların, cümle başlarının ve belirli unvanların ilk harfinin büyük yazılması kuralı.\n💡 İpucu: Özel ad ve cümle başı dışında büyük harf varsa yazım hatası aranır.",
+    "source": "data/concepts/TDE_concepts.json"
+  },
+  {
+    "title": "Yazım yanlışı",
+    "text": "Bir sözcüğün veya ifadenin yazım kurallarına aykırı yazılmasıdır.\n💡 İpucu: Özel adların büyük harfle, bayram ve tarihlerin doğru yazılıp yazılmadığına bak.",
+    "source": "data/concepts/TDE_concepts.json"
+  },
+  {
+    "title": "Anlatım Bozukluğu",
+    "text": "Bir cümlede anlamın veya dil bilgisi kurallarının bozulmasıdır; gereksiz sözcük kullanımı, öğe eksikliği veya yanlış bağlaç seçimi gibi nedenlerle ortaya çıkar.\n💡 İpucu: Boşluğa getirilecek bağlacın önceki cümleyle anlam ilişkisini (karşıtlık, neden-sonuç) kontrol et.",
+    "source": "data/concepts/TDE_concepts.json"
+  },
+  {
+    "title": "Fütüvvetname",
+    "text": "Ahilik teşkilatının kurallarını, ahlakını ve törenlerini anlatan eserlerdir. Gençlere yiğitlik ve cömertlik gibi erdemleri öğretmeyi amaçlar.\n💡 İpucu: 'Feta' yiğit ve cömert genç demektir; eser ahlak kuralları öğretiyorsa fütüvvetname olabilir.",
+    "source": "data/concepts/TDE_concepts.json"
+  },
+  {
+    "title": "Kafa sesi",
+    "text": "Kafa sesi veya dış ses sinemada veya tiyatroda hikâyenin anlatımına katkı sağlamak üzere oyuncuların haricinde arka planda duyulan konuşma sesidir. Bir tür sesli düşünme tekniğidir.\n1920'li yılların sonunda sinema'ya sesin gelmesi ile birlikte ses başlı başına dramatik bir anlatım ögesi haline gelmiştir. Oyuncuların diyalogları, ses efektleri ve müziğin dışında anlatımı güçlendirmek amacı ile filmdeki kişilerin akıllarından geçenlerin, düşüncelerinin bilinçaltı izlenimlerinin bir anlatıcının (narrator) sesinden arka planda konuşma tarzında verilmesi, yani kafa sesi kullanılması sesin dramatik kullanımının bir başka boyutunu oluşturur. Bu dış ses her zaman görüntüyü güçlendirip desteklemeyebilir, bazen de perdedekiler ile çelişip olağan dışı anlam ve duygular oluşturabilir. Bu dış ses genellikle abartılı bir tonda bazen de yankılı olarak duyulur, bu belki de dramatik etkiyi güçlendirmek için bilerek yapılmıştır. Bu dış ses filmin oyuncularından birinin sesi olabileceği gibi film dışından birinin (hatta yönetmenin) de sesi olabilir.\nSinemada kafa sesi ilk kez 1930 yılında Luis Buñuel'in Altın Çağ (L'Âge d'Or) adlı filminde kullanılmıştı. Üstelik bu film sinemaya sesin gelmesinden son",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 608097
+  },
+  {
+    "title": "Ses değişmeleri",
+    "text": "Ses değişmesi, dildeki konuşma seslerinden birinin diğerinin yerine geçmesi ya da türemesi ve düşmesi olarak tanımlanabilir. Dil bilimciler, dillerin çoğunlukla benzer ses değişimlerine uğradığını göstererek konuyla ilgili evrensel kurallar ortaya koymaya çalışmaktadır.\nDil biliminde ses değişmelerine yönelik üç farklı yaklaşım vardır: Yeni Dilbilgiciler (Neogrammarians), Yapısalcılar (Structuralists) ve Üreticiler (Generativists)",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1030769
+  },
+  {
+    "title": "Sesbilgisi",
+    "text": "Sesbilgisi, ses bilgisi ya da fonetik dilsel seslerin öğelerini araştıran modern dilbilim, biyoloji, akustik bilimi, sinirbilim, tıp ve diğer bilimlerle ilişkili olan kendine özgü, disiplinler arası bir alandır. Sesbilgisinin araştırma nesnesi, konuşulan dildir. Dilde gerçekleşen ses olayları da bu bilim dalının konularından biridir.\n\"İşlevsel sesbilgisi\", (sesbilimin ilgi alanı olduğu gibi) konuşulan dili farklı açılardan ele alır. Sesbilimde “dil sistemindeki ses birimlerin işlevleri”, sesbilgisinde ise sözlü ifadelerdeki özellikler söz konusudur ve sesbilgisi, fen bilimlerinin yöntemlerini kullanır. Sesbilgisinin amacı görgül dil ve konuşma üretimi ve bu üretimin algılamasının imkân ve sınırlarını araştırmaktır.\nFonetik sözcüğü, Yunanca “ses” anlamında olan phōnḗ  sözcüğünden türetilen ve “işitilen, duyulan” anlamına gelen phōnētikós sözcüğünden gelmektedir. Türkçede \"fonetik\" anlamında eskiden savtiyat (ﺻﻮﺗﻴّﺎﺕ) kelimesi kullanılırdı (savt [صَوْت] Arapçada \"ses\" demektir).",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1068600
+  },
+  {
+    "title": "Ünsüz benzeşmesi",
+    "text": "Ünsüz benzeşmesi ya da ünsüz uyumu, Türkçe dilbilgisindeki ses olaylarından biridir. Bu kurala göre herhangi bir kelimeye eklenen ve ünsüz harfle başlayan yapım ve çekim ekleri kendisinden önceki son harf sert ünsüz ise sert, yumuşak ünsüz ise yumuşak ünsüz harfle başlamak zorundadır: \n\ndolapta, aşçı, kitapçı vb.\nTürkçede ünsüzler (sessiz harfler) sert ve yumuşak olmak üzere iki gruba ayrılır. Sert ünsüzler; ç, f, h, k, p, s, ş ve t'dir. Bu harf grubunu öğrencilerin ezberlemesini kolaylaştırmak için \"f ı s t ı k ç ı ş a h a p\" ifadesi üretilmiştir. Bu kelime grubundaki ünsüz harflerin tamamı serttir. Bunun dışında kalanlar ise yumuşak ünsüzlerdir.",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 273929
+  },
+  {
+    "title": "Artdamaksıl ünsüz",
+    "text": "Artdamaksıl ünsüzler, eklemleme yerinin yumuşak damak olduğu ünsüzlerdir. Eklemleme sürecinde dilin arka kısmı yumuşak damağa değdirilir.\nDamağın genişliğinden ve dilin arka kısmının pek hassas bir şekilde hareket edemediğinden dolayı artdamaksıl ünsüzler süreki ünsüz benzeşmesi geçirirler; hemen öncesi veya sonrasındaki ünlü seslerin özelliklerine dayalı olarak, artdamaksıl bir sesbirimin eklemlendiği süreçte dilin arka kısmı öne veya arkaya doğru alınır. Örneğin, bir ön ünlünün hemen öncesinde yer alan artdamaksıl bir ünsüz eklemlenirken dilin arkası çoğunlukla öne (yani sert damağa) doğru alınır; bir arka ünlünün hemen öncesinde yer alan artdamaksıl bir ünsüz ise çoğunlukla arkaya (yani küçük dile) doğru alınır.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 2936420
+  },
+  {
+    "title": "Ünsüz değişmesi",
+    "text": "Ünsüz benzeşmesi veya ünsüz sertleşmesi ile karıştırılmamalıdır.\nÜnsüz değişmesi, sessiz harflerin ek almaksızın sözcüğün söylenişine ya da yazımına daha uygun ünsüzlerle değişmesi sonucu oluşan Türkçedeki ses olaylarından biridir. Ünsüz benzeşmesi ve sertleşmesi olayları, sözcük ek alırken gerçekleşir. Ünsüz değişmesi ise kelimenin kökeni ile ilgilidir. Genellikle alıntı sözcüklerin Türkçenin ses yapısına uyarlanması ile gerçekleşen bir olaydır. Altı adet ünsüz değişmesi vardır.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 2971868
+  },
+  {
+    "title": "Boynu Bükükler (dizi)",
+    "text": "Boynu Bükükler, Barakuda Film imzalı, yapımcılığını Mahmut Kayımtu'nun üstlendiği, komedi ve gençlik türündeki Türk yapımı televizyon dizisidir. Dizinin yönetmen koltuğunda Ömer Uğur oturmaktadır. Dizinin ilk bölümü 27 Şubat 2014 Perşembe akşamı izleyicilerle buluşmuştur.\nDizi, 12 Nisan 2014 Cumartesi günü yayımlanan 7. bölümü ile kısa sürede final yapmıştır.",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1707957
+  },
+  {
+    "title": "Ünlü",
+    "text": "Ünlü sözcüğü ile şunlardan biri kastedilmiş olabilir:\nAdı sanı yayılmış, tanınmış, namlı, meşhur, şöhretli (kişi ya da canlı veya cansız varlık, nesne, hadise, vak'a)",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 143395
+  },
+  {
+    "title": "Büyük ünlü uyumu",
+    "text": "Büyük ünlü uyumu ya da kalınlık-incelik kuralı, Türkçedeki iki ses uyumundan biri. Kökeni Türkçe sözcüklerin ayırt edilmesinde kullanılır. Türkçedeki öz Türkçe sözcüklere ait ortak bir özelliktir. \n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 453286
+  },
+  {
+    "title": "Küçük ünlü uyumu",
+    "text": "Küçük ünlü uyumu ya da düzlük-yuvarlaklık kuralı, Türkçedeki ses uyumlarından biri. Öz Türkçe sözcüklere ait ortak bir özelliktir. \n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 453300
+  },
+  {
+    "title": "İrsal-ı mesel",
+    "text": "İrsal-i mesel, atasözlerini kullanarak yapılan bir söz sanatıdır. İrsal, göndermek; mesel ise atasözü manasını karşılar. İrsal-i Mesel; şiirde anlamı pekiştirmek, anlaşılır kılmak için yazıya konuyla ilgili atasözü koyarak yapılır.\nMeseldir, gülşen-i âlemde bir gülle bahar olmaz.\nİrsal-i mesel: Söze güç katmak amacıyla bir dize ya da beyitte atasözü niteliğinde özlü söz kullanma sanatına denir.\nİrsal-i mesel sanatında ortaya konan söz hiçbir zaman atasözü değil, atasözü değerinde, doğruluğu herkes tarafından kabul edilen, üzerinde tartışılmayacak kadar açık olan bir sözdür.\n\"Fani Karac’oğlan fani\nVeren alır tatlı canı\nYakışmazsa öldür beni\nyeşil bağla ala karşı\"\nKaracaoğlan\nYukarıdaki dörtlükte “Veren alır tatlı canı.” sözü irsal-i meseldir.\nÖrneğin; ayıp değil her şeyin aslı sorulur, rehberi olmayan yolda yorulur, yokuşta emanet kuskun kırılır, \"el atına binen tez iner\" demişler.",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 170673
+  },
+  {
+    "title": "Lastikli söz",
+    "text": "Lastikli söz, sözlü veya yazılı bir deyişin tasarlanarak veya istemeden değişik anlamlara gelmesine yol açan konuşma biçimidir. Genelde anlamlardan biri açık olurken diğerinin çözümü daha zordur. Açık olmayan anlam bazen müstehcen olabilir. Lastikli sözler edebiyatta, sahne performanslarında, sinemada, müzikte, radyo ve televizyonda kullanılmaktadır.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1737747
+  },
+  {
+    "title": "Söz sanatı",
+    "text": "Söz sanatları ya da edebî sanatlar, ifade edilmek isteneni kelimelerin düz anlamlarının dışına çıkarak ifade etmeye denir. İfadeye zenginlik katmak, etkiliğini artırmak, monotonluğu kırmak ya da az sözle çok şey ifade etmek için yapılır. Türk edebiyatında söz sanatları genellikle aşağıdaki gibi gruplanır.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1812222
+  },
+  {
+    "title": "Psikolojiye Giriş/Araştırma Yöntemleri ve İstatistik",
+    "text": "Araştırma Yöntemleri\n\nBilimler gerçeği bulmak için tümevarım ve tümden gelim olmak üzere iki yöntem kullanılır. Tüme varmak, tek tek olaylardan yola çıkarak genel kuram veren akıl yürütmedir. Fizik, Kimya, Biyoloji, Astronomi vb. bize sürekli yeni bilgiler verir. Ancak yanılma olasılığı az da olsa vardır.\n-Tümden Gelim: Genel ilkelerden özele varan akıl yürütmeye denir ve %100 kesindir. Ancak yeni bir bilgiyi vermez. Matematik ve mantık, bu yöntem kullanılır. Örnek, tüm insanlar ölümlüdür. Ayşe bir insandır. -> Öyleyse Ayşe bir ölümlüdür.\n-Tümevarım: Gözlenen tek tek olgulardan yola çıkarak genel yargılara ulaşmaktır. Başka bir deyişle tümevarım özelden genele giden bir akıl yürütme türüdür. Tümevarım yöntemi ile ilgili verilebilecek en basit örnek; her günün 24 saat sürdüğünün bilinmesi ile “haftanın günleri 24 saattir” şeklinde bir hükme varılabilinmesidir.\n\nPsikoloji'de kullanılan yöntemler\n-Betimsel yöntem (Tarama,doğal gözlem, görüşme, vak'a incelemesi)\n-Korelasyonel Yöntem \n-Deneysel Yöntem (Bağımlı/bağımsız değişken, kontrol/deney grupları)\n-Betimsel yöntem: Bir davranışın, bir olayın, bir ilişkinin betimlenmesini sağlar. Sözle olabileceği gibi sayılarla da olabilir.\na) Tara",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 10128
+  },
+  {
+    "title": "Almanca/Şimdiki zaman",
+    "text": "Almancada, diğer dillerin aksine çok fazla zaman kipi bulunmamaktadır. Şimdiki zaman veya Almancasıyla Präsens, sadece o an gerçekleşen olayları anlatmakla kalmayıp, aynı zamanda geniş zaman ve ara sıra gelecek zaman işlevi de görmektedir. Bu sebeple şimdiki zaman, Almanca öğrenmek isteyenin öğreneceği en önemli konulardan birisi olacaktır.\nŞimdiki zaman, fiilin köküne özneye göre birtakım ekler getirerek çekimlenir. Bir avuç fiilde de kök Umlaut olayından geçerek ünlüsünü değiştirir. Türkçenin ve başka bazı dillerin aksine fiilin özneye göre çekimlenmesine rağmen özneyi gizlemek, bazı istisnai durumlar hariç mümkün değildir.",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 14451
+  },
+  {
+    "title": "Şarkı Yazmaya Başlangıç",
+    "text": "Şarkı yazımı\nŞarkı yazımı, bir şarkının sözlerinin ve/veya melodisinin oluşturulması sürecidir. Şarkı yazarlığı; söz yazımı (güfte) ile besteciliği kapsayabilir. Bazı kişiler yalnızca söz yazar, bazıları yalnızca melodi besteler, bazıları ise her ikisini birden yapar.\nŞarkı yazımı, profesyonel müzisyen olmayı gerektirmez. Bir duygu, düşünce, yaşanmış olay veya kısa bir cümleyle başlayabilir.",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 15811
+  },
+  {
+    "title": "Osmanlıca/Ünlülerin Yazımı",
+    "text": "Arap alfabesi, prensip olarak Latin alfabesinden farklıdır. Arap alfabesinde, her ünlü gösterilme mecburiyetinde değildir, önemli olan ünsüzlerdir. Ünlüleri göstermek, sadece okumaya yardımcı olmak içindir.\nBunun yanında, Arapçada sadece 3 ünlü bulunurken, Türkçede 8 ünlü bulunmaktadır. Bu, bazı harflerin birden fazla sesi temsil etmesine, dolayısıyla birden fazla kelimenin aynı şekilde yazılabilmesine sebep olmaktadır.",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 13112
+  },
+  {
+    "title": "Ön-Türkçe/Geçmiş Zaman ve Ünlü Uyumu",
+    "text": "Dördüncü Ön-Türkçe dersine hoş geldiniz!",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 14293
+  },
+  {
+    "title": "Film Yapım Kılavuzu/Tanıtımı",
+    "text": "Bu Kısım Film Yapım Kılavuzu'nun bir parçasıdır.\nFilm yapımı bir film yapmanın sürecidir. Film yapımı boyunca filmin doğal belirleyicileri boyutu ve film ekibinin gerekenlerinin türüdür. Birçok Hollywood macera filmi bir kasta ve yüzlerce ekibe iş vermiş ve imgeler oluşturan karmaşık bilgisayarlara (CGI) sahiplerdir, bir düşük bütçede ise, bağımsız filmler iskelet ekiplerle yapılabilir, çoğunlukla çok az ödenir. Film yapımı dünyanın her yerinde farklı teknolojiler, teknikler kullanır ve Amerika stüdyo sisteminin içinde kâra yönelik film yapımından Çin'de devlet-destekli belgesellere kadar çeşitli ekonomik içeriklerde üretilir.",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 3380
+  }
+]

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "kim_99852f4227c2393b",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "iyonlaşma",
+    "term_b": "iyonlarına ayrışma",
+    "pattern_a": "(?<!\\w)iyonlaşma(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)iyonlarına ayrışma(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "İyonlaşma iyon oluşturur, ayrışma mevcut iyonları serbest bırakır.",
+    "concept_ids": [
+      "kim_4efe45cce467a141",
+      "kim_8cf203a2ff410012",
+      "kim_ae29329d85b092ad",
+      "kim_beb71a2239b87f46",
+      "kim_cc514dabadcef6ab",
+      "kim_periyodik_ozellikler"
+    ],
+    "source": "data/subjects/KIM.json#790,2307,2308,11078",
+    "ipucu": "Kovalent bileşikler iyonlaşır, iyonik bileşikler ayrışır."
+  },
+  {
+    "id": "kim_e7c3613bdda18630",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "iyonlaşma enerjisi",
+    "term_b": "elektron ilgisi",
+    "pattern_a": "(?<!\\w)iyonlaşma enerjisi(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)elektron ilgisi(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "İyonlaşma enerjisi elektron verirken, elektron ilgisi alırken olur.",
+    "concept_ids": [
+      "kim_periyodik_ozellikler"
+    ],
+    "source": "data/subjects/KIM.json#790,2307,2308,790,2310",
+    "ipucu": "Verme = İyonlaşma, Alma = Elektron İlgisi."
+  },
+  {
+    "id": "kim_4006d57be3d0ff56",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "sönmemiş kireç",
+    "term_b": "sönmüş kireç",
+    "pattern_a": "(?<!\\w)sönmemiş kireç(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)sönmüş kireç(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Sönmemiş CaO (su yok), sönmüş Ca(OH)2 (su var).",
+    "concept_ids": [
+      "kim_342f64694ed4c02b",
+      "kim_bilesik_ve_yaygin_adlar_d1"
+    ],
+    "source": "data/subjects/KIM.json#227,783,784,227,783,784",
+    "ipucu": "Su eklenirse sönmemişten sönmüşe dönüşür."
+  },
+  {
+    "id": "kim_801950b95c77f956",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "izotop",
+    "term_b": "izoton",
+    "pattern_a": "(?<!\\w)izotop(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)izoton(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "İzotop proton sayısı, izoton nötron sayısı aynı olan atomlardır.",
+    "concept_ids": [
+      "kim_izotop_izoton_izobar"
+    ],
+    "source": "data/subjects/KIM.json#787,2309,6968,787,6968",
+    "ipucu": "İzotoP -> Proton, İzotoN -> Nötron."
+  },
+  {
+    "id": "kim_c782fa8d852c9b87",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "katyon",
+    "term_b": "anyon",
+    "pattern_a": "(?<!\\w)katyon(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)anyon(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Katyon elektron verip artı, anyon elektron alıp eksi yüklenir.",
+    "concept_ids": [
+      "kim_09ca20b26ff66797",
+      "kim_18caac1545055e8d",
+      "kim_79f41278f1b50d7d",
+      "kim_7f872c1bacbf28d9",
+      "kim_886c6c9390653ccb",
+      "kim_8877176fa9861c3b",
+      "kim_9cc9fa94fec5b684",
+      "kim_elektron_ve_iyon",
+      "kim_f302a6a44a278694"
+    ],
+    "source": "data/subjects/KIM.json#221,224,788,221,224,788",
+    "ipucu": "Katyon (+), Anyon (-)."
+  },
+  {
+    "id": "kim_2d65420bf9e06bd7",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "element",
+    "term_b": "bileşik",
+    "pattern_a": "(?<!\\w)element(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)bileşik(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Element tek cins atom, bileşik farklı elementlerin birleşimidir.",
+    "concept_ids": [
+      "kim_0cd5c4351dec848b",
+      "kim_2c9e8ba75c327d54",
+      "kim_6ccffe3c92733c6a",
+      "kim_atom_ve_modelleri",
+      "kim_b346a00cf55f3ed5",
+      "kim_bilesik_ve_yaygin_adlar_d1",
+      "kim_cc514dabadcef6ab",
+      "kim_e60e19762c872e79",
+      "kim_element",
+      "kim_f302a6a44a278694",
+      "kim_f655b40050239fe0",
+      "kim_lewis_oktet_dublet_d1",
+      "kim_proton_ve_atom_no",
+      "kim_temel_kanunlar"
+    ],
+    "source": "data/subjects/KIM.json#221,224,227,227,783,784",
+    "ipucu": "Element ayrıştırılamaz, bileşik ayrıştırılabilir."
+  },
+  {
+    "id": "kim_44739cb8da8ee118",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "hidrojen bağı",
+    "term_b": "kovalent bağ",
+    "pattern_a": "(?<!\\w)hidrojen bağı(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)kovalent bağ(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Hidrojen bağı moleküller arası, kovalent bağ atomlar arasıdır.",
+    "concept_ids": [
+      "kim_guclu_ve_zayif_etkilesimler",
+      "kim_hidrojen_ve_zayif_baglar",
+      "kim_iyonik_ve_kovalent",
+      "kim_kovalent_bag"
+    ],
+    "source": "data/subjects/KIM.json#1741,1742,3241,222,224,1741",
+    "ipucu": "Hidrojen bağı zayıf, kovalent bağ güçlüdür."
+  },
+  {
+    "id": "kim_00418b8c80ec0733",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "katot",
+    "term_b": "anot",
+    "pattern_a": "(?<!\\w)katot(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)anot(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Katotta indirgenme (elektron alımı), anotta yükseltgenme (elektron verimi) gerçekleşir.",
+    "concept_ids": [
+      "kim_1e0345b91f358be9",
+      "kim_3f1d48758222295f",
+      "kim_86d92fec90cfaacc",
+      "kim_8877176fa9861c3b",
+      "kim_9cc9fa94fec5b684",
+      "kim_c03205d97d04f330",
+      "kim_d4fc0fe2923254ff"
+    ],
+    "source": "data/subjects/KIM.json#2300,3747,11068,2300,3747",
+    "ipucu": "KİMYA: Katot-İndirgenme, Anot-Yükseltgenme."
+  },
+  {
+    "id": "kim_76c9b8f83fb88eab",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "elmas",
+    "term_b": "grafit",
+    "pattern_a": "(?<!\\w)elmas(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)grafit(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Elmas sp³ hibitleşmesiyle sert ve yalıtkan, grafit sp² ile yumuşak ve iletkendir.",
+    "concept_ids": [
+      "kim_11796ae6bbe0cf91",
+      "kim_a9889ce074cbb4c3",
+      "kim_amorf_ve_kristal_katilar",
+      "kim_bab3016dcd6a4fdf"
+    ],
+    "source": "data/subjects/KIM.json#226,4621,7381,4621,7381",
+    "ipucu": "İkisi de karbon allotropudur ancak yapı ve özellikleri zıttır."
+  },
+  {
+    "id": "kim_9a1d2e50d099ad89",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "Natürel sızma zeytinyağı",
+    "term_b": "Rafine yağ",
+    "pattern_a": "(?<!\\w)natürel sızma zeytinyağı(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)rafine yağ(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Sızma sadece preslenir, kimyasal işlem görmez; rafine ise kimyasal/fiziksel işlemlerle arıtılır.",
+    "concept_ids": [
+      "kim_2a70c15130c753e9",
+      "kim_a5ae13fc48296eaf",
+      "kim_d4e0ca66072f4ac4"
+    ],
+    "source": "data/subjects/KIM.json#5605,1309,5605",
+    "ipucu": "Sızma doğal, rafine işlenmiş."
+  },
+  {
+    "id": "kim_57ba2b16f37c4c50",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "Riviera yağı",
+    "term_b": "Rafine yağ",
+    "pattern_a": "(?<!\\w)riviera yağı(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)rafine yağ(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Riviera, rafine ve sızma yağın karışımıdır; rafine tek başına arıtılmış yağdır.",
+    "concept_ids": [
+      "kim_a5ae13fc48296eaf",
+      "kim_d4e0ca66072f4ac4"
+    ],
+    "source": "data/subjects/KIM.json#5605,1309,5605",
+    "ipucu": "Riviera = Rafine + Sızma."
+  },
+  {
+    "id": "kim_68e2516dcfde531c",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "Vinterize yağ",
+    "term_b": "Rafine yağ",
+    "pattern_a": "(?<!\\w)vinterize yağ(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)rafine yağ(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Vinterize soğutma ile katı parçacıkların ayrılmasıyla elde edilir; rafine kimyasal/fiziksel arıtma ürünüdür.",
+    "concept_ids": [
+      "kim_108d00e657de9fbc",
+      "kim_a5ae13fc48296eaf"
+    ],
+    "source": "data/subjects/KIM.json#1309,5605,1309,5605",
+    "ipucu": "Vinterize soğuk, rafine kimyasal işlem."
+  },
+  {
+    "id": "kim_6e326dc240dd2285",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "Ppm",
+    "term_b": "Hacimce yüzde",
+    "pattern_a": "(?<!\\w)ppm(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)hacimce yüzde(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Ppm milyonda birimdir (çok seyreltik); hacimce yüzde yüz bölünmüş hacim oranıdır.",
+    "concept_ids": [
+      "kim_616c1af8cc7f4556",
+      "kim_ffdd4d77f09d446d"
+    ],
+    "source": "data/subjects/KIM.json#1295,6973,8340,2811",
+    "ipucu": "Ppm çok küçük, yüzde daha büyük derişim."
+  },
+  {
+    "id": "kim_22fdd43dcd71caf9",
+    "relation_type": "confused",
+    "domain": "KIM",
+    "term_a": "Sert su",
+    "term_b": "Kireç",
+    "pattern_a": "(?<!\\w)sert su(?:['’]?\\w{0,5})(?!\\w)",
+    "pattern_b": "(?<!\\w)kireç(?:['’]?\\w{0,5})(?!\\w)",
+    "fark": "Sert su Ca/Mg iyonları içeren sudur; kireç bu iyonların oluşturduğu tortudur.",
+    "concept_ids": [
+      "kim_17cc0a9f4d58a956",
+      "kim_342f64694ed4c02b",
+      "kim_841d61a6b62fcdc6",
+      "kim_b343f0397d80fbc7",
+      "kim_bilesik_ve_yaygin_adlar_d1",
+      "kim_plazma_ve_su",
+      "kim_temizlik_polimer_gida"
+    ],
+    "source": "data/subjects/KIM.json#231,1308,1746,227,231,783",
+    "ipucu": "Sert su çözelti, kireç çökelti."
+  }
+]

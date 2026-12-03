@@ -4,7 +4,7 @@ import {
   type OpenRoom, type RoomSnapshot, type ClassroomRpc, type SnapshotRpc,
 } from '../../data/classroom.ts';
 import type { AuthSession } from '../../data/supabase-auth.ts';
-import { ensureFreshSession, getActiveSession } from '../welcome/cloud-sync.ts';
+import { ensureFreshSession, getActiveSession } from '../../app/auth-bridge.ts';
 import { clearRoomSession, loadPendingAnswers, loadRoomSession, savePendingAnswers, saveRoomSession,
   type PendingAnswers, type RoomSession } from './session-store.ts';
 import { acknowledgeAnswers, emptyRoomState, mergeSnapshotIntoState } from './room-model.ts';
@@ -168,7 +168,7 @@ export class RoomService {
         ['ROOM_CLOSED', 'ROOM_NOT_FOUND', 'CONNECTION_REPLACED', 'FORBIDDEN', 'AUTH_REQUIRED', 'CLIENT_OUTDATED'].includes(error.code);
       if (fatal) {
         this.disconnect();
-        showRoomToast('Oturum bağlantısı', this.errorText(error));
+        showRoomToast('Sınıf bağlantısı', this.errorText(error));
       }
       this.state = { ...this.state, connection: fatal ? 'error' : 'reconnecting', error: this.errorText(error) };
       this.notify();
@@ -282,7 +282,7 @@ export class RoomService {
     this.stopTimer();
     if (!this.autoPoll || !this.session) return;
     const base = this.state.isHost ? 2000 : 5000;
-    this.timer = setTimeout(() => { void this.refresh(); }, delay ?? Math.min(30000, base * 2 ** this.failures));
+    this.timer = setTimeout(() => { void this.refresh(); }, delay ?? Math.min(30000, base * 2 ** this.failures) + Math.floor(Math.random() * 1500));
   }
   private notify(): void { for (const listener of this.listeners) listener(this.state); }
 }

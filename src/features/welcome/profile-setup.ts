@@ -61,3 +61,11 @@ export function renderProfileSetup(ctx: SetupContext, stepId: string, required: 
   const last = index === steps.length - 1;
   return `<div class="ps-container"><header class="ps-topbar">${required ? '' : '<button type="button" class="ps-back-btn" data-action="cancel-profile-edit-mode">Vazgeç</button>'}<h1 class="ps-title">${escapeHtml(step.title)}</h1></header><div class="ps-section"><p class="ps-lead">${escapeHtml(step.subtitle)}</p>${step.render(ctx)}</div><footer class="ps-footer">${index > 0 ? '<button type="button" class="rp-clear-btn" data-action="setup-prev-step">Geri</button>' : ''}<button type="button" class="rp-save-btn" ${last ? 'id="btnSaveResponsibleCourses" data-action="save-responsible-courses"' : 'data-action="setup-next-step"'} ${step.canProceed(ctx) ? '' : 'disabled'}>${last ? 'Kaydet' : 'Devam Et'}</button></footer></div>`;
 }
+
+export function renderInlineProfileEditor(ctx: SetupContext): string {
+  return `<div class="ps-inline-editor"><h3>Program</h3>${SETUP_STEPS[0]?.render(ctx) ?? ''}
+    <h3>Dersler</h3><p class="ps-lead">Sorumlu olduğun dersleri ve dönemleri seç.</p>
+    ${SETUP_STEPS[1]?.render(ctx) ?? ''}${needsTerms(ctx) ? SETUP_STEPS[2]?.render(ctx) ?? '' : ''}
+    <footer class="ps-footer"><button type="button" class="rp-clear-btn" data-action="cancel-profile-edit-mode">İptal</button>
+    <button type="button" class="rp-save-btn" id="btnSaveResponsibleCourses" data-action="save-responsible-courses" ${termsValid(ctx) ? '' : 'disabled'}>Kaydet</button></footer></div>`;
+}

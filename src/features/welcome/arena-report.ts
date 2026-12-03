@@ -12,21 +12,21 @@ import {
   type SubjectMetric,
   type TermMetric,
 } from '../../shared/study-metrics.ts';
-import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { renderInstitutionalCourseSummaryHtml } from './course-analytics-summary.ts';
 import { isAuthenticated } from './study-session.ts';
 import { renderGuestArena } from './guest-arena.ts';
 import { getSubjectsForProgram, initProfileScreen } from './profile-screen.ts';
 
 let backgroundLoadPromise: Promise<void> | null = null;
+let backgroundGeneration = -1;
 let arenaInitialized = false;
 
 export function initArenaReport(): void {
   if (arenaInitialized) return;
   arenaInitialized = true;
   initProfileScreen(() => renderArenaReport());
-  onStateChange('answer:marked', () => renderArenaReport());
-  onStateChange('progress:changed', () => renderArenaReport());
+  (['answer:marked', 'progress:changed', 'organization:changed'] as const).forEach(ev => onStateChange(ev, () => renderArenaReport()));
   onStateChange('booklet:refresh', () => {
     if (typeof document !== 'undefined' && document.body.classList.contains('welcome-active')) {
       renderArenaReport();
@@ -224,19 +224,28 @@ function renderTotalHeader(metrics: StudyMetrics, isAnalyzing: boolean): string 
 }
 
 function triggerBackgroundResolution(generation: number, targetSubjectIds: readonly string[]): void {
-  if (backgroundLoadPromise) return;
+  if (backgroundLoadPromise && backgroundGeneration === generation) return;
   const missing = targetSubjectIds.filter(id => !loadedSubjects.has(id));
   if (missing.length === 0) return;
 
-  backgroundLoadPromise = Promise.allSettled(missing.map(id => loadSubjectData(id))).then(() => {
-    backgroundLoadPromise = null;
-    if (state.studyGeneration === generation) renderArenaReport(false);
+  backgroundGeneration = generation;
+  const p = Promise.allSettled(missing.map(id => loadSubjectData(id))).then(() => {
+    if (backgroundLoadPromise === p) backgroundLoadPromise = null;
+    renderArenaReport(state.studyGeneration !== generation);
   });
+  backgroundLoadPromise = p;
 }
 
 export function renderArenaReport(allowBackgroundLoad = true): void {
   const container = document.getElementById('welcomeArenaReport');
   if (!container || renderGuestArena(container)) return;
+
+  const subjectsContainer = document.getElementById('welcomeArenaSubjects');
+  if (isInstitutionalStaff(state.organization) && state.organization) {
+    container.innerHTML = renderInstitutionalCourseSummaryHtml(state.organization, state.institutionStats);
+    if (subjectsContainer) subjectsContainer.innerHTML = '';
+    return;
+  }
 
   const programSubjects = getSubjectsForProgram(state.programMode);
   const allowedIds = new Set(programSubjects.map(s => s.id));
@@ -286,12 +295,6 @@ export function renderArenaReport(allowBackgroundLoad = true): void {
     `;
   }
 
-  const subjectsContainer = document.getElementById('welcomeArenaSubjects');
-  if (canUseInstitutionalFeature(state.organization, 'course_analytics') && state.organization) {
-    container.innerHTML = renderInstitutionalCourseSummaryHtml(state.organization, state.institutionStats);
-    if (subjectsContainer) subjectsContainer.innerHTML = '';
-    return;
-  }
   container.innerHTML = `<div class="arena-report">${renderSkyRankStripHtml(state.waterStreak)}${renderTotalHeader(metrics, isAnalyzing)}${renderArenaCallout(metrics)}</div>`;
   if (subjectsContainer) subjectsContainer.innerHTML = listHtml;
 }

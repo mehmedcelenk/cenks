@@ -86,19 +86,18 @@ export function renderBookletPages(targetQuestionId = null) {
   disconnectBookletPagination();
 
   if (state.contentViewMode === 'notes') {
-    container.innerHTML = `
-      <div style="background:var(--paper-bg); border:1px dashed var(--paper-border); padding:50px 20px; text-align:center; border-radius:16px; color:var(--paper-text-muted); max-width:540px; margin:40px auto; box-shadow:0 8px 30px rgba(0,0,0,0.04);">
-        <div style="font-size:38px; margin-bottom:12px;">📝</div>
-        <div style="font-size:17px; font-weight:800; color:var(--paper-text); margin-bottom:8px;">Ders Notları</div>
-        <div style="font-size:13px; line-height:1.6; margin-bottom:18px; color:var(--paper-text-muted);">Bu ders için özet konu notları hazırlanıyor. Çok yakında burada ders notları yer alacaktır.</div>
-        <button class="btn-primary" data-action="set-content-view" data-view="questions" style="padding:9px 20px; font-size:12.5px; border-radius:10px; cursor:pointer; background:var(--brand-accent); color:#fff; border:none; font-weight:700;">❓ Sorulara Dön</button>
-      </div>
-    `;
+    container.innerHTML = `<div data-catalog-host><div style="background:var(--paper-bg); border:1px dashed var(--paper-border); padding:44px 20px; text-align:center; border-radius:16px; color:var(--paper-text-muted); max-width:520px; margin:40px auto;">
+      <div style="font-size:15px; font-weight:800; color:var(--paper-text); margin-bottom:10px;">Kütüphane modülü şu an etkin değil.</div>
+      <button type="button" class="btn-primary" data-action="set-booklet-filter" data-filter="all" style="padding:9px 20px; font-size:12.5px; border-radius:10px; cursor:pointer; background:var(--brand-accent); color:#fff; border:none; font-weight:700;">📝 Sorulara Dön</button>
+    </div></div>`;
+    document.dispatchEvent(new CustomEvent('catalog:mount', { detail: container.firstElementChild }));
     return;
   }
 
   if (state.bookletQuestions.length === 0) {
-    if (state.bookletFilterMode === 'rematch' || state.bookletFilterMode === 'incorrect') {
+    if (state.questionSourceMode === 'variants' && state.variantData.length === 0) {
+      container.innerHTML = '<div class="variant-empty">Bu ders için oyunlaştırılmış soru bulunamadı. Çıkmış Sorular moduna dönün veya MAT/FIZ gibi desteklenen bir ders seçin.</div>';
+    } else if (state.bookletFilterMode === 'rematch' || state.bookletFilterMode === 'incorrect') {
       container.innerHTML = `
         <div style="background:var(--paper-bg); border:1px dashed var(--paper-border); padding:50px 20px; text-align:center; border-radius:16px; color:var(--paper-text-muted); max-width:540px; margin:40px auto; box-shadow:0 8px 30px rgba(0,0,0,0.04);">
           <div style="font-size:36px; margin-bottom:12px;">🏆</div>
@@ -147,7 +146,7 @@ export function renderBookletPages(targetQuestionId = null) {
           <span class="exam-name-title">${escapeHtml(headerMeta.examTitle)}</span>
         </div>
         <div class="page-header-right">
-          <span class="page-badge-code">${badgeCode} • ${state.bookletQuestions.length} SORU</span>
+          <span class="page-badge-code">${escapeHtml(badgeCode)} • ${state.bookletQuestions.length} SORU</span>
         </div>
       </div>
 

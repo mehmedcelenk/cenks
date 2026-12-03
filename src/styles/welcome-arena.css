@@ -227,3 +227,18 @@ body.in-room-session .console-nav-room-panel {
   opacity: 1;
 }
 
+
+@keyframes revansFlame {
+  0%, 100% { transform: scale(1) rotate(-3deg); filter: drop-shadow(0 0 3px rgba(249, 115, 22, 0.55)); }
+  50% { transform: scale(1.14) rotate(3deg); filter: drop-shadow(0 0 7px rgba(239, 68, 68, 0.75)); }
+}
+.revans-flame {
+  display: inline-block;
+  color: #f97316;
+  flex-shrink: 0;
+  transform-origin: bottom center;
+  animation: revansFlame 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .revans-flame { animation: none; }
+}

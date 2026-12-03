@@ -1,0 +1,524 @@
+[
+  {
+    "title": "Mantık: Önermeler ve Bileşik Bağlaçlar (∧, ∨, ⇒)",
+    "text": "Kesin olarak **Doğru ($1$)** ya da **Yanlış ($0$)** hüküm bildiren cümlelere **önerme** denir (Harezmi'nin kurduğu bu $0\\text{-}1$ mantığı günümüz bilgisayar işlemcilerinin ve yapay zekânın temelidir).\n• **Ve ($p \\wedge q$):** Çarpma gibidir, yalnız $1 \\wedge 1 \\equiv 1$'dir.\n• **Veya ($p \\vee q$):** Toplama gibidir, yalnız $0 \\vee 0 \\equiv 0$'dır.\n• **İse ($p \\Rightarrow q$):** **100 Kuralı** $\\to$ Yalnız $1 \\Rightarrow 0 \\equiv 0$'dır!\n💡 İpucu: $p \\Rightarrow q \\equiv p' \\vee q$, De Morgan: $(p \\vee q)' \\equiv p' \\wedge q'$. $n$ önerme için $2^n$ doğruluk durumu vardır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Bölünebilme Kuralları (2, 3, 4, 5, 9, 10, 11)",
+    "text": "Uzun bölme işlemi yapmadan bir sayının kalansız bölünüp bölünmediğini şıp diye bulma kurallarıdır:\n• **$5$ ile:** Son rakamı **$0$ veya $5$** olmalıdır; **$2$ ile:** Son rakamı çift olmalıdır.\n• **$3$ ve $9$ ile:** **Rakamları toplamı** $3$'ün veya $9$'un katı olmalıdır.\n💡 İpucu: Önce **son basamağı** ilgilendiren kuraldan ($2, 5, 10$) başla, sonra rakamlar toplamına ($3$ veya $9$) geç!",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Mutlak Değer (|x|) ve Denklemleri",
+    "text": "Bir sayının sayı doğrusunda $0$'a olan **uzaklığıdır**. Evimizden okula olan mesafe eksi olamayacağı için, mutlak değer **çamaşır makinesi** gibi içindeki negatif sayıyı da pozitif ($+$) çıkarır.\n💡 İpucu: Kural: $|x| = a \\Rightarrow x = a \\text{ veya } x = -a$'dır. İçerisi negatifse ($x < 0$) dışarı çıkarken **önüne eksi ($-$) alarak** pozitifleşir ($|x| = -x$).",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Polinomlar ve Çarpanlara Ayırma (Özdeşlikler)",
+    "text": "$P(x)$ ifadesinin **polinom** olabilmesi için $x$'in üslerinin mutlaka **doğal sayı ($\\mathbb{N} = \\{0, 1, 2, \\dots\\}$)** olması gerekir ($x^{-2}$ veya $\\sqrt{x}$ polinom olamaz!).\n💡 İpucu: **Sabit terim** için $x = 0$ yazılır $\\to P(0)$; **Katsayılar toplamı** için $x = 1$ yazılır $\\to P(1)$! İki kare farkı: $x^2 - y^2 = (x - y)(x + y)$.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "İkinci Dereceden Denklemler, Diskriminant (Δ) ve Karmaşık Sayılar",
+    "text": "$ax^2 + bx + c = 0$ denkleminde köklerin varlığını **Diskriminant ($\\Delta = b^2 - 4ac$)** belirler ($\\Delta > 0$ iki farklı gerçek kök, $\\Delta = 0$ çakışık/eşit kök, $\\Delta < 0$ gerçek kök yok, karmaşık kök vardır).\n💡 İpucu: **Kökler Toplamı** $x_1 + x_2 = -\\frac{b}{a}$, **Kökler Çarpımı** $x_1 \\cdot x_2 = \\frac{c}{a}$. Karmaşık sayılarda **$i^2 = -1$**'dir; $z = a + bi$'nin eşleniği $\\bar{z} = a - bi$ (yalnız $i$'nin işareti değişir!).",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "İkinci Dereceden Denklemler ve Diskriminant",
+    "text": "ax^2 + bx + c = 0 denkleminde köklerin varlığını diskriminant (Δ = b^2 - 4ac) belirler.\n💡 İpucu: Δ > 0 ise 2 farklı reel kök; Δ = 0 ise çakışık (tek) reel kök; Δ < 0 ise REEL KÖK YOKTUR (karmaşık sayılar devreye girer).",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "üçgende yükseklik ve alan bağıntısı",
+    "text": "Üçgenin alanı = (taban × yükseklik) / 2. Bir kenara indirilen dikme o kenarın yüksekliğidir.\n💡 İpucu: Alan ve bir yükseklik verilmişse tabanı bul; aynı üçgenin farklı taban-yükseklik çiftleri aynı alanı verir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "bileşke fonksiyon",
+    "text": "(f∘g)(x) = f(g(x)); önce g, sonra f uygulanır.\n💡 İpucu: Verilen eşitlikte (f∘g)(x) yerine f(g(x)) yaz, f'in kuralını kullanıp g'yi yalnız bırak.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "deneysel olasılık",
+    "text": "Bir olayın gerçekleşme sayısının toplam deneme sayısına oranı. Formül: deneysel olasılık = (olayın gerçekleşme sayısı) / (toplam tekrar sayısı).\n💡 İpucu: Tabloda '5 gelme' sayısını (4) toplam tekrara (20) böl → 4/20 = 1/5.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "çözüm kümesi",
+    "text": "Bir denklemi sağlayan tüm köklerin oluşturduğu küme. İkinci dereceden denklemde en fazla iki eleman bulunur.\n💡 İpucu: Çarpanlara ayır (x−10)(x+3)=0 → kökler 10 ve −3 → küme {−3, 10}.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "kök",
+    "text": "Denklemde yerine konunca eşitliği sağlayan sayı. İkinci dereceden ax²+bx+c=0 denkleminde kökler diskriminant Δ=b²−4ac ile bulunur; Δ<0 ise kökler karmaşık sayıdır.\n💡 İpucu: x²+6x+10=0 → Δ=36−40=−4 → kökler (−6±2i)/2 = −3±i.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "ikinci dereceden denklem",
+    "text": "ax²+bx+c=0 (a≠0) biçimindeki denklem. Kökler toplamı −b/a, kökler çarpımı c/a'dır.\n💡 İpucu: Kökleri verilen denklemi kur: x² − (toplam)x + (çarpım) = 0. Kökler 3 ve −7 → toplam −4, çarpım −21 → x²+4x−21=0.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "ikinci dereceden denklemin kökleri",
+    "text": "Kökleri verilen ikinci dereceden denklemi kurmak için köklerin toplamı ve çarpımı kullanılır. Kökler $x_1, x_2$ ise denklem $x^2 - (x_1+x_2)x + x_1 x_2 = 0$ biçimindedir.\n💡 İpucu: Kökler $-4$ ve $2$ ise toplam $-2$, çarpım $-8$; denklem $x^2 + 2x - 8 = 0$ olur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "kökler toplamı ve çarpımı",
+    "text": "ax² + bx + c = 0 denkleminde kökler toplamı x₁ + x₂ = -b/a, kökler çarpımı x₁·x₂ = c/a'dır.\n💡 İpucu: Köklerle ilgili eşitlik verilirse -b/a ve c/a'yı yerine yaz.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "bileşik önerme",
+    "text": "İki veya daha fazla önermenin ∧, ∨, ⇒, ⇔ bağlaçlarıyla birleşmesiyle oluşan önerme. Sadeleştirmede 1∨p=1, 0∧p=0, p⇒q ≡ p'∨q kuralları kullanılır.\n💡 İpucu: '1 ⇒ p' her zaman 1'dir; 1 ile ∨ bağlanan her şey 1 olur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Üslü ifade",
+    "text": "a^n, a sayısının n kez çarpımı. Kurallar: a^m·a^n = a^(m+n), (a^m)^n = a^(mn), a^0 = 1.\n💡 İpucu: Tabanları eşitle, üsleri işle.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Denklem sistemi (lineer iki bilinmeyenli)",
+    "text": "İki (veya daha çok) denklemin aynı anda sağlandığı (x, y) ikililerini bulma işidir. Yok etme (taraf tarafa toplama/çıkarma) veya yerine koyma yöntemi kullanılır. Çözüm kümesi {(x, y)} biçiminde yazılır.\n💡 İpucu: Katsayıları eşitleyip taraf tarafa çıkar; bir bilinmeyen hemen düşer.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Düzgün Dörtyüzlü",
+    "text": "Tüm yüzleri eşkenar üçgen olan katı cisimdir. Yüzey alanı = 4 * (Kenar^2 * √3 / 4) formülüyle bulunur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Sayma temel ilkesi (çarpma kuralı) ile aralıkta sayı yazma",
+    "text": "Basamakları sırayla doldur; her basamaktaki seçenek sayısını çarp. Aralık ve tek/çift şartı varsa önce son basamağı (birler) belirle, sonra diğerlerini.\n💡 İpucu: Kısıtlı basamaktan başla (genelde birler basamağı).",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Üçgen Eşitsizliği",
+    "text": "Bir üçgenin oluşması için herhangi bir kenar uzunluğu, diğer iki kenarın toplamından küçük ve farkından büyük olmalıdır. |a-b| < c < a+b formülüyle kenar aralığı bulunur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Binom Açılımı Genel Terim",
+    "text": "(a+b)^n açılımındaki (r+1). terim T_{r+1} = C(n,r) * a^{n-r} * b^r formülüyle bulunur. Katsayıyı bulmak için r değeri doğru seçilmeli ve işaret kontrol edilmelidir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Birim Fonksiyon",
+    "text": "Her girdi değerini kendisine eşleyen fonksiyondur. Kuralı f(x) = x'tir. Grafik orijinden geçen eğimi 1 olan doğrudur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Sabit Fonksiyon",
+    "text": "Tanım kümesindeki her elemanı aynı görüntüye gönderen fonksiyondur. Kuralı f(x) = k (k sabit) şeklindedir. Grafik x eksenine paralel yatay bir doğrudur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Doğrunun Eksenleri Kesişimi",
+    "text": "Doğru denkleminde y=0 yazılarak x ekseni kesim noktası, x=0 yazılarak y ekseni kesim noktası bulunur. f(x)=mx+n ise y kesimi n, x kesimi -n/m'dir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Polinomlarda Özdeşlik",
+    "text": "İki polinomun özdeş olması için aynı dereceli terimlerin katsayılarının eşit olması gerekir. Bu eşitliklerden bilinmeyenler tek tek bulunur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Rasyonel İfade Sadeleştirme",
+    "text": "Pay ve payda çarpanlarına ayrılır. Ortak çarpanlar sadeleştirilir. Payda sıfır olmamalıdır. Kareler farkı (a^2-b^2) ve tam kare (a^2±2ab+b^2) özdeşlikleri sık kullanılır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Eşlenik Kök",
+    "text": "Katsayıları reel sayı olan bir polinom denkleminde, karmaşık köklerden biri a+bi ise diğeri mutlaka a-bi'dir. Sanal birim i'nin işareti değişir, reel kısım sabit kalır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Köklerden Denklem Yazma",
+    "text": "Kökleri x1 ve x2 olan ikinci dereceden denklem: x² - (x1+x2)x + (x1·x2) = 0 formülüdür. Toplam negatif, çarpım pozitif işaretli gelir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Paralelkenar Kenar Eşitliği",
+    "text": "Paralelkenarda karşılıklı kenar uzunlukları birbirine eşittir. |AB| = |CD| ve |BC| = |DA| kuralı, bilinmeyenleri bulmak için temel denklemdir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Üslü Sayılarda Ortak Taban",
+    "text": "Farklı tabanlı üslü sayıları işlemek için ortak tabana çevrilir. 25=5², 8=2³, 4=2² gibi. (a^m)^n = a^(m·n) kuralı kullanılarak toplama/çarpma yapılabilir hale getirilir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "fonksiyonun sıfırı",
+    "text": "f(x)=0 denklemini sağlayan x değeri; grafiğin x eksenini kestiği nokta.\n💡 İpucu: Sıfırı bulmak için f(x)=0 yaz ve x'i çöz.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "8 ile Bölünebilme Kuralı",
+    "text": "Bir doğal sayının 8 ile tam bölünebilmesi için son üç basamağının oluşturduğu sayının 8 ile tam bölünmesi gerekir. Kalan bulmak için de son üç basamağın 8'e bölümünden kalan yeterlidir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Trigonometrik Oranlar",
+    "text": "$\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$, $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$, $\\tan 120^\\circ = -\\sqrt{3}$ değerleri ezberlenmelidir. Toplamda $\\sqrt{3} - \\sqrt{3} = 0$ sonucu çıkar.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Dıştan Oranla Bölme",
+    "text": "Bir doğru parçasının uç noktaları dışındaki bir noktanın, bu uç noktaları belirli bir oranda ayırmasıdır. A(x1,y1) ve B(x2,y2) noktalarını dıştan m:n oranında bölen C noktası için formül: C = (m*x2 - n*x1)/(m-n), (m*y2 - n*y1)/(m-n) şeklindedir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Doğru Denklemi (İki Noktadan Geçen)",
+    "text": "A(x1,y1) ve B(x2,y2) noktalarından geçen doğrunun eğimi m = (y2-y1)/(x2-x1) ile bulunur. Doğru denklemi y - y1 = m(x - x1) formülünden yazılır. Bir noktanın doğru üzerinde olup olmadığı, koordinatların bu denklemi sağlayıp sağlamadığına bakılarak kontrol edilir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Üslü Sayılarda Eşitlik",
+    "text": "Farklı tabanlı üslü ifadeler, ortak tabana veya bilinen bir değere (örn: 2^x = a) dönüştürülerek sadeleştirilir. 4^x = (2^2)^x = (2^x)^2 ve 2^(x+4) = 2^x * 2^4 kuralları kullanılarak ifade, verilen a değeri cinsinden yazılır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Özel Dörtgenlerde Alan",
+    "text": "Kare alanı kenar^2, dikdörtgen alanı uzun kenar * kısa kenar formülüyle bulunur. Şekil sorularında verilen toplam uzunluk ve çarpım bilgileri (x+y ve x*y) kullanılarak (x+y)^2 veya x^2+y^2 gibi özdeşliklerden alanlar türetilebilir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Mutlak Değer Fonksiyonu Özellikleri",
+    "text": "f(x) = |ax+b| fonksiyonunun görüntü kümesi [0, ∞) dir. Sıfır noktası (tepe noktası) ax+b=0 denkleminin köküdür. x bu kökten küçükse fonksiyon azalan, büyükse artandır. Mutlak değer negatif olamayacağı için minimum nokta vardır, maksimum nokta yoktur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Doğrusal Eşitsizlik Çözümü",
+    "text": "f(x) < 0 gibi eşitsizliklerde, önce f(x)=0 denkleminin kökü bulunur. Sonra sayı doğrusunda işaret tablosu oluşturulur veya test noktası kullanılarak eşitsizliğin sağlandığı aralık belirlenir. Katsayı pozitifse, kökün sol tarafı negatif, sağ tarafı pozitiftir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "ikizkenar üçgen",
+    "text": "İki kenarı eşit olan üçgene ikizkenar üçgen denir. Eşit kenarların karşısındaki açılar da eşittir; taban açıları eşittir.\n💡 İpucu: Eşit kenarları işaretle, hemen karşılarındaki açıları da eşitle; soru genelde bu eşitlikten açı denklemi kurar.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "dik üçgende tanjant",
+    "text": "Bir dik üçgende bir dar açının tanjantı, o açının karşısındaki dik kenarın komşu dik kenara oranıdır: tan = karşı / komşu.\n💡 İpucu: 'Karşı bölü komşu' diye ezberle; açıyı bul, karşısındaki ve yanındaki dik kenarları yaz, oranla.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "üs (kuvvet) kuralları",
+    "text": "Üs kuralları: (a^m)^n = a^(m·n), a^m · a^n = a^(m+n), a^m / a^n = a^(m-n), a^(-n) = 1/a^n. Parantez yoksa üs yalnızca hemen solundaki sayıya aittir: -3² = -9, (-3)² = 9.\n💡 İpucu: Önce parantez ve işaretleri netleştir; negatif üssü paydaya at, sonra üsleri topla-çıkar. Tabanları aynı yap, işaretleri en sonda belirle.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Çevre",
+    "text": "Bir kapalı geometrik şeklin kenar uzunlukları toplamıdır. Dikdörtgen için formülü 2·(a+b) şeklindedir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Ters Fonksiyon Algoritması",
+    "text": "f(x)=y denkleminde x ve y yer değiştirilir, y yalnız bırakılır. Orijinal fonksiyondaki 'x+2' gibi ifadeler, tersinde payda veya payda değişimle 'x-1' gibi karşılık bulur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Dikdörtgen Alanı ve Üçgen İlişkisi",
+    "text": "Dikdörtgen köşegeninden kesilince oluşan iki eş dik üçgenden birinin alanı, dikdörtgenin alanının yarısıdır. Alan = (Kenar1 * Kenar2) / 2 formülü kullanılır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Tekrarlı Kombinasyon (Aynı Elemanlı Seçim)",
+    "text": "n denemeden r tanesinin belirli bir sonucu (örn: tura) gösterdiği durum sayısı C(n,r) formülüyle bulunur. Sıra önemli değildir, sadece kaç tane olduğu önemlidir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Permütasyonun Çarpım Formu",
+    "text": "n elemandan r tanesinin sıralı seçimi P(n,r) = n!/(n-r)! formülüdür. Akış şemalarında bu, n'den başlayıp (n-r+1)'e kadar inen ardışık sayıların çarpımı olarak kodlanır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "İki Nokta Arası Uzaklık",
+    "text": "A(x1,y1) ve B(x2,y2) noktaları arası uzaklık |AB| = √[(x2-x1)² + (y2-y1)²] formülüyle bulunur. Yatay ve dikey farkların kareleri toplamının karekökü alınır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "en kısa yol sayma",
+    "text": "Dik sokaklarda yalnız sağa ve yukarı giderek bir noktadan diğerine giden yol sayısı. Toplam adım sayısının faktöriyeli, yatay ve dikey adım sayılarının faktöriyellerine bölünür.\n💡 İpucu: A→B ve B→C ayrı ayrı sayılıp çarpılır (çarpma kuralı).",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Çemberin çevresi",
+    "text": "Çemberin bir tur boyunca uzunluğudur ve çap ile π sayısının çarpımına ya da yarıçapın 2π katına eşittir. Formülü 2πr veya πd biçiminde yazılır.\n💡 İpucu: Yarıçapı 2π ile ya da çapı π ile çarp; π yerine soruda verilen değeri kullan.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Yüzey Alanı",
+    "text": "Bir katı cismin tüm yüzlerinin alanlarının toplamıdır.\n💡 İpucu: Dikdörtgenler prizmasında yüzey alanı, 2(ab + ac + bc) formülüyle bulunur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Doğrunun Denklemi",
+    "text": "ax + by + c = 0 biçiminde yazılan ve düzlemde bir doğruyu tanımlayan denklemdir.\n💡 İpucu: c = 0 ise doğru orijinden geçer.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Orijin",
+    "text": "Koordinat sisteminde x ve y eksenlerinin kesiştiği (0, 0) noktasıdır.\n💡 İpucu: Bir doğru orijinden geçiyorsa denkleminde sabit terim sıfırdır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Nokta",
+    "text": "En küçük geometrik varlık olup yalnızca konum belirtir; koordinatlarla (x, y) gösterilir.\n💡 İpucu: Bir nokta doğru üzerindeyse denklemini sağlar.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "rastgele",
+    "text": "Her sonucun gerçekleşme şansının eşit olduğu, önceden belirlenmemiş seçim şeklidir. Olasılık hesaplarında temel varsayımdır.\n💡 İpucu: Rastgele seçimde her elemanın seçilme şansı eşittir; bu, olasılık formülünün temelidir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "terim",
+    "text": "Bir sayı örüntüsünde sıranın her bir elemanına terim denir; n. terim ise örüntünün kuralına göre hesaplanır.\n💡 İpucu: n yerine 1, 2, 3 yazarak bulduğun formülü kontrol edebilirsin.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "düzgün çokgen",
+    "text": "Bütün kenar uzunlukları ve bütün iç açı ölçüleri eşit olan çokgendir.\n💡 İpucu: Düzgün çokgenin iç açıları toplamı (n−2)·180° formülüyle hesaplanır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "İşlem Sırası",
+    "text": "Birden fazla işlem içeren ifadelerde hangi işlemin önce yapılacağını belirleyen kuraldır. Parantez içi, üslü ifadeler, çarpma-bölme ve toplama-çıkarma sırasıyla yapılır.\n💡 İpucu: Çarpma/bölme her zaman toplama/çıkarmadan önce gelir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "indirim",
+    "text": "Bir ürünün fiyatından belirli bir oranda yapılan eksiltme, yani fiyat düşürmedir. İndirim oranı yüzde ile verilir ve etiket fiyatı üzerinden hesaplanır.\n💡 İpucu: İndirimli fiyat = Etiket fiyatı × (1 - indirim oranı) formülüyle bulunur; etiket fiyatı soruluyorsa ters işlem yapılır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "bölünebilme kuralı",
+    "text": "Bir sayının hangi sayılara kalansız bölündüğünü, sayıyı tam bölmeden anlamayı sağlayan kurallardır.\n💡 İpucu: 9 ile bölünebilme için rakamları toplamı 9'un katı olmalıdır; 10 ile bölünebilme için birler basamağı 0 olmalıdır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Üçgende Kenar Bağıntısı",
+    "text": "Bir üçgende iki kenarın uzunlukları toplamı üçüncü kenardan büyük, farkı ise üçüncü kenardan küçüktür. Bu kural, üçgenin çizilebilme şartıdır.\n💡 İpucu: |a − b| < üçüncü kenar < a + b aralığındaki tam sayıları say.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Sayı Örüntüsü",
+    "text": "Belirli bir kurala göre sıralanan sayılar dizisidir. Kural genellikle sabit bir artış veya çarpım ilişkisidir.\n💡 İpucu: Ardışık terimler arasındaki farkı bul; fark sabitse kural 'önceki sayı + fark'tır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Adım",
+    "text": "Örüntüdeki her bir sıra konumudur; n. adım, dizinin n. terimidir. Örüntü kuralı genellikle adım numarasına bağlı bir formülle yazılır.\n💡 İpucu: Adım numarasını n ile gösterip terimi n cinsinden yazınca istenen adım kolayca bulunur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Tam Sayılarda İşlem",
+    "text": "Pozitif ve negatif sayıların toplama, çıkarma, çarpma ve bölme işlemleridir. İşaret kurallarına dikkat edilerek yapılır.\n💡 İpucu: Aynı işaretli sayılar toplanınca işaret korunur; ters işaretlilerde büyük olanın işareti sonuca geçer.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Dikdörtgenin Çevresi",
+    "text": "Dikdörtgenin çevre uzunluğu, kısa ve uzun kenar uzunluklarının toplamının 2 katıdır: 2 · (x + y).\n💡 İpucu: Çevre formülünde kenarları topladıktan sonra 2 ile çarpmayı unutma; sadece 2'ye bölmek hatalıdır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "şekil örüntüsü",
+    "text": "Şekillerin belirli bir kurala göre sıralanıp tekrarlandığı dizidir. Her adımda şekillerin sayısı veya yapısı aynı kurala göre değişir.\n💡 İpucu: Adım sayısını kuraldaki n yerine koyarak o adımdaki şekil sayısı bulunur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "yüzde indirimi",
+    "text": "Bir ürünün satış fiyatının belirli yüzdesi kadar düşürülmesidir. İndirim sonrası fiyat, satış fiyatının (100 - indirim yüzdesi)/100 katıdır.\n💡 İpucu: İndirimli fiyat = fiyat × (100 - %) ÷ 100 formülüyle hızlıca bulunur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "sayı örüntüsü terimi",
+    "text": "Sayı örüntüsünde her adıma karşılık gelen sayıdır. Terim, adım numarası n ile kural cebirsel olarak ifade edilir.\n💡 İpucu: Kuraldaki n yerine istenen adım numarası yazılarak o adımın terimi bulunur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "paralel iki doğru arasında açı",
+    "text": "İki paralel doğruyu kesen bir doğrunun oluşturduğu açılar arasında eşitlik ve bütünler olma ilişkileri vardır. Yöndeş ve ters (Z) açılar eşittir.\n💡 İpucu: Paralel doğrular arasında Z ve M kuralı açıları kullanılarak bilinmeyen açı bulunur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "dik dairesel silindir",
+    "text": "Tabanları birbirine paralel eş daireler olan ve yan yüzeyi tabanlara dik olan silindirdir.\n💡 İpucu: Hacmi π·r²·h formülüyle bulunur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "yay uzunluğu",
+    "text": "Bir çember üzerindeki iki nokta arasındaki yay parçasının uzunluğudur.\n💡 İpucu: Formülü 2πr·(a/360) şeklindedir; a merkez açının ölçüsüdür.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "bölüm",
+    "text": "Bir bölme işleminde bölenin bölünen içinde kaç kez bulunduğunu gösteren sonuçtur.\n💡 İpucu: Bölünen = bölen × bölüm + kalan bağıntısını kullan.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "kalan",
+    "text": "Bir bölme işleminde bölümden sonra artan sayıdır; kalan her zaman bölenden küçüktür.\n💡 İpucu: Kalan < bölen kuralını unutma.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "tam bölünme",
+    "text": "Bir bölme işleminde kalanın sıfır olması, yani sayının diğerine kalansız bölünebilmesidir.\n💡 İpucu: Bölünebilme kurallarını kullan; örneğin 4'e bölünme için son iki rakamın, 9'a bölünme için rakamlar toplamının 9'un katı olması gerekir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Bölme İşleminde Kalan",
+    "text": "Bir sayıyı diğerine böldüğümüzde tam bölünmeyen artan kısımdır. Bölünen = Bölen × Bölüm + Kalan bağıntısı geçerlidir.\n💡 İpucu: Kalan, bölen sayıdan daima küçüktür.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Tepe Noktası",
+    "text": "Parabolün en yüksek veya en düşük noktasıdır; fonksiyonun en büyük ya da en küçük değerini aldığı yerdir.\n💡 İpucu: Tepe noktasının x değeri -b/(2a) formülüyle bulunur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "x-Eksenine Teğet",
+    "text": "Parabolün x-eksenine yalnızca bir noktada değmesi, yani denklemin çift katlı tek kökünün olmasıdır.\n💡 İpucu: Teğetse diskriminant (Δ) sıfırdır; grafik eksene değip geri döner.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "çözüm kümesinin eleman sayısı",
+    "text": "Bir denklemi sağlayan farklı değerlerin kaç tane olduğunu belirtir.\n💡 İpucu: Eleman sayısı 1 ise denklemin tek (çift) kökü vardır, yani diskriminant sıfırdır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Paralelkenarın Alanı",
+    "text": "Paralelkenarın alanı, komşu iki kenar uzunluğu ile bu kenarlar arasındaki açının sinüsünün çarpımına eşittir: A = a·b·sin(x).\n💡 İpucu: Açı ve kenar uzunlukları verildiğinde bu formül paralelkenarın alanını hızlıca verir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Kosinüs Teoremi",
+    "text": "Bir üçgende bir kenarın karesini diğer iki kenar ve aralarındaki açıyla ilişkilendiren bağıntıdır: a² = b² + c² − 2bc·cos A.\n💡 İpucu: Açı 90° ise kosinüs terimi sıfırlanır ve bağıntı Pisagor teoremine dönüşür.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Yarım Açı Formülü",
+    "text": "Bir açının iki katının trigonometrik değerini o açının değerleriyle veren bağıntılardır; örneğin sin 2α = 2 sin α cos α.\n💡 İpucu: 44° = 2·22° gibi çift açılar sorularda sık gizlenir; ifadeyi yarım açıya çevirip sadeleştir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Dizi",
+    "text": "Sayıların belirli bir kurala göre sıralanmış listesidir; her sıradaki sayıya terim denir.\n💡 İpucu: (aₙ) yazımı bir diziyi gösterir, aₙ ise dizinin n. terimidir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Aritmetik Dizi",
+    "text": "Art arda gelen terimleri arasındaki fark sabit olan dizidir; bu sabit farka ortak fark denir.\n💡 İpucu: aₙ = a₁ + (n−1)·r formülüyle istenen terim hızla bulunur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Geometrik Dizi",
+    "text": "Art arda gelen terimleri arasındaki oranı sabit olan dizidir; bu sabit orana ortak çarpan denir.\n💡 İpucu: bₙ = b₁ · rⁿ⁻¹ formülü kullanılır; ortak çarpan r ile gösterilir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Parçalı Fonksiyon",
+    "text": "Tanım kümesinin farklı aralıklarında farklı kurallarla tanımlanan fonksiyondur.\n💡 İpucu: Soruda \\begin{cases} yazımı görülen fonksiyonlar parçalıdır; birleşim noktalarında iki kuralın değeri eşitlenir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Bileşke Fonksiyon Türevi",
+    "text": "İç içe iki fonksiyonun türevinin, zincir kuralıyla alınmış halidir.\n💡 İpucu: Önce dıştaki fonksiyon türevlenir, sonra içteki fonksiyonun türeviyle çarpılır.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "dik üçgen",
+    "text": "Bir iç açısı 90 derece olan üçgendir; dik açının karşısındaki kenara hipotenüs denir.\n💡 İpucu: Dik üçgende Pisagor bağıntısı geçerlidir: a² + b² = c².",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Çember",
+    "text": "Bir merkez noktaya eşit uzaklıktaki noktaların oluşturduğu kapalı eğridir; merkezle çevresindeki herhangi bir nokta arasındaki uzaklık yarıçaptır.\n💡 İpucu: x² + y² + Dx + Ey + F = 0 denklemi çember belirtir; merkez (-D/2, -E/2), yarıçap √(D²/4 + E²/4 - F) olur.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "noktanın noktaya göre simetrisi",
+    "text": "Bir noktanın başka bir noktaya göre simetriği, o iki noktanın orta noktasının simetri merkezi olmasıyla bulunur.\n💡 İpucu: Orta nokta formülünü iki kez kullanmak yeterlidir.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "dik dairesel koni",
+    "text": "Tabanı daire olan ve tepe noktasının taban merkezinin üzerinde bulunduğu konidir; hacmi taban alanı ile yüksekliğin çarpımının üçte biridir.\n💡 İpucu: Hacim = (1/3)·π·r²·h formülünü ezberle.",
+    "source": "data/concepts/MAT_concepts.json"
+  },
+  {
+    "title": "Geometri",
+    "text": "Geometri (eski adı Hendese), matematiğin uzamsal ilişkiler ile ilgilenen alt dalıdır. Geometri sözcüğü, Eski Yunanca γεωμετρῐ́ᾱ (geōmetríā) sözcüğünden köken almaktadır. (γεω- = “yeryüzü, dünya”, -μετρίᾱ = “ölçüm”)\nGeometri, arazi ölçümü sözcüklerinden türetilmiştir. Herodot (M.Ö. 450), geometrinin başlangıç yerinin Mısır olduğunu kabul eder. Ona göre geometri kavramı Mısır kö­kenlidir. Sözcüğün kullanımı da Eflatun, Aristo ve Thales'e kadar gider. Yalnız Öklid, geometri sözcüğü yerine Elements sözcüğünü yeğlemiştir. Elements sözcüğünün Yunanca karşılığı stoicheia sözcüğüdür.\nBir kümenin üzerine konan ve kümenin ögelerini birbirleriyle ilişkilendiren bir uygun yapı, geometri yapılmasını olanaklı kılar. Bir düzlemin üzerine doğal olarak konacak ve sezgisel uzaklık duygusunu gözetecek \"lise geometrisi\"nin adı Öklid geometrisidir. Bu geometrinin tarihsel olarak ilginç ve önemli bir özelliği paralellik aksiyomudur. Bu aksiyomu sağlamayan ama geri kalan tüm aksiyomları sağlayan geometrilere Öklid dışı geometriler denir. Bunlara örnek olarak Hiperbolik geometri ya da küresel geometri verilebilir. Ayrıca ölçeksiz bir cetvel, üçgen ve pergelden başka bir şey kullanmadan çalışılan ölçü dışı",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 3932
+  },
+  {
+    "title": "Öklid dışı geometri",
+    "text": "Öklit dışı geometriler, alışılmış iç çarpım formülünden ayrı bir biçimde tanımlanmış ve reel uzayla birleşmiş iç çarpım yoluyla elde edilen geometrilerdir. Bu geometrilere Galileo ve Lorentz geometrileri örnek olarak verilebilir. Lorentz geometrisinin öne çıkan farklarından biri de iç çarpımın tanımlanmasında temel maddelerden biri olan pozitif tanımlılığı sağlamamasıdır. Öklit geometrisinde vektörler tek tür iken Lorentz geometrisinde space-like, time-like ve null-like (light-like) olmak üzere 3 tür vektör bulunmaktadır.",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 556181
+  },
+  {
+    "title": "Diferansiyel geometri konularının listesi",
+    "text": "Bu diferansiyel geometri konuların bir listesidir. Ve aynı zamanda Lie grubu konularının listesi metrik geometri ve diferansiyelin sözlüğü bkz.",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1731221
+  },
+  {
+    "title": "Trigonometri tarihi",
+    "text": "Üçgenlerle ilgili erken çalışmalar, Mısır matematiği (Rhind Matematiksel Papirüsü) ve Babil matematiğinde MÖ 2. binyıla kadar izlenebilir. Trigonometri, Kushite matematiğinde de yaygındı. Trigonometrik fonksiyonların sistematik çalışması Helenistik matematikte başladı ve Helenistik astronominin bir parçası olarak Hindistan'a ulaştı. Hint astronomisinde trigonometrik fonksiyonların incelenmesi, özellikle sinüs fonksiyonunu keşfeden Aryabhata (MS 6. yüzyıl) nedeniyle Gupta döneminde gelişti. Orta Çağ boyunca, trigonometri çalışmaları İslam matematiğinde El-Hârizmî ve Ebu'l-Vefâ el-Bûzcânî gibi matematikçiler tarafından sürdürüldü. Altı trigonometrik fonksiyonun da bilindiği İslam dünyasında trigonometri bağımsız bir disiplin haline geldi. Arapça ve Yunanca metinlerin tercümeleri trigonometrinin Latin Batı'da Regiomontanus ile birlikte Rönesans'tan itibaren bir konu olarak benimsenmesine yol açtı. Modern trigonometrinin gelişimi, 17. yüzyıl matematiği (Isaac Newton ve James Stirling) ile başlayan ve Leonhard Euler (1748) ile modern biçimine ulaşan Batı Aydınlanma Çağı boyunca değişti.\nMatematiğin doğrudan doğruya astronomiden çıkmış bir kolu olan trigonometri'nin bazı ögeleri, daha Ba",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 544179
+  },
+  {
+    "title": "Trigonometrinin ana hatları",
+    "text": "Trigonometri, üçgenlerdeki kenarlar ve açılar arasındaki ilişkileri inceleyen bir matematik dalıdır. Trigonometri, bu ilişkileri tanımlayan ve dalgalar gibi döngüsel fenomenlere uygulanabilirliği olan trigonometrik fonksiyonları tanımlar.",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 2853165
+  },
+  {
+    "title": "Genelleştirilmiş trigonometri",
+    "text": "Sıradan trigonometri, ℝ2 Öklid düzlemi içindeki üçgenleri inceler. Gerçel sayılar üzerindeki sıradan Öklid geometrik trigonometrik fonksiyonları tanımlamanın birkaç yolu vardır, örneğin dik açılı üçgen tanımları, birim daire tanımları, seri tanımları, diferansiyel denklemler yoluyla tanımlar ve fonksiyonel denklemler kullanılarak tanımlar. Trigonometrik fonksiyonların genellemeleri, genellikle yukarıdaki yöntemlerden biriyle başlayıp Öklid geometrisinin gerçek sayıları dışındaki bir duruma uyarlanarak geliştirilir. Genel olarak trigonometri, her türlü geometri veya uzay içindeki nokta üçlülerinin incelenmesi olabilir. Bir üçgen en az sayıda köşeye sahip çokgendir, bu nedenle genelleştirmenin bir yönü açı ve çokgenlerin daha yüksek boyutlu analoglarını incelemektir: katı açılar ile tetrahedronlar ve n-simplices gibi politoplar.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 4256230
+  },
+  {
+    "title": "Olasılık",
+    "text": "Olasılık ya da ihtimaliyet, bir şeyin olmasının veya olmamasının matematiksel değeri veya olabilirlik yüzdesi, değeridir. Olasılık kuramı istatistik, matematik, bilim ve felsefe alanlarında mümkün olayların olabilirliği ve karmaşık sistemlerin altında yatan mekanik işlevler hakkında sonuçlar ortaya atmak için çok geniş bir şekilde kullanılmaktadır.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 305649
+  },
+  {
+    "title": "Olasılık dağılımı",
+    "text": "Bir olasılık dağılımı bir rassal olayın ortaya çıkabilmesi için değerleri ve olasılıkları tanımlar. Değerler olay için mümkün olan tüm sonuçları kapsamalıdır ve olasılıkların toplamı bire eşit olmalıdır. Örneğin, bir rassal olay olarak madeni paranın tek bir defa havaya atılıp yere düşmesi ele alınsın; değerler 'yazı' veya 'tura' veya bunlar isimsel değişken ölçeğinde ifade edilirse 0 (yazı) veya 1 (tura) olur; olasılıklar ise her iki değer için ½ olacaktır. Böylece madeni bir paranın tek bir defa atılma olayı için iki değer ve ilişkili iki olasılık bu rassal olayın olasılık dağılımı olur. Bu dağılım ayrık olasılık dağılımıdır; çünkü sayılabilir şekilde ayrı ayrı sonuçlar ve bunlara bağlı olan pozitif olasılıklar vardır.\nBir sürekli olasılık dağılımı değerleri bir sürekli olan açıklıkta tanımlar ve tek bir değer için olasılık sıfıra eşittir. Örneğin bir okçuluk sahasında atılan bir okun hedef tahtasında tek bir noktaya düşmesi olasılığı sıfırdır; çünkü geometri kuramına göre bir noktanın ne eni ne de boyu bulunmaktadır ve hedef üzerindeki varsayılan nokta sonsuz küçüklüktedir. Buna karşılık, atılan okun hedef üzerinde belli bir alana düşmesi olasılığı bulunabilir. Böylece hedefe ok",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 499680
+  },
+  {
+    "title": "Olasılık teorisi",
+    "text": "Olasılık teorisi ya da ihtimaliyet teorisi rastgele olayların analizi ile ilgilenen bir matematik bilim dalıdır. Olasılık teorisinin ana ögeleri rassal değişkenler, saf rassal süreçler, olaylar olarak sayılabilir. Bunlar ya tek olarak ortaya çıkan veya bir zaman dönemi içinde gelişerek meydana gelen, ilk görünüşü rastgele bir şekilde olan deterministik olmayan olayların veya ölçülebilir miktarların matematiksel soyutlamalarıdır. Bir madeni parayı yazı-tura denemesi için havaya atmak veya bir zarı atmak ile ortaya çıkan sonuç ilk bakışta rastgele bir olay olarak görülebilirse bile eğer birbirini takip eden rastgele olaylar tekrar tekrar ortaya çıkartılırsa incelenebilecek ve tahmin edilebilecek belirli bir istatistiksel seyir takip ettikleri görülecektir. Bu türlü olaylar ve sonuçların seyirlerini betimleyen iki temsilci matematiksel sonuç büyük sayılar yasası ve merkezsel limit teoremidir.\nİstatistik bilim dalının matematiksel temelini oluşturan olasılık teorisi, büyük veri serilerinin niceliksel analizini gerektiren birçok insan faaliyetinin incelenebilmesi ve anlaşılabilmesi için gereken temel esasları oluşturur. Bunun yanında, olasılık teorisinin yöntemleri, durumları hakkında s",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 545773
+  },
+  {
+    "title": "Esperanto/Esperanto-Türkçe Sözlük",
+    "text": "Bu sayfa altında Paul Denisowski'nin CC Attribution 3.0 lisansı altındaki ESPDIC (26 Şubat 2012) adlı Esperanto-İngilizce sözlüğünün Türkçe'ye uyarlanma çalışması yapılmaktadır.\nTürkçeleştirilen madde başları \"Tamamlanmış Çalışma\" başlığı altında verilirken, geri kalan sözcükler \"Tamamlanmamış Kısım\" başlığı altında yarıdımcı olması açısında orijinal İngilizce çevirileriyle birlikte tutulmaktadır. Kesinlikle sözcüklerin anlamını İngilizceden Türkçeye çevirmeye kalkışmayınız! ESPDIC basit yapıda kısa açıklamalı bir sözlük olduğundan, böyle bir tutumun hatalı anlam karşılıklarına yol açması kaçınılmazdır. Bunun yerine, anlamında şüpheye düştüğünüz sözcükler için bilinen Esperanto-Esperanto sözlüklere veya diğer güvenilir kaynaklara başvurabilirsiniz.",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 8683
+  },
+  {
+    "title": "Osmanlıca/Ünlülerin Yazımı",
+    "text": "Arap alfabesi, prensip olarak Latin alfabesinden farklıdır. Arap alfabesinde, her ünlü gösterilme mecburiyetinde değildir, önemli olan ünsüzlerdir. Ünlüleri göstermek, sadece okumaya yardımcı olmak içindir.\nBunun yanında, Arapçada sadece 3 ünlü bulunurken, Türkçede 8 ünlü bulunmaktadır. Bu, bazı harflerin birden fazla sesi temsil etmesine, dolayısıyla birden fazla kelimenin aynı şekilde yazılabilmesine sebep olmaktadır.",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 13112
+  },
+  {
+    "title": "Ön-Türkçe/İyelik, Belirtme ve Yönelme halleri",
+    "text": "Altıncı Ön-Türkçe dersine hoş geldiniz!",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 14301
+  }
+]

@@ -1,5 +1,6 @@
 import { resolveSelectedCourseEntries } from '../../data/course-catalog.ts';
 import { escapeHtml } from '../../shared/escape.ts';
+import { extractEditableFullName } from '../../shared/user-identity.ts';
 import { MASCOT_OPTIONS, type MascotId } from '../../shared/mascot-types.ts';
 import { MASCOT_ENABLED } from '../../shared/mascot-config.ts';
 import { renderMascotOptionSvg } from '../../shared/mascot-svgs.ts';
@@ -39,24 +40,36 @@ function getProgramLabel(mode: ProgramMode): string {
   return PROGRAM_OPTIONS.find(o => o.id === mode)?.label ?? mode;
 }
 
-function renderIdentitySection(): string {
+function renderIdentityHero(mode: ProgramMode, summaryText: string, isEditMode: boolean): string {
   const session = getActiveSession();
   const guest = isGuest() || !session;
-  const name = guest ? 'Misafir' : session.user.displayName || session.user.username || 'Kullanıcı';
-  const initials = name.trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toLocaleUpperCase('tr-TR') ?? '').join('');
-  return `<section class="ps-section ps-account"><h2 class="ps-section-label">Hesap</h2>
-    <div class="ps-account-row"><span class="ps-avatar" aria-hidden="true">${escapeHtml(initials)}</span>
-      <div class="ps-account-details"><span class="ps-identity-name" id="profileUserNameDisplay">${escapeHtml(name)}</span>
-        <span class="ps-subtitle">${escapeHtml(guest ? 'Misafir' : session.user.email || 'Hesabınla giriş yaptın')}</span>
-        ${guest ? '' : `<button type="button" class="ps-edit-name-btn" data-action="welcome-edit-name">Adı Düzenle</button>
-        <div class="ps-name-inline-wrap" id="displayNameEditor" hidden>
-          <label for="profileDisplayNameInput">Görünen ad</label>
-          <input id="profileDisplayNameInput" type="text" maxlength="80" autocomplete="name" class="ps-name-input" aria-describedby="displayNameError">
-          <button type="button" class="ps-name-save-btn" id="btnProfileNameSave" data-action="welcome-save-name">Kaydet</button>
-          <button type="button" class="rp-clear-btn" data-action="welcome-cancel-name">İptal</button>
-          <p class="welcome-name-error" id="displayNameError" role="alert"></p>
-        </div>`}
-      </div></div></section>`;
+  const fullName = guest ? '' : extractEditableFullName(session.user.displayName, session.user.username);
+  const username = guest ? '' : (session.user.username || '');
+  const displayTitle = guest ? 'Misafir' : (fullName || (username ? `@${username}` : session.user.displayName || 'Kullanıcı'));
+  const initialsSource = guest ? 'M' : (fullName || username || 'K');
+  const initials = initialsSource.trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toLocaleUpperCase('tr-TR') ?? '').join('');
+  const subtitle = guest
+    ? 'Misafir Hesap'
+    : (fullName ? (username ? `@${username}` : (session.user.email || '')) : 'Ad Soyad eklenmedi');
+  const nameEditorHtml = !guest && isEditMode
+    ? `<div class="ps-name-inline-wrap" id="displayNameEditor">
+        <label for="profileDisplayNameInput">Ad Soyad</label>
+        <input id="profileDisplayNameInput" type="text" maxlength="60" autocomplete="name" class="ps-name-input" placeholder="Ad Soyad ekle" value="${escapeHtml(fullName)}" aria-describedby="displayNameError">
+        <button type="button" class="ps-name-save-btn" id="btnProfileNameSave" data-action="welcome-save-name">Kaydet</button>
+        <p class="welcome-name-error" id="displayNameError" role="alert"></p>
+      </div>`
+    : '';
+
+  return `<section class="ps-section ps-hero">
+    <span class="ps-avatar" aria-hidden="true">${escapeHtml(initials)}</span>
+    <span class="ps-identity-name" id="profileUserNameDisplay">${escapeHtml(displayTitle)}</span>
+    ${subtitle ? `<span class="ps-subtitle">${escapeHtml(subtitle)}</span>` : ''}
+    <div class="ps-hero-pills">
+      <span class="ps-program-pill" id="profileActiveProgramLabel">${escapeHtml(getProgramLabel(mode))}</span>
+      <span class="ps-meta-pill" id="rpSelectionSummary">${escapeHtml(summaryText)}</span>
+    </div>
+    ${nameEditorHtml}
+  </section>`;
 }
 
 function renderMascotSection(activeMascot: MascotId): string {
@@ -66,27 +79,12 @@ function renderMascotSection(activeMascot: MascotId): string {
   const itemsHtml = MASCOT_OPTIONS.map(option => {
     const selected = option.id === activeMascot;
     return `
-      <button
-        type="button"
-        class="ps-mascot-card ${selected ? 'is-selected' : ''}"
-        data-action="select-mascot"
-        data-mascot="${option.id}"
-        aria-pressed="${selected}"
-      >
+      <button type="button" class="ps-mascot-card ${selected ? 'is-selected' : ''}" data-action="select-mascot" data-mascot="${option.id}" aria-pressed="${selected}">
         <span class="ps-mascot-preview" aria-hidden="true">${renderMascotOptionSvg(option.id)}</span>
         <span class="ps-mascot-label">${escapeHtml(option.label)}</span>
-      </button>
-    `;
+      </button>`;
   }).join('');
-
-  return `
-    <div class="ps-section" data-role="profile-mascot-section">
-      <span class="ps-section-label">MASKOT</span>
-      <div class="ps-mascot-grid" role="group" aria-label="Maskot seçimi">
-        ${itemsHtml}
-      </div>
-    </div>
-  `;
+  return `<section class="ps-section" data-role="profile-mascot-section"><h2 class="ps-section-label">Maskot</h2><div class="ps-mascot-grid" role="group" aria-label="Maskot seçimi">${itemsHtml}</div></section>`;
 }
 
 function renderAppearanceSection(): string {
@@ -129,20 +127,18 @@ export function renderProfileReadOnlyHtml(input: ProfileViewRenderInput, editor 
   return `
     <div class="ps-container">
       <header class="ps-topbar">
-        <button type="button" class="ps-back-btn" id="btnCloseProfileScreen" data-action="close-profile-screen">← Geri</button>
+        <button type="button" class="ps-back-btn" id="btnCloseProfileScreen" data-action="close-profile-screen" aria-label="Geri" title="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
         <h1 class="ps-title">Profil</h1>
+        ${input.isEditMode ? '<span class="ps-topbar-spacer" aria-hidden="true"></span>' : '<button type="button" class="ps-edit-toggle-btn" id="btnProfileEditMode" data-action="enter-profile-edit-mode">Düzenle</button>'}
       </header>
-      ${renderIdentitySection()}
+      ${renderIdentityHero(mode, summaryText, input.isEditMode)}
+      <section class="ps-section ps-courses-section">
+        <h2 class="ps-section-label">Sınav &amp; Sorumlu Dersler</h2>
+        ${input.isEditMode ? editor : coursesContent}
+      </section>
       ${renderAppearanceSection()}
       ${renderMascotSection(mascotId)}
-      <section class="ps-section ps-courses-section">
-        <div class="ps-courses-head"><div><h2 class="ps-section-label">Sınav &amp; Sorumlu Dersler</h2>
-          <span class="rp-summary" id="rpSelectionSummary">${escapeHtml(summaryText)}</span></div>
-          ${input.isEditMode ? '' : '<button type="button" class="ps-edit-toggle-btn" id="btnProfileEditMode" data-action="enter-profile-edit-mode">Düzenle</button>'}
-        </div>
-        ${input.isEditMode ? editor : `<div><span class="ps-program-pill" id="profileActiveProgramLabel">${escapeHtml(getProgramLabel(mode))}</span></div>${coursesContent}`}
-      </section>
-      <section class="ps-section"><h2 class="ps-section-label">Oturum</h2>
+      <section class="ps-section ps-account-footer">
         ${isAccount ? '<button type="button" class="ps-signout-btn" data-action="welcome-signout">Çıkış Yap</button>' : '<button type="button" class="ps-link-btn" data-action="welcome-open-auth">Hesabımla Giriş Yap</button>'}
       </section>
     </div>

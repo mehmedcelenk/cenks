@@ -1,6 +1,6 @@
 import { registerActions } from '../../app/actions.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
-import { notifyStateChange, onStateChange, state, store } from '../../app/state.ts';
+import { notifyStateChange, onStateChange, state } from '../../app/state.ts';
 import { readSessionJson, removeSession, writeSessionJson } from '../../app/storage.ts';
 import {
   fetchMyOrganization,
@@ -9,17 +9,14 @@ import {
   leaveOrganization,
   setOrganizationMemberRole,
 } from '../../data/organization.ts';
-import {
-  normalizeInviteCode,
-  validateInviteCode,
-  type OrganizationRole,
-} from '../../shared/entitlements.ts';
+import { normalizeInviteCode, validateInviteCode, type OrganizationRole } from '../../shared/entitlements.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { ensureFreshSession } from './cloud-sync.ts';
 import { getActiveSession, isStudyGeneration } from './study-session.ts';
 import { fetchOrganizationJoinRequests } from '../../data/organization-requests.ts';
-import { showOrganizationQrDialog } from './organization-qr.ts';
+import { closeOrganizationQrDialog, showOrganizationQrDialog } from './organization-qr.ts';
 import { createOrgRequestHandlers } from './organization-requests-controller.ts';
+import { applyOrganizationState } from './organization-cache.ts';
 import type { OrganizationCardUiState, OrganizationMemberFilter } from './organization-card-view.ts';
 
 let initialized = false;
@@ -101,7 +98,10 @@ async function loadOwnerMembers(generation: number): Promise<void> {
   }
   setUiState({ membersLoading: true });
   const fresh = await ensureFreshSession();
-  if (!fresh || !isStudyGeneration(generation) || state.organization?.role !== 'owner') return;
+  if (!fresh || !isStudyGeneration(generation) || state.organization?.role !== 'owner') {
+    if (isStudyGeneration(generation)) setUiState({ membersLoading: false });
+    return;
+  }
   const [res, reqs] = await Promise.all([fetchOrganizationMembers(fresh), fetchOrganizationJoinRequests(fresh)]);
   if (!isStudyGeneration(generation)) return;
   if (res.data) setUiState({ members: res.data, joinRequests: reqs, membersLoading: false });
@@ -112,7 +112,7 @@ async function loadOwnerMembers(generation: number): Promise<void> {
 export function hydrateOrganization(): Promise<void> {
   const session = getActiveSession();
   if (!session) {
-    store.setOrganization(null);
+    applyOrganizationState(null, false);
     resetUiState();
     return Promise.resolve();
   }
@@ -131,7 +131,7 @@ export function hydrateOrganization(): Promise<void> {
       const joined = await joinOrganizationByCode(fresh, pendingCode);
       if (!isStudyGeneration(generation)) return;
       if (joined.data) {
-        store.setOrganization(joined.data);
+        applyOrganizationState(joined.data);
         notifyStateChange('organization:changed');
         await loadOwnerMembers(generation);
         return;
@@ -142,7 +142,7 @@ export function hydrateOrganization(): Promise<void> {
     const result = await fetchMyOrganization(fresh);
     if (!isStudyGeneration(generation)) return;
     if (!result.error) {
-      store.setOrganization(result.data);
+      applyOrganizationState(result.data);
       notifyStateChange('organization:changed');
       await loadOwnerMembers(generation);
     }
@@ -208,7 +208,7 @@ async function handleLeaveOrganization(): Promise<void> {
       setUiState({ busy: false, error: result.error });
       return;
     }
-    store.setOrganization(null);
+    applyOrganizationState(null);
     resetUiState();
   } catch {
     if (isStudyGeneration(generation)) setUiState({ busy: false, error: 'Kurumdan ayrılınamadı.' });
@@ -263,9 +263,11 @@ export function initOrganizationController(): void {
   initialized = true;
 
   onStateChange('study:changed', () => {
-    resetUiState(false);
+    closeOrganizationQrDialog();
+    resetUiState(true);
     void hydrateOrganization();
   });
+  onStateChange('organization:changed', () => { if (!state.organization) closeOrganizationQrDialog(); });
 
   const reqHandlers = createOrgRequestHandlers({
     getUiState: () => uiState,

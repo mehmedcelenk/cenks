@@ -8859,5 +8859,2626 @@
     "aliases": [
       "Sergi-i Umumi-i Osmani"
     ]
+  },
+  {
+    "id": "tar_fbc10a22e1e0b1db",
+    "base_id": "tar_fbc10a22e1e0b1db",
+    "term": "Gizli antlaşmalar",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Birinci Dünya Savaşı sırasında İtilaf Devletleri'nin Osmanlı topraklarını paylaşmak için kendi aralarında yaptığı gizli paylaşım anlaşmalarıdır.\n💡 İpucu: Sykes-Picot ve Petrograd gibi anlaşmalar bu gruba girer.",
+    "baglam_farki": null,
+    "pattern": "\\bgizli antlaşmalar\\b",
+    "aliases": [
+      "gizli antlaşma"
+    ]
+  },
+  {
+    "id": "tar_f2349cc70f23a9f8",
+    "base_id": "tar_f2349cc70f23a9f8",
+    "term": "Hareket Ordusu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "31 Mart Olayı'nı bastırmak için Selanik'ten İstanbul'a yürüyen, Mustafa Kemal'in de kurmay başkanı olduğu askerî birliktir.\n💡 İpucu: 1909'da kurulmuş, adı 'hareket'ten gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bHareket Ordusu\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_786fd94461d7a507",
+    "base_id": "tar_786fd94461d7a507",
+    "term": "Dokuzuncu Ordu Müfettişliği",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mustafa Kemal'in Samsun'a çıkışıyla başlayan Millî Mücadele'yi örgütlemek üzere 1919'da atandığı görevdir.\n💡 İpucu: Samsun'a çıkışla doğrudan bağlantılıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bDokuzuncu Ordu Müfettişliği\\b",
+    "aliases": [
+      "9. Ordu Müfettişliği"
+    ]
+  },
+  {
+    "id": "tar_63ef53e19169ad00",
+    "base_id": "tar_63ef53e19169ad00",
+    "term": "Sofya Ataşemiliterliği",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mustafa Kemal'in Birinci Dünya Savaşı öncesinde Bulgaristan'ın başkentinde askerî ataşe olarak görev yaptığı makamdır.\n💡 İpucu: Savaş başladığında bu görevdeydi.",
+    "baglam_farki": null,
+    "pattern": "\\bSofya Ataşemiliterliği\\b",
+    "aliases": [
+      "Sofya ataşemiliterliği"
+    ]
+  },
+  {
+    "id": "tar_2edcce7dab7c8b8a",
+    "base_id": "tar_2edcce7dab7c8b8a",
+    "term": "Anafartalar Grup Komutanlığı",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mustafa Kemal'in Çanakkale Savaşı'nda kazandığı başarılarla üstlendiği komutanlıktır.\n💡 İpucu: Çanakkale ile birlikte anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bAnafartalar Grup Komutanlığı\\b",
+    "aliases": [
+      "Anafartalar Grup Komutanı"
+    ]
+  },
+  {
+    "id": "tar_73a36927977424d0",
+    "base_id": "tar_73a36927977424d0",
+    "term": "Gelibolu Yarımadası",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çanakkale Boğazı'nın batısında yer alan, Çanakkale Savaşı'nda kara çıkarmalarının yapıldığı yarımadadır.\n💡 İpucu: 18 Mart sonrası kara harekâtının sahnesidir.",
+    "baglam_farki": null,
+    "pattern": "\\bGelibolu Yarımadası\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_d7116724685515e8",
+    "base_id": "tar_d7116724685515e8",
+    "term": "Kanal Cephesi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Osmanlı'nın Birinci Dünya Savaşı'nda Süveyş Kanalı'nı ele geçirmek amacıyla İngiltere'ye karşı açtığı cephedir.\n💡 İpucu: Mısır yönünde açılmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bKanal Cephesi\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_95d18f587869c5a7",
+    "base_id": "tar_95d18f587869c5a7",
+    "term": "Bolşevik Devrimi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1917'de Rusya'da Lenin önderliğinde çarlık rejimini yıkan ve sosyalist yönetimi kuran devrimdir.\n💡 İpucu: Rusya'yı savaştan çıkarmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bBolşevik Devrimi\\b",
+    "aliases": [
+      "Bolşevik İhtilali"
+    ]
+  },
+  {
+    "id": "tar_6c35f5c7a58ba62d",
+    "base_id": "tar_6c35f5c7a58ba62d",
+    "term": "Soyadı Kanunu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1934'te her Türk vatandaşına soyadı alma zorunluluğu getiren kanundur.\n💡 İpucu: Aile adlarının düzenlenmesini sağladı.",
+    "baglam_farki": null,
+    "pattern": "\\bSoyadı Kanunu\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_44a31da26fc3fd8a",
+    "base_id": "tar_44a31da26fc3fd8a",
+    "term": "Türk Medeni Kanunu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1926'da kabul edilen, aile, miras ve mülkiyet gibi alanlarda laik ve eşitlikçi düzenlemeler getiren kanundur.\n💡 İpucu: İsviçre Medeni Kanunu'ndan uyarlanmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bTürk Medeni Kanunu\\b",
+    "aliases": [
+      "Medeni Kanun"
+    ]
+  },
+  {
+    "id": "tar_5301784c64d63be5",
+    "base_id": "tar_5301784c64d63be5",
+    "term": "Etabli",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Lozan Antlaşması sonrası Türkiye'de yerleşmiş yabancılara tanınan ayrıcalıklı statüyü ifade eden sorundur.\n💡 İpucu: Fransa ile ilişkilerde gündeme gelmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bEtabli\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_645a395a56fde244",
+    "base_id": "tar_645a395a56fde244",
+    "term": "Karşılıklı Yardım Antlaşması",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Türkiye'nin 1939'da İngiltere ve Fransa ile imzaladığı, saldırı durumunda karşılıklı yardımı öngören antlaşmadır.\n💡 İpucu: İkinci Dünya Savaşı öncesi denge politikasıyla ilgilidir.",
+    "baglam_farki": null,
+    "pattern": "\\bKarşılıklı Yardım Antlaşması\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_ee82a5520c44fadc",
+    "base_id": "tar_ee82a5520c44fadc",
+    "term": "12 Levha Kanunları",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Roma'da MÖ 5. yüzyılda yazıya geçirilen, Roma hukukunun temelini oluşturan kanunlardır.\n💡 İpucu: Roma hukukunun ilk yazılı kaynağıdır.",
+    "baglam_farki": null,
+    "pattern": "\\b12 Levha Kanunları\\b",
+    "aliases": [
+      "On İki Levha Kanunları"
+    ]
+  },
+  {
+    "id": "tar_860e4bfacbe928b1",
+    "base_id": "tar_860e4bfacbe928b1",
+    "term": "Cengiz Han Yasası",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Moğol İmparatorluğu'nda Cengiz Han tarafından oluşturulan, devlet yönetimi ve toplum düzenini belirleyen hukuk kurallarıdır.\n💡 İpucu: Moğol devlet geleneğinin temelidir.",
+    "baglam_farki": null,
+    "pattern": "\\bCengiz Han Yasası\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_287df6bffdc434d5",
+    "base_id": "tar_287df6bffdc434d5",
+    "term": "Hammurabi Kanunları",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Babil Kralı Hammurabi'nin MÖ 18. yüzyılda yazdırdığı, bilinen en eski yazılı kanunlardan biridir.\n💡 İpucu: 'Göze göz' ilkesiyle tanınır.",
+    "baglam_farki": null,
+    "pattern": "\\bHammurabi Kanunları\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_0258717ceaa813f7",
+    "base_id": "tar_0258717ceaa813f7",
+    "term": "Urukagina Kanunları",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sümer kralı Urukagina'nın halkı ağır vergilerden ve haksızlıklardan korumak için çıkardığı düzenlemelerdir.\n💡 İpucu: Bilinen ilk sosyal reform niteliğindedir.",
+    "baglam_farki": null,
+    "pattern": "\\bUrukagina Kanunları\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_429fc655dbc2f886",
+    "base_id": "tar_429fc655dbc2f886",
+    "term": "Hitit Kanunları",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hititlerin çivi yazılı tabletlerle günümüze ulaşan, cezalarda daha çok tazminat esasına dayanan hukuk kurallarıdır.\n💡 İpucu: Kısasa kısas yerine bedel ödetmeyi öngörür.",
+    "baglam_farki": null,
+    "pattern": "\\bHitit Kanunları\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_4510b62fc93f6a76",
+    "base_id": "tar_4510b62fc93f6a76",
+    "term": "Avarız",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Osmanlı'da savaş, doğal afet gibi olağanüstü durumlar için halktan toplanan geçici vergidir.\n💡 İpucu: Düzenli vergi (salma) değildir, acil ihtiyaçlar içindir.",
+    "baglam_farki": null,
+    "pattern": "\\bAvarız\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_fdfb7a236967d617",
+    "base_id": "tar_fdfb7a236967d617",
+    "term": "Belgrat'ın alınması",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1521'de Kanuni Sultan Süleyman döneminde Macaristan'ın başkenti Belgrad'ın fethedilmesidir.\n💡 İpucu: Avrupa içlerine ilerleyişin kapısını açan önemli bir fetihtir.",
+    "baglam_farki": null,
+    "pattern": "\\bBelgrat'ın\\s+alınması\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_aa540491a46e90a9",
+    "base_id": "tar_aa540491a46e90a9",
+    "term": "Mora'nın alınması",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1715'te III. Ahmed döneminde Yunanistan'ın Mora yarımadasının Venedik'ten geri alınmasıdır.\n💡 İpucu: Bu fetih, Avusturya ile savaşa girilmesine neden olmuştur.",
+    "baglam_farki": null,
+    "pattern": "\\bMora'nın\\s+alınması\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_2f26636c31eacf09",
+    "base_id": "tar_2f26636c31eacf09",
+    "term": "Girit'in fethedilmesi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1669'da IV. Mehmed döneminde uzun süren kuşatmalarla Girit adasının Venedik'ten alınmasıdır.\n💡 İpucu: Osmanlı'nın Akdeniz'deki en büyük adayı ele geçirmesidir.",
+    "baglam_farki": null,
+    "pattern": "\\bGirit'in\\s+fethedilmesi\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_fc6594595effafcb",
+    "base_id": "tar_fc6594595effafcb",
+    "term": "Kıbrıs'ın fethedilmesi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1571'de II. Selim döneminde Venedik'ten alınan Kıbrıs adasının Osmanlı topraklarına katılmasıdır.\n💡 İpucu: Bu fetih, İnebahtı Deniz Savaşı'nın çıkmasına zemin hazırlamıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bKıbrıs'ın\\s+fethedilmesi\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_be4e9ada9b9ee27d",
+    "base_id": "tar_be4e9ada9b9ee27d",
+    "term": "Doğu Roma",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Roma İmparatorluğu'nun ikiye ayrılmasından sonra doğuda kalan ve başkenti İstanbul olan devlettir.\n💡 İpucu: 1453'te İstanbul'un fethiyle tarih sahnesinden çekilmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bDoğu\\s+Roma\\b",
+    "aliases": [
+      "Bizans"
+    ]
+  },
+  {
+    "id": "tar_c91e219f57bf2751",
+    "base_id": "tar_c91e219f57bf2751",
+    "term": "Rodos Şövalyeleri",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Akdeniz'de Osmanlı ticaret gemilerine saldıran Hristiyan askeri tarikat üyeleridir.\n💡 İpucu: Rodos'un fethiyle bu tehdit ortadan kaldırılmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bRodos\\s+Şövalyelerinin\\b",
+    "aliases": [
+      "Saint Jean Şövalyeleri"
+    ]
+  },
+  {
+    "id": "tar_6c5d21ddf132dea3",
+    "base_id": "tar_6c5d21ddf132dea3",
+    "term": "Otranto'ya çıkarma",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1480'de Gedik Ahmed Paşa komutasındaki Osmanlı donanmasının İtalya'nın Otranto limanını ele geçirmesidir.\n💡 İpucu: Fatih'in İtalya'yı hedeflediğinin en somut kanıtıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bOtranto'ya\\s+çıkarma\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_168fc4f6a815a53d",
+    "base_id": "tar_168fc4f6a815a53d",
+    "term": "Ulufe",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kapıkulu askerlerine üç ayda bir ödenen maaştır.\n💡 İpucu: Ulufelerin aksaması veya değersiz akçe ile ödenmesi isyanların başlıca nedenidir.",
+    "baglam_farki": null,
+    "pattern": "\\bUlufelerinin\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_e4d2f38e180ba06d",
+    "base_id": "tar_e4d2f38e180ba06d",
+    "term": "Cülus bahşişi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yeni padişah tahta çıktığında Kapıkulu askerlerine dağıttığı hediyedir.\n💡 İpucu: Padişah değişimlerinde askerlerin beklentisi bu bahşiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bCülus\\s+bahşişi\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_a09bb344f7133709",
+    "base_id": "tar_a09bb344f7133709",
+    "term": "Mekteb-i Harbiye",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "II. Mahmud döneminde modern subay yetiştirmek amacıyla açılan askeri okuldur.\n💡 İpucu: Yeniçeri Ocağı kaldırıldıktan sonra kurulan modern orduya personel yetiştirmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bMekteb-i\\s+Harbiyenin\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_7e6f75828c6aa396",
+    "base_id": "tar_7e6f75828c6aa396",
+    "term": "Meclis-i Âyan",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "I. Meşrutiyet döneminde padişah tarafından atanan üyelerden oluşan üst meclistir.\n💡 İpucu: Seçilmiş üyelerden oluşan Meclis-i Mebusan'ın denetleyicisi konumundadır.",
+    "baglam_farki": null,
+    "pattern": "\\bMeclis-i\\s+Âyan\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_7b680b5daa715961",
+    "base_id": "tar_7b680b5daa715961",
+    "term": "Heyet-i Vükela",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Osmanlı'da sadrazam başkanlığında toplanan ve yürütme işlerini gören bakanlar kuruludur.\n💡 İpucu: Günümüzdeki Bakanlar Kurulu'nun karşılığıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bHeyet-i\\s+Vükela\\b",
+    "aliases": [
+      "Bakanlar Kurulu"
+    ]
+  },
+  {
+    "id": "tar_a0c83ab7f760346c",
+    "base_id": "tar_a0c83ab7f760346c",
+    "term": "Meclis-i Meşveret",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Padişahın danışmanlık almak için ileri gelen devlet adamlarını topladığı istişare meclisidir.\n💡 İpucu: Yasama yetkisi yoktur, sadece görüş bildirir.",
+    "baglam_farki": null,
+    "pattern": "\\bMeclis-i\\s+Meşveret\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_a4eecdcc6c7d5462",
+    "base_id": "tar_a4eecdcc6c7d5462",
+    "term": "Ayan",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Osmanlı'da taşrada güçlenen ve yerel yönetimlerde söz sahibi olan ileri gelenlerdir.\n💡 İpucu: Sened-i İttifak ile ayanların yetkileri kısıtlanmaya çalışılmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bayanlara\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_2c5f5e7b9bbc5612",
+    "base_id": "tar_2c5f5e7b9bbc5612",
+    "term": "Gayrimüslim",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Osmanlı'da Müslüman olmayan Hristiyan ve Yahudi vatandaşlardır.\n💡 İpucu: Islahat Fermanı ile bu gruba yeni haklar verilmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bgayrimüslimlere\\b",
+    "aliases": [
+      "Azınlıklar"
+    ]
+  },
+  {
+    "id": "tar_667194dc86ad49b4",
+    "base_id": "tar_667194dc86ad49b4",
+    "term": "Kuvvetler birliği ilkesi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yasama, yürütme ve yargı yetkilerinin tek bir organda toplanmasıdır. Türkiye'de 1921-1961 arası anayasal sistemde uygulanmıştır.\n💡 İpucu: TBMM'nin hem kanun yapması hem yönetmesi bu ilkenin göstergesidir.",
+    "baglam_farki": null,
+    "pattern": "\\bKuvvetler\\s+birli[iğ]i\\s+ilkesi(?:nin)?\\b",
+    "aliases": [
+      "kuvvetler birliği"
+    ]
+  },
+  {
+    "id": "tar_a619fec1475369a3",
+    "base_id": "tar_a619fec1475369a3",
+    "term": "Takrir-i Sükûn Kanunu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1925'te çıkarılan, isyan ve ayaklanmaları bastırmak için bazı özgürlükleri geçici olarak kısıtlayan kanundur.\n💡 İpucu: Şeyh Sait İsyanı sonrasında çıkarılmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bTakrir[-\\s]?i\\s*Sük[uû]n\\s+Kanunu(?:'nun|'n)?\\b",
+    "aliases": [
+      "Takriri Sükun Kanunu"
+    ]
+  },
+  {
+    "id": "tar_507be73aaca3dcd5",
+    "base_id": "tar_507be73aaca3dcd5",
+    "term": "Zorunlu askerlik",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Devletin, belirli yaş ve koşullardaki tüm vatandaşları silah altına almasıdır. Türkiye'de 1927'de Askerlik Kanunu ile sistematik hale getirilmiştir.\n💡 İpucu: Ordunun gündelik siyaset dışında tutulmasıyla birlikte askeri meslekleşmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bZorunlu\\s+askerlik\\s+uygulamas[ıi]na\\b",
+    "aliases": [
+      "mecburî askerlik"
+    ]
+  },
+  {
+    "id": "tar_c8a2f539fc3175fb",
+    "base_id": "tar_c8a2f539fc3175fb",
+    "term": "Ordunun gündelik siyaset dışında tutulması",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1923-1924'te subayların siyasi partilerle ilişkisinin kesilerek ordunun tarafsız hale getirilmesidir.\n💡 İpucu: Askeri darbelerin önüne geçmek ve orduyu meslekleştirmek amaçlanmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bOrdunun\\s+g[uü]ndelik\\s+siyaset\\s+d[ıi]ş[ıi]nda\\s+tutulmas[ıi]\\b",
+    "aliases": [
+      "askerin siyasetten uzaklaştırılması"
+    ]
+  },
+  {
+    "id": "tar_134a343fc4391468",
+    "base_id": "tar_134a343fc4391468",
+    "term": "1921 Anayasası",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kanun-i Esasi'den sonra kabul edilen, egemenliği ilk kez millete veren ve kuvvetler birliğine dayanan anayasadır.\n💡 İpucu: 23 Ocak 1921'de kabul edilmiş, millî mücadele döneminin anayasasıdır.",
+    "baglam_farki": null,
+    "pattern": "\\b1921\\s+Anayasas[ıi](?:'nda)?\\b",
+    "aliases": [
+      "Teşkilât-ı Esasiye Kanunu"
+    ]
+  },
+  {
+    "id": "tar_3918f09475763d04",
+    "base_id": "tar_3918f09475763d04",
+    "term": "Lozan Konferansı",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1922-1923'te Türkiye ile İtilaf Devletleri arasında yeni Türk devletinin bağımsızlığını belirleyen barış görüşmeleridir.\n💡 İpucu: 24 Temmuz 1923'te Lozan Antlaşması'nın imzasıyla sonuçlanmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bLozan\\s+Konferans[ıi](?:'na)?\\b",
+    "aliases": [
+      "Lozan Görüşmeleri"
+    ]
+  },
+  {
+    "id": "tar_fafb9826608feb0a",
+    "base_id": "tar_fafb9826608feb0a",
+    "term": "TBMM'nin üzerinde hiçbir gücün bulunmadığına dair karar",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "2 Ocak 1922'de alınan, TBMM'nin Osmanlı hükûmeti ve padişah dâhil hiçbir güç tarafından feshedilemeyeceğini belirleyen karardır.\n💡 İpucu: Saltanatın kaldırılmasına giden yolda önemli bir adımdır.",
+    "baglam_farki": null,
+    "pattern": "\\bTBMM'nin\\s+[uü]zerinde\\s+hi[çc]bir\\s+g[uü]c[uü]n\\s+bulunmad[ıi][ğg][ıi]na\\s+dair\\s+karar\\b",
+    "aliases": [
+      "üstün güç yoktur kararı"
+    ]
+  },
+  {
+    "id": "tar_eb9df6933bd1596b",
+    "base_id": "tar_eb9df6933bd1596b",
+    "term": "Lakap ve ünvanların kaldırılması",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "26 Kasım 1934'te çıkarılan kanunla 'paşa', 'efendi', 'bey' gibi lakap ve ünvanların kullanılmasının yasaklanmasıdır.\n💡 İpucu: Toplumsal eşitlik ve laikleşme adımlarından biridir.",
+    "baglam_farki": null,
+    "pattern": "\\bLakap\\s+ve\\s+[uü]nvanlar[ıi]n\\s+kald[ıi]r[ıi]lmas[ıi]\\b",
+    "aliases": [
+      "unvanların kaldırılması"
+    ]
+  },
+  {
+    "id": "tar_101eb2e63915f984",
+    "base_id": "tar_101eb2e63915f984",
+    "term": "Eğitim ve öğretimin birleştirilmesi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "3 Mart 1924'te çıkarılan Tevhid-i Tedrisat Kanunu ile tüm eğitim kurumlarının Millî Eğitim Bakanlığına bağlanmasıdır.\n💡 İpucu: Laikleşme ve eğitim alanındaki en önemli inkılâp adımıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bE[ğg]itim\\s+ve\\s+[oö][ğg]retimin\\s+birleştirilmesi\\b",
+    "aliases": [
+      "Öğretim Birliği Kanunu",
+      "Tevhid-i Tedrisat"
+    ]
+  },
+  {
+    "id": "tar_3fc345e295b51d34",
+    "base_id": "tar_3fc345e295b51d34",
+    "term": "Tekke, zaviye ve türbelerin kapatılması",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "30 Kasım 1925'te çıkarılan kanunla tarikatların faaliyet gösterdiği yapıların kapatılmasıdır.\n💡 İpucu: Laikleşme sürecinin önemli adımlarından biridir.",
+    "baglam_farki": null,
+    "pattern": "\\bTekke,\\s+zaviye\\s+ve\\s+t[uü]rbelerin\\s+kapat[ıi]lmas[ıi]\\b",
+    "aliases": [
+      "tekke ve zaviyelerin kapatılması"
+    ]
+  },
+  {
+    "id": "tar_d1186e510a7cd0c9",
+    "base_id": "tar_d1186e510a7cd0c9",
+    "term": "Millet Mektepleri",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1928 harf inkılâbından sonra halkın okuma yazma öğrenmesi için açılan okullardır.\n💡 İpucu: 'Millet Mektepleri' başöğretmeni Atatürk'tür.",
+    "baglam_farki": null,
+    "pattern": "\\bMillet\\s+Mektepleri(?:nin)?\\b",
+    "aliases": [
+      "Millet Mektepleri"
+    ]
+  },
+  {
+    "id": "tar_f6a2bdfa66d4e583",
+    "base_id": "tar_f6a2bdfa66d4e583",
+    "term": "Misak-ı İktisadi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1929-1930'da ekonomide millî burjuvazi yaratmak amacıyla benimsenen, yerli malı kullanımını özendiren ekonomik programdır.\n💡 İpucu: 1929 Dünya Ekonomik Buhranı sonrası korumacı ekonomi politikasının ürünüdür.",
+    "baglam_farki": null,
+    "pattern": "\\bMisak[-\\s]?[ıi]\\s*[İi]ktisadi(?:'nin)?\\b",
+    "aliases": [
+      "Milli Yemin-i İktisadi"
+    ]
+  },
+  {
+    "id": "tar_3586720caafd8343",
+    "base_id": "tar_3586720caafd8343",
+    "term": "Ankara'nın başkent olması",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "13 Ekim 1923'te çıkarılan kanunla Ankara'nın Türkiye'nin başkenti olmasıdır.\n💡 İpucu: TBMM'nin açıldığı ve Millî Mücadele'nin yönetildiği şehirdir.",
+    "baglam_farki": null,
+    "pattern": "\\bAnkara'n[ıi]n\\s+resmen\\s+ba[şs]kent\\s+olarak\\s+kabul\\s+edilmesi\\b",
+    "aliases": [
+      "Ankara'nın başkent ilan edilmesi"
+    ]
+  },
+  {
+    "id": "tar_78f78e8e4b4a3bae",
+    "base_id": "tar_78f78e8e4b4a3bae",
+    "term": "Azınlıklara askerlik muafiyeti",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Lozan Antlaşması'yla gayrimüslim azınlıklara getirilen, askerlik hizmetinden muaf tutulabilme hakkıdır.\n💡 İpucu: Karşılıklılık ilkesine dayanır; azınlıklar bedelli ödeyerek muafiyet hakkı kazanabilir.",
+    "baglam_farki": null,
+    "pattern": "\\bAz[ıi]nl[ıi]klara\\s+askerlikle\\s+ilgili\\s+muafiyet\\s+getirilmesi\\b",
+    "aliases": [
+      "azınlıkların askerlikten muaf tutulması"
+    ]
+  },
+  {
+    "id": "tar_00b7f571a0198b37",
+    "base_id": "tar_00b7f571a0198b37",
+    "term": "Fetret Devri",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ankara Savaşı'ndan sonra Yıldırım Bayezid'in oğulları arasında taht kavgasıyla geçen yaklaşık on bir yıllık karışıklık dönemi.\n💡 İpucu: 1402-1413 arasında Osmanlı Devleti'nin merkezi otoritesi sarsılmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bFetret Devri\\b",
+    "aliases": [
+      "Fetret Dönemi"
+    ]
+  },
+  {
+    "id": "tar_34268bc3c94510fc",
+    "base_id": "tar_34268bc3c94510fc",
+    "term": "ahidname",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir devletin başka bir devlete veya topluluğa tanıdığı hak ve ayrıcalıkları belirten, antlaşma niteliğindeki belge.\n💡 İpucu: Osmanlı'da yabancı devletlere veya gayrimüslim halka verilen ticari ve dini hakları yazılı hale getirir.",
+    "baglam_farki": null,
+    "pattern": "\\bahidname\\b",
+    "aliases": [
+      "ahitname"
+    ]
+  },
+  {
+    "id": "tar_9042267c46419fcb",
+    "base_id": "tar_9042267c46419fcb",
+    "term": "icazetname",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir öğrencinin eğitimini tamamladığını ve öğretmenlik yapmaya yetkili olduğunu gösteren diploma benzeri belge.\n💡 İpucu: Medrese eğitiminin sonunda verilen yeterlilik belgesidir.",
+    "baglam_farki": null,
+    "pattern": "\\bicazetname\\b",
+    "aliases": [
+      "icazet"
+    ]
+  },
+  {
+    "id": "tar_05493bac853493c0",
+    "base_id": "tar_05493bac853493c0",
+    "term": "Mısır Seferi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yavuz Sultan Selim'in 1517'de Memlûk Devleti'ni yıkarak Mısır ve Suriye'yi Osmanlı topraklarına kattığı sefer.\n💡 İpucu: Bu seferle halifelik Osmanlılara geçmiş, kutsal emanetler İstanbul'a getirilmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bMısır Seferi\\b",
+    "aliases": [
+      "Mısır seferi"
+    ]
+  },
+  {
+    "id": "tar_329e426b49a077b3",
+    "base_id": "tar_329e426b49a077b3",
+    "term": "Amasya Antlaşması",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1555'te Osmanlı Devleti ile Safeviler arasında imzalanan ve iki devlet arasındaki sınırları belirleyen antlaşma.\n💡 İpucu: Osmanlı ile İran arasındaki ilk resmî antlaşma olarak bilinir.",
+    "baglam_farki": null,
+    "pattern": "\\bAmasya Antlaşması\\b",
+    "aliases": [
+      "Amasya Antlaşması"
+    ]
+  },
+  {
+    "id": "tar_acbe4b0dcb14a536",
+    "base_id": "tar_acbe4b0dcb14a536",
+    "term": "Cem Sultan",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fatih'in oğlu olup II. Bayezid'e karşı taht mücadelesine girişen ve Rodos Şövalyeleri'ne sığınan şehzade.\n💡 İpucu: Taht kavgası Osmanlı'nın iç ve dış politikasını uzun süre meşgul etmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bCem Sultan\\b",
+    "aliases": [
+      "Şehzade Cem"
+    ]
+  },
+  {
+    "id": "tar_bf8e1186aef8de50",
+    "base_id": "tar_bf8e1186aef8de50",
+    "term": "İnebahtı",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1571'de Osmanlı donanmasının Haçlı donanmasına yenildiği deniz savaşı.\n💡 İpucu: Osmanlı'nın Akdeniz'deki gücünü sarsan büyük deniz yenilgisidir.",
+    "baglam_farki": null,
+    "pattern": "\\bİnebahtı\\b",
+    "aliases": [
+      "İnebahtı Deniz Muharebesi"
+    ]
+  },
+  {
+    "id": "tar_734ca8307d0b6fea",
+    "base_id": "tar_734ca8307d0b6fea",
+    "term": "tuğra",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Osmanlı padişahlarının adını ve unvanını içeren, ferman ve belgelerin başına çekilen özel işaret.\n💡 İpucu: Resmî belgelere padişah adına çekilerek onay ve geçerlilik sağlar.",
+    "baglam_farki": null,
+    "pattern": "\\btuğra\\b",
+    "aliases": [
+      "tuğra çekmek"
+    ]
+  },
+  {
+    "id": "tar_895c06fd0a2a0946",
+    "base_id": "tar_895c06fd0a2a0946",
+    "term": "sipahi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tımar sistemi içinde toprağın vergi gelirini alan, karşılığında asker besleyen ve savaşa katılan atlı asker.\n💡 İpucu: Toprağı kendisi ekip biçmez; köylü işletir, sipahi gelirini toplar.",
+    "baglam_farki": null,
+    "pattern": "\\bsipahi\\b",
+    "aliases": [
+      "sipahiler"
+    ]
+  },
+  {
+    "id": "tar_f5c5bb86dd858099",
+    "base_id": "tar_f5c5bb86dd858099",
+    "term": "millet sistemi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Osmanlı'da toplumun din ve mezhep esasına göre ayrı cemaatler hâlinde örgütlendiği yönetim düzeni.\n💡 İpucu: Gayrimüslim topluluklar kendi dini liderleri aracılığıyla yönetilirdi.",
+    "baglam_farki": null,
+    "pattern": "\\bmillet sistemi\\b",
+    "aliases": [
+      "millet sistemi"
+    ]
+  },
+  {
+    "id": "tar_cbd5857ed389755e",
+    "base_id": "tar_cbd5857ed389755e",
+    "term": "Azak",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Don Nehri ağzında bulunan, Rusya'nın Karadeniz'e ulaşmasında stratejik öneme sahip kale ve bölge.\n💡 İpucu: Rusya'nın Azak'ı alması Karadeniz'e açılmasının ilk adımı sayılır.",
+    "baglam_farki": null,
+    "pattern": "\\bAzak\\b",
+    "aliases": [
+      "Azak Kalesi"
+    ]
+  },
+  {
+    "id": "tar_ef7a2e820142653a",
+    "base_id": "tar_ef7a2e820142653a",
+    "term": "Filiki Eterya",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yunanistan'ın bağımsızlığı için Osmanlı'ya karşı kurulan gizli örgüttür.\n💡 İpucu: \"Eterya\" adındaki cemiyet Yunan isyanını hazırladı.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ff]iliki\\s+[Ee]terya\\b",
+    "aliases": [
+      "Filiki Eterya Cemiyeti"
+    ]
+  },
+  {
+    "id": "tar_e54031c3e7bdca6d",
+    "base_id": "tar_e54031c3e7bdca6d",
+    "term": "Kafkas Cephesi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Birinci Dünya Savaşı'nda Osmanlı'nın Rusya'ya karşı savaştığı doğu cephesidir.\n💡 İpucu: Doğuda Ruslarla mücadele edilen cephe.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]afkas\\s+[Cc]ephesi\\b",
+    "aliases": [
+      "Kafkas Cephesi"
+    ]
+  },
+  {
+    "id": "tar_06b1cfecd8c02043",
+    "base_id": "tar_06b1cfecd8c02043",
+    "term": "Irak Cephesi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Birinci Dünya Savaşı'nda Osmanlı'nın İngiltere'ye karşı savaştığı güney cephesidir.\n💡 İpucu: Kut'ül Amare burada yaşandı.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ii]rak\\b",
+    "aliases": [
+      "Irak Cephesi"
+    ]
+  },
+  {
+    "id": "tar_097928e879e4b400",
+    "base_id": "tar_097928e879e4b400",
+    "term": "VI. Mehmet Vahdettin",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Birinci Dünya Savaşı sırasında Osmanlı tahtında bulunan son padişahtır.\n💡 İpucu: Savaş başladığında tahtta V. Mehmet Reşat vardı.",
+    "baglam_farki": null,
+    "pattern": "\\bVI\\.\\s*Mehmet\\s+Vahdettin\\b",
+    "aliases": [
+      "Vahdettin",
+      "VI. Mehmet"
+    ]
+  },
+  {
+    "id": "tar_78198e7ab262449a",
+    "base_id": "tar_78198e7ab262449a",
+    "term": "Mit",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplumların tanrılar, kahramanlar ve doğa olayları hakkında anlattığı kutsal nitelikli öykülerdir.\n💡 İpucu: Sözlü kültürün en eski anlatıları.",
+    "baglam_farki": null,
+    "pattern": "\\b[Mm]itler\\b",
+    "aliases": [
+      "Mit",
+      "Mitler"
+    ]
+  },
+  {
+    "id": "tar_a51d82e6308b7e74",
+    "base_id": "tar_a51d82e6308b7e74",
+    "term": "Destan",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir milletin kahramanlık ve büyük olaylarını anlatan uzun, olağanüstü ögeler içeren sözlü anlatılardır.\n💡 İpucu: Oğuz Kağan, Ergenekon gibi örnekleri düşün.",
+    "baglam_farki": null,
+    "pattern": "\\b[Dd]estanlar\\b",
+    "aliases": [
+      "Destan",
+      "Destanlar"
+    ]
+  },
+  {
+    "id": "tar_842860f00b0a48fd",
+    "base_id": "tar_842860f00b0a48fd",
+    "term": "Kil Tablet",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Üzerine çivi yazısıyla yazı yazılan pişirilmiş toprak levhalardır.\n💡 İpucu: Mezopotamya'da yazının taşıyıcısı.",
+    "baglam_farki": null,
+    "pattern": "\\b[Kk]il\\s+[Tt]abletler\\b",
+    "aliases": [
+      "Kil Tablet",
+      "Kil tabletler"
+    ]
+  },
+  {
+    "id": "tar_4d111957cf64fa58",
+    "base_id": "tar_4d111957cf64fa58",
+    "term": "Tutankamon",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mısır'ın ünlü firavunlarından biri olup mezarı bozulmadan bulunan ilk firavundur.\n💡 İpucu: Genç yaşta ölen firavun.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]utankamon\\b",
+    "aliases": [
+      "Tutankamon"
+    ]
+  },
+  {
+    "id": "tar_1d81281629530ce4",
+    "base_id": "tar_1d81281629530ce4",
+    "term": "Röntgen",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Vücudun iç yapısını görüntülemek için kullanılan ışın ve bu ışınla çekilen filmdir.\n💡 İpucu: Kemikleri gösteren tıbbi görüntüleme.",
+    "baglam_farki": null,
+    "pattern": "\\b[Rr]öntgen\\b",
+    "aliases": [
+      "Röntgen"
+    ]
+  },
+  {
+    "id": "tar_eca8b62a84415e7f",
+    "base_id": "tar_eca8b62a84415e7f",
+    "term": "Tomografi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Vücudun kesitler halinde ayrıntılı görüntüsünü veren tıbbi görüntüleme yöntemidir.\n💡 İpucu: Üç boyutlu inceleme sağlar.",
+    "baglam_farki": null,
+    "pattern": "\\b[Tt]omografi\\b",
+    "aliases": [
+      "Bilgisayarlı tomografi",
+      "Tomografi"
+    ]
+  },
+  {
+    "id": "tar_64ddb23f5c3f9b0c",
+    "base_id": "tar_64ddb23f5c3f9b0c",
+    "term": "Alacahöyük",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çorum'da bulunan, Kalkolitik ve Tunç Çağı buluntularıyla tanınan höyüktür.\n💡 İpucu: Kral mezarları ve güneş kurslarıyla ünlü.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]lacahöyük\\b",
+    "aliases": [
+      "Alacahöyük"
+    ]
+  },
+  {
+    "id": "tar_dcbf3af8755f19a6",
+    "base_id": "tar_dcbf3af8755f19a6",
+    "term": "İkiztepe",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Samsun'da yer alan, Tunç Çağı yerleşimi olan höyüktür.\n💡 İpucu: Karadeniz'deki kazı alanı.",
+    "baglam_farki": null,
+    "pattern": "\\b[İi]kiztepe\\b",
+    "aliases": [
+      "İkiztepe"
+    ]
+  },
+  {
+    "id": "tar_6c963a41ffe592d0",
+    "base_id": "tar_6c963a41ffe592d0",
+    "term": "Alişar",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yozgat'ta bulunan, Tunç Çağı ve Hitit dönemi buluntularıyla tanınan höyüktür.\n💡 İpucu: İç Anadolu'daki eski yerleşim.",
+    "baglam_farki": null,
+    "pattern": "\\b[Aa]lişar\\b",
+    "aliases": [
+      "Alişar",
+      "Alişar Höyüğü"
+    ]
+  },
+  {
+    "id": "tar_b24aec2d0a0989aa",
+    "base_id": "tar_b24aec2d0a0989aa",
+    "term": "Otağ",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hükümdarın ve ileri gelenlerin kullandığı büyük, süslü çadır. Göçebe Türklerde taşınabilir mesken ihtiyacını karşılar.\n💡 İpucu: 'Otağ' kelimesini 'otağ' gibi sade yazımla da düşün; çadırla karıştırma, otağ hükümdar çadırıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bOtağ\\b",
+    "aliases": [
+      "otağ"
+    ]
+  },
+  {
+    "id": "tar_0b1d5d72ce2833ba",
+    "base_id": "tar_0b1d5d72ce2833ba",
+    "term": "Tuğ",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hükümdarlık ve bağımsızlık simgesi olarak kullanılan, at kuyruğu veya sırma takılı mızrak biçimindeki sancak. Devlet geleneğinde egemenlik işareti sayılır.\n💡 İpucu: 'Tuğ' sancak/simge anlamındadır; 'tuğla' ile karıştırma.",
+    "baglam_farki": null,
+    "pattern": "\\bTuğ\\b",
+    "aliases": [
+      "tuğ"
+    ]
+  },
+  {
+    "id": "tar_53758847fa1df6b0",
+    "base_id": "tar_53758847fa1df6b0",
+    "term": "Ongun",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Eski Türk inancında kutsal sayılan ve bir boyu veya kişiyi temsil eden hayvan ya da nesne. Totem benzeri bir simge olarak görülür.\n💡 İpucu: 'Ongun' kutsal simgedir; 'uğur' veya 'totem' çağrışımı yapabilir.",
+    "baglam_farki": null,
+    "pattern": "\\bOngun\\b",
+    "aliases": [
+      "ongun"
+    ]
+  },
+  {
+    "id": "tar_f3a93e58a1d62d93",
+    "base_id": "tar_f3a93e58a1d62d93",
+    "term": "Çin",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Orta Asya Türk tarihi hakkında en zengin yazılı bilgiyi bırakan komşu uygarlık. Türk devletleriyle ilişkileri nedeniyle tarih kaynağı olarak sık başvurulur.\n💡 İpucu: İslamiyet öncesi Türk tarihinin ana yazılı kaynağı Çin yıllıklarıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bÇin\\b",
+    "aliases": [
+      "Çinliler",
+      "Çin kaynakları"
+    ]
+  },
+  {
+    "id": "tar_d13b4b7144a9fc27",
+    "base_id": "tar_d13b4b7144a9fc27",
+    "term": "Karluklar",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Uygurlar döneminde batıya göç eden ve Karahanlı Devleti'nin kuruluşunda rol oynayan Türk topluluğu. Talas Savaşı'nda Abbasilere destek vermiştir.\n💡 İpucu: Talas Savaşı'nda Arapların yanında yer alan Türk boyu Karluklardır.",
+    "baglam_farki": null,
+    "pattern": "\\bKarluklar\\b",
+    "aliases": [
+      "Karluk"
+    ]
+  },
+  {
+    "id": "tar_03fa49a3db46f87b",
+    "base_id": "tar_03fa49a3db46f87b",
+    "term": "Türgişler",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Emevilerin Orta Asya'da ilerlemesini durduran Türk topluluğu. Batı Kök Türk mirası üzerinde güçlenmiştir.\n💡 İpucu: Emevilere karşı direniş denince Türgişler akla gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bTürgişler\\b",
+    "aliases": [
+      "Türgiş"
+    ]
+  },
+  {
+    "id": "tar_4b3455cf1ea47024",
+    "base_id": "tar_4b3455cf1ea47024",
+    "term": "Şamanizm",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Eski Türklerde doğa güçlerine ve ruhlara tapma temelli inanç sistemi. Gök ve yer unsurları bu inançta önemli yer tutar.\n💡 İpucu: Gök Tengri inancı çoğunlukla Şamanizm çerçevesinde anlatılır.",
+    "baglam_farki": null,
+    "pattern": "\\bŞamanizm\\b",
+    "aliases": [
+      "Şamanlık"
+    ]
+  },
+  {
+    "id": "tar_d533240574527c1d",
+    "base_id": "tar_d533240574527c1d",
+    "term": "Zerdüstlük",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İran kökenli, iyi ile kötü güçlerin mücadelesine dayanan inanç sistemi. Ateş kutsaldır.\n💡 İpucu: Ateşe tapma denince Zerdüstlük düşünülür.",
+    "baglam_farki": null,
+    "pattern": "\\bZerdüstlük\\b",
+    "aliases": [
+      "Zerdüştlük"
+    ]
+  },
+  {
+    "id": "tar_a260752be6a9fdb6",
+    "base_id": "tar_a260752be6a9fdb6",
+    "term": "Bögü Kağan",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Uygurların Maniheizmi benimsediği dönemde hüküm süren kağan. Din değişikliği onun döneminde gerçekleşmiştir.\n💡 İpucu: Uygurlarda din değişikliği Bögü Kağan ile anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bBögü Kağan\\b",
+    "aliases": [
+      "Bögü"
+    ]
+  },
+  {
+    "id": "tar_f0ab1ed8c7fd2578",
+    "base_id": "tar_f0ab1ed8c7fd2578",
+    "term": "İstemi Yabgu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kök Türk Devleti'nin batı kanadını yöneten yabgu. Batı seferlerinin ve ipek yolu denetiminin önemli ismidir.\n💡 İpucu: Kök Türklerin batı kanadı denince İstemi Yabgu gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bİstemi Yabgu\\b",
+    "aliases": [
+      "İstemi"
+    ]
+  },
+  {
+    "id": "tar_2d01323c39b1917d",
+    "base_id": "tar_2d01323c39b1917d",
+    "term": "Büyük Selçuklu Devleti",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Tuğrul ve Çağrı Beylerin kurduğu, İran ve Orta Doğu'da hüküm süren Türk-İslam devleti. Irak, Kirman, Suriye ve Türkiye Selçuklu kolları bu devletten doğmuştur.\n💡 İpucu: Büyük Selçuklu kolları arasında Horasan kolu yoktur; Horasan merkez bölgedir.",
+    "baglam_farki": null,
+    "pattern": "\\bBüyük Selçuklu Devleti\\b",
+    "aliases": [
+      "Büyük Selçuklular"
+    ]
+  },
+  {
+    "id": "tar_9d22c48af4788d2c",
+    "base_id": "tar_9d22c48af4788d2c",
+    "term": "Horasan",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İran'ın kuzeydoğusunda, Türk-İslam tarihinde önemli bir bölge. Selçukluların yükselişinde merkez rolü oynamıştır.\n💡 İpucu: Horasan bir Selçuklu kolu değil, devletin doğduğu bölgedir.",
+    "baglam_farki": null,
+    "pattern": "\\bHorasan\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_3f275c5383e22f7b",
+    "base_id": "tar_3f275c5383e22f7b",
+    "term": "Örfi vergi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İslam hukukunun yanında hükümdarın iradesiyle konulan vergiler. Pazar bacı gibi uygulamalar bu kapsamda değerlendirilir.\n💡 İpucu: Gelenek ve töreye dayanan, padişahın koyduğu vergiler örfidir.",
+    "baglam_farki": null,
+    "pattern": "\\bÖrfi vergi\\b",
+    "aliases": [
+      "örfi vergiler"
+    ]
+  },
+  {
+    "id": "tar_268a6cb0fda1c6f8",
+    "base_id": "tar_268a6cb0fda1c6f8",
+    "term": "Bac",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Osmanlı'da pazara getirilen mallardan alınan vergi. Pazar vergisi olarak da bilinir.\n💡 İpucu: 'Bac' pazar vergisidir; 'baca' ile karıştırma.",
+    "baglam_farki": null,
+    "pattern": "\\bBac\\b",
+    "aliases": [
+      "bac"
+    ]
+  },
+  {
+    "id": "tar_8de61514d360f949",
+    "base_id": "tar_8de61514d360f949",
+    "term": "Harac",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Gayrimüslimlerden alınan toprak vergisi. İslam hukukunda arazi vergisi olarak tanımlanır.\n💡 İpucu: Harac toprak vergisidir; cizye ise baş vergisidir.",
+    "baglam_farki": null,
+    "pattern": "\\bHarac\\b",
+    "aliases": [
+      "haraç"
+    ]
+  },
+  {
+    "id": "tar_b97776e41d11e968",
+    "base_id": "tar_b97776e41d11e968",
+    "term": "Yol Mükellefiyeti Kanunu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1924'te çıkarılan, köylülerin yılda belirli günlerde devlet işlerinde (yol yapımı vb.) ücretsiz çalışmasını öngören kanundur.\n💡 İpucu: Cumhuriyet'in ilk yıllarındaki ekonomik zorluklar nedeniyle iş gücü ihtiyacını karşılamak için uygulanmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bYol\\s+Mükellefiyeti\\s+Kanunu\\b",
+    "aliases": [
+      "Yol Mükellefiyeti Kanunu"
+    ]
+  },
+  {
+    "id": "tar_30f9046694fcdcb1",
+    "base_id": "tar_30f9046694fcdcb1",
+    "term": "Teşvik-i Sanayi Kanunu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1927'de kabul edilen, yerli sanayiyi geliştirmek için fabrikalara vergi muafiyeti ve ucuz kredi gibi destekler sağlayan kanundur.\n💡 İpucu: 'Teşvik' kelimesi 'cesaretlendirme, destekleme' anlamına gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bTeşvik-i\\s+Sanayi\\s+Kanunu\\b",
+    "aliases": [
+      "Teşvik-i Sanayi Kanunu"
+    ]
+  },
+  {
+    "id": "tar_444c333e716c2e36",
+    "base_id": "tar_444c333e716c2e36",
+    "term": "Kabotaj Kanunu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1926'da yürürlüğe giren, Türk limanları arasında yük ve yolcu taşıma hakkının yalnızca Türk gemilerine verilmesidir.\n💡 İpucu: Kapitülasyonların kaldırılmasından sonra ekonomik bağımsızlığı pekiştiren önemli bir adımdır.",
+    "baglam_farki": null,
+    "pattern": "\\bKabotaj\\s+Kanunu\\b",
+    "aliases": [
+      "Kabotaj Kanunu"
+    ]
+  },
+  {
+    "id": "tar_4d2bace635f7ef02",
+    "base_id": "tar_4d2bace635f7ef02",
+    "term": "Türk Ticaret Kanunu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1926'da İsviçre'den uyarlanarak kabul edilen, ticari ilişkileri ve tüccarların haklarını düzenleyen temel yasadır.\n💡 İpucu: Hukuk devrimleri kapsamında Medeni Kanun ile birlikte Batılı hukuk sistemine geçişin parçasıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bTürk\\s+Ticaret\\s+Kanunu\\b",
+    "aliases": [
+      "Türk Ticaret Kanunu"
+    ]
+  },
+  {
+    "id": "tar_aba9aeb72fc37ef9",
+    "base_id": "tar_aba9aeb72fc37ef9",
+    "term": "Türkiye İktisat Kongresi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1923'te İzmir'de toplanan, yeni Türkiye'nin ekonomik politikalarını belirlemek için çiftçi, tüccar ve sanayicilerin katıldığı kongredir.\n💡 İpucu: Kongre kararları, Cumhuriyet'in ilk yıllarındaki ekonomi politikalarının temelini oluşturur.",
+    "baglam_farki": null,
+    "pattern": "\\bTürkiye\\s+İktisat\\s+Kongresi\\b",
+    "aliases": [
+      "İzmir İktisat Kongresi",
+      "Türkiye İktisat Kongresi"
+    ]
+  },
+  {
+    "id": "tar_5275cb1c4a552c32",
+    "base_id": "tar_5275cb1c4a552c32",
+    "term": "Normandiya Çıkarması",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1944'te Müttefik kuvvetlerin Fransa kıyılarına yaptığı, İkinci Dünya Savaşı'nda Almanya'yı iki ateş arasında bırakan büyük askeri harekâttır.\n💡 İpucu: Avrupa'nın Nazi işgalinden kurtulmasında dönüm noktası kabul edilir.",
+    "baglam_farki": null,
+    "pattern": "\\bNormandiya\\s+Çıkarması\\b",
+    "aliases": [
+      "Normandiya Çıkarması",
+      "D-Day"
+    ]
+  },
+  {
+    "id": "tar_0dd71bcb9f6ba4dd",
+    "base_id": "tar_0dd71bcb9f6ba4dd",
+    "term": "Brest-Litovsk Antlaşması",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1918'de Sovyet Rusya ile İttifak Devletleri arasında imzalanan barış antlaşması. Rusya savaştan çekilmiş, Osmanlı Doğu'da toprak kazanmıştı.\n💡 İpucu: Adı, antlaşmanın imzalandığı Belarus'taki Brest-Litovsk kentinden gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bBrest[- ]Litovsk\\b",
+    "aliases": [
+      "Brest Litovsk"
+    ]
+  },
+  {
+    "id": "tar_b322f1f7b6084db1",
+    "base_id": "tar_b322f1f7b6084db1",
+    "term": "Sykes-Picot Antlaşması",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1916'da İngiltere ve Fransa arasında gizlice yapılan, Osmanlı topraklarının paylaşımını öngören antlaşma. Savaş sonrası Orta Doğu sınırlarının temelini oluşturdu.\n💡 İpucu: Adını, antlaşmayı müzakere eden İngiliz ve Fransız diplomatlardan alır.",
+    "baglam_farki": null,
+    "pattern": "\\bSykes[- ]Picot\\b",
+    "aliases": [
+      "Sykes Picot"
+    ]
+  },
+  {
+    "id": "tar_40dc25e52d34e25d",
+    "base_id": "tar_40dc25e52d34e25d",
+    "term": "Teşkilat-ı Esasîye Kanunu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1921'de kabul edilen ilk anayasa; egemenliğin millete ait olduğunu ilan etti. Millî Mücadele'nin hukuki temelini oluşturdu.\n💡 İpucu: 'Teşkilat' düzen, 'esasî' temel demektir; yani 'temel düzen kanunu' anlamına gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bTe[şs]kilat[- ]ı\\s+Esas[îi]ye\\s+Kanunu\\b",
+    "aliases": [
+      "Teşkilatı Esasiye"
+    ]
+  },
+  {
+    "id": "tar_e9de157aeb20ef33",
+    "base_id": "tar_e9de157aeb20ef33",
+    "term": "gerçekçilik",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Türk dış politikasında ulaşılamayacak hedefler yerine mevcut güç ve şartlara göre hareket etme ilkesi. Hedeflerle imkânlar arasında denge gözetilir.\n💡 İpucu: 'Gerçek' kökünden gelir; hayalci değil, olanaklara dayalı davranmayı anlatır.",
+    "baglam_farki": null,
+    "pattern": "\\bger[çc]ek[çc]ilik\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_509f1de0d8f5ce94",
+    "base_id": "tar_509f1de0d8f5ce94",
+    "term": "Batı Bloku",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Soğuk Savaş'ta ABD'nin liderliğinde kapitalist devletlerin oluşturduğu siyasi ve askerî grup. NATO bu blokun temel örgütüydü.\n💡 İpucu: 'Blok' küme, grup demektir; Doğu Bloku'nun (SSCB önderliği) karşıtıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bBat[ıi]\\s+Bloku\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_394f79566d5bc5d0",
+    "base_id": "tar_394f79566d5bc5d0",
+    "term": "Doğu Bloku",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Soğuk Savaş'ta SSCB'nin liderliğinde sosyalist devletlerin oluşturduğu siyasi ve askerî grup. Varşova Paktı bu blokun askerî kanadıydı.\n💡 İpucu: 'Blok' küme, grup demektir; Batı Bloku'nun (ABD önderliği) karşıtıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bDo[ğg]u\\s+Bloku\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_0d3954d4ec84a320",
+    "base_id": "tar_0d3954d4ec84a320",
+    "term": "Tavaif-i Mülûk",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İslam dünyasında merkezi otoritenin zayıflamasıyla ortaya çıkan küçük, yerel devletlerin veya beyliklerin oluşturduğu dağınık yönetim düzenidir.\n💡 İpucu: 'Tavaif' çoğul, 'mülûk' krallar demektir; yani 'küçük krallıklar' anlamına gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bTavaif-i Mülûk\\b",
+    "aliases": [
+      "Tavaif-i Müluk",
+      "Tavaif-i Mülûk"
+    ]
+  },
+  {
+    "id": "tar_de824bf2b01042a1",
+    "base_id": "tar_de824bf2b01042a1",
+    "term": "Göktürk alfabesi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Göktürklerin kullandığı, Orhun Kitabeleri'nin yazıldığı en eski Türk yazı sistemlerinden biri. Her harf bir sesi karşılar.\n💡 İpucu: Orhun Kitabeleri denince akla ilk gelen yazı türüdür.",
+    "baglam_farki": null,
+    "pattern": "\\bGöktürk\\s+alfabesi\\b",
+    "aliases": [
+      "Köktürk alfabesi"
+    ]
+  },
+  {
+    "id": "tar_23aa8254d26098eb",
+    "base_id": "tar_23aa8254d26098eb",
+    "term": "Yeni Taş Çağı",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsanların yerleşik hayata geçtiği, tarım ve hayvancılığa başladığı tarih öncesi dönem. Çatalhöyük bu dönemin önemli yerleşimlerindendir.\n💡 İpucu: Tarım, yerleşik yaşam ve baklagil üretimi bu çağa aittir; yazı ve maden henüz yoktur.",
+    "baglam_farki": null,
+    "pattern": "\\bYeni\\s+Taş\\s+Çağı\\b",
+    "aliases": [
+      "Neolitik Çağ",
+      "Cilalı Taş Devri"
+    ]
+  },
+  {
+    "id": "tar_9b70e2774f638d93",
+    "base_id": "tar_9b70e2774f638d93",
+    "term": "Tunç",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bakır ile kalayın karıştırılmasıyla elde edilen alaşım. Tunç Çağı'nda araç gereç ve silah yapımında kullanılmıştır.\n💡 İpucu: Bakır + kalay = tunç; bu çağda ordular ve surlar da ortaya çıkar, para ise sonrasına aittir.",
+    "baglam_farki": null,
+    "pattern": "\\bTunç\\b",
+    "aliases": [
+      "bronz"
+    ]
+  },
+  {
+    "id": "tar_bc68a3d0b171f5aa",
+    "base_id": "tar_bc68a3d0b171f5aa",
+    "term": "Dinar",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Orta Çağ İslam devletlerinde kullanılan altın para. Dirhem ise gümüş paradır.\n💡 İpucu: Altın = dinar, gümüş = dirhem; ikisini karıştırma.",
+    "baglam_farki": null,
+    "pattern": "\\bDinar\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_4a21fe9ff0be32a6",
+    "base_id": "tar_4a21fe9ff0be32a6",
+    "term": "Hotin",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Osmanlı Devleti'nin Lehistan (Polonya) üzerine düzenlediği sefer ve burada yapılan antlaşma. Rusya'ya karşı değil, Lehistan'a karşı yapılmıştır.\n💡 İpucu: Rusya seferleri Çehrin'dir; Hotin Lehistan üzerinedir.",
+    "baglam_farki": null,
+    "pattern": "\\bHotin\\b",
+    "aliases": [
+      "Hotin Seferi"
+    ]
+  },
+  {
+    "id": "tar_744d6dc191b958d3",
+    "base_id": "tar_744d6dc191b958d3",
+    "term": "Sikke tağşişi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Paranın içindeki değerli metal miktarının azaltılarak aynı değerde daha çok para basılması.\n💡 İpucu: \"Tağşiş\" bozma, karıştırma demektir; paranın ayarının düşürülmesidir.",
+    "baglam_farki": null,
+    "pattern": "\\bSikke\\s+tağşişi\\b",
+    "aliases": [
+      "sikke tağşişi",
+      "tağşiş"
+    ]
+  },
+  {
+    "id": "tar_3403ed32f4c831fb",
+    "base_id": "tar_3403ed32f4c831fb",
+    "term": "Feodalite",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toprağın ve yönetimin derebeylerin elinde olduğu, merkezî otoritenin zayıf kaldığı Orta Çağ yönetim düzeni.\n💡 İpucu: \"Derebeylik\" olarak da bilinir; toprak sahibi güçlüdür, kral zayıftır.",
+    "baglam_farki": null,
+    "pattern": "\\bFeodalite\\b",
+    "aliases": [
+      "feodalite",
+      "derebeylik"
+    ]
+  },
+  {
+    "id": "tar_7f7b3ea684a70f0a",
+    "base_id": "tar_7f7b3ea684a70f0a",
+    "term": "Asya Hun Devleti",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Orta Asya'da kurulan, bilinen ilk büyük Türk devleti; Mete döneminde en geniş sınırlarına ulaştı.\n💡 İpucu: Mete ve Teoman bu devletin hükümdarlarıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bAsya\\s+Hun\\b",
+    "aliases": [
+      "Asya Hun",
+      "Asya Hun Devleti"
+    ]
+  },
+  {
+    "id": "tar_64ad39957e09e2a5",
+    "base_id": "tar_64ad39957e09e2a5",
+    "term": "Tütsü Yolu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Arap Yarımadası ve Hint Okyanusu üzerinden baharat ve tütsü taşınan tarihî ticaret yoludur.\n💡 İpucu: Ticaret yolu seçeneklerinde 'Tütsü' görürsen deniz ticaretini çağrıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bTütsü\\b",
+    "aliases": [
+      "Tütsü yolu"
+    ]
+  },
+  {
+    "id": "tar_dbcb6169b3142fe7",
+    "base_id": "tar_dbcb6169b3142fe7",
+    "term": "Aydınlanma",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "18. yüzyılda Avrupa'da aklı ve bilimi öne çıkaran, kilise ve geleneksel otoriteyi sorgulayan düşünce akımıdır.\n💡 İpucu: 'Aklını kendin kullanma cesareti' sözü Aydınlanma felsefesine aittir.",
+    "baglam_farki": null,
+    "pattern": "\\bAydınlanma\\b",
+    "aliases": [
+      "Aydınlanma Çağı",
+      "Aydınlanma düşüncesi"
+    ]
+  },
+  {
+    "id": "tar_39c6981f2b4a23a3",
+    "base_id": "tar_39c6981f2b4a23a3",
+    "term": "Saf Aklın Eleştirisi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Immanuel Kant'ın aklın sınırlarını ve bilginin kaynağını inceleyen felsefe eseridir.\n💡 İpucu: Bu eser adı geçen sorularda doğrudan Kant'ı işaret eder.",
+    "baglam_farki": null,
+    "pattern": "\\bSaf\\s+Aklın\\s+Eleştirisi\\b",
+    "aliases": [
+      "Kritik der reinen Vernunft"
+    ]
+  },
+  {
+    "id": "tar_182e0551a525786f",
+    "base_id": "tar_182e0551a525786f",
+    "term": "Immanuel Kant",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aydınlanma düşüncesini felsefi temellere oturtan Alman filozoftur.\n💡 İpucu: 'Aklını kendin kullanma cesareti göster' sözü Kant'a aittir.",
+    "baglam_farki": null,
+    "pattern": "\\bImmanuel\\s+Kant\\b|\\bİmmanuel\\s+Kant\\b",
+    "aliases": [
+      "Kant"
+    ]
+  },
+  {
+    "id": "tar_060e12cceafb2777",
+    "base_id": "tar_060e12cceafb2777",
+    "term": "Navarin Baskını",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1827'de İngiltere, Fransa ve Rusya'nın ortak donanmasının, Yunan isyanını desteklemek amacıyla Osmanlı-Mısır donanmasını imha ettiği deniz savaşıdır.\n💡 İpucu: Bu olay, Osmanlı'nın deniz gücünü zayıflatarak Yunanistan'ın bağımsızlık sürecini hızlandırmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bNavarin\\s+Baskını\\b",
+    "aliases": [
+      "Navarin Olayı",
+      "Navarin Muharebesi"
+    ]
+  },
+  {
+    "id": "tar_77bfcd40ee4847ea",
+    "base_id": "tar_77bfcd40ee4847ea",
+    "term": "Hilal-i Ahmer",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Osmanlı Devleti'nde savaş ve afet zamanlarında yaralılara ve ihtiyaç sahiplerine yardım etmek amacıyla kurulan, günümüzdeki Kızılay'ın öncüsü olan kurumdur.\n💡 İpucu: Dârülaceze'den farklı olarak Hilal-i Ahmer, özellikle savaş ve acil durum yardımına odaklanmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bHilal-i\\s+Ahmer\\b",
+    "aliases": [
+      "Kızılay"
+    ]
+  },
+  {
+    "id": "tar_9795024325e0e6a9",
+    "base_id": "tar_9795024325e0e6a9",
+    "term": "Ayn-ı Calut",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1260 yılında Memlüklerin, Moğolları yenilgiye uğratarak Moğol ilerleyişini durdurduğu ve İslam dünyasında büyük prestij kazandığı savaştır.\n💡 İpucu: Bu zafer, Moğolların yenilmezlik efsanesini yıkan ilk büyük askeri başarı olarak kabul edilir.",
+    "baglam_farki": null,
+    "pattern": "\\bAyn-ı\\s+Calut\\b",
+    "aliases": [
+      "Ayn-ı Calut Savaşı"
+    ]
+  },
+  {
+    "id": "tar_0a01913172183ca0",
+    "base_id": "tar_0a01913172183ca0",
+    "term": "I. Gıyaseddin Keyhüsrev",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Anadolu Selçuklu Devleti'ni dağılma sürecinden kurtarıp yeniden güçlendirdiği için 'Devletin İkinci Kurucusu' unvanını alan hükümdardır.\n💡 İpucu: Kösedağ Savaşı sonrası oluşan siyasi boşluğu doldurarak devlet otoritesini yeniden tesis etmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bI\\.\\s+Gıyaseddin\\s+Keyhüsrev\\b",
+    "aliases": [
+      "I. Keyhüsrev"
+    ]
+  },
+  {
+    "id": "tar_21aa86eed1b92951",
+    "base_id": "tar_21aa86eed1b92951",
+    "term": "Aydınoğulları",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Anadolu Beylikleri döneminde Ege kıyılarında kurulmuş, denizcilik faaliyetleri ve donanma gücüyle öne çıkan Türk beyliğidir.\n💡 İpucu: Beylikler arasında denizcilik geleneğini en güçlü şekilde sürdüren beylik olarak bilinir.",
+    "baglam_farki": null,
+    "pattern": "\\bAydınoğulları\\b",
+    "aliases": [
+      "Aydınoğulları Beyliği"
+    ]
+  },
+  {
+    "id": "tar_bd05a56c255b2444",
+    "base_id": "tar_bd05a56c255b2444",
+    "term": "Edirne",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "I. Murat döneminde fethedilerek Osmanlı Devleti'nin başkenti yapılan ve Rumeli fetihlerinin üssü olan şehirdir.\n💡 İpucu: Başkent olması, Osmanlı'nın Balkanlar'daki fetihlerini hızlandıran stratejik bir hamledir.",
+    "baglam_farki": null,
+    "pattern": "\\bEdirne\\b",
+    "aliases": [
+      "Adrianople"
+    ]
+  },
+  {
+    "id": "tar_1a1d9c9a98f1127e",
+    "base_id": "tar_1a1d9c9a98f1127e",
+    "term": "Pençik",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Savaş esirlerinin beşte birinin asker olarak alınmasını öngören Osmanlı uygulamasıdır.\n💡 İpucu: 'Penç' Farsça 'beş' demektir; adı bu beşte bir oranından gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bPençik\\b",
+    "aliases": [
+      "Pençik kanunu",
+      "Pençik Kanunu"
+    ]
+  },
+  {
+    "id": "tar_c78fa58617f32086",
+    "base_id": "tar_c78fa58617f32086",
+    "term": "Teşrifat",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Sarayda ve devlet törenlerinde kimin nerede duracağını, oturacağını belirleyen protokol kurallarıdır.\n💡 İpucu: 'Şeref' kökünden gelir; tören düzenini ve saygınlık sırasını ifade eder.",
+    "baglam_farki": null,
+    "pattern": "\\bTeşrifat\\b",
+    "aliases": [
+      "Teşrifat usulü",
+      "Teşrifat usülü"
+    ]
+  },
+  {
+    "id": "tar_cf57ae483f9c79a5",
+    "base_id": "tar_cf57ae483f9c79a5",
+    "term": "Kadıasker",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Divân-ı Hümâyun'da adalet ve eğitim işlerinden sorumlu yüksek rütbeli üyedir.\n💡 İpucu: 'Kadı' ve 'asker' kelimelerinin birleşimidir; hem yargı hem ordu denetimiyle ilgilenirdi.",
+    "baglam_farki": null,
+    "pattern": "\\bKad[ıi]asker\\b",
+    "aliases": [
+      "Kazasker"
+    ]
+  },
+  {
+    "id": "tar_c9a937aad956dc91",
+    "base_id": "tar_c9a937aad956dc91",
+    "term": "Lonca",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Aynı meslekten esnafın bir araya gelerek kurduğu, üretim ve fiyatları denetleyen örgüttür.\n💡 İpucu: Usta, kalfa ve çırak hiyerarşisiyle çalışırdı.",
+    "baglam_farki": null,
+    "pattern": "\\b[Ll]onca\\b",
+    "aliases": [
+      "lonca teşkilatı"
+    ]
+  },
+  {
+    "id": "tar_60e0585d604fe8b5",
+    "base_id": "tar_60e0585d604fe8b5",
+    "term": "Kaplumbağa dizilişi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Roma lejyonlarının kalkanları üst üste kaldırarak savunma duvarı oluşturduğu savaş düzeni.\n💡 İpucu: Türk savaş taktiği değildir; Roma ordusuna aittir.",
+    "baglam_farki": null,
+    "pattern": "\\bKaplumbağa dizilişi\\b",
+    "aliases": [
+      "kaplumbağa düzeni"
+    ]
+  },
+  {
+    "id": "tar_48deb4328be9247a",
+    "base_id": "tar_48deb4328be9247a",
+    "term": "Obsidyen",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Volkanik lavın hızla soğumasıyla oluşan, keskin kenarlı doğal cam.\n💡 İpucu: Taş devrinde kesici alet yapımında kullanılmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bobsidyen\\w*\\b",
+    "aliases": [
+      "volkanik cam"
+    ]
+  },
+  {
+    "id": "tar_8896ff167ae52818",
+    "base_id": "tar_8896ff167ae52818",
+    "term": "Kerpiç",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çamur ve samanın kalıplara dökülüp güneşte kurutulmasıyla elde edilen yapı malzemesi.\n💡 İpucu: Taş temel üzerine kerpiç duvar, erken yerleşimlerin tipik yapısıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bkerpiç\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_82e0af2429887a47",
+    "base_id": "tar_82e0af2429887a47",
+    "term": "İyonyalılar",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Batı Anadolu'da şehir devletleri kuran, deniz ticareti ve bilimle uğraşan antik halk.\n💡 İpucu: Milet gibi kentlerde felsefe ve bilim gelişmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bİyonyalı\\w*\\b",
+    "aliases": [
+      "İyonlar"
+    ]
+  },
+  {
+    "id": "tar_3b68c1c06d137a61",
+    "base_id": "tar_3b68c1c06d137a61",
+    "term": "Musevilik",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yahudilerin kutsal kitabı Tevrat'a dayanan tek tanrılı din.\n💡 İpucu: Roma'da resmî din olarak kabul edilmemiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bMusevilik\\b",
+    "aliases": [
+      "Yahudilik"
+    ]
+  },
+  {
+    "id": "tar_c3da2de6de529010",
+    "base_id": "tar_c3da2de6de529010",
+    "term": "Budizm",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Buda'nın öğretilerine dayanan, Asya'da yaygın bir din ve felsefe.\n💡 İpucu: Roma İmparatorluğu'nun resmî dini değildir.",
+    "baglam_farki": null,
+    "pattern": "\\bBudizm\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_854d2f5359b8cba6",
+    "base_id": "tar_854d2f5359b8cba6",
+    "term": "İngiltere-Hollanda Savaşları",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "17. yüzyılda deniz ticareti üstünlüğü için İngiltere ile Hollanda arasında yapılan savaşlar.\n💡 İpucu: Temel neden ekonomik rekabettir.",
+    "baglam_farki": null,
+    "pattern": "\\bİngiltere\\s*-?\\s*Hollanda Savaşları\\b",
+    "aliases": [
+      "İngiliz-Hollanda Savaşları"
+    ]
+  },
+  {
+    "id": "tar_2b577988bbebf925",
+    "base_id": "tar_2b577988bbebf925",
+    "term": "Koloni",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir devletin başka bir ülkedeki toprakları ele geçirip yönettiği bölge.\n💡 İpucu: Denizci devletler ticaret için koloniler kurmuştur.",
+    "baglam_farki": null,
+    "pattern": "\\bkoloni\\w*\\b",
+    "aliases": [
+      "sömürge"
+    ]
+  },
+  {
+    "id": "tar_972f1c22a0a0b02d",
+    "base_id": "tar_972f1c22a0a0b02d",
+    "term": "Thomas Moore",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ütopya adlı eseriyle ideal toplum düzenini anlatan İngiliz düşünür.\n💡 İpucu: Sanayileşmenin sorunlarına eleştirel bir ütopya yazmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bThomas\\s+Moore\\b",
+    "aliases": [
+      "Thomas More"
+    ]
+  },
+  {
+    "id": "tar_814309e5d9c12806",
+    "base_id": "tar_814309e5d9c12806",
+    "term": "Jean Jacques Rousseau",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Toplum sözleşmesi ve halk egemenliği fikirleriyle tanınan Aydınlanma düşünürü.\n💡 İpucu: Fransız İhtilali'ni etkileyen düşünürlerdendir.",
+    "baglam_farki": null,
+    "pattern": "\\bJean\\s+Jacques\\s+Rousseau\\b",
+    "aliases": [
+      "Rousseau"
+    ]
+  },
+  {
+    "id": "tar_12628c87e814370d",
+    "base_id": "tar_12628c87e814370d",
+    "term": "Machiavelli",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Prens adlı eserinde devlet yönetiminde gücün korunmasını işleyen İtalyan düşünür.\n💡 İpucu: Siyaseti ahlaktan ayıran realist yaklaşımıyla bilinir.",
+    "baglam_farki": null,
+    "pattern": "\\bMachiavelli\\b",
+    "aliases": [
+      "Makyavel"
+    ]
+  },
+  {
+    "id": "tar_f789fcade6dde32a",
+    "base_id": "tar_f789fcade6dde32a",
+    "term": "Napolyon Bonapart",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fransız İhtilali sonrası yükselen ve kendini imparator ilan eden Fransız komutandır.\n💡 İpucu: Avrupa'da milliyetçilik akımını tetikleyen liderdir.",
+    "baglam_farki": null,
+    "pattern": "\\bNapolyon Bonapart\\b",
+    "aliases": [
+      "Napolyon"
+    ]
+  },
+  {
+    "id": "tar_8fe1168534eef5ad",
+    "base_id": "tar_8fe1168534eef5ad",
+    "term": "Tuğrul Bey",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Büyük Selçuklu Devleti'nin kurucusu ve ilk sultanıdır.\n💡 İpucu: Abbasilerden hilafet beratı alan ilk Türk hükümdarıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bTuğrul Bey\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_4018d36b189d26df",
+    "base_id": "tar_4018d36b189d26df",
+    "term": "Moğol baskısı",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Anadolu Selçuklularının siyasi çöküşüne ve başkent değişikliğine neden olan dış tehdittir.\n💡 İpucu: Kösedağ Savaşı ile zirve yapmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bMoğol baskısı\\b",
+    "aliases": [
+      "Moğol istilası"
+    ]
+  },
+  {
+    "id": "tar_fc5dbcc0894fb113",
+    "base_id": "tar_fc5dbcc0894fb113",
+    "term": "Friedrich Giese",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Osmanlı tarihçiliği üzerine çalışan Alman araştırmacıdır.\n💡 İpucu: Köprülü'nün eleştirdiği Batılı tarihçilerden biridir.",
+    "baglam_farki": null,
+    "pattern": "\\bFriedrich Giese\\b",
+    "aliases": []
+  },
+  {
+    "id": "tar_be6a151c1979b8ae",
+    "base_id": "tar_be6a151c1979b8ae",
+    "term": "Sırçalı Medrese",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Anadolu Selçuklu Sultanı II. İzzeddin Keykavus tarafından Konya'da yaptırılan, çinileriyle ünlü bir medresedir. Mimar Sinan eseri değildir.\n💡 İpucu: Adındaki 'sırça' (çini) kelimesi Selçuklu süsleme sanatını çağrıştırır.",
+    "baglam_farki": null,
+    "pattern": "\\bSırçalı\\s+Medrese(?:si)?\\b",
+    "aliases": [
+      "Sırçalı Medresesi"
+    ]
+  },
+  {
+    "id": "tar_2f57571dd8a96bb1",
+    "base_id": "tar_2f57571dd8a96bb1",
+    "term": "Ayşe Hafsa Sultan Külliyesi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kanuni Sultan Süleyman'ın annesi Ayşe Hafsa Sultan için Manisa'da yaptırılmış, cami, medrese ve hamamı içeren bir yapılar topluluğudur.\n💡 İpucu: Külliye, tek bir yapı değil; cami-medrese-hamam gibi birimlerin bütünüdür.",
+    "baglam_farki": null,
+    "pattern": "\\bAyşe\\s+Hafsa\\s+Sultan\\s+Külliyesi(?:ni)?\\b",
+    "aliases": [
+      "Ayşe Hafsa Sultan Külliyesi"
+    ]
+  },
+  {
+    "id": "tar_87e50bb595e180bf",
+    "base_id": "tar_87e50bb595e180bf",
+    "term": "Sıbyan Mektebi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Osmanlılarda çocukların temel dinî ve yazı eğitimi aldığı ilkokul düzeyindeki okuldur.\n💡 İpucu: 'Sıbyan' çocuk demektir; mahalle camisinin yanında bulunurdu.",
+    "baglam_farki": null,
+    "pattern": "\\bSıbyan\\s+Mektebi\\b",
+    "aliases": [
+      "Sıbyan Mektebi",
+      "Sıtti Hatun Sıbyan Mektebi"
+    ]
+  },
+  {
+    "id": "tar_03a30c86cb78c4ef",
+    "base_id": "tar_03a30c86cb78c4ef",
+    "term": "Ayastefanos (Yeşilköy) Antlaşması",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1877-1878 Osmanlı-Rus Savaşı sonunda imzalanan ve ağır şartlarıyla büyük devletlerin tepkisi üzerine Berlin Antlaşması'yla geçersiz kalan antlaşmadır.\n💡 İpucu: Bugünkü adı Yeşilköy'dür; Ayastefanos'ta yapıldığı için bu adla anılır.",
+    "baglam_farki": null,
+    "pattern": "\\bAyastefanos(?:\\s+Antlaşması)?\\b",
+    "aliases": [
+      "Ayastefanos Antlaşması",
+      "Yeşilköy Antlaşması"
+    ]
+  },
+  {
+    "id": "tar_2acf21544202ac37",
+    "base_id": "tar_2acf21544202ac37",
+    "term": "Grek",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Eski Yunan kökenli halka verilen addır; Osmanlı topraklarında yaşayan Rum topluluklarını ifade eder.\n💡 İpucu: 'Grek' ve 'Rum' aynı halkın farklı adlarıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bGrekler\\b",
+    "aliases": [
+      "Grekler"
+    ]
+  },
+  {
+    "id": "tar_1c5acb83efd92db1",
+    "base_id": "tar_1c5acb83efd92db1",
+    "term": "Latinler",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Katolik Hristiyan Batı Avrupalı halklara Osmanlı kaynaklarında verilen genel addır.\n💡 İpucu: Burada Roma İmparatorluğu'nun antik halkı değil, Batı Avrupa kökenli topluluklar kastedilir.",
+    "baglam_farki": null,
+    "pattern": "\\bLatinler\\b",
+    "aliases": [
+      "Latinler"
+    ]
+  },
+  {
+    "id": "tar_1d3322f51b0a2b3d",
+    "base_id": "tar_1d3322f51b0a2b3d",
+    "term": "Çok uluslu devlet",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Farklı din, dil ve etnik kökenden toplulukların tek devlet çatısı altında bir arada yaşadığı yapıdır.\n💡 İpucu: Osmanlı Devleti bu yapının tipik örneğidir.",
+    "baglam_farki": null,
+    "pattern": "\\bçok\\s+uluslu\\b",
+    "aliases": [
+      "çok uluslu yapı",
+      "çok uluslu devlet"
+    ]
+  },
+  {
+    "id": "tar_b102764a46a6dc50",
+    "base_id": "tar_b102764a46a6dc50",
+    "term": "Sömürge imparatorluğu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir devletin başka toplulukların topraklarını işgal edip ham madde ve pazar için sömürdüğü yapıdır.\n💡 İpucu: Osmanlı sömürge imparatorluğu değil, hakimiyi altındaki halkları din ve kültür serbestisiyle yöneten bir devletti.",
+    "baglam_farki": null,
+    "pattern": "\\bsömürge\\s+imparatorluğu\\b",
+    "aliases": [
+      "sömürge imparatorluğu"
+    ]
+  },
+  {
+    "id": "tar_acf62d39d46f247b",
+    "base_id": "tar_acf62d39d46f247b",
+    "term": "Paris Konferansı",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Avrupa devletlerinin ortak çıkar ve sorunlarını görüşmek için toplandıkları uluslararası toplantılardır; 1856'da Paris Barış Antlaşması'na kaynaklık eden konferansla bilinir.\n💡 İpucu: Kırım Savaşı sonrası Osmanlı'nın Avrupa Konseri'ne kabul edildiği toplantıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bParis\\s+Konferansı\\b",
+    "aliases": [
+      "Paris Konferansı"
+    ]
+  },
+  {
+    "id": "tar_c9dc05f381d33c4d",
+    "base_id": "tar_c9dc05f381d33c4d",
+    "term": "Berlin Kongresi",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1878'de Ayastefanos Antlaşması'nı geçersiz kılmak ve Osmanlı'dan toprak almak amacıyla Avrupa devletlerinin katıldığı uluslararası toplantıdır.\n💡 İpucu: Sonucunda Kıbrıs İngilizlere geçti; Bosna-Hersek Avusturya'ya bırakıldı.",
+    "baglam_farki": null,
+    "pattern": "\\bBerlin\\s+Kongresi\\b",
+    "aliases": [
+      "Berlin Kongresi"
+    ]
+  },
+  {
+    "id": "tar_e5e2b526e1c2bce8",
+    "base_id": "tar_e5e2b526e1c2bce8",
+    "term": "Londra Konferansı",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Avrupa devletlerinin Osmanlı iç sorunlarını görüşmek üzere Londra'da toplandıkları konferanstır.\n💡 İpucu: 1832 Londra Konferansı Yunanistan'ın bağımsızlığını kesinleştirmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bLondra\\s+Konferansı\\b",
+    "aliases": [
+      "Londra Konferansı"
+    ]
+  },
+  {
+    "id": "tar_53681a411e7b6c9f",
+    "base_id": "tar_53681a411e7b6c9f",
+    "term": "Beytül-Lâhim",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hz. İsa'nın doğduğu yer olarak inanılan, Kudüs yakınlarındaki Filistin şehridir.\n💡 İpucu: Batı dillerinde 'Bethlehem' olarak geçer; 'Lahm' et demektir.",
+    "baglam_farki": null,
+    "pattern": "\\bBeytül?[\\s-]?Lâhim\\b",
+    "aliases": [
+      "Beytül-Lâhim",
+      "Beytullahim",
+      "Beytüllahim",
+      "Beyt-i Lahm"
+    ]
+  },
+  {
+    "id": "tar_e26ccf335688aa99",
+    "base_id": "tar_e26ccf335688aa99",
+    "term": "Mısır Sorunu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "19. yüzyılda Osmanlı Devleti ile Mısır Valisi Kavalalı Mehmet Ali Paşa arasında yaşanan egemenlik ve toprak mücadelesidir.\n💡 İpucu: Sorunun çözümünde İngiltere aracılık etmiş, Mısır sonradan İngiliz işgaline girmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bMısır\\s+Sorunu\\b",
+    "aliases": [
+      "Mısır Sorunu"
+    ]
+  },
+  {
+    "id": "tar_0fc372f0001547f6",
+    "base_id": "tar_0fc372f0001547f6",
+    "term": "Boğazlar Sorunu",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İstanbul ve Çanakkale Boğazları'nın uluslararası statüsünün ve geçiş rejiminin yol açtığı sorunlar bütünüdür.\n💡 İpucu: 'Boğazlar' kelimesi tek başına yeterli değildir; 'Sorunu' ifadesiyle birlikte kavramı oluşturur.",
+    "baglam_farki": null,
+    "pattern": "\\bBoğazlar\\s+Sorunu\\b",
+    "aliases": [
+      "Boğazlar Sorunu"
+    ]
+  },
+  {
+    "id": "tar_854397cfc39e0b91",
+    "base_id": "tar_854397cfc39e0b91",
+    "term": "Sultan Abdülmecid",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "1839-1861 arasında hüküm süren, Tanzimat Fermanı'nı ilan eden Osmanlı padişahıdır.\n💡 İpucu: Adı Tanzimat Fermanı ile birlikte anılır; Islahat Fermanı da onun döneminde ilan edilmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\bSultan\\s+Abdülmecid\\b",
+    "aliases": [
+      "Abdülmecid",
+      "Sultan Abdülmecid Dönemi"
+    ]
+  },
+  {
+    "id": "tar_b723d88c102a3129",
+    "base_id": "tar_b723d88c102a3129",
+    "term": "Ahrar Fırkası",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "II. Meşrutiyet döneminde kurulan, liberal düşünceleri savunan kısa ömürlü Osmanlı siyasi partisidir.\n💡 İpucu: 'Ahrar', 'hürler/özgürler' demektir; liberal (serbesti) görüşü temsil eder.",
+    "baglam_farki": null,
+    "pattern": "\\bAhrar\\b",
+    "aliases": [
+      "Ahrar Fırkası",
+      "Osmanlı Ahrar Fırkası"
+    ]
+  },
+  {
+    "id": "tar_7e52e05951a9442d",
+    "base_id": "tar_7e52e05951a9442d",
+    "term": "Ahali Fırkası",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "II. Meşrutiyet döneminde kurulan Osmanlı siyasi partisidir.\n💡 İpucu: 'Ahali' halk demektir; partinin adı 'halkın partisi' anlamına gelir.",
+    "baglam_farki": null,
+    "pattern": "\\bAhali\\b",
+    "aliases": [
+      "Ahali Fırkası",
+      "Osmanlı Ahali Fırkası"
+    ]
+  },
+  {
+    "id": "tar_e249cab5a2adcd52",
+    "base_id": "tar_e249cab5a2adcd52",
+    "term": "Kamusal alan",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Herkesin ortak kullanımına açık olan mekan ve hizmetlerin bütünüdür.\n💡 İpucu: Modern şehirleşmeyle ev (özel alan) ile sokak, park, meydan (kamusal alan) ayrışmaya başlamıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bkamusal\\s+alan\\b",
+    "aliases": [
+      "kamusal alan",
+      "kamu alanı"
+    ]
+  },
+  {
+    "id": "tar_80cbe0495dc98c1f",
+    "base_id": "tar_80cbe0495dc98c1f",
+    "term": "Bulvar",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Geniş, ağaçlıklı, çok şeritli büyük şehir caddesidir.\n💡 İpucu: Sanayi Devrimi sonrası dar ortaçağ sokakları yıkılıp yerlerini bulvarlara bırakmıştır.",
+    "baglam_farki": null,
+    "pattern": "\\bbulvar\\w*\\b",
+    "aliases": [
+      "bulvar",
+      "bulvarlar"
+    ]
+  },
+  {
+    "id": "tar_d86b1f5d56e7a999",
+    "base_id": "tar_d86b1f5d56e7a999",
+    "term": "Belediye",
+    "subject": "TAR",
+    "ders": "TAR",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Şehirlerin temizlik, ulaşım, altyapı gibi yerel hizmetlerini yürüten yönetim birimidir.\n💡 İpucu: Modern şehirleşmenin ürünüdür; Osmanlı'da ilk belediye (Şehremaneti) 1854'te kurulmuştur.",
+    "baglam_farki": null,
+    "pattern": "\\bBelediye\\b",
+    "aliases": [
+      "belediye",
+      "belediyeler"
+    ]
   }
 ]

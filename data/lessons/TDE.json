@@ -6074,6 +6074,22 @@
     "version": 6
   },
   {
+    "questionId": 5732,
+    "subject": "TDE",
+    "title": "Yazım hatalarını bulmak için en önemli kural",
+    "explanation": "İşin sırrı şu: özel adlar (örneğin bir kurum, mekan, şehir) yazılırken her kelime büyük harfle başlar. Çünkü bu adlar, özel isimlerdir. 💡\n\nŞimdi parçaya bakalım: 'Dünya Dergiler Birliğinin' → burada 'Dergiler Birliği' bir kurum adı, her kelime büyük harfle yazılır. Doğru. '12-15 Ekim tarihleri arasında' → tarihlerdeki 'Ekim' büyük harfli, doğru. 'Sirkeci tren garında' → burada sorun var. 'Sirkeci' bir mekan adı, 'tren garı' da bir yapı. Bu yüzden her iki kelime de büyük harfle yazılmalı: 'Sirkeci Tren Garı'nda'. Ama burada 'tren garı' küçük harfle yazılmış. Bu yüzden III. yerde yanlış. 👀\n\nBir de 'etkinliğe yurt içinden ve yurt dışından katılım sağlanacak' → bu cümlede hiçbir hata yok. Ama şuna dikkat: 'yurt içinden' gibi ifadelerde 'den' eki küçük harfle yazılır, çünkü bağlaç değil, ek. Bu da doğru. Yani yanlış olan yer D: 'Sirkeci tren garında' değil, 'Sirkeci Tren Garı'nda' olmalı. 🎯\n\nBir de şunu unutma: 'garı' gibi bir sözcük, 'tren' ile birlikte özel bir yapı adı olunca, 'garı' da büyük harfle yazılır. Çünkü bu bir isim. 🔑",
+    "concepts": [
+      {
+        "term": "Özel isimler",
+        "definition": "Bir kurum, mekan, şehir gibi özel adlar. Bu tür isimlerde her kelime büyük harfle yazılır.",
+        "example": "Örneğin: 'İstanbul Üniversitesi', 'Ankara Havalimanı'",
+        "emoji": "💡"
+      }
+    ],
+    "model": "qwen3-vl-30b",
+    "version": 6
+  },
+  {
     "questionId": 5733,
     "subject": "TDE",
     "title": "Kelimenin Anlamı Nasıl Değişir?",
@@ -11748,6 +11764,34 @@
     "version": 6
   },
   {
+    "questionId": 10789,
+    "subject": "TDE",
+    "title": "Şiirde Kafiye ve Uyak Türleri",
+    "explanation": "Şiirde kafiye ve ölçü, dizelerin nasıl uyumlu yazıldığını belirler. Öncelikle 'serbest ölçü' derken, dizelerin hece sayısı ya da kafiyenin belli bir düzeni olmaması demek 💡. Bu şiirde dizelerin uzunluğu değişiyor, kafiyenin tekrarı yok, yani ölçü belli değil — bu da I. yargı doğrudur. \n\nŞimdi 'yarım uyak'ı anlayalım: Uyak, dizelerin son kelimelerinin ses benzerliği. Ama 'yarım uyak' demek, son kelimelerin kafiyenin tamamı değil, sadece bir kısmı aynı olacak demek 🎯. Bu şiirde 'sanki' ile biten kelimeler var ama hepsi aynı değil, yani kafiyenin tam tekrarı yok — bu da II. yargı doğru. 'Yıldızların hepsi oraya düşmüş sanki' ifadesi, gerçek olmayan bir hayal gücü, yani abartma (mübalağa) 💡. Ama şiir duygusal anlatı, öğretici değil — bu yüzden IV. yargı yanlış. Doğru cevap A: I ve II.",
+    "concepts": [
+      {
+        "term": "serbest ölçü",
+        "definition": "Dizelerin hece veya kafiyeye göre belli bir düzeni olmaması durumu. Dizelerin uzunluğu ve akışı serbest, düzenli değil.",
+        "example": "Dizelerin hece sayısı değişik, kafiyenin tekrarı olmayan şiirler bu türde.",
+        "emoji": "💡"
+      },
+      {
+        "term": "yarım uyak",
+        "definition": "Dizelerin son kelimelerinin kafiyenin tamamı değil, sadece bir kısmı aynı olması durumu. Tam uyak değil, yarım uyak.",
+        "example": "‘sanki’ ile biten kelimeler ama hepsi aynı değilse, bu yarım uyak olur.",
+        "emoji": "🎯"
+      },
+      {
+        "term": "abartma (mübalağa)",
+        "definition": "Gerçekten olmayan, aşırı ifade edilen durumlarla anlatım yapma sanatı. Gerçekten olmayan şeyi gerçek gibi anlatmak.",
+        "example": "‘Yıldızlar düşmüş sanki’ gibi, yıldızların düşmesi değil, hayal gücü ifadesi.",
+        "emoji": "✨"
+      }
+    ],
+    "model": "qwen3-vl-30b",
+    "version": 6
+  },
+  {
     "questionId": 10790,
     "subject": "TDE",
     "title": "Edebiyat ve Diğer Bilimler İlişkisi 🌍",
@@ -12715,6 +12759,22 @@
       }
     ],
     "model": "gemma-4-31b",
+    "version": 6
+  },
+  {
+    "questionId": 11233,
+    "subject": "TDE",
+    "title": "Cümlede anlatım bozukluğu bulma",
+    "explanation": "Bir cümlede anlatım bozukluğu olup olmadığını bulmak için önce cümlenin anlam bütünlüğüne bakarız. Özellikle bağlaçlar (ör. 'da', 've', 'ama') cümlenin anlamını değiştiriyor mu diye kontrol edilir. 💡\n\nŞimdi II numaralı cümleye bakalım: 'Yapılan kazılarda da madenden yapılmış Türklere ait çeşitli araçlar bulunmuştur.' Burada 'da' bağlacı, 'kazılarda' kelimesiyle birlikte kullanılmış. Ama 'da' burada gereksiz çünkü 'kazılarda' zaten yer belirtiyor. Eğer 'da' çıkarılsaydı: 'Yapılan kazılarda madenden yapılmış...' cümlesi hâlâ aynı anlamı koruyor. Yani 'da' eklenmemiş olsaydı anlam bozulmaz. Bu yüzden 'da' gereksiz. 👀 Cümlede 'da' bağlacı çıkarıldığında anlam bozulmuyorsa, bu bir anlatım bozukluğudur. Doğru cevap B. Bu türde çoğu kişi 'da' yerinde olduğunu düşünür ama anlam bütünlüğüne bakınca hata ortaya çıkar. 🔑",
+    "concepts": [
+      {
+        "term": "anlatım bozukluğu",
+        "definition": "Cümlede anlamın bozulması veya gereksiz sözcüklerin kullanılmasıyla oluşan hata.",
+        "example": "‘da’ gibi bir bağlaç gereksizse, bu anlatım bozukluğudur.",
+        "emoji": "⚠️"
+      }
+    ],
+    "model": "qwen3-vl-30b",
     "version": 6
   },
   {

@@ -18,7 +18,11 @@
     "sinav_adi": "AÖL Çıkmış Sınav Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Ekonomik piyasa koşullarına göre fırsatları değerlendiren ve kendini <span class=\"vocab-word concept-word\" data-tr=\"Bir işe girişirken kayıp ya da zarar görme olasılığıdır. Girişimci bu olasılığı göze alır.\n💡 İpucu: &quot;Risk almak&quot; deyimini düşün; sonucu kesin olmayan bir adım atmak.\" data-note=\"risk\" onclick=\"showVocabBubble(this, event)\">risk</span> almaya yatkın olarak tanımlayan kişiler - - - - olabilir. Bu cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Fırsatları görüp risk alarak iş kuran ve yürüten kişidir. Kâr elde etmeyi ve değer üretmeyi amaçlar.\n💡 İpucu: &quot;Girişim&quot; kökü &quot;başlama&quot; demektir; işi başlatan kişi olarak düşün.\" data-note=\"girişimci\" onclick=\"showVocabBubble(this, event)\">girişimci</span>"
+    }
   },
   {
     "id": 70002,
@@ -39,7 +43,10 @@
     "sinav_adi": "AÖL Çıkmış Sınav Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Var olanı tekrarlamak yerine yeni fikir ve çözümler üreten kişidir. Alışılmışın dışına çıkmayı sever.\n💡 İpucu: &quot;Yeni&quot; kelimesini hatırla; yeni olanı ortaya koyan kişi.\" data-note=\"yenilikçi\" onclick=\"showVocabBubble(this, event)\">Yenilikçi</span>"
+    }
   },
   {
     "id": 70003,
@@ -60,7 +67,10 @@
     "sinav_adi": "AÖL Çıkmış Sınav Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Yaratıcılıkta fikrin zihinde olgunlaşmaya bırakıldığı dönemdir. Fikir açıkça işlenmeden bilinçaltında gelişir.\n💡 İpucu: Civcivin yumurtada olgunlaşması gibi, fikir de zihinde sessizce büyür.\" data-note=\"kuluçka\" onclick=\"showVocabBubble(this, event)\">Kuluçka</span>"
+    }
   },
   {
     "id": 70004,
@@ -81,7 +91,14 @@
     "sinav_adi": "AÖL Çıkmış Sınav Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "Girişimcinin almış olduğu riskin düzeyi ile <span class=\"vocab-word concept-word\" data-tr=\"Gelecekte ne olacağının önceden bilinememesi durumudur. Girişimcilikte riskle birlikte artar.\n💡 İpucu: &quot;Belirsiz&quot; = belli olmayan; sonucu kestirememe hâli.\" data-note=\"belirsizlik\" onclick=\"showVocabBubble(this, event)\">belirsizlik</span> durumu arasındaki ilişki grafikte gösterilmektedir. <span class=\"vocab-word concept-word\" data-tr=\"Bir işe girişirken kayıp ya da zarar görme olasılığıdır. Girişimci bu olasılığı göze alır.\n💡 İpucu: &quot;Risk almak&quot; deyimini düşün; sonucu kesin olmayan bir adım atmak.\" data-note=\"risk\" onclick=\"showVocabBubble(this, event)\">Risk</span> düzeyi <span class=\"vocab-word concept-word\" data-tr=\"Gelecekte ne olacağının önceden bilinememesi durumudur. Girişimcilikte riskle birlikte artar.\n💡 İpucu: &quot;Belirsiz&quot; = belli olmayan; sonucu kestirememe hâli.\" data-note=\"belirsizlik\" onclick=\"showVocabBubble(this, event)\">Belirsizlik</span> durumu Buna göre, aşağıdakilerden hangisi söylenebilir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Fırsatları görüp risk alarak iş kuran ve yürüten kişidir. Kâr elde etmeyi ve değer üretmeyi amaçlar.\n💡 İpucu: &quot;Girişim&quot; kökü &quot;başlama&quot; demektir; işi başlatan kişi olarak düşün.\" data-note=\"girişimci\" onclick=\"showVocabBubble(this, event)\">Girişimci</span> <span class=\"vocab-word concept-word\" data-tr=\"Bir işe girişirken kayıp ya da zarar görme olasılığıdır. Girişimci bu olasılığı göze alır.\n💡 İpucu: &quot;Risk almak&quot; deyimini düşün; sonucu kesin olmayan bir adım atmak.\" data-note=\"risk\" onclick=\"showVocabBubble(this, event)\">risk</span> aldıkça <span class=\"vocab-word concept-word\" data-tr=\"Gelecekte ne olacağının önceden bilinememesi durumudur. Girişimcilikte riskle birlikte artar.\n💡 İpucu: &quot;Belirsiz&quot; = belli olmayan; sonucu kestirememe hâli.\" data-note=\"belirsizlik\" onclick=\"showVocabBubble(this, event)\">belirsizlik</span> durumu ortadan kalkar.",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Bir işe girişirken kayıp ya da zarar görme olasılığıdır. Girişimci bu olasılığı göze alır.\n💡 İpucu: &quot;Risk almak&quot; deyimini düşün; sonucu kesin olmayan bir adım atmak.\" data-note=\"risk\" onclick=\"showVocabBubble(this, event)\">Risk</span> düzeyi <span class=\"vocab-word concept-word\" data-tr=\"Gelecekte ne olacağının önceden bilinememesi durumudur. Girişimcilikte riskle birlikte artar.\n💡 İpucu: &quot;Belirsiz&quot; = belli olmayan; sonucu kestirememe hâli.\" data-note=\"belirsizlik\" onclick=\"showVocabBubble(this, event)\">belirsizlik</span> durumuna göre daha fazla artmaktadır.",
+      "C": "Girişimcinin aldığı <span class=\"vocab-word concept-word\" data-tr=\"Bir işe girişirken kayıp ya da zarar görme olasılığıdır. Girişimci bu olasılığı göze alır.\n💡 İpucu: &quot;Risk almak&quot; deyimini düşün; sonucu kesin olmayan bir adım atmak.\" data-note=\"risk\" onclick=\"showVocabBubble(this, event)\">risk</span> artıkça <span class=\"vocab-word concept-word\" data-tr=\"Gelecekte ne olacağının önceden bilinememesi durumudur. Girişimcilikte riskle birlikte artar.\n💡 İpucu: &quot;Belirsiz&quot; = belli olmayan; sonucu kestirememe hâli.\" data-note=\"belirsizlik\" onclick=\"showVocabBubble(this, event)\">belirsizlik</span> durumu da artmaktadır.",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Bir işe girişirken kayıp ya da zarar görme olasılığıdır. Girişimci bu olasılığı göze alır.\n💡 İpucu: &quot;Risk almak&quot; deyimini düşün; sonucu kesin olmayan bir adım atmak.\" data-note=\"risk\" onclick=\"showVocabBubble(this, event)\">Risk</span> düzeyi ile <span class=\"vocab-word concept-word\" data-tr=\"Gelecekte ne olacağının önceden bilinememesi durumudur. Girişimcilikte riskle birlikte artar.\n💡 İpucu: &quot;Belirsiz&quot; = belli olmayan; sonucu kestirememe hâli.\" data-note=\"belirsizlik\" onclick=\"showVocabBubble(this, event)\">belirsizlik</span> durumu arasında ters orantı vardır."
+    }
   },
   {
     "id": 70005,
@@ -102,7 +119,10 @@
     "sinav_adi": "AÖL Çıkmış Sınav Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "D": "Başkalarıyla ilişkilerinde <span class=\"vocab-word concept-word\" data-tr=\"Ast-üst ilişkisine dayanan, kademeli bir düzen demektir. Geleneksel yönetimde emir yukarıdan aşağıya iner.\n💡 İpucu: &quot;Hiyerarşi&quot; = basamak düzeni; en üstteki en alttakine komuta eder.\" data-note=\"hiyerarşik yapı\" onclick=\"showVocabBubble(this, event)\">hiyerarşik</span> bir yapı söz konusudur."
+    }
   },
   {
     "id": 70006,
@@ -123,7 +143,10 @@
     "sinav_adi": "AÖL Çıkmış Sınav Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Modern hemşireliğin kurucusu sayılan İngiliz hemşiredir. Hastane koşullarının iyileştirilmesi için çalışmıştır.\n💡 İpucu: &quot;Lambalı Hemşire&quot; olarak da bilinir; hemşirelik denince akla gelen ilk isim.\" data-note=\"Florence Nightingale\" onclick=\"showVocabBubble(this, event)\">Florence Nightingale</span>"
+    }
   },
   {
     "id": 70007,
@@ -144,7 +167,11 @@
     "sinav_adi": "AÖL Çıkmış Sınav Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "- - - -’in bakış açısına göre <span class=\"vocab-word concept-word\" data-tr=\"Fırsatları görüp risk alarak iş kuran ve yürüten kişidir. Kâr elde etmeyi ve değer üretmeyi amaçlar.\n💡 İpucu: &quot;Girişim&quot; kökü &quot;başlama&quot; demektir; işi başlatan kişi olarak düşün.\" data-note=\"girişimci\" onclick=\"showVocabBubble(this, event)\">girişimci</span>, toplumda değişimi yaratacak kişi ve kurumlar olarak tanımlanmaktadır. Bu cümlede boş bırakılan yere aşağıdakilerden hangisi gelmelidir?",
+    "secenekler_xray": {
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Girişimciyi toplumda değişim yaratan kişi olarak tanımlayan iktisatçıdır. Yenilik ve yaratıcı yıkım kavramlarıyla tanınır.\n💡 İpucu: Girişimci = &quot;değişimin motoru&quot; diyen ekonomist.\" data-note=\"Schumpeter\" onclick=\"showVocabBubble(this, event)\">Schumpeter</span>"
+    }
   },
   {
     "id": 70008,
@@ -207,7 +234,10 @@
     "sinav_adi": "AÖL Çıkmış Sınav Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Kişiyi bir amaca doğru harekete geçiren iç istek ve güdüdür. Kendi arzusuyla davranmayı sağlar.\n💡 İpucu: &quot;Motive&quot; = harekete geçiren güç; seni iten içsel dürtü.\" data-note=\"motivasyon\" onclick=\"showVocabBubble(this, event)\">Motivasyon</span>"
+    }
   },
   {
     "id": 70011,
@@ -228,7 +258,11 @@
     "sinav_adi": "AÖL Çıkmış Sınav Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "soru_xray": "• 1933 yılında Kayseri’de Dünya’ya gelmiştir. • 1966 yılında babasının ölümü üzerine holdinglerinin başkanlığına getirilmiştir. • 1986 yılında <span class=\"vocab-word concept-word\" data-tr=\"Türk Sanayicileri ve İş İnsanları Derneği&#x27;nin kısaltmasıdır. Türkiye&#x27;nin önde gelen iş dünyası kuruluşudur.\n💡 İpucu: &quot;Türk Sanayici ve İş Adamları Derneği&quot;nin baş harfleri.\" data-note=\"TÜSİAD\" onclick=\"showVocabBubble(this, event)\">TÜSİAD</span> başkanlığı görevine getirilmiştir. • 1997 yılında Cumhurbaşkanı tarafından “Devlet Üstün Hizmet Madalyası” ile onurlandırılmıştır. Verilen bilgiler aşağıdaki başarılı iş insanlarımızdan hangisine aittir?",
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Türkiye&#x27;nin önde gelen iş insanlarından biridir. Sabancı Holding&#x27;in başkanlığını yapmış ve TÜSİAD başkanlığında bulunmuştur.\n💡 İpucu: &quot;Sabancı&quot; soyadını hatırla; Türkiye&#x27;nin büyük holdinglerinden birinin lideri.\" data-note=\"Sakıp Sabancı\" onclick=\"showVocabBubble(this, event)\">Sakıp Sabancı</span>"
+    }
   },
   {
     "id": 70012,
@@ -375,7 +409,10 @@
     "sinav_adi": "AÖL Çıkmış Sınav Soruları",
     "kredi": 2,
     "puan": 1,
-    "sekilli": false
+    "sekilli": false,
+    "secenekler_xray": {
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Fırsatları görüp risk alarak iş kuran ve yürüten kişidir. Kâr elde etmeyi ve değer üretmeyi amaçlar.\n💡 İpucu: &quot;Girişim&quot; kökü &quot;başlama&quot; demektir; işi başlatan kişi olarak düşün.\" data-note=\"girişimci\" onclick=\"showVocabBubble(this, event)\">Girişimci</span> sayısını artırmak"
+    }
   },
   {
     "id": 70019,

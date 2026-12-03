@@ -1,0 +1,72 @@
+[
+  {
+    "seviye": "ilkokul",
+    "sinif": "1",
+    "konu": "Okuma Yazma Öğrenimi"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "2",
+    "konu": "Temel Matematik İşlemleri"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "3",
+    "konu": "Hayat Bilgisi ve Çevre"
+  },
+  {
+    "seviye": "ilkokul",
+    "sinif": "4",
+    "konu": "Sosyal Bilgiler Giriş"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "5",
+    "konu": "Sayılar ve İşlemler"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "6",
+    "konu": "Oran ve Orantı"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "7",
+    "konu": "Rasyonel Sayılar"
+  },
+  {
+    "seviye": "ortaokul",
+    "sinif": "8",
+    "konu": "Çarpanlar ve Katlar"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "9",
+    "konu": "Mantık ve Kümeler"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "10",
+    "konu": "Fonksiyonlar"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "11",
+    "konu": "Trigonometri"
+  },
+  {
+    "seviye": "lise",
+    "sinif": "12",
+    "konu": "Türev ve İntegral"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "TYT",
+    "konu": "Problem Çözme Stratejileri"
+  },
+  {
+    "seviye": "yks",
+    "sinif": "AYT",
+    "konu": "Limit ve Süreklilik"
+  }
+]

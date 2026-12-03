@@ -1,0 +1,538 @@
+{
+  "1725": {
+    "durum": "ret",
+    "neden": "Soru, tablo halinde verilen yer değiştirme-zaman verilerine dayanıyor; şablonlanabilir tek bir parametrik işlem (ör. toplam yer değiştirme veya süre) bulunmuyor ve tablo verisi parametre aralıklarıyla temsil edilemez."
+  },
+  "5116": {
+    "durum": "ret",
+    "neden": "Soru yalnızca iki sabit sayı verip farkı soruyor; parametreleştirilebilir anlamlı bir değişken yok."
+  },
+  "10605": {
+    "durum": "ret",
+    "neden": "Seçenekler sembolik ifadeler (E/4, E/2 vb.) içeriyor; şablonlama için gerekli tam sayı/kesir değerleri belirsiz."
+  },
+  "7872": {
+    "durum": "ret",
+    "neden": "Grafikten okunan değerler şablonlanabilir olsa da, F-x grafiğinin altında kalan alan (iş) hesabı çok adımlı sabit toplama işlemi olup özgün soru görsel grafiğe dayandığından metin tabanlı şablon anlamlı üretilemez."
+  },
+  "5983": {
+    "durum": "kabul",
+    "adet": 30
+  },
+  "199": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir fizik-tema tanıma sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "200": {
+    "durum": "ret",
+    "neden": "Tanım sorusu; sayısal parametre veya matematiksel işlem içermiyor, şablonlanamıyor."
+  },
+  "201": {
+    "durum": "ret",
+    "neden": "Bu soru temel ve türetilmiş büyüklüklerin sınıflandırılmasına dayalı bir bilgi sorusudur; matematiksel işlem veya parametrik yapı içermediği için şablonlanamaz."
+  },
+  "202": {
+    "durum": "ret",
+    "neden": "Silindir hacmi πr²h hesabı π sabiti içerdiğinden şıklar π'li ifade olarak verilmiş; izinli fonksiyonlar ve tam sayı parametrelerle şablonlanamaz."
+  },
+  "204": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "205": {
+    "durum": "ret",
+    "neden": "Grafik (şekil) tabanlı soru; şablonlanamaz."
+  },
+  "206": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "207": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "208": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "750": {
+    "durum": "ret",
+    "neden": "Birim bilgisi sorusu; sayısal parametreli matematiksel işlem içermediğinden şablonlanamaz."
+  },
+  "751": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli soru; sayısal parametre, şablonlanabilir işlem veya çözüm ifadesi yok."
+  },
+  "752": {
+    "durum": "ret",
+    "neden": "Kök ifadeler gerektiğinden şablonlanamadı."
+  },
+  "753": {
+    "durum": "ret",
+    "neden": "Isı geçişi sorusu, verilen seçeneklerin kesinlikle yanlış olup olmadığını fiziksel muhakeme ile belirlemeyi gerektiriyor; sayısal parametreler ve deterministik bir Python ifadesiyle şablonlanamıyor."
+  },
+  "754": {
+    "durum": "ret",
+    "neden": "Bağımsız denetim reddi: Çözüm ifadesi (c + 273) ile şablonun ürettiği çeldiriciler (siklar_kurali) tutarsızdır. Doğru cevap 'c + 273' iken, çeldiricilerden biri 'c + 283' olarak tanımlanmıştır. Orijinal soruda c=10 iken doğru cevap 283'tür. Ancak şablon kuralına göre çeldirici 'c + 283' formülüyle hesaplandığında, c=10 için 293 olur. Bu durum, orijinal sorudaki 'B: 283' seçeneğinin doğru cevap olmasıyla çelişir; çünkü şablon mantığında 283 değeri ancak 'c + 273' (doğru cevap) veya 'c + 283' (yanlış çeldirici) olabilir. Eğer 'c + 283' bir çeldirici ise, doğru cevap 'c + 273' olmalıdır. Orijinal soruda doğru cevap 283 (yani c+273) olduğuna göre, şablondaki 'c + 283' çeldiricisi orijinal sorudaki doğru cevabın değerini (283) üretecek şekilde parametre değişimi gerektirir veya mantık hatası içerir. Daha net ifadeyle: Orijinal soruda doğru cevap 283'tür. Şablonda doğru cevap kuralı 'c + 273'tür. c=10 için doğru cevap 283'tür. Şablondaki çeldiricilerden biri 'c + 283'tür. c=10 için bu çeldirici 293 üretir. Ancak orijinal soruda 283 doğru cevaptır. Şablonun çeldirici listesinde 'c + 273 - 10' (yani 273) ve 'c + 373' (383) gibi diğer seçenekler orijinal sorudaki A, C, D seçenekleriyle (273, 373, 383) uyuşur. Ancak orijinal sorudaki B seçeneği (283) doğru cevaptır. Şablonda 'c + 283' bir çeldirici olarak listelenmiştir. Bu, şablonun orijinal sorunun mantığını (doğru cevap = c+273) koruduğunu ancak çeldirici üretiminde orijinal sorudaki '283' sayısını yanlışlıkla çeldirici formülü olarak kullandığını gösterir. Orijinal soruda 283 doğru cevaptır, şablonda ise 'c+283' çeldiricidir. Bu tutarsızlık nedeniyle reddedilir. Ayrıca, 'c + 283' çeldiricisi, eğer c=0 olsaydı 283 olurdu ama c=10 için 293 olur. Orijinal soruda 283 doğru cevap olduğuna göre, şablonun çeldirici listesi orijinal sorunun seçenekleriyle birebir örtüşmemekte ve mantıksal bir hata (doğru cevabın çeldirici formülü gibi görünmesi veya çeldiricinin doğru cevabı üretecek parametre gerektirmesi) içermektedir. En temel hata: Orijinal soruda doğru cevap 283'tür. Şablonda doğru cevap kuralı c+273'tür. c=10 için 283 eder. Şablondaki çeldiricilerden biri c+283'tür. c=10 için 293 eder. Orijinal soruda 293 diye bir seçenek yoktur. Orijinal sorudaki seçenekler 273, 283, 373, 383'tür. Şablonun ürettiği seçenekler (c=10 için): 283 (Doğru), 383 (c+373), 273 (c+273-10), 293 (c+283). Orijinal soruda 293 yoktur, 283 vardır. Şablon 293 üretiyor, orijinal soruda 283 var. Bu nedenle şablon orijinal soruyu doğru temsil etmiyor."
+  },
+  "755": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli soru; sayısal parametre veya hesaplanabilir ifade içermiyor, şablonlanamıyor."
+  },
+  "756": {
+    "durum": "ret",
+    "neden": "Bu soru, ısı transferi yöntemlerini (konveksiyon, iletim, ışıma) tanımlayan bir kavramsal fizik bilgi sorusudur; parametreleştirilebilir matematiksel/fiziksel bir işlem veya hesaplama içermez, bu nedenle şablonlanamaz."
+  },
+  "757": {
+    "durum": "ret",
+    "neden": "Bu soru yenilenebilir/yenilenemez enerji kaynaklarını sınıflandıran bilgi tabanlı bir sorudur; parametreli matematiksel veya fiziksel bir hesaplama içermediği için şablonlanamaz."
+  },
+  "758": {
+    "durum": "ret",
+    "neden": "Kavramsal fizik sorusu; sayısal parametre veya matematiksel işlem içermediğinden şablonlanamıyor."
+  },
+  "759": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel hesaplama gerektirmeyen, kavramsal bir bilgi sorusudur; şablonlanabilir sayısal parametreler ve çözüm ifadesi içermez."
+  },
+  "760": {
+    "durum": "ret",
+    "neden": "Soru kökünde 'I = t/q' gibi kesir ifadesi düz metin olarak bozuk/eksik görünüyor; şıklar kesir pay/paya yapısı içerdiğinden şablonlanabilir güvenilir bir Python ifadesi ve tam sayı/kesir cevap biçimi tanımlanamıyor."
+  },
+  "762": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "763": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "764": {
+    "durum": "ret",
+    "neden": "Bu soru, üreteçlerin seri/paralel bağlanmasıyla ampul parlaklığını nitel olarak karşılaştıran bir fizik sorusudur; doğru cevap kavramsal bilgiye dayanır ve sayısal parametrelerle şablonlanamaz."
+  },
+  "765": {
+    "durum": "ret",
+    "neden": "Bu soru yalnızca birim tanımlarını eşleştirmeye dayalı bir bilgi sorusudur; parametreli hesaplama veya nicel bir işlem içermediği için şablonlanamaz."
+  },
+  "766": {
+    "durum": "ret",
+    "neden": "Kavramsal doğru/yanlış sorusu; sayısal parametre ve şablonlanabilir matematiksel işlem içermiyor."
+  },
+  "767": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir fizik bilgi sorusudur; sayısal parametrelerle şablonlanabilir matematiksel/fiziksel bir işlem içermediği için spor veya oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "768": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "769": {
+    "durum": "ret",
+    "neden": "Şekil bağımlı bir hidrostatik sorusu; cisimlerin sıvı içindeki konumları/denge durumları görselden anlaşılmadığı için parametreli şablona dönüştürülemez."
+  },
+  "770": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/ezber tabanlıdır; matematiksel veya fiziksel bir hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "771": {
+    "durum": "ret",
+    "neden": "Dalgaların kalın/incel ortam sınırlarında yansıması ve iletilmesi konusu, hız-frekans-enerji ilişkilerini fiziksel kavramsal bilgi olarak gerektirir; sayısal parametrelerle şablonlanıp spor/oyun senaryosuna matematiksel olarak birebir taşınması mümkün değildir."
+  },
+  "772": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "773": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli soru; sayısal parametre veya hesaplanabilir ifade yok, şablonlanamaz."
+  },
+  "774": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli bir fizik sorusu; sayısal parametre veya hesaplanabilir matematiksel işlem içermediği için şablonlanamıyor."
+  },
+  "775": {
+    "durum": "ret",
+    "neden": "Soru üç ses dalgasının şekil üzerindeki görsel karşılaştırmasına dayanıyor; frekans, genlik ve dalga boyu değerleri metinde sayısal olarak verilmemiş, bu nedenle parametreli bir şablona dönüştürülemez."
+  },
+  "776": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli bir fizik sorusu; aydınlanma şiddetini etkileyen faktörler sayısal parametrelerle şablonlanamıyor ve çözüm tek satırlık saf Python ifadesi olarak yazılamıyor."
+  },
+  "777": {
+    "durum": "ret",
+    "neden": "Kapalı küre içindeki toplam ışık akısı yarıçaptan bağımsızdır (Gauss yasası); doğru cevap tüm parametre değerlerinde sabit 'eşittir' olduğundan şablonlanabilir parametrik yapı ve anlamlı çeldirici kuralı üretilemez."
+  },
+  "778": {
+    "durum": "ret",
+    "neden": "Kavramsal tanım sorusu; sayısal parametre veya matematiksel işlem içermediğinden şablonlanamıyor."
+  },
+  "779": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 70/100"
+  },
+  "780": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "781": {
+    "durum": "ret",
+    "neden": "Fizik/optik renk sorusu; parametreli matematiksel şablona dönüştürülemiyor (sayısal parametre veya hesaplanabilir ifade yok)."
+  },
+  "1717": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama gerektirmeyen, tanımlara dayalı bir bilgi sorusudur; şablonlanabilir parametrik bir işlem içermediği için spor/oyun temasına uyarlanamaz."
+  },
+  "1718": {
+    "durum": "ret",
+    "neden": "Bu soru temel ve türetilmiş büyüklükleri sınıflandırmaya yönelik kavramsal bir fizik sorusudur; sayısal parametre, matematiksel işlem veya hesaplanabilir bir çözüm ifadesi içermediği için şablonlanamaz."
+  },
+  "1719": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir skaler/vektörel büyüklük tanıma sorusudur; sayısal parametre, matematiksel işlem veya hesaplanabilir bir çözüm ifadesi içermediğinden şablonlanamaz."
+  },
+  "1720": {
+    "durum": "ret",
+    "neden": "Bağımsız denetim reddi: cozum_python ifadesi 'V' olarak verilmiş ve doğru cevap C (10) seçeneğidir. Ancak 1 dm³ = 1 Litre olduğu için, hacim değeri litre cinsinden sayısal olarak aynıdır (10 dm³ = 10 L). Bu durumda doğru cevap V'nin kendisidir. Ancak siklar_kurali içinde 'V * 10' (100), 'V // 10' (1) ve 'V + 10' (20) gibi çeldiriciler tanımlanmış. Doğru cevap 'V' (10) şıklarda yok gibi görünüyor veya şık eşleştirmesi hatalı. Soruda doğru cevap C (10) olarak işaretlenmiş. Şıklar: A:0.1, B:1, C:10, D:100. V=10 ise C şıkkı 10'dur. Bu doğru. Ancak siklar_kurali listesinde doğru cevabı üreten bir kural ('V') bulunmuyor. 'V * 10' -> 100 (D), 'V // 10' -> 1 (B), 'V + 10' -> 20 (Yok). Doğru cevap olan 10'u üreten bir kural eksik. Ayrıca fiziksel birim dönüşümü 1:1 olduğu için çeldiricilerin anlamlılığı sorgulanabilir ancak asıl sorun çözüm ifadesi ile şık kuralları arasındaki tutarsızlıktır. Doğru cevap 'V' iken, şık kurallarında 'V' yok. Bu nedenle sistem doğru cevabı otomatik üretemez veya şık eşleştirmesi bozulur."
+  },
+  "1721": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 5/100"
+  },
+  "1722": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli bir fizik sorusu; sayısal parametre veya hesaplama içermiyor, bu yüzden şablonlanamıyor."
+  },
+  "1723": {
+    "durum": "ret",
+    "neden": "Bu soru yüzey gerilimiyle ilgili kavramsal bir bilgi sorusudur; parametreleştirilebilir sayısal bir işlem içermediği için şablonlanamaz."
+  },
+  "1724": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "1726": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli soru; sayısal parametre veya hesaplanabilir matematiksel işlem içermiyor, bu yüzden şablonlanamıyor."
+  },
+  "1727": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "2267": {
+    "durum": "ret",
+    "neden": "İş birimi joule'un N·m karşılığı kök/sembolik birim analizi gerektirir; şablon ifadeleriyle temsil edilemez."
+  },
+  "2268": {
+    "durum": "ret",
+    "neden": "Fizik sorusu kütle ve yükseklik çarpımına dayanıyor; doğru cevap en küçük kütleli top L olduğu için parametrikleştirme anlamlı değil gibi görünse de, talimat gereği spor temasına uyarlanabilir. Ancak soru görsel tabanlı (şekildeki kum havuzu ve top konumları) olup yükseklikler şekilden okunmaktadır; tüm toplar aynı h yüksekliğinden bırakıldığından karşılaştırma yalnızca kütlelere indirgenmektedir. Kütleler 3m, m, 2m, 6m olarak sabit oranlarla verilmiş ve cevap kütle sıralamasına bağlı olduğundan, parametre aralıkları ile jenerik bir şablon oluşturulamamaktadır."
+  },
+  "2270": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/ezber tabanlı bir fen sorusudur; matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz ve spor/oyun temasına uyarlanamaz."
+  },
+  "2271": {
+    "durum": "ret",
+    "neden": "Kavramsal fizik tanımı sorusu; sayısal parametre veya hesaplama içermiyor, bu yüzden şablonlanamıyor."
+  },
+  "2272": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "2273": {
+    "durum": "ret",
+    "neden": "Soru, dört sabit öz ısı değerinden en küçüğünü bulmayı gerektiriyor; parametreleştirilebilir sayısal hesap veya ifade içermiyor ve cevap seçenekleri maddelerin adları olduğu için şablonlanamıyor."
+  },
+  "2274": {
+    "durum": "ret",
+    "neden": "Soru, karışım sıcaklığının hangi aralıkta olabileceğini soran çoktan seçmeli bir kavram sorusudur; sayısal parametreler (20°C ve 30°C) değiştirilse bile doğru cevap her zaman 'iki sıcaklık arasındaki bir değer' olacağından, şablonda anlamlı parametre varyasyonu ve çeldirici üretimi mümkün değildir."
+  },
+  "2275": {
+    "durum": "ret",
+    "neden": "Bu soru tanımlı bir matematiksel işlem veya parametrik hesaplama içermeyen, doğrudan bilgi/terminoloji sorusu olduğu için şablonlanamaz."
+  },
+  "2276": {
+    "durum": "ret",
+    "neden": "Kavramsal doğru/yanlış sorusu; sayısal parametre veya matematiksel işlem içermediğinden şablonlanamaz."
+  },
+  "2278": {
+    "durum": "ret",
+    "neden": "Soru matematiksel hesaplama içermeyen, yalnızca birim bilgisi soran bilgi sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "2279": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi sorusudur; sayısal parametreli şablona dönüştürülemez."
+  },
+  "2280": {
+    "durum": "ret",
+    "neden": "İki telin üst üste konulması (paralel bağlama) sonucu direncin yarıya inmesi R/2 = 3 Ω, tek parametreli ve şıkların tamamı tam sayı olsa da şık değerleri aritmetik olarak türetilebilir; ancak şıklar 12, 8, 6, 3 sabit değerler olup parametrik şık kuralı üretilemediğinden şablonlanamadı."
+  },
+  "2281": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 0/100"
+  },
+  "2282": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "2283": {
+    "durum": "ret",
+    "neden": "Devre şeması şekle bağlı; dirençlerin seri/paralel bağlantı topolojisi metinden belirsiz olduğu için güvenilir parametreli şablon oluşturulamıyor."
+  },
+  "2284": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/ezber tabanlıdır; mıknatıs tarafından çekilen metaller (demir, nikel, kobalt) ile çekilmeyen plastik ayrımını sayısal parametrelerle şablonlanamaz. Matematiksel veya fiziksel bir işlem içermediği için spor/oyun senaryosuna uyarlanamaz."
+  },
+  "2285": {
+    "durum": "ret",
+    "neden": "Fizik kavramsal doğru/yanlış yargı sorusu; parametreli şablona dönüştürülebilir sayısal işlem veya koleksiyon içermiyor."
+  },
+  "2286": {
+    "durum": "ret",
+    "neden": "Bu soru Pascal prensibi ile ilgili kavramsal bir fizik sorusudur; sayısal parametre veya matematiksel işlem içermeyen, doğru-yanlış yargılarının bilgiye dayalı değerlendirilmesini gerektiren bir soru olduğu için şablonlanamaz."
+  },
+  "2287": {
+    "durum": "ret",
+    "neden": "Kavramsal bilgi sorusu; ölçüm aleti tanıma sorusu parametreli şablona dönüştürülemez ve matematiksel/fiziksel işlem içermez."
+  },
+  "2288": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "2289": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/ezber tabanlı bir fizik tanım sorusudur; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "2290": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 8/100"
+  },
+  "2291": {
+    "durum": "ret",
+    "neden": "Bu soru tamamen kavramsal bir bilgi sorusudur; sayısal parametre, matematiksel işlem veya şık hesabı içermediğinden şablonlanamaz."
+  },
+  "2292": {
+    "durum": "ret",
+    "neden": "Bu soru fizik kavramsal doğru/yanlış ifadeleri sorusu olup sayısal parametre veya hesaplanabilir matematiksel ifade içermiyor; şablonlanamıyor."
+  },
+  "2293": {
+    "durum": "ret",
+    "neden": "Bu soru, ses dalgalarının fiziksel bir hesaplama gerektirmeyen, kavramsal bir bilgi sorusudur; parametreli bir şablona dönüştürülecek matematiksel işlem veya sayısal değer içermemektedir."
+  },
+  "2294": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir deprem güvenliği sorusudur; şablonlanamaz."
+  },
+  "2295": {
+    "durum": "ret",
+    "neden": "Birim tanıma sorusu; sayısal parametre veya matematiksel işlem içermediğinden şablonlanamıyor."
+  },
+  "2296": {
+    "durum": "ret",
+    "neden": "Bağımsız denetim reddi: Çeldiricilerden biri olan 'a + 48' kuralı, parametre aralığındaki (10-80) değerler için 90 dereceden büyük sonuçlar üretebilir (örneğin a=50 ise 98). Yansıma/sektirme açısı fiziksel olarak 90 dereceyi geçemez (bu durumda açı tanımı değişir veya imkansız hale gelir). Ayrıca '2 * a' kuralı da a > 45 olduğunda 90 dereceden büyük sonuçlar verir. Bu durum, fiziksel gerçeklikle çelişen ve anlamsız çeldiriciler üretir."
+  },
+  "2297": {
+    "durum": "ret",
+    "neden": "Optik kırılma ve görünür derinlik konsepti, izin verilen aritmetik ifade sözdizimi ile şablonlanamaz; ayrıca doğru cevap kök/trigonometri gerektirmeden de sembolik optik muhakeme içerdiğinden parametreli üretim uygun değil."
+  },
+  "2298": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "2299": {
+    "durum": "ret",
+    "neden": "Bu soru parametrelenebilir matematiksel/fiziksel bir hesaplama içermiyor; sabit bir bilgi sorusu olduğu için şablonlanamıyor."
+  },
+  "3217": {
+    "durum": "ret",
+    "neden": "Bu soru, fizik alt dalları ile olay/durumların eşleştirilmesini içeren kavramsal bir eşleştirme sorusudur; sayısal parametreler, matematiksel işlem veya hesaplanabilir bir çözüm bulunmadığından şablonlanamaz."
+  },
+  "3218": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama içermeyen, tanımsal bir bilgi sorusudur; parametreli şablona dönüştürülemez."
+  },
+  "3219": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/ezber tabanlı bir tarih sorusudur; matematiksel veya fiziksel bir hesaplama içermediği için parametreli şablona dönüştürülemez."
+  },
+  "3220": {
+    "durum": "ret",
+    "neden": "Temel nicelik (SI temel birimi) kavramı sayısal parametreli hesaplama gerektirmeyen, saf bilgi/tanıma dayalı bir fizik tanımı sorusudur; şablonlaştırılamaz."
+  },
+  "3221": {
+    "durum": "ret",
+    "neden": "Soru, SI birimlerinin doğruluğunun kavramsal olarak değerlendirilmesine dayanır; sayısal parametreler ve deterministik bir Python ifadesiyle şablonlanamaz."
+  },
+  "3222": {
+    "durum": "ret",
+    "neden": "Bu soru dört fiziksel nicelik arasından vektörel olanı seçmeye dayalı bir kavram sorusudur; sayısal işlem veya parametreleştirilebilir bir hesaplama içermediği için şablonlanamaz."
+  },
+  "3223": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3225": {
+    "durum": "ret",
+    "neden": "Şıklar kök ifadeleri içeriyor (120√2 gibi), izinli ifade sözdizimi kök/sembolik seçenekleri desteklemiyor."
+  },
+  "3226": {
+    "durum": "ret",
+    "neden": "Kavramsal tanım sorusu; sayısal parametre veya hesaplanabilir matematiksel işlem içermiyor, bu yüzden şablonlanamıyor."
+  },
+  "3717": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli fizik sorusu; sayısal parametre, hesaplama veya şık üretimi için şablonlanamaz."
+  },
+  "3718": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3719": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3720": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3721": {
+    "durum": "ret",
+    "neden": "Soru, akışkanlar dinamiğiyle ilgili kavramsal bir doğru/yanlış değerlendirmesi olup sayısal parametreler, hesaplamaya dayalı bir çözüm veya şık üretimi için şablonlanabilir matematiksel bir yapı içermiyor; bu nedenle spor veya oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "3722": {
+    "durum": "ret",
+    "neden": "Kavramsal bilgi sorusu; sayısal parametre veya matematiksel işlem içermediği için şablonlanamıyor."
+  },
+  "3723": {
+    "durum": "ret",
+    "neden": "İç enerji karşılaştırması, sıcaklık ve kütle gibi sürekli fiziksel büyüklüklerin oranlanmasını gerektirir; şablon ifadeleri yalnızca tam sayı aritmetiğini desteklediğinden güvenilir bir eşleme kurulamaz."
+  },
+  "3724": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli soru; sayısal parametre veya hesaplanabilir matematiksel işlem içermediğinden şablonlanamıyor."
+  },
+  "3725": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir hesaplama gerektirmeyen, bilgi tabanlı bir çoktan seçmeli sorusudur; sayısal parametreler ve çözüm ifadesiyle şablonlanamaz."
+  },
+  "3726": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "3727": {
+    "durum": "ret",
+    "neden": "Kavramsal çoktan seçmeli bir elektrik akımı sorusu; sayısal parametre veya hesaplanabilir matematiksel işlem içermediğinden şablonlanamıyor."
+  },
+  "3728": {
+    "durum": "ret",
+    "neden": "Soru elektrik devre elemanlarının sembolik gösterimlerini (görsel şema bilgisi) sorgulamaktadır; matematiksel veya fiziksel bir hesaplama içermediği için şablonlanabilir bir işlem bulunmamaktadır."
+  },
+  "3729": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3730": {
+    "durum": "ret",
+    "neden": "Bağımsız denetim reddi: Çözüm ifadesi (R * I) ve şablon mantığı fiziksel olarak doğru olsa da, 'temali_metin' içindeki 'İtiş gücü = direnç × hız akışı' tanımı fiziksel birim analizi açısından hatalıdır. Direnç (Ω veya N·s/m gibi) ile hızın (m/s) çarpımı güç (Watt veya N·m/s) vermez; bu çarpım kuvvet (Newton) verir. Ayrıca, 'koşu bandı' temasında 'priz gerilimi' kavramının 'itiş gücü'ne dönüştürülmesi fiziksel büyüklüklerin (elektrik potansiyeli vs mekanik güç) anlamsız bir eşleştirmesidir. Temalı metin, fiziksel birimleri veya oranları ters çevirmekte/anlamsızlaştırmaktadır."
+  },
+  "3731": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "3732": {
+    "durum": "ret",
+    "neden": "Bağımsız denetim reddi: cozum_python ifadesi (V**2 // R) fiziksel olarak doğru güç formülünü (P = V^2/R) temsil etse de, 'siklar_kurali' içindeki 'V * R' çeldiricisi birim analizi açısından anlamsızdır. Gerilim (V) ile Direncin (R) çarpımı güç (W) birimini vermez (V*Ω = V^2/Ω * Ω^2 gibi karmaşık bir birim çıkar, güç birimi W = V^2/Ω'dur). Ayrıca 'V // R' çeldiricisi Akım (I) birimi olan Amper verir, güç birimi vermez. Soruda birimlerin tutarlılığı ve çeldiricilerin fiziksel anlamlılığı istendiğinden, birim uyumsuzluğu nedeniyle reddedilir."
+  },
+  "3733": {
+    "durum": "ret",
+    "neden": "Bu soru elektrik güvenliği ile ilgili bilgi/soyutlama sorusudur; matematiksel veya fiziksel bir hesaplama içermediği için parametreli şablona dönüştürülemez ve spor/oyun temasına uyarlanamaz."
+  },
+  "3734": {
+    "durum": "ret",
+    "neden": "Bu soru coğrafi/fiziksel bilgi sorusudur; parametrelenebilir matematiksel işlem içermez ve spor/oyun senaryosuna sayısal olarak uyarlanamaz."
+  },
+  "3735": {
+    "durum": "ret",
+    "neden": "Küp basıncı sorusu şablona uyarlanabilir: küp hacimleri a³ ve (3a)³=27a³, eşit ağırlık için yoğunluklar 1:27 oranıyla farklı olmalı; basınç P=F/A ile ağırlık eşit olduğundan sadece taban alanlarına bağlıdır (1:9). Ancak soru görseli (şekil) gerektirdiğinden metin tam ifade edilese de parametrik şablon oluşturulabilir; yine de oran sorusu kök/sembolik seçenek gerektirmeyip tam sayı 9 ile çözülebilir. Asıl sorun: soru görsel tabanlı olup kenar uzunlukları a ve 3a şeklinde sembolik verilmiştir; parametre olarak tam sayı üretmek sorunun özünü (a sembolü) bozar ve temali uyarlamada birim yönü korunsa da görsel bağlam kaybolur."
+  },
+  "3736": {
+    "durum": "ret",
+    "neden": "Fizik kavramsal çoktan seçmeli sorusu; parametreli şablona dönüştürülebilir sayısal işlem içermiyor."
+  },
+  "3737": {
+    "durum": "ret",
+    "neden": "Kavramsal tanım sorusu; sayısal parametre veya hesaplama içermiyor, bu yüzden şablonlanamıyor."
+  },
+  "3738": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/ezber tabanlı bir fizik sorusudur; dalga çeşitlerinin taşıdığı enerjiye göre karşılaştırılması sayısal bir işleme dayanmadığından şablonlanamaz."
+  },
+  "3739": {
+    "durum": "ret",
+    "neden": "Dalga/yay fiziği sorusu sembolik fizik kuralları gerektirir; sayısal parametrelerle şablonlanamaz ve spor/oyun temasına sayısal korumalı biçimde uyarlanamaz."
+  },
+  "3740": {
+    "durum": "ret",
+    "neden": "Görsel dalga leğeni sorusu; dalga boyu ve hızın görselden okunması gerektiğinden parametreli şablona dönüştürülemez."
+  },
+  "3741": {
+    "durum": "ret",
+    "neden": "Aydınlanma şiddeti birim sorusu sayısal parametreli hesap veya işlem içermiyor; şablonlanabilir matematiksel ifade oluşturulamıyor."
+  },
+  "3742": {
+    "durum": "ret",
+    "neden": "Bu soru saydam madde tanımına dayalı, hesaplama veya parametreli matematiksel işlem içermeyen bir bilgi sorusudur; şablonlanamaz."
+  },
+  "3744": {
+    "durum": "ret",
+    "neden": "Düzlem aynada görüntü özellikleri sabit fizik kurallarıdır; sayısal parametre veya işlem içermeyen, şablonlanamayan bir bilgi sorusudur."
+  },
+  "3745": {
+    "durum": "ret",
+    "neden": "Kavramsal optik sorusu; sayısal parametre veya hesaplanabilir matematiksel işlem içermediği için şablonlanamıyor."
+  },
+  "3746": {
+    "durum": "ret",
+    "neden": "Bu soru kavramsal bir optik bilgisidir; sayısal parametre veya matematiksel işlem içermediği için şablonlanamaz."
+  },
+  "4597": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir meslek-konu eşleştirme sorusudur; şablonlanabilir parametrik bir yapıya dönüştürülemez."
+  },
+  "4598": {
+    "durum": "ret",
+    "neden": "Bu soru bilgi/ezber tabanlı bir fizik alt dalı tanıma sorusudur; parametrelenebilir matematiksel veya fiziksel bir işlem içermediği için şablonlanamaz."
+  },
+  "4599": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilim insanlarında bulunması gereken özellikleri ölçen bilgi/ezber tabanlı bir sorudur; sayısal parametreler ve çözüm ifadesiyle şablonlanamaz."
+  },
+  "4600": {
+    "durum": "ret",
+    "neden": "Bu soru matematiksel veya fiziksel bir işlem içermeyen, bilgi tabanlı bir genel kültür sorusudur; sayısal parametre, çözüm ifadesi veya şıklar kuralı ile şablonlanamaz."
+  },
+  "4601": {
+    "durum": "ret",
+    "neden": "Temel nicelik (boyut) sorusu sembolik/soyut fizik kavramıdır; sayısal parametre veya Python ifadesiyle şablonlanamaz."
+  },
+  "4602": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "4603": {
+    "durum": "kabul",
+    "adet": 100
+  },
+  "761": {
+    "durum": "ret",
+    "neden": "Kök, trigonometri veya sembolik işlem içermese de, soru fiziksel birim dönüşümü (Joule) gerektirmektedir. Ancak 'temali_metin' için spor/oyun senaryosuna uyarlanırken fiziksel birimlerin (Ohm, Amper, Saniye, Joule) korunması ve 'cozum_python' ifadesinin sadece Python sözdizimi olması istenmiştir. Fizik formülü E = I^2 * R * t şeklinde olup, bu doğrudan Python ifadesi olarak yazılabilir. Ancak, 'siklar_kurali' ve 'kisitlar' içinde süslü parantez kullanılmaması ve ifadelerin tek satır olması kuralı vardır. Soru basit bir hesaplamadır. Atlama nedeni olarak 'atla' seçeneği genellikle kök/trig/sembolik için verilir. Bu soru şablonlanabilir. Ancak, 'temali_metin' için spor senaryosuna uyarlanırken fiziksel birimlerin (Ohm, Amper) spor senaryosunda (koşu, basketbol vb.) anlamlı bir karşılığı yoktur. 'Fiziksel ve matematiksel birimlerin ve oranların yönünü cozum_python ile tam korumalıdır' kuralı gereği, birimlerin korunması gerekir. Spor senaryosunda Ohm ve Amper birimlerini kullanmak zorlama ve gerçekçi olmayan bir senaryo oluşturur. Bu nedenle, fiziksel birimlerin spor senaryosuna doğal bir şekilde uyarlanamaması nedeniyle atlanmaktadır."
+  },
+  "3743": {
+    "durum": "ret",
+    "neden": "Yeterli benzersiz varyant yok: 69/100"
+  },
+  "4604": {
+    "durum": "ret",
+    "neden": "Soru, temel kuvvetler hakkında kavramsal bir bilgi sorusudur ve sayısal parametre veya hesaplama gerektirmediği için şablonlanamaz."
+  }
+}

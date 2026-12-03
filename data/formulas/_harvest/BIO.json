@@ -1,0 +1,79 @@
+[
+  {
+    "title": "Besin Piramidi ve Enerji Akışı",
+    "text": "Üreticilerden tüketicilere doğru gidildikçe aktarılan enerji azalır (%10 kuralı), biyolojik birikim (zehir) artar ve birey sayısı azalır.\n💡 İpucu: Taban (Bitki) → Tepe (Yırtıcı): Yukarı çıktıkça **Enerji AZALIR, Zehir ARTAR, Birey sayısı AZALIR**. Her basamakta enerjinin sadece %10'u bir üste geçer!",
+    "source": "data/concepts/BIO_concepts.json"
+  },
+  {
+    "title": "Genetik",
+    "text": "Genetik ya da kalıtım bilimi, biyolojinin organizmalardaki kalıtım ve genetik varyasyonu inceleyen bir dalıdır. Türkçeye Almancadan geçen genetik sözcüğü 1831 yılında Yunanca γενετικός - genetikos (\"genitif\") sözcüğünden türetildi. Bu sözcüğün kökeni ise γένεσις - genesis (\"köken\") sözcüğüne dayanmaktadır.\nCanlıların özelliklerinin kalıtsal olduğunun bilinci ile tarih öncesi çağlardan beri bitki ve hayvanlar ıslah edilmiştir. Bununla birlikte, kalıtımsal aktarım mekanizmalarını anlamaya çalışan modern genetik bilimi ancak 19. yüzyılın ortalarında, Gregor Mendel’in çalışmasıyla başlamıştır. Mendel, kalıtımın fiziksel temelini bilemediyse de, bu özelliklerin ayrık (kesikli) bir tarzda aktarıldığını gözlemlemiştir; günümüzde bu kalıtım birimlerine \"gen\" adı verilmektedir.\nGenler DNA'da belli bölgelere karşılık gelir. DNA dört tip nükleotitten oluşan bir zincir moleküldür. Bu zincir üzerinde nükleotitlerin dizisi, organizmaların kalıt aldığı genetik bilgidir (enformasyon). Doğada DNA, iki zincirli bir yapıya sahiptir. DNA'daki her \"iplikçik\"teki nükleotitler birbirini tamamlar, yani her iplikçik, kendine eş yeni bir iplikçik oluşturmak için bir kalıp olabilme özelliğine sahiptir. Bu, g",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1151
+  },
+  {
+    "title": "Niceliksel özellik lokusu",
+    "text": "Niceliksel özellik veya kantitatif özellik, derecesine göre değişebilen, poligenik etkilerden sorumlu tutulan ve ayırt edici özelliklere sahip olan fenotipleri, yani çevre ile bir veya birden fazla genin meydana getirdiği ürününü tanımlar. Niceliksel özellik lokusu (NÖL) ise, niceliksel bir özelliğin altında yatan genleri içeren ya da bu genlerle bağlı olan DNA'nın gerili şeritlerini ifade eder. Niceliksel bir özelliğin belirlenmesiyle ilişkili genleri içeren genomun haritadaki eşleştirme bölgelerinde ve DNA fragmanlarının uzuluklarının tespit edilmesinde APUP (İng:AFLP) veya TNP (İng:SNP) gibi moleküler etiketler kullanılır. Bu, varyasyon özelliği altında yatan gerçek genlerin belirlenmesi ve sıralanması esnasında atılan ilk adımlardan biridir.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1359540
+  },
+  {
+    "title": "Lamarkizm",
+    "text": "Lamarkizm veya Lamark kalıtımı, Fransız doğa bilimci Jean Baptiste Lamarck (1744–1829) tarafından öne sürülen bir varsayım olup buna göre bir canlının yaşamı boyunca meydana gelen değişikliklerin (örneğin kullanım sonucu kasların büyümesi gibi) döllerine aktarılarak kalıtıldığını ileri sürer.\nÖrneğin Lamarck'a göre kullanılan organlar gelişirken kullanılmayan organlar ise köreliyordu. Yeni kazanılan bu özellik ise gelecek nesillere kalıtım yoluyla aktarılabiliyordu. 1809 yılında yayınlanan ”Philosophie Zoologique” adlı eserinde Fransız zooloğu Jean Baptiste Lamarck bunu şöyle tanımlar: ”Eğer bir organ fazla kullanılıyorsa, o organ gelişmesini sürdürerek, daha etkin bir yapı kazanır.”\nLamarck'a göre, bu durum canlıların türleşmesine ve türlerin değişimine yol açıyordu. Bunun en tanınan örneği, besin arayışındaki zürafaların boyunlarının yüksek dallardaki yapraklara ulaşabilmek için uğraşmaları sonucunda uzamış olduğu ve bu özelliğin sonraki nesillere aktarılarak o türün özelliği olmasıdır.\nLamarck, kitabında hayvanları karmaşıklıklarına göre düzenlemeye çalışırken, yanlışlığı daha sonra kesin olarak saptanan yukarıdaki varsayımı ileri sürmüştü. Canlı türlerinin değişime uğramasının ",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1381320
+  },
+  {
+    "title": "Fotosentez",
+    "text": "Fotosentez, bitkiler ve diğer canlılar tarafından, ışık enerjisini organizmaların yaşamsal eylemlerine enerji sağlamak için daha sonra serbest bırakılabilecek kimyasal enerjiye dönüştürmek için kullanılan bir işlemdir. Bu kimyasal enerji, karbondioksit ve sudan sentezlenen şekerler gibi karbonhidrat moleküllerinde depolanır.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 15756
+  },
+  {
+    "title": "Yapay fotosentez",
+    "text": "Yapay fotosentez, güneş ışığı, su ve karbondioksit kullanılarak, bunların karbonhidrat ve oksijene dönüştürülmesinin yani doğal fotosentez sürecinin biyomimetik bir taklidi olan kimyasal işlemdir.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 2722202
+  },
+  {
+    "title": "Anoksijenik fotosentez",
+    "text": "Bakteriyel anoksijenik fotosentez, süreçte kullanılan indirgeyici madde (örn. su yerine hidrojen sülfür) ve üretilen yan ürün (örn. moleküler oksijen yerine elementel kükürt) çeşitleriyle, daha iyi bilinen ve bitkilerde gerçekleşen oksijenli fotosentezden farklılık gösterir.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 3498100
+  },
+  {
+    "title": "Hücre bölünmesi",
+    "text": "Hücre bölünmesi, tek hücreli canlıların çoğalması, çok hücreli canlıların büyümesi, erkek ve dişi eşey hücrelerinin meydana gelmesi için gerekli biyolojik olaydır. Bir hücrenin bölünebilmesi için belirli bir büyüklüğe ulaşması ve nükleik asitlere sahip olması gerekmektedir. Canlılar dünyasında,\n\nAmitoz (Amitozis)\nMitoz (Mitozis)\nMayoz (Meiosis)\nolmak üzere üç farklı tip bölünme vardır. Tek hücreli canlılarda bölünme genellikle amitoz, çok hücrelilerde ise mitoz ve mayoz ile görülür.",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 126788
+  },
+  {
+    "title": "Hücre büyümesi",
+    "text": "Hücre büyümesi terimi biyolojide iki ayrı anlamda kullanılmaktadır.\nCanlı hücrelerin yeniden üretimi açısından kullanıldığında \"hücre büyümesi\" ifadesi, dar anlamda hücrelerin yeniden üretimi yöntemleriyle hücre nüfusundaki büyüme düşüncesi için kullanılmaktadır.\nHücre üremesi sırasında bir hücre (\"ana hücre\") iki yavru hücreye ayrılır.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 561553
+  },
+  {
+    "title": "Asimetrik hücre bölünmesi",
+    "text": "Asimetrik hücre bölünmesi; farklı hücre kaderlerine sahip olan iki kardeş hücreyle sonuçlanan bir bölünme şeklidir.\nBu normal olanın tersidir; çünkü genelde simetrik olan hücre bölünmeleri eşdeğer hücre kaderlerine yol açar.\nÖzellikle kök hücreler iki yavru hücre oluşturmak için asimetrik olarak bölünürler; ana kök hücrenin bir eşi kök hücre olarak kalırken diğer eşi tamamen farklı bir kadere gider. Gelişme ya da yenilenmenin sırasında, kök hücreler ana kök hücrenin iki eşit kopyasını oluşturmak için, ayrıca simetrik olarak da bölünürler.)\nTeoride, bölünen bir hücrenin iki yavrusunun bu şekildeki ayrılması üzerine iki farklı fikir bulunmaktadır.\nBirinde, yavru hücrelerden biri başlangıçta eşdeğer fakat hücreler arasında, kendilerini çevreleyen hücreler veya öncül hücre tarafından sinyal iletimlerinin uyarılmasına izin veren bir farklılık göstermektedir.\nBu mekanizma ekstrensik asimetrik hücre bölünmesi olarak bilinir.\nİkinci mekanizmada, muhtemel iki yavru hücre, kalıtsal şekilde ana hücrenin bölünmesi sırasında farklılaşır.Bu nedenle, ikinci işleyiş hücrelerin birbirleriyle ya da çevreleriyle olan ilişkilerine ve etkileşimlerine bağımlı değildir. Asimetrik hücre bölünmesi genellik",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1776343
+  },
+  {
+    "title": "C Sharp Programlama Dili/Kalıtım",
+    "text": "Diyelim ki elinizde A diye bir sınıf var. Ancak B diye bir sınıf daha oluşturmanız gerekiyor. Ancak bu B sınıfının içinde A sınıfındaki özellik ve metotların da bulunması gerekiyor. İşte bu durumda B sınıfını A sınıfından türetmeniz gerekir. Türetme kalıtım yoluyla olduğu için A sınıfının bütün üye elemanları B sınıfına adeta kopyalanır. Daha sonra B sınıfının kendine özel üye elemanlarını yazabiliriz. .Net kütüphanesindeki birçok sınıf birbirlerinden türetilmiştir. Örneğin temel veri türleri dediğimiz byte, int, uint, short, float ve bezerlerinin tamamı object sınıfından türetilmiştir. Bu sayede normalde object sınıfında bulunan ToString() metodunu bu yapı türünden nesnelerde de kullanabilirsiniz. Sınıflar türetilebilmesine rağmen yapılar türetilemez. Ancak bir sınıfın türetilmişinden yapı oluşturulabilir. C#'ta türetme şöyle yapılır:\n\nBurada B sınıfı A sınıfından türetilmiştir ve artık B sınıfı A sınıfındaki bütün üye elemanları da içerir.",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 6816
+  },
+  {
+    "title": "C Sharp Programlama Dili/yield",
+    "text": "Hatırlarsanız foreach döngüsü şöyle kuruluyordu:\n\nBurada b'nin kendi yarattığımız bir sınıf türünden olması için bu kendi yarattığımız sınıfın IEnumerable arayüzünü uygulaması gerekiyordu. Bu arayüz geri dönüş tipi IEnumerator olan bir metot içeriyordu. Ve daha bir sürü karmaşık şey vardı. Şimdiye kadar IEnumerable ve IEnumerator arayüzlerinin nasıl birlikte çalıştığını anlamamış olabilirsiniz. Ancak aynı mantıkla çalışan çok daha basit bir program yazınca bunun nasıl olduğunu anlayacaksınız:\n\nBu programda i1 arayüzü geri dönüş tipi i2 arayüzü olan Metot() isimli metodu içeriyor. Asıl sınıfımız i1 arayüzünü uyguluyor. Geri dönüş tipi i2 arayüzü olan Metot() metodumuzu sınıfımıza yerleştiriyoruz. Programımızdaki en kritik nokta metodumuzun geri dönüş tipi i2 arayüzü olmasına rağmen, bizim AltProgram sınıfı türünden bir nesne döndürmemiz. Çünkü AltProgram sınıfını incelerseniz bunun da i2 arayüzünü kullandığını göreceksiniz. Yani sınıflardaki türeme kuralları arayüz uygulamada da geçerli. Bir sınıf nesnesi, sınıfın kullandığı bir arayüz nesnesine atanabiliyor. Bu kuralı da şu basit programla özetleyebiliriz:\n\nAncak bir arayüz nesnesini new operatörüyle oluşturamayız. Çünkü new operat",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 6896
+  },
+  {
+    "title": "CSS",
+    "text": "Bu kitap Cascading Style Sheets (Basamaklı Stil Şablonları ya da Basamaklı Biçim Sayfaları, bilinen kısa adıyla CSS) rehberidir.\nCSS yaygın olarak stil ve görünüm tanımlamak için (Vikipedia dahil) web sayfalarında kullanılan bir tekniktir.\nBu kitap bir Viki Kitap projesidir ve içeriğinin geliştirilmesi gerekmektedir. Eğer hatalı veya eksik gördüğünüz bir alan varsa değiştirerek veya katkıda bulunarak bizlere destek ve yardımcı olabilirsiniz. tr.wikibooks.org ailesi olarak teşekkür ederiz.\nNot: Bu kitap da anlatılanlar HTML bilgisi gerektirir. Eğer HTML bilginiz yoksa başlamamanızı tavsiye ederiz.",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 10289
+  }
+]

@@ -13,6 +13,7 @@ def main():
     parser.add_argument('--subject')
     parser.add_argument('--limit', type=int)
     parser.add_argument('--pilot', action='store_true')
+    parser.add_argument('--from-sources', action='store_true')
     parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
     if args.workers != 1:
@@ -27,7 +28,11 @@ def main():
     if not client.is_configured:
         parser.error('EVREN_API_KEY tanımlı değil')
     for subject in [args.subject] if args.subject else PILOT:
-        print(run_subject(client, subject, args.limit, args.pilot, args.dry_run))
+        if args.from_sources:
+            from formulas_pipeline.source_runner import run_sources
+            print(run_sources(client, subject, args.limit, args.dry_run))
+        else:
+            print(run_subject(client, subject, args.limit, args.pilot, args.dry_run))
 
 
 if __name__ == '__main__':

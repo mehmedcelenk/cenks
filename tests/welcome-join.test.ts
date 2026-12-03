@@ -5,7 +5,6 @@ import { initWelcome } from '../src/features/welcome/init.ts';
 import { saveActiveSession, getActiveSession } from '../src/features/welcome/auth-modal.ts';
 import { readString } from '../src/app/storage.ts';
 import { StorageKeys } from '../src/shared/storage-keys.ts';
-import { roomService } from '../src/features/classroom/room-service.ts';
 
 class ElementStub {
   value = '';
@@ -70,9 +69,11 @@ test('welcome: Çevrim İçi modalı oda kur/katıl ve liste tıklamasını bekl
   const clickCreate = () => runAction('online-create-room', {} as HTMLElement, new Event('click'));
   const clickJoin = () => runAction('online-join-room', {} as HTMLElement, new Event('click'));
   try {
+    let failLeave = false;
     initWelcome({
       closeSubjectDrawer() {}, getSavedSession: () => null,
       listOpenRooms: async () => [{ roomId: 'room-1', roomName: '12-A', participantCount: 3, createdAt: 100 }],
+      leaveRoom: async () => { if (failLeave) throw new Error('Cevaplar kaydedilemedi.'); },
       createRoom: async (roomName, userName) => {
         calls.push({ mode: 'create', arg: roomName, userName });
         if (rejectJoin) throw new Error('Oda başka sekmede açık.');
@@ -124,15 +125,14 @@ test('welcome: Çevrim İçi modalı oda kur/katıl ve liste tıklamasını bekl
     assert.equal(portal.hidden, false);
     assert.match(element('onlineRoomError').textContent, /Ders yüklenemedi/);
 
-    const originalLeave = roomService.leaveRoom;
+    failLeave = true;
     try {
-      roomService.leaveRoom = async () => { throw new Error('Cevaplar kaydedilemedi.'); };
       runAction('welcome-signout', {} as HTMLElement, new Event('click'));
       await settle();
       assert.equal(getActiveSession()?.user.id, 'usr-123', 'Gönderilemeyen cevaplarla hesap kapatılmamalı');
       assert.equal(element('welcomeFormError').textContent, 'Cevaplar kaydedilemedi.');
     } finally {
-      roomService.leaveRoom = originalLeave;
+      failLeave = false;
     }
   } finally {
     for (const [key, value] of Object.entries(original)) {

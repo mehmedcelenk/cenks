@@ -48,8 +48,10 @@ export async function openLibraryView(tab: LibraryTab = 'rematch'): Promise<void
   }
 
   if (!isCurrentStudy(generation)) return;
-  const selectedQuestions = state.allData.filter(q => targetIds.has(q.id));
-  store.setBookletQuestions(selectedQuestions);
+  const byId = new Map<number, typeof state.allData[number]>();
+  for (const q of state.allData) if (targetIds.has(q.id)) byId.set(q.id, q);
+  for (const q of state.variantData) if (targetIds.has(q.id) && !byId.has(q.id)) byId.set(q.id, q);
+  store.setBookletQuestions(Array.from(byId.values()));
 
   notifyStateChange('booklet:updated');
 }

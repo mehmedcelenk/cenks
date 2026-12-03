@@ -690,5 +690,1660 @@
     "pattern": "\\beylemsizlik[a-zçğıöşü]*\\b|\\betki-tepki\\b|\\bnewton'ın\\s+hareket\\b|\\bEylemsizlik\\b|\\bEtki-tepki\\b",
     "aliases": [],
     "option_only_pattern": "^Eylemsizlik$|^Etki-tepki$"
+  },
+  {
+    "id": "fiz_0d084b33ad5e0105",
+    "base_id": "fiz_0d084b33ad5e0105",
+    "term": "Net Kuvvet",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cisme etki eden tüm kuvvetlerin vektörel toplamıdır.\n💡 İpucu: Net kuvvet sıfırsa cisim dengededir.",
+    "baglam_farki": null,
+    "pattern": "\\bnet\\s+kuvvet\\b",
+    "aliases": [
+      "bileşke kuvvet"
+    ]
+  },
+  {
+    "id": "fiz_26567567562276cd",
+    "base_id": "fiz_26567567562276cd",
+    "term": "Hız-Zaman Grafiği",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hızın zamana göre değişimini gösteren grafiktir.\n💡 İpucu: Grafik altındaki alan yer değiştirmeyi verir.",
+    "baglam_farki": null,
+    "pattern": "\\bhız[- ]zaman\\s+grafiği\\b",
+    "aliases": [
+      "hız zaman grafiği"
+    ]
+  },
+  {
+    "id": "fiz_11929832b28ad3ba",
+    "base_id": "fiz_11929832b28ad3ba",
+    "term": "Esneklik potansiyel enerjisi",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir yayın veya esnek cismin şekil değiştirmesiyle depoladığı enerjidir. Yay ne kadar çok sıkışır ya da gerilirse o kadar artar.\n💡 İpucu: Yayın esneklik potansiyel enerjisi, yay sabiti ve uzama miktarının karesiyle doğru orantılıdır.",
+    "baglam_farki": null,
+    "pattern": "\\besneklik potansiyel enerjisi\\b",
+    "aliases": [
+      "esneklik potansiyel enerjisi"
+    ]
+  },
+  {
+    "id": "fiz_f011c50f134d264c",
+    "base_id": "fiz_f011c50f134d264c",
+    "term": "Serbest bırakma",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin ilk hız vermeden yalnızca yer çekimi etkisiyle harekete geçirilmesidir. Cisim bu durumda düşmeye başlar.\n💡 İpucu: Serbest bırakılan cismin ilk hızı sıfırdır; hareketi yer çekimi ivmesiyle belirlenir.",
+    "baglam_farki": null,
+    "pattern": "\\bserbest bırak\\w*\\b",
+    "aliases": [
+      "serbest bırakma",
+      "serbest bırakılmıştır",
+      "serbest bıraktığında"
+    ]
+  },
+  {
+    "id": "fiz_794b55c9bfd7a68b",
+    "base_id": "fiz_794b55c9bfd7a68b",
+    "term": "Hava direnci",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Havada hareket eden bir cisme havanın hareket yönüne zıt yönde uyguladığı kuvvettir. Cismin hızını azaltıcı etki yapar.\n💡 İpucu: Hava direnci ihmal edildiğinde tüm cisimler aynı ivmeyle düşer.",
+    "baglam_farki": null,
+    "pattern": "\\bhava direnci\\w*\\b",
+    "aliases": [
+      "hava direnci",
+      "hava direncinin"
+    ]
+  },
+  {
+    "id": "fiz_cd56fb5db12d9a41",
+    "base_id": "fiz_cd56fb5db12d9a41",
+    "term": "İtme (impuls)",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kuvvetin belirli bir süre boyunca cisme uyguladığı etkinin ölçüsüdür; kuvvet ile sürenin çarpımına eşittir. Cismin momentumundaki değişime eşittir.\n💡 İpucu: İtme = kuvvet × süre = momentum değişimi.",
+    "baglam_farki": null,
+    "pattern": "\\bitme\\b",
+    "aliases": [
+      "itme",
+      "impuls"
+    ]
+  },
+  {
+    "id": "fiz_446be308664e1964",
+    "base_id": "fiz_446be308664e1964",
+    "term": "Momentum",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin kütlesi ile hızının çarpımıyla bulunan hareket miktarıdır. Vektörel bir büyüklüktür.\n💡 İpucu: Momentum p = m·v ile hesaplanır; yönü hızın yönündedir.",
+    "baglam_farki": null,
+    "pattern": "\\bmomentum\\w*\\b",
+    "aliases": [
+      "momentum",
+      "momentumlarının"
+    ]
+  },
+  {
+    "id": "fiz_908d334c7c5511b3",
+    "base_id": "fiz_908d334c7c5511b3",
+    "term": "Eğik atış hareketi",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin yatayla belirli bir açı yaparak ilk hızla fırlatıldığında izlediği parabolik harekettir. Yatayda sabit hızlı, düşeyde ivmeli hareketin bileşimidir.\n💡 İpucu: Eğik atışta yatay hız değişmez, düşey hız yer çekimiyle değişir.",
+    "baglam_farki": null,
+    "pattern": "\\beğik atış hareketi\\w*\\b",
+    "aliases": [
+      "eğik atış hareketi",
+      "eğik atış"
+    ]
+  },
+  {
+    "id": "fiz_34199e2c6bee1148",
+    "base_id": "fiz_34199e2c6bee1148",
+    "term": "Tork",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir kuvvetin bir dönme noktası etrafında cismi döndürme etkisidir. Kuvvet ile dönme noktasına olan dik uzaklığın çarpımına eşittir.\n💡 İpucu: Tork = kuvvet × kuvvet kolu; dengede saat yönü ve tersi torklar eşittir.",
+    "baglam_farki": null,
+    "pattern": "\\btork\\w*\\b",
+    "aliases": [
+      "tork",
+      "torkun"
+    ]
+  },
+  {
+    "id": "fiz_cdbcc101dbe4018d",
+    "base_id": "fiz_cdbcc101dbe4018d",
+    "term": "Esnek olmayan çarpışma",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çarpışan cisimlerin çarpışmadan sonra birbirine yapışarak veya birlikte hareket ettiği çarpışma türüdür. Bu çarpışmada kinetik enerjinin bir kısmı kaybolur.\n💡 İpucu: Esnek olmayan çarpışmada momentum korunur, kinetik enerji korunmaz.",
+    "baglam_farki": null,
+    "pattern": "\\besnek olmayan çarpışma\\w*\\b",
+    "aliases": [
+      "esnek olmayan çarpışma",
+      "esnek olmayan çarpışmalarla"
+    ]
+  },
+  {
+    "id": "fiz_246d35804b0e6ca4",
+    "base_id": "fiz_246d35804b0e6ca4",
+    "term": "Dönme ekseni",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin etrafında döndüğü sabit doğru veya noktadır. Tork hesabında kuvvet kolu bu noktaya göre ölçülür.\n💡 İpucu: Dönme noktasına göre tork alınırken uzaklık bu noktadan ölçülür.",
+    "baglam_farki": null,
+    "pattern": "\\bdönme (ekseni|noktası)\\b",
+    "aliases": [
+      "dönme ekseni",
+      "dönme noktası"
+    ]
+  },
+  {
+    "id": "fiz_8d373e21e3bfe8c0",
+    "base_id": "fiz_8d373e21e3bfe8c0",
+    "term": "Yük transferi",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Temas eden iletken cisimler arasında elektronların birinden diğerine geçmesi olayıdır.\n💡 İpucu: Yalnız elektronlar hareket eder; toplam yük korunur.",
+    "baglam_farki": null,
+    "pattern": "\\byük transferi\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_eb0cb3056fb6f8b4",
+    "base_id": "fiz_eb0cb3056fb6f8b4",
+    "term": "Normal kuvvet",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir yüzeyin üzerindeki cisme yüzeye dik olarak uyguladığı tepki kuvvetidir.\n💡 İpucu: Cisim yüzeye bastırdıkça normal kuvvet artar; temas kesilirse sıfır olur.",
+    "baglam_farki": null,
+    "pattern": "\\bnormal kuvvet\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_540389f2f2cb3f69",
+    "base_id": "fiz_540389f2f2cb3f69",
+    "term": "Makara",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir ipin yönünü değiştirmeye veya kuvvet kazancı sağlamaya yarayan, ekseni etrafında dönebilen disk biçimindeki basit makinedir.\n💡 İpucu: Sabit makara kuvvetin yönünü değiştirir, hareketli makara kuvvetten kazanç sağlar.",
+    "baglam_farki": null,
+    "pattern": "\\bmakara\\b",
+    "aliases": [
+      "makaranın",
+      "makarayla"
+    ]
+  },
+  {
+    "id": "fiz_a20341b130a27f09",
+    "base_id": "fiz_a20341b130a27f09",
+    "term": "Manyetik alan",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Mıknatısların ve hareketli yüklerin çevresinde oluşan, manyetik kuvvetin etkili olduğu alandır.\n💡 İpucu: Manyetik alan çizgileri N kutbundan çıkar, S kutbuna girer.",
+    "baglam_farki": null,
+    "pattern": "\\bmanyetik alan\\b",
+    "aliases": [
+      "manyetik alanı",
+      "manyetik alanla"
+    ]
+  },
+  {
+    "id": "fiz_1d2545f6e2249fe5",
+    "base_id": "fiz_1d2545f6e2249fe5",
+    "term": "doğru akım",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yönü ve şiddeti zamanla değişmeyen elektrik akımıdır.\n💡 İpucu: Pil ve aküler doğru akım üretir.",
+    "baglam_farki": null,
+    "pattern": "\\bdoğru\\s+ak[ıi]m\\b",
+    "aliases": [
+      "DC"
+    ]
+  },
+  {
+    "id": "fiz_7b69cd43671c28d9",
+    "base_id": "fiz_7b69cd43671c28d9",
+    "term": "empedans",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Alternatif akım devresinde direnç, bobin ve kondansatörün birlikte oluşturduğu toplam karşı koymadır.\n💡 İpucu: Frekansa bağlı olarak değişir.",
+    "baglam_farki": null,
+    "pattern": "\\bempedans\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_958f44b7be55b48c",
+    "base_id": "fiz_958f44b7be55b48c",
+    "term": "kondansatör",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektrik yükünü geçici olarak depolayan devre elemanıdır.\n💡 İpucu: Yüksek frekansta direnci azalır.",
+    "baglam_farki": null,
+    "pattern": "\\bkondansat[öo]r\\w*\\b",
+    "aliases": [
+      "sığaç"
+    ]
+  },
+  {
+    "id": "fiz_5de8ad24c6a180d8",
+    "base_id": "fiz_5de8ad24c6a180d8",
+    "term": "bobin",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İçinden akım geçtiğinde manyetik alan oluşturan sarımlı devre elemanıdır.\n💡 İpucu: Yüksek frekansta direnci artar.",
+    "baglam_farki": null,
+    "pattern": "\\bbobin\\w*\\b",
+    "aliases": [
+      "indüktör"
+    ]
+  },
+  {
+    "id": "fiz_a8d0808f21be6ce7",
+    "base_id": "fiz_a8d0808f21be6ce7",
+    "term": "reosta",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Direnci ayarlanabilen değişken dirençtir.\n💡 İpucu: Frekansla direnci değişmez.",
+    "baglam_farki": null,
+    "pattern": "\\breosta\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_83fb37e99e870b5d",
+    "base_id": "fiz_83fb37e99e870b5d",
+    "term": "gerilim",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki nokta arasındaki elektriksel potansiyel farkıdır.\n💡 İpucu: Birimi volttur.",
+    "baglam_farki": null,
+    "pattern": "\\bgerilim\\w*\\b",
+    "aliases": [
+      "voltaj"
+    ]
+  },
+  {
+    "id": "fiz_2b6d8cc07980da62",
+    "base_id": "fiz_2b6d8cc07980da62",
+    "term": "elektriksel potansiyel",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir yükün elektrik alanındaki konumuna bağlı olarak sahip olduğu enerjiyi belirten büyüklüktür.\n💡 İpucu: Temas eden iletkenlerde potansiyeller eşitlenir.",
+    "baglam_farki": null,
+    "pattern": "\\belektriksel\\s+potansiyel\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_260e9f73b21b7d26",
+    "base_id": "fiz_260e9f73b21b7d26",
+    "term": "yüksek gerilim",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektrik enerjisinin iletiminde kullanılan, kayıpları azaltan büyük gerilim değeridir.\n💡 İpucu: Gerilim yükseldikçe akım ve ısı kaybı azalır.",
+    "baglam_farki": null,
+    "pattern": "\\by[üu]ksek\\s+gerilim\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_8c053b4db47f1fc4",
+    "base_id": "fiz_8c053b4db47f1fc4",
+    "term": "enerji kaybı",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İletim hatlarında direnç nedeniyle ısıya dönüşerek kaybolan elektrik enerjisidir.\n💡 İpucu: Akım küçüldükçe kayıp azalır.",
+    "baglam_farki": null,
+    "pattern": "\\benerji\\s+kayb[ıi]\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_feb5891dbd04c4dd",
+    "base_id": "fiz_feb5891dbd04c4dd",
+    "term": "trafo",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Alternatif gerilimi yükseltip düşüren elektromanyetik cihazdır.\n💡 İpucu: Yalnızca alternatif akımda çalışır.",
+    "baglam_farki": null,
+    "pattern": "\\btrafo\\w*\\b",
+    "aliases": [
+      "transformatör"
+    ]
+  },
+  {
+    "id": "fiz_c1c0f7dc78e24e5c",
+    "base_id": "fiz_c1c0f7dc78e24e5c",
+    "term": "açısal hız",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin birim zamanda taradığı açıdır; dönme hareketinin ne kadar hızlı olduğunu gösterir.\n💡 İpucu: Aynı sürede tam turu çabuk atan cismin açısal hızı büyüktür.",
+    "baglam_farki": null,
+    "pattern": "\\baçısal hız\\b",
+    "aliases": [
+      "açısal hızlar",
+      "açısal hızlarının",
+      "açısal hızı"
+    ]
+  },
+  {
+    "id": "fiz_cd9cbf3ec1f5ff56",
+    "base_id": "fiz_cd9cbf3ec1f5ff56",
+    "term": "düzgün çembersel hareket",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin sabit süratle çember şeklindeki bir yörünge üzerinde yaptığı harekettir.\n💡 İpucu: Sürat sabit olsa da yön sürekli değiştiği için hız değişir.",
+    "baglam_farki": null,
+    "pattern": "\\bdüzgün çembersel hareket\\b",
+    "aliases": [
+      "çembersel hareket",
+      "çembersel yörünge"
+    ]
+  },
+  {
+    "id": "fiz_7b6d9bb9606a3d7b",
+    "base_id": "fiz_7b6d9bb9606a3d7b",
+    "term": "açısal momentum",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Dönen bir cismin dönme hareketini sürdürme eğiliminin ölçüsüdür; eylemsizlik momenti ile açısal hızın çarpımına eşittir.\n💡 İpucu: Dış döndürme etkisi yoksa açısal momentum korunur.",
+    "baglam_farki": null,
+    "pattern": "\\baçısal momentum\\b",
+    "aliases": [
+      "açısal momentumu",
+      "açısal momentumunun"
+    ]
+  },
+  {
+    "id": "fiz_e068f33e25b0a068",
+    "base_id": "fiz_e068f33e25b0a068",
+    "term": "eylemsizlik momenti",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin dönme hareketine karşı gösterdiği direncin ölçüsüdür; kütlenin dönmedeki karşılığıdır.\n💡 İpucu: Kütle dönme ekseninden uzaklaştıkça eylemsizlik momenti artar.",
+    "baglam_farki": null,
+    "pattern": "\\beylemsizlik momenti\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_056c1a2ab447289c",
+    "base_id": "fiz_056c1a2ab447289c",
+    "term": "kütle çekim kuvveti",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kütlesi olan cisimlerin birbirini çekmesine yol açan kuvvettir; uzaklık arttıkça zayıflar.\n💡 İpucu: Gezegenleri yörüngede tutan kuvvet budur.",
+    "baglam_farki": null,
+    "pattern": "\\bkütle çekim kuvveti\\b",
+    "aliases": [
+      "kütle çekim kuvvetinin",
+      "kütle çekim kuvveti nedeniyle"
+    ]
+  },
+  {
+    "id": "fiz_e95a1f1ed2aea514",
+    "base_id": "fiz_e95a1f1ed2aea514",
+    "term": "çizgisel hız",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin yörüngesi üzerinde birim zamanda aldığı yoldur; hareketin yönünü de içerir.\n💡 İpucu: Çembersel harekette çizgisel hızın yönü her an yörüngeye teğettir.",
+    "baglam_farki": null,
+    "pattern": "\\bçizgisel hız\\b",
+    "aliases": [
+      "çizgisel hızı",
+      "çizgisel hızının",
+      "çizgisel sürati"
+    ]
+  },
+  {
+    "id": "fiz_0abd45f5c8f7c663",
+    "base_id": "fiz_0abd45f5c8f7c663",
+    "term": "yörünge periyodu",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin yörüngesi üzerinde bir tam turu tamamlama süresidir.\n💡 İpucu: Yörünge büyüdükçe periyot genellikle uzar.",
+    "baglam_farki": null,
+    "pattern": "\\byörünge periyodu\\b",
+    "aliases": [
+      "periyodu"
+    ]
+  },
+  {
+    "id": "fiz_45a0468a3b493ffd",
+    "base_id": "fiz_45a0468a3b493ffd",
+    "term": "basit harmonik hareket",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Denge konumu çevresinde geri çağırıcı kuvvetin konumla doğru orantılı olduğu salınım hareketidir.\n💡 İpucu: Sarkaç ve yay-kütle sistemi küçük genliklerde bu harekete örnektir.",
+    "baglam_farki": null,
+    "pattern": "\\bbasit\\s+harmonik\\s+hareket\\b",
+    "aliases": [
+      "basit harmonik hareket"
+    ]
+  },
+  {
+    "id": "fiz_2b413ecd16e9a498",
+    "base_id": "fiz_2b413ecd16e9a498",
+    "term": "basit sarkaç",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Uzun ve hafif bir ipe asılmış küçük kütleli bir cisimden oluşan salınım sistemidir.\n💡 İpucu: Periyodu yalnızca ip uzunluğuna ve yer çekim ivmesine bağlıdır; kütleye bağlı değildir.",
+    "baglam_farki": null,
+    "pattern": "\\bbasit\\s+sarkaç\\b",
+    "aliases": [
+      "basit sarkaç"
+    ]
+  },
+  {
+    "id": "fiz_335717880f5bef22",
+    "base_id": "fiz_335717880f5bef22",
+    "term": "esneklik sabiti",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir yayın birim uzama başına gösterdiği direnci belirten katsayıdır.\n💡 İpucu: Yay sertleştikçe bu değer büyür ve salınım periyodu kısalır.",
+    "baglam_farki": null,
+    "pattern": "\\besneklik\\s+sabiti\\b",
+    "aliases": [
+      "esneklik sabiti",
+      "yay sabiti"
+    ]
+  },
+  {
+    "id": "fiz_ea133c9025e462ba",
+    "base_id": "fiz_ea133c9025e462ba",
+    "term": "titreşim frekansı",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir salınım sisteminin saniyede yaptığı tam titreşim sayısıdır.\n💡 İpucu: Periyodun tersidir; periyot kısalırsa frekans artar.",
+    "baglam_farki": null,
+    "pattern": "\\btitreşim\\s+frekans(ları|ı)?\\b",
+    "aliases": [
+      "titreşim frekansı",
+      "titreşim frekansları"
+    ]
+  },
+  {
+    "id": "fiz_f50021e0252caa55",
+    "base_id": "fiz_f50021e0252caa55",
+    "term": "girişim çizgisi",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki dalga kaynağının dalgalarının yapıcı girişim yaptığı noktaları birleştiren çizgidir.\n💡 İpucu: Bu çizgi üzerindeki noktalarda dalgalar birbirini güçlendirir; titreşim en büyük olur.",
+    "baglam_farki": null,
+    "pattern": "\\bgirişim\\s+çizgisi\\b",
+    "aliases": [
+      "girişim çizgisi"
+    ]
+  },
+  {
+    "id": "fiz_71e50cabb8ec2978",
+    "base_id": "fiz_71e50cabb8ec2978",
+    "term": "düğüm çizgisi",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki dalga kaynağının dalgalarının yıkıcı girişim yaptığı noktaları birleştiren çizgidir.\n💡 İpucu: Bu çizgi üzerindeki noktalarda dalgalar birbirini söndürür; su yüzeyi neredeyse hareketsiz kalır.",
+    "baglam_farki": null,
+    "pattern": "\\bdüğüm\\s+çizgisi\\b",
+    "aliases": [
+      "düğüm çizgisi"
+    ]
+  },
+  {
+    "id": "fiz_47e66ebf8221d8ab",
+    "base_id": "fiz_47e66ebf8221d8ab",
+    "term": "dalga tepesi",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir dalganın en yüksek noktasıdır.\n💡 İpucu: Su dalgalarında tepeler çemberlerle gösterilir; iki tepe arası uzaklık dalga boyudur.",
+    "baglam_farki": null,
+    "pattern": "\\bdalga\\s+tepe(si|leri)?\\b",
+    "aliases": [
+      "dalga tepesi",
+      "dalga tepeleri"
+    ]
+  },
+  {
+    "id": "fiz_b6e00670a176e0c9",
+    "base_id": "fiz_b6e00670a176e0c9",
+    "term": "eş fazlı",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki kaynağın aynı anda aynı yönde salınım yapması, yani aynı anda tepe ve çukur üretmesidir.\n💡 İpucu: Eş fazlı kaynaklarda girişim deseni simetrik olur.",
+    "baglam_farki": null,
+    "pattern": "\\beş\\s+fazlı\\b",
+    "aliases": [
+      "eş fazlı"
+    ]
+  },
+  {
+    "id": "fiz_fa74b2ba4852bca9",
+    "base_id": "fiz_fa74b2ba4852bca9",
+    "term": "ilk hızsız",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin harekete başlarken hızının sıfır olması durumudur.\n💡 İpucu: Serbest düşmede cisim ilk hızsız bırakılır; hızı zamanla düzgün artar.",
+    "baglam_farki": null,
+    "pattern": "\\bilk\\s+hızsız\\b",
+    "aliases": [
+      "ilk hızsız"
+    ]
+  },
+  {
+    "id": "fiz_884a206faafc9df6",
+    "base_id": "fiz_884a206faafc9df6",
+    "term": "ivme",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Hızın birim zamandaki değişim miktarıdır.\n💡 İpucu: Serbest düşmede ivme yer çekim ivmesine eşittir ve cisimden bağımsızdır.",
+    "baglam_farki": null,
+    "pattern": "\\bivme(si)?\\b",
+    "aliases": [
+      "ivme",
+      "ivmesi"
+    ]
+  },
+  {
+    "id": "fiz_0a3e4f9ffc397b96",
+    "base_id": "fiz_0a3e4f9ffc397b96",
+    "term": "sürat",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin birim zamanda aldığı yolun büyüklüğüdür; yön içermez.\n💡 İpucu: Sarkaçta sürat denge konumunda en büyük, uç noktalarda sıfırdır.",
+    "baglam_farki": null,
+    "pattern": "\\bsürat\\b",
+    "aliases": [
+      "sürat"
+    ]
+  },
+  {
+    "id": "fiz_6b65accacf3f81c6",
+    "base_id": "fiz_6b65accacf3f81c6",
+    "term": "denge konumu",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Salınım yapan cismin üzerindeki net kuvvetin sıfır olduğu orta noktadır.\n💡 İpucu: Cisim bu noktadan en hızlı geçer; uç noktalarda ise durur.",
+    "baglam_farki": null,
+    "pattern": "\\bdenge\\s+konum(u|udur)?\\b",
+    "aliases": [
+      "denge konumu",
+      "denge konumudur"
+    ]
+  },
+  {
+    "id": "fiz_ec474fd4f1dfad4a",
+    "base_id": "fiz_ec474fd4f1dfad4a",
+    "term": "genlik",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Salınım yapan cismin denge konumundan en fazla uzaklaştığı mesafedir.\n💡 İpucu: Genlik büyüdükçe salınım daha geniş olur ama periyot çoğu zaman değişmez.",
+    "baglam_farki": null,
+    "pattern": "\\bgenlik(li)?\\b",
+    "aliases": [
+      "genlik",
+      "genlikli"
+    ]
+  },
+  {
+    "id": "fiz_a3154f6ed3896710",
+    "base_id": "fiz_a3154f6ed3896710",
+    "term": "periyot",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir tam salınımın gerçekleşmesi için geçen süredir.\n💡 İpucu: Frekansın tersidir; sarkaçta ip uzunluğuyla, yayda kütle ve yay sabitiyle belirlenir.",
+    "baglam_farki": null,
+    "pattern": "\\bperiyot(u|unun|ları|larının)?\\b",
+    "aliases": [
+      "periyot",
+      "periyodu",
+      "periyodunun",
+      "periyotları",
+      "periyotlarının"
+    ]
+  },
+  {
+    "id": "fiz_0c88db7b25695d0d",
+    "base_id": "fiz_0c88db7b25695d0d",
+    "term": "frekans",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Birim zamandaki tam salınım sayısıdır.\n💡 İpucu: Periyot kısalırsa frekans artar; ikisi ters orantılıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bfrekans(ları)?\\b",
+    "aliases": [
+      "frekans",
+      "frekansları"
+    ]
+  },
+  {
+    "id": "fiz_c0452d9b8c2bfcc7",
+    "base_id": "fiz_c0452d9b8c2bfcc7",
+    "term": "kütle",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin madde miktarını ve eylemsizliğini belirten temel büyüklüktür.\n💡 İpucu: Serbest düşmede kütle düşme süresini etkilemez; sarkaç periyodunu da değiştirmez.",
+    "baglam_farki": null,
+    "pattern": "\\bkütle(si|leri|li|nin)?\\b",
+    "aliases": [
+      "kütle",
+      "kütlesi",
+      "kütleleri",
+      "kütleli",
+      "kütlenin"
+    ]
+  },
+  {
+    "id": "fiz_61fcb74ed7098439",
+    "base_id": "fiz_61fcb74ed7098439",
+    "term": "basit harmonik hareket periyodu",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir salınım sisteminin bir tam gidiş-dönüşünü tamamlama süresidir.\n💡 İpucu: Sarkaçta yalnız uzunluk ve yer çekim ivmesine, yayda kütle ve yay sabitine bağlıdır.",
+    "baglam_farki": null,
+    "pattern": "\\bsalınım\\s+periyod(u|unun)?\\b",
+    "aliases": [
+      "salınım periyodu",
+      "salınım periyodunun"
+    ]
+  },
+  {
+    "id": "fiz_b37396352164f473",
+    "base_id": "fiz_b37396352164f473",
+    "term": "girişim deseni",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki veya daha fazla dalganın üst üste binmesiyle oluşan, düzenli aydınlık ve karanlık (veya tepe ve çukur) bölgelerden oluşan görüntüdür.\n💡 İpucu: Tepe+tepe ve çukur+çukur güçlenir; tepe+çukur birbirini söndürür.",
+    "baglam_farki": null,
+    "pattern": "\\bgirişim\\s+deseni\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_d22c17623aa85794",
+    "base_id": "fiz_d22c17623aa85794",
+    "term": "dalga çukuru",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir dalganın en alçak (en derin) noktasıdır.\n💡 İpucu: Tepe ile çukur üst üste gelirse birbirini söndürür.",
+    "baglam_farki": null,
+    "pattern": "\\bdalga\\s+çukur\\w*\\b",
+    "aliases": [
+      "dalga çukurları"
+    ]
+  },
+  {
+    "id": "fiz_63c728003fd67bc2",
+    "base_id": "fiz_63c728003fd67bc2",
+    "term": "kırınım",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Dalgaların bir engel veya yarık kenarından geçerken doğrultularından saparak yayılması olayıdır.\n💡 İpucu: Yarık, dalga boyuna yakın küçüldükçe kırınım belirginleşir.",
+    "baglam_farki": null,
+    "pattern": "\\bkırınım\\w*\\b",
+    "aliases": [
+      "kırınımı"
+    ]
+  },
+  {
+    "id": "fiz_067228bb21c1fd15",
+    "base_id": "fiz_067228bb21c1fd15",
+    "term": "tek yarıkta kırınım",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Işığın tek bir yarıktan geçerken ekranda aydınlık-karanlık saçaklar oluşturması olayıdır.\n💡 İpucu: Yarığın her noktası küçük bir kaynak gibi davranıp birbiriyle girişim yapar.",
+    "baglam_farki": null,
+    "pattern": "\\btek\\s+yarıkta\\s+kırınım\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_8b341e85f55f1b55",
+    "base_id": "fiz_8b341e85f55f1b55",
+    "term": "saçak",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Girişim veya kırınım deseninde oluşan aydınlık ya da karanlık bantlardan her biridir.\n💡 İpucu: Aydınlık saçakta dalgalar güçlenir, karanlık saçakta söner.",
+    "baglam_farki": null,
+    "pattern": "\\bsaçak\\w*\\b",
+    "aliases": [
+      "aydınlık saçak",
+      "karanlık saçak"
+    ]
+  },
+  {
+    "id": "fiz_dae735d9574223b6",
+    "base_id": "fiz_dae735d9574223b6",
+    "term": "siren",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yüksek ve dikkat çekici ses üreten, genellikle acil durum araçlarında kullanılan ses kaynağıdır.\n💡 İpucu: Hareket eden siren, Doppler etkisiyle frekansı değişmiş duyulur.",
+    "baglam_farki": null,
+    "pattern": "\\bsiren\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_1061edace1cdd03b",
+    "base_id": "fiz_1061edace1cdd03b",
+    "term": "serbest düşme",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin yalnızca yer çekimi etkisiyle ilk hızsız olarak düşmesi hareketidir.\n💡 İpucu: Hava direnci yoksa tüm cisimler aynı ivmeyle düşer.",
+    "baglam_farki": null,
+    "pattern": "\\bserbest\\s+bırak\\w*\\b",
+    "aliases": [
+      "serbest düşme"
+    ]
+  },
+  {
+    "id": "fiz_0162c126e296009f",
+    "base_id": "fiz_0162c126e296009f",
+    "term": "gama ışını",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektromanyetik spektrumun en yüksek enerjili, en kısa dalga boylu bölgesindeki ışınımdır.\n💡 İpucu: Genellikle atom çekirdeği kaynaklıdır ve çok yüksek enerji taşır.",
+    "baglam_farki": null,
+    "pattern": "\\bgama\\s+ışın\\w*\\b",
+    "aliases": [
+      "gama ışınları"
+    ]
+  },
+  {
+    "id": "fiz_34ac6a8bfdfb2cfd",
+    "base_id": "fiz_34ac6a8bfdfb2cfd",
+    "term": "X ışını",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yüksek enerjili, kısa dalga boylu elektromanyetik ışınımdır.\n💡 İpucu: Gama ışınından daha düşük enerjilidir; tıpta görüntülemede kullanılır.",
+    "baglam_farki": null,
+    "pattern": "\\bX\\s+ışın\\w*\\b",
+    "aliases": [
+      "X ışınları"
+    ]
+  },
+  {
+    "id": "fiz_a723f7b97120a0af",
+    "base_id": "fiz_a723f7b97120a0af",
+    "term": "kızılötesi",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Görünür ışıktan daha uzun dalga boylu, ısı olarak da algılanan elektromanyetik ışınımdır.\n💡 İpucu: Sıcak cisimler kızılötesi ışınım yayar.",
+    "baglam_farki": null,
+    "pattern": "\\bkızılötesi\\b",
+    "aliases": [
+      "infrared"
+    ]
+  },
+  {
+    "id": "fiz_df705eab190b138f",
+    "base_id": "fiz_df705eab190b138f",
+    "term": "mikrodalga",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Radyo dalgaları ile kızılötesi arasında yer alan, kısa dalga boylu elektromanyetik dalgadır.\n💡 İpucu: Isıtma ve haberleşmede kullanılır.",
+    "baglam_farki": null,
+    "pattern": "\\bmikrodalga\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_a248bf7a0db7b174",
+    "base_id": "fiz_a248bf7a0db7b174",
+    "term": "süpernova",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Büyük kütleli bir yıldızın yaşamının sonunda şiddetle patlaması olayıdır.\n💡 İpucu: Patlama sırasında çok yüksek enerjili ışınım yayılır.",
+    "baglam_farki": null,
+    "pattern": "\\bsüpernova\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_a665f18438fab4ec",
+    "base_id": "fiz_a665f18438fab4ec",
+    "term": "atom teorisi",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Atomun yapısını ve davranışını açıklamak için geliştirilen bilimsel modellerdir.\n💡 İpucu: Tarihsel sıralama Dalton, Thomson, Rutherford, Bohr ve kuantum modelidir.",
+    "baglam_farki": null,
+    "pattern": "\\batom\\s+teori\\w*\\b",
+    "aliases": [
+      "atom modelleri"
+    ]
+  },
+  {
+    "id": "fiz_550a43de1ceda734",
+    "base_id": "fiz_550a43de1ceda734",
+    "term": "çekirdek",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Atomun merkezinde proton ve nötronların bulunduğu, pozitif yüklü yapıdır.\n💡 İpucu: Rutherford saçılma deneyiyle ortaya konmuştur.",
+    "baglam_farki": null,
+    "pattern": "\\bçekirdek\\w*\\b",
+    "aliases": [
+      "atom çekirdeği"
+    ]
+  },
+  {
+    "id": "fiz_5559c0e86c819320",
+    "base_id": "fiz_5559c0e86c819320",
+    "term": "yörünge",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektronun çekirdek çevresinde dolandığı varsayılan belirli enerjili yoldur.\n💡 İpucu: Bohr modelinde elektronlar ışıma yapmadan bu yörüngelerde dolanır.",
+    "baglam_farki": null,
+    "pattern": "\\byörünge\\w*\\b",
+    "aliases": [
+      "kararlı yörünge"
+    ]
+  },
+  {
+    "id": "fiz_543af717d83b70e0",
+    "base_id": "fiz_543af717d83b70e0",
+    "term": "dalga denklemi",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir dalganın uzay ve zamandaki değişimini tanımlayan matematiksel denklemdir.\n💡 İpucu: Kuantum modelinde elektronun olası konumları bununla hesaplanır.",
+    "baglam_farki": null,
+    "pattern": "\\bdalga\\s+denklem\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_02ec6bd3ea6ffe4e",
+    "base_id": "fiz_02ec6bd3ea6ffe4e",
+    "term": "Higgs bozonu",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Parçacıkların kütle kazanmasını sağlayan alanla ilişkili temel parçacıktır.\n💡 İpucu: Standart modelde keşfedilen son temel parçacıktır.",
+    "baglam_farki": null,
+    "pattern": "\\bHiggs\\s+bozon\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_f04d44ae495edebf",
+    "base_id": "fiz_f04d44ae495edebf",
+    "term": "standart model",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Temel parçacıkları ve aralarındaki etkileşimleri açıklayan fizik kuramıdır.\n💡 İpucu: Higgs bozonu bu modelin öngördüğü son parçacıktır.",
+    "baglam_farki": null,
+    "pattern": "\\bstandart\\s+model\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_ce2bba848c895cb5",
+    "base_id": "fiz_ce2bba848c895cb5",
+    "term": "foton",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Işığın (elektromanyetik ışınımın) enerji taşıyan temel parçacığıdır.\n💡 İpucu: Kütlesiz olduğu için Higgs alanıyla etkileşmez.",
+    "baglam_farki": null,
+    "pattern": "\\bfoton\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_45aecab7dcaae527",
+    "base_id": "fiz_45aecab7dcaae527",
+    "term": "kuark",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Proton ve nötron gibi hadronları oluşturan temel parçacıklardır.\n💡 İpucu: Kütlelerini Higgs alanıyla etkileşerek kazanırlar.",
+    "baglam_farki": null,
+    "pattern": "\\bkuark\\w*\\b",
+    "aliases": [
+      "yukarı kuark"
+    ]
+  },
+  {
+    "id": "fiz_487dc591135f2d67",
+    "base_id": "fiz_487dc591135f2d67",
+    "term": "elektron",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Atomun negatif yüklü temel parçacığıdır.\n💡 İpucu: Kütlesi vardır, bu yüzden Higgs alanıyla etkileşir.",
+    "baglam_farki": null,
+    "pattern": "\\belektron\\w*\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_819617c8d3550f67",
+    "base_id": "fiz_819617c8d3550f67",
+    "term": "temel parçacık",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Daha küçük parçalara ayrılamayan, maddenin yapı taşı olan parçacıklardır.\n💡 İpucu: Kuarklar ve leptonlar temel parçacıklardır.",
+    "baglam_farki": null,
+    "pattern": "\\btemel\\s+parçacık\\w*\\b",
+    "aliases": [
+      "temel parçacıklar"
+    ]
+  },
+  {
+    "id": "fiz_930f4ae371b2e71a",
+    "base_id": "fiz_930f4ae371b2e71a",
+    "term": "termal kamera",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cisimlerin yaydığı kızılötesi ışınları algılayarak sıcaklık farklarına dayalı görüntü oluşturan cihazdır.\n💡 İpucu: Kızılötesi = ısı görüntüsü; ses veya röntgenle karıştırma.",
+    "baglam_farki": null,
+    "pattern": "\\btermal\\s+kamera(lar)?\\b",
+    "aliases": [
+      "termal kameralar"
+    ]
+  },
+  {
+    "id": "fiz_bbba57318f719113",
+    "base_id": "fiz_bbba57318f719113",
+    "term": "PET",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Vücuda verilen radyoaktif maddenin yaydığı pozitronların elektronlarla birleşip yok olmasıyla oluşan ışınları algılayarak görüntü üreten cihazdır.\n💡 İpucu: Pozitron + elektron birleşmesi = PET; ses dalgası değildir.",
+    "baglam_farki": null,
+    "pattern": "\\bPET\\b",
+    "aliases": [
+      "pozitron emisyon tomografisi"
+    ]
+  },
+  {
+    "id": "fiz_48ce1a75f18924f0",
+    "base_id": "fiz_48ce1a75f18924f0",
+    "term": "sonar",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Ses dalgalarını gönderip yansıyan dalgaları algılayarak su altındaki cisimlerin görüntüsünü veya uzaklığını belirleyen cihazdır.\n💡 İpucu: Sonar sesle çalışır; radar ise elektromanyetik dalgayla.",
+    "baglam_farki": null,
+    "pattern": "\\bsonar\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_510d2825e0c36463",
+    "base_id": "fiz_510d2825e0c36463",
+    "term": "ultrason",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İnsan kulağının duyamadığı yüksek frekanslı ses dalgalarını kullanarak iç organların görüntüsünü oluşturan cihazdır.\n💡 İpucu: Ultrason = yüksek frekanslı ses; iyonlaştırıcı ışın kullanmaz.",
+    "baglam_farki": null,
+    "pattern": "\\bultrason\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_1d81281629530ce4",
+    "base_id": "fiz_1d81281629530ce4",
+    "term": "röntgen",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yüksek enerjili elektromanyetik ışınları kullanarak kemik gibi yoğun yapıların görüntüsünü oluşturan cihazdır.\n💡 İpucu: Röntgen elektromanyetik dalgadır; ses dalgası değildir.",
+    "baglam_farki": null,
+    "pattern": "\\br[öo]ntgen\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_eca8b62a84415e7f",
+    "base_id": "fiz_eca8b62a84415e7f",
+    "term": "tomografi",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Bir cismin farklı açılardan alınan kesit görüntülerini birleştirerek iç yapısının ayrıntılı görüntüsünü oluşturan yöntemdir.\n💡 İpucu: Tomografi = kesit kesit görüntüleme; çoğunlukla röntgen ışınlarıyla yapılır.",
+    "baglam_farki": null,
+    "pattern": "\\btomografi\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_482bf0ac7b60077e",
+    "base_id": "fiz_482bf0ac7b60077e",
+    "term": "manyetik rezonans",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Güçlü manyetik alan ve radyo dalgaları kullanarak vücuttaki hidrojen atomlarının davranışından görüntü oluşturan cihazdır.\n💡 İpucu: MR = manyetik alan + radyo dalgası; röntgen ışını kullanmaz.",
+    "baglam_farki": null,
+    "pattern": "\\bmanyetik\\s+rezonans\\b",
+    "aliases": [
+      "MR"
+    ]
+  },
+  {
+    "id": "fiz_ff2e963ff6d0c33a",
+    "base_id": "fiz_ff2e963ff6d0c33a",
+    "term": "radar",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektromanyetik dalgaları gönderip yansıyan dalgaları algılayarak cisimlerin uzaklığını ve hızını belirleyen cihazdır.\n💡 İpucu: Radar elektromanyetik dalgayla çalışır; sonarla karıştırma.",
+    "baglam_farki": null,
+    "pattern": "\\bradar\\b",
+    "aliases": []
+  },
+  {
+    "id": "fiz_304fd9ba404811d2",
+    "base_id": "fiz_304fd9ba404811d2",
+    "term": "mekanik dalga",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yayılabilmek için maddesel bir ortama ihtiyaç duyan dalgalardır; ses dalgaları bunun örneğidir.\n💡 İpucu: Mekanik dalga ortam ister; ışık gibi elektromanyetik dalgalar istemez.",
+    "baglam_farki": null,
+    "pattern": "\\bmekanik\\s+dalga(lar)?\\b",
+    "aliases": [
+      "mekanik dalgalar"
+    ]
+  },
+  {
+    "id": "fiz_c086b9207c8c29e9",
+    "base_id": "fiz_c086b9207c8c29e9",
+    "term": "elektromanyetik dalga",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yayılmak için maddesel ortama ihtiyaç duymayan, elektrik ve manyetik alanların salınımından oluşan dalgalardır.\n💡 İpucu: Işık, röntgen, radyo dalgası elektromanyetiktir; boşlukta yayılır.",
+    "baglam_farki": null,
+    "pattern": "\\belektromanyetik\\s+dalga(lar)?\\b",
+    "aliases": [
+      "elektromanyetik dalgalar"
+    ]
+  },
+  {
+    "id": "fiz_5a287304f2b4246c",
+    "base_id": "fiz_5a287304f2b4246c",
+    "term": "Güçlü (Yeğin) Çekirdek Kuvveti",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Çekirdekteki proton ve nötronları bir arada tutan, doğadaki dört temel kuvvetin en güçlüsü olan kuvvettir. Çekirdek dışında çok kısa mesafede etki ettiği için hissedilmez.\n💡 İpucu: Protonlar artı yüklü olduğu için birbirini itebilir; onları çekirdekte tutan bu kuvvettir.",
+    "baglam_farki": null,
+    "pattern": "\\b(Güçlü \\(yeğin\\) çekirdek kuvveti|güçlü çekirdek kuvveti|yeğin çekirdek kuvveti|güçlü kuvvet|yeğin kuvvet)\\b",
+    "aliases": [
+      "güçlü çekirdek kuvveti",
+      "yeğin çekirdek kuvveti",
+      "güçlü kuvvet",
+      "yeğin kuvvet",
+      "strong nuclear force"
+    ]
+  },
+  {
+    "id": "fiz_42e02cab4cf58c98",
+    "base_id": "fiz_42e02cab4cf58c98",
+    "term": "Elektromanyetik Kuvvet",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yüklü parçacıklar arasında elektrik ve manyetik etkileşimleri birlikte yöneten temel kuvvettir. Atomdaki proton ile elektronun birbirini çekmesi bu kuvvetle olur.\n💡 İpucu: İtme ve çekme yapan elektriksel kuvvetler, mıknatıslar arası kuvvetler bu kuvvetin görünümleridir.",
+    "baglam_farki": null,
+    "pattern": "\\b(Elektromanyetik kuvvet|elektromanyetik kuvvetler|elektromanyetik etkileşim)\\b",
+    "aliases": [
+      "elektromanyetik kuvvet",
+      "elektromanyetik etkileşim"
+    ]
+  },
+  {
+    "id": "fiz_a8bb9bca3204d403",
+    "base_id": "fiz_a8bb9bca3204d403",
+    "term": "Radyoaktif Bozunma",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Kararsız atom çekirdeklerinin kendiliğinden parçacık veya ışımalar yayarak daha kararlı çekirdeklere dönüşmesidir. Bu sırada çevreye enerji açığa çıkar.\n💡 İpucu: Bozunma sonrası çekirdeğin kütle ve atom numarası değişir; bu değişimden bozunma türü anlaşılır.",
+    "baglam_farki": null,
+    "pattern": "\\b(radyoaktif bozunma|radyoaktif bozunması|radyoaktif bozunmalar|radyoaktivite)\\b",
+    "aliases": [
+      "radyoaktif bozunma",
+      "radyoaktivite",
+      "bozunma"
+    ]
+  },
+  {
+    "id": "fiz_3c398760f3c3d2ed",
+    "base_id": "fiz_3c398760f3c3d2ed",
+    "term": "Fotoelektrik Olay",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yeterli enerjideki fotonların metal yüzeyine çarparak metalden elektron sökmesi olayıdır. Işığın tanecikli yapısının en önemli kanıtıdır.\n💡 İpucu: Foton enerjisi metalin eşik enerjisinden küçükse hiçbir koşulda fotoelektron oluşmaz.",
+    "baglam_farki": null,
+    "pattern": "\\b(fotoelektrik olay|fotoelektrik olayı|fotoelektrik olay düzeneği|fotoelektrik etki|fotoelektrik)\\b",
+    "aliases": [
+      "fotoelektrik olay",
+      "fotoelektrik etki",
+      "fotoelektrik olay düzeneği"
+    ]
+  },
+  {
+    "id": "fiz_06a1e9245a9b6d8e",
+    "base_id": "fiz_06a1e9245a9b6d8e",
+    "term": "Fotoelektron",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Fotoelektrik olay sonucunda metal yüzeyinden kopan elektrona denir. Kazandığı maksimum kinetik enerji, foton enerjisi ile eşik enerjisi farkına eşittir.\n💡 İpucu: Fotoelektronun kinetik enerjisi ışık şiddetine değil, frekansa bağlıdır.",
+    "baglam_farki": null,
+    "pattern": "\\b(fotoelektron|fotoelektronların|fotoelektronları|fotoelektronlar)\\b",
+    "aliases": [
+      "fotoelektron",
+      "fotoelektrik elektron"
+    ]
+  },
+  {
+    "id": "fiz_6656b360aad665f6",
+    "base_id": "fiz_6656b360aad665f6",
+    "term": "Eşik Enerjisi",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Metal yüzeyinden bir elektron koparmak için fotonun sahip olması gereken en küçük enerjidir. Metalin cinsine göre değişir ve iş fonksiyonu olarak da adlandırılır.\n💡 İpucu: Eşik enerjisi E = hf₀ bağıntısıyla eşik frekansına bağlıdır; her metal için sabittir.",
+    "baglam_farki": null,
+    "pattern": "\\b(eşik enerjisi|eşik enerji|eşik frekansı)\\b",
+    "aliases": [
+      "eşik enerjisi",
+      "iş fonksiyonu",
+      "eşik frekansı"
+    ]
+  },
+  {
+    "id": "fiz_3904ae674518e818",
+    "base_id": "fiz_3904ae674518e818",
+    "term": "Elektroskop",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Cismin elektriksel yüklü olup olmadığını ve yükün cinsini anlamaya yarayan, uçlarında birbirinden ayrılan yaprakları bulunan araçtır. Yüklü cisim topuzuna dokundurulduğunda yapraklar aynı cins yüklenip açılır.\n💡 İpucu: Yapraklar arasındaki açı artarsa elektroskop aynı cins yük kazanmış, azalırsa yük kaybetmiştir.",
+    "baglam_farki": null,
+    "pattern": "\\b(elektroskop|elektroskobun|elektroskopların|elektroskoplar|elektroskoplardan)\\b",
+    "aliases": [
+      "elektroskop",
+      "yapraklı elektroskop"
+    ]
+  },
+  {
+    "id": "fiz_a123113ed79171c8",
+    "base_id": "fiz_a123113ed79171c8",
+    "term": "Mor Ötesi Işık",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Görünür ışığın mor renginden daha kısa dalga boyuna sahip, gözle görülemeyen ışımadır. Foton enerjisi görünür ışıktan büyüktür.\n💡 İpucu: Fotoelektrik olayı kolayca başlatabilir; çünkü fotonları yüksek enerji taşır.",
+    "baglam_farki": null,
+    "pattern": "\\b(mor ötesi ışık|morötesi ışık|mor ötesi|morötesi|ultraviyole)\\b",
+    "aliases": [
+      "mor ötesi ışık",
+      "morötesi ışık",
+      "ultraviyole ışık",
+      "UV ışık"
+    ]
+  },
+  {
+    "id": "fiz_daac22f72d732ae1",
+    "base_id": "fiz_daac22f72d732ae1",
+    "term": "Planck Sabiti",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Foton enerjisinin frekansa oranı olan, evrenin temel sabitlerinden biridir ve h harfiyle gösterilir. Kuantum fiziğinin ölçek birimidir.\n💡 İpucu: E = hf bağıntısındaki h, Planck sabitidir; değeri yaklaşık 6,63×10⁻³⁴ J·s'dir.",
+    "baglam_farki": null,
+    "pattern": "\\b(Planck sabiti|Planck sabitinin|Planck sabitine)\\b",
+    "aliases": [
+      "Planck sabiti",
+      "h sabiti"
+    ]
+  },
+  {
+    "id": "fiz_f05ca418eaf93a42",
+    "base_id": "fiz_f05ca418eaf93a42",
+    "term": "Celsius",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Suyun donma noktasını 0, kaynama noktasını 100 kabul eden sıcaklık ölçeğidir.\n💡 İpucu: Kelvin'e çevirmek için °C değerine 273 eklenir.",
+    "baglam_farki": null,
+    "pattern": "\\bCelsius\\b",
+    "aliases": [
+      "santigrat"
+    ]
+  },
+  {
+    "id": "fiz_9774e8e276aa1457",
+    "base_id": "fiz_9774e8e276aa1457",
+    "term": "amper",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Elektrik akım şiddetinin SI birimidir.\n💡 İpucu: Ampermetre ile ölçülür, devreye seri bağlanır.",
+    "baglam_farki": null,
+    "pattern": "\\bamper\\b",
+    "aliases": [
+      "A"
+    ]
+  },
+  {
+    "id": "fiz_6aafbd2b3f430155",
+    "base_id": "fiz_6aafbd2b3f430155",
+    "term": "volt",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "İki nokta arasındaki elektriksel potansiyel farkının birimidir.\n💡 İpucu: Voltmetre ile ölçülür, devreye paralel bağlanır.",
+    "baglam_farki": null,
+    "pattern": "\\bvolt\\b",
+    "aliases": [
+      "V"
+    ]
+  },
+  {
+    "id": "fiz_678d6b347157fc44",
+    "base_id": "fiz_678d6b347157fc44",
+    "term": "katı hâl",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Katı maddelerin yapısını, kristal özelliklerini ve elektriksel davranışlarını inceleyen fizik dalıdır.\n💡 İpucu: Yarı iletkenler ve kristal yapılar bu alana girer.",
+    "baglam_farki": null,
+    "pattern": "\\bkatı hâl\\b",
+    "aliases": [
+      "katı hal fiziği"
+    ]
+  },
+  {
+    "id": "fiz_3977add899471ff6",
+    "base_id": "fiz_3977add899471ff6",
+    "term": "elektriksel kuvvet",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Yüklü cisimler arasında yüklerin büyüklüğüne ve aralarındaki uzaklığa bağlı olarak oluşan itme veya çekme kuvvetidir.\n💡 İpucu: Uzaklık 3 katına çıkarsa kuvvet 9'da 1'e düşer.",
+    "baglam_farki": null,
+    "pattern": "\\belektriksel kuvvet\\b",
+    "aliases": [
+      "Coulomb kuvveti"
+    ]
+  },
+  {
+    "id": "fiz_2483ae9721b4416f",
+    "base_id": "fiz_2483ae9721b4416f",
+    "term": "nötr cisim",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Pozitif ve negatif yük miktarı eşit olan, net yükü sıfır olan cisimdir.\n💡 İpucu: Nötr cisim yüklü bir cisme yaklaştırılınca etkilenebilir.",
+    "baglam_farki": null,
+    "pattern": "\\bnötr cisim\\b",
+    "aliases": [
+      "yüksüz cisim"
+    ]
+  },
+  {
+    "id": "fiz_c09d224f88ff196b",
+    "base_id": "fiz_c09d224f88ff196b",
+    "term": "denge sıcaklığı",
+    "subject": "FIZ",
+    "ders": "FIZ",
+    "ders_kodu": null,
+    "donem": 1,
+    "unite_no": null,
+    "sayfa": null,
+    "tanim": "Farklı sıcaklıktaki maddeler bir araya geldiğinde ısı alışverişi bitince ulaşılan ortak sıcaklıktır.\n💡 İpucu: Denge sıcaklığı her zaman başlangıç sıcaklıkları arasında bir değerdir.",
+    "baglam_farki": null,
+    "pattern": "\\bdenge sıcaklığı\\b",
+    "aliases": [
+      "denge sıcaklık"
+    ]
   }
 ]

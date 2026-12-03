@@ -1,0 +1,39 @@
+{
+  "subject": "KIM",
+  "konu_sayisi": 14,
+  "kayit_sayisi": 64,
+  "bos_konular": [
+    {
+      "seviye": "ilkokul",
+      "sinif": "1",
+      "konu": "Temel Bilgisayar Okuryazarlığı ve Güvenli İnternet Kullanımı"
+    },
+    {
+      "seviye": "ortaokul",
+      "sinif": "6",
+      "konu": "Güvenli İnternet Kullanımı ve Dijital Ayak İzi"
+    },
+    {
+      "seviye": "lise",
+      "sinif": "12",
+      "konu": "Yazılım Geliştirme Süreçleri ve Proje Yönetimi"
+    }
+  ],
+  "tamamlanan_konular": 0,
+  "incomplete_topics": {
+    "ilkokul|Temel Bilgisayar Okuryazarlığı ve Güvenli İnternet Kullanımı": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ilkokul|Algoritmik Düşünme ve Basit Kodlama Etkinlikleri": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ilkokul|Güvenli İnternet Kullanımı ve Dijital Vatandaşlık": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ilkokul|Blok Tabanlı Programlama ve Problem Çözme": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Bilgi ve İletişim Teknolojileri Temelleri": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Güvenli İnternet Kullanımı ve Dijital Ayak İzi": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Algoritmik Düşünme ve Akış Diyagramları": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "ortaokul|Blok Tabanlı Programlama ve Robotik Kodlama": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Bilişim Teknolojileri ve Yazılım Dersine Giriş": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Programlama Dillerine Giriş ve Algoritmalar": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Veri Yapıları ve Nesne Yönelimli Programlama": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "lise|Yazılım Geliştirme Süreçleri ve Proje Yönetimi": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Sayısal Mantık ve Problem Çözme": "Art arda beş aday reddedildi; konu tamamlanmadı.",
+    "yks|Bilişim Teknolojileri Alan Bilgisi": "Art arda beş aday reddedildi; konu tamamlanmadı."
+  }
+}

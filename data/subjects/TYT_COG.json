@@ -72,12 +72,13 @@
     "sekilli": false,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Volkanizma yer altı mağmasıyla oluşur; Karstik şekiller kalkerin erimesiyle; Falez dik kıyı uçurumu; Tombolo saplı adadır.\n💡 İpucu: Kalker/kireçtaşı erimesi ve mağara/obruk = **Karstik** (Akdeniz). Dalga aşındırmasıyla uçurum = **Falez** (Karadeniz/Akdeniz). Adayı karaya bağlayan dalga kumu = **Tombolo** (Sinop, Kapıdağ).\" data-note=\"Yer Şekilleri (Volkanizma, Falez, Karstik, Tombolo)\" onclick=\"showVocabBubble(this, event)\">Karstik</span> bölgelerde topoğrafya yüzeyinde birbirine yakın çok sayıda dolinin bir arada bulunması delikli karst olarak tanımlanırken, tropikal bölgelerde koni şekilli <span class=\"vocab-word concept-word\" data-tr=\"Volkanizma yer altı mağmasıyla oluşur; Karstik şekiller kalkerin erimesiyle; Falez dik kıyı uçurumu; Tombolo saplı adadır.\n💡 İpucu: Kalker/kireçtaşı erimesi ve mağara/obruk = **Karstik** (Akdeniz). Dalga aşındırmasıyla uçurum = **Falez** (Karadeniz/Akdeniz). Adayı karaya bağlayan dalga kumu = **Tombolo** (Sinop, Kapıdağ).\" data-note=\"Yer Şekilleri (Volkanizma, Falez, Karstik, Tombolo)\" onclick=\"showVocabBubble(this, event)\">karstik</span> tepelerin yaygın olarak bulunması ise kuleli karst olarak adlandırılmaktadır.\n\nBu yer şekillerinin oluşumunu, gelişimini ve dağılışını inceleyen coğrafyanın alt dalı aşağıdakilerden hangisidir?",
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Volkanizma yer altı mağmasıyla oluşur; Karstik şekiller kalkerin erimesiyle; Falez dik kıyı uçurumu; Tombolo saplı adadır.\n💡 İpucu: Kalker/kireçtaşı erimesi ve mağara/obruk = **Karstik** (Akdeniz). Dalga aşındırmasıyla uçurum = **Falez** (Karadeniz/Akdeniz). Adayı karaya bağlayan dalga kumu = **Tombolo** (Sinop, Kapıdağ).\" data-note=\"Yer Şekilleri (Volkanizma, Falez, Karstik, Tombolo)\" onclick=\"showVocabBubble(this, event)\">Karstik</span> bölgelerde topoğrafya yüzeyinde birbirine yakın çok sayıda dolinin bir arada bulunması <span class=\"vocab-word concept-word\" data-tr=\"Karstik bölgelerde topoğrafya yüzeyinde birbirine yakın çok sayıda dolinin bir arada bulunmasıyla oluşan yer şekli türüdür.\n💡 İpucu: Doline çukurlarının yoğun olduğu alanları düşün.\" data-note=\"delikli karst\" onclick=\"showVocabBubble(this, event)\">delikli karst</span> olarak tanımlanırken, tropikal bölgelerde koni şekilli <span class=\"vocab-word concept-word\" data-tr=\"Volkanizma yer altı mağmasıyla oluşur; Karstik şekiller kalkerin erimesiyle; Falez dik kıyı uçurumu; Tombolo saplı adadır.\n💡 İpucu: Kalker/kireçtaşı erimesi ve mağara/obruk = **Karstik** (Akdeniz). Dalga aşındırmasıyla uçurum = **Falez** (Karadeniz/Akdeniz). Adayı karaya bağlayan dalga kumu = **Tombolo** (Sinop, Kapıdağ).\" data-note=\"Yer Şekilleri (Volkanizma, Falez, Karstik, Tombolo)\" onclick=\"showVocabBubble(this, event)\">karstik</span> tepelerin yaygın olarak bulunması ise <span class=\"vocab-word concept-word\" data-tr=\"Tropikal bölgelerde koni şekilli karstik tepelerin yaygın olarak bulunmasıyla oluşan yer şekli türüdür.\n💡 İpucu: Sıcak ve nemli iklimlerdeki sivri tepeleri hatırla.\" data-note=\"kuleli karst\" onclick=\"showVocabBubble(this, event)\">kuleli karst</span> olarak adlandırılmaktadır.\n\nBu yer şekillerinin oluşumunu, gelişimini ve dağılışını inceleyen coğrafyanın alt dalı aşağıdakilerden hangisidir?",
     "secenekler_xray": {
       "A": "<span class=\"vocab-word concept-word\" data-tr=\"Doğanın **kendi başına** yazdığı senaryoyu (yer şekilleri, iklim, sular, canlılar, haritalar) inceleyen coğrafya dalıdır; insan faktörü yoktur, sadece doğa vardır.\n💡 İpucu: &#x27;İnsan&#x27; kelimesi geçiyorsa fiziki değil; **Jeomorfoloji-Klimatoloji-Hidrografya-Biyocoğrafya-Kartografya** beşlisini ezberle, &#x27;Karto&#x27;yu görünce harita aklına gelsin.\" data-note=\"Fiziki Coğrafya ve Alt Dalları\" onclick=\"showVocabBubble(this, event)\">Klimatoloji</span>",
       "C": "<span class=\"vocab-word concept-word\" data-tr=\"Doğanın **kendi başına** yazdığı senaryoyu (yer şekilleri, iklim, sular, canlılar, haritalar) inceleyen coğrafya dalıdır; insan faktörü yoktur, sadece doğa vardır.\n💡 İpucu: &#x27;İnsan&#x27; kelimesi geçiyorsa fiziki değil; **Jeomorfoloji-Klimatoloji-Hidrografya-Biyocoğrafya-Kartografya** beşlisini ezberle, &#x27;Karto&#x27;yu görünce harita aklına gelsin.\" data-note=\"Fiziki Coğrafya ve Alt Dalları\" onclick=\"showVocabBubble(this, event)\">Jeomorfoloji</span>",
       "D": "<span class=\"vocab-word concept-word\" data-tr=\"Doğanın **kendi başına** yazdığı senaryoyu (yer şekilleri, iklim, sular, canlılar, haritalar) inceleyen coğrafya dalıdır; insan faktörü yoktur, sadece doğa vardır.\n💡 İpucu: &#x27;İnsan&#x27; kelimesi geçiyorsa fiziki değil; **Jeomorfoloji-Klimatoloji-Hidrografya-Biyocoğrafya-Kartografya** beşlisini ezberle, &#x27;Karto&#x27;yu görünce harita aklına gelsin.\" data-note=\"Fiziki Coğrafya ve Alt Dalları\" onclick=\"showVocabBubble(this, event)\">Kartografya</span>",
-      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Doğanın **kendi başına** yazdığı senaryoyu (yer şekilleri, iklim, sular, canlılar, haritalar) inceleyen coğrafya dalıdır; insan faktörü yoktur, sadece doğa vardır.\n💡 İpucu: &#x27;İnsan&#x27; kelimesi geçiyorsa fiziki değil; **Jeomorfoloji-Klimatoloji-Hidrografya-Biyocoğrafya-Kartografya** beşlisini ezberle, &#x27;Karto&#x27;yu görünce harita aklına gelsin.\" data-note=\"Fiziki Coğrafya ve Alt Dalları\" onclick=\"showVocabBubble(this, event)\">Biyocoğrafya</span>"
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Doğanın **kendi başına** yazdığı senaryoyu (yer şekilleri, iklim, sular, canlılar, haritalar) inceleyen coğrafya dalıdır; insan faktörü yoktur, sadece doğa vardır.\n💡 İpucu: &#x27;İnsan&#x27; kelimesi geçiyorsa fiziki değil; **Jeomorfoloji-Klimatoloji-Hidrografya-Biyocoğrafya-Kartografya** beşlisini ezberle, &#x27;Karto&#x27;yu görünce harita aklına gelsin.\" data-note=\"Fiziki Coğrafya ve Alt Dalları\" onclick=\"showVocabBubble(this, event)\">Biyocoğrafya</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Okyanusların fiziksel özelliklerini, akıntılarını ve dalgalarını inceleyen fiziki coğrafya alt dalıdır.\n💡 İpucu: &#x27;Oseo&#x27; kökü okyanus demektir.\" data-note=\"Oseonografya\" onclick=\"showVocabBubble(this, event)\">Oseonografya</span>"
     }
   },
   {
@@ -124,7 +125,14 @@
     "sinav_adi": "TYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Ülkelerin sınırlarını, başkentlerini ve dünya üzerindeki konumlarını gösteren harita türüdür.\n💡 İpucu: Ülke sınırları ve isimleri varsa siyasi haritadır.\" data-note=\"Dünya Siyasi Haritası\" onclick=\"showVocabBubble(this, event)\">Dünya Siyasi Haritası</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Orta Doğu coğrafyasındaki ülkelerin sınırlarını ve siyasi yapılarını gösteren bölgesel haritadır.\n💡 İpucu: Bölge adı + Siyasi Harita kalıbını tanı.\" data-note=\"Orta Doğu Ülkeleri Siyasi Haritası\" onclick=\"showVocabBubble(this, event)\">Orta Doğu Ülkeleri Siyasi Haritası</span>",
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Güneydoğu Asya bölgesindeki ülkelerin sınırlarını ve siyasi yapılarını gösteren bölgesel haritadır.\n💡 İpucu: Güney Kore bu bölgededir, harita kapsamı önemlidir.\" data-note=\"Güneydoğu Asya Siyasi Haritası\" onclick=\"showVocabBubble(this, event)\">Güneydoğu Asya Siyasi Haritası</span>",
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Sadece Güney Kore ülkesinin iç idari sınırlarını ve şehirlerini gösteren haritadır.\n💡 İpucu: Tek ülke detayı isteniyorsa bu harita kullanılır.\" data-note=\"Güney Kore Siyasi Haritası\" onclick=\"showVocabBubble(this, event)\">Güney Kore Siyasi Haritası</span>",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Türkiye&#x27;nin il sınırlarını, başkentini ve büyük şehirlerini gösteren haritadır.\n💡 İpucu: Türkiye içi detaylar için bu harita yeterlidir.\" data-note=\"Türkiye Siyasi Haritası\" onclick=\"showVocabBubble(this, event)\">Türkiye Siyasi Haritası</span>"
+    }
   },
   {
     "id": 52888,
@@ -164,7 +172,8 @@
     "sinav_adi": "TYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "I. Atmosferdeki su buharının tamamına yakını bu katmanda bulunur.\n\nII. Canlıları Güneş'in zararlı ışınlarından koruyan <span class=\"vocab-word concept-word\" data-tr=\"Atmosferin stratosfer katmanında yer alan ve Güneş&#x27;in zararlı ultraviyole ışınlarını süzen gaz katmanıdır.\n💡 İpucu: Güneş kremi gibi koruyucu görevi görür.\" data-note=\"ozon tabakası\" onclick=\"showVocabBubble(this, event)\">ozon tabakası</span> bu katmanda yer alır.\n\nIII. Bu katmanda sıcaklıklar genel olarak aşağıdan yukarıya doğru düşer.\n\nIV. Gazların bir kısmının bu katmanda iyonlara ayrılmasıyla radyo dalgaları yansıtılır.\n\nYukarıdakilerden hangileri troposferin özellikleri arasında yer alır?"
   },
   {
     "id": 52890,
@@ -209,7 +218,7 @@
     "sekilli": true,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "Aşağıdaki haritada bazı alanlar numaralandırılarak gösterilmiştir. Bu alanlardan hangilerinin, tundra ikliminin görüldüğü alanlar esas alınarak oluşturulacak doğal <span class=\"vocab-word concept-word\" data-tr=\"**Şekilsel bölge** doğal/beşerî özelliklere göre çizilir, sınırı **kademeli** geçer (Karadeniz iklim bölgesi gibi); **işlevsel bölge** ise bir amaca hizmet eder, sınırı **kesindir** (valilik, belediye, istatistik bölgesi). Tıpkı **hava durumu haritası (şekilsel) ile il sınırı haritası (işlevsel)** farkı gibi.\n💡 İpucu: **Kademeli sınır = şekilsel, kesin/idari sınır = işlevsel**; &#x27;yönetim, hizmet, planlama&#x27; kelimesi geçerse işlevsel.\" data-note=\"Şekilsel ve İşlevsel Bölgeler\" onclick=\"showVocabBubble(this, event)\">bölge sınırları</span> içinde yer alması beklenir?"
+    "soru_xray": "Aşağıdaki haritada bazı alanlar numaralandırılarak gösterilmiştir. Bu alanlardan hangilerinin, <span class=\"vocab-word concept-word\" data-tr=\"Kutup bölgelerine yakın, yılın büyük kısmı soğuk geçen ve yalnızca yosun ile otların yetiştiği soğuk iklim tipidir. Soğuk iklimler grubunda yer alır.\n💡 İpucu: Tundra soğuk iklimdir; Muson, Akdeniz ve Karasal sıcak/ılıman iklimlerdir.\" data-note=\"tundra iklimi\" onclick=\"showVocabBubble(this, event)\">tundra</span> ikliminin görüldüğü alanlar esas alınarak oluşturulacak doğal <span class=\"vocab-word concept-word\" data-tr=\"**Şekilsel bölge** doğal/beşerî özelliklere göre çizilir, sınırı **kademeli** geçer (Karadeniz iklim bölgesi gibi); **işlevsel bölge** ise bir amaca hizmet eder, sınırı **kesindir** (valilik, belediye, istatistik bölgesi). Tıpkı **hava durumu haritası (şekilsel) ile il sınırı haritası (işlevsel)** farkı gibi.\n💡 İpucu: **Kademeli sınır = şekilsel, kesin/idari sınır = işlevsel**; &#x27;yönetim, hizmet, planlama&#x27; kelimesi geçerse işlevsel.\" data-note=\"Şekilsel ve İşlevsel Bölgeler\" onclick=\"showVocabBubble(this, event)\">bölge sınırları</span> içinde yer alması beklenir?"
   },
   {
     "id": 52892,
@@ -272,7 +281,8 @@
     "kredi": 1,
     "secenekler_xray": {
       "C": "<span class=\"vocab-word concept-word\" data-tr=\"Dünya tam yuvarlak değil, **kutuplardan basık Ekvator&#x27;dan şişkin** bir &#x27;geoit&#x27;tir; bu yüzden Güneş ışınları Ekvator&#x27;a dik, kutuplara eğik gelir ve sıcaklık kutuplara doğru azalır.\n💡 İpucu: **&#x27;Ekvator&#x27;dan kutuplara gidildikçe...&#x27;** diye başlayan her soruda cevap geoit sonucudur: sıcaklık ↓, tuzluluk ↓, kalıcı kar sınırı ↓, yerçekimi ↑.\" data-note=\"Dünya&#x27;nın Şekli (Geoit ve Küresel)\" onclick=\"showVocabBubble(this, event)\">Dünya'nın şekli</span>",
-      "D": "Dünya'nın <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ekseni **23°27&#x27;** eğik olduğu için Güneş etrafında dolanırken farklı yarım küreler farklı açıyla ışın alır; işte bu yüzden **mevsimler** ve değişen gece-gündüz süreleri ortaya çıkar.\n💡 İpucu: **Mevsimlerin tek sebebi eksen eğikliğidir**, Dünya&#x27;nın Güneş&#x27;e yaklaşması değil! &#x27;Dönenceler ve aydınlanma çemberi&#x27; ifadesini görünce eksen eğikliği + yıllık hareket işaretle.\" data-note=\"Eksen Eğikliği ve Yıllık Hareket\" onclick=\"showVocabBubble(this, event)\">eksen eğikliği</span>"
+      "D": "Dünya'nın <span class=\"vocab-word concept-word\" data-tr=\"Dünya&#x27;nın ekseni **23°27&#x27;** eğik olduğu için Güneş etrafında dolanırken farklı yarım küreler farklı açıyla ışın alır; işte bu yüzden **mevsimler** ve değişen gece-gündüz süreleri ortaya çıkar.\n💡 İpucu: **Mevsimlerin tek sebebi eksen eğikliğidir**, Dünya&#x27;nın Güneş&#x27;e yaklaşması değil! &#x27;Dönenceler ve aydınlanma çemberi&#x27; ifadesini görünce eksen eğikliği + yıllık hareket işaretle.\" data-note=\"Eksen Eğikliği ve Yıllık Hareket\" onclick=\"showVocabBubble(this, event)\">eksen eğikliği</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Okyanus sularının belirli yönlerde sürekli hareket etmesi durumudur.\n💡 İpucu: Sıcaklık dağılışını etkileyen önemli bir faktördür.\" data-note=\"Okyanus akıntıları\" onclick=\"showVocabBubble(this, event)\">Okyanus akıntıları</span>"
     }
   },
   {
@@ -333,7 +343,8 @@
     "sinav_adi": "TYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "Aşağıda, bir alanda <span class=\"vocab-word concept-word\" data-tr=\"Bir yerin deniz seviyesinden olan yüksekliğidir. Sıcaklık, tarım ve ulaşımı etkiler.\n💡 İpucu: Yükselti arttıkça sıcaklık azalır; batıdan doğuya sıcaklık düşüşünün temel nedeni budur.\" data-note=\"yükselti\" onclick=\"showVocabBubble(this, event)\">yükselti</span> basamaklarına göre bitki dağılışını gösteren bir şekil ve üzerinde bazı alanların numaralandırılarak gösterildiği bir harita verilmiştir.\n\nDağılışı gösterilen bu bitkiler haritada numaralandırılan alanların hangisinde görülür?"
   },
   {
     "id": 52898,
@@ -415,7 +426,7 @@
     "sekilli": false,
     "puan": 1.0,
     "kredi": 1,
-    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"**Şekilsel bölge** doğal/beşerî özelliklere göre çizilir, sınırı **kademeli** geçer (Karadeniz iklim bölgesi gibi); **işlevsel bölge** ise bir amaca hizmet eder, sınırı **kesindir** (valilik, belediye, istatistik bölgesi). Tıpkı **hava durumu haritası (şekilsel) ile il sınırı haritası (işlevsel)** farkı gibi.\n💡 İpucu: **Kademeli sınır = şekilsel, kesin/idari sınır = işlevsel**; &#x27;yönetim, hizmet, planlama&#x27; kelimesi geçerse işlevsel.\" data-note=\"Şekilsel ve İşlevsel Bölgeler\" onclick=\"showVocabBubble(this, event)\">Bölge sınırları</span>, bölgeyi oluşturma amacı ve ölçütlerine göre değişiklik gösterebilir. Sınırlardaki bu değişiklik;\nI. karasal iklim bölgesi,\nII. kuru tarım bölgesi,\nIII. <span class=\"vocab-word concept-word\" data-tr=\"Volkanizma yer altı mağmasıyla oluşur; Karstik şekiller kalkerin erimesiyle; Falez dik kıyı uçurumu; Tombolo saplı adadır.\n💡 İpucu: Kalker/kireçtaşı erimesi ve mağara/obruk = **Karstik** (Akdeniz). Dalga aşındırmasıyla uçurum = **Falez** (Karadeniz/Akdeniz). Adayı karaya bağlayan dalga kumu = **Tombolo** (Sinop, Kapıdağ).\" data-note=\"Yer Şekilleri (Volkanizma, Falez, Karstik, Tombolo)\" onclick=\"showVocabBubble(this, event)\">karstik</span> kayaçlar bölgesi,\nIV. serbest ticaret bölgesi\ntürlerinin hangilerinde daha kısa sürede gerçekleşebilir?"
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"**Şekilsel bölge** doğal/beşerî özelliklere göre çizilir, sınırı **kademeli** geçer (Karadeniz iklim bölgesi gibi); **işlevsel bölge** ise bir amaca hizmet eder, sınırı **kesindir** (valilik, belediye, istatistik bölgesi). Tıpkı **hava durumu haritası (şekilsel) ile il sınırı haritası (işlevsel)** farkı gibi.\n💡 İpucu: **Kademeli sınır = şekilsel, kesin/idari sınır = işlevsel**; &#x27;yönetim, hizmet, planlama&#x27; kelimesi geçerse işlevsel.\" data-note=\"Şekilsel ve İşlevsel Bölgeler\" onclick=\"showVocabBubble(this, event)\">Bölge sınırları</span>, bölgeyi oluşturma amacı ve ölçütlerine göre değişiklik gösterebilir. Sınırlardaki bu değişiklik;\nI. <span class=\"vocab-word concept-word\" data-tr=\"Deniz etkisinden uzak iç bölgelerde görülen, yazları sıcak kışları soğuk geçen iklim tipidir. Sıcaklık farkları belirgindir.\n💡 İpucu: Karasal iklim ılıman gruptadır, soğuk iklim değildir.\" data-note=\"karasal iklim\" onclick=\"showVocabBubble(this, event)\">karasal</span> iklim bölgesi,\nII. kuru tarım bölgesi,\nIII. <span class=\"vocab-word concept-word\" data-tr=\"Volkanizma yer altı mağmasıyla oluşur; Karstik şekiller kalkerin erimesiyle; Falez dik kıyı uçurumu; Tombolo saplı adadır.\n💡 İpucu: Kalker/kireçtaşı erimesi ve mağara/obruk = **Karstik** (Akdeniz). Dalga aşındırmasıyla uçurum = **Falez** (Karadeniz/Akdeniz). Adayı karaya bağlayan dalga kumu = **Tombolo** (Sinop, Kapıdağ).\" data-note=\"Yer Şekilleri (Volkanizma, Falez, Karstik, Tombolo)\" onclick=\"showVocabBubble(this, event)\">karstik</span> kayaçlar bölgesi,\nIV. serbest ticaret bölgesi\ntürlerinin hangilerinde daha kısa sürede gerçekleşebilir?"
   },
   {
     "id": 52902,
@@ -435,7 +446,8 @@
     "sinav_adi": "TYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"İnsanlar, diğer canlılar ve çevre üzerinde olumsuz etki yaratan, can ve mal kaybına yol açabilen doğa veya insan kaynaklı olaydır.\n💡 İpucu: Olayın afet sayılması için zarar vermesi gerekir; zararsız sarsıntı afet değildir.\" data-note=\"afet\" onclick=\"showVocabBubble(this, event)\">Afet</span> yönetim süreci, risk yönetimi ve kriz yönetimi olarak iki alt gruba ayrılır. Risk yönetimi <span class=\"vocab-word concept-word\" data-tr=\"İnsanlar, diğer canlılar ve çevre üzerinde olumsuz etki yaratan, can ve mal kaybına yol açabilen doğa veya insan kaynaklı olaydır.\n💡 İpucu: Olayın afet sayılması için zarar vermesi gerekir; zararsız sarsıntı afet değildir.\" data-note=\"afet\" onclick=\"showVocabBubble(this, event)\">afet</span> öncesi, kriz yönetimi ise <span class=\"vocab-word concept-word\" data-tr=\"İnsanlar, diğer canlılar ve çevre üzerinde olumsuz etki yaratan, can ve mal kaybına yol açabilen doğa veya insan kaynaklı olaydır.\n💡 İpucu: Olayın afet sayılması için zarar vermesi gerekir; zararsız sarsıntı afet değildir.\" data-note=\"afet\" onclick=\"showVocabBubble(this, event)\">afet</span> sonrası süreçleri kapsar.\n\nBuna göre aşağıdakilerden hangisi risk yönetimi süreci konuları arasında bulunur?"
   },
   {
     "id": 52903,
@@ -458,7 +470,8 @@
     "kredi": 1,
     "secenekler_xray": {
       "C": "<span class=\"vocab-word concept-word\" data-tr=\"Akdeniz iklimi yazın sıcak-kurak, kışın ılık-yağışlıdır (Maki); Muson yazın aşırı yağışlıdır; Karasal iklimde sıcaklık farkı yüksektir.\n💡 İpucu: &#x27;Yazı sıcak-kurak, kışı ılık-yağışlı, bitki örtüsü zeytin/maki&#x27; = **Akdeniz İklimi**. &#x27;Yaz yağmuruyla pirinç yetiştirilen Asya&#x27; = **Muson İklimi**.\" data-note=\"İklim Tipleri ve Biyocoğrafya\" onclick=\"showVocabBubble(this, event)\">Muson iklimi</span>",
-      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Akdeniz iklimi yazın sıcak-kurak, kışın ılık-yağışlıdır (Maki); Muson yazın aşırı yağışlıdır; Karasal iklimde sıcaklık farkı yüksektir.\n💡 İpucu: &#x27;Yazı sıcak-kurak, kışı ılık-yağışlı, bitki örtüsü zeytin/maki&#x27; = **Akdeniz İklimi**. &#x27;Yaz yağmuruyla pirinç yetiştirilen Asya&#x27; = **Muson İklimi**.\" data-note=\"İklim Tipleri ve Biyocoğrafya\" onclick=\"showVocabBubble(this, event)\">Akdeniz iklimi</span>"
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Akdeniz iklimi yazın sıcak-kurak, kışın ılık-yağışlıdır (Maki); Muson yazın aşırı yağışlıdır; Karasal iklimde sıcaklık farkı yüksektir.\n💡 İpucu: &#x27;Yazı sıcak-kurak, kışı ılık-yağışlı, bitki örtüsü zeytin/maki&#x27; = **Akdeniz İklimi**. &#x27;Yaz yağmuruyla pirinç yetiştirilen Asya&#x27; = **Muson İklimi**.\" data-note=\"İklim Tipleri ve Biyocoğrafya\" onclick=\"showVocabBubble(this, event)\">Akdeniz iklimi</span>",
+      "A": "Sert <span class=\"vocab-word concept-word\" data-tr=\"Deniz etkisinden uzak iç bölgelerde görülen, yazları sıcak kışları soğuk geçen iklim tipidir. Sıcaklık farkları belirgindir.\n💡 İpucu: Karasal iklim ılıman gruptadır, soğuk iklim değildir.\" data-note=\"karasal iklim\" onclick=\"showVocabBubble(this, event)\">karasal</span> iklim"
     }
   },
   {
@@ -482,7 +495,8 @@
     "kredi": 1,
     "secenekler_xray": {
       "B": "<span class=\"vocab-word concept-word\" data-tr=\"Magmanın soğumasıyla oluşur; **derinde yavaş soğuyan iri kristalli** (Granit, siyenit, gabro) **iç püskürük**, **yüzeyde hızlı soğuyan ince taneli** (Andezit/Ankara taşı, bazalt, obsidiyen, tüf) **dış püskürüktür**. Tıpkı buzdolabında yavaş donan suyun iri kristalli, dondurucuda hızlı donanın ince kristalli olması gibi.\n💡 İpucu: **İç = İri kristal (Granit), Dış = İnce taneli (Bazalt/Andezit)**. Ankara taşı = Andezit = dış püskürük; Tor topoğrafyası = Granit = iç püskürük.\" data-note=\"Magmatik (Püskürük) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">Bazalt</span>",
-      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Magmanın soğumasıyla oluşur; **derinde yavaş soğuyan iri kristalli** (Granit, siyenit, gabro) **iç püskürük**, **yüzeyde hızlı soğuyan ince taneli** (Andezit/Ankara taşı, bazalt, obsidiyen, tüf) **dış püskürüktür**. Tıpkı buzdolabında yavaş donan suyun iri kristalli, dondurucuda hızlı donanın ince kristalli olması gibi.\n💡 İpucu: **İç = İri kristal (Granit), Dış = İnce taneli (Bazalt/Andezit)**. Ankara taşı = Andezit = dış püskürük; Tor topoğrafyası = Granit = iç püskürük.\" data-note=\"Magmatik (Püskürük) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">Granit</span>"
+      "C": "<span class=\"vocab-word concept-word\" data-tr=\"Magmanın soğumasıyla oluşur; **derinde yavaş soğuyan iri kristalli** (Granit, siyenit, gabro) **iç püskürük**, **yüzeyde hızlı soğuyan ince taneli** (Andezit/Ankara taşı, bazalt, obsidiyen, tüf) **dış püskürüktür**. Tıpkı buzdolabında yavaş donan suyun iri kristalli, dondurucuda hızlı donanın ince kristalli olması gibi.\n💡 İpucu: **İç = İri kristal (Granit), Dış = İnce taneli (Bazalt/Andezit)**. Ankara taşı = Andezit = dış püskürük; Tor topoğrafyası = Granit = iç püskürük.\" data-note=\"Magmatik (Püskürük) Kayaçlar\" onclick=\"showVocabBubble(this, event)\">Granit</span>",
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Kalsiyum karbonat içeren, genellikle tortul kökenli bir kayaçtır.\n💡 İpucu: Ayrışması karbon açığa çıkarır.\" data-note=\"kireç taşı\" onclick=\"showVocabBubble(this, event)\">Kireç taşı</span>"
     }
   },
   {
@@ -623,7 +637,10 @@
     "sinav_adi": "TYT",
     "sekilli": true,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "D": "Yıllık <span class=\"vocab-word concept-word\" data-tr=\"Bir toplumda nüfusun belirli bir sürede ne kadar arttığını gösteren orandır.\n💡 İpucu: Doğum, ölüm ve göçlerle belirlenir; gelişmişlikle ilişkilendirilen göstergelerden biridir.\" data-note=\"nüfus artış hızı\" onclick=\"showVocabBubble(this, event)\">nüfus artış hızı</span> ve oranına"
+    }
   },
   {
     "id": 52912,
@@ -723,7 +740,11 @@
     "sinav_adi": "TYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Yazları sıcak ve kurak, kışları ılık ve yağışlı geçen iklim tipidir. Akdeniz çevresinde ve Ege kıyılarında görülür.\n💡 İpucu: Akdeniz iklimi ılıman iklimler grubundadır.\" data-note=\"Akdeniz iklimi\" onclick=\"showVocabBubble(this, event)\">Akdeniz</span> iklim bölgesi",
+      "E": "<span class=\"vocab-word concept-word\" data-tr=\"Bölgeler arası gelişmişlik farkını azaltmak için hazırlanan, yatırım ve hizmetleri kapsayan plandır. DAP, KOP gibi projeler buna örnektir.\n💡 İpucu: &quot;Proje&quot; adı geçen sorularda bölgesel kalkınma kastedilir.\" data-note=\"kalkınma projesi\" onclick=\"showVocabBubble(this, event)\">Kalkınma projesi</span> bölgesi"
+    }
   },
   {
     "id": 52917,
@@ -745,7 +766,8 @@
     "puan": 1.0,
     "kredi": 1,
     "secenekler_xray": {
-      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Volkanizma yer altı mağmasıyla oluşur; Karstik şekiller kalkerin erimesiyle; Falez dik kıyı uçurumu; Tombolo saplı adadır.\n💡 İpucu: Kalker/kireçtaşı erimesi ve mağara/obruk = **Karstik** (Akdeniz). Dalga aşındırmasıyla uçurum = **Falez** (Karadeniz/Akdeniz). Adayı karaya bağlayan dalga kumu = **Tombolo** (Sinop, Kapıdağ).\" data-note=\"Yer Şekilleri (Volkanizma, Falez, Karstik, Tombolo)\" onclick=\"showVocabBubble(this, event)\">Karstik</span> yer şekilleri bölgesi"
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Volkanizma yer altı mağmasıyla oluşur; Karstik şekiller kalkerin erimesiyle; Falez dik kıyı uçurumu; Tombolo saplı adadır.\n💡 İpucu: Kalker/kireçtaşı erimesi ve mağara/obruk = **Karstik** (Akdeniz). Dalga aşındırmasıyla uçurum = **Falez** (Karadeniz/Akdeniz). Adayı karaya bağlayan dalga kumu = **Tombolo** (Sinop, Kapıdağ).\" data-note=\"Yer Şekilleri (Volkanizma, Falez, Karstik, Tombolo)\" onclick=\"showVocabBubble(this, event)\">Karstik</span> yer şekilleri bölgesi",
+      "B": "İslam <span class=\"vocab-word concept-word\" data-tr=\"İnsanların ortak dil, din, yaşam biçimi ve geleneklerini paylaştıkları geniş coğrafi alanlardır. Sınırları genellikle kademeli geçiş gösterir, keskin çizgilerle ayrılmaz.\n💡 İpucu: Aynı kültür bölgesindeki yerler benzer mimari, kıyafet ve tarım özellikleri taşır.\" data-note=\"Kültür Bölgesi\" onclick=\"showVocabBubble(this, event)\">kültür bölgesi</span>"
     }
   },
   {
@@ -766,7 +788,10 @@
     "sinav_adi": "TYT",
     "sekilli": false,
     "puan": 1.0,
-    "kredi": 1
+    "kredi": 1,
+    "secenekler_xray": {
+      "B": "Avrupa <span class=\"vocab-word concept-word\" data-tr=\"İnsanların ortak dil, din, yaşam biçimi ve geleneklerini paylaştıkları geniş coğrafi alanlardır. Sınırları genellikle kademeli geçiş gösterir, keskin çizgilerle ayrılmaz.\n💡 İpucu: Aynı kültür bölgesindeki yerler benzer mimari, kıyafet ve tarım özellikleri taşır.\" data-note=\"Kültür Bölgesi\" onclick=\"showVocabBubble(this, event)\">kültür bölgesi</span>"
+    }
   },
   {
     "id": 52919,
@@ -829,7 +854,8 @@
     "kredi": 1,
     "secenekler_xray": {
       "B": "<span class=\"vocab-word concept-word\" data-tr=\"**Tsunami** deniz tabanındaki şiddetli tektonik deprem/volkanizmayla oluşur (Büyük Okyanus ve Akdeniz kıyıları riskli); **selde** dere yatakları imara açılmamalı, doğal drenaj korunmalı; **deprem sonrası** elektrik, gaz ve su vanaları kapatılmalıdır.\n💡 İpucu: **Tsunami = deniz tabanı depremi**, **Sel = dere yatağı imarı**, **Deprem sonrası = vanaları kapat**. Üç önlemi karıştırma!\" data-note=\"Doğal Afetler (Tsunami, Sel, Deprem Önlemleri)\" onclick=\"showVocabBubble(this, event)\">Tsunami</span>",
-      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Bitki örtüsü yok edilince toprağın üst katmanı **su ve rüzgârla süpürülür**; barajlar alüvyonla dolar, tarım verimi düşer, **çölleşme** başlar. Ama dikkat: erozyon **bulaşıcı hastalık yapmaz**.\n💡 İpucu: **Erozyon = toprak kaybı + çölleşme + baraj dolması**; &#x27;bulaşıcı hastalık&#x27; şıkkı **yanlış** — bu tuzağa düşme.\" data-note=\"Erozyon ve Çölleşme\" onclick=\"showVocabBubble(this, event)\">Erozyon</span>"
+      "D": "<span class=\"vocab-word concept-word\" data-tr=\"Bitki örtüsü yok edilince toprağın üst katmanı **su ve rüzgârla süpürülür**; barajlar alüvyonla dolar, tarım verimi düşer, **çölleşme** başlar. Ama dikkat: erozyon **bulaşıcı hastalık yapmaz**.\n💡 İpucu: **Erozyon = toprak kaybı + çölleşme + baraj dolması**; &#x27;bulaşıcı hastalık&#x27; şıkkı **yanlış** — bu tuzağa düşme.\" data-note=\"Erozyon ve Çölleşme\" onclick=\"showVocabBubble(this, event)\">Erozyon</span>",
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Toprak ve kaya kütlelerinin yer çekimi etkisiyle yamaçtan aşağı kaymasıdır. Yağış ve eğim riski artırır.\n💡 İpucu: &quot;Toprak kayması&quot; ile eş anlamlıdır.\" data-note=\"heyelan\" onclick=\"showVocabBubble(this, event)\">Heyelan</span>"
     }
   },
   {

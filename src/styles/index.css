@@ -31,6 +31,7 @@
 @import './hints.css';
 @import './print-dialog.css';
 @import './board.css';
+@import './screen-pen.css';
 @import './tde.css';
 @import './combo.css';
 @import './sky-rank.css';
@@ -38,6 +39,7 @@
 @import './highlights.css';
 @import './classroom.css';
 @import './classroom-extras.css';
+@import './room-pulse.css';
 @import './lessons.css';
 @import './lessons-cards.css';
 @import './lessons-widgets.css';
@@ -49,3 +51,9 @@
 @import './bottom-nav.css';
 @import './bottom-nav-positions.css';
 @import './bottom-nav-overlays.css';
+
+@import './library-catalog.css';
+@import './question-aids.css';
+
+@import './variant-mode.css';
+@import './app-update.css';

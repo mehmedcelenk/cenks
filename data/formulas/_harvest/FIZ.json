@@ -1,0 +1,112 @@
+[
+  {
+    "title": "Eylemsizlik Yasası (Newton'ın 1. Yasası)",
+    "text": "Cisimlerin mevcut durumunu koruma isteğidir: Otobüs aniden frene basınca yolcuların **öne savrulması**, gaza basınca **arkaya yaslanması** eylemsizliktir.\n💡 İpucu: Net kuvvet sıfırsa ($F_{\\text{net}} = 0$ / dengelenmiş kuvvetler) duran cisim **durmaya**, hareketli cisim **sabit hızla gitmeye** devam eder!",
+    "source": "data/concepts/FIZ_concepts.json"
+  },
+  {
+    "title": "Newton'ın Temel Yasası (F = m·a) ve Kuvvet",
+    "text": "Durmakta olan cismi hareket ettiren, hareketliyi durduran veya şeklini değiştiren etkiye **kuvvet** denir (**dinamometre** ile ölçülür, birimi **Newton '$\\text{N}$'**).\n💡 İpucu: $F_{\\text{net}} = m \\cdot a$ (Dengelenmemiş kuvvet varsa cisim mutlaka **ivmeli** hareket yapar; Etki-Tepki kuvvetleri ise farklı cisimler üzerindedir, birbirini sıfırlamaz!).",
+    "source": "data/concepts/FIZ_concepts.json"
+  },
+  {
+    "title": "Elektrik Akımı, Direnç ve Ohm Yasası",
+    "text": "Elektrik akımı ($I$) su borusundan akan su miktarıysa, gerilim ($V$) suyu iten pompa basıncı, **direnç ($R$)** ise borunun darlığıdır.\n💡 İpucu: **Ohm Yasası** $V = I \\cdot R$ (**Vır**); İletken direnci $R = \\rho \\frac{L}{A}$ (Tel uzadıkça direnç artar, kalınlaştıkça azalır). Seri direnç: $R_{\\text{eş}} = R_1 + R_2$.",
+    "source": "data/concepts/FIZ_concepts.json"
+  },
+  {
+    "title": "Dalgalar: Periyot, Frekans, Hız ve Dalga Boyu",
+    "text": "Bir tam dalganın oluşma süresine **Periyot ($T$)**, $1$ saniyede üretilen dalga sayısına **Frekans ($f$, $\\text{Hz}$)** denir.\n💡 İpucu: Altın Kural: **Frekans yalnızca kaynağa bağlıdır**, ortam değişse de değişmez! **Dalganın yayılma hızı ($v$) ise yalnızca ortama bağlıdır** ($v = \\lambda \\cdot f$ ve $T \\cdot f = 1$). Su derinleştikçe dalga hızlanır!",
+    "source": "data/concepts/FIZ_concepts.json"
+  },
+  {
+    "title": "Yansıma Kuralları, Düzlem, Çukur ve Tümsek Ayna",
+    "text": "Işığın aynadan sekmesine **yansıma** denir; dişçi aynası ve makyaj aynası dev görüntü veren **Çukur Ayna**, araç yan aynaları ve otopark güvenlik aynaları ise geniş alanı küçük gösteren **Tümsek Ayna**'dır.\n💡 İpucu: Gelme açısı alltid yansıma açısına eşittir (Ayna yüzeyiyle $\\theta$ açısı yapan ışının gelme açısı **$90^\\circ - \\theta$**'dır!). Merkez $M = 2f$'dir.",
+    "source": "data/concepts/FIZ_concepts.json"
+  },
+  {
+    "title": "Temel ve Türetilmiş Büyüklükler (KISA MUZ)",
+    "text": "Doğrudan ölçülen 7 nicelik Temel Büyüklüktür; bunlardan formülle türetilenler (Kuvvet, Hız, Enerji) Türetilmiş Büyüklüktür.\n💡 İpucu: 7 Temel Büyüklük formülü **KISA MUZ**: **K**ütle, **I**şık şiddeti, **S**ıcaklık, **A**kım, **M**adde miktarı, **U**zunluk, **Z**aman. Bunun dışındaki her şey (Kuvvet, Hız, Enerji) TÜRETİLMİŞTİR.",
+    "source": "data/concepts/FIZ_concepts.json"
+  },
+  {
+    "title": "Newton'ın Hareket Yasaları",
+    "text": "Net kuvvet sıfırsa durumunu koruma Eylemsizlik; F=m*a Temel Yasa; her kuvvete eşit ve zıt karşılık Etki-Tepki yasasıdır.\n💡 İpucu: Araba fren yapınca öne fırlamak = **Eylemsizlik**. Masaya yumruk atınca elinin acıması = **Etki-Tepki** (kuvvetler eşit büyüklüktedir ama FARKLI cisimlerdedir).",
+    "source": "data/concepts/FIZ_concepts.json"
+  },
+  {
+    "title": "dalga denklemi",
+    "text": "Bir dalganın uzay ve zamandaki değişimini tanımlayan matematiksel denklemdir.\n💡 İpucu: Kuantum modelinde elektronun olası konumları bununla hesaplanır.",
+    "source": "data/concepts/FIZ_concepts.json"
+  },
+  {
+    "title": "Eşik Enerjisi",
+    "text": "Metal yüzeyinden bir elektron koparmak için fotonun sahip olması gereken en küçük enerjidir. Metalin cinsine göre değişir ve iş fonksiyonu olarak da adlandırılır.\n💡 İpucu: Eşik enerjisi E = hf₀ bağıntısıyla eşik frekansına bağlıdır; her metal için sabittir.",
+    "source": "data/concepts/FIZ_concepts.json"
+  },
+  {
+    "title": "Planck Sabiti",
+    "text": "Foton enerjisinin frekansa oranı olan, evrenin temel sabitlerinden biridir ve h harfiyle gösterilir. Kuantum fiziğinin ölçek birimidir.\n💡 İpucu: E = hf bağıntısındaki h, Planck sabitidir; değeri yaklaşık 6,63×10⁻³⁴ J·s'dir.",
+    "source": "data/concepts/FIZ_concepts.json"
+  },
+  {
+    "title": "Maxwell denklemleri",
+    "text": "Maxwell denklemleri Lorentz kuvveti yasası ile birlikte klasik elektrodinamik, klasik optik ve elektrik devrelerine kaynak oluşturan bir dizi kısmi türevli (diferansiyel) denklemlerden oluşur. Bu alanlar modern elektrik ve haberleşme teknolojilerinin temelini oluşturmaktadır. Maxwell denklemleri elektrik ve manyetik alanların birbirileri, yükler ve akımlar tarafından nasıl değiştirildiği ve üretildiğini açıklamaktadır. Bu denklemler sonra İskoç fizikçi ve matematikçi olan ve 1861-1862 yıllarında bu denklemlerin ilk biçimini yayımlayan James Clerk Maxwell' in ismi ile adlandırılmıştır.\nMaxwell denklemleri iki ana değişkene sahiptir. Maxwell denklemlerinin mikroskobik biçimi atomik ölçekte malzemelerdeki karmaşık yükleri ve akımları kapsayan toplam yük ve toplam akımı kullanır. Bu denklem evrensel uygulanabilirliğe sahip olsa da hesaplama açısından olanaksız olabilmektedir. Maxwell denklemlerin mikroskobik kümesi atomik ölçekteki ayrıntıları dikkate almak zorunda kalmadan büyük ölçekteki davranışları açıklamada iki yeni yardımcı alan tanımlar, fakat ilgili maddenin elektromanyetik özelliklerini tanımlamada kullanılan parametrelere de ihtiyaç duymaktadır.\nMaxwell denklemleri terimi ge",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 3404
+  },
+  {
+    "title": "Navier-Stokes denklemleri",
+    "text": "Navier-Stokes denklemleri, ismini Claude-Louis Navier ve George Gabriel Stokes'tan almış olan, sıvılar ve gazlar gibi akışkanların hareketini tanımlamaya yarayan bir dizi denklemden oluşmaktadır.\nBu denklemler; akışkan içerisindeki birim kütleye etki eden momentum (ivmelenme) değişimlerinin, basınç değişimleri ve sürtünme kayıplarına neden olan viskoz kuvvetlerin (sürtünmeye benzer) toplamına eşit olduğunun doğruluğunu ortaya koymaktadır. Bu viskoz kuvvetler moleküller arası etkileşimlerden meydana gelmekte ve akışkanın akmaya ne kadar dirençli (viskoz) olduğunu göstermektedir. Böylece, Navier-Stokes denklemlerinin, verilen akışkanın herhangi bir bölgesindeki kuvvetler dengesinin dinamik ifadesi olduğu söylenebilir.\nBu denklemler en kullanışlı denklemlerin başında gelmektedirler. Çünkü, gerek akademik gerekse ekonomik birçok fenomenin fiziğini açıklamaktadır. Hava akımları ve okyanus akıntılarının, boru içindeki su akışının, galaksideki yıldız hareketlerinin, kanat etrafındaki hava akımlarının modellenmesinde ve hesaplarında sıkça kullanılırlar.",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 145339
+  },
+  {
+    "title": "Hareket denklemleri",
+    "text": "Matematiksel fizik hareket denklemlerini, fiziksel bir sistemin hareketi sürecindeki davranışının zamana bağlı bir fonksiyonu olarak tanımlar. Hareket denklemleri, fiziksel bir sistemin davranışını, devinimsel değişkenler üzerinde tanımlanmış matematiksel bir fonksiyon takımı olarak açıklar. Bu değişkenler genellikle uzay koordinatları ve zamandan ibarettir ama gerektiğinde momentum bileşenleri de kullanılır. En yaygın değişken seçeneği, fiziksel sistemin özelliklerini uygun şekilde tanımlayan değişkenlerden oluşan genelleştirilmiş koordinatlardır. Klasik mekanikte bu fonksiyonlar Öklid Uzayı'nda tanımlanmıştır ama görelilikte eğilmiş uzay üzerindeki fonksiyon daha uygundur. Eğer sistemin dinamikleri biliniyorsa bu fonksiyonları tanımlayan denklemler dinamiğin hareketini izah eden diferansiyel denklemlerin çözümleridir.\nHareketin iki açıklaması vardır: dinamik ve kinematik. Parçacığın momenti, kuvvetleri ve enerjisi hesaba katıldığında dinamik geneldir. Bu durumda, bazen terim sisteme uygun bir diferansiyel denkleme (örneğin Newton'un ikinci yasası veya Euler-Lagrange denklemleri) bazen de denklemlerin çözümlerine işaret eder.\nKinematik, konumsal ve zamanla bağlantılı değişkenlerle",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1804870
+  },
+  {
+    "title": "Elektrik",
+    "text": "Elektrik, elektrik yüküne sahip maddenin varlığı ve hareketiyle ilişkili fiziksel olaylar bütünüdür. Elektrik, manyetizma ile yakından ilişkilidir; her ikisi de Maxwell denklemleri ile açıklanan elektromanyetizma olgusunun bir parçasıdır. Yıldırım, statik elektrik, elektrikli ısıtma, elektrik boşalmaları ve daha birçok olay elektrikle ilişkilidir.\nElektrikte, elektrik yükleri diğerleri ile de etkileşime giren Elektromanyetik alanlar yaratır. Elektrik, pek çok fiziksel durumdan dolayı var olabilir:\n\nElektrik yükü: Atom altı parçacık, çeşitli elektromanyetik etkileşimlerinden kaynaklanarak ortaya çıkar. Elektriksel olarak yüklenmiş bir madde, elektromanyetik alandan etkilenir.\nElektrik alan (Elektrostatik): elektrik yükleri tarafından (hareket etmeseler bile) oluşturulan elektromanyetik alanın özel bir şeklidir\nElektrik potansiyeli: Bir elektrik alanın, elektrik yükü üzerinde yapabildiği iş kapasitesi olarak tanımlanır ve genelde volt olarak ölçülür.\nElektrik akımı: Elektrikle yüklenmiş parçacıkların hareketi ya da akışı denebilir, genelde amper olarak ölçülür.\nAlternatif akım: Hareket eden parçacıklar manyetik alan oluşturur. Elektrik akımı da manyetik alan yaratabilir ve değişken m",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 8590
+  },
+  {
+    "title": "Elektrik alanı",
+    "text": "Elektriksel alan, kıvıl alan, elektrik alan veya elektrik alanı, elektriksel yükü veya manyetik alanı çevreleyen uzayın bir özelliği olup, içerisinde bulunan yüklü nesnelere elektriksel güç aracılığı ile etki eder. Kavram fiziğe Michael Faraday tarafından kazandırılmıştır.\nElektrik alanı SI birimi Newton/Coulomb ya da Volt/metre olan bir vektör alanıdır. SI temel birimleri cinsinden kg·m·s−3·A−1 olarak ifade edilir. Alanın belli bir noktadaki büyüklüğü o noktaya konacak çok küçük yüklü (yükü ihmal edilebilecek kadar )bir test yüküne ne kadar kuvvet uygulayacağıyla belirlenir, alanın yönü kuvvetin yönüdür. Elektrik alan, yoğunluğunun büyüklüğü alan büyüklüğünün karesiyle doğru orantılı elektriksel enerjiye sahiptir. Elektrik alanın yükle ilişkisi yerçekimi ivmesinin kütleyle ilişkisinin ve kuvvet yoğunluğunun hacimle ilişkisi gibidir.\nZamana göre değişen bir elektrik alanı (mesela hareketli bir yüklü parçacık nedeniyle) yerel manyetik alana sebep olur. Bu, elektrik ve manyetik alanların birbirinden bağımsız olmadığını gösterir; bir gözlemcinin yalnızca elektrik alanı olarak gözlemlediğini başka bir referansa göre başka bir gözlemci bir elektrik ve manyetik alan karışımı olarak gözle",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 73553
+  },
+  {
+    "title": "Elektrik mühendisliği",
+    "text": "Dünyada Elektrik mühendisliği; genellikle elektrik, elektronikle ilgili tüm mühendislik disiplinlerinin genel adı olarak kullanılır. bu madde Elektrik-Elektronik Mühendisliği ile ilgilidir. Elektrik-Elektronik Mühendisliği; elektrik, elektronik ve elektromanyetizma üzerine çalışan ve bunları kullanarak çeşitli donanım ve sistemlerin tasarımı ve geliştirilmesi ile ilgilenen kapsamlı bir mühendislik disiplinidir. 19. yüzyıldan itibaren telefon, telgraf, elektrik enerjisisinin üretimi, dağıtımı ve geniş ölçekte kullanımıyla birlikte ayrı bir disiplin olarak ortaya çıkmıştır. 20. yüzyılda yarı iletken teknolojisinin gelişimi, \ntransistörün icadı, mikroişlemcilerin ve bilgisayarların gelişimi ile daha kapsamlı bir disiplin haline gelmiştir.\n\"Elektrik Mühendisliği\" elektrik, elektronik ve elektromanyetizma ile ilgili tüm mühendislik disiplinlerinin bir çatı adı olarak kullanılmaktadır. Bunun yanı sıra \"Elektrik Mühendisliği\" yerine \"Elektrik-Elektronik Mühendisliği\" ismi de akademide yaygın olarak tercih edilmektedir. Ayrıca Türkiye'de, Elektrik-Elektronik Mühendisliğinin bir dalı olan power engineering (güç mühendisliği) \"Elektrik Mühendisliğinin\" karşılığı olarak geçer. Bunun için Türk",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 112643
+  },
+  {
+    "title": "Enerji",
+    "text": "Fizikte enerji (Antik Yunanca ἐνέργεια (enérgeia) 'aktivite'den gelir), bir cisime veya fiziksel bir sisteme aktarılan, işin performansında ve ısı ve ışık biçiminde tanınabilen niceliksel özelliktir. Enerji korunan bir miktardır; Enerjinin korunumu yasası, enerjinin istenen biçime dönüştürülebileceğini ancak yaratılamayacağını veya yok edilemeyeceğini belirtir. Uluslararası Birimler Sisteminde (SI) enerjinin ölçü birimi joule'dür (J).\nEnerji, bir sistemin iş yapma kapasitesidir. Fizikte iş, kuvvetin yer değişim yönündeki bileşeninin etkisinin yer değiştirmeyle çarpımı olarak tanımlanır ve enerji, iş ile aynı birimle ölçülür.\nEnerjinin yaygın biçimleri arasında, hareket eden bir nesnenin kinetik enerjisi, bir nesnenin depoladığı potansiyel enerji (örneğin bir alandaki konumu nedeniyle), katı bir nesnede depolanan esneklik enerjisi, kimyasal reaksiyonlarla ilişkili kimyasal enerji, elektromanyetik radyasyon tarafından taşınan ışınım enerjisi ve termodinamik sistemin içerdiği iç enerji yer alır. Tüm canlılar sürekli olarak enerji alır ve verir.\nEnerjinin 3 temel formülü vardır:\nE=Fd\n\n1 Joule enerjisi olan bir madde, 1 metreyi 1 Newton ile gidebilir.\nE=mc2 \n\n1 kg kütlesi olan bir madde",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 3776
+  },
+  {
+    "title": "Enerjinin korunumu",
+    "text": "Enerjinin korunumu yasası, yalıtılmış bir sistemdeki toplam enerjinin değişmeyeceğini söyler. Enerji ne yok edilebilir ne de yoktan var edilebilir, ama enerji türü değişebilir; örneğin, dinamitin patlamasıyla kimyasal enerji kinetik enerjiye dönüşebilir.\nEnerjinin korunumu yasası gereği birinci tür devridaim makinesinin çalışması imkânsızdır. (Bu türde dışarıdan enerji alınmadan iş yapılacağı iddia edilir.) Başka bir deyişle, dışarıdan enerji almayan bir sistem, çevresine sahip olduğundan daha çok enerji sağlayamaz.\n\n",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 482033
+  },
+  {
+    "title": "Enerji dönüşümü",
+    "text": "Enerji dönüşümü enerjinin bir biçimden diğerine dönüşümüdür. Fizikte enerji terimi bir sistemdeki belirli değişiklikleri oluşturma kapasitesini açıklar. Dönüşümde entropinin sınırlamaları göz ardı edilir. Sistemlerin toplam enerji dönüşümü, yalnızca enerjinin eklenmesi veya çıkarılması ile sağlanabilir. Termodinamiğin birinci kanununa göre (enerjinin korunumu yasası olarak da bilinir) enerji, dönüştürülebilen bir büyüklüktür. Bir sistemin toplam  kütle miktarı, enerjisinin bir ölçüsüdür.\nBir sistemdeki enerji dönüştürülebildiğinden dolayı, farklı bir hale veya başka bir biçime dönüşebilir. Çoğu haldeki enerji, birçok fiziksel iş yapmak için kullanılabilir. Enerji doğal süreçler veya makinelerde kullanılabilir. Ayrıca ısı, ışık veya harekete dönüşebilir. Örneğin bir güneş pili, güneş ışınımını elektrik enerjisine dönüştürür ve böylece ampul yanar veya bilgisayara güç sağlanır.\nEnerjiyi bir biçimden diğerine dönüştüren cihaza transduser denir.\nYapısında termal enerji barındıran çoğu enerji biçimi, başka enerji biçimine verimli olarak dönüştürülebilir. Bu verim, potansiyel enerjinin kinetik enerjiye dönüşümünde olduğu gibi bazen %100 olur.",
+    "source": "https://tr.wikipedia.org/w/api.php",
+    "pageid": 1574298
+  },
+  {
+    "title": "Kuantum Bilgisayar ve Blokzinciri Teknolojisi",
+    "text": "1. Giriş\nYirminci yüzyılın başından itibaren, fizikçiler kuantum fiziğindeki gelişmeleri büyük ilgiyle takip etmektedirler. Kuantum mekaniği dersine katılmaktan asla zevk almayan insanlar bile, kendi klasik gözlemlerden farklı olan garip davranışlardan etkilenmişlerdir. Örneğin, neredeyse herkes kuantum mekaniği ile ilgili ünlü alıntılardan en az birini duymuştur. Bunlar arasında NielsBohr’un “Kuantum teorisiyle ilk karşılaşmalarında şok olmayanlar, onu anlamamışlardır” ve Albert Einstein’ın “Tanrı zar atmaz” iddiası da vardır. Bu teorinin büyük cazibesinin bir başka nedeni de kuantum fiziği kavramı hakkında fikir sahibi olmak için klasik düşünce tarzından vazgeçme zorunluluğunun olmasıdır. Aksi takdirde, örneğin kuantum dolanmasını açıklamak mümkün olamaz. Günlük fizik tarafından tam olarak anlaşılamayan kuantum fiziğine ait bir dizi kural vardır. Örneğin: • Klonlanamaz teoremi:Kişinin bilinmeyen kuantum halinin bir kopyasını oluşturamayacağını belirtir. • Kimse bir sistemi, onu bozmadan ölçemez. • Belirsizlik ilkesi:Kişinin tamamlayıcı değişkenleri (bir parçacığın konumu ve momentumu gibi) keyfi olarak yüksek hassasiyetle aynı anda ölçemediğini belirtir. Verilen örneklerin ortak ",
+    "source": "https://tr.wikibooks.org/w/api.php",
+    "pageid": 12379
+  }
+]

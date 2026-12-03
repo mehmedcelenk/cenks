@@ -29,38 +29,54 @@ body[data-dock-position="right"] .online-screen { padding-right: calc(16px + var
 }
 
 .online-room-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
   align-items: center;
   gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--paper-border);
+  padding-bottom: 12px;
 }
 .online-room-header h1 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 850;
-  letter-spacing: -0.025em;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
 }
 
 .online-room-icon-btn,
 .online-room-close-btn,
 .online-room-retry {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--paper-border);
-  border-radius: 12px;
-  background: var(--paper-bg);
-  color: var(--brand-accent);
-  font-weight: 700;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--paper-text) 10%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper-text) 6%, transparent);
+  color: var(--paper-text);
   cursor: pointer;
-  transition: border-color 0.15s ease, transform 0.12s ease;
+  transition: background-color 0.15s ease, transform 0.12s ease;
 }
-.online-room-close-btn { margin-left: -4px; padding: 0 10px; }
-.online-room-icon-btn { margin-left: auto; }
+.online-room-icon-btn svg,
+.online-room-close-btn svg,
+.online-room-retry svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .online-room-icon-btn:hover,
 .online-room-close-btn:hover,
-.online-room-retry:hover { border-color: var(--brand-accent); }
+.online-room-retry:hover {
+  background: color-mix(in srgb, var(--paper-text) 13%, transparent);
+}
+.online-room-icon-btn:active,
+.online-room-close-btn:active,
+.online-room-retry:active { transform: scale(0.94); }
 
 .online-room-list-section {
   display: flex;
@@ -146,51 +162,52 @@ body[data-dock-position="right"] .online-screen { padding-right: calc(16px + var
   flex-direction: column;
   gap: 10px;
   padding: 16px;
-  border-radius: 16px;
-  border: 1px solid var(--paper-border);
-  background: var(--paper-bg);
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--paper-text) 9%, transparent);
+  background: color-mix(in srgb, var(--paper-bg) 84%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
 .online-room-controls { display: flex; gap: 8px; }
 .online-room-input {
   flex: 1;
   min-width: 0;
-  min-height: 46px;
+  min-height: 44px;
   padding: 0 14px;
-  border: 1.5px solid var(--paper-border);
-  border-radius: 12px;
-  background: var(--ambient-bg);
+  border: 1px solid color-mix(in srgb, var(--paper-text) 12%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--paper-text) 5%, transparent);
   color: var(--paper-text);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
 }
 .online-room-input:focus { border-color: var(--brand-accent); outline: none; }
 
 .online-room-buttons { display: flex; gap: 8px; }
 .online-room-btn {
-  min-width: 84px;
-  min-height: 46px;
+  min-width: 76px;
+  min-height: 44px;
   padding: 0 18px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 800;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 750;
   cursor: pointer;
-  transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
 }
-.online-room-btn:active { transform: scale(0.98); }
+.online-room-btn:active { transform: scale(0.96); }
 .online-room-btn.is-secondary {
-  border: 1.5px solid var(--paper-border);
-  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--paper-text) 14%, transparent);
+  background: color-mix(in srgb, var(--paper-text) 6%, transparent);
   color: var(--paper-text);
 }
-.online-room-btn.is-secondary:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+.online-room-btn.is-secondary:hover { background: color-mix(in srgb, var(--paper-text) 12%, transparent); }
 .online-room-btn.is-primary {
   border: 0;
   background: var(--brand-accent);
   color: #fff;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-accent) 30%, transparent);
 }
-.online-room-btn.is-primary:hover { opacity: 0.94; }
+.online-room-btn.is-primary:hover { opacity: 0.92; }
 
 .online-room-error { margin: 0; font-size: 12px; font-weight: 700; color: var(--danger-accent); }
 .online-room-error:empty { display: none; }

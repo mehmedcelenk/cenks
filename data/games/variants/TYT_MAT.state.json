@@ -1,0 +1,374 @@
+{
+  "53016": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53019": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53021": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53024": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53028": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53032": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53034": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53035": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53037": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53039": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53040": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53041": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53042": {
+    "durum": "ret",
+    "neden": "Kök içeren cebirsel denklem çözümü gerektiriyor"
+  },
+  "53044": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53046": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53047": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53051": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53053": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53055": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53056": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53058": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53059": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53060": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53064": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53065": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53066": {
+    "durum": "ret",
+    "neden": "Soru, 1-10 sayılarının kutulara yerleştirilmesini gerektiren ve tüm bölme işlemlerinin tam sayı çıkmasını sağlayan düzenleri bulmayı gerektiren bir bulmaca türüdür; çözümü parametrik bir Python ifadesiyle şablonlamak mümkün değildir."
+  },
+  "53069": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53071": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53072": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53075": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53080": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53081": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53082": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53086": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53087": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53092": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53097": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53100": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53101": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53104": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53106": {
+    "durum": "ret",
+    "neden": "Sorunun şıkları mutlak değer ifadeleri içerdiğinden şablonlanabilir bir eşitsizlik formuna dönüştürülemez."
+  },
+  "53109": {
+    "durum": "ret",
+    "neden": "Soru, verilen eşitsizlik ve koşullar altında A sınıfının toplam gol sayısunun alamayacağı değeri bulmayı gerektiriyor; bu tür 'olamaz' soruları parametrik şablonla temsil edilemiyor çünkü seçenekler ayrık sabit değerler olup parametre değişimine izin vermiyor."
+  },
+  "53110": {
+    "durum": "ret",
+    "neden": "Soru doğrusal denklem çözümü gerektiriyor; izinli ifade sözdizimi ile kök/sembolik çözüm güvenilir şekilde şablonlanamıyor."
+  },
+  "53111": {
+    "durum": "ret",
+    "neden": "Dikdörtgen alanları 46, 65 ve 93 sabit olduğundan parametreleştirilebilir değişken yok; karekök içeren kenar uzunlukları sembolik seçenek gerektirir."
+  },
+  "53112": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53113": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53114": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53116": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53120": {
+    "durum": "ret",
+    "neden": "Kök içeren ifadeler ve irrasyonel eşitlikler sembolik/kök işlemleri gerektiriyor; izinli fonksiyonlarla güvenli şablonlanamıyor."
+  },
+  "53123": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53124": {
+    "durum": "ret",
+    "neden": "Kök içeren irrasyonel sayılar ve bölümün tam sayı olması koşulu sembolik/irrasyonel karşılaştırma gerektiriyor; izinli ifade sözdizimiyle güvenli şablonlanamıyor."
+  },
+  "53126": {
+    "durum": "ret",
+    "neden": "Kök içeren ifadeler ve gerçel sayı çözümü sembolik/kök gerektiriyor; izinli fonksiyonlarla güvenli şablonlanamıyor."
+  },
+  "53128": {
+    "durum": "ret",
+    "neden": "Kök içeren ifade ve hangi terimin değiştirilmesiyle tam sayı elde edileceği seçenekler üzerinden sembolik/koşullu akıl yürütme gerektiriyor; izinli tek satır ifade sözdizimiyle güvenli biçimde şablonlanamıyor."
+  },
+  "53130": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53134": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53136": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53138": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53141": {
+    "durum": "ret",
+    "neden": "Sorunun kökünde x/x=1 gibi tanımsız/çelişkili bir ifade var; ayrıca verilen eşitlik koşulu (a/(b/c)=a(1/b+c)) genel olarak sağlanmıyor ve x'i belirlemiyor."
+  },
+  "53142": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53146": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53147": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53148": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53149": {
+    "durum": "ret",
+    "neden": "Kök veya kesirli parametre gerektiğinden şablonlanamaz."
+  },
+  "53156": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53159": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53161": {
+    "durum": "ret",
+    "neden": "Soru, verilen tanımın a/(b/c) = a*(1/b + c) olduğu tuhaflığına dayanıyor; bu tanımla (8/7)/(6/5) - 6/4 = x/x denkleminin çözümü standart olmayan sembolik bir yorum gerektiriyor ve şıklarla tutarlı, güvenilir bir şablon (tema uyarlaması dahil) üretilemiyor."
+  },
+  "53162": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53163": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53164": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53166": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53169": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53173": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53177": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53181": {
+    "durum": "ret",
+    "neden": "neden"
+  },
+  "53182": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53183": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53185": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53187": {
+    "durum": "ret",
+    "neden": "Görsel şekil ve kutunun içi/dışı ayrımı verilmeden parametreler ve kısıtlar tam tanımlanamıyor; ayrıca doğru cevap 48 için içerideki sarı-mavi farkı 2 koşulu tek başına yetersiz."
+  },
+  "53188": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53192": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53193": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53195": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53196": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53199": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53202": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53203": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53205": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53207": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53208": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53209": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53211": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53212": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  },
+  "53213": {
+    "durum": "ret",
+    "neden": "Şekilli soru desteklenmiyor"
+  }
+}

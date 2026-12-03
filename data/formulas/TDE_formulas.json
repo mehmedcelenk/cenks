@@ -1,0 +1,565 @@
+[
+  {
+    "konu": "Yazım Kuralları",
+    "ad": "Büyük Harf Kontrol Listesi",
+    "ifade": "Cümle başı + Özel Ad + Unvan = Büyük Harf",
+    "ne_zaman_kullanilir": "Metin yazarken veya yazım hatası sorularında büyük harf kullanımının doğruluğunu kontrol ederken.",
+    "nasil_bulunur": "Cümlenin ilk harfine, özel isimlere ve resmi unvanlara bakılır. Bunlar dışındaki genel adlar küçük harfle başlar.",
+    "ornek": "Ali, İstanbul'a gitti. (Ali ve İstanbul özel ad olduğu için büyük)",
+    "ipucu": "Büyük harf varsa mutlaka bir 'özel' durum (isim, başlangıç, unvan) olmalıdır; yoksa hata vardır.",
+    "id": "ccb53b540ce7ab797a7a",
+    "subject": "TDE",
+    "seviye": "ilkokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Cümle başı",
+      "Özel ad (kişi, yer, kurum)",
+      "Unvan"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Anlatım Bozuklukları",
+    "ad": "Bağlaç Mantık Testi",
+    "ifade": "Boşluk = Önceki Cümle + Anlam İlişkisi (Karşıtlık/Neden-Sonuç)",
+    "ne_zaman_kullanilir": "Cümle tamamlama veya anlatım bozukluğu sorularında uygun bağlacı bulmak için.",
+    "nasil_bulunur": "Boşluktan önceki cümle ile sonraki cümle arasındaki ilişki (zıtlık, sebep, sonuç) belirlenir ve buna uygun bağlaç seçilir.",
+    "ornek": "Çok çalıştı, [ama] sınavı geçemedi. (Karşıtlık ilişkisi)",
+    "ipucu": "Bağlacı silip cümleyi oku; anlam kopuyorsa veya zıtlık varsa doğru bağlaç o değildir.",
+    "id": "3215644435e66d4281a7",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Önceki cümle",
+      "Anlam ilişkisi",
+      "Bağlaç seçimi"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Edebiyat Tarihi",
+    "ad": "Fütüvvetname Anahtar Kelimeleri",
+    "ifade": "Feta (Yiğit/Cömert) + Ahilik + Ahlak Kuralları = Fütüvvetname",
+    "ne_zaman_kullanilir": "Divan edebiyatı veya halk edebiyatı eser türlerini ayırt ederken.",
+    "nasil_bulunur": "Metinde 'yiğitlik', 'cömertlik', 'esnaf ahlakı' veya 'Ahilik teşkilatı' vurgusu aranır.",
+    "ornek": "Gençlere cömertliği öğreten Ahilik kural kitabı.",
+    "ipucu": "Eser gençlere erdem öğretiyorsa ve Ahilik ile ilgiliyse Fütüvvetname'dir.",
+    "id": "b11af47a4fe01ae3d8df",
+    "subject": "TDE",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Feta",
+      "Ahilik",
+      "Ahlak",
+      "Erdem"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Sinema ve Tiyatro Terimleri",
+    "ad": "Kafa Sesi Tanımı",
+    "ifade": "Kafa Sesi = Oyuncu Dışı Ses + İç Ses/Düşünce + Arka Plan",
+    "ne_zaman_kullanilir": "Sinema veya tiyatro eserlerinde anlatım tekniklerini analiz ederken.",
+    "nasil_bulunur": "Görüntüdeki karakterin ağzı hareket etmeden duyulan, onun düşüncelerini veya bilinçaltını yansıtan ses aranır.",
+    "ornek": "Karakterin ağzı kapalıyken duyulan 'Keşke gitmeseydim' sesi.",
+    "ipucu": "Ses, perdedeki görüntüyle çelişebilir veya onu güçlendirebilir; önemli olan 'dışarıdan' gelmesidir.",
+    "id": "d2093b15a256a2148861",
+    "subject": "TDE",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Oyuncu dışı ses",
+      "İç ses",
+      "Arka plan",
+      "Anlatıcı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Yazım Kuralları",
+    "ad": "Yazım Yanlışı Avı",
+    "ifade": "Özel Ad + Bayram/Tarih + Büyük Harf = Kontrol Noktaları",
+    "ne_zaman_kullanilir": "Yazım hatası içeren cümleleri bulma sorularında.",
+    "nasil_bulunur": "Özel isimlerin, bayramların ve tarihlerin büyük harf kurallarına uyup uymadığına bakılır.",
+    "ornek": "Ramazan bayramı (Yanlış) -> Ramazan Bayramı (Doğru)",
+    "ipucu": "Özel ad küçük yazılmışsa veya genel ad büyük yazılmışsa hata oradadır.",
+    "id": "500a5f83ce050cfe90c9",
+    "subject": "TDE",
+    "seviye": "ilkokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "Özel ad",
+      "Bayram adı",
+      "Tarih",
+      "Büyük harf"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ses Bilgisi",
+    "ad": "Sert Ünsüzler Listesi",
+    "ifade": "\\text{Fıstıkçı Şahap}",
+    "ne_zaman_kullanilir": "Bir ünsüzün sert olup olmadığını belirlemek gerektiğinde kullanılır.",
+    "nasil_bulunur": "Kelime içindeki ünsüz harfin 'Fıstıkçı Şahap' ifadesinde geçip geçmediğine bakılarak bulunur.",
+    "ornek": "Kitap kelimesindeki 'p' harfi Fıstıkçı Şahap içinde olduğu için serttir.",
+    "ipucu": "Bu ifadedeki tüm sessiz harfler Türkçedeki sert ünsüzleri temsil eder.",
+    "id": "247b34df49ede7f99c8f",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "f",
+      "s",
+      "t",
+      "k",
+      "ç",
+      "ş",
+      "h",
+      "p"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Ünsüz Benzeşmesi",
+    "ad": "Benzeşme Kuralı",
+    "ifade": "\\text{Sert Ünsüz} + \\text{Yumuşak Başlangıçlı Ek} \\rightarrow \\text{Sert Ünsüzlü Ek}",
+    "ne_zaman_kullanilir": "Sert ünsüzle biten bir kelimeye ünsüzle başlayan bir ek getirildiğinde kullanılır.",
+    "nasil_bulunur": "Kelimelerin son harfi ile ekin ilk harfi arasındaki uyuma bakılarak tespit edilir.",
+    "ornek": "Dolap-da $\\rightarrow$ Dolapta",
+    "ipucu": "Ek, kendinden önceki sert harfe benzeyerek sertleşir.",
+    "id": "c6e2c28422d7adf395ec",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Sert Ünsüz",
+      "Ek"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fonetik",
+    "ad": "Artdamaksıl Ünsüz Konumu",
+    "ifade": "\\text{Dil Arka Kısmı} \\rightarrow \\text{Yumuşak Damak}",
+    "ne_zaman_kullanilir": "Ünsüzlerin ağız içindeki çıkış noktaları incelenirken kullanılır.",
+    "nasil_bulunur": "Sesletim sırasında dilin hangi bölgenin temas ettiği analiz edilerek bulunur.",
+    "ornek": "Dilin arka kısmının yumuşak damağa değmesiyle oluşan sesler.",
+    "ipucu": "Artdamaksıl seslerde temel nokta yumuşak damaktır.",
+    "id": "3d8c8783863ecd9423d9",
+    "subject": "TDE",
+    "seviye": "yks",
+    "tip": "kural",
+    "degiskenler": [
+      "Eklemleme Yeri"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Edebiyat / Söz Sanatları",
+    "ad": "İrsal-i Mesel",
+    "ifade": "Şiirde veya nesirde, anlatılan düşünceyi pekiştirmek ve inandırıcılığını artırmak amacıyla, konuyla ilgili bir atasözünün veya atasözü niteliğindeki özlü bir sözün doğrudan kullanılması sanatıdır.",
+    "ne_zaman_kullanilir": "Bir argümanı güçlendirmek, öğüt vermek veya genel geçer bir doğruluğu vurgulamak istendiğinde.",
+    "nasil_bulunur": "Metinde doğrudan bir atasözü veya atasözü gibi kabul gören, tartışmasız bir yargı içeren bir cümle olup olmadığına bak. Bu cümlenin ana düşünceyi destekleyip desteklemediğini kontrol et.",
+    "ornek": "\"El atına binen tez iner\" demişler. (Karacaoğlan'ın 'Veren alır tatlı canı' dizesi gibi).",
+    "ipucu": "Atasözünün kendisi değil, atasözü değerindeki söz de irsal-i mesel sayılabilir. Önemli olan sözün 'doğruluğu herkesçe kabul edilen' nitelikte olmasıdır.",
+    "id": "a5ec1dc96711d7e918c2",
+    "subject": "TDE",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Ana düşünce",
+      "Atasözü veya özlü söz",
+      "Bağlam"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Edebiyat / Söz Sanatları",
+    "ad": "Söz Sanatlarının Temel Amacı",
+    "ifade": "Söz sanatları, kelimelerin düz (gerçek) anlamlarının dışına çıkılarak ifadeye zenginlik, etki ve çok anlamlılık katmak için kullanılır.",
+    "ne_zaman_kullanilir": "Bir metnin edebi değerini analiz ederken, yazarın neden belirli bir ifadeyi tercih ettiğini anlamak için.",
+    "nasil_bulunur": "Kelimelerin sözlük anlamının dışında, çağrışım veya benzetme yoluyla yeni bir anlam kazanıp kazanmadığını incele.",
+    "ornek": "Güneşin gülümsemesi (Teşhis sanatı, düz anlamın dışına çıkma).",
+    "ipucu": "Monotonluğu kırmak ve az sözle çok şey anlatmak temel hedeftir.",
+    "id": "23217fd8f48e01be5ad2",
+    "subject": "TDE",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "Düz anlam",
+      "Mecazlı anlam",
+      "Etki gücü"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Cümlede Anlam",
+    "ad": "Neden-Sonuç Zinciri Kontrolü",
+    "ifade": "C_{neden} \\rightarrow C_{sonuc}",
+    "ne_zaman_kullanilir": "Bir cümlenin neden-sonuç ilişkisi taşıyıp taşımadığını belirlemek veya neden-sonuç cümlelerini diğer anlam ilişkilerinden (amaç-sonuç, koşul-sonuç vb.) ayırt etmek için kullanılır.",
+    "nasil_bulunur": "Cümledeki iki yargı arasında 'bu yüzden', 'bu nedenle', 'dolayısıyla' gibi bağlaçlar veya anlam bütünlüğü aranır. Birinci yargı gerçekleştiği için ikinci yargının zorunlu olarak ortaya çıkıp çıkmadığı sorgulanır.",
+    "ornek": "Yağmur yağdığı için (neden) piknik iptal edildi (sonuç).",
+    "ipucu": "Cümleyi 'X olduğu için Y oldu' şeklinde kurabildiğinizde bu bir neden-sonuç cümlesidir. Eğer 'X olsun diye Y yapıldı' diyebiliyorsanız bu amaç-sonuçtur.",
+    "id": "664c730a0def7062bd9c",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "C_{neden}: Eylemin veya durumun gerçekleşme sebebini içeren cümle parçası",
+      "C_{sonuc}: Eylemin veya durumun ortaya çıkardığı sonucu içeren cümle parçası"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Parçada Anlam",
+    "ad": "Bağlaç-Yüklem Uyumu Kontrolü",
+    "ifade": "\\text{Doğru Akış} \\iff (\\text{Bağlaç Türü} \\in \\{\\text{Sebep, Sonuç, Koşul}\\}) \\land (\\text{Yüklem Mantığı} \\text{ ile } \\text{Bağlaç} \\text{ uyumlu})",
+    "ne_zaman_kullanilir": "Paragrafın akışını bozan, mantık hatası içeren veya bağlaç yanlışlığı bulunan cümleleri tespit etmek için kullanılır.",
+    "nasil_bulunur": "1. Cümledeki bağlacı belirle (çünkü, bu yüzden, oysa, ancak vb.). 2. Bağlacın gerektirdiği mantık ilişkisini (sebep-sonuç, zıtlık vb.) kontrol et. 3. Yüklem ile bağlacın uyumlu olup olmadığını sorgula.",
+    "ornek": "Hava çok yağmurlu olduğu için dışarı çıktık. (Yanlış: Sebep-sonuç uyumsuzluğu) -> Hava çok yağmurlu olduğu için dışarı çıkmadık. (Doğru)",
+    "ipucu": "Bağlacı silip cümleyi oku; anlam bozulmuyorsa bağlaç gereksizdir. Bağlaç varsa, yüklem o bağlacın mantığına hizmet etmelidir.",
+    "id": "282e855076956d624c00",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Bağlaç Türü",
+      "Yüklem Mantığı",
+      "Doğru Akış"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Yazım Kuralları",
+    "ad": "Soru Eki Ayrımı Kuralı",
+    "ifade": "\\text{Soru Eki} \\rightarrow \\text{Ayrı Yazılır}",
+    "ne_zaman_kullanilir": "Bir cümlede soru anlamı katmak için kullanılan 'mı, mi, mu, mü' eki, kendinden önceki kelimeden her zaman ayrı yazılır.",
+    "nasil_bulunur": "Cümlede soru anlamı taşıyan ve büyük ünlü uyumuna göre değişen (mı/mi/mu/mü) ekler aranır. Bu ekler, bitişik yazıldıkları kelimelerden (fiil çekim ekleri gibi) farklı olarak bağımsız bir sözcük gibi davranır.",
+    "ornek": "Yarın gelecek mi? (Doğru) / Yarın gelecekmi? (Yanlış)",
+    "ipucu": "Eki cümleden çıkardığınızda cümlenin anlamı bozulmuyorsa veya ek, kelimenin köküne yapışık bir çekim eki değilse, ayrı yazılmalıdır. 'Geldi mi?' doğru, 'Geldimi?' yanlıştır.",
+    "id": "f0532493b57fc7794ea4",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Soru eki (mı, mi, mu, mü)",
+      "Kelime kökü",
+      "Ekler"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Noktalama İşaretleri",
+    "ad": "Sıralı Eylem Zinciri Kuralı",
+    "ifade": "\\text{Eylem}_1 \\rightarrow \\text{Eylem}_2 \\rightarrow \\dots \\rightarrow \\text{Eylem}_n \\implies \\text{Virgül (,)}",
+    "ne_zaman_kullanilir": "Bir cümlede aynı özneye ait, art arda gelen birden fazla fiil (eylem) veya eylem grubu kullanıldığında, bu eylemleri birbirinden ayırmak için kullanılır.",
+    "nasil_bulunur": "Cümledeki fiilleri sayın. Eğer aynı özne tarafından yapılan, virgülle ayrılması gereken iki veya daha fazla fiil varsa ve bunlar 've', 'ile', 'veya' gibi bağlaçlarla bağlanmamışsa, fiillerin arasına virgül konulmalıdır.",
+    "ornek": "Sabah kalktı, yüzünü yıkadı, kahvaltısını yaptı ve okula gitti. (Burada 'kalktı', 'yıkadı', 'yaptı' fiilleri virgülle ayrılmıştır; 'yaptı' ile 'gitti' arasında 've' bağlacı olduğu için virgül yoktur.)",
+    "ipucu": "Fiilleri say, aralarına virgül koy; bağlaç varsa virgül yok.",
+    "id": "093434d9daf5df9e3a6d",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Eylem_1: İlk fiil veya eylem",
+      "Eylem_2: İkinci fiil veya eylem",
+      "Eylem_n: Son fiil veya eylem",
+      "Virgül: Eylemleri ayıran noktalama işareti"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İsimler",
+    "ad": "İsim Türü Belirleme Karar Ağacı",
+    "ifade": "\\text{İsim} \\xrightarrow{\\text{Tekil mi?}} \\xrightarrow{\\text{Özel mi?}} \\xrightarrow{\\text{Somut mu?}} \\text{Tür}",
+    "ne_zaman_kullanilir": "Bir ismin türünü (özel, cins, somut, soyut, tekil, çoğul) belirlemek gerektiğinde.",
+    "nasil_bulunur": "1. İsim tek bir varlığı mı gösteriyor? (Tekil/Çoğul kontrolü). 2. İsim belirli bir kişi, yer veya kurum adı mı? (Özel/Cins kontrolü). 3. İsim beş duyu organıyla algılanabiliyor mu? (Somut/Soyut kontrolü).",
+    "ornek": "'Ankara' kelimesi: Tekil mi? Evet. Özel mi? Evet (başkent adı). Somut mu? Evet (yer). Sonuç: Özel, Tekil, Somut İsim.",
+    "ipucu": "Özel isimler her zaman büyük harfle başlar ve tekildir. Soyut isimler (sevgi, düşünce) dokunulamaz.",
+    "id": "78cb632fe5e4db9b55ca",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Tekil/Çoğul",
+      "Özel/Cins",
+      "Somut/Soyut"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İsimler",
+    "ad": "Somut-Soyut Ayrımı İçin 'Beş Duyu Testi'",
+    "ifade": "\\text{Somut} \\iff \\exists d \\in \\{\\text{Görme, İşitme, Dokunma, Tatma, Koklama}\\} : d(\\text{İsim}) = \\text{True}",
+    "ne_zaman_kullanilir": "Bir ismin somut mu yoksa soyut mu olduğunu belirlemekte zorlanıldığında kullanılır.",
+    "nasil_bulunur": "Kelimeyi zihninizde canlandırın. Beş duyu organınızdan (göz, kulak, el, dil, burun) en az biriyle algılayabiliyor musunuz? Eğer evet ise somut, hayır ise soyuttur.",
+    "ornek": "Kelime: 'Koku'. Burun ile algılanabilir mi? Evet. Sonuç: Somut. Kelime: 'Umut'. Beş duyu ile algılanabilir mi? Hayır. Sonuç: Soyut.",
+    "ipucu": "Soyut kavramlar (sevgi, cesaret, zaman) fiziksel olarak tutulamaz, koklanamaz veya tadılamaz. Somut kavramlar (masa, ses, rüzgar) ise en az bir duyuyla algılanabilir.",
+    "id": "77041ba21f680c6c5653",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "d: Duyu organı",
+      "İsim: İncelenen kelime",
+      "True: Algılanabilirlik durumu"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Zamirler",
+    "ad": "İsim Yerine Geçme Testi",
+    "ifade": "\\text{Zamir} \\iff \\text{İsim Yerine Geçer}",
+    "ne_zaman_kullanilir": "Bir cümlede bir ismin tekrarlanmasını önlemek veya belirsiz bir ismi işaret etmek istendiğinde.",
+    "nasil_bulunur": "Cümledeki bir ismi silip yerine gelen kelimenin cümlenin anlamını bozmadan ismin görevini üstlenip üstlenmediğine bakılır.",
+    "ornek": "Ali okula gitti. O (Ali yerine) okula gitti. Burada 'O' zamirdir.",
+    "ipucu": "Eğer bir kelime, cümledeki bir ismin yerini tutuyorsa ve o isim olmadan cümle hâlâ anlaşılıyorsa, o kelime zamirdir.",
+    "id": "06ba747ce1865b39282c",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "İsim",
+      "Zamir",
+      "Cümle"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fiiller",
+    "ad": "Eylem Kökü ve Zaman Eki Ayrıştırma Kuralı",
+    "ifade": "Fiil = \\text{Kök} + \\text{Zaman Eki} + \\text{Kişi Eki}",
+    "ne_zaman_kullanilir": "Bir fiilin hangi zaman kipinde ve hangi kişiye ait olduğunu belirlemek veya fiili köküne kadar ayırmak gerektiğinde kullanılır.",
+    "nasil_bulunur": "1. Fiilin sonundan başlayarak kişi ekini çıkarın. 2. Kalan kısmın sonundan zaman ekini çıkarın. 3. Geriye kalan kısım fiil köküdür.",
+    "ornek": "'Geliyorlar' fiili için: Kök 'gel', Zaman Eki 'iyor' (şimdiki zaman), Kişi Eki 'lar' (3. çoğul).",
+    "ipucu": "Fiili 'yapmak' fiili gibi düşünün; önce ne zaman yapıldığını (zaman), sonra kimin yaptığını (kişi) sorarak ekleri ayırın.",
+    "id": "cc2a8a70f98c72220092",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Kök: Eylemin temel anlamını taşıyan, ek almamış hali.",
+      "Zaman Eki: Eylemin gerçekleştiği zamanı (geçmiş, şimdiki, gelecek vb.) belirten ek.",
+      "Kişi Eki: Eylemi yapan kişiyi (ben, sen, o, biz, siz, onlar) belirten ek."
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fiilimsiler",
+    "ad": "Fiilimsi Kök Ayrıştırma ve Ek Doğrulama Kuralı",
+    "ifade": "Fiilimsi = \\text{Fiil Kökü} + \\text{Fiilimsi Eki} \\quad \\text{ve} \\quad \\text{Fiilimsi Eki} \\notin \\{\\text{Çekim Ekleri}\\}",
+    "ne_zaman_kullanilir": "Bir sözcüğün fiilimsi olup olmadığını kesin olarak belirlemek, özellikle fiilimsi eki ile çekim ekini karıştırdığınız durumlarda.",
+    "nasil_bulunur": "1. Sözcüğü fiil köküne ayırın. 2. Kökten sonra gelen eki izole edin. 3. Bu ek, fiili 'isim, sıfat, zarf' yapabiliyorsa ve sözcük cümlede yüklem (çekimli fiil) olarak kullanılamıyorsa fiilimsidir. 4. Ek, fiili kişi/zaman bildiren bir yükleme dönüştürüyorsa fiilimsi değildir.",
+    "ornek": "Sözcük: 'Gelen'. Kök: 'Gel-'. Ek: '-en'. '-en' eki fiili sıfat yapar (gelen adam). 'Gelen' sözcüğüne '-yor' eklenemez (*Gelenyor). Bu nedenle 'gelen' bir sıfat-fiil (ortaç) fiilimsisidir.",
+    "ipucu": "Sözcüğün sonuna '-yor, -di, -acak, -mış' gibi çekim eklerini getiremiyorsanız ve sözcük cümlede 'ne? kim? nasıl?' sorularından birine cevap veriyorsa fiilimsidir.",
+    "id": "425f8770f75860bcd1f7",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Fiil Kökü: Eylemi bildiren temel anlam taşıyıcı birim.",
+      "Fiilimsi Eki: Fiili isim, sıfat veya zarf görevine sokan yapım eki.",
+      "Çekim Ekleri: Kişi, zaman, durum gibi gramer ilişkilerini belirten ekler (fiilimsi olamaz)."
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fiilimsiler",
+    "ad": "Olumsuzluk Eki ve Fiilimsi Yapısı Kontrol Kuralı",
+    "ifade": "\\text{Olumsuz Fiilimsi} = \\text{Olumsuzluk Eki} + \\text{Fiilimsi Eki}",
+    "ne_zaman_kullanilir": "Bir fiilimsinin olumsuz biçimini yazarken veya bir cümledeki fiilimsinin olumsuzluk ekini doğru yerleştirip yerleştirmediğini kontrol ederken kullanılır.",
+    "nasil_bulunur": "1. Fiilin kökünü bulun. 2. Olumsuzluk eki olan '-ma' veya '-me'yi köke getirin. 3. Ardından ilgili fiilimsi ekini (isim-fiil, sıfat-fiil, zarf-fiil) getirin. Önemli: Olumsuzluk eki, fiilimsi ekinden önce gelmelidir.",
+    "ornek": "Gelmek fiilinin sıfat-fiil (ortaç) olumsuz hali: Gel (kök) + me (olumsuzluk) + yen (sıfat-fiil eki) = Gelmeyen.",
+    "ipucu": "Olumsuzluk eki her zaman fiilimsi ekinden önce gelir. 'Gelmeyen' doğrudur, 'Gelmeneyen' yanlıştır.",
+    "id": "15177804383f75cab194",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Olumsuzluk Eki (-ma/-me)",
+      "Fiilimsi Eki (-an, -dık, -acak, -ıp, -arak vb.)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fiilde Çatı",
+    "ad": "Etken Edilgen Dönüşümünde Özne-Yüklem Uyum Kuralı",
+    "ifade": "\\text{Etken: } \\text{Özne} + \\text{Nesne} + \\text{Yüklem} \\xrightarrow{\\text{Edilgen}} \\text{Nesne} \\rightarrow \\text{Özne} + \\text{Yüklem}(-\\text{ıl/-il}) + \\text{(tarafından)}",
+    "ne_zaman_kullanilir": "Bir cümlenin etken mi yoksa edilgen mi olduğunu belirlemek veya bir cümleyi etkenken edilgene (veya tam tersi) dönüştürmek istendiğinde kullanılır.",
+    "nasil_bulunur": "1. Yüklemi bulun. 2. 'Kim/Neyi?' sorularını sorarak özneyi ve nesneyi belirleyin. 3. Eğer özne işi yapan ise (gerçek özne) cümle etken, özne işten etkilenen ise (sözde özne) cümle edilgendir. 4. Dönüşümde etken cümledeki nesne, edilgen cümlede özne olur; yüklem edilgen ek alır.",
+    "ornek": "Etken: 'Ali kitabı okudu.' -> Edilgen: 'Kitap (Ali tarafından) okundu.'",
+    "ipucu": "Edilgen cümlelerde 'tarafından' kelimesi eklenebilir ancak zorunlu değildir. Önemli olan öznenin işi yapan değil, işten etkilenen olmasıdır. 'Yapıldı, edildi, görüldü' gibi ekler edilgenliğin anahtarıdır.",
+    "id": "91d0819012e622654db0",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Özne (Gerçek Özne)",
+      "Nesne (Belirtili/Belirtisiz Nesne)",
+      "Yüklem (Etken Fiil)",
+      "Edilgen Ek (-ıl, -il, -ul, -ül, -ın, -in, -un, -ün)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fiilde Çatı",
+    "ad": "Edilgen Fiil Yapısı ve Özne Dönüşümü Kuralı",
+    "ifade": "Etken Cümle: \\text{Özne} + \\text{Nesne} + \\text{Fiil} \\xrightarrow{\\text{Edilgen Yap}} \\text{Nesne} \\rightarrow \\text{Özne} + \\text{Fiil} + \\text{-ıl/-il/-ul/-ül}",
+    "ne_zaman_kullanilir": "Bir eylemin kim tarafından yapıldığının bilinmediği, önemsiz olduğu veya vurgulanmak istenmediği durumlarda; cümlenin öznesini eyleme maruz kalan varlık (nesne) olarak değiştirmek gerektiğinde kullanılır.",
+    "nasil_bulunur": "1. Cümledeki asıl özne ve nesneyi belirle. 2. Nesneyi cümlenin başına alarak yeni özne yap. 3. Fiile uygun ünlü uyumuna göre '-ıl, -il, -ul, -ül' eklerinden birini getir. 4. Asıl özneyi cümleden çıkar veya 'tarafından' edatıyla belirt.",
+    "ornek": "Etken: 'Ali kitabı okudu.' -> Edilgen: 'Kitap okundu.' (Ali öznesi düşer, 'kitap' nesnesi özne olur, 'okudu' fiili 'okundu' olur.)",
+    "ipucu": "Edilgen fiillerde gerçek bir özne yoktur, 'sözde özne' vardır. Fiilin sonuna gelen '-ıl/-il/-ul/-ül' eki, eylemin özne tarafından değil, özne üzerinde yapıldığını gösterir. 'Kim yaptı?' sorusuna cevap verilemiyorsa veya cevap 'bilinmiyor' ise çatı edilgendir.",
+    "id": "17dfd4ff6cec8163ea3c",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Etken Fiil Kökü",
+      "Edilgenlik Eki (-ıl, -il, -ul, -ül)",
+      "Gerçek Özne (Etken)",
+      "Sözde Özne (Edilgen)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Fiilde Çatı",
+    "ad": "Edilgen Fiil Yapısı ve Özne Dönüşümü Kuralı",
+    "ifade": "\\text{Etken Cümle: } \\text{Özne} + \\text{Nesne} + \\text{Fiil} \\xrightarrow{\\text{Edilgen Yapı}} \\text{Nesne (Özne Olur)} + \\text{Fiil} + \\text{(-ıl/-il/-ul/-ül)}",
+    "ne_zaman_kullanilir": "Bir eylemin kim tarafından yapıldığının bilinmediği veya önemsiz olduğu, eylemin nesne üzerinde gerçekleştiği durumlarda edilgen çatılı cümle kurmak için kullanılır.",
+    "nasil_bulunur": "Cümledeki nesneyi bulup onu özne konumuna getirin. Fiile uygun edilgen ekini (-ıl, -il, -ul, -ül) getirin. Etken cümledeki özne (yapan) cümleden çıkarılır veya 'tarafından' ile belirtilir.",
+    "ornek": "Etken: 'Ali kitabı okudu.' -> Edilgen: 'Kitap okundu.'",
+    "ipucu": "Edilgen fiillerde 'yapan' bellidir ama cümlede yer almaz. 'Kim yaptı?' sorusuna cevap verilemez, ancak 'Ne oldu?' sorusuna cevap verilir.",
+    "id": "a27960e1bae169fd5bfb",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Özne",
+      "Nesne",
+      "Fiil",
+      "Edilgen Ek (-ıl/-il/-ul/-ül)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Cümle Türleri",
+    "ad": "Yüklem Odaklı Sınıflandırma Kuralı",
+    "ifade": "\\text{Cümle Türü} = \\begin{cases} \\text{Fiil Cümlesi} & \\text{eğer } \\text{Yüklem} \\in \\text{Fiil} \\\\ \\text{İsim Cümlesi} & \\text{eğer } \\text{Yüklem} \\in \\text{İsim/Sıfat} \\end{cases}",
+    "ne_zaman_kullanilir": "Bir cümlenin yapısına göre değil, yüklemine göre sınıflandırılması gerektiğinde; özellikle fiil ve isim cümlelerini ayırt etme sorularında.",
+    "nasil_bulunur": "1. Cümledeki yüklemi bulun. 2. Yüklemi oluşturan sözcüğün türünü belirleyin. 3. Yüklem fiil ise 'Fiil Cümlesi', isim veya sıfat ise 'İsim Cümlesi' olarak sınıflandırın.",
+    "ornek": "Cümle: 'Hava çok güzel.' Yüklem: 'güzel' (Sıfat). Sonuç: İsim Cümlesi. Cümle: 'Ali okula gitti.' Yüklem: 'gitti' (Fiil). Sonuç: Fiil Cümlesi.",
+    "ipucu": "Yüklemi bulmak için cümleye 'Ne yapıyor?' veya 'Nasıl/Nedir?' sorularını sorun. 'Ne yapıyor?' sorusuna cevap veren fiil, 'Nasıl/Nedir?' sorusuna cevap veren isim/sıfat grubudur.",
+    "id": "7acf7860d1ce1776d8bd",
+    "subject": "TDE",
+    "seviye": "ortaokul",
+    "tip": "kural",
+    "degiskenler": [
+      "Yüklem: Cümlenin iş, oluş, hareket bildiren veya bir durumu ifade eden temel ögesi.",
+      "Fiil: Eylem bildiren sözcükler (gelmek, koşmak, düşünmek vb.).",
+      "İsim/Sıfat: Varlık, kavram veya nitelik bildiren sözcükler (öğrenci, güzel, masmavi vb.)."
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Roman",
+    "ad": "Olay Örgüsü Gerilim Eğrisi (Freytag Piramidi Uyarlaması)",
+    "ifade": "G(t) = \\begin{cases} \\text{Giriş} & t \\in [0, 0.15] \\\\ \\text{Düğüm} & t \\in (0.15, 0.40] \\\\ \\text{Doruk} & t \\in (0.40, 0.60] \\\\ \\text{Çözümleme} & t \\in (0.60, 0.85] \\\\ \\text{Sonuç} & t \\in (0.85, 1.0] \\end{cases}",
+    "ne_zaman_kullanilir": "Bir romanın yapısını analiz ederken, kendi romanınızı planlarken veya bir eserin dramatik akışının dengeli olup olmadığını kontrol ederken kullanılır. Özellikle klasik anlatı yapısına sahip eserlerde (19. yüzyıl romanları, macera romanları) etkilidir.",
+    "nasil_bulunur": "1. Romanın toplam sayfa veya bölüm sayısını belirleyin. 2. Toplam uzunluğu 100 birim olarak kabul edin. 3. Yukarıdaki yüzde dilimlerine göre romanı bölümlere ayırın. 4. Her bölümde ana karakterin karşılaştığı temel çatışmanın yoğunluğunu değerlendirin. 5. Gerilimin 'Doruk' noktasında en yüksek, 'Giriş' ve 'Sonuç'ta en düşük olması beklenir.",
+    "ornek": "Örnek: 200 sayfalık bir roman düşünün. Giriş: 0-30. sayfa. Düğüm: 31-80. sayfa. Doruk: 81-120. sayfa. Çözümleme: 121-170. sayfa. Sonuç: 171-200. sayfa. Eğer ana karakterin en büyük sınavı 180. sayfada yaşanıyorsa, yapı dengesiz olabilir veya sona doğru bir 'ikinci doruk' (twist) vardır.",
+    "ipucu": "Bu yapı her roman için katı bir kural değildir; modernist veya postmodern romanlar bu yapıyı kırabilir. Ancak sınavlarda veya temel edebiyat analizlerinde 'klasik olay örgüsü' sorulduğunda bu şema referans alınır. 'Doruk' noktası genellikle romanın ortasına yakın (yaklaşık %50-60) yer alır.",
+    "id": "8835ebec2167c688a7c0",
+    "subject": "TDE",
+    "seviye": "lise",
+    "tip": "ezber_teknigi",
+    "degiskenler": [
+      "t: Romanın toplam sayfa veya bölüm sayısına göre normalize edilmiş zaman dilimi (0 ile 1 arası)",
+      "G(t): O anki dramatik gerilim seviyesi",
+      "Giriş: Karakterlerin ve ortamın tanıtıldığı, çatışmanın tohumlarının atıldığı bölüm",
+      "Düğüm: Çatışmanın derinleştiği, olayların karmaşıklaştığı bölüm",
+      "Doruk: Çatışmanın en yüksek noktaya ulaştığı, geri dönüşü olmayan kararların alındığı bölüm",
+      "Çözümleme: Doruk sonrası olayların sonuçlarının görüldüğü, gerilimin azaldığı bölüm",
+      "Sonuç: Çatışmanın çözüldüğü ve hikayenin kapandığı bölüm"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Roman",
+    "ad": "Karakter Motivasyon Dengesi Formülü",
+    "ifade": "M = \\frac{D \\times C}{R}",
+    "ne_zaman_kullanilir": "Roman yazarken karakterlerin neden belirli eylemleri yaptığını sorguladığınızda, motivasyonun inandırıcılığını test etmek için kullanılır.",
+    "nasil_bulunur": "Karakterin hedefini (D) ve karşısındaki engeli (C) belirleyin. Bu ikisinin çarpımı, karakterin harekete geçme isteğini temsil eder. Ancak bu isteğin, karakterin ödeyeceği bedel (R) ile orantılı olması gerekir. Eğer R çok yüksekse ve D*C düşükse, karakterin o eylemi yapması inandırıcı değildir.",
+    "ornek": "Bir karakterin gizli bir sırrı ifşa etmesi için: D (Adalet isteği) = 8, C (Toplumsal baskı) = 6, R (İşini kaybetme riski) = 4 ise M = (8*6)/4 = 12 (Yüksek motivasyon, eylem inandırıcı). Eğer R = 20 ise M = 2.4 (Düşük motivasyon, karakterin ifşa etmesi için ek bir neden gerekir).",
+    "ipucu": "Motivasyon dengesi bozuksa, ya hedefi büyütün (D), ya engeli derinleştirin (C), ya da bedeli azaltın (R).",
+    "id": "78a191cd9f9ab113346f",
+    "subject": "TDE",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "M: Karakterin eylem motivasyonu (güçlü, zayıf, tutarsız)",
+      "D: Dilek veya Hedef (Karakterin ulaşmak istediği şey)",
+      "C: Çatışma veya Engel (Hedefe ulaşmayı zorlaştıran dış/dışsal faktör)",
+      "R: Risk veya Bedel (Eylemin karaktere maliyeti)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "İslamiyet Öncesi Türk Edebiyatı",
+    "ad": "Koşuk-Sagu Ayırt Etme Formülü",
+    "ifade": "E = (T_{sagu} \\times 1) + (T_{kosuk} \\times 0)",
+    "ne_zaman_kullanilir": "İslamiyet öncesi Türk edebiyatında, özellikle Sagu ve Koşuk türlerinin karıştırıldığı durumlarda, bir şiir parçasının hangi türe ait olduğunu kesin olarak belirlemek için kullanılır.",
+    "nasil_bulunur": "Şiirdeki ana temayı analiz edin. Eğer metin bir ölüm, yas, övme veya ağıt içeriyorsa T_{sagu}=1 olur. Eğer metin aşk, doğa güzelliği, av veya şölen içeriyorsa T_{kosuk}=1 olur. Formül, sadece Sagu temalı metinler için 1 sonucunu verir.",
+    "ornek": "Bir metinde 'Güneş battı, yıldızlar söndü, yiğit öldü' gibi ifadeler varsa T_{sagu}=1, T_{kosuk}=0 olur. E = (1*1) + (0*0) = 1. Sonuç 1 ise tür Sagudur.",
+    "ipucu": "Sagu = Ölüm (Sessizlik/Yas), Koşuk = Yaşam (Aşk/Doğa). 'S' harfi 'Sessizlik' (Ölüm) ile, 'K' harfi 'Kıvılcım' (Aşk/Heyecan) ile eşleştirilebilir.",
+    "id": "7c2c23ef81e1d319ab58",
+    "subject": "TDE",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "E: Eserin türü (1 ise Sagu, 0 ise Koşuk)",
+      "T_{sagu}: Ölüm/Ölüm sonrası teması var mı? (Var ise 1, yok ise 0)",
+      "T_{kosuk}: Aşk/Doğa/Av teması var mı? (Var ise 1, yok ise 0)"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Servet-i Fünun Edebiyatı",
+    "ad": "Sanat İçin Sanat ve Ağdalı Dil Dengesi",
+    "ifade": "S_{dil} \\propto \\frac{1}{Halk \\cdot Anlaşılırlık}",
+    "ne_zaman_kullanilir": "Servet-i Fünun şairlerinin (özellikle Tevfik Fikret ve Cenap Şahabettin) neden 'sanat için sanat' ilkesini benimsediğini ve neden halktan kopuk, ağır bir dil kullandığını analiz ederken kullanılır.",
+    "nasil_bulunur": "Servet-i Fünun döneminde siyasi baskılar (II. Abdülhamid dönemi) nedeniyle toplumsal konulardan kaçış, bireysel ve estetik konulara yönelimi tetiklemiştir. Bu yönelim, dilin halktan uzaklaşmasına ve Arapça-Farsça tamlamaların yoğunlaşmasına yol açmıştır. Formül, dilin süslenmesi ile halkın onu anlama kapasitesi arasındaki ters orantıyı gösterir.",
+    "ornek": "Cenap Şahabettin'in 'Tamat' adlı şiirindeki 'Mevsim-i baharın en tatlı bir saati...' gibi ifadeler, halkın günlük konuşma dilinden uzak, estetik kaygılarla süslenmiş örneklerdir. Bu durum, S_{dil} değerinin yüksek, Anlaşılırlık değerinin ise düşük olduğunu gösterir.",
+    "ipucu": "Servet-i Fünun'u hatırlamak için 'S' harfini 'Süslü' ve 'Sanat' olarak düşünün. Halktan kopukluk, dilin ağırlaşmasıyla doğru orantılıdır.",
+    "id": "40ca0309c1e85aa0d003",
+    "subject": "TDE",
+    "seviye": "lise",
+    "tip": "kural",
+    "degiskenler": [
+      "S_{dil}: Dilin süslü ve ağır olma derecesi",
+      "Halk: Halkın edebiyata erişim ve anlama kapasitesi",
+      "Anlaşılırlık: Metnin okuyucu tarafından kavranma kolaylığı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  },
+  {
+    "konu": "Milli Edebiyat",
+    "ad": "Hece Ölçüsü ve Durak Uyum Formülü",
+    "ifade": "H_{toplam} = \\sum_{i=1}^{n} d_i \\quad \\text{ve} \\quad d_i \\in \\{4, 5, 6, 7\\}",
+    "ne_zaman_kullanilir": "Milli Edebiyat dönemi (özellikle Halk Edebiyatı etkisindeki şairler ve Cumhuriyet dönemi hececi şairler) şiirlerinde vezin analizi yaparken, dizenin hece ölçüsüne uygunluğunu ve durak yapısını kontrol etmek için kullanılır.",
+    "nasil_bulunur": "1. Dizeyi sesli harflere göre hecelere ayırın. 2. Toplam hece sayısını (H_toplam) bulun. 3. Dizeyi anlamsal veya ritmik olarak duraklara (genellikle 4+4+3, 4+3+4, 6+5, 7+7 gibi) ayırın. 4. Her duraktaki hece sayısını (d_i) belirleyin. 5. Durak hece sayılarının toplamının, toplam hece sayısına eşit olup olmadığını kontrol edin.",
+    "ornek": "Dize: \"Yıldızlar sönüyor gökyüzünde\" (11 hece). Durak analizi: \"Yıl-dız-lar-sö-nü-yor\" (6) + \"gök-yü-zün-de\" (5). Formül kontrolü: d_1=6, d_2=5. H_toplam = 6 + 5 = 11. Kalıp: 6+5.",
+    "ipucu": "Milli Edebiyat'ta hece ölçüsü, aruz ölçüsüne tepki olarak benimsenmiştir. En yaygın kalıplar 7'li, 8'li ve 11'li hecedir. 11'li hecede duraklar genellikle 6+5 veya 4+4+3 şeklindedir. Duraklar, anlamı bölmeyecek şekilde yerleştirilmelidir.",
+    "id": "d0ddf18ecc5a86b78e8c",
+    "subject": "TDE",
+    "seviye": "lise",
+    "tip": "formul",
+    "degiskenler": [
+      "H_{toplam}: Dizenin toplam hece sayısı",
+      "d_i: i. duraktaki hece sayısı",
+      "n: Dizedeki durak sayısı"
+    ],
+    "kaynak": "EVREN-çift-doğrulama"
+  }
+]
