@@ -40,15 +40,14 @@ export function setAccentColor(colorKey: string) {
   writeString(StorageKeys.ACCENT_COLOR, colorKey);
 
   const cfg = ACCENT_COLORS[colorKey];
+  document.documentElement.dataset.accent = colorKey;
   document.documentElement.style.setProperty('--user-accent', cfg.light);
   document.documentElement.style.setProperty('--user-accent-dark', cfg.dark);
-
-  const btn = document.getElementById('btnConsoleColorCycle');
-  const svg = btn?.querySelector('svg');
-  if (svg) svg.style.color = cfg.light;
-  const dot = document.getElementById('consoleAccentDot');
-  if (dot) dot.style.backgroundColor = cfg.light;
-  if (btn) btn.title = `Vurgu Rengi: ${colorKey} (Değiştirmek için tıkla)`;
+  document.querySelectorAll<HTMLElement>('.ps-swatch-btn').forEach(el => {
+    const active = el.dataset.color === colorKey;
+    el.classList.toggle('is-active', active);
+    el.setAttribute('aria-pressed', String(active));
+  });
 }
 
 export function initAccentColor() {
@@ -61,19 +60,13 @@ export function initAccentColor() {
 /* ==================== TEMA (THEME) ==================== */
 export function setThemeMode(mode: 'dark' | 'light') {
   const isDark = mode === 'dark';
-  if (isDark) {
-    document.body.classList.add('dark-mode');
-  } else {
-    document.body.classList.remove('dark-mode');
-  }
+  document.body.classList.toggle('dark-mode', isDark);
   writeString(StorageKeys.THEME, isDark ? 'dark' : 'light');
-
-  const btn = document.getElementById('btnConsoleThemeCycle');
-  if (btn) {
-    const label = btn.querySelector('span');
-    if (label) label.textContent = isDark ? 'Tema: Koyu' : 'Tema: Açık';
-    btn.title = isDark ? 'Koyu Tema (Açık Temaya Geç)' : 'Açık Tema (Koyu Temaya Geç)';
-  }
+  document.querySelectorAll<HTMLElement>('.ps-theme-btn').forEach(el => {
+    const active = el.dataset.theme === mode;
+    el.classList.toggle('is-active', active);
+    el.setAttribute('aria-pressed', String(active));
+  });
 }
 
 export function initTheme() {

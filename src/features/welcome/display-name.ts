@@ -37,6 +37,15 @@ export function openDisplayNameEditor(): void {
   input.select();
 }
 
+export function copyProfileHandle(el: HTMLElement): void {
+  const handle = el.dataset.handle;
+  if (!handle || !navigator.clipboard?.writeText) return;
+  void navigator.clipboard.writeText(handle).then(() => {
+    el.classList.add('is-copied');
+    window.setTimeout(() => el.classList.remove('is-copied'), 1500);
+  });
+}
+
 export function closeDisplayNameEditor(): void {
   const editor = document.getElementById('displayNameEditor');
   const profileDisplay = document.getElementById('profileUserNameDisplay');
@@ -81,10 +90,17 @@ export async function saveDisplayName(): Promise<void> {
     const display = document.getElementById('authUserNameDisplay');
     if (display) display.textContent = formatted;
     const profileDisplay = document.getElementById('profileUserNameDisplay');
-    if (profileDisplay) profileDisplay.textContent = formatted;
+    if (profileDisplay) {
+      profileDisplay.textContent = rawName;
+      profileDisplay.classList?.remove('is-placeholder');
+    }
     const avatar = document.querySelector<HTMLElement>('#profileScreen .ps-avatar');
     if (avatar) avatar.textContent = rawName.split(/\s+/).slice(0, 2).map(part => part[0]?.toLocaleUpperCase('tr-TR') ?? '').join('');
-    closeDisplayNameEditor();
+    if (button?.classList) {
+      button.classList.add('is-saved');
+      if (typeof window !== 'undefined') window.setTimeout(() => button.classList.remove('is-saved'), 1500);
+    }
+    if (document.getElementById('displayNameEditor')?.dataset?.inline !== '1') closeDisplayNameEditor();
   } finally { if (button) button.disabled = false; }
 }
 

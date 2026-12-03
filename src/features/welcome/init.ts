@@ -1,7 +1,7 @@
 import { consumeRecoveryTokenFromLocation } from './auth-recovery.ts';
 import { canStudyLocally, enterGuestMode, isStudyGeneration } from './study-session.ts';
 import { registerActions } from '../../app/actions.ts';
-import { openDisplayNameEditor, closeDisplayNameEditor, saveDisplayName, promptMissingFullNameIfNeeded } from './display-name.ts';
+import { openDisplayNameEditor, closeDisplayNameEditor, copyProfileHandle, saveDisplayName, promptMissingFullNameIfNeeded } from './display-name.ts';
 import { notifyStateChange, onStateChange, state, store } from '../../app/state.ts';
 import type { OpenRoom } from '../../data/classroom.ts';
 import { writeString } from '../../app/storage.ts';
@@ -244,6 +244,7 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
     'welcome-edit-name': () => openDisplayNameEditor(),
     'welcome-save-name': () => saveDisplayName(),
     'welcome-cancel-name': () => closeDisplayNameEditor(),
+    'copy-profile-handle': el => copyProfileHandle(el),
     'welcome-cancel-auth': () => hideAuthModal(),
     'welcome-submit-auth': () => void submitAuth(),
     'welcome-toggle-auth-mode': () => toggleAuthMode(),
