@@ -20,6 +20,15 @@ export function initSubjects(): void {
   if (initialized) return;
   initialized = true;
   initQuestionSourceToggle(setSubject, renderDrawerSelectorBar);
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (document.getElementById('drawerOverlay')?.classList.contains('open')) {
+        event.preventDefault();
+        closeSubjectDrawer();
+      }
+    });
+  }
   registerActions({
     'open-subject-drawer': () => {
       if (state.bookletFilterMode !== 'all' || state.contentViewMode === 'notes') {

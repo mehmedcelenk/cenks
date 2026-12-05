@@ -32,9 +32,7 @@ function renderIcon(name: string, x: number, y: number, color = '#f8fafc'): stri
     case 'pen': return `<g ${g}><path d="M-6 6 L-2 5 L6 -3 L3 -6 L-5 2 Z"/><path d="M1 -4 L4 -1"/></g>`;
     case 'laser': return `<g ${g}><circle cx="0" cy="0" r="3" fill="${color}" stroke="none"/><path d="M0 -8 V-5 M0 5 V8 M-8 0 H-5 M5 0 H8"/></g>`;
     case 'highlighter': return `<g ${g}><path d="M-5 5 L3 -5 L6 -2 L-2 6 Z"/><path d="M-6 6 H0"/></g>`;
-    case 'eraser': return `<g ${g}><path d="M-2 5 L6 -3 L2 -7 L-6 1 L-4 5 Z"/><path d="M-5 5 H6"/></g>`;
-    case 'paper': return `<g ${g}><rect x="-5" y="-6" width="10" height="12" rx="1.5"/><path d="M-2.5 -2 H2.5 M-2.5 1.5 H2.5"/></g>`;
-    case 'screen': return `<g ${g}><rect x="-6.5" y="-5" width="13" height="9" rx="1.5"/><path d="M-2.5 7 H2.5"/></g>`;
+    case 'help': return `<g ${g}><circle cx="0" cy="0" r="7"/><path d="M-2.2 -2.2 A2.4 2.4 0 1 1 0 1.4 V2.4"/><circle cx="0" cy="4.6" r="0.7" fill="${color}" stroke="none"/></g>`;
     case 'palette': return `<g ${g}><circle cx="-3.5" cy="-2" r="2.2" fill="#2563eb" stroke="none"/><circle cx="3.5" cy="-2" r="2.2" fill="#f97316" stroke="none"/><circle cx="0" cy="3.5" r="2.2" fill="#ec4899" stroke="none"/></g>`;
     case 'undo': return `<g ${g}><path d="M-6 -1 H2 A4 4 0 1 1 2 7 H-2"/><path d="M-3 -4 L-6 -1 L-3 2"/></g>`;
     case 'redo': return `<g ${g}><path d="M6 -1 H-2 A4 4 0 1 0 -2 7 H2"/><path d="M3 -4 L6 -1 L3 2"/></g>`;

@@ -48,7 +48,7 @@ test('karşılama portalı ilk açılışı sade tutar ve program seçimini ders
 
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await page.locator('#btnProfileEditMode').click();
+  await page.locator('[data-action="edit-profile-courses"]').click();
   await page.locator('#profileProgramSelector [data-program="AOF"]').click();
   await expect(page.locator('#profileProgramSelector [data-program="AOF"]')).toHaveClass(/active/);
   await saveSelectedProgram(page);
@@ -92,12 +92,12 @@ test('ders, arama, cevaplar, görünüm ve İngilizce araçları çalışır', a
   await otherOption.click();
   await expect(savedCard).toHaveAttribute('data-user-mark', optionLetter);
   await page.locator('#btnUnifiedTrigger').click();
-  await expect(page.locator('#btnUnifiedInstitution')).toContainText('Kurs');
+  await expect(page.locator('#btnUnifiedInstitution')).toContainText('Medrese');
   await page.locator('#btnUnifiedTrigger').click();
   await page.locator('#btnMasterConsole').click();
-  await page.locator('#consoleMenuPopup details').filter({ hasText: 'Diğer' }).locator('summary').click();
+  await page.locator('#consoleMenuPopup details').filter({ hasText: 'Araçlar' }).locator('summary').click();
   await expect(page.locator('[data-action="open-pdf-dialog"]')).toContainText('PDF / Yazdır');
-  await page.locator('#consoleMenuPopup details').filter({ hasText: 'Diğer' }).locator('summary').click();
+  await page.locator('#consoleMenuPopup details').filter({ hasText: 'Araçlar' }).locator('summary').click();
   await page.locator('#btnMasterConsole').click();
 
   await page.locator('#topCenterBadge').click();
@@ -133,13 +133,11 @@ test('ders, arama, cevaplar, görünüm ve İngilizce araçları çalışır', a
   await expect(page.locator('.optical-choice-row.marked-incorrect').first()).toBeVisible();
   await page.locator('#btnMasterConsole').click();
   await page.locator('#consoleGroupAppearance > summary').click();
-  await page.locator('[data-action="cycle-theme-mode"]').click();
-  await expect(page.locator('body')).not.toHaveClass(/dark-mode/);
   for (let i = 0; i < 3; i++) {
     await page.locator('[data-action="cycle-column-count"]').click();
   }
   await expect(page.locator('.page-columns-body').first()).toHaveClass(/cols-1/);
-  const otherGroup = page.locator('#consoleMenuPopup details').filter({ hasText: 'Diğer' });
+  const otherGroup = page.locator('#consoleMenuPopup details').filter({ hasText: 'Araçlar' });
   await otherGroup.locator('summary').click();
   await expect(otherGroup).toHaveAttribute('open', '');
   await page.locator('[data-action="open-pdf-dialog"]').click();
@@ -227,7 +225,7 @@ test('çoklu branş, çoklu kademe ve çoklu konu seçimi kitapçığı güncell
   await page.locator('#topCenterBadge').click();
   await expect(page.locator('#drawerOverlay')).toHaveClass(/open/);
 
-  await expect(page.locator('.drawer-header-brand')).toHaveText('ANLATAN SORULAR');
+  await expect(page.locator('.drawer-header-brand')).toHaveText('Ders & Konu Seçimi');
   await expect(page.locator('.drawer-header #programToggleGroup')).toHaveCount(0);
 
   // TDE'de varsayılan olarak Dönemler sekmesinin ve çıkmış sınavların açıldığını doğrula

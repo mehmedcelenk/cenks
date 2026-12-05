@@ -37,3 +37,21 @@ body.setup-required-active .bottom-navigation > .bottom-nav-setup-signout {
   cursor: pointer;
 }
 
+.welcome-org-inline {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--paper-text-muted);
+}
+
+body.setup-required-active .ps-topbar {
+  grid-template-columns: 1fr;
+}
+body.setup-required-active .ps-topbar .ps-title {
+  text-align: left;
+}
+

@@ -7,7 +7,7 @@ import type { OpenRoom } from '../../data/classroom.ts';
 import { writeString } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import {
-  hideAuthModal, showAuthModal, toggleAuthMode, setAuthMode, submitAuth, handleSignOut,
+  hideAuthModal, showAuthModal, toggleAuthMode, setAuthMode, startSignupWithIdentifier, submitAuth, handleSignOut,
   isAuthenticated, getActiveSession, syncCloudProgress, refreshInstitutionStats,
 } from './auth-modal.ts';
 import {
@@ -182,7 +182,7 @@ export async function resumeSavedSession(initialMode: 'all' | 'rematch' | 'insti
 }
 
 function bindWelcomeInputs(): void {
-  ['authEmailInput', 'authPasswordInput', 'authPasswordConfirmInput', 'authFullNameInput', 'authUsernameInput'].forEach(id => {
+  ['authEmailInput', 'authPasswordInput', 'authPasswordConfirmInput', 'authFirstNameInput', 'authLastNameInput', 'authUsernameInput'].forEach(id => {
     document.getElementById(id)?.addEventListener('keydown', event => {
       if (event.key === 'Enter') void submitAuth();
     });
@@ -239,6 +239,7 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
     'welcome-set-auth-forgot': () => setAuthMode('forgot'),
     'welcome-set-auth-signin': () => setAuthMode('signin'),
     'welcome-set-auth-signup': () => setAuthMode('signup'),
+    'welcome-start-signup-with-id': () => startSignupWithIdentifier(),
     'welcome-enter-guest': () => enterGuestMode(),
     'welcome-open-auth': () => { closeProfileMenu(); closeProfileScreen(); showAuthModal('signin'); },
     'welcome-edit-name': () => openDisplayNameEditor(),

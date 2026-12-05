@@ -15,8 +15,10 @@ export type RadialSelection =
   | { kind: 'color'; color: PenColorDef }
   | { kind: 'mode'; mode: PenMode }
   | { kind: 'width'; widthIdx: number }
+  | { kind: 'undo' }
   | { kind: 'redo' }
   | { kind: 'clear' }
+  | { kind: 'help' }
   | { kind: 'close' };
 
 export interface RadialPointerState {
@@ -99,10 +101,10 @@ export function getRing2Items(cat: RadialCategoryId, ctx: RadialRenderContext): 
   }
   if (cat === 'pens') {
     return [
-      { label: 'Fosfor', sub: 'Vurgula', active: ctx.mode === 'highlighter', icon: 'highlighter', selection: { kind: 'mode', mode: 'highlighter' } },
-      { label: 'Silgi', sub: 'Sil', active: ctx.mode === 'eraser', icon: 'eraser', selection: { kind: 'mode', mode: 'eraser' } },
+      { label: 'Geri Al', sub: 'Son hamle', icon: 'undo', selection: { kind: 'undo' } },
       { label: 'Yinele', sub: 'İleri al', icon: 'redo', selection: { kind: 'redo' } },
       { label: 'Temizle', sub: 'Tümünü sil', icon: 'clear', selection: { kind: 'clear' } },
+      { label: 'Kılavuz', sub: 'Kullanım', icon: 'help', selection: { kind: 'help' } },
       { label: 'Uç', sub: 'Dışa sürükle', icon: `w${ctx.widthIdx}`, ring3Group: 'widths' },
     ];
   }

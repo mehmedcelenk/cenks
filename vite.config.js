@@ -27,6 +27,8 @@ export default defineConfig(({ mode }) => {
   build: {
     outDir: 'dist',
     emptyOutDir: false,
+    target: ['es2020', 'safari14', 'chrome87', 'firefox78'],
+    cssTarget: ['safari14', 'chrome87'],
     rollupOptions: {
       input: {
         app: path.resolve(root, 'src/main.js'),

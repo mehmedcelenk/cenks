@@ -69,6 +69,8 @@ function animateFlip(el: HTMLElement, before: DOMRect): void {
 }
 
 function settleDock(nav: HTMLElement, x: number, y: number): void {
+  // Kapalı (top) modda veya mobilde yan raya yapışıp testi daraltma; serbest yüzen overlay kal.
+  if (document.body.dataset.dockCollapsed === 'true' || window.innerWidth <= 768) return;
   const rect = nav.getBoundingClientRect();
   const edge = findCloseEdge(x, y, rect.width, rect.height);
   if (!edge) return;

@@ -1,4 +1,4 @@
-export type PenMode = 'pen' | 'laser' | 'highlighter' | 'eraser';
+export type PenMode = 'pen' | 'laser' | 'highlighter';
 
 export interface PenColorDef {
   readonly id: string;
@@ -9,6 +9,8 @@ export interface PenColorDef {
 
 export const PEN_HOLD_MS = 420;
 export const LASER_HOLD_MS = 1000;
+export const HIGHLIGHTER_COLOR = '#fde047';
+export const LASER_COLOR = '#ef4444';
 export const PEN_WIDTHS: readonly number[] = [2.6, 4.8, 8.6];
 export const PEN_WIDTH_LABELS: readonly string[] = ['İnce', 'Orta', 'Kalın'];
 
@@ -34,4 +36,18 @@ export const EXTRA_PEN_COLORS: readonly PenColorDef[] = [
 export function resolvePenColorHex(color: PenColorDef, isDark = false): string {
   if (!color.adaptive) return color.hex;
   return isDark ? '#f8fafc' : '#0f172a';
+}
+
+/** Çift tık döngüsü: Kalem → Lazer → Fosfor → Kalem. */
+export function getNextPenMode(mode: PenMode): PenMode {
+  if (mode === 'pen') return 'laser';
+  if (mode === 'laser') return 'highlighter';
+  return 'pen';
+}
+
+/** Aktif aracın çizim rengi (Lazer hep kırmızı, Fosfor hep sarı). */
+export function getEffectivePenColor(mode: PenMode, penColor: string): string {
+  if (mode === 'laser') return LASER_COLOR;
+  if (mode === 'highlighter') return HIGHLIGHTER_COLOR;
+  return penColor;
 }

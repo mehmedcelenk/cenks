@@ -115,6 +115,24 @@ export async function checkUsernameAvailable(username: string, timeoutMs = 5000)
   }
 }
 
+export async function checkIdentifierExists(identifier: string, timeoutMs = 5000): Promise<'exists' | 'not_found' | 'error'> {
+  const clean = identifier.trim();
+  if (!clean) return 'not_found';
+  const config = getSupabaseConfig();
+  if (!config) return 'error';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${config.url}/rest/v1/rpc/find_email_by_identifier`, {
+      method: 'POST', headers: { apikey: config.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier: clean }), signal: controller.signal,
+    });
+    if (!res.ok) return 'error';
+    const found = await res.json();
+    return typeof found === 'string' && found.includes('@') ? 'exists' : 'not_found';
+  } catch { return 'error'; } finally { clearTimeout(timer); }
+}
+
 export async function signInWithEmail(
   identifier: string,
   password: string,

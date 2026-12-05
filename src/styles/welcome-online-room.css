@@ -16,9 +16,11 @@ body.online-screen-active #bookletZoomIndicator { display: none !important; }
   color: var(--paper-text);
   overflow-x: hidden;
 }
-body[data-dock-position="top"] .online-screen { padding-top: calc(20px + var(--safe-top) + var(--dock-bar-clearance)); }
-body[data-dock-position="left"] .online-screen { padding-left: calc(16px + var(--safe-left) + var(--dock-rail-clearance)); }
-body[data-dock-position="right"] .online-screen { padding-right: calc(16px + var(--safe-right) + var(--dock-rail-clearance)); }
+@media (min-width: 769px) {
+  body:not([data-dock-collapsed="true"])[data-dock-position="top"] .online-screen { padding-top: calc(20px + var(--safe-top) + var(--dock-bar-clearance)); }
+  body:not([data-dock-collapsed="true"])[data-dock-position="left"] .online-screen { padding-left: calc(16px + var(--safe-left) + var(--dock-rail-clearance)); }
+  body:not([data-dock-collapsed="true"])[data-dock-position="right"] .online-screen { padding-right: calc(16px + var(--safe-right) + var(--dock-rail-clearance)); }
+}
 
 .online-room-dialog {
   width: min(580px, 100%);

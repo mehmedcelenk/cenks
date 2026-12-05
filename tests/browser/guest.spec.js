@@ -22,8 +22,13 @@ async function server(context, options) {
     }
     return route.fulfill({ json: {
       access_token: `token-${id}`, refresh_token: `refresh-${id}`, expires_in: 86400,
-      user: { id, email, user_metadata: { username: id } },
+      user: { id, email, user_metadata: { username: id, display_name: `${id} Demo` } },
     } });
+  });
+  await context.route('**/rest/v1/user_profiles**', async route => {
+    const idParam = new URL(route.request().url()).searchParams.get('id') || '';
+    const id = idParam.replace(/^eq\./, '') || 'student';
+    return route.fulfill({ json: [{ id, username: id, display_name: `${id} Demo`, account_role: 'student' }] });
   });
   await context.route('**/rest/v1/user_progress**', async route => {
     if (route.request().method() === 'POST') {
@@ -44,7 +49,8 @@ async function server(context, options) {
   });
   context.on('request', request => {
     if (request.method() !== 'GET' && request.url().includes('/rest/v1/rpc/')
-      && !request.url().endsWith('/get_institution_question_stats')) {
+      && !request.url().endsWith('/get_institution_question_stats')
+      && !request.url().endsWith('/find_email_by_identifier')) {
       writes.push({ rpc: request.url(), body: request.postDataJSON() });
     }
   });
@@ -82,9 +88,11 @@ async function resume(page) {
 }
 async function signIn(page, id) {
   await page.locator('#authEmailInput').fill(`${id}@example.test`);
+  const inlineGo = page.locator('#btnAuthContinueInline');
+  if (await inlineGo.isVisible().catch(() => false)) await inlineGo.click();
   await page.locator('#authPasswordInput').fill('password123');
-  await page.locator('[data-action="welcome-submit-auth"]').click();
-  await expect(page.locator('#authUserNameDisplay')).toHaveText(id);
+  await page.locator('#btnAuthSubmit').click();
+  await expect(page.locator('#authUserNameDisplay')).toHaveText(`${id} Demo`);
 }
 async function answerFirst(page) {
   const option = page.locator('.optical-choice-row').first();
@@ -244,8 +252,9 @@ test('misafire geri dönülünce geciken giriş yanıtı hesap oturumu açamaz',
   await page.locator('#consoleMenuPopup [data-action="welcome-open-auth"]').click();
   const gate = remote.holdAuth();
   await page.locator('#authEmailInput').fill('student@example.test');
+  await page.locator('#btnAuthContinueInline').click();
   await page.locator('#authPasswordInput').fill('password123');
-  await page.locator('[data-action="welcome-submit-auth"]').click();
+  await page.locator('#btnAuthSubmit').click();
   await gate.requested;
   await page.locator('[data-action="welcome-enter-guest"]').click();
   gate.release();
@@ -263,7 +272,7 @@ test('başka sekmede hesap değişimi bekleyen cevap zamanlayıcısını iptal e
   await expect.poll(() => remote.writes.length).toBeGreaterThan(0);
   const other = await context.newPage();
   await other.goto('/');
-  await expect(other.locator('#authUserNameDisplay')).toHaveText('student');
+  await expect(other.locator('#authUserNameDisplay')).toHaveText('student Demo');
   await startStudy(page);
   const clockStart = Date.now();
   await page.clock.install({ time: clockStart });
@@ -280,7 +289,7 @@ test('başka sekmede hesap değişimi bekleyen cevap zamanlayıcısını iptal e
   await other.locator('[data-action="welcome-signout"]').click();
   await expect(other.locator('#welcomeAuthSection')).toBeVisible();
   await signIn(other, 'other');
-  await expect(page.locator('#authUserNameDisplay')).toHaveText('other');
+  await expect(page.locator('#authUserNameDisplay')).toHaveText('other Demo');
   await page.clock.runFor(2000);
   await expect.poll(() => remote.writes.filter(write => write.user_id === 'other').length).toBeGreaterThan(0);
   expect(remote.writes.filter(write => write.user_id === 'other').every(write => Object.keys(write.choices).length === 0)).toBe(true);

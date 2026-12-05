@@ -1,4 +1,5 @@
 import { onStateChange, state } from '../../app/state.ts';
+import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { getActiveSession, isGuest, isStudyGeneration } from './study-session.ts';
 import { renderOrganizationCardSection } from './organization-card-view.ts';
 import { getOrganizationCardState } from './organization-controller.ts';
@@ -136,6 +137,7 @@ async function runRoomSubmit(mode: 'create' | 'join', task: () => Promise<void>)
   const generation = state.studyGeneration;
   modalState.pendingAction = mode;
   modalState.actionError = '';
+  setBusyOverlay(true, mode === 'create' ? 'Sınıf kuruluyor…' : 'Sınıfa katılınıyor…');
   render();
   try {
     await task();
@@ -147,6 +149,7 @@ async function runRoomSubmit(mode: 'create' | 'join', task: () => Promise<void>)
     modalState.actionError = error instanceof Error ? error.message : 'İşlem tamamlanamadı.';
     void refreshOpenRooms();
   } finally {
+    setBusyOverlay(false);
     if (isStudyGeneration(generation)) {
       modalState.pendingAction = null;
       render();

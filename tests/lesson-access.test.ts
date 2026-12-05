@@ -10,7 +10,7 @@ const question: Question = {
   secenekler: { A: '1', B: '2', C: '3', D: '4' }, dogru_cevap: 'B',
 };
 
-test('İHÖ yalnız kesin veya kayıtlı cevapla kullanılabilir, taslak yeterli değildir', async () => {
+test('İHÖ özellik çubuğunda gizlidir ve taslak cevapla açılmaz', async () => {
   initLessons();
   store.clearAllUserMarkedChoices(false);
   store.clearAllPendingChoices();
@@ -19,7 +19,7 @@ test('İHÖ yalnız kesin veya kayıtlı cevapla kullanılabilir, taslak yeterli
   await openQuestionLesson(question.id);
   assert.equal(state.userMarkedChoices[question.id], undefined);
   store.setUserMarkedChoice(question.id, 'A', false);
-  assert.match(renderToolbarExtraHooks(question), /İHÖ/);
+  assert.equal(renderToolbarExtraHooks(question), '');
   store.removeUserMarkedChoice(question.id, false);
   assert.equal(renderToolbarExtraHooks(question), '');
   store.clearAllPendingChoices();

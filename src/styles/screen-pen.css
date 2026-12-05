@@ -99,3 +99,66 @@
 @media (prefers-reduced-motion: reduce) {
   .screen-pen-radial.is-open, .screen-pen-hold-ring, .screen-pen-snap-pulse { animation: none; }
 }
+
+/* Kalem Kullanım Kılavuzu Modalı (iOS Buzlu Cam) */
+.screen-pen-help-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.screen-pen-help-card {
+  width: min(440px, 100%);
+  max-height: min(82vh, 620px);
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(18, 18, 22, 0.88);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  color: #f8fafc;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.screen-pen-help-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+.screen-pen-help-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  cursor: pointer;
+  font-size: 14px;
+}
+.screen-pen-help-close:hover { background: rgba(255, 255, 255, 0.2); }
+.screen-pen-help-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.screen-pen-help-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.screen-pen-help-list strong { font-size: 13px; font-weight: 750; color: #ffffff; }
+.screen-pen-help-list span { font-size: 12px; line-height: 1.45; color: #a1a1aa; }

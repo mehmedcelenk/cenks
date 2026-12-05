@@ -83,9 +83,12 @@ export function initAppUpdate(room: RoomStatus): void {
     } finally { checking = false; }
   }
 
-  room.subscribe(render);
+  room.subscribe(() => {
+    if (available && !busy() && attemptedRelease !== available) reload();
+    else render();
+  });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) void check(true); });
-  window.addEventListener('online', () => { void check(false); });
-  window.setInterval(() => { void check(false); }, interval);
+  window.addEventListener('online', () => { void check(true); });
+  window.setInterval(() => { void check(true); }, interval);
   void check(true);
 }

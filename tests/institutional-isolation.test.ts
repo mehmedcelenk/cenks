@@ -125,3 +125,22 @@ test('kurumsal personel hesabında yıldız, seri ve rövanş verisi üretilmez'
     globalThis.localStorage = prevStorage;
   }
 });
+
+import {
+  canAcceptRoomAnswerEvent,
+  resetRoomAnswerGuard,
+  ROOM_ANSWER_COOLDOWN_MS,
+} from '../src/features/classroom/room-answer-events.ts';
+
+test('canAcceptRoomAnswerEvent canlı sınıfta hızlı spam ve aynı soru tekrarını engeller', () => {
+  resetRoomAnswerGuard();
+  const t0 = 10_000;
+  assert.equal(canAcceptRoomAnswerEvent(1, t0), true);
+  // Aynı soru tekrar gönderilemez
+  assert.equal(canAcceptRoomAnswerEvent(1, t0 + ROOM_ANSWER_COOLDOWN_MS + 100), false);
+  // Cooldown dolmadan farklı soru da spam olarak engellenir
+  assert.equal(canAcceptRoomAnswerEvent(2, t0 + 500), false);
+  // Cooldown dolunca farklı soru kabul edilir
+  assert.equal(canAcceptRoomAnswerEvent(2, t0 + ROOM_ANSWER_COOLDOWN_MS), true);
+  resetRoomAnswerGuard();
+});

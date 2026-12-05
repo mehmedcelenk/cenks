@@ -210,13 +210,13 @@ export function createTwoFingerScroller(): TwoFingerScroller {
   };
 }
 
-export type TapOutcome = 'none' | 'undo' | 'redo' | 'redo-twice';
+export type TapOutcome = 'none' | 'cycle';
 
 export function createTapGestureTracker() {
-  let count = 0, lastAt = 0, lastX = 0, lastY = 0, hadRedoBefore2 = false, armedToggle = false;
+  let count = 0, lastAt = 0, lastX = 0, lastY = 0, armedToggle = false;
   return {
-    armOnDown(x: number, y: number, now: number, canToggle: boolean) {
-      armedToggle = count === 1 && canToggle && now - lastAt <= 360 && Math.hypot(x - lastX, y - lastY) <= 28;
+    armOnDown(x: number, y: number, now: number) {
+      armedToggle = count === 1 && now - lastAt <= 360 && Math.hypot(x - lastX, y - lastY) <= 28;
     },
     consumeDragToggle(): boolean {
       if (!armedToggle) return false;
@@ -225,12 +225,11 @@ export function createTapGestureTracker() {
     },
     clearArm() { armedToggle = false; },
     reset() { count = 0; lastAt = 0; armedToggle = false; },
-    registerTap(x: number, y: number, now: number, canRedo: boolean): TapOutcome {
+    registerTap(x: number, y: number, now: number): TapOutcome {
       const near = now - lastAt <= 300 && Math.hypot(x - lastX, y - lastY) <= 24;
       count = near ? count + 1 : 1;
       lastAt = now; lastX = x; lastY = y;
-      if (count === 2) { hadRedoBefore2 = canRedo; return 'undo'; }
-      if (count >= 3) { count = 0; lastAt = 0; return hadRedoBefore2 ? 'redo-twice' : 'redo'; }
+      if (count >= 2) { count = 0; lastAt = 0; return 'cycle'; }
       return 'none';
     },
   };

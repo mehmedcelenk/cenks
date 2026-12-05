@@ -29,7 +29,6 @@
   .top-filter-label,
   .top-view-label { display: none !important; }
   .btn-top-unified:not(.btn-top-unified-trigger):not(.unified-dropdown-item) .top-unified-label { display: none !important; }
-  .btn-top-unified-trigger .top-unified-label,
   .unified-dropdown-item .top-unified-label { display: inline !important; }
   .btn-top-view svg,
   .btn-top-unified:not(.btn-top-unified-trigger) svg { width: 18px; height: 18px; }

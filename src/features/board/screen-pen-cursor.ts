@@ -1,7 +1,7 @@
-import { PEN_WIDTHS, type PenMode } from '../../shared/pen-tools.ts';
+import { getEffectivePenColor, PEN_WIDTHS, type PenMode } from '../../shared/pen-tools.ts';
 
 export interface PenCursorController {
-  move: (e: PointerEvent, mode: PenMode, color: string, widthIdx: number, hidden: boolean) => void;
+  move: (e: PointerEvent, mode: PenMode | 'eraser', color: string, widthIdx: number, hidden: boolean) => void;
   hide: () => void;
   flashPulse: (x: number, y: number, color: string) => void;
   destroy: () => void;
@@ -15,17 +15,18 @@ export function createPenCursorController(overlay: HTMLElement): PenCursorContro
 
   const hide = () => { el.hidden = true; };
 
-  const move = (e: PointerEvent, mode: PenMode, color: string, widthIdx: number, hidden: boolean) => {
-    if (hidden || e.pointerType === 'touch') { el.hidden = true; return; }
+  const move = (e: PointerEvent, mode: PenMode | 'eraser', color: string, widthIdx: number, hidden: boolean) => {
+    if (hidden || (e.pointerType === 'touch' && mode !== 'eraser')) { el.hidden = true; return; }
     const baseW = PEN_WIDTHS[widthIdx] ?? 4.8;
-    const size = mode === 'eraser' ? 44 : mode === 'highlighter' ? 20 : mode === 'laser' ? 14 : Math.max(10, Math.round(baseW + 6));
+    const size = mode === 'eraser' ? 46 : mode === 'highlighter' ? 20 : mode === 'laser' ? 14 : Math.max(10, Math.round(baseW + 6));
+    const displayColor = mode === 'eraser' ? '#94a3b8' : getEffectivePenColor(mode, color);
     el.hidden = false;
     el.dataset.mode = mode;
     el.style.width = `${size}px`;
     el.style.height = `${size}px`;
     el.style.left = `${e.clientX - size / 2}px`;
     el.style.top = `${e.clientY - size / 2}px`;
-    el.style.setProperty('--nib-color', color);
+    el.style.setProperty('--nib-color', displayColor);
   };
 
   const flashPulse = (x: number, y: number, color: string) => {

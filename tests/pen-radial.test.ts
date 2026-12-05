@@ -3,10 +3,17 @@ import assert from 'node:assert/strict';
 import {
   clampRadialCenter,
   evaluateRadialPointer,
+  getRing2Items,
   RADIAL_SIZE,
   type RadialRenderContext,
 } from '../src/shared/pen-radial.ts';
 import { buildPenRadialMenuSvg } from '../src/shared/pen-radial-svg.ts';
+import {
+  getEffectivePenColor,
+  getNextPenMode,
+  HIGHLIGHTER_COLOR,
+  LASER_COLOR,
+} from '../src/shared/pen-tools.ts';
 
 const baseCtx: RadialRenderContext = {
   mode: 'pen',
@@ -66,4 +73,22 @@ test('pen radial: clampRadialCenter keeps menu inside viewport and SVG renders',
   assert.ok(svg.startsWith('<svg '));
   assert.ok(svg.includes('Araç'));
   assert.ok(svg.includes('Renk'));
+});
+
+test('pen tools: double-tap cycles pen -> laser -> highlighter -> pen with fixed colors', () => {
+  assert.equal(getNextPenMode('pen'), 'laser');
+  assert.equal(getNextPenMode('laser'), 'highlighter');
+  assert.equal(getNextPenMode('highlighter'), 'pen');
+
+  assert.equal(getEffectivePenColor('laser', '#2563eb'), LASER_COLOR);
+  assert.equal(getEffectivePenColor('highlighter', '#2563eb'), HIGHLIGHTER_COLOR);
+  assert.equal(getEffectivePenColor('pen', '#2563eb'), '#2563eb');
+});
+
+test('pen radial: Araç ring has Geri Al and Kılavuz, and no Silgi', () => {
+  const items = getRing2Items('pens', baseCtx);
+  const labels = items.map(i => i.label);
+  assert.ok(labels.includes('Geri Al'));
+  assert.ok(labels.includes('Kılavuz'));
+  assert.ok(!labels.includes('Silgi'));
 });

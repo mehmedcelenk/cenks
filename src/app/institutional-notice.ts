@@ -2,6 +2,7 @@ import { submitInstitutionalLead, type InstitutionalLeadSource } from '../data/o
 import { DEFAULT_STUDENT_TIER_ID, STUDENT_TIERS, type BillingPeriod, type StudentTierId } from '../shared/institutional-pricing.ts';
 import { escapeHtml } from '../shared/escape.ts';
 import { renderPricing, selectionSummary } from './institutional-pricing-view.ts';
+import { bindInstitutionalShowcase, renderInstitutionalShowcase } from './institutional-showcase.ts';
 
 const HEADINGS: Readonly<Record<InstitutionalLeadSource, string>> = {
   welcome: 'Sınıfınızı canlı yönetin, kurumunuzun yanlış haritasını çıkarın.',
@@ -23,6 +24,7 @@ export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource 
       <div class="institutional-intro"><span class="institutional-eyebrow">ANLATAN SORULAR · KURUMSAL</span>
         <h2 id="institutionalModalHeading">${escapeHtml(HEADINGS[feature])}</h2>
         <p>Kurumunuza uygun kapasiteyi ve ödeme planını seçin.</p></div>
+      ${renderInstitutionalShowcase()}
       <div data-modal-view="overview">${renderPricing(DEFAULT_STUDENT_TIER_ID)}</div>
       <form data-modal-view="form" hidden novalidate>
         <p class="institutional-selection" data-selection></p>
@@ -64,8 +66,14 @@ export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource 
     const tierButton = target.closest<HTMLElement>('[data-tier]');
     const nextTier = STUDENT_TIERS.find(item => item.id === tierButton?.dataset.tier);
     if (nextTier && overview) {
-      tier = nextTier.id; overview.innerHTML = renderPricing(tier);
+      tier = nextTier.id; overview.innerHTML = renderPricing(tier, period);
       overview.querySelector<HTMLElement>(`[data-tier="${tier}"]`)?.focus();
+    }
+    const periodButton = target.closest<HTMLElement>('[data-period-toggle]');
+    if (periodButton && overview) {
+      period = periodButton.dataset.periodToggle === 'monthly' ? 'monthly' : 'education_term';
+      overview.innerHTML = renderPricing(tier, period);
+      overview.querySelector<HTMLElement>(`[data-period-toggle="${period}"]`)?.focus();
     }
     const actionButton = target.closest<HTMLElement>('[data-modal-action]');
     const action = actionButton?.dataset.modalAction;
@@ -93,6 +101,7 @@ export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource 
     if (success) { success.hidden = false; success.focus(); }
   });
   document.body.appendChild(overlay);
+  bindInstitutionalShowcase(overlay);
   document.addEventListener('keydown', onKeydown, true);
   overlay.querySelector<HTMLElement>('[data-modal-action="close"]')?.focus();
 }

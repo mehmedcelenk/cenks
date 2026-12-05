@@ -1,0 +1,116 @@
+/* Eski iOS (<16.2) / Android WebView (<111) color-mix fallback'leri ve dar Android ekran korumaları */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .welcome-org-card,
+  .ps-org-card,
+  .ps-org-inactive-banner,
+  .online-room-dialog,
+  .institutional-modal,
+  .institutional-plan,
+  .institutional-tier,
+  .welcome-dialog,
+  .vocab-tooltip,
+  .translation-card {
+    background: var(--paper-bg);
+    border-color: var(--paper-border);
+  }
+
+  .institutional-plan-pro,
+  .institutional-tier[aria-pressed='true'] {
+    border-color: var(--brand-accent);
+  }
+
+  .bottom-navigation button:hover,
+  .bottom-navigation .btn-top-unified-trigger:hover {
+    background: rgba(59, 130, 246, 0.12) !important;
+  }
+
+  .vocab-word,
+  .xray-term {
+    background: rgba(59, 130, 246, 0.14);
+  }
+}
+
+@media (max-width: 390px) {
+  .bottom-navigation {
+    gap: 2px;
+    padding: 5px 6px;
+    max-width: calc(100vw - 12px);
+  }
+
+  .bottom-navigation .bottom-nav-home,
+  .bottom-navigation .bottom-nav-subject,
+  .bottom-navigation .bottom-nav-questions,
+  .bottom-navigation .bottom-nav-profile,
+  .bottom-navigation .top-room-pill,
+  body:not(.auth-gate-active) .bottom-navigation .btn-square-console,
+  .bottom-navigation .btn-top-unified-trigger {
+    width: 38px;
+    min-width: 38px;
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .welcome-card,
+  .ps-container,
+  .online-room-dialog,
+  .institutional-modal {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .welcome-auth-links,
+  .ps-identity-row,
+  .ps-org-head,
+  .online-room-controls {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+}
+
+.app-busy-overlay[hidden] { display: none !important; }
+.app-busy-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 10, 16, 0.56);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  cursor: wait;
+}
+.app-busy-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 26px;
+  border-radius: 16px;
+  background: var(--paper-bg);
+  border: 1px solid var(--paper-border);
+  color: var(--paper-text);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+}
+.app-busy-spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 3px solid rgba(125, 125, 125, 0.28);
+  border-top-color: var(--brand-accent);
+  animation: app-busy-spin 0.75s linear infinite;
+}
+@keyframes app-busy-spin {
+  to { transform: rotate(360deg); }
+}

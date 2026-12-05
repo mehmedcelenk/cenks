@@ -39,32 +39,48 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
       <!-- GİRİŞ / KAYIT BÖLÜMÜ (Giriş yapılmamışken direkt ekranda görünür) -->
       <section class="welcome-auth-section" id="welcomeAuthSection" aria-label="Kullanıcı Girişi">
         <h2 id="authRecoveryTitle" hidden>Yeni Şifre Belirle</h2>
-        <p class="welcome-auth-lead" id="authNoticeText">Hesabınla giriş yap veya misafir olarak çalış.</p>
+        <div class="welcome-auth-head" id="authHeadRow" hidden>
+          <button type="button" id="btnAuthBackToSignin" class="welcome-auth-back" data-action="welcome-set-auth-signin" aria-label="Giriş ekranına dön" title="Geri" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <p class="welcome-auth-lead" id="authNoticeText"></p>
+          <span aria-hidden="true"></span>
+        </div>
         <div class="welcome-auth-fields">
-          <input id="authFullNameInput" type="text" maxlength="60" autocomplete="name" placeholder="Adınız Soyadınız (örn: Emin Yılmaz)" aria-label="Ad Soyad" hidden>
-          <input id="authUsernameInput" type="text" maxlength="24" autocomplete="username" placeholder="Kullanıcı Adı (sadece harf/rakam)" aria-label="Kullanıcı Adı" hidden>
-          <input id="authEmailInput" type="text" autocomplete="username email" placeholder="Kullanıcı adı veya E-posta" aria-label="Kullanıcı adı veya E-posta">
-          <input id="authPasswordInput" type="password" autocomplete="current-password" placeholder="Şifreniz" aria-label="Şifre">
+          <div class="welcome-auth-name-row" id="authNameRow" hidden>
+            <input id="authFirstNameInput" type="text" maxlength="30" autocomplete="given-name" placeholder="Ad" aria-label="Ad">
+            <input id="authLastNameInput" type="text" maxlength="30" autocomplete="family-name" placeholder="Soyad" aria-label="Soyad">
+          </div>
+          <input id="authUsernameInput" type="text" maxlength="24" autocomplete="username" placeholder="Kullanıcı Adı" aria-label="Kullanıcı Adı" hidden>
+          <div class="welcome-auth-id-wrap" id="authIdWrap">
+            <input id="authEmailInput" type="text" autocomplete="username email" placeholder="Kullanıcı adı" aria-label="Kullanıcı adı">
+            <button type="button" class="welcome-auth-inline-go" id="btnAuthContinueInline" data-action="welcome-submit-auth" aria-label="Devam et" title="Devam et" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="welcome-auth-notfound" id="authNotFoundPrompt" hidden>
+            Hesap bulunamadı.
+            <button type="button" class="welcome-auth-notfound-btn" data-action="welcome-start-signup-with-id">Hesap oluştur</button>
+          </p>
+          <input id="authPasswordInput" type="password" autocomplete="current-password" placeholder="Şifreniz" aria-label="Şifre" hidden>
           <input id="authPasswordConfirmInput" type="password" autocomplete="new-password" placeholder="Şifrenizi Tekrar Girin" aria-label="Şifre Tekrarı" hidden>
           <p class="welcome-name-error" id="authDialogError" role="alert" aria-live="polite"></p>
-          <button type="button" class="welcome-name-confirm" id="btnAuthSubmit" data-action="welcome-submit-auth">Giriş Yap →</button>
+          <button type="button" class="welcome-name-confirm" id="btnAuthSubmit" data-action="welcome-submit-auth" hidden>Giriş Yap →</button>
         </div>
-        <div class="welcome-auth-links">
-          <button type="button" id="btnAuthModeSwitch" class="welcome-auth-switch" data-action="welcome-toggle-auth-mode">
-            <span id="authSwitchLabel">Hesabın yok mu?</span>
-            <span id="authSwitchCta" class="welcome-auth-switch-cta">Kayıt ol</span>
-          </button>
-          <button type="button" id="btnForgotPassword" class="welcome-auth-link" data-action="welcome-set-auth-forgot" hidden>Şifremi unuttum</button>
-          <button type="button" id="btnAuthBackToSignin" class="welcome-auth-link" data-action="welcome-set-auth-signin" hidden>Giriş ekranına dön</button>
-        </div>
-        <div class="welcome-auth-divider" aria-hidden="true"></div>
-        <button type="button" id="btnGuestContinue" class="welcome-auth-guest" data-action="welcome-enter-guest">Misafir olarak devam et</button>
-        <section class="welcome-org-card" aria-label="Kurumsal plan">
-          <span>KURUMSAL · OKUL VE DERSHANELER</span>
-          <h2>Sınıfınızı canlı yönetin, kurumunuzun yanlış haritasını çıkarın.</h2>
-          <p>Canlı sınıf takibi · Akıllı Tahta · Kuruma özel analiz — Öğrenciler her zaman ücretsiz.</p>
-          <button type="button" data-action="org-open-upgrade" data-source="welcome">Planları ve Fiyatları İncele →</button>
-        </section>
+        <p class="welcome-auth-hint" id="authNoAccountHint">
+          Hesabın mı yok,
+          <button type="button" class="welcome-auth-hint-link is-primary" data-action="welcome-start-signup-with-id">kayıt</button>
+          veya
+          <button type="button" id="btnGuestContinue" class="welcome-auth-hint-link" data-action="welcome-enter-guest">misafir</button>
+          olmak için tıkla.
+        </p>
+        <button type="button" class="welcome-org-pro-btn" data-action="org-open-upgrade" data-source="welcome">
+          <span class="welcome-org-pro-top">
+            <span class="welcome-org-pro-badge">KURUMSAL</span>
+            <span class="welcome-org-pro-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="welcome-org-pro-text">Uygulama tüm kankalara tamamen ücretsizdir; eğitim kurumları kurumsal özellikler için dönemlik <strong>9.000 TL</strong>'den başlayan paketlerden faydalanabilir.</span>
+        </button>
       </section>
 
       <!-- Bireysel erişim: gerçek hesap veya yerel misafir -->

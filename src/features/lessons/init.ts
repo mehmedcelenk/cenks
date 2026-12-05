@@ -110,10 +110,9 @@ export async function openQuestionLesson(
 }
 
 const lessonCardHook: CardHook = {
-  toolbar(q) {
-    return state.userMarkedChoices[q.id]
-      ? renderLessonToolbarButton(q, hasCachedLesson(q.id), isLessonPanelOpen(q.id))
-      : '';
+  toolbar() {
+    // İHÖ butonu özellik çubuğundan geçici olarak gizlendi.
+    return '';
   },
   below(q) {
     return renderLessonInlineHost(q);

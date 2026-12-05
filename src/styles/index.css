@@ -10,6 +10,7 @@
 @import './profile-screen.css';
 @import './welcome-organization.css';
 @import './welcome-organization-upgrade.css';
+@import './institutional-showcase.css';
 @import './profile-courses.css';
 @import './header.css';
 @import './booklet.css';
@@ -57,3 +58,4 @@
 
 @import './variant-mode.css';
 @import './app-update.css';
+@import './compat-fallbacks.css';

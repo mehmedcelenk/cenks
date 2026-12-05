@@ -159,7 +159,7 @@ export function closeProfileScreen(): void {
 }
 
 export function reconcileRequiredSetup(): void {
-  if (!required || (isAuthenticated() && !hasActiveResponsibleCourses())) return;
+  if (!required || (isAuthenticated() && !isInstitutionalStaff(state.organization) && !hasActiveResponsibleCourses())) return;
   const action = pendingAction;
   required = false;
   closeProfileScreen();
@@ -200,6 +200,11 @@ export function initProfileScreen(onSaved: () => void): void {
   });
 
   onStateChange('mascot:changed', () => {
+    if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) renderProfileScreen();
+  });
+
+  onStateChange('organization:changed', () => {
+    reconcileRequiredSetup();
     if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) renderProfileScreen();
   });
 

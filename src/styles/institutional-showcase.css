@@ -1,0 +1,130 @@
+/* Kurumsal Plan — Sekmeli Canlı Özellik Vitrini & Odaklı Satış Kartı */
+
+.is-showcase { margin: 0 0 16px; display: flex; flex-direction: column; gap: 8px; }
+.is-tabs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+  padding: 3px; border-radius: 11px;
+  background: color-mix(in srgb, var(--paper-text) 6%, transparent);
+}
+.is-tab-btn {
+  height: 32px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--paper-text-muted); font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.is-tab-btn.is-active {
+  background: var(--paper-bg); color: var(--paper-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+.is-stage {
+  border-radius: 14px; border: 1px solid var(--paper-border);
+  background: color-mix(in srgb, var(--paper-text) 3%, transparent);
+}
+.is-panel {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 14px; align-items: center; padding: 14px; box-sizing: border-box;
+}
+.is-panel[hidden] { display: none; }
+
+.is-scene {
+  position: relative; height: 104px; border-radius: 11px; padding: 11px; box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--paper-text) 10%, transparent);
+  background: color-mix(in srgb, var(--ambient-bg) 88%, transparent);
+  overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+}
+
+.is-mini-q { display: flex; flex-direction: column; gap: 7px; opacity: 0.72; }
+.is-mini-line { height: 7px; border-radius: 99px; background: color-mix(in srgb, var(--paper-text) 18%, transparent); }
+.is-mini-line.w70 { width: 68%; }
+.is-mini-line.w90 { width: 92%; }
+.is-mini-opts { display: flex; gap: 6px; margin-top: 3px; }
+.is-mini-opts span {
+  width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center;
+  font-size: 10px; font-weight: 800; color: var(--paper-text-muted);
+  border: 1px solid color-mix(in srgb, var(--paper-text) 14%, transparent);
+}
+.is-mini-opts .is-opt-hit { border-color: #10b981; color: #10b981; background: rgba(16, 185, 129, 0.12); }
+
+.is-pen-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.is-laser-path {
+  fill: none; stroke: #f43f5e; stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 260; stroke-dashoffset: 260;
+  filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.7));
+  animation: isLaserDraw 3.2s ease-in-out infinite;
+}
+.is-laser-dot { fill: #fb7185; filter: drop-shadow(0 0 8px #f43f5e); animation: isLaserPulse 3.2s ease-in-out infinite; }
+.is-pen-dock {
+  position: absolute; right: 8px; bottom: 8px; display: flex; gap: 5px;
+  padding: 4px 6px; border-radius: 999px;
+  background: color-mix(in srgb, var(--paper-bg) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--paper-text) 10%, transparent);
+}
+.is-dot { width: 8px; height: 8px; border-radius: 50%; }
+.is-dot.c1 { background: #f43f5e; }
+.is-dot.c2 { background: #3b82f6; }
+.is-dot.c3 { background: #f59e0b; }
+.is-dot.c4 { background: #10b981; }
+
+.is-scene-live { gap: 10px; align-items: center; }
+.is-live-pill {
+  display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 700;
+  background: rgba(16, 185, 129, 0.12); color: #10b981;
+}
+.is-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; animation: isPulse 1.8s ease-out infinite; }
+.is-live-roster { display: flex; gap: 6px; }
+.is-stu {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 10px; font-weight: 800; color: var(--paper-text);
+  background: color-mix(in srgb, var(--paper-text) 10%, transparent); border: 1.5px solid #10b981;
+}
+.is-stu.is-away { border-color: #f59e0b; opacity: 0.65; }
+
+.is-scene-map { gap: 8px; }
+.is-bar-row { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--paper-text-muted); }
+.is-bar { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--paper-text) 10%, transparent); overflow: hidden; }
+.is-bar i { display: block; height: 100%; width: var(--w); border-radius: 99px; background: var(--c); transform-origin: left; animation: isBarGrow 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate; }
+
+.is-slide-copy { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.is-slide-copy h3 { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.25; color: var(--paper-text); }
+.is-slide-copy p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--paper-text-muted); }
+
+/* Ödeme sıklığı switch + tek odaklı fiyat kartı */
+.is-period-switch {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+  padding: 3px; border-radius: 11px; margin: 10px 0 12px;
+  background: color-mix(in srgb, var(--paper-text) 6%, transparent);
+}
+.is-period-btn {
+  height: 34px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--paper-text-muted); font-size: 12.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.is-period-btn.is-active { background: var(--paper-bg); color: var(--paper-text); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); }
+.is-save-pill { padding: 2px 6px; border-radius: 999px; background: rgba(16, 185, 129, 0.16); color: #10b981; font-size: 10.5px; font-weight: 800; }
+
+.institutional-plans.is-single-plan { display: block; }
+
+@keyframes isLaserDraw {
+  0%, 10% { stroke-dashoffset: 260; opacity: 0.2; }
+  55%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes isLaserPulse {
+  0%, 45% { opacity: 0; transform: scale(0.5); }
+  58%, 85% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.6); }
+}
+@keyframes isPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+@keyframes isBarGrow { 0% { transform: scaleX(0.35); } 100% { transform: scaleX(1); } }
+
+@media (max-width: 560px) {
+  .is-panel { grid-template-columns: 1fr; gap: 10px; padding: 12px; }
+  .is-scene { height: 92px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-laser-path, .is-laser-dot, .is-live-dot, .is-bar i { animation: none; stroke-dashoffset: 0; opacity: 1; }
+}

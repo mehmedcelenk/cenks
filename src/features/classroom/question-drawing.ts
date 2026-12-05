@@ -6,26 +6,30 @@ import {
   type QuestionDrawingRecord,
 } from '../../data/question-drawings.ts';
 import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
+import { openQuestionPenSession, type QuestionPenSessionHandle } from '../../app/pen-bridge.ts';
 import { ensureFreshSession } from '../../app/auth-bridge.ts';
 import { createSyncedAudioPlayer, startDrawingAudioRecorder, type AudioRecorderHandle } from './drawing-audio.ts';
 import { initLiveDrawing, startHostLiveDrawStream } from './live-drawing.ts';
-import { bindQuestionDrawingCanvas } from './question-drawing-editor.ts';
 import { showRoomToast } from './toast.ts';
 
 type ReplayPhase = 'idle' | 'playing' | 'final';
 
+interface ReplayEntry {
+  phase: ReplayPhase;
+  rafId: number | null;
+  overlay: HTMLElement;
+  audio: HTMLAudioElement | null;
+  cleanup: () => void;
+}
+
 const drawingsCache = new Map<number, QuestionDrawingRecord>();
-const replayState = new WeakMap<HTMLElement, { phase: ReplayPhase; rafId: number | null; overlay: HTMLElement; audio: HTMLAudioElement | null }>();
-const activeReplays = new Set<{ rafId: number | null; overlay: HTMLElement; audio: HTMLAudioElement | null }>();
+const replayState = new WeakMap<HTMLElement, ReplayEntry>();
+const activeReplays = new Set<ReplayEntry>();
 let initialized = false;
 
 function cleanupDrawOverlays(onlyEditing = false): void {
   if (!onlyEditing) {
-    for (const entry of activeReplays) {
-      if (entry.rafId !== null) cancelAnimationFrame(entry.rafId);
-      entry.audio?.pause();
-      entry.overlay.remove();
-    }
+    for (const entry of activeReplays) entry.cleanup();
     activeReplays.clear();
   }
   if (typeof document === 'undefined') return;
@@ -143,9 +147,7 @@ export function cycleQuestionDrawingReplay(questionId: number, triggerEl: HTMLEl
       active.rafId = null;
       return;
     }
-    if (active.rafId !== null) cancelAnimationFrame(active.rafId);
-    active.audio?.pause();
-    active.overlay.remove();
+    active.cleanup();
     activeReplays.delete(active);
     replayState.delete(card);
     return;
@@ -155,41 +157,61 @@ export function cycleQuestionDrawingReplay(questionId: number, triggerEl: HTMLEl
   const maxDt = rec.strokes.reduce((m, s) => Math.max(m, s.points[s.points.length - 1]?.[2] ?? 0), 0);
   const audio = createSyncedAudioPlayer(rec.audioData);
   const startedAt = performance.now();
-  const state = { phase: 'playing' as ReplayPhase, rafId: null as number | null, overlay, audio };
-  replayState.set(card, state);
-  activeReplays.add(state);
+  let lastElapsed = 0;
+
+  const onViewport = () => {
+    if (!overlay.isConnected) return;
+    renderAllStrokes(canvas, card, rec.strokes, entry.phase === 'final' ? Infinity : lastElapsed);
+  };
+  window.addEventListener('scroll', onViewport, { passive: true });
+  window.addEventListener('resize', onViewport);
+
+  const entry: ReplayEntry = {
+    phase: 'playing',
+    rafId: null,
+    overlay,
+    audio,
+    cleanup: () => {
+      if (entry.rafId !== null) cancelAnimationFrame(entry.rafId);
+      window.removeEventListener('scroll', onViewport);
+      window.removeEventListener('resize', onViewport);
+      audio?.pause();
+      overlay.remove();
+    },
+  };
+  replayState.set(card, entry);
+  activeReplays.add(entry);
   if (audio) void audio.play().catch(() => {});
 
   const step = (now: number): void => {
-    if (!overlay.isConnected || state.phase !== 'playing') return;
-    const elapsed = audio && !audio.paused && audio.currentTime > 0 ? audio.currentTime * 1000 : (now - startedAt) * 1.35;
-    renderAllStrokes(canvas, card, rec.strokes, elapsed);
-    if (elapsed >= maxDt && (!audio || audio.ended || audio.paused)) {
-      state.phase = 'final';
-      state.rafId = null;
+    if (!overlay.isConnected || entry.phase !== 'playing') return;
+    lastElapsed = audio && !audio.paused && audio.currentTime > 0 ? audio.currentTime * 1000 : (now - startedAt) * 1.35;
+    renderAllStrokes(canvas, card, rec.strokes, lastElapsed);
+    if (lastElapsed >= maxDt && (!audio || audio.ended || audio.paused)) {
+      entry.phase = 'final';
+      entry.rafId = null;
+      renderAllStrokes(canvas, card, rec.strokes, Infinity);
       return;
     }
-    state.rafId = requestAnimationFrame(step);
+    entry.rafId = requestAnimationFrame(step);
   };
-  state.rafId = requestAnimationFrame(step);
+  entry.rafId = requestAnimationFrame(step);
 }
 
-/** Öğretmen için soru kartı üstünde kalem çizim katmanını açar/kapatır ve kaydeder. */
+let activeEditorHandle: QuestionPenSessionHandle | null = null;
+
+/** Öğretmen için soru kartı üstünde tam özellikli Akıllı Tahta Kalemi ile kayıt katmanını açar/kapatır. */
 export function toggleQuestionDrawEditor(questionId: number, triggerEl: HTMLElement): void {
   if (!canUseInstitutionalFeature(appState.organization, 'canvas')) return;
   const card = triggerEl.closest<HTMLElement>('.booklet-question');
   if (!card) return;
 
-  const existing = document.querySelector<HTMLElement>('.q-draw-overlay.is-editing');
-  if (existing) {
-    existing.remove();
+  if (activeEditorHandle) {
+    activeEditorHandle.close();
     return;
   }
 
-  const { overlay, canvas } = createCanvasOverlay(true);
-  const strokes: DrawingStroke[] = [...(drawingsCache.get(questionId)?.strokes ?? [])];
-  renderAllStrokes(canvas, card, strokes, Infinity);
-
+  const initialStrokes: DrawingStroke[] = [...(drawingsCache.get(questionId)?.strokes ?? [])];
   const bar = document.createElement('div');
   bar.className = 'q-draw-toolbar';
   bar.innerHTML = `
@@ -198,42 +220,26 @@ export function toggleQuestionDrawEditor(questionId: number, triggerEl: HTMLElem
     <button type="button" class="q-draw-btn is-primary" data-draw-cmd="save">Kaydet</button>
     <button type="button" class="q-draw-btn" data-draw-cmd="close">Kapat</button>
   `;
-  overlay.appendChild(bar);
 
   let recorder: AudioRecorderHandle | null = null;
   let recordedAudio: string | null = drawingsCache.get(questionId)?.audioData ?? null;
-  let recordStart = performance.now();
-  let baseDt = strokes.reduce((m, s) => Math.max(m, s.points[s.points.length - 1]?.[2] ?? 0), 0);
+  const liveStream = startHostLiveDrawStream(questionId, initialStrokes);
 
-  const liveStream = startHostLiveDrawStream(questionId, strokes);
-  const onViewportChange = () => renderAllStrokes(canvas, card, strokes, Infinity);
-  window.addEventListener('resize', onViewportChange);
-  window.addEventListener('scroll', onViewportChange, { passive: true });
-
-  const closeEditor = () => {
-    window.removeEventListener('resize', onViewportChange);
-    window.removeEventListener('scroll', onViewportChange);
-    liveStream.end();
-    cleanupCanvas();
-    recorder?.cancel();
-    recorder = null;
-    overlay.remove();
-  };
-
-  const cleanupCanvas = bindQuestionDrawingCanvas({
+  const handle = openQuestionPenSession({
     card,
-    overlay,
-    canvas,
-    strokes,
-    renderAll: (c, list) => renderAllStrokes(c, card, list, Infinity),
-    getBaseDt: () => baseDt,
-    setBaseDt: v => { baseDt = v; },
-    getRecordStart: () => recordStart,
-    setRecordStart: v => { recordStart = v; },
+    initialStrokes,
+    toolbar: bar,
     onLivePoint: (idx, col, w, pt) => liveStream.pushPoint(idx, col, w, pt),
-    onSyncStrokes: () => liveStream.syncStrokes(strokes),
-    onClose: closeEditor,
+    onSyncStrokes: next => liveStream.syncStrokes(next),
+    onClose: () => {
+      activeEditorHandle = null;
+      liveStream.end();
+      recorder?.cancel();
+      recorder = null;
+    },
   });
+  if (!handle) { liveStream.end(); return; }
+  activeEditorHandle = handle;
 
   bar.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement)?.closest<HTMLElement>('[data-draw-cmd]');
@@ -248,24 +254,21 @@ export function toggleQuestionDrawEditor(questionId: number, triggerEl: HTMLElem
         }
         recorder = await startDrawingAudioRecorder();
         if (!recorder) { showRoomToast('Mikrofon izni gerekli', 'Tarayıcıdan mikrofon izni verin.'); return; }
-        recordStart = performance.now();
-        baseDt = 0;
+        handle.resetTimer();
         if (btn) btn.textContent = '⏹️ Durdur';
       })();
     } else if (cmd === 'clear') {
-      strokes.length = 0;
-      baseDt = 0;
       recordedAudio = null;
-      renderAllStrokes(canvas, card, strokes, Infinity);
-      liveStream.syncStrokes(strokes);
+      handle.clear();
     } else if (cmd === 'close') {
-      closeEditor();
+      handle.close();
     } else if (cmd === 'save') {
       void (async () => {
         const generation = appState.studyGeneration;
         if (recorder) { recordedAudio = await recorder.stop(); recorder = null; }
         const session = await ensureFreshSession();
         if (!session || generation !== appState.studyGeneration) return;
+        const strokes = handle.getStrokes();
         const ok = await saveQuestionDrawing(session, questionId, strokes, recordedAudio);
         if (generation !== appState.studyGeneration) return;
         if (ok) {
@@ -276,7 +279,7 @@ export function toggleQuestionDrawEditor(questionId: number, triggerEl: HTMLElem
           }
           notifyStateChange('booklet:refresh-hooks');
           showRoomToast('Anlatım kaydedildi', recordedAudio ? 'Öğrenciler çizim ve sesli anlatımı izleyebilir.' : 'Öğrenciler bu sorunun anlatımını artık izleyebilir.');
-          closeEditor();
+          handle.close();
         }
       })();
     }

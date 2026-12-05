@@ -102,12 +102,12 @@ body:not(.welcome-active) .bottom-navigation .is-active-tab {
 body:is(.welcome-active, .profile-active, .online-screen-active, .auth-gate-active, .library-active) .bottom-navigation .bottom-nav-subject { display: none !important; }
 .bottom-navigation .bottom-nav-label,
 .bottom-navigation .btn-top-unified-trigger .top-unified-label,
-.bottom-navigation .top-room-pill .room-pill-text { display: none; }
+.bottom-navigation .top-room-pill .room-pill-text { display: none !important; }
 .bottom-navigation .top-unified-pill { flex: 0 0 auto; width: auto; }
 
 .bottom-navigation .btn-top-unified-trigger svg {
-  width: 20px;
-  height: 20px;
+  width: 20px !important;
+  height: 20px !important;
 }
 
 .bottom-navigation .unified-trigger-caret { display: none; }

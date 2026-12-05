@@ -5,12 +5,16 @@ test('zorunlu kurulum seçimi kaydedip bekleyen soru geçişini sürdürür', as
   await isolateRemoteData(page, { responsibleCourses: false });
   await page.route('**/auth/v1/**', route => route.fulfill({ json: {
     access_token: 'token', refresh_token: 'refresh', expires_in: 86400,
-    user: { id: 'setup-user', email: 'setup@example.test', user_metadata: { username: 'setup' } },
+    user: { id: 'setup-user', email: 'setup@example.test', user_metadata: { username: 'setup', display_name: 'setup' } },
   } }));
+  await page.route('**/rest/v1/user_profiles**', route => route.fulfill({
+    json: [{ id: 'setup-user', username: 'setup', display_name: 'setup', account_role: 'student' }],
+  }));
   await page.goto('/');
   await page.locator('#authEmailInput').fill('setup@example.test');
+  await page.locator('#btnAuthContinueInline').click();
   await page.locator('#authPasswordInput').fill('password123');
-  await page.locator('[data-action="welcome-submit-auth"]').click();
+  await page.locator('#btnAuthSubmit').click();
   await expect(page.locator('#authUserNameDisplay')).toHaveText('setup');
   await expect(page.locator('#profileProgramSelector')).toBeVisible();
   await expect(page.locator('.bottom-navigation')).toBeVisible();
@@ -44,15 +48,20 @@ test('yeni kayıt doğrudan yalıtılmış kurulum ekranına açılır', async (
   await page.route('**/rest/v1/rpc/is_username_available', route => route.fulfill({ json: true }));
   await page.route('**/auth/v1/**', route => route.fulfill({ json: {
     access_token: 'token', refresh_token: 'refresh', expires_in: 86400,
-    user: { id: 'new-user', email: 'new@example.test', user_metadata: { username: 'newuser' } },
+    user: { id: 'new-user', email: 'new@example.test', user_metadata: { username: 'newuser', display_name: 'New User' } },
   } }));
+  await page.route('**/rest/v1/user_profiles**', route => route.fulfill({
+    json: [{ id: 'new-user', username: 'newuser', display_name: 'Yeni Kullanıcı', account_role: 'student' }],
+  }));
   await page.goto('/');
-  await page.locator('#btnAuthModeSwitch').click();
-  await page.locator('#authUsernameInput').fill('newuser');
-  await page.locator('#authEmailInput').fill('new@example.test');
+  await page.locator('#authEmailInput').fill('newuser');
+  await page.locator('#btnAuthContinueInline').click();
+  await page.locator('[data-action="welcome-start-signup-with-id"]').click();
+  await page.locator('#authFirstNameInput').fill('Yeni');
+  await page.locator('#authLastNameInput').fill('Kullanıcı');
   await page.locator('#authPasswordInput').fill('password123');
   await page.locator('#authPasswordConfirmInput').fill('password123');
-  await page.locator('[data-action="welcome-submit-auth"]').click();
+  await page.locator('#btnAuthSubmit').click();
   await expect(page.locator('#profileProgramSelector')).toBeVisible();
   await expect(page.locator('#btnSetupSignout')).toBeVisible();
   for (const id of ['btnBottomQuestions', 'btnUnifiedTrigger', 'topRoomPill', 'btnMasterConsole']) {
@@ -70,7 +79,7 @@ test('tek dönemli programda dönem adımı atlanır ve profil düzenlemesi ipta
   await page.locator('[data-action="welcome-enter-guest"]').click();
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await page.locator('#btnProfileEditMode').click();
+  await page.locator('[data-action="edit-profile-courses"]').click();
   await page.locator('[data-program="TYT"]').click();
   await expect(page.locator('body')).not.toHaveClass(/setup-required-active/);
   await expect(page.locator('#profileScreen .ps-inline-editor')).toBeVisible();
@@ -84,8 +93,8 @@ test('tek dönemli programda dönem adımı atlanır ve profil düzenlemesi ipta
   await expect(page.locator('.booklet-question').first()).toBeVisible();
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await expect(page.locator('#btnProfileEditMode')).toBeVisible();
-  await page.locator('#btnProfileEditMode').click();
+  await expect(page.locator('[data-action="edit-profile-courses"]')).toBeVisible();
+  await page.locator('[data-action="edit-profile-courses"]').click();
   await page.locator('[data-program="AOO"]').click();
   await page.locator('[data-action="cancel-profile-edit-mode"]').click();
   await expect(page.locator('#profileActiveProgramLabel')).toHaveText('TYT');

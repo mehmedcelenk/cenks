@@ -1,3 +1,4 @@
+import { applyAuthModeUi, type AuthMode, type SigninStep } from './auth-modal-ui.ts';
 import { getPendingRecoveryToken, submitRecovery } from './auth-recovery.ts';
 import { reconcileRequiredSetup, requireResponsibleCourses } from './profile-screen.ts';
 import { state, onStateChange } from '../../app/state.ts';
@@ -10,6 +11,7 @@ import {
   signInWithEmail,
   signUpWithEmail,
   checkUsernameAvailable,
+  checkIdentifierExists,
 } from '../../data/supabase-auth.ts';
 import {
   getActiveSession,
@@ -34,59 +36,40 @@ export function requireAuth(onAuthenticated: () => void, promptMessage?: string)
   showAuthModal('signin', promptMessage || 'Bu özelliği kullanmak için lütfen oturum açın.');
 }
 
-type AuthMode = 'signin' | 'signup' | 'forgot' | 'reset';
 let authMode: AuthMode = 'signin';
+let signinStep: SigninStep = 'identifier';
 
-export function setAuthMode(mode: AuthMode): void {
-  authMode = mode;
-  if (typeof document === 'undefined') return;
-
-  const isSign = mode === 'signin';
-  const isSignup = mode === 'signup';
-  const setHidden = (id: string, hidden: boolean) => {
-    const el = document.getElementById(id);
-    if (el) el.hidden = hidden;
-  };
-  setHidden('btnAuthModeSwitch', !isSign && !isSignup);
-  setHidden('btnForgotPassword', true);
-  setHidden('btnAuthBackToSignin', mode !== 'forgot' && mode !== 'reset');
-  setHidden('btnGuestContinue', mode === 'reset');
-  setHidden('authRecoveryTitle', mode !== 'reset');
-
-  const switchLabel = document.getElementById('authSwitchLabel');
-  const switchCta = document.getElementById('authSwitchCta');
-  if (switchLabel) switchLabel.textContent = isSignup ? 'Hesabın var mı?' : 'Hesabın yok mu?';
-  if (switchCta) switchCta.textContent = isSignup ? 'Giriş yap' : 'Kayıt ol';
-
-  const fullNameInput = document.getElementById('authFullNameInput') as HTMLInputElement | null;
-  const userInput = document.getElementById('authUsernameInput') as HTMLInputElement | null;
+function bindIdentifierReset(): void {
   const emailInput = document.getElementById('authEmailInput') as HTMLInputElement | null;
-  const passInput = document.getElementById('authPasswordInput') as HTMLInputElement | null;
-  const passConfirmInput = document.getElementById('authPasswordConfirmInput') as HTMLInputElement | null;
-  const submitBtn = document.getElementById('btnAuthSubmit');
-  const noticeEl = document.getElementById('authNoticeText');
-  const errorEl = document.getElementById('authDialogError');
+  if (!emailInput || !emailInput.dataset || emailInput.dataset.stepBound === '1') return;
+  emailInput.dataset.stepBound = '1';
+  emailInput.addEventListener('input', () => {
+    const prompt = document.getElementById('authNotFoundPrompt');
+    if (prompt) prompt.hidden = true;
+    const inlineGo = document.getElementById('btnAuthContinueInline');
+    if (authMode === 'signin' && signinStep === 'password') {
+      signinStep = 'identifier';
+      setAuthMode('signin');
+    } else if (inlineGo && authMode === 'signin') {
+      inlineGo.hidden = !emailInput.value.trim();
+    }
+  });
+}
 
-  if (errorEl) errorEl.textContent = '';
-  noticeEl?.classList?.remove('is-success');
-  if (fullNameInput) fullNameInput.hidden = mode !== 'signup';
-  if (userInput) userInput.hidden = mode !== 'signup';
-  if (passConfirmInput) {
-    passConfirmInput.hidden = mode !== 'signup' && mode !== 'reset';
-    passConfirmInput.placeholder = mode === 'reset' ? 'Yeni şifrenizi tekrar girin' : 'Şifrenizi Tekrar Girin';
-  }
-  if (emailInput) {
-    emailInput.hidden = mode === 'reset' || mode === 'signup';
-    emailInput.placeholder = mode === 'forgot' ? 'Kayıtlı e-posta adresiniz' : 'Kullanıcı adı veya E-posta';
-  }
-  if (passInput) {
-    passInput.hidden = mode === 'forgot';
-    passInput.placeholder = mode === 'reset' ? 'Yeni şifreniz (en az 6 karakter)' : isSign ? 'Şifreniz' : 'Şifreniz (en az 6 karakter)';
-    passInput.autocomplete = mode === 'reset' ? 'new-password' : 'current-password';
-  }
-  if (submitBtn) submitBtn.textContent = mode === 'forgot' ? 'Sıfırlama Bağlantısı Gönder →' : mode === 'reset' ? 'Şifreyi Güncelle →' : isSign ? 'Giriş Yap →' : 'Kayıt Ol →';
-  if (noticeEl) noticeEl.textContent = isSign ? 'Hesabınla giriş yap veya misafir olarak çalış.' : mode === 'signup' ? 'Yeni bir hesap oluşturup hemen başlayın.' : mode === 'forgot' ? 'Şifre sıfırlama bağlantısı için e-posta adresinizi girin.' : 'Yeni şifrenizi belirleyin.';
-  (mode === 'signup' ? userInput : mode === 'reset' ? passInput : emailInput)?.focus();
+export function setAuthMode(mode: AuthMode, keepStep = false): void {
+  authMode = mode;
+  if (mode !== 'signin' || !keepStep) signinStep = 'identifier';
+  if (typeof document === 'undefined') return;
+  bindIdentifierReset();
+  applyAuthModeUi(mode, signinStep);
+}
+
+export function startSignupWithIdentifier(): void {
+  const raw = (document.getElementById('authEmailInput') as HTMLInputElement | null)?.value.trim() || '';
+  setAuthMode('signup');
+  const userInput = document.getElementById('authUsernameInput') as HTMLInputElement | null;
+  if (userInput && raw) userInput.value = raw.toLowerCase();
+  document.getElementById('authFirstNameInput')?.focus();
 }
 
 export function showAuthModal(mode: AuthMode = 'signin', notice = ''): void {
@@ -105,7 +88,7 @@ export function showAuthModal(mode: AuthMode = 'signin', notice = ''): void {
     portal.hidden = false;
     portal.setAttribute('aria-hidden', 'false');
   }
-  document.body.classList.add('welcome-active');
+  document.body.classList.add('welcome-active', 'auth-gate-active');
   document.getElementById(mode === 'signup' ? 'authUsernameInput' : mode === 'reset' ? 'authPasswordInput' : 'authEmailInput')?.focus();
 }
 
@@ -131,7 +114,8 @@ export async function submitAuth(): Promise<void> {
   const generation = state.studyGeneration;
   const emailInput = document.getElementById('authEmailInput') as HTMLInputElement | null;
   const passInput = document.getElementById('authPasswordInput') as HTMLInputElement | null;
-  const fullNameInput = document.getElementById('authFullNameInput') as HTMLInputElement | null;
+  const firstInput = document.getElementById('authFirstNameInput') as HTMLInputElement | null;
+  const lastInput = document.getElementById('authLastNameInput') as HTMLInputElement | null;
   const userInput = document.getElementById('authUsernameInput') as HTMLInputElement | null;
   const passConfirmInput = document.getElementById('authPasswordConfirmInput') as HTMLInputElement | null;
   const errorEl = document.getElementById('authDialogError');
@@ -140,7 +124,9 @@ export async function submitAuth(): Promise<void> {
 
   const identifier = emailInput?.value.trim() || '';
   const password = passInput?.value || '';
-  const fullName = fullNameInput?.value.trim() || '';
+  const firstName = firstInput?.value.trim() || '';
+  const lastName = lastInput?.value.trim() || '';
+  const fullName = `${firstName} ${lastName}`.trim();
   const username = userInput?.value.trim() || '';
   const passwordConfirm = passConfirmInput?.value || '';
 
@@ -149,10 +135,32 @@ export async function submitAuth(): Promise<void> {
     el?.focus();
   };
 
-  if (authMode === 'signup') {
-    if (fullName.length < 2 || fullName.length > 60) {
-      return showError('Lütfen gerçek adınızı ve soyadınızı yazın (2–60 karakter).', fullNameInput);
+  if (authMode === 'signin' && signinStep === 'identifier') {
+    if (!identifier) return showError('Lütfen kullanıcı adını gir.', emailInput);
+    const inlineGo = document.getElementById('btnAuthContinueInline') as HTMLButtonElement | null;
+    isSubmitting = true;
+    if (inlineGo) inlineGo.disabled = true;
+    if (errorEl) errorEl.textContent = '';
+    try {
+      const status = await checkIdentifierExists(identifier);
+      if (!isStudyGeneration(generation)) return;
+      if (status === 'exists' || status === 'error') {
+        signinStep = 'password';
+        setAuthMode('signin', true);
+      } else {
+        const prompt = document.getElementById('authNotFoundPrompt');
+        if (prompt) prompt.hidden = false;
+      }
+    } finally {
+      isSubmitting = false;
+      if (inlineGo) inlineGo.disabled = false;
     }
+    return;
+  }
+
+  if (authMode === 'signup') {
+    if (firstName.length < 2) return showError('Lütfen adını yaz.', firstInput);
+    if (lastName.length < 2) return showError('Lütfen soyadını yaz.', lastInput);
     if (!username) return showError('Lütfen bir kullanıcı adı belirleyin.', userInput);
     const cleanUser = username.toLowerCase();
     if (!STRICT_USERNAME_RE.test(cleanUser)) {
@@ -161,24 +169,15 @@ export async function submitAuth(): Promise<void> {
     if (!password || password.length < 6) return showError('Şifreniz en az 6 karakter olmalıdır.', passInput);
     if (password !== passwordConfirm) return showError('Girdiğiniz şifreler eşleşmiyor. Lütfen tekrar kontrol edin.', passConfirmInput);
 
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Kontrol ediliyor...';
-    }
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Kontrol ediliyor...'; }
     const isAvail = await checkUsernameAvailable(cleanUser);
-    if (!isStudyGeneration(generation)) {
-      if (submitBtn) submitBtn.disabled = false;
-      return;
-    }
+    if (!isStudyGeneration(generation)) { if (submitBtn) submitBtn.disabled = false; return; }
     if (!isAvail) {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Kayıt Ol →';
-      }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Kayıt Ol →'; }
       return showError('Bu kullanıcı adı zaten alınmış. Lütfen başka bir kullanıcı adı seçin.', userInput);
     }
   } else if (!identifier || !password) {
-    return showError('Lütfen kullanıcı adı/e-posta ve şifrenizi girin.');
+    return showError('Lütfen şifreni gir.', passInput);
   }
 
   isSubmitting = true;
@@ -213,7 +212,7 @@ export async function submitAuth(): Promise<void> {
       return;
     }
 
-    saveActiveSession(res.data);
+    saveActiveSession(res.data, true);
     const chosenName = res.data.user.username || res.data.user.displayName || (!identifier.includes('@') ? identifier : '');
     if (chosenName) {
       writeString(StorageKeys.USER_NAME, chosenName);

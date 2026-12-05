@@ -1,6 +1,7 @@
 // Finish the selected program using its first available subject and term.
 export async function saveSelectedProgram(page) {
-  await page.locator('[data-action="setup-next-step"]').click();
+  const firstNext = page.locator('[data-action="setup-next-step"]');
+  if (await firstNext.count()) await firstNext.click();
   await page.locator('[data-action="toggle-setup-subject"]').first().click();
   const next = page.locator('[data-action="setup-next-step"]');
   if (await next.count()) {

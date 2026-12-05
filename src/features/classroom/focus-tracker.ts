@@ -1,5 +1,8 @@
 import { roomService } from './room-service.ts';
 
+/** MVP'de odak/çıkış takibi (AWAY) devre dışıdır; tek satırla tekrar açılabilir. */
+export const FOCUS_TRACKING_ENABLED = false;
+
 const AWAY_GRACE_MS = 2000;
 
 let initialized = false;
@@ -31,7 +34,7 @@ async function syncWakeLock(active: boolean): Promise<void> {
 }
 
 function scheduleAway(): void {
-  if (!roomService.getState().roomId || awayTimer) return;
+  if (!FOCUS_TRACKING_ENABLED || !roomService.getState().roomId || awayTimer) return;
   awayTimer = setTimeout(() => {
     awayTimer = null;
     const lost = document.hidden || (typeof document.hasFocus === 'function' && !document.hasFocus());
@@ -42,16 +45,15 @@ function scheduleAway(): void {
 function markReturned(): void {
   clearAwayTimer();
   if (!document.hidden) {
-    roomService.setVisibility(true);
+    if (FOCUS_TRACKING_ENABLED) roomService.setVisibility(true);
     void syncWakeLock(Boolean(roomService.getState().roomId));
   }
 }
 
 /**
  * Görünürlük, pencere odağı ve WakeLock takibi:
- * - Yanlışlıkla 1-2 sn çıkışları engellemek için 2 sn tolerans sonrası AWAY bildirir.
- * - Bölünmüş ekran / yüzen uygulama (blur) durumunu da yakalar.
- * - Oda aktifken ekranın uyumasını önlemek için WakeLock ister.
+ * - FOCUS_TRACKING_ENABLED = false iken yalnızca WakeLock çalışır, AWAY bildirimi kapalıdır.
+ * - Açıldığında 2 sn toleranslı visibilitychange / blur / pagehide takibi devreye girer.
  */
 export function initFocusTracker(): void {
   if (initialized || typeof document === 'undefined') return;
@@ -66,6 +68,9 @@ export function initFocusTracker(): void {
     if (document.hidden) scheduleAway();
     else markReturned();
   });
+
+  if (!FOCUS_TRACKING_ENABLED) return;
+
   window.addEventListener('pagehide', () => {
     clearAwayTimer();
     roomService.setVisibility(false);

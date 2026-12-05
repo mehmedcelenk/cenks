@@ -1,6 +1,6 @@
 import { state, store, notifyStateChange, onStateChange } from '../../app/state.ts';
 import { readJson, readString, writeJson, writeString, readSessionJson, writeSessionJson,
-  migrateLegacyProgress } from '../../app/storage.ts';
+  removeSession, migrateLegacyProgress } from '../../app/storage.ts';
 import { StorageKeys, type ProgressOwner } from '../../shared/storage-keys.ts';
 import { normalizeMascotId } from '../../shared/mascot-types.ts';
 import type { AuthSession } from '../../data/supabase-auth.ts';
@@ -19,7 +19,8 @@ function isAuthSession(value: unknown): value is AuthSession {
 }
 
 function storedSession(): AuthSession | null {
-  return readJson<AuthSession | null>(StorageKeys.AUTH_SESSION, isAuthSession, null);
+  return readJson<AuthSession | null>(StorageKeys.AUTH_SESSION, isAuthSession, null)
+    ?? readSessionJson<AuthSession>(StorageKeys.AUTH_SESSION, isAuthSession);
 }
 
 function hydrateProgress(): void {
@@ -81,15 +82,23 @@ export function getActiveSession(): AuthSession | null {
 
 onStateChange('study:reconcile', () => { getActiveSession(); });
 
-export function saveActiveSession(session: AuthSession | null): void {
+export function saveActiveSession(session: AuthSession | null, remember?: boolean): void {
   if (session && !isAuthSession(session)) return;
   if (session) {
-    writeJson(StorageKeys.AUTH_SESSION, session);
+    const keepPersistent = remember ?? (readSessionJson<AuthSession>(StorageKeys.AUTH_SESSION, isAuthSession) === null);
+    if (keepPersistent) {
+      writeJson(StorageKeys.AUTH_SESSION, session);
+      removeSession(StorageKeys.AUTH_SESSION);
+    } else {
+      writeSessionJson(StorageKeys.AUTH_SESSION, session);
+      writeString(StorageKeys.AUTH_SESSION, '');
+    }
     const ready = migrateLegacyProgress(session.user.id);
     saveMode('account');
     activate(`account:${session.user.id}`, false, ready);
   } else {
     writeString(StorageKeys.AUTH_SESSION, '');
+    removeSession(StorageKeys.AUTH_SESSION);
     saveMode('locked');
     activate('locked');
   }

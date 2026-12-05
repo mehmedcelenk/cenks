@@ -29,12 +29,14 @@ body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position
 body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position="top"].study-chips-open .booklet-stream-container { padding-top: calc(var(--dock-bar-clearance) + 96px + var(--safe-top)); }
 body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position="top"] :is(.welcome-portal, .profile-screen) { padding-top: calc(var(--dock-bar-clearance) + 28px + var(--safe-top)); }
 body:not(.auth-gate-active):not([data-dock-collapsed="true"]):is([data-dock-position="top"], [data-dock-position="left"], [data-dock-position="right"]) :is(.booklet-zoom-indicator, .board-pan-hint, .guest-study-status) { bottom: calc(16px + var(--safe-bottom)); }
-body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position="left"] :is(.booklet-stream-container, .welcome-portal, .profile-screen) { padding-left: calc(var(--dock-rail-clearance) + var(--safe-left)); }
-body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position="right"] :is(.booklet-stream-container, .welcome-portal, .profile-screen) { padding-right: calc(var(--dock-rail-clearance) + var(--safe-right)); }
-body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position="left"] :is(.top-center-badge-container, .study-mode-chips-bar, .board-pan-hint, .guest-study-status) { max-width: calc(100vw - var(--dock-rail-clearance) - 16px); left: calc(50% + var(--dock-rail-clearance) / 2); }
-body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position="right"] :is(.top-center-badge-container, .study-mode-chips-bar, .board-pan-hint, .guest-study-status) { max-width: calc(100vw - var(--dock-rail-clearance) - 16px); left: calc(50% - var(--dock-rail-clearance) / 2); }
-body:not(.auth-gate-active):not([data-dock-collapsed="true"]):is([data-dock-position="left"], [data-dock-position="right"]) .top-center-badge-container { right: auto; transform: translateX(-50%); }
-body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position="right"] .booklet-zoom-indicator { right: calc(var(--dock-rail-clearance) + var(--safe-right)); }
+@media (min-width: 769px) {
+  body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position="left"] :is(.booklet-stream-container, .welcome-portal, .profile-screen) { padding-left: calc(var(--dock-rail-clearance) + var(--safe-left)); }
+  body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position="right"] :is(.booklet-stream-container, .welcome-portal, .profile-screen) { padding-right: calc(var(--dock-rail-clearance) + var(--safe-right)); }
+  body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position="left"] :is(.top-center-badge-container, .study-mode-chips-bar, .board-pan-hint, .guest-study-status) { max-width: calc(100vw - var(--dock-rail-clearance) - 16px); left: calc(50% + var(--dock-rail-clearance) / 2); }
+  body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position="right"] :is(.top-center-badge-container, .study-mode-chips-bar, .board-pan-hint, .guest-study-status) { max-width: calc(100vw - var(--dock-rail-clearance) - 16px); left: calc(50% - var(--dock-rail-clearance) / 2); }
+  body:not(.auth-gate-active):not([data-dock-collapsed="true"]):is([data-dock-position="left"], [data-dock-position="right"]) .top-center-badge-container { right: auto; transform: translateX(-50%); }
+  body:not(.auth-gate-active):not([data-dock-collapsed="true"])[data-dock-position="right"] .booklet-zoom-indicator { right: calc(var(--dock-rail-clearance) + var(--safe-right)); }
+}
 @media print {
   .bottom-navigation, #consoleMenuPopup, #unifiedDropdownMenu { display: none !important; }
   body:not(.auth-gate-active)[data-dock-position] .booklet-stream-container { padding: 0 !important; }

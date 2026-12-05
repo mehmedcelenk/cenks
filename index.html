@@ -70,7 +70,7 @@
     </button>
     <div class="top-unified-pill" id="topUnifiedPill">
       <button type="button" class="btn-top-unified btn-top-unified-trigger" id="btnUnifiedTrigger" data-action="toggle-unified-dropdown" data-mode="all" title="Kayıtlar: Rövanş, Kayıtlı ve Kurs">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span class="top-unified-label">Kayıtlar</span>
       </button>
     </div>
@@ -125,8 +125,8 @@
   <div class="drawer-overlay" id="drawerOverlay" data-action="close-subject-drawer" data-action-self="true">
     <div class="drawer-card">
       <div class="drawer-header">
-        <span class="drawer-header-brand">ANLATAN SORULAR</span>
-        <button class="btn-close-drawer" data-action="close-subject-drawer" title="Kapat">✕</button>
+        <span class="drawer-header-brand">Ders &amp; Konu Seçimi</span>
+        <button class="btn-close-drawer" data-action="close-subject-drawer" aria-label="Kapat" title="Kapat">✕</button>
       </div>
 
       <!-- RÖVANŞ / KİTAPLIK MODU AKTİFKEN GÖRÜNEN PASİF BİLGİ KARTI -->
@@ -143,10 +143,6 @@
 
       <!-- NORMAL SEÇİM GÖRÜNÜMÜ -->
       <div id="drawerNormalSelectorContainer">
-        <div class="question-source-toggle" role="group" aria-label="Soru türü" hidden>
-          <button type="button" data-question-source="original" aria-pressed="true">Çıkmış Sorular</button>
-          <button type="button" data-question-source="variants" aria-pressed="false">Oyunlaştırılmış Sorular</button>
-        </div>
         <!-- Dinamik Ders & Dönem Satırları -->
         <div class="drawer-subject-rows-container" id="drawerSubjectRowsContainer"></div>
 

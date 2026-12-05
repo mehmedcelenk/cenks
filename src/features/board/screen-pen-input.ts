@@ -4,9 +4,8 @@ import {
   smoothInkPoints,
   straightenHighlighterStroke,
   type BoundingBox,
-  type ScribbleTiming,
 } from '../../shared/pen-geometry.ts';
-import type { PenMode } from '../../shared/pen-tools.ts';
+import { HIGHLIGHTER_COLOR, type PenMode } from '../../shared/pen-tools.ts';
 import type { DrawItem } from './screen-pen-render.ts';
 
 export function toPaperPoint(clientX: number, clientY: number): [number, number] {
@@ -30,32 +29,20 @@ export function trySnapQuickShape(draft: DrawItem, color: string, baseW: number)
   };
 }
 
-export function finalizePenDraft(
-  draft: DrawItem,
-  items: readonly DrawItem[],
-  timing?: ScribbleTiming,
-): { kind: 'erase'; remaining: DrawItem[]; center: [number, number] } | { kind: 'commit'; item: DrawItem } {
+/** Çizim sürerken 3 hızlı zikzak yapıldığı AN (parmağı kaldırmadan) silgiyi tetikler. */
+export function detectLiveScribble(points: readonly [number, number, number][], durationMs: number): BoundingBox | null {
+  if (points.length < 10 || durationMs > 850) return null;
+  return detectScribbleGesture(points, { durationMs: Math.min(durationMs, 680), idleMs: 0 });
+}
+
+export function finalizePenDraft(draft: DrawItem): DrawItem {
   if (draft.kind === 'stroke' && draft.style === 'pen') {
-    const scribbleBox = detectScribbleGesture(draft.points, timing);
-    if (scribbleBox) {
-      const remaining = filterItemsInBox(items, scribbleBox);
-      if (remaining.length < items.length) {
-        return {
-          kind: 'erase',
-          remaining,
-          center: [
-            (scribbleBox.minX + scribbleBox.maxX) / 2 - window.scrollX,
-            (scribbleBox.minY + scribbleBox.maxY) / 2 - window.scrollY,
-          ],
-        };
-      }
-    }
-    return { kind: 'commit', item: { ...draft, points: smoothInkPoints(draft.points) } };
+    return { ...draft, points: smoothInkPoints(draft.points) };
   }
   if (draft.kind === 'stroke' && draft.style === 'highlighter') {
-    return { kind: 'commit', item: { ...draft, points: straightenHighlighterStroke(draft.points) } };
+    return { ...draft, points: straightenHighlighterStroke(draft.points) };
   }
-  return { kind: 'commit', item: draft };
+  return draft;
 }
 
 export function computeInkWidth(
@@ -77,7 +64,7 @@ export function computeInkWidth(
 
 export function createDraftItem(mode: PenMode, x: number, y: number, color: string, baseW: number): DrawItem | null {
   if (mode === 'highlighter') {
-    return { kind: 'stroke', style: 'highlighter', color, width: 18, alpha: 0.34, points: [[x, y, 18]] };
+    return { kind: 'stroke', style: 'highlighter', color: HIGHLIGHTER_COLOR, width: 18, alpha: 0.34, points: [[x, y, 18]] };
   }
   if (mode === 'pen') {
     return { kind: 'stroke', style: 'pen', color, width: baseW, alpha: 1, points: [[x, y, baseW * 0.8]] };

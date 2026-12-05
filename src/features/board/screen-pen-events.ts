@@ -1,4 +1,11 @@
-import { PEN_HOLD_MS, PEN_WIDTHS, type PenMode } from '../../shared/pen-tools.ts';
+import {
+  getEffectivePenColor,
+  getNextPenMode,
+  LASER_COLOR,
+  PEN_HOLD_MS,
+  PEN_WIDTHS,
+  type PenMode,
+} from '../../shared/pen-tools.ts';
 import type { RadialRenderContext, RadialSelection } from '../../shared/pen-radial.ts';
 import type { PenCursorController } from './screen-pen-cursor.ts';
 import {
@@ -15,7 +22,9 @@ import {
 import {
   computeInkWidth,
   createDraftItem,
+  detectLiveScribble,
   filterErasedItems,
+  filterItemsInBox,
   finalizePenDraft,
   pulseHaptic,
   toPaperPoint,
@@ -42,13 +51,11 @@ export interface PenCanvasDeps {
   getRadialCtx: () => RadialRenderContext;
   onRadialPick: (sel: RadialSelection | null) => void;
   onPushHistory: () => void;
-  canUndo: () => boolean;
-  canRedo: () => boolean;
-  onUndo: () => void;
-  onRedo: () => void;
   onStartLaser: (trail: LaserTrail) => void;
   onPumpLaser: () => void;
   onRedraw: () => void;
+  onLiveStrokePoint?: (paperX: number, paperY: number, color: string, width: number) => void;
+  onItemsChanged?: () => void;
 }
 
 export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
@@ -57,6 +64,7 @@ export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
   let draft: DrawItem | null = null;
   let activeLaser: LaserTrail | null = null;
   let resizing: EdgeGrabTarget | null = null;
+  let liveErasing = false;
   let erasedInStroke = false;
   let spotlightCandidate: SpotlightRegion | null = null;
   let holdTimer: ReturnType<typeof setTimeout> | null = null;
@@ -76,18 +84,17 @@ export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
   deps.canvas.addEventListener('pointerleave', () => deps.cursorCtrl.hide());
 
   deps.canvas.addEventListener('pointerdown', (e: PointerEvent) => {
-    if (scroller.onDown(e)) { down = false; resizing = null; setDraft(null); clearHold(); clearSnap(); deps.onRedraw(); return; }
+    if (scroller.onDown(e)) { down = false; resizing = null; liveErasing = false; setDraft(null); clearHold(); clearSnap(); deps.onRedraw(); return; }
     if (e.button !== 0) return;
     const now = performance.now();
     const curMode = deps.getMode();
 
-    // Kenardan tutup boyutlandırma kontrolü (Spotlight + tüm kare/daire şekilleri)
-    const grab = curMode !== 'eraser' && curMode !== 'laser'
+    const grab = curMode !== 'laser'
       ? findEdgeGrabTarget(deps.getSpotlight(), deps.getItems(), e.clientX, e.clientY)
       : null;
 
-    taps.armOnDown(e.clientX, e.clientY, now, curMode === 'pen' || curMode === 'laser');
-    down = true; moved = false; erasedInStroke = false; resizing = grab;
+    taps.armOnDown(e.clientX, e.clientY, now);
+    down = true; moved = false; liveErasing = false; erasedInStroke = false; resizing = grab;
     startX = e.clientX; startY = e.clientY; lastX = startX; lastY = startY; lastT = now; strokeStartT = now;
     lastW = PEN_WIDTHS[deps.getWidthIdx()] ?? 4.8;
     deps.canvas.setPointerCapture?.(e.pointerId);
@@ -102,7 +109,7 @@ export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
 
   deps.canvas.addEventListener('pointermove', (e: PointerEvent) => {
     if (scroller.onMove(e)) { deps.onRedraw(); return; }
-    deps.cursorCtrl.move(e, deps.getMode(), deps.getColor(), deps.getWidthIdx(), deps.radialCtrl.isOpen());
+    deps.cursorCtrl.move(e, liveErasing ? 'eraser' : deps.getMode(), deps.getColor(), deps.getWidthIdx(), deps.radialCtrl.isOpen());
     if (!down) return;
     if (deps.radialCtrl.isOpen()) { deps.radialCtrl.move(e.clientX, e.clientY, deps.getRadialCtx()); return; }
 
@@ -126,22 +133,38 @@ export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
     if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) > 5) {
       moved = true; clearHold();
       if (taps.consumeDragToggle()) {
+        // Kalem veya Fosfordan Tık+Çiz → Lazer; Lazerden Tık+Çiz → Kalem
         const nextMode: PenMode = deps.getMode() === 'laser' ? 'pen' : 'laser';
         deps.setMode(nextMode);
         pulseHaptic(12);
-        deps.cursorCtrl.flashPulse(startX, startY, nextMode === 'laser' ? '#ef4444' : '#38bdf8');
+        deps.cursorCtrl.flashPulse(startX, startY, getEffectivePenColor(nextMode, deps.getColor()));
       }
       if (deps.getMode() === 'laser') {
         const now = performance.now();
-        activeLaser = { color: deps.getColor(), width: baseW + 1.2, points: [[startX, startY, now], [e.clientX, e.clientY, now]], active: true };
+        activeLaser = { color: LASER_COLOR, width: baseW + 1.2, points: [[startX, startY, now], [e.clientX, e.clientY, now]], active: true };
         deps.onStartLaser(activeLaser);
         deps.onPumpLaser();
       } else {
         const [sx, sy] = toPaperPoint(startX, startY);
-        setDraft(createDraftItem(deps.getMode(), sx, sy, deps.getColor(), baseW));
+        const created = createDraftItem(deps.getMode(), sx, sy, deps.getColor(), baseW);
+        setDraft(created);
+        if (created?.kind === 'stroke') deps.onLiveStrokePoint?.(sx, sy, created.color, created.width);
       }
     }
     if (!moved) return;
+
+    if (liveErasing) {
+      const items = deps.getItems();
+      const next = filterErasedItems(items, e.clientX, e.clientY, 26);
+      if (next.length !== items.length) {
+        if (!erasedInStroke) { deps.onPushHistory(); erasedInStroke = true; }
+        deps.setItems(next);
+        deps.onItemsChanged?.();
+        deps.onRedraw();
+      }
+      return;
+    }
+
     if (deps.getMode() === 'laser' && activeLaser) {
       const evs = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [e];
       const now = performance.now();
@@ -152,15 +175,7 @@ export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
       }
       deps.onRedraw(); deps.onPumpLaser(); return;
     }
-    if (deps.getMode() === 'eraser') {
-      const items = deps.getItems();
-      const next = filterErasedItems(items, e.clientX, e.clientY);
-      if (next.length !== items.length) {
-        if (!erasedInStroke) { deps.onPushHistory(); erasedInStroke = true; }
-        deps.setItems(next); deps.onRedraw();
-      }
-      return;
-    }
+
     if (draft?.kind === 'stroke') {
       const evs = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [e];
       for (const pe of (evs.length ? evs : [e])) {
@@ -169,14 +184,40 @@ export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
         lastW = computeInkWidth(baseW, pe, lastX, lastY, now - lastT, lastW);
         const [px, py] = toPaperPoint(pe.clientX, pe.clientY);
         draft.points.push([px, py, lastW]);
+        deps.onLiveStrokePoint?.(px, py, draft.color, draft.width);
         lastX = pe.clientX; lastY = pe.clientY; lastT = now;
       }
+
+      // 3 hızlı zikzak yapıldığı AN parmağı kaldırmadan canlı silgiye geç
+      if (draft.style === 'pen') {
+        const scribbleBox = detectLiveScribble(draft.points, performance.now() - strokeStartT);
+        if (scribbleBox) {
+          clearSnap();
+          liveErasing = true;
+          setDraft(null);
+          spotlightCandidate = null;
+          const items = deps.getItems();
+          const remaining = filterItemsInBox(items, scribbleBox, 16);
+          if (remaining.length < items.length) {
+            deps.onPushHistory();
+            erasedInStroke = true;
+            deps.setItems(remaining);
+            deps.onItemsChanged?.();
+          }
+          pulseHaptic(14);
+          deps.cursorCtrl.flashPulse(e.clientX, e.clientY, '#94a3b8');
+          deps.cursorCtrl.move(e, 'eraser', deps.getColor(), deps.getWidthIdx(), false);
+          deps.onRedraw();
+          return;
+        }
+      }
+
       deps.onRedraw();
       if (draft.style === 'pen' && draft.points.length >= 6) {
         clearSnap();
         const curDraft = draft;
         snapTimer = setTimeout(() => {
-          if (!down || draft !== curDraft) return;
+          if (!down || draft !== curDraft || liveErasing) return;
           const snapped = trySnapQuickShape(curDraft, deps.getColor(), baseW);
           if (!snapped) return;
           setDraft(snapped);
@@ -197,9 +238,15 @@ export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
     if (scroller.onUp(e)) return;
     if (!down) return;
     const wasResizing = Boolean(resizing && moved);
-    down = false; resizing = null; taps.clearArm(); clearHold(); clearSnap();
+    const wasLiveErasing = liveErasing;
+    down = false; resizing = null; liveErasing = false; taps.clearArm(); clearHold(); clearSnap();
     deps.canvas.releasePointerCapture?.(e.pointerId);
-    if (wasResizing) { deps.onRedraw(); return; }
+    if (wasLiveErasing) {
+      deps.cursorCtrl.move(e, deps.getMode(), deps.getColor(), deps.getWidthIdx(), false);
+      deps.onRedraw();
+      return;
+    }
+    if (wasResizing) { deps.onItemsChanged?.(); deps.onRedraw(); return; }
     if (deps.radialCtrl.isOpen()) { deps.onRadialPick(deps.radialCtrl.closeAndPick()); return; }
     if (activeLaser) { activeLaser.active = false; activeLaser = null; deps.onPumpLaser(); return; }
     if (!moved) {
@@ -210,38 +257,31 @@ export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
       }
       if (spotlightCandidate && nowTap - spotlightCandidate.createdAt <= 1000 && isPointInSpotlight(spotlightCandidate, e.clientX, e.clientY)) {
         const curItems = deps.getItems();
-        if (curItems.length > 0) { deps.onPushHistory(); deps.setItems(curItems.slice(0, -1)); }
+        if (curItems.length > 0) { deps.onPushHistory(); deps.setItems(curItems.slice(0, -1)); deps.onItemsChanged?.(); }
         deps.setSpotlight(spotlightCandidate); spotlightCandidate = null; taps.reset();
         pulseHaptic(12); deps.onRedraw(); return;
       }
-      const outcome = taps.registerTap(e.clientX, e.clientY, nowTap, deps.canRedo());
-      if (outcome === 'undo' && deps.canUndo()) {
-        deps.onUndo(); pulseHaptic(10); deps.cursorCtrl.flashPulse(e.clientX, e.clientY, '#38bdf8');
-      } else if (outcome === 'redo' || outcome === 'redo-twice') {
-        deps.onRedo(); if (outcome === 'redo-twice') deps.onRedo();
-        pulseHaptic(12); deps.cursorCtrl.flashPulse(e.clientX, e.clientY, '#10b981');
+      if (taps.registerTap(e.clientX, e.clientY, nowTap) === 'cycle') {
+        const nextMode = getNextPenMode(deps.getMode());
+        deps.setMode(nextMode);
+        pulseHaptic(12);
+        deps.cursorCtrl.flashPulse(e.clientX, e.clientY, getEffectivePenColor(nextMode, deps.getColor()));
       }
       return;
     }
     if (!draft) return;
-    const now = performance.now();
+    const item = finalizePenDraft(draft);
     const items = deps.getItems();
-    const result = finalizePenDraft(draft, items, { durationMs: now - strokeStartT, idleMs: now - lastT });
     setDraft(null);
     deps.onPushHistory();
-    if (result.kind === 'erase') {
-      deps.setItems(result.remaining); spotlightCandidate = null;
-      pulseHaptic(14);
-      deps.cursorCtrl.flashPulse(result.center[0], result.center[1], '#94a3b8');
-    } else {
-      deps.setItems([...items, result.item]);
-      spotlightCandidate = extractSpotlightCandidate(result.item);
-    }
+    deps.setItems([...items, item]);
+    spotlightCandidate = extractSpotlightCandidate(item);
+    deps.onItemsChanged?.();
     deps.onRedraw();
   };
 
   deps.canvas.addEventListener('pointerup', finish);
   deps.canvas.addEventListener('pointercancel', finish);
 
-  return () => { clearHold(); clearSnap(); scroller.reset(); setDraft(null); activeLaser = null; resizing = null; spotlightCandidate = null; };
+  return () => { clearHold(); clearSnap(); scroller.reset(); setDraft(null); activeLaser = null; resizing = null; liveErasing = false; spotlightCandidate = null; };
 }

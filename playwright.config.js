@@ -5,6 +5,8 @@ import { existsSync } from 'node:fs';
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
   || (existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined);
 
+const port = Number(process.env.PLAYWRIGHT_PORT || 4173);
+
 export default defineConfig({
   testDir: './tests/browser',
   outputDir: './tests/results',
@@ -12,14 +14,14 @@ export default defineConfig({
   workers: 1,
   timeout: 45000,
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: `http://127.0.0.1:${port}`,
     headless: true,
     launchOptions: { executablePath },
     serviceWorkers: 'block',
   },
   webServer: {
-    command: 'npm run preview -- --port 4173 --strictPort',
-    url: 'http://127.0.0.1:4173',
+    command: `npm run preview -- --port ${port} --strictPort`,
+    url: `http://127.0.0.1:${port}`,
     reuseExistingServer: !process.env.CI,
   },
 });

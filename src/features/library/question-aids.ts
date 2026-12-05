@@ -89,15 +89,9 @@ export function initQuestionAids(): void {
   onStateChange('study:changed', () => { openKindByQuestion.clear(); });
 
   registerCardHook({
-    toolbar(q: Question): string {
-      const key = getBaseSubject(q.subject || '');
-      if (!hasSources(key)) return '';
-      const aids = aidsCache.get(key);
-      if (!aids) {
-        ensureSubjectAids(key);
-        return `<span class="q-aid-btns" data-role="question-aids-btns"></span>`;
-      }
-      return `<span class="q-aid-btns" data-role="question-aids-btns">${renderButtons(q, aids)}</span>`;
+    toolbar(): string {
+      // Karıştırma ve Formül butonları özellik çubuğundan gizlendi.
+      return '';
     },
     below(q: Question): string {
       const key = getBaseSubject(q.subject || '');

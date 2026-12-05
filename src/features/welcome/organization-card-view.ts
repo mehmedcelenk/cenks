@@ -115,7 +115,7 @@ function renderOwnerMembersSection(ui: OrganizationCardUiState): string {
   const studentCount = members.filter(m => m.role === 'student').length;
   const filter: OrganizationMemberFilter = ui.memberFilter ?? 'all';
 
-  const summaryHtml = members.length > 0
+  const summaryHtml = members.length > 0 && members.length < 6
     ? `<div class="ps-org-summary" aria-label="Kurum üye dağılımı">
         <span class="ps-org-summary-pill is-role-owner">${ownerCount} Kurucu</span>
         <span class="ps-org-summary-pill is-role-teacher">${teacherCount} Öğretmen</span>

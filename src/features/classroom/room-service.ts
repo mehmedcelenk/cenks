@@ -11,8 +11,8 @@ import { acknowledgeAnswers, emptyRoomState, mergeSnapshotIntoState } from './ro
 import { showRoomToast } from './toast.ts';
 import type { RoomState } from './types.ts';
 import { claimClassroomTab } from './tab-lock.ts';
+import { createUuid } from '../../shared/uuid.ts';
 export type { OpenRoom, RoomState };
-
 export class RoomService {
   private state = emptyRoomState();
   private session: RoomSession | null = null;
@@ -74,7 +74,7 @@ export class RoomService {
       if (generation !== this.generation || getActiveSession()?.user.id !== auth.user.id) {
         throw new Error('Oturum değişti; odaya giriş iptal edildi.');
       }
-      const connectionId = (lock.canResume && saved?.connectionId) || crypto.randomUUID();
+      const connectionId = (lock.canResume && saved?.connectionId) || createUuid();
       this.visible = typeof document === 'undefined' || !document.hidden;
       this.controller = new AbortController();
       const snapshot = await fetchRoomSnapshot(auth, rpc, buildArgs(connectionId, this.visible), { signal: this.controller.signal });
