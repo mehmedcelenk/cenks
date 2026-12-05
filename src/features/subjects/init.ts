@@ -61,6 +61,21 @@ export function initSubjects(): void {
     'toggle-shuffle-selected': () => {
       notifyStateChange('booklet:refresh');
     },
+    'set-question-sort': el => {
+      const sort = el.dataset.sort || 'default';
+      const row = document.getElementById('drawerSortRow');
+      if (row) {
+        row.dataset.sort = sort;
+        row.querySelectorAll<HTMLButtonElement>('[data-action="set-question-sort"]').forEach(btn => {
+          const active = btn.dataset.sort === sort;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      }
+      const chk = document.getElementById('chkShuffleSelected') as HTMLInputElement | null;
+      if (chk) chk.checked = sort === 'shuffle';
+      notifyStateChange('booklet:refresh');
+    },
     'add-subject-row': async () => { await addSubjectRow(); },
     'remove-subject-row': el => {
       if (el.dataset.subject) removeSubjectRow(el.dataset.subject);

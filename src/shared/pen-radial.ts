@@ -101,6 +101,7 @@ export function getRing2Items(cat: RadialCategoryId, ctx: RadialRenderContext): 
   }
   if (cat === 'pens') {
     return [
+      { label: 'Fosfor', sub: 'Vurgula', icon: 'highlighter', active: ctx.mode === 'highlighter', selection: { kind: 'mode', mode: 'highlighter' } },
       { label: 'Geri Al', sub: 'Son hamle', icon: 'undo', selection: { kind: 'undo' } },
       { label: 'Yinele', sub: 'İleri al', icon: 'redo', selection: { kind: 'redo' } },
       { label: 'Temizle', sub: 'Tümünü sil', icon: 'clear', selection: { kind: 'clear' } },

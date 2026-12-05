@@ -188,8 +188,8 @@ export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
         lastX = pe.clientX; lastY = pe.clientY; lastT = now;
       }
 
-      // 3 hızlı zikzak yapıldığı AN parmağı kaldırmadan canlı silgiye geç
-      if (draft.style === 'pen') {
+      // 3 hızlı zikzak yapıldığı AN (kalem, fosfor veya lazer) parmağı kaldırmadan canlı silgiye geç
+      if (draft.points.length >= 4) {
         const scribbleBox = detectLiveScribble(draft.points, performance.now() - strokeStartT);
         if (scribbleBox) {
           clearSnap();

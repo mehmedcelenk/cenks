@@ -116,7 +116,7 @@
       <span class="bottom-nav-label">Seçenekler</span>
     </button>
   </div>
-    <button type="button" class="bottom-nav-collapse" id="btnDockCollapse" data-action="toggle-dock-collapse" title="Menüyü Aç / Kapat" aria-label="Menüyü Aç / Kapat" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg></button>
+    <button type="button" class="bottom-nav-collapse" id="btnDockCollapse" data-action="toggle-dock-collapse" title="Menüyü Aç / Kapat" aria-label="Menüyü Aç / Kapat" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></button>
   </nav>
 
   <!-- ========================================================= -->
@@ -150,7 +150,7 @@
         <div class="drawer-actions-row" id="drawerActionsRow">
           <button type="button" class="btn-drawer-action btn-add-subject" id="btnAddSubjectRow" data-action="add-subject-row" title="Yeni Ders Ekle">
             <span class="plus-icon">＋</span>
-            <span>Bir ders daha mı eklemek istiyorsun? Tıkla ve ekle</span>
+            <span>Ders Ekle</span>
           </button>
 
           <button type="button" class="btn-drawer-action btn-intersection-toggle" id="btnIntersectionToggle" data-action="toggle-intersection" title="Ortak Konular Kesişimi">
@@ -158,10 +158,13 @@
           </button>
           <input type="checkbox" id="chkIntersectionSwitch" data-action="toggle-intersection" data-action-event="change" style="display:none;">
         </div>
-        <label class="drawer-shuffle-row" for="chkShuffleSelected">
-          <span>Tüm seçtiklerimin sorularını karıştır</span>
-          <input type="checkbox" id="chkShuffleSelected" class="ios-switch-input" data-action="toggle-shuffle-selected" data-action-event="change">
-        </label>
+        <div class="drawer-sort-row" id="drawerSortRow" data-sort="default" role="group" aria-label="Soru sıralaması">
+          <input type="checkbox" id="chkShuffleSelected" class="ios-switch-input" data-action="toggle-shuffle-selected" data-action-event="change" hidden>
+          <button type="button" class="drawer-sort-pill is-active" data-action="set-question-sort" data-sort="default" aria-pressed="true">Sıralı</button>
+          <button type="button" class="drawer-sort-pill" data-action="set-question-sort" data-sort="shuffle" aria-pressed="false">Karışık</button>
+          <button type="button" class="drawer-sort-pill" data-action="set-question-sort" data-sort="short" aria-pressed="false">Kısa → Uzun</button>
+          <button type="button" class="drawer-sort-pill" data-action="set-question-sort" data-sort="long" aria-pressed="false">Uzun → Kısa</button>
+        </div>
 
         <!-- Konu Listesi / Çıkmış Sınavlar -->
         <div class="drawer-topics-section">
@@ -170,7 +173,7 @@
               Çıkmış Sınav Dönemleri:
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
-              <button type="button" class="btn-drawer-action btn-load-all" id="btnLoadAllTopics" data-action="load-all-topics" title="Tümünü Aç">
+              <button type="button" class="btn-drawer-action btn-load-all" id="btnLoadAllTopics" data-action="load-all-topics" title="Tümünü Aç" hidden>
                 Tümünü Aç
               </button>
               <div class="console-segmented-pill drawer-view-mode-tabs" id="drawerViewModeTabs" style="display:none; padding:2px; gap:2px;">

@@ -54,9 +54,9 @@ test('pen radial: 3rd ring picks extra colors via Diğer (left) and widths via U
   const extraColor = evaluateRadialPointer(-150, -85, diger, baseCtx);
   assert.equal(extraColor.selection?.kind, 'color');
 
-  // Sağ (-30°) -> Araç -> Halka 2 son dilim (Uç, ~+26°) -> Halka 3 kalınlık seçilir
+  // Sağ (-30°) -> Araç -> Halka 2 son dilim (Uç, ~+28°) -> Halka 3 kalınlık seçilir
   const penInner = evaluateRadialPointer(52, -30, null, baseCtx);
-  const uc = evaluateRadialPointer(108, 52, penInner, baseCtx);
+  const uc = evaluateRadialPointer(104, 56, penInner, baseCtx);
   assert.equal(uc.activeRing3, 'widths');
   const widthPick = evaluateRadialPointer(155, -80, uc, baseCtx);
   assert.equal(widthPick.selection?.kind, 'width');
@@ -75,9 +75,9 @@ test('pen radial: clampRadialCenter keeps menu inside viewport and SVG renders',
   assert.ok(svg.includes('Renk'));
 });
 
-test('pen tools: double-tap cycles pen -> laser -> highlighter -> pen with fixed colors', () => {
+test('pen tools: double-tap cycles pen <-> laser with fixed colors', () => {
   assert.equal(getNextPenMode('pen'), 'laser');
-  assert.equal(getNextPenMode('laser'), 'highlighter');
+  assert.equal(getNextPenMode('laser'), 'pen');
   assert.equal(getNextPenMode('highlighter'), 'pen');
 
   assert.equal(getEffectivePenColor('laser', '#2563eb'), LASER_COLOR);
@@ -88,6 +88,7 @@ test('pen tools: double-tap cycles pen -> laser -> highlighter -> pen with fixed
 test('pen radial: Araç ring has Geri Al and Kılavuz, and no Silgi', () => {
   const items = getRing2Items('pens', baseCtx);
   const labels = items.map(i => i.label);
+  assert.ok(labels.includes('Fosfor'));
   assert.ok(labels.includes('Geri Al'));
   assert.ok(labels.includes('Kılavuz'));
   assert.ok(!labels.includes('Silgi'));

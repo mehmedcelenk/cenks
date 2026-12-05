@@ -11,13 +11,16 @@ export function syncSignupProgress(): void {
   const pass = (document.getElementById('authPasswordInput') as HTMLInputElement | null)?.value || '';
   const confirm = (document.getElementById('authPasswordConfirmInput') as HTMLInputElement | null)?.value || '';
 
-  const nameReady = first.length >= 2 && last.length >= 2;
+  const userReady = STRICT_USERNAME_RE.test(user);
+  const nameReady = userReady && first.length >= 2 && last.length >= 2;
   const passReady = nameReady && pass.length >= 6;
-  const allReady = passReady && confirm === pass && STRICT_USERNAME_RE.test(user);
+  const allReady = passReady && confirm === pass;
 
+  const nameRow = document.getElementById('authNameRow');
   const passEl = document.getElementById('authPasswordInput');
   const confirmEl = document.getElementById('authPasswordConfirmInput');
   const submitEl = document.getElementById('btnAuthSubmit');
+  if (nameRow) nameRow.hidden = !userReady;
   if (passEl) passEl.hidden = !nameReady;
   if (confirmEl) confirmEl.hidden = !passReady;
   if (submitEl) submitEl.hidden = !allReady;
@@ -96,7 +99,9 @@ export function applyAuthModeUi(mode: AuthMode, signinStep: SigninStep): void {
     syncSignupProgress();
   }
   const focusTarget = isSignup
-    ? document.getElementById('authFirstNameInput')
+    ? ((document.getElementById('authUsernameInput') as HTMLInputElement | null)?.value.trim()
+      ? document.getElementById('authFirstNameInput')
+      : document.getElementById('authUsernameInput'))
     : (isPassStep || mode === 'reset') ? passInput : emailInput;
   focusTarget?.focus();
 }

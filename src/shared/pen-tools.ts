@@ -38,11 +38,9 @@ export function resolvePenColorHex(color: PenColorDef, isDark = false): string {
   return isDark ? '#f8fafc' : '#0f172a';
 }
 
-/** Çift tık döngüsü: Kalem → Lazer → Fosfor → Kalem. */
+/** Çift tık döngüsü: yalnızca 2 tür (Kalem ↔ Lazer). Fosfor basılı tut menüsündedir. */
 export function getNextPenMode(mode: PenMode): PenMode {
-  if (mode === 'pen') return 'laser';
-  if (mode === 'laser') return 'highlighter';
-  return 'pen';
+  return mode === 'pen' ? 'laser' : 'pen';
 }
 
 /** Aktif aracın çizim rengi (Lazer hep kırmızı, Fosfor hep sarı). */

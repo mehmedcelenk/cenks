@@ -57,6 +57,8 @@ export function initOnlineRoomController(actions: OnlineRoomActions): void {
   onStateChange('organization:changed', () => { if (!modal.hidden) renderOrganization(); });
   onStateChange('welcome:home', closeOnlineRoomModal);
   onStateChange('study:changed', closeOnlineRoomModal);
+  onStateChange('booklet:refresh', closeOnlineRoomModal);
+  onStateChange('filter:updated', closeOnlineRoomModal);
   document.addEventListener?.('profile-screen:opening', closeOnlineRoomModal);
   const input = document.getElementById('onlineRoomNameInput');
   const syncRoomButtons = () => {

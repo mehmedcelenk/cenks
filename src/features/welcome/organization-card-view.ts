@@ -95,6 +95,7 @@ function renderMemberActions(member: OrganizationMemberItem, ownerCount: number,
     return `
       <div class="ps-org-member-actions">
         <button type="button" class="ps-link-btn ps-org-action-btn" data-action="org-request-role-change" data-user-id="${uid}" data-next-role="teacher" ${disabledAttr}>Öğretmen Yap</button>
+        <button type="button" class="ps-link-btn ps-org-action-btn is-subtle" data-action="org-request-role-change" data-user-id="${uid}" data-next-role="student" ${disabledAttr}>Öğrenci Yap</button>
       </div>
     `;
   }

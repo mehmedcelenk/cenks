@@ -20,11 +20,9 @@ export function renderQuestionStatBadge(q: Question): string {
   }
 
   if (state.bookletFilterMode === 'institution' && instMetrics.total > 0) {
-    if (instMetrics.wrong > 0) {
-      html += `<span class="q-stat-badge q-stat-badge-inst has-error" title="Kurs İstatistiği: ${instMetrics.wrong} Yanlış, ${instMetrics.correct} Doğru (%${instMetrics.wrongRate} Hata)">🔥 Kurs: 🔴 ${instMetrics.wrong}Y · 🟢 ${instMetrics.correct}D (%${instMetrics.wrongRate})</span>`;
-    } else {
-      html += `<span class="q-stat-badge q-stat-badge-inst all-correct" title="Kurs İstatistiği: ${instMetrics.correct} Doğru (0 Hata)">🔥 Kurs: 🟢 ${instMetrics.correct}D</span>`;
-    }
+    const wrongPct = Math.round((instMetrics.wrong / instMetrics.total) * 100);
+    const correctPct = 100 - wrongPct;
+    html += `<span class="q-stat-ratio" title="${instMetrics.wrong} Yanlış · ${instMetrics.correct} Doğru"><span class="q-stat-num is-wrong">${instMetrics.wrong}</span><span class="q-stat-track" aria-hidden="true"><span class="q-stat-fill is-wrong" style="width:${wrongPct}%"></span><span class="q-stat-fill is-correct" style="width:${correctPct}%"></span></span><span class="q-stat-num is-correct">${instMetrics.correct}</span></span>`;
   }
 
   return html;

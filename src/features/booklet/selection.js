@@ -51,12 +51,17 @@ export function updateBookletQuestions() {
     return true;
   });
 
-  const shuffleChecked = typeof document !== 'undefined' && Boolean(document.getElementById('chkShuffleSelected')?.checked);
-  if (shuffleChecked) {
+  const sortMode = typeof document !== 'undefined'
+    ? (document.getElementById('drawerSortRow')?.dataset.sort || (document.getElementById('chkShuffleSelected')?.checked ? 'shuffle' : 'default'))
+    : 'default';
+  if (sortMode === 'shuffle') {
     for (let i = filtered.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
     }
+  } else if (sortMode === 'short' || sortMode === 'long') {
+    const dir = sortMode === 'short' ? 1 : -1;
+    filtered.sort((a, b) => ((a.soru || '').length - (b.soru || '').length) * dir);
   } else if (state.selectedExamPeriod) {
     filtered.sort((a, b) => {
       const noA = Number(a.soru_no || 0);

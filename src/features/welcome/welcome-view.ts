@@ -47,11 +47,11 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
           <span aria-hidden="true"></span>
         </div>
         <div class="welcome-auth-fields">
+          <input id="authUsernameInput" type="text" maxlength="24" autocomplete="username" placeholder="Kullanıcı Adı" aria-label="Kullanıcı Adı" hidden>
           <div class="welcome-auth-name-row" id="authNameRow" hidden>
             <input id="authFirstNameInput" type="text" maxlength="30" autocomplete="given-name" placeholder="Ad" aria-label="Ad">
             <input id="authLastNameInput" type="text" maxlength="30" autocomplete="family-name" placeholder="Soyad" aria-label="Soyad">
           </div>
-          <input id="authUsernameInput" type="text" maxlength="24" autocomplete="username" placeholder="Kullanıcı Adı" aria-label="Kullanıcı Adı" hidden>
           <div class="welcome-auth-id-wrap" id="authIdWrap">
             <input id="authEmailInput" type="text" autocomplete="username email" placeholder="Kullanıcı adı" aria-label="Kullanıcı adı">
             <button type="button" class="welcome-auth-inline-go" id="btnAuthContinueInline" data-action="welcome-submit-auth" aria-label="Devam et" title="Devam et" hidden>

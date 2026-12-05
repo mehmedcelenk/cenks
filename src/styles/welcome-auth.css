@@ -82,9 +82,6 @@ body.dark-mode .welcome-auth-section {
 .welcome-auth-fields,
 .welcome-auth-fields input,
 #btnAuthSubmit,
-.welcome-auth-links,
-.welcome-auth-divider,
-#welcomeAuthSection #btnGuestContinue,
 .welcome-org-card {
   width: 100%;
   margin-left: 0;

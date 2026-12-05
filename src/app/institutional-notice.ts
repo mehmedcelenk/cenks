@@ -2,7 +2,7 @@ import { submitInstitutionalLead, type InstitutionalLeadSource } from '../data/o
 import { DEFAULT_STUDENT_TIER_ID, STUDENT_TIERS, type BillingPeriod, type StudentTierId } from '../shared/institutional-pricing.ts';
 import { escapeHtml } from '../shared/escape.ts';
 import { renderPricing, selectionSummary } from './institutional-pricing-view.ts';
-import { bindInstitutionalShowcase, renderInstitutionalShowcase } from './institutional-showcase.ts';
+import { bindPostCarousel, FEATURE_SLIDES, renderFeatureSlide } from './institutional-showcase.ts';
 
 const HEADINGS: Readonly<Record<InstitutionalLeadSource, string>> = {
   welcome: 'Sınıfınızı canlı yönetin, kurumunuzun yanlış haritasını çıkarın.',
@@ -23,9 +23,23 @@ export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource 
       <button type="button" class="institutional-close" aria-label="Kapat" data-modal-action="close">×</button>
       <div class="institutional-intro"><span class="institutional-eyebrow">ANLATAN SORULAR · KURUMSAL</span>
         <h2 id="institutionalModalHeading">${escapeHtml(HEADINGS[feature])}</h2>
-        <p>Kurumunuza uygun kapasiteyi ve ödeme planını seçin.</p></div>
-      ${renderInstitutionalShowcase()}
-      <div data-modal-view="overview">${renderPricing(DEFAULT_STUDENT_TIER_ID)}</div>
+        <p>Önce planını seç, sonra tüm kurumsal özellikleri adım adım incele.</p></div>
+      <div class="is-post-shell" data-modal-view="overview">
+        <div class="is-post-topbar">
+          <div class="is-post-dots" role="group" aria-label="Tanıtım adımları">
+            ${Array.from({ length: FEATURE_SLIDES.length + 1 }, (_, i) => `<button type="button" class="is-post-dot ${i === 0 ? 'is-active' : ''}" data-post-dot="${i}" aria-label="Adım ${i + 1}" aria-pressed="${i === 0}"></button>`).join('')}
+          </div>
+          <div class="is-post-arrows">
+            <button type="button" class="is-post-arrow" data-post-step="prev" aria-label="Önceki">‹</button>
+            <button type="button" class="is-post-arrow" data-post-step="next" aria-label="Sonraki">›</button>
+          </div>
+        </div>
+        <div class="is-post-slide" data-post-slide="0">
+          <div data-pricing-slot>${renderPricing(DEFAULT_STUDENT_TIER_ID)}</div>
+          <button type="button" class="is-explore-btn" data-post-goto="1">Kurumsal Özellikleri Tek Tek İncele (5) →</button>
+        </div>
+        ${FEATURE_SLIDES.map((s, i) => renderFeatureSlide(s, i, FEATURE_SLIDES.length)).join('')}
+      </div>
       <form data-modal-view="form" hidden novalidate>
         <p class="institutional-selection" data-selection></p>
         <label>Kurum Adı<input name="organization" autocomplete="organization" maxlength="100" required></label>
@@ -40,6 +54,7 @@ export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource 
   let period: BillingPeriod = 'education_term';
   const dialog = overlay.querySelector<HTMLElement>('.institutional-modal');
   const overview = overlay.querySelector<HTMLElement>('[data-modal-view="overview"]');
+  const pricingSlot = overlay.querySelector<HTMLElement>('[data-pricing-slot]') ?? overview;
   const form = overlay.querySelector<HTMLFormElement>('[data-modal-view="form"]');
   const success = overlay.querySelector<HTMLElement>('[data-modal-view="success"]');
   const error = overlay.querySelector<HTMLElement>('[data-modal-error]');
@@ -65,15 +80,15 @@ export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource 
     const target = event.target as HTMLElement;
     const tierButton = target.closest<HTMLElement>('[data-tier]');
     const nextTier = STUDENT_TIERS.find(item => item.id === tierButton?.dataset.tier);
-    if (nextTier && overview) {
-      tier = nextTier.id; overview.innerHTML = renderPricing(tier, period);
-      overview.querySelector<HTMLElement>(`[data-tier="${tier}"]`)?.focus();
+    if (nextTier && pricingSlot) {
+      tier = nextTier.id; pricingSlot.innerHTML = renderPricing(tier, period);
+      pricingSlot.querySelector<HTMLElement>(`[data-tier="${tier}"]`)?.focus();
     }
     const periodButton = target.closest<HTMLElement>('[data-period-toggle]');
-    if (periodButton && overview) {
+    if (periodButton && pricingSlot) {
       period = periodButton.dataset.periodToggle === 'monthly' ? 'monthly' : 'education_term';
-      overview.innerHTML = renderPricing(tier, period);
-      overview.querySelector<HTMLElement>(`[data-period-toggle="${period}"]`)?.focus();
+      pricingSlot.innerHTML = renderPricing(tier, period);
+      pricingSlot.querySelector<HTMLElement>(`[data-period-toggle="${period}"]`)?.focus();
     }
     const actionButton = target.closest<HTMLElement>('[data-modal-action]');
     const action = actionButton?.dataset.modalAction;
@@ -101,7 +116,7 @@ export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource 
     if (success) { success.hidden = false; success.focus(); }
   });
   document.body.appendChild(overlay);
-  bindInstitutionalShowcase(overlay);
+  bindPostCarousel(overlay);
   document.addEventListener('keydown', onKeydown, true);
   overlay.querySelector<HTMLElement>('[data-modal-action="close"]')?.focus();
 }
