@@ -4,11 +4,11 @@ import type { FeedEventType, RoomFeedItem, RoomState } from './types.ts';
 
 const eventLabels: Record<FeedEventType, { text: string; icon: string; className: string }> = {
   JOIN: { text: 'sınıfa katıldı', icon: '🟢', className: 'row-success' },
-  LEAVE: { text: 'sınıftan ayrıldı', icon: '⚪', className: 'row-warning' },
-  AWAY: { text: 'sayfadan ayrıldı', icon: '🟠', className: 'row-warning' },
-  RETURN: { text: 'sayfaya döndü', icon: '🟢', className: 'row-success' },
-  OFFLINE: { text: 'bağlantısı kesildi', icon: '🔴', className: 'row-danger' },
-  ONLINE: { text: 'yeniden bağlandı', icon: '🟢', className: 'row-success' },
+  LEAVE: { text: 'sınıftan ayrıldı', icon: '🔴', className: 'row-danger' },
+  AWAY: { text: 'sınıftan ayrıldı', icon: '🔴', className: 'row-danger' },
+  RETURN: { text: 'sınıfa döndü', icon: '🟢', className: 'row-success' },
+  OFFLINE: { text: 'sınıftan ayrıldı', icon: '🔴', className: 'row-danger' },
+  ONLINE: { text: 'sınıfa döndü', icon: '🟢', className: 'row-success' },
   STREAK: { text: 'seri yaptı', icon: '🔥', className: 'row-success' },
 };
 

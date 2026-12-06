@@ -6,7 +6,7 @@ import { notifyStateChange, onStateChange, state, store } from '../../app/state.
 import { getCourseCatalogBySubject, getCourseEntry } from '../../data/course-catalog.ts';
 import {
   AOIHL_SUBJECTS, AOO_SUBJECTS, AOF_SUBJECTS, TYT_SUBJECTS,
-  AYT_ALL_SUBJECTS, YDT_SUBJECTS, ILMIHAL_SUBJECTS, GIRISIMCILIK_SUBJECTS,
+  AYT_ALL_SUBJECTS, YDT_SUBJECTS, ILMIHAL_SUBJECTS, GIRISIMCILIK_SUBJECTS, MEDRESE_SUBJECTS,
 } from '../../data/subjects.js';
 import { PROGRAM_OPTIONS, renderProfileReadOnlyHtml, type ProfileEditSection, type ProgramMode } from './profile-screen-view.ts';
 import { hasValidCourses, renderProfileSetup, renderInlineProfileEditor, termsValid, SETUP_STEPS, type SetupContext } from './profile-setup.ts';
@@ -20,6 +20,7 @@ export function getSubjectsForProgram(mode: ProgramMode) {
   if (mode === 'AOF') return AOF_SUBJECTS;
   if (mode === 'ILMIHAL') return ILMIHAL_SUBJECTS;
   if (mode === 'GIRISIMCILIK') return GIRISIMCILIK_SUBJECTS;
+  if (mode === 'MEDRESE') return MEDRESE_SUBJECTS;
   if (mode === 'TYT') return TYT_SUBJECTS;
   if (mode === 'AYT') return AYT_ALL_SUBJECTS;
   if (mode === 'YDT') return YDT_SUBJECTS;
@@ -114,11 +115,6 @@ function renderProfileScreen(): void {
   }
   const input = { editSection, mode, mascotId: state.mascotId, subjects, selectedSet, countByProgram, selectedCount: count, selectedCredits: credits };
   screen.innerHTML = required ? renderProfileSetup(context(), setupStep, true) : renderProfileReadOnlyHtml(input, editingCourses ? renderInlineProfileEditor(context()) : '');
-  if (editSection === 'name') {
-    const inp = document.getElementById('profileDisplayNameInput') as HTMLInputElement | null;
-    inp?.focus();
-    inp?.select();
-  }
 }
 
 export function openProfileScreen(edit = false): void {
@@ -186,9 +182,6 @@ export function initProfileScreen(onSaved: () => void): void {
         }
       }
     });
-    document.addEventListener('profile:name-saved', () => {
-      if (editSection === 'name') { editSection = 'none'; renderProfileScreen(); }
-    });
   }
 
   onStateChange('study:changed', () => {
@@ -211,7 +204,6 @@ export function initProfileScreen(onSaved: () => void): void {
   registerActions({
     'open-profile-screen': (el) => openProfileScreen(el?.dataset.edit === 'true'),
     'close-profile-screen': () => closeProfileScreen(),
-    'edit-profile-name': () => { editSection = 'name'; required = false; renderProfileScreen(); },
     'edit-profile-courses': () => openCourseEditor(),
     'enter-profile-edit-mode': () => openCourseEditor(),
     'cancel-profile-edit-mode': () => {

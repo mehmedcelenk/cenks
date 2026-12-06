@@ -1,0 +1,487 @@
+[
+  {
+    "id": 71001,
+    "ders": "İZHAR",
+    "soru_no": 1,
+    "soru": "İmam Birgivî'nin İzhâru'l-Esrâr adlı eseri, Arapça nahiv ilmini hangi üç ana başlık altında inceler?",
+    "secenekler": {
+      "A": "Âmil, Ma'mûl, İ'râb",
+      "B": "İsim, Fiil, Harf",
+      "C": "Mübtedâ, Haber, Fâil",
+      "D": "Sarf, Nahiv, Belâgat"
+    },
+    "dogru_cevap": "A",
+    "ana_konu": "İzhar'a Giriş",
+    "alt_konu": "Kitabın Ana Bölümleri",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Testi",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "soru_xray": "İmam Birgivî'nin İzhâru'l-Esrâr adlı eseri, Arapça nahiv ilmini hangi üç ana başlık altında inceler?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Bir kelimenin sonundaki i'râb değişikliğine sebep olan etkendir.\n💡 İpucu: &quot;Amel eden&quot; yani kelimeye etki eden unsur olarak düşün.\" data-note=\"âmil\" onclick=\"showVocabBubble(this, event)\">Âmil</span>, <span class=\"vocab-word concept-word\" data-tr=\"Âmilin etkisiyle sonu değişen (ref', nasb, cer veya cezm alan) kelimedir.\n💡 İpucu: &quot;Kendisine amel edilen&quot;, yani etkilenen kelime.\" data-note=\"ma'mûl\" onclick=\"showVocabBubble(this, event)\">Ma'mûl</span>, <span class=\"vocab-word concept-word\" data-tr=\"Âmilin değişmesiyle kelimenin sonunda meydana gelen hareke veya harf değişikliğidir.\n💡 İpucu: Kelimenin cümledeki görevini gösteren son işarettir.\" data-note=\"i'râb\" onclick=\"showVocabBubble(this, event)\">İ'râb</span>"
+    }
+  },
+  {
+    "id": 71002,
+    "ders": "İZHAR",
+    "soru_no": 2,
+    "soru": "Bir kelimenin sonundaki i'râb değişikliğine sebep olan etkene İzhar ıstılahında ne ad verilir?",
+    "secenekler": {
+      "A": "Ma'mûl",
+      "B": "Âmil",
+      "C": "İ'râb",
+      "D": "Tâbi'"
+    },
+    "dogru_cevap": "B",
+    "ana_konu": "Âmil",
+    "alt_konu": "Âmilin Tanımı",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Testi",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "soru_xray": "Bir kelimenin sonundaki <span class=\"vocab-word concept-word\" data-tr=\"Âmilin değişmesiyle kelimenin sonunda meydana gelen hareke veya harf değişikliğidir.\n💡 İpucu: Kelimenin cümledeki görevini gösteren son işarettir.\" data-note=\"i'râb\" onclick=\"showVocabBubble(this, event)\">i'râb</span> değişikliğine sebep olan etkene İzhar ıstılahında ne ad verilir?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Âmilin etkisiyle sonu değişen (ref', nasb, cer veya cezm alan) kelimedir.\n💡 İpucu: &quot;Kendisine amel edilen&quot;, yani etkilenen kelime.\" data-note=\"ma'mûl\" onclick=\"showVocabBubble(this, event)\">Ma'mûl</span>",
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Bir kelimenin sonundaki i'râb değişikliğine sebep olan etkendir.\n💡 İpucu: &quot;Amel eden&quot; yani kelimeye etki eden unsur olarak düşün.\" data-note=\"âmil\" onclick=\"showVocabBubble(this, event)\">Âmil</span>"
+    }
+  },
+  {
+    "id": 71003,
+    "ders": "İZHAR",
+    "soru_no": 3,
+    "soru": "İzhar'da âmil, telaffuz edilip edilmemesine göre kaça ayrılır?",
+    "secenekler": {
+      "A": "Âmil-i Lafzî ve Âmil-i Ma'nevî olmak üzere ikiye",
+      "B": "Merfû', Mansûb ve Mecrûr olmak üzere üçe",
+      "C": "İsim, Fiil ve Harf olmak üzere üçe",
+      "D": "Sadece Âmil-i Lafzî olmak üzere tek kısma"
+    },
+    "dogru_cevap": "A",
+    "ana_konu": "Âmil",
+    "alt_konu": "Âmilin Kısımları",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Testi",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "soru_xray": "İzhar'da <span class=\"vocab-word concept-word\" data-tr=\"Bir kelimenin sonundaki i'râb değişikliğine sebep olan etkendir.\n💡 İpucu: &quot;Amel eden&quot; yani kelimeye etki eden unsur olarak düşün.\" data-note=\"âmil\" onclick=\"showVocabBubble(this, event)\">âmil</span>, telaffuz edilip edilmemesine göre kaça ayrılır?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Cümlede açıkça telaffuz edilen (dilde yer bulan) âmildir; semâî ve kıyâsî olarak ikiye ayrılır.\n💡 İpucu: &quot;Lafız&quot; söz demektir; gözle görülen ve okunan âmil.\" data-note=\"âmil-i lafzî\" onclick=\"showVocabBubble(this, event)\">Âmil-i Lafzî</span> ve <span class=\"vocab-word concept-word\" data-tr=\"Cümlede telaffuz edilmeyip yalnızca mânâ ve konum yoluyla amel eden âmildir.\n💡 İpucu: Dilde okunmaz ama aklen varlığı bilinir (örneğin ibtidâ).\" data-note=\"âmil-i ma'nevî\" onclick=\"showVocabBubble(this, event)\">Âmil-i Ma'nevî</span> olmak üzere ikiye"
+    }
+  },
+  {
+    "id": 71004,
+    "ders": "İZHAR",
+    "soru_no": 4,
+    "soru": "Âmil-i Lafzî, genel bir kurala bağlanıp bağlanamamasına göre hangi iki kısma ayrılır?",
+    "secenekler": {
+      "A": "Aslî ve Fer'î",
+      "B": "Semâî ve Kıyâsî",
+      "C": "Mübhem ve Mufassal",
+      "D": "Lâzım ve Müteaddî"
+    },
+    "dogru_cevap": "B",
+    "ana_konu": "Âmil",
+    "alt_konu": "Âmil-i Lafzî",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Testi",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "soru_xray": "<span class=\"vocab-word concept-word\" data-tr=\"Cümlede açıkça telaffuz edilen (dilde yer bulan) âmildir; semâî ve kıyâsî olarak ikiye ayrılır.\n💡 İpucu: &quot;Lafız&quot; söz demektir; gözle görülen ve okunan âmil.\" data-note=\"âmil-i lafzî\" onclick=\"showVocabBubble(this, event)\">Âmil-i Lafzî</span>, genel bir kurala bağlanıp bağlanamamasına göre hangi iki kısma ayrılır?",
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Genel bir kurala bağlı olmayıp Araplardan işitildiği gibi ezberlenerek bilinen âmildir.\n💡 İpucu: &quot;Semâ'&quot; işitmek demektir; işitilerek öğrenilen âmiller.\" data-note=\"semâî\" onclick=\"showVocabBubble(this, event)\">Semâî</span> ve <span class=\"vocab-word concept-word\" data-tr=\"Belirli bir kurala bağlı olup o kurala uyan her kelimede uygulanabilen âmildir.\n💡 İpucu: &quot;Kıyâs&quot; ölçüp benzetmek demektir; genel kaideyle çalışan âmiller.\" data-note=\"kıyâsî\" onclick=\"showVocabBubble(this, event)\">Kıyâsî</span>"
+    }
+  },
+  {
+    "id": 71005,
+    "ders": "İZHAR",
+    "soru_no": 5,
+    "soru": "Aşağıdakilerden hangisi yalnızca tek bir ismi cer eden harf-i cerlerden biridir?",
+    "secenekler": {
+      "A": "إِنَّ (İnne)",
+      "B": "مِنْ (Min)",
+      "C": "لَمْ (Lem)",
+      "D": "أَنْ (En)"
+    },
+    "dogru_cevap": "B",
+    "ana_konu": "Âmil",
+    "alt_konu": "Harf-i Cerler",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Testi",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "soru_xray": "Aşağıdakilerden hangisi yalnızca tek bir ismi cer eden <span class=\"vocab-word concept-word\" data-tr=\"Başlarına geldikleri isimleri mecrûr (kesreli veya cer alametli) yapan semâî harflerdir.\n💡 İpucu: İzhar'da 20 harf-i cer sayılır; min, ilâ, an, alâ, fî en sık geçenleridir.\" data-note=\"harf-i cer\" onclick=\"showVocabBubble(this, event)\">harf-i cer</span>lerden biridir?",
+    "secenekler_xray": {}
+  },
+  {
+    "id": 71006,
+    "ders": "İZHAR",
+    "soru_no": 6,
+    "soru": "İsmini nasb, haberini ref' eden \"hurûf-ı müşebbehe bi'l-fiil\" (fiile benzeyen harfler) grubunun başında hangi edat yer alır?",
+    "secenekler": {
+      "A": "إِنَّ (İnne)",
+      "B": "كَانَ (Kâne)",
+      "C": "فِي (Fî)",
+      "D": "لَنْ (Len)"
+    },
+    "dogru_cevap": "A",
+    "ana_konu": "Âmil",
+    "alt_konu": "Hurûf-ı Müşebbehe bi'l-Fiil",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Testi",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "soru_xray": "İsmini nasb, haberini ref' eden \"hurûf-ı müşebbehe bi'l-fiil\" (fiile benzeyen harfler) grubunun başında hangi edat yer alır?",
+    "secenekler_xray": {}
+  },
+  {
+    "id": 71007,
+    "ders": "İZHAR",
+    "soru_no": 7,
+    "soru": "İzhar'a göre Âmil-i Ma'nevî kaç tanedir ve bunlardan ilki hangisidir?",
+    "secenekler": {
+      "A": "İki tanedir; ilki mübtedâ ve haberi ref' eden ibtidâdır.",
+      "B": "Üç tanedir; ilki harf-i cerdir.",
+      "C": "Dört tanedir; ilki fiil-i mâzîdir.",
+      "D": "Bir tanedir; o da sadece fâildir."
+    },
+    "dogru_cevap": "A",
+    "ana_konu": "Âmil",
+    "alt_konu": "Âmil-i Ma'nevî",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Testi",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "soru_xray": "İzhar'a göre <span class=\"vocab-word concept-word\" data-tr=\"Cümlede telaffuz edilmeyip yalnızca mânâ ve konum yoluyla amel eden âmildir.\n💡 İpucu: Dilde okunmaz ama aklen varlığı bilinir (örneğin ibtidâ).\" data-note=\"âmil-i ma'nevî\" onclick=\"showVocabBubble(this, event)\">Âmil-i Ma'nevî</span> kaç tanedir ve bunlardan ilki hangisidir?",
+    "secenekler_xray": {
+      "A": "İki tanedir; ilki <span class=\"vocab-word concept-word\" data-tr=\"İsim cümlesinde kendisinden haber verilen, lafzî âmillerden arınmış merfû' isimdir.\n💡 İpucu: Cümleye &quot;başlayan&quot; özne gibi düşün; ibtidâ âmili ile merfû' olur.\" data-note=\"mübtedâ\" onclick=\"showVocabBubble(this, event)\">mübtedâ</span> ve haberi ref' eden ibtidâdır."
+    }
+  },
+  {
+    "id": 71008,
+    "ders": "İZHAR",
+    "soru_no": 8,
+    "soru": "İzhar'ın ikinci ana bölümü olan Ma'mûl-i bi'l-asâle (aslen ma'mûl olanlar) hangi dört kısma ayrılır?",
+    "secenekler": {
+      "A": "Merfû', Mansûb, Mecrûr, Meczûm",
+      "B": "Sıfat, Atıf, Te'kîd, Bedel",
+      "C": "Mâzî, Muzâri, Emir, Nehiy",
+      "D": "Müfred, Tesniye, Cemi', Mülhak"
+    },
+    "dogru_cevap": "A",
+    "ana_konu": "Ma'mûl",
+    "alt_konu": "Ma'mûlün Kısımları",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Testi",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "soru_xray": "İzhar'ın ikinci ana bölümü olan <span class=\"vocab-word concept-word\" data-tr=\"Âmilin etkisiyle sonu değişen (ref', nasb, cer veya cezm alan) kelimedir.\n💡 İpucu: &quot;Kendisine amel edilen&quot;, yani etkilenen kelime.\" data-note=\"ma'mûl\" onclick=\"showVocabBubble(this, event)\">Ma'mûl</span>-i bi'l-asâle (aslen ma'mûl olanlar) hangi dört kısma ayrılır?",
+    "secenekler_xray": {
+      "A": "<span class=\"vocab-word concept-word\" data-tr=\"Ref' alameti (aslen zamme) taşıyan ma'mûldür; fâil, mübtedâ ve haber bu gruptadır.\n💡 İpucu: Ötre/zamme alan temel cümle ögeleri.\" data-note=\"merfû'\" onclick=\"showVocabBubble(this, event)\">Merfû'</span>, <span class=\"vocab-word concept-word\" data-tr=\"Nasb alameti (aslen fetha) taşıyan ma'mûldür; mef'ûller ve hâl bu gruptadır.\n💡 İpucu: Üstün/fetha alan tamamlayıcı ögeler.\" data-note=\"mansûb\" onclick=\"showVocabBubble(this, event)\">Mansûb</span>, <span class=\"vocab-word concept-word\" data-tr=\"Cer alameti (aslen kesre) taşıyan isimdir; harf-i cerden sonra veya muzâfun ileyh olarak gelir.\n💡 İpucu: Esre/kesre alan isimler; fiiller mecrûr olmaz.\" data-note=\"mecrûr\" onclick=\"showVocabBubble(this, event)\">Mecrûr</span>, <span class=\"vocab-word concept-word\" data-tr=\"Cezm alameti (aslen sükûn) taşıyan fiil-i muzâridir.\n💡 İpucu: İsimler meczûm olmaz; yalnızca muzâri fiile hastır.\" data-note=\"meczûm\" onclick=\"showVocabBubble(this, event)\">Meczûm</span>"
+    }
+  },
+  {
+    "id": 71009,
+    "ders": "İZHAR",
+    "soru_no": 9,
+    "soru": "Fiilin gerçekleştirdiği işi yapan özneye Arapça nahivde ne ad verilir ve i'râb durumu nedir?",
+    "secenekler": {
+      "A": "Mef'ûlün bih — Mansûb",
+      "B": "Fâil — Merfû'",
+      "C": "Muzâfun ileyh — Mecrûr",
+      "D": "Temyîz — Mansûb"
+    },
+    "dogru_cevap": "B",
+    "ana_konu": "Ma'mûl",
+    "alt_konu": "Merfûât",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Testi",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "soru_xray": "Fiilin gerçekleştirdiği işi yapan özneye Arapça nahivde ne ad verilir ve <span class=\"vocab-word concept-word\" data-tr=\"Âmilin değişmesiyle kelimenin sonunda meydana gelen hareke veya harf değişikliğidir.\n💡 İpucu: Kelimenin cümledeki görevini gösteren son işarettir.\" data-note=\"i'râb\" onclick=\"showVocabBubble(this, event)\">i'râb</span> durumu nedir?",
+    "secenekler_xray": {
+      "B": "<span class=\"vocab-word concept-word\" data-tr=\"Kendisine fiil veya şibh-i fiil isnad edilen, işi yapan merfû' isimdir.\n💡 İpucu: Fiile &quot;kim yaptı?&quot; sorusunun cevabıdır ve daima merfû' olur.\" data-note=\"fâil\" onclick=\"showVocabBubble(this, event)\">Fâil</span> — <span class=\"vocab-word concept-word\" data-tr=\"Ref' alameti (aslen zamme) taşıyan ma'mûldür; fâil, mübtedâ ve haber bu gruptadır.\n💡 İpucu: Ötre/zamme alan temel cümle ögeleri.\" data-note=\"merfû'\" onclick=\"showVocabBubble(this, event)\">Merfû'</span>"
+    }
+  },
+  {
+    "id": 71010,
+    "ders": "İZHAR",
+    "soru_no": 10,
+    "soru": "İzhar'da Mansûbât (mansûb olanlar) içinde sayılan mef'ûller kaç tanedir?",
+    "secenekler": {
+      "A": "Üç tanedir",
+      "B": "Dört tanedir",
+      "C": "Beş tanedir (Mef'ûlün mutlak, bih, fîh, leh, meah)",
+      "D": "İki tanedir"
+    },
+    "dogru_cevap": "C",
+    "ana_konu": "Ma'mûl",
+    "alt_konu": "Mansûbât ve Mef'ûller",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Testi",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "soru_xray": "İzhar'da Mansûbât (<span class=\"vocab-word concept-word\" data-tr=\"Nasb alameti (aslen fetha) taşıyan ma'mûldür; mef'ûller ve hâl bu gruptadır.\n💡 İpucu: Üstün/fetha alan tamamlayıcı ögeler.\" data-note=\"mansûb\" onclick=\"showVocabBubble(this, event)\">mansûb</span> olanlar) içinde sayılan <span class=\"vocab-word concept-word\" data-tr=\"Fiilin etkilediği veya fiili zaman, yer, sebep, birliktelik yönünden tamamlayan mansûb ögelerdir.\n💡 İpucu: Türkçedeki nesne ve tümleçlerin karşılığı gibi düşün; İzhar'da 5 çeşittir.\" data-note=\"mef'ûl\" onclick=\"showVocabBubble(this, event)\">mef'ûl</span>ler kaç tanedir?",
+    "secenekler_xray": {}
+  },
+  {
+    "id": 71011,
+    "ders": "İZHAR",
+    "soru_no": 11,
+    "soru": "«إِنَّ - - - - قَائِمٌ» cümlesinde boş bırakılan yere «زَيْد» kelimesi İzhar kaidesine göre hangi harekeyle gelmelidir?",
+    "secenekler": {
+      "A": "زَيْدٌ",
+      "B": "زَيْدًا",
+      "C": "زَيْدٍ",
+      "D": "زَيْدْ"
+    },
+    "dogru_cevap": "B",
+    "ana_konu": "Tatbikat: İ'râb",
+    "alt_konu": "İnne ve Kardeşleri",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Tatbikatı",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "ipucu": "إِنَّ (İnne) ismini nasb, haberini ref' eder.",
+    "soru_xray": "«إِنَّ - - - - قَائِمٌ» cümlesinde boş bırakılan yere «زَيْد» kelimesi İzhar kaidesine göre hangi harekeyle gelmelidir?",
+    "secenekler_xray": {}
+  },
+  {
+    "id": 71012,
+    "ders": "İZHAR",
+    "soru_no": 12,
+    "soru": "«كَانَ الْعِلْمُ - - - -» cümlesinde ef'âl-i nâkısadan «كَانَ»nin haberi olan boşluğa «نَافِع» kelimesi nasıl gelmelidir?",
+    "secenekler": {
+      "A": "نَافِعٌ",
+      "B": "نَافِعٍ",
+      "C": "نَافِعًا",
+      "D": "نَافِعْ"
+    },
+    "dogru_cevap": "C",
+    "ana_konu": "Tatbikat: İ'râb",
+    "alt_konu": "Ef'âl-i Nâkısa",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Tatbikatı",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "ipucu": "كَانَ (Kâne) ismini ref', haberini nasb eder.",
+    "soru_xray": "«كَانَ الْعِلْمُ - - - -» cümlesinde <span class=\"vocab-word concept-word\" data-tr=\"İsim cümlesinin başına gelip ismini ref', haberini nasb eden eksik fiillerdir (kâne, sâra, leyse vb.).\n💡 İpucu: İnne'nin tam tersi amel eder: önce ötre, sonra üstün.\" data-note=\"ef'âl-i nâkısa\" onclick=\"showVocabBubble(this, event)\">ef'âl-i nâkısa</span>dan «كَانَ»nin haberi olan boşluğa «نَافِع» kelimesi nasıl gelmelidir?",
+    "secenekler_xray": {}
+  },
+  {
+    "id": 71013,
+    "ders": "İZHAR",
+    "soru_no": 13,
+    "soru": "«مَرَرْتُ بِـ - - - -» cümlesinde esmâ-i sitteden «أَبُوكَ» kelimesi harf-i cerden sonra nasıl gelmelidir?",
+    "secenekler": {
+      "A": "أَبُوكَ",
+      "B": "أَبَاكَ",
+      "C": "أَبِيكَ",
+      "D": "أَبَكَ"
+    },
+    "dogru_cevap": "C",
+    "ana_konu": "Tatbikat: İ'râb",
+    "alt_konu": "Esmâ-i Sitte",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Tatbikatı",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "ipucu": "Esmâ-i sitte ref' halinde vâv, nasb halinde elif, cer halinde yâ ile i'râblanır.",
+    "soru_xray": "«مَرَرْتُ بِـ - - - -» cümlesinde <span class=\"vocab-word concept-word\" data-tr=\"Ref'i vâv, nasbı elif, cerri yâ ile olan altı özel isimdir (ebun, ehun, hamun, henun, fû, zû).\n💡 İpucu: Hareke yerine harfle i'râb alırlar: ebûke / ebâke / ebîke.\" data-note=\"esmâ-i sitte\" onclick=\"showVocabBubble(this, event)\">esmâ-i sitte</span>den «أَبُوكَ» kelimesi <span class=\"vocab-word concept-word\" data-tr=\"Başlarına geldikleri isimleri mecrûr (kesreli veya cer alametli) yapan semâî harflerdir.\n💡 İpucu: İzhar'da 20 harf-i cer sayılır; min, ilâ, an, alâ, fî en sık geçenleridir.\" data-note=\"harf-i cer\" onclick=\"showVocabBubble(this, event)\">harf-i cer</span>den sonra nasıl gelmelidir?",
+    "secenekler_xray": {}
+  },
+  {
+    "id": 71014,
+    "ders": "İZHAR",
+    "soru_no": 14,
+    "soru": "«رَأَيْتُ - - - - فِي الْمَسْجِدِ» cümlesinde mef'ûlün bih olan boşluğa «الْمُسْلِمُون» kelimesi nasıl gelmelidir?",
+    "secenekler": {
+      "A": "الْمُسْلِمُونَ",
+      "B": "الْمُسْلِمِينَ",
+      "C": "الْمُسْلِمَانِ",
+      "D": "الْمُسْلِمُ"
+    },
+    "dogru_cevap": "B",
+    "ana_konu": "Tatbikat: İ'râb",
+    "alt_konu": "Cem'-i Müzekker Sâlim",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Tatbikatı",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "ipucu": "Cem'-i müzekker sâlimin nasb ve cer alameti yâ (ي) harfidir.",
+    "soru_xray": "«رَأَيْتُ - - - - فِي الْمَسْجِدِ» cümlesinde <span class=\"vocab-word concept-word\" data-tr=\"Fiilin etkilediği veya fiili zaman, yer, sebep, birliktelik yönünden tamamlayan mansûb ögelerdir.\n💡 İpucu: Türkçedeki nesne ve tümleçlerin karşılığı gibi düşün; İzhar'da 5 çeşittir.\" data-note=\"mef'ûl\" onclick=\"showVocabBubble(this, event)\">mef'ûl</span>ün bih olan boşluğa «الْمُسْلِمُون» kelimesi nasıl gelmelidir?",
+    "secenekler_xray": {}
+  },
+  {
+    "id": 71015,
+    "ders": "İZHAR",
+    "soru_no": 15,
+    "soru": "«لَمْ - - - - زَيْدٌ إِلَى السُّوقِ» cümlesinde «يَذْهَبُ» fiili cezm edatı «لَمْ»den sonra nasıl okunmalıdır?",
+    "secenekler": {
+      "A": "يَذْهَبُ",
+      "B": "يَذْهَبَ",
+      "C": "يَذْهَبْ",
+      "D": "يَذْهَبِ"
+    },
+    "dogru_cevap": "C",
+    "ana_konu": "Tatbikat: İ'râb",
+    "alt_konu": "Fiil-i Muzâri Cezmi",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Tatbikatı",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "ipucu": "لَمْ edatı fiil-i muzâriyi cezm eder; sahih sonlu fiilde cezm alameti sükûndur.",
+    "soru_xray": "«لَمْ - - - - زَيْدٌ إِلَى السُّوقِ» cümlesinde «يَذْهَبُ» fiili cezm edatı «لَمْ»den sonra nasıl okunmalıdır?",
+    "secenekler_xray": {}
+  },
+  {
+    "id": 71016,
+    "ders": "İZHAR",
+    "soru_no": 16,
+    "soru": "«لَنْ - - - - حَتَّى تَجْتَهِدُوا» cümlesinde ef'âl-i hamseden «تَنْجَحُونَ» fiili nasb edatı «لَنْ»den sonra nasıl gelmelidir?",
+    "secenekler": {
+      "A": "تَنْجَحُونَ",
+      "B": "تَنْجَحُوا",
+      "C": "تَنْجَحْ",
+      "D": "تَنْجَحِينَ"
+    },
+    "dogru_cevap": "B",
+    "ana_konu": "Tatbikat: İ'râb",
+    "alt_konu": "Ef'âl-i Hamse",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Tatbikatı",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "ipucu": "Ef'âl-i hamse nasb ve cezm halinde sonundaki nûn'un düşmesiyle (hazf-i nûn) i'râblanır.",
+    "soru_xray": "«لَنْ - - - - حَتَّى تَجْتَهِدُوا» cümlesinde <span class=\"vocab-word concept-word\" data-tr=\"Sonuna tesniye elifi, cem' vâvı veya muhataba yâsı bitişen beş muzâri sîgasıdır.\n💡 İpucu: Ref'i nûn'un sübûtuyla, nasb ve cezmi nûn'un düşmesiyle olur.\" data-note=\"ef'âl-i hamse\" onclick=\"showVocabBubble(this, event)\">ef'âl-i hamse</span>den «تَنْجَحُونَ» fiili nasb edatı «لَنْ»den sonra nasıl gelmelidir?",
+    "secenekler_xray": {}
+  },
+  {
+    "id": 71017,
+    "ders": "İZHAR",
+    "soru_no": 17,
+    "soru": "«صَلَّيْتُ فِي - - - - كَثِيرَةٍ» cümlesinde gayr-i munsarif olan «مَسَاجِد» kelimesi harf-i cerden sonra nasıl okunmalıdır?",
+    "secenekler": {
+      "A": "مَسَاجِدٍ",
+      "B": "مَسَاجِدِ",
+      "C": "مَسَاجِدَ",
+      "D": "مَسَاجِدُ"
+    },
+    "dogru_cevap": "C",
+    "ana_konu": "Tatbikat: İ'râb",
+    "alt_konu": "Gayr-i Munsarif",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Tatbikatı",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "ipucu": "Gayr-i munsarif isimler tenvin ve kesre kabul etmez; cer alameti fethadır.",
+    "soru_xray": "«صَلَّيْتُ فِي - - - - كَثِيرَةٍ» cümlesinde <span class=\"vocab-word concept-word\" data-tr=\"Tenvin ve kesre kabul etmeyen, cer halinde kesre yerine fetha alan isimlerdir.\n💡 İpucu: Başında el- takısı veya izâfet yoksa kesre yerine üstün (fetha) alır.\" data-note=\"gayr-i munsarif\" onclick=\"showVocabBubble(this, event)\">gayr-i munsarif</span> olan «مَسَاجِد» kelimesi <span class=\"vocab-word concept-word\" data-tr=\"Başlarına geldikleri isimleri mecrûr (kesreli veya cer alametli) yapan semâî harflerdir.\n💡 İpucu: İzhar'da 20 harf-i cer sayılır; min, ilâ, an, alâ, fî en sık geçenleridir.\" data-note=\"harf-i cer\" onclick=\"showVocabBubble(this, event)\">harf-i cer</span>den sonra nasıl okunmalıdır?",
+    "secenekler_xray": {}
+  },
+  {
+    "id": 71018,
+    "ders": "İZHAR",
+    "soru_no": 18,
+    "soru": "«ضُرِبَ - - - -» (meçhul fiil) cümlesinde nâib-i fâil konumundaki boşluğa «زَيْد» kelimesi hangi harekeyle gelmelidir?",
+    "secenekler": {
+      "A": "زَيْدًا",
+      "B": "زَيْدٍ",
+      "C": "زَيْدٌ",
+      "D": "زَيْدْ"
+    },
+    "dogru_cevap": "C",
+    "ana_konu": "Tatbikat: İ'râb",
+    "alt_konu": "Nâib-i Fâil",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Tatbikatı",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "ipucu": "Meçhul fiilde fâil hazfedilir, yerine geçen nâib-i fâil merfû' olur.",
+    "soru_xray": "«ضُرِبَ - - - -» (meçhul fiil) cümlesinde <span class=\"vocab-word concept-word\" data-tr=\"Meçhul (edilgen) fiilde fâilin yerine geçip onun gibi merfû' olan isimdir.\n💡 İpucu: &quot;Nâib&quot; vekil demektir; fâilin vekili olduğu için ötre/merfû' alır.\" data-note=\"nâib-i fâil\" onclick=\"showVocabBubble(this, event)\">nâib-i fâil</span> konumundaki boşluğa «زَيْد» kelimesi hangi harekeyle gelmelidir?",
+    "secenekler_xray": {}
+  },
+  {
+    "id": 71019,
+    "ders": "İZHAR",
+    "soru_no": 19,
+    "soru": "«لَا - - - - فِي الدَّارِ» cümlesinde cinsini nefyeden «لَا»nın müfred-nekre ismi olan «رَجُل» nasıl okunmalıdır?",
+    "secenekler": {
+      "A": "رَجُلٌ",
+      "B": "رَجُلًا",
+      "C": "رَجُلَ",
+      "D": "رَجُلٍ"
+    },
+    "dogru_cevap": "C",
+    "ana_konu": "Tatbikat: İ'râb",
+    "alt_konu": "Lâ-yı Nâfiye li'l-Cins",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Tatbikatı",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "ipucu": "Lâ-yı nâfiye li'l-cins'in ismi müfred ve nekre ise tenvinsiz fetha üzere mebnî olur.",
+    "soru_xray": "«لَا - - - - فِي الدَّارِ» cümlesinde cinsini nefyeden «لَا»nın müfred-nekre ismi olan «رَجُل» nasıl okunmalıdır?",
+    "secenekler_xray": {}
+  },
+  {
+    "id": 71020,
+    "ders": "İZHAR",
+    "soru_no": 20,
+    "soru": "«هٰذَا كِتَابُ - - - -» cümlesinde muzâfun ileyh konumundaki boşluğa «الطَّالِب» kelimesi nasıl gelmelidir?",
+    "secenekler": {
+      "A": "الطَّالِبُ",
+      "B": "الطَّالِبَ",
+      "C": "الطَّالِبِ",
+      "D": "الطَّالِبْ"
+    },
+    "dogru_cevap": "C",
+    "ana_konu": "Tatbikat: İ'râb",
+    "alt_konu": "İzâfet",
+    "yil": "2026",
+    "donem": "1",
+    "sinav_adi": "Medrese Usülü İzhar Tatbikatı",
+    "kredi": 2,
+    "puan": 1,
+    "sekilli": false,
+    "ipucu": "İzâfet terkibinde muzâfun ileyh daima mecrûrdur.",
+    "soru_xray": "«هٰذَا كِتَابُ - - - -» cümlesinde <span class=\"vocab-word concept-word\" data-tr=\"İsim tamlamasında kendisine izâfe edilen ikinci isimdir; daima mecrûr olur.\n💡 İpucu: &quot;Öğrencinin kitabı&quot; derken &quot;öğrencinin&quot; kısmı muzâfun ileyhtir ve kesre alır.\" data-note=\"muzâfun ileyh\" onclick=\"showVocabBubble(this, event)\">muzâfun ileyh</span> konumundaki boşluğa «الطَّالِب» kelimesi nasıl gelmelidir?",
+    "secenekler_xray": {}
+  }
+]

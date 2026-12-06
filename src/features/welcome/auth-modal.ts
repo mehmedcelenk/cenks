@@ -1,4 +1,4 @@
-import { applyAuthModeUi, type AuthMode, type SigninStep } from './auth-modal-ui.ts';
+import { applyAuthModeUi, submitAccountUpdate, type AuthMode, type SigninStep } from './auth-modal-ui.ts';
 import { getPendingRecoveryToken, submitRecovery } from './auth-recovery.ts';
 import { reconcileRequiredSetup, requireResponsibleCourses } from './profile-screen.ts';
 import { state, onStateChange } from '../../app/state.ts';
@@ -66,10 +66,9 @@ export function setAuthMode(mode: AuthMode, keepStep = false): void {
 
 export function startSignupWithIdentifier(): void {
   const raw = (document.getElementById('authEmailInput') as HTMLInputElement | null)?.value.trim() || '';
-  setAuthMode('signup');
   const userInput = document.getElementById('authUsernameInput') as HTMLInputElement | null;
   if (userInput && raw) userInput.value = raw.toLowerCase();
-  document.getElementById('authFirstNameInput')?.focus();
+  setAuthMode('signup');
 }
 
 export function showAuthModal(mode: AuthMode = 'signin', notice = ''): void {
@@ -108,6 +107,11 @@ export async function submitAuth(): Promise<void> {
   if (authMode === 'forgot' || authMode === 'reset') {
     isSubmitting = true;
     try { await submitRecovery(authMode, () => setAuthMode('signin')); } finally { isSubmitting = false; }
+    return;
+  }
+  if (authMode === 'update') {
+    isSubmitting = true;
+    try { await submitAccountUpdate(() => setAuthMode('signin')); } finally { isSubmitting = false; }
     return;
   }
   getActiveSession();

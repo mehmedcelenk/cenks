@@ -34,7 +34,7 @@ export interface AppState {
   readonly variantData: readonly Question[];
   readonly questionSourceMode: QuestionSourceMode;
   readonly currentSubject: SubjectId | null;
-  readonly programMode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK';
+  readonly programMode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK' | 'MEDRESE';
   readonly mascotId: MascotId;
   readonly organization: OrganizationMembership | null;
   readonly responsibleCourses: Readonly<Record<string, readonly string[]>>;
@@ -79,7 +79,7 @@ export interface MutableAppState {
   variantData: Question[];
   questionSourceMode: QuestionSourceMode;
   currentSubject: SubjectId | null;
-  programMode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK';
+  programMode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK' | 'MEDRESE';
   mascotId: MascotId;
   organization: OrganizationMembership | null;
   responsibleCourses: Record<string, string[]>;

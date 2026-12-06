@@ -66,6 +66,10 @@ function getBookletHeaderMeta(programMode, selectedCoursesSize, selectedTopicKey
     institution = 'T.C. MİLLÎ EĞİTİM BAKANLIĞI • AÇIK ÖĞRETİM LİSESİ';
     defaultTitle = 'GİRİŞİMCİLİK ÇALIŞMA SORULARI';
     footerName = 'ANLATAN SORULAR GİRİŞİMCİLİK REHBERİ';
+  } else if (programMode === 'MEDRESE') {
+    institution = 'MEDRESE USÜLÜ • KLASİK İLİMLER';
+    defaultTitle = 'MEDRESE USÜLÜ ÇALIŞMA SORULARI';
+    footerName = 'ANLATAN SORULAR MEDRESE USÜLÜ REHBERİ';
   } else if (['TYT', 'AYT', 'YDT'].includes(programMode)) {
     institution = 'ÖSYM • YÜKSEKÖĞRETİM KURUMLARI SINAVI';
     defaultTitle = `${programMode} ÇIKMIŞ SINAV SORULARI`;

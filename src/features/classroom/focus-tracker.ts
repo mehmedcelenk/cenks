@@ -1,19 +1,51 @@
 import { roomService } from './room-service.ts';
 
-/** MVP'de odak/çıkış takibi (AWAY) devre dışıdır; tek satırla tekrar açılabilir. */
-export const FOCUS_TRACKING_ENABLED = false;
+/** Odak/çıkış takibi (AWAY) aktif. */
+export const FOCUS_TRACKING_ENABLED = true;
 
 const AWAY_GRACE_MS = 2000;
+const SHRINK_RATIO_THRESHOLD = 0.78;
 
 let initialized = false;
 let awayTimer: ReturnType<typeof setTimeout> | null = null;
 let wakeLock: { release?: () => Promise<void> } | null = null;
+let baselineHeight = 0;
 
 function clearAwayTimer(): void {
   if (awayTimer) {
     clearTimeout(awayTimer);
     awayTimer = null;
   }
+}
+
+function isOwnTextInputFocused(): boolean {
+  if (typeof document === 'undefined') return false;
+  const el = document.activeElement;
+  if (!el) return false;
+  const tag = el.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return true;
+  return (el as HTMLElement).isContentEditable === true;
+}
+
+function currentViewportHeight(): number {
+  if (typeof window === 'undefined') return 0;
+  return window.visualViewport?.height || window.innerHeight || 0;
+}
+
+/**
+ * Bölünmüş ekran veya uygulama dışı sanal klavye açılışını (bildirimden yanıtla / yüzen balon)
+ * viewport yüksekliğindeki ani daralmayla yakalar.
+ */
+function isUnexpectedViewportShrink(): boolean {
+  if (typeof window === 'undefined' || isOwnTextInputFocused()) return false;
+  const vh = currentViewportHeight();
+  if (vh <= 0) return false;
+  if (vh > baselineHeight) baselineHeight = vh;
+  const screenRef = typeof screen !== 'undefined' && screen.availHeight > 0
+    ? Math.max(baselineHeight, Math.min(screen.availHeight, baselineHeight || screen.availHeight))
+    : baselineHeight;
+  if (screenRef <= 0) return false;
+  return vh / screenRef < SHRINK_RATIO_THRESHOLD;
 }
 
 async function syncWakeLock(active: boolean): Promise<void> {
@@ -33,16 +65,25 @@ async function syncWakeLock(active: boolean): Promise<void> {
   }
 }
 
+function isCurrentlyDistracted(): boolean {
+  return document.hidden
+    || (typeof document.hasFocus === 'function' && !document.hasFocus())
+    || isUnexpectedViewportShrink();
+}
+
 function scheduleAway(): void {
   if (!FOCUS_TRACKING_ENABLED || !roomService.getState().roomId || awayTimer) return;
   awayTimer = setTimeout(() => {
     awayTimer = null;
-    const lost = document.hidden || (typeof document.hasFocus === 'function' && !document.hasFocus());
-    if (lost) roomService.setVisibility(false);
+    if (isCurrentlyDistracted()) roomService.setVisibility(false);
   }, AWAY_GRACE_MS);
 }
 
 function markReturned(): void {
+  if (isUnexpectedViewportShrink()) {
+    scheduleAway();
+    return;
+  }
   clearAwayTimer();
   if (!document.hidden) {
     if (FOCUS_TRACKING_ENABLED) roomService.setVisibility(true);
@@ -50,17 +91,23 @@ function markReturned(): void {
   }
 }
 
+function handleViewportResize(): void {
+  if (!FOCUS_TRACKING_ENABLED || !roomService.getState().roomId) return;
+  if (isUnexpectedViewportShrink()) scheduleAway();
+  else if (!isCurrentlyDistracted()) markReturned();
+}
+
 /**
- * Görünürlük, pencere odağı ve WakeLock takibi:
- * - FOCUS_TRACKING_ENABLED = false iken yalnızca WakeLock çalışır, AWAY bildirimi kapalıdır.
- * - Açıldığında 2 sn toleranslı visibilitychange / blur / pagehide takibi devreye girer.
+ * Görünürlük, pencere odağı, bölünmüş ekran / dış klavye ve WakeLock takibi.
  */
 export function initFocusTracker(): void {
   if (initialized || typeof document === 'undefined') return;
   initialized = true;
+  baselineHeight = currentViewportHeight();
 
   roomService.subscribe(room => {
     if (!room.roomId) clearAwayTimer();
+    else baselineHeight = Math.max(baselineHeight, currentViewportHeight());
     void syncWakeLock(Boolean(room.roomId));
   });
 
@@ -80,4 +127,6 @@ export function initFocusTracker(): void {
     if (!document.hidden) scheduleAway();
   });
   window.addEventListener('focus', markReturned);
+  window.addEventListener('resize', handleViewportResize);
+  window.visualViewport?.addEventListener('resize', handleViewportResize);
 }

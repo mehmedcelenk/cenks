@@ -28,17 +28,7 @@ export function ensureOnlineRoomModal(): HTMLElement | null {
       <section class="online-room-list-section" aria-labelledby="onlineRoomsLabel">
         <h2 class="online-room-section-label" id="onlineRoomsLabel">CANLI SINIFLAR</h2>
         <div class="online-room-list" id="onlineOpenRoomsList" aria-live="polite"></div>
-        <div class="online-room-footer">
-          <label class="online-room-input-label" for="onlineRoomNameInput">Sınıf adı</label>
-          <div class="online-room-controls">
-            <input id="onlineRoomNameInput" class="online-room-input" type="text" maxlength="24" autocomplete="off" placeholder="Örn: 12-A Matematik">
-            <div class="online-room-buttons" id="onlineRoomButtons" hidden>
-              <button type="button" class="online-room-btn is-secondary" id="btnOnlineCreateRoom" data-action="online-create-room">Kur</button>
-              <button type="button" class="online-room-btn is-primary" id="btnOnlineJoinRoom" data-action="online-join-room">Katıl</button>
-            </div>
-          </div>
-          <p class="online-room-error" id="onlineRoomError" role="alert" aria-live="polite"></p>
-        </div>
+        <p class="online-room-error" id="onlineRoomError" role="alert" aria-live="polite"></p>
       </section>
       <div id="onlineOrgSection"></div>
     </div>
@@ -76,7 +66,7 @@ export function renderOnlineRoomModal(state: OnlineRoomRenderState): void {
     return;
   }
   if (state.rooms.length === 0) {
-    listEl.innerHTML = '<div class="online-room-state">Şu anda açık sınıf yok. Aşağıdan yeni bir sınıf açabilirsin.</div>';
+    listEl.innerHTML = '<div class="online-room-state">Şu anda açık sınıf yok.</div>';
     return;
   }
   listEl.innerHTML = state.rooms.map(room => `

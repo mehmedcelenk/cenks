@@ -239,6 +239,7 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
     'welcome-set-auth-forgot': () => setAuthMode('forgot'),
     'welcome-set-auth-signin': () => setAuthMode('signin'),
     'welcome-set-auth-signup': () => setAuthMode('signup'),
+    'welcome-set-auth-update': () => setAuthMode('update'),
     'welcome-start-signup-with-id': () => startSignupWithIdentifier(),
     'welcome-enter-guest': () => enterGuestMode(),
     'welcome-open-auth': () => { closeProfileMenu(); closeProfileScreen(); showAuthModal('signin'); },

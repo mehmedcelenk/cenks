@@ -30,6 +30,7 @@ export const libraryManifest: readonly CatalogSource[] = [
   { subject: 'KLM', kind: 'concepts', path: 'data/concepts/KLM_1_concepts.json' },
   { subject: 'KLM', kind: 'concepts', path: 'data/concepts/KLM_2_concepts.json' },
   { subject: 'MAT', kind: 'concepts', path: 'data/concepts/MAT_concepts.json' },
+  { subject: 'MED_IZHAR', kind: 'concepts', path: 'data/concepts/MED_IZHAR_concepts.json' },
   { subject: 'SAG', kind: 'concepts', path: 'data/concepts/SAG_concepts.json' },
   { subject: 'TAR', kind: 'concepts', path: 'data/concepts/TAR_1_concepts.json' },
   { subject: 'TAR', kind: 'concepts', path: 'data/concepts/TAR_2_concepts.json' },

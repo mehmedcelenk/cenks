@@ -20,6 +20,7 @@ export const PROGRAM_OPTIONS: readonly { readonly id: ProgramMode; readonly labe
   { id: 'YDT', label: 'YDT' },
   { id: 'ILMIHAL', label: 'İlmihal' },
   { id: 'GIRISIMCILIK', label: 'Girişimcilik' },
+  { id: 'MEDRESE', label: 'Medrese Usülü' },
 ];
 
 export interface ProfileSubjectItem {
@@ -27,7 +28,7 @@ export interface ProfileSubjectItem {
   readonly name: string;
 }
 
-export type ProfileEditSection = 'none' | 'name' | 'courses';
+export type ProfileEditSection = 'none' | 'courses';
 
 export interface ProfileViewRenderInput {
   readonly editSection: ProfileEditSection;
@@ -78,9 +79,7 @@ function renderHero(): string {
 
   const nameHtml = guest
     ? `<h2 class="ps-hero-name" id="profileUserNameDisplay">Misafir</h2>`
-    : (fullName
-      ? `<h2 class="ps-hero-name" id="profileUserNameDisplay">${escapeHtml(fullName)}</h2>`
-      : `<button type="button" class="ps-hero-name is-placeholder" id="profileUserNameDisplay" data-action="edit-profile-name">Ad Soyad ekle</button>`);
+    : `<h2 class="ps-hero-name" id="profileUserNameDisplay">${escapeHtml(fullName || username || 'Kullanıcı')}</h2>`;
 
   const handleChip = username
     ? `<button type="button" class="ps-handle-chip" data-action="copy-profile-handle" data-handle="@${escapeHtml(username)}" title="Kullanıcı adını kopyala"><span>@${escapeHtml(username)}</span>${COPY_SVG}</button>`
@@ -137,7 +136,7 @@ function renderInstitutionGroup(): string {
   </section>`;
 }
 
-function renderAccountGroup(editingName: boolean): string {
+function renderAccountGroup(): string {
   const session = getActiveSession();
   const guest = isGuest() || !session;
   if (guest) return '';
@@ -146,21 +145,10 @@ function renderAccountGroup(editingName: boolean): string {
   const org = state.organization && isInstitutionalPlanActive(state.organization) ? state.organization : null;
   const showOrgInAccount = Boolean(org && !isInstitutionalStaff(org));
 
-  const nameRow = editingName
-    ? `<div class="ps-row ps-row-edit" id="displayNameEditor" data-inline="1">
-        <label class="ps-row-label" for="profileDisplayNameInput">Ad Soyad</label>
-        <div class="ps-row-input-wrap">
-          <input id="profileDisplayNameInput" type="text" maxlength="60" autocomplete="name" class="ps-inline-input" placeholder="Adın Soyadın" value="${escapeHtml(fullName)}" aria-describedby="displayNameError">
-          <button type="button" class="ps-inline-save-btn" id="btnProfileNameSave" data-action="welcome-save-name" aria-label="Adı kaydet" title="Kaydet"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
-          <button type="button" class="ps-inline-cancel-btn" data-action="cancel-profile-edit-mode" aria-label="Vazgeç" title="Vazgeç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-        </div>
-        <p class="welcome-name-error" id="displayNameError" role="alert"></p>
-      </div>`
-    : `<button type="button" class="ps-row ps-row-btn" data-action="edit-profile-name">
-        <span class="ps-row-label">Ad Soyad</span>
-        <span class="ps-row-val ${fullName ? '' : 'is-muted'}">${escapeHtml(fullName || 'Eklenmedi')}</span>
-        ${CHEVRON_SVG}
-      </button>`;
+  const nameRow = `<div class="ps-row">
+    <span class="ps-row-label">Ad Soyad</span>
+    <span class="ps-row-val ${fullName ? '' : 'is-muted'}">${escapeHtml(fullName || 'Eklenmedi')}</span>
+  </div>`;
 
   const handleRow = username
     ? `<button type="button" class="ps-row ps-row-btn" data-action="copy-profile-handle" data-handle="@${escapeHtml(username)}">
@@ -279,7 +267,7 @@ export function renderProfileReadOnlyHtml(input: ProfileViewRenderInput, editor 
       ${renderHero()}
       ${renderStatsStrip(input.mode)}
       ${renderInstitutionGroup()}
-      ${renderAccountGroup(input.editSection === 'name')}
+      ${renderAccountGroup()}
       ${staff ? renderAppearanceGroup() : renderCoursesGroup(input, editor)}
       ${staff ? renderCoursesGroup(input, editor) : renderAppearanceGroup()}
       ${staff ? '' : renderMascotGroup(input.mascotId)}

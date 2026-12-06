@@ -536,6 +536,14 @@
     "questionCount": 11
   },
   {
+    "subjectId": "MED_IZHAR",
+    "ders": "İZHAR",
+    "shortName": "İZHAR",
+    "termOrder": null,
+    "kredi": 2,
+    "questionCount": 20
+  },
+  {
     "subjectId": "ILM_CENAZE",
     "ders": "CENAZE SORULARI",
     "shortName": "CENAZE SORULARI",

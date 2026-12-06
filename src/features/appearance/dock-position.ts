@@ -29,12 +29,14 @@ export function clampDockFreeCoords(x: number, y: number): { x: number; y: numbe
 
 export function setDockFreePosition(x: number, y: number): { x: number; y: number } {
   dockFree = true;
+  if (typeof document !== 'undefined') {
+    document.body.dataset.dockFree = 'true';
+    document.documentElement.dataset.dockFree = 'true';
+  }
   const clamped = clampDockFreeCoords(x, y);
   freeX = clamped.x;
   freeY = clamped.y;
   if (typeof document !== 'undefined') {
-    document.body.dataset.dockFree = 'true';
-    document.documentElement.dataset.dockFree = 'true';
     document.documentElement.style.setProperty('--dock-free-x', `${Math.round(freeX)}px`);
     document.documentElement.style.setProperty('--dock-free-y', `${Math.round(freeY)}px`);
   }

@@ -12,25 +12,6 @@
   -webkit-backdrop-filter: blur(22px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
-.ps-org-primary-btn {
-  flex: 1 1 auto;
-  min-height: 44px;
-  padding: 0 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--brand-accent);
-  color: #fff;
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 750;
-  cursor: pointer;
-}
-.ps-org-primary-btn:hover { opacity: 0.92; }
-.ps-org-primary-btn svg { width: 15px; height: 15px; fill: currentColor; stroke: none; }
 .ps-org-icon-btn {
   width: 44px;
   height: 44px;
@@ -134,12 +115,20 @@
 }
 
 .ps-org-leave-btn {
+  padding: 4px 11px;
+  border: 1px solid color-mix(in srgb, var(--danger-accent) 36%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--danger-accent) 10%, transparent);
   color: var(--danger-accent);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .ps-org-leave-btn:hover {
   border-color: var(--danger-accent);
-  color: var(--danger-accent);
+  background: color-mix(in srgb, var(--danger-accent) 18%, transparent);
 }
 
 .ps-org-members-box {
@@ -287,3 +276,18 @@
   .ps-org-card button { transition: none; }
   .ps-org-card button:active:not(:disabled) { transform: none; }
 }
+
+.ps-org-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ps-org-ident { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ps-org-icon-btn.is-primary { background: var(--brand-accent); color: var(--paper-bg); border-color: var(--brand-accent); }
+.ps-org-icon-btn.is-active { border-color: var(--brand-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-accent) 25%, transparent); }
+.ps-org-inline-field { display: flex; align-items: center; gap: 6px; padding: 5px 5px 5px 14px; border: 1px solid var(--paper-border); border-radius: 12px; background: var(--ambient-bg); }
+.ps-org-inline-field input { flex: 1 1 120px; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--paper-text); font: inherit; font-size: .9rem; min-height: 36px; }
+.ps-org-inline-field select { border: 0; background: transparent; color: var(--paper-text-muted); font: inherit; font-size: .82rem; padding: 4px 2px; cursor: pointer; }
+.ps-org-inline-ok { width: 34px; height: 34px; flex: none; padding: 0; border: 0; border-radius: 50%; background: var(--brand-accent); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.ps-org-inline-ok svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ps-org-inline-field:has(input:placeholder-shown) .ps-org-inline-ok { display: none; }
+.ps-org-member-role.is-clickable { border: 0; cursor: pointer; font: inherit; }
+.ps-org-role-toggle { display: inline-flex; gap: 3px; padding: 2px; border-radius: 999px; border: 1px solid var(--paper-border); background: var(--paper-bg); }
+.ps-org-role-opt { border: 0; background: transparent; color: var(--paper-text-muted); font-size: .74rem; font-weight: 600; padding: 4px 8px; border-radius: 999px; cursor: pointer; }
+.ps-org-role-opt.is-active { background: var(--brand-accent); color: var(--paper-bg); }

@@ -25,7 +25,7 @@ export function createSessionActions(_state: MutableAppState) {
       _state.questionSourceMode = 'original';
       _state.variantData = [];
     },
-    setProgramMode(mode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK'): void { _state.programMode = mode; },
+    setProgramMode(mode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK' | 'MEDRESE'): void { _state.programMode = mode; },
     setOrganization(organization: OrganizationMembership | null): void {
       _state.organization = organization;
     },
@@ -43,7 +43,7 @@ export function createSessionActions(_state: MutableAppState) {
       if (persist) storage.writeJson(StorageKeys.RESPONSIBLE_COURSES, _state.responsibleCourses);
     },
     setProgramResponsibleCourses(
-      mode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK',
+      mode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK' | 'MEDRESE',
       courses: readonly string[],
       persist = true,
     ): void {

@@ -8,6 +8,8 @@ body.online-screen-active #bookletZoomIndicator { display: none !important; }
 
 .online-screen[hidden] { display: none !important; }
 .online-screen {
+  width: 100%;
+  box-sizing: border-box;
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -228,3 +230,5 @@ body.online-screen-active #bookletZoomIndicator { display: none !important; }
   .online-room-btn { flex: 1; }
 }
 @media print { .online-screen { display: none !important; } }
+
+body.is-institutional-staff .online-room-footer { display: none; }

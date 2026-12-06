@@ -2,13 +2,7 @@ import { registerActions } from '../../app/actions.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
 import { notifyStateChange, onStateChange, state } from '../../app/state.ts';
 import { readSessionJson, removeSession, writeSessionJson } from '../../app/storage.ts';
-import {
-  fetchMyOrganization,
-  fetchOrganizationMembers,
-  joinOrganizationByCode,
-  leaveOrganization,
-  setOrganizationMemberRole,
-} from '../../data/organization.ts';
+import { fetchMyOrganization, fetchOrganizationMembers, joinOrganizationByCode, leaveOrganization, setOrganizationMemberRole } from '../../data/organization.ts';
 import { normalizeInviteCode, validateInviteCode, type OrganizationRole } from '../../shared/entitlements.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { ensureFreshSession } from './cloud-sync.ts';
@@ -284,9 +278,13 @@ export function initOrganizationController(): void {
     'org-leave': () => { void handleLeaveOrganization(); },
     'org-filter-members': (el) => { handleFilterMembers(el); },
     'org-send-join-request': (el) => { void reqHandlers.sendJoinRequest(el.dataset.orgId || ''); },
+    'org-add-member': () => { void reqHandlers.addMemberByUsername(); },
+    'org-toggle-inline': (el) => { const p = el.dataset.panel; if (p === 'start-room' || p === 'add-member') reqHandlers.toggleInlinePanel(p); },
+    'org-toggle-members': () => { reqHandlers.toggleMembers(); },
+    'org-open-role-toggle': (el) => { reqHandlers.openRoleToggle(el.dataset.userId || ''); },
     'org-approve-request': (el) => { void reqHandlers.resolveJoinRequest(el.dataset.requestId || '', true); },
     'org-reject-request': (el) => { void reqHandlers.resolveJoinRequest(el.dataset.requestId || '', false); },
-    'org-toggle-member-role': (el) => { const uid = el.dataset.userId || ''; const role = parseRole(el.dataset.nextRole); if (uid && role) void applyMemberRoleChange(uid, role); },
+    'org-toggle-member-role': (el) => { const uid = el.dataset.userId || ''; const role = parseRole(el.dataset.nextRole); if (uid && role) { void applyMemberRoleChange(uid, role); reqHandlers.scheduleRoleToggleClose(); } },
     'org-request-role-change': (el) => { handleRequestRoleChange(el); },
     'org-confirm-role-change': () => { const p = uiState.confirmRoleChange; if (p) void applyMemberRoleChange(p.userId, p.nextRole); },
     'org-cancel-role-change': () => { setUiState({ confirmRoleChange: null }); },

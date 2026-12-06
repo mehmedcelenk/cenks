@@ -1,11 +1,8 @@
 import { onStateChange } from '../../app/state.ts';
 import {
-  clearDockFreePosition,
   getDockFreeCoords,
   isDockFree,
   setDockFreePosition,
-  setDockPosition,
-  type DockPosition,
 } from './dock-position.ts';
 
 interface PointerSample {
@@ -14,13 +11,11 @@ interface PointerSample {
   t: number;
 }
 
-const EDGE_SNAP_PX = 34;
-const VELOCITY_WINDOW_MS = 95;
-const MIN_FLING_SPEED = 0.14;
-const MAX_FLING_SPEED = 2.6;
-const STOP_SPEED = 0.032;
-const FRICTION_K = 0.0052;
-const WALL_BOUNCE = 0.3;
+const VELOCITY_WINDOW_MS = 90;
+const MIN_FLING_SPEED = 0.22;
+const MAX_FLING_SPEED = 1.8;
+const STOP_SPEED = 0.04;
+const FRICTION_K = 0.0085;
 
 let initialized = false;
 let suppressNextClick = false;
@@ -38,46 +33,6 @@ function stopGlide(): void {
     cancelAnimationFrame(glideRaf);
     glideRaf = null;
   }
-}
-
-function findCloseEdge(x: number, y: number, w: number, h: number): DockPosition | null {
-  const vw = window.innerWidth || 1;
-  const vh = window.innerHeight || 1;
-  const candidates: [DockPosition, number][] = [
-    ['left', x],
-    ['right', vw - (x + w)],
-    ['top', y],
-    ['bottom', vh - (y + h)],
-  ];
-  candidates.sort((a, b) => a[1] - b[1]);
-  return candidates[0][1] <= EDGE_SNAP_PX ? candidates[0][0] : null;
-}
-
-function animateFlip(el: HTMLElement, before: DOMRect): void {
-  const after = el.getBoundingClientRect();
-  const fx = before.left - after.left;
-  const fy = before.top - after.top;
-  if (typeof el.animate === 'function' && (Math.abs(fx) > 1 || Math.abs(fy) > 1)) {
-    el.animate(
-      [
-        { transform: `translate3d(${fx}px, ${fy}px, 0) scale(1.03)` },
-        { transform: 'translate3d(0, 0, 0) scale(1)' },
-      ],
-      { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-    );
-  }
-}
-
-function settleDock(nav: HTMLElement, x: number, y: number): void {
-  // Kapalı (top) modda veya mobilde yan raya yapışıp testi daraltma; serbest yüzen overlay kal.
-  if (document.body.dataset.dockCollapsed === 'true' || window.innerWidth <= 768) return;
-  const rect = nav.getBoundingClientRect();
-  const edge = findCloseEdge(x, y, rect.width, rect.height);
-  if (!edge) return;
-  const before = rect;
-  clearDockFreePosition();
-  setDockPosition(edge, true);
-  animateFlip(nav, before);
 }
 
 function computeVelocity(samples: readonly PointerSample[]): { vx: number; vy: number } {
@@ -115,10 +70,10 @@ function startGlide(nav: HTMLElement, startX: number, startY: number, initVx: nu
     x += vx * dt;
     y += vy * dt;
 
-    if (x < pad) { x = pad; vx = Math.abs(vx) * WALL_BOUNCE; }
-    else if (x > maxX) { x = maxX; vx = -Math.abs(vx) * WALL_BOUNCE; }
-    if (y < pad) { y = pad; vy = Math.abs(vy) * WALL_BOUNCE; }
-    else if (y > maxY) { y = maxY; vy = -Math.abs(vy) * WALL_BOUNCE; }
+    if (x < pad) { x = pad; vx = 0; }
+    else if (x > maxX) { x = maxX; vx = 0; }
+    if (y < pad) { y = pad; vy = 0; }
+    else if (y > maxY) { y = maxY; vy = 0; }
 
     const decay = Math.exp(-FRICTION_K * dt);
     vx *= decay;
@@ -132,7 +87,6 @@ function startGlide(nav: HTMLElement, startX: number, startY: number, initVx: nu
       glideRaf = requestAnimationFrame(step);
     } else {
       glideRaf = null;
-      settleDock(nav, x, y);
     }
   };
 
@@ -222,13 +176,11 @@ export function initDockFloating(): void {
 
       suppressNextClick = true;
       if (suppressTimer) clearTimeout(suppressTimer);
-      suppressTimer = window.setTimeout(() => { suppressTimer = null; suppressNextClick = false; }, 140);
+      suppressTimer = window.setTimeout(() => { suppressTimer = null; suppressNextClick = false; }, 300);
 
       const { vx, vy } = computeVelocity(samples);
       if (Math.hypot(vx, vy) >= MIN_FLING_SPEED) {
         startGlide(nav, curX, curY, vx, vy);
-      } else {
-        settleDock(nav, curX, curY);
       }
     };
 

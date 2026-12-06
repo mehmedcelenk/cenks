@@ -132,10 +132,16 @@ body.dark-mode .welcome-auth-section {
   margin: 2px 0;
   text-align: center;
   font-size: 12.5px;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--paper-text-muted);
 }
 .welcome-auth-hint[hidden] { display: none; }
+.welcome-auth-update-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.welcome-auth-update-fields[hidden] { display: none; }
 .welcome-auth-hint-link {
   border: 0;
   padding: 0;

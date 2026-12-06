@@ -10,7 +10,8 @@ export type SubjectId =
   | 'YDT_ING'
   | 'LGS_TURKCE' | 'LGS_MAT' | 'LGS_FEN' | 'LGS_INKILAP' | 'LGS_DIN' | 'LGS_INGILIZCE'
   | 'ILM_TEMIZLIK' | 'ILM_NAMAZ' | 'ILM_CUMA' | 'ILM_CENAZE' | 'ILM_ORUC' | 'ILM_ZEKAT' | 'ILM_HAC' | 'ILM_HAC_FIKHI' | 'ILM_KURBAN' | 'ILM_DENEME'
-  | 'GIR_TEMEL';
+  | 'GIR_TEMEL'
+  | 'MED_IZHAR';
 
 export interface Question {
   id: number;

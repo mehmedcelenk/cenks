@@ -14,7 +14,7 @@ export function isSessionSnapshot(value: unknown): value is SessionSnapshot {
   const snapshot = value as Record<string, unknown>;
   return typeof snapshot.subject === 'string'
     && typeof snapshot.timestamp === 'number'
-    && (snapshot.programMode === undefined || ['AOIHL', 'AOO', 'AOF', 'ILMIHAL', 'GIRISIMCILIK', 'TYT', 'AYT', 'YDT'].includes(String(snapshot.programMode)))
+    && (snapshot.programMode === undefined || ['AOIHL', 'AOO', 'AOF', 'ILMIHAL', 'GIRISIMCILIK', 'MEDRESE', 'TYT', 'AYT', 'YDT'].includes(String(snapshot.programMode)))
     && (snapshot.questionId === undefined || typeof snapshot.questionId === 'number');
 }
 

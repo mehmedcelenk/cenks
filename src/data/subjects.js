@@ -103,12 +103,17 @@ export const GIRISIMCILIK_SUBJECTS = [
   { id: 'GIR_TEMEL', name: 'Girişimcilik Soruları', shortName: 'Girişimcilik', icon: '💡', cat: 'kultur', kredi: 2 }
 ];
 
+export const MEDRESE_SUBJECTS = [
+  { id: 'MED_IZHAR', name: 'İzhar', shortName: 'İzhar', icon: '📜', cat: 'ilahiyat', kredi: 2 }
+];
+
 export const SUBJECTS = [
   ...AOIHL_SUBJECTS,
   ...AOO_SUBJECTS,
   ...AOF_SUBJECTS,
   ...ILMIHAL_SUBJECTS,
   ...GIRISIMCILIK_SUBJECTS,
+  ...MEDRESE_SUBJECTS,
   ...TYT_SUBJECTS,
   ...AYT_ALL_SUBJECTS,
   ...YDT_SUBJECTS
@@ -194,6 +199,9 @@ export function matchesSubject(q, subj) {
 
   // GİRİŞİMCİLİK
   if (subj === 'GIR_TEMEL') return d.includes('GİRİŞİMCİLİK') || d.includes('GİRİŞİM');
+
+  // MEDRESE USÜLÜ
+  if (subj === 'MED_IZHAR') return d.includes('İZHAR');
   return true;
 }
 
@@ -247,7 +255,7 @@ export function getCondensedCourseCode(coursesSet, subjId) {
     'ILM_TEMIZLIK': 'TEMİZLİK', 'ILM_NAMAZ': 'NAMAZ', 'ILM_CUMA': 'CUMA',
     'ILM_CENAZE': 'CENAZE', 'ILM_ORUC': 'ORUÇ', 'ILM_ZEKAT': 'ZEKÂT',
     'ILM_HAC': 'HAC', 'ILM_HAC_FIKHI': 'HAC FIKHI', 'ILM_KURBAN': 'KURBAN',
-    'ILM_DENEME': 'DENEME', 'GIR_TEMEL': 'GİR'
+    'ILM_DENEME': 'DENEME', 'GIR_TEMEL': 'GİR', 'MED_IZHAR': 'İZHAR'
   };
 
   const prefix = prefixMap[subjId] || subjId;

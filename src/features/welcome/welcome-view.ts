@@ -12,6 +12,7 @@ export const DEFAULT_SUBJECTS: Readonly<Record<ProgramMode, SubjectId>> = {
   AOF: 'AOF_HADIS',
   ILMIHAL: 'ILM_TEMIZLIK',
   GIRISIMCILIK: 'GIR_TEMEL',
+  MEDRESE: 'MED_IZHAR',
   TYT: 'TYT_TURKCE',
   AYT: 'AYT_MAT',
   YDT: 'YDT_ING',
@@ -64,15 +65,20 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
           </p>
           <input id="authPasswordInput" type="password" autocomplete="current-password" placeholder="Şifreniz" aria-label="Şifre" hidden>
           <input id="authPasswordConfirmInput" type="password" autocomplete="new-password" placeholder="Şifrenizi Tekrar Girin" aria-label="Şifre Tekrarı" hidden>
+          <div class="welcome-auth-update-fields" id="authUpdateFields" hidden>
+            <input id="authUpdateFullNameInput" type="text" maxlength="60" autocomplete="name" placeholder="Yeni Ad Soyad (opsiyonel)" aria-label="Yeni Ad Soyad">
+            <input id="authUpdateUsernameInput" type="text" maxlength="24" autocomplete="username" placeholder="Yeni Kullanıcı Adı (opsiyonel)" aria-label="Yeni Kullanıcı Adı">
+            <input id="authUpdatePasswordInput" type="password" autocomplete="new-password" placeholder="Yeni Şifre (opsiyonel)" aria-label="Yeni Şifre">
+          </div>
           <p class="welcome-name-error" id="authDialogError" role="alert" aria-live="polite"></p>
           <button type="button" class="welcome-name-confirm" id="btnAuthSubmit" data-action="welcome-submit-auth" hidden>Giriş Yap →</button>
         </div>
         <p class="welcome-auth-hint" id="authNoAccountHint">
-          Hesabın mı yok,
-          <button type="button" class="welcome-auth-hint-link is-primary" data-action="welcome-start-signup-with-id">kayıt</button>
+          <button type="button" class="welcome-auth-hint-link" data-action="welcome-set-auth-update">Bilgilerini güncellemek</button>,
+          <button type="button" class="welcome-auth-hint-link is-primary" data-action="welcome-start-signup-with-id">kayıt olmak</button>
           veya
-          <button type="button" id="btnGuestContinue" class="welcome-auth-hint-link" data-action="welcome-enter-guest">misafir</button>
-          olmak için tıkla.
+          <button type="button" id="btnGuestContinue" class="welcome-auth-hint-link" data-action="welcome-enter-guest">misafir olmak</button>
+          için tıkla.
         </p>
         <button type="button" class="welcome-org-pro-btn" data-action="org-open-upgrade" data-source="welcome">
           <span class="welcome-org-pro-top">

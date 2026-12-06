@@ -80,3 +80,18 @@ test('Girişimcilik programı ve ders eşleşmeleri doğru döner', () => {
     assert.ok(['A', 'B', 'C', 'D'].includes(q.dogru_cevap));
   }
 });
+
+test('Medrese Usülü programı ve İzhar dersi eşleşmeleri doğru döner', () => {
+  const med = getProgramSubjectList('MEDRESE');
+  assert.equal(med.length, 1);
+  assert.equal(med[0].id, 'MED_IZHAR');
+  assert.ok(matchesSubject({ ders: 'İZHAR' }, 'MED_IZHAR'));
+
+  const raw = JSON.parse(readFileSync('data/subjects/MED_IZHAR.json', 'utf8'));
+  const questions = parseQuestions(raw);
+  assert.equal(questions.length, 20);
+  for (const q of questions) {
+    assert.ok(q.id >= 71000 && q.id < 72000);
+    assert.ok(['A', 'B', 'C', 'D'].includes(q.dogru_cevap));
+  }
+});

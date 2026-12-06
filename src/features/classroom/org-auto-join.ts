@@ -41,14 +41,23 @@ export function initOrgAutoJoin(): void {
       if (!appState.organization || !canUseInstitutionalFeature(appState.organization, 'classroom_manage')) return;
       const session = await ensureFreshSession();
       if (!session) return;
-      const created = await startOrganizationRoom(session, `${appState.organization.name} Sınıfı`);
-      if (!created) {
-        showRoomToast('Sınıf başlatılamadı', 'Bağlantıyı kontrol edip tekrar deneyin.');
+      const input = typeof document !== 'undefined' ? document.getElementById('orgRoomNameInput') as HTMLInputElement | null : null;
+      const roomName = input?.value.trim() || `${appState.organization.name} Sınıfı`;
+      const created = await startOrganizationRoom(session, roomName);
+      if (created) {
+        if (input) input.value = '';
+        leftOrgRoomIds.delete(created.roomId);
+        await roomService.joinRoom({ roomId: created.roomId });
+        showRoomToast('Kurum sınıfı başladı', `${created.roomName} · Öğrenciler otomatik katılacak.`);
         return;
       }
-      leftOrgRoomIds.delete(created.roomId);
-      await roomService.joinRoom({ roomId: created.roomId });
-      showRoomToast('Kurum sınıfı başladı', 'Kurumdaki öğrenciler giriş yapınca otomatik katılacak.');
+      try {
+        await roomService.createRoom(roomName);
+        if (input) input.value = '';
+        showRoomToast('Sınıf başladı', roomName);
+      } catch {
+        showRoomToast('Sınıf başlatılamadı', 'Bağlantıyı kontrol edip tekrar deneyin.');
+      }
     },
   });
   void tryAutoJoinOrgRoom();

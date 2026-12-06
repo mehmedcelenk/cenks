@@ -165,10 +165,8 @@ test('renderOrganizationCardSection Öğrenci Planında sadece vitrin bağlantı
   assert.equal(renderOrganizationCardSection(null, baseUi, false), '');
 
   const emptyHtml = renderOrganizationCardSection(null, baseUi, true);
-  assert.match(emptyHtml, /Biliyor musun\?/);
+  assert.match(emptyHtml, /Kurumsal Plan/);
   assert.doesNotMatch(emptyHtml, /ps-org-card/);
-  assert.doesNotMatch(emptyHtml, /data-action="org-open-create"/);
-  assert.doesNotMatch(emptyHtml, /data-action="org-open-join"/);
   assert.match(emptyHtml, /data-action="org-open-upgrade"/);
 
   const expiredOwnerHtml = renderOrganizationCardSection(
@@ -176,33 +174,37 @@ test('renderOrganizationCardSection Öğrenci Planında sadece vitrin bağlantı
     baseUi,
     true,
   );
-  assert.match(expiredOwnerHtml, /Biliyor musun\?/);
+  assert.match(expiredOwnerHtml, /Kurumsal Plan/);
   assert.doesNotMatch(expiredOwnerHtml, /ps-org-card/);
   assert.doesNotMatch(expiredOwnerHtml, /data-action="org-copy-link"/);
-  assert.doesNotMatch(expiredOwnerHtml, /data-action="org-toggle-member-role"/);
   assert.match(expiredOwnerHtml, /data-action="org-open-upgrade"/);
 
-  const ownerHtml = renderOrganizationCardSection(makeOrg({ name: 'Test <Kurum>', inviteCode: 'CODE9999', role: 'owner' }), baseUi, true);
-  assert.match(ownerHtml, /Test &lt;Kurum&gt;/);
-  assert.match(ownerHtml, /Kurumsal Plan/);
-  assert.match(ownerHtml, /1 Kurucu/);
-  assert.match(ownerHtml, /1 Öğrenci/);
-  assert.match(ownerHtml, /data-action="org-copy-link"/);
-  assert.match(ownerHtml, /Ayşe Yılmaz/);
-  assert.match(ownerHtml, /data-action="org-toggle-member-role"/);
-  assert.match(ownerHtml, /data-next-role="teacher"/);
-  assert.match(ownerHtml, /data-action="org-request-role-change"/);
-  assert.match(ownerHtml, /data-next-role="owner"/);
-  assert.doesNotMatch(ownerHtml, /data-action="org-leave"/);
+  const ownerClosedHtml = renderOrganizationCardSection(makeOrg({ name: 'Test <Kurum>', inviteCode: 'CODE9999', role: 'owner' }), baseUi, true);
+  assert.match(ownerClosedHtml, /Test &lt;Kurum&gt;/);
+  assert.match(ownerClosedHtml, /data-action="org-copy-link"/);
+  assert.match(ownerClosedHtml, /data-action="org-toggle-members"/);
+  assert.match(ownerClosedHtml, /data-panel="add-member"/);
+  assert.match(ownerClosedHtml, /data-panel="start-room"/);
+  assert.doesNotMatch(ownerClosedHtml, /Ayşe Yılmaz/);
+  assert.doesNotMatch(ownerClosedHtml, /data-action="org-leave"/);
 
-  const confirmHtml = renderOrganizationCardSection(
+  const ownerOpenHtml = renderOrganizationCardSection(
     makeOrg({ inviteCode: 'CODE9999', role: 'owner' }),
-    { ...baseUi, confirmRoleChange: { userId: 'stu-1', nextRole: 'owner' } },
+    { ...baseUi, membersOpen: true, editingRoleUserId: 'stu-1' },
     true,
   );
-  assert.match(confirmHtml, /Kurucu yapılsın mı\?/);
-  assert.match(confirmHtml, /data-action="org-confirm-role-change"/);
-  assert.match(confirmHtml, /data-action="org-cancel-role-change"/);
+  assert.match(ownerOpenHtml, /Ayşe Yılmaz/);
+  assert.match(ownerOpenHtml, /data-action="org-toggle-member-role"/);
+  assert.match(ownerOpenHtml, /data-next-role="teacher"/);
+  assert.match(ownerOpenHtml, /data-next-role="owner"/);
+
+  const inlineAddHtml = renderOrganizationCardSection(
+    makeOrg({ inviteCode: 'CODE9999', role: 'owner' }),
+    { ...baseUi, activeInlinePanel: 'add-member' },
+    true,
+  );
+  assert.match(inlineAddHtml, /id="orgAddUsernameInput"/);
+  assert.match(inlineAddHtml, /data-action="org-add-member"/);
 
   const teacherHtml = renderOrganizationCardSection(
     makeOrg({ role: 'teacher', inviteCode: 'CODE9999' }),

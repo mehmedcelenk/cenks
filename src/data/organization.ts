@@ -25,7 +25,8 @@ type OrganizationRpcName =
   | 'join_organization_by_code'
   | 'leave_organization'
   | 'list_organization_members'
-  | 'set_organization_member_role';
+  | 'set_organization_member_role'
+  | 'add_organization_member_by_username';
 
 const RPC_ERROR_MESSAGES: Readonly<Record<string, string>> = {
   AUTH_REQUIRED: 'Bu işlem için yeniden giriş yapın.',
@@ -36,7 +37,12 @@ const RPC_ERROR_MESSAGES: Readonly<Record<string, string>> = {
   LAST_OWNER_REQUIRED: 'Kurumda en az bir kurucu bulunmalıdır.',
   NOT_IN_ORGANIZATION: 'Herhangi bir kuruma bağlı değilsiniz.',
   FORBIDDEN: 'Bu kurum işlemi için yetkiniz yok.',
+  OWNER_REQUIRED: 'Bu işlem için kurucu yetkisi gerekir.',
   MEMBER_NOT_FOUND: 'Kurum üyesi bulunamadı.',
+  INVALID_USERNAME: 'Geçerli bir kullanıcı adı girin.',
+  INVALID_ROLE: 'Geçersiz rol seçildi.',
+  USER_NOT_FOUND: 'Bu kullanıcı adına sahip bir hesap bulunamadı.',
+  ALREADY_IN_OTHER_ORG: 'Bu kullanıcı zaten başka bir kuruma bağlı.',
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -187,6 +193,24 @@ export async function setOrganizationMemberRole(
   if (!userId) return { data: null, error: RPC_ERROR_MESSAGES.INVALID_INPUT };
   const res = await callOrganizationRpc(session, 'set_organization_member_role', {
     p_user_id: userId,
+    p_role: role,
+  });
+  if (res.error) return { data: null, error: res.error };
+  return { data: true, error: null };
+}
+
+/** Kurucu için kullanıcı adıyla doğrudan üye (öğrenci, öğretmen veya kurucu) ekler. */
+export async function addOrganizationMemberByUsername(
+  session: AuthSession,
+  username: string,
+  role: OrganizationRole,
+): Promise<OrganizationResult<boolean>> {
+  const clean = username.trim().replace(/^@+/, '');
+  if (clean.length < 2 || clean.length > 32) {
+    return { data: null, error: RPC_ERROR_MESSAGES.INVALID_USERNAME };
+  }
+  const res = await callOrganizationRpc(session, 'add_organization_member_by_username', {
+    p_username: clean,
     p_role: role,
   });
   if (res.error) return { data: null, error: res.error };
