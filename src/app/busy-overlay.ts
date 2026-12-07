@@ -15,7 +15,7 @@ export function setBusyOverlay(active: boolean, label = 'Yükleniyor…'): void 
     overlay.innerHTML = '<div class="app-busy-box"><span class="app-busy-spinner" aria-hidden="true"></span><span class="app-busy-label"></span></div>';
     document.body.appendChild(overlay);
   }
-  const textEl = overlay.querySelector('.app-busy-label');
+  const textEl = overlay.querySelector?.('.app-busy-label');
   if (textEl) textEl.textContent = label;
   overlay.hidden = false;
 }

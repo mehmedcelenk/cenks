@@ -1,6 +1,7 @@
 /* Çevrim içi: oyun lobisi mantığında sade ve doğrudan odaklanan ekran. */
 body.online-screen-active #welcomePortal,
 body.online-screen-active #bookletPagesContainer,
+body.online-screen-active .library-catalog,
 body.online-screen-active .top-center-badge-container,
 body.online-screen-active #studyModeChipsBar,
 body.online-screen-active #resumeSessionBanner,

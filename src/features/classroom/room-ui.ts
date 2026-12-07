@@ -184,7 +184,11 @@ function updateStudentDrawer(state: RoomState): void {
 
 export function toggleRoomDrawer(): void {
   const state = roomService.getState();
-  if (!state.roomId) return;
+  if (!state.roomId) {
+    const pill = document.getElementById('topRoomPill');
+    if (pill?.dataset.action === 'welcome-open-online') pill.click();
+    return;
+  }
   document.getElementById('consoleMenuPopup')?.classList.remove('open');
   document.getElementById('btnMasterConsole')?.setAttribute('aria-expanded', 'false');
   const drawer = document.getElementById(canManageRoom(state) ? 'teacherDrawerOverlay' : 'studentDrawerOverlay');

@@ -1,54 +1,78 @@
-import { escapeHtml } from '../shared/escape.ts';
-import { formatTry, getStudentTier, STUDENT_TIERS, type BillingPeriod, type StudentTierId } from '../shared/institutional-pricing.ts';
+import {
+  calculateStudentPricing,
+  DEFAULT_STUDENT_COUNT,
+  EDUCATION_TERM_MONTHS,
+  FOUNDER_ORG_LIMIT,
+  FOUNDER_TRIAL_DAYS,
+  formatTry,
+  MAX_STUDENT_COUNT,
+  MIN_STUDENT_COUNT,
+  PER_STUDENT_TERM_DISCOUNT_PERCENT,
+  STUDENT_STEP,
+  type BillingPeriod,
+} from '../shared/institutional-pricing.ts';
 
-export function renderPricing(tierId: StudentTierId, period: BillingPeriod = 'education_term'): string {
-  const tier = getStudentTier(tierId);
-  const selector = STUDENT_TIERS.map(item =>
-    `<button type="button" class="institutional-tier" data-tier="${item.id}" aria-pressed="${item.id === tierId}"><strong>${escapeHtml(item.label)}</strong><span>${escapeHtml(item.sublabel)}</span></button>`,
-  ).join('');
-
-  const periodSwitch = tier.isCustomQuote ? '' : `
-    <div class="is-period-switch" role="group" aria-label="Ödeme dönemi">
-      <button type="button" class="is-period-btn ${period === 'education_term' ? 'is-active' : ''}" data-period-toggle="education_term" aria-pressed="${period === 'education_term'}">
-        <span>Eğitim Dönemi</span><span class="is-save-pill">%${tier.discountPercent} Tasarruf</span>
-      </button>
-      <button type="button" class="is-period-btn ${period === 'monthly' ? 'is-active' : ''}" data-period-toggle="monthly" aria-pressed="${period === 'monthly'}">Aylık</button>
-    </div>`;
-
+function renderPlanCard(studentCount: number, period: BillingPeriod): string {
+  const quote = calculateStudentPricing(studentCount, period);
+  if (quote.isCustomQuote) {
+    return `
+      <div class="institutional-plan">
+        <p class="institutional-price">${MAX_STUDENT_COUNT}+ Öğrenci · Kuruma Özel Teklif</p>
+        <p class="institutional-detail">${FOUNDER_TRIAL_DAYS} gün ücretsiz deneme ile başlayın.</p>
+        <button type="button" class="institutional-primary" data-modal-action="select-plan" data-billing-period="education_term">Özel Teklif İste →</button>
+      </div>`;
+  }
   const isTerm = period === 'education_term';
-  const monthlyPrice = isTerm ? (tier.termMonthlyPriceTry ?? 0) : (tier.monthlyPriceTry ?? 0);
-  const savings = (tier.monthlyPriceTry ?? 0) * tier.termMonths - (tier.termTotalTry ?? 0);
+  return `
+    <div class="institutional-plan">
+      <p class="institutional-price">${formatTry(quote.monthlyTotalTry)} <small>+ KDV / ay · <s>${formatTry(quote.listMonthlyTotalTry)}</s></small></p>
+      <p class="institutional-detail">İlk ${FOUNDER_ORG_LIMIT} kuruma özel öğrenci başı <strong>${formatTry(quote.unitPriceTry)}</strong>/ay · ${isTerm
+        ? `${EDUCATION_TERM_MONTHS} ay peşin ${formatTry(quote.termTotalTry)} + KDV`
+        : 'İstediğin zaman iptal'}</p>
+      <button type="button" class="institutional-primary" data-modal-action="select-plan" data-billing-period="${period}">${FOUNDER_TRIAL_DAYS} Gün Ücretsiz Dene →</button>
+      <p class="is-no-risk">Kart yok, taahhüt yok.</p>
+    </div>`;
+}
 
-  const card = tier.isCustomQuote ? `
-    <article class="institutional-plan institutional-plan-pro institutional-custom">
-      <span class="institutional-plan-label">KURUMA ÖZEL</span>
-      <h3>150+ Öğrenci · Kuruma Özel Teklif</h3>
-      <p>İhtiyacınıza özel fiyatlandırma ve kurulum desteği için hemen iletişime geçin.</p>
-      <button type="button" class="institutional-primary" data-modal-action="select-plan" data-billing-period="education_term">Özel Teklif İste →</button>
-    </article>` : `
-    <article class="institutional-plan institutional-plan-pro">
-      <p class="institutional-price">${formatTry(monthlyPrice)} <small>+ KDV / ay</small></p>
-      <p class="institutional-detail">${isTerm
-        ? `${tier.termMonths} aylık peşin ${formatTry(tier.termTotalTry ?? 0)} + KDV · ${formatTry(savings)} tasarruf`
-        : 'Esnek aylık abonelik · istediğiniz zaman iptal'}</p>
-      <ul>
-        <li>Akıllı Tahta &amp; Lazer Kalem</li>
-        <li>Canlı sınıf yönetimi ve odak takibi</li>
-        <li>Kurumsal yanlış haritası ve analiz</li>
-      </ul>
-      <button type="button" class="institutional-primary" data-modal-action="select-plan" data-billing-period="${period}">Hemen Başla →</button>
-    </article>`;
+export function renderPricing(studentCount: number = DEFAULT_STUDENT_COUNT, period: BillingPeriod = 'education_term'): string {
+  const quote = calculateStudentPricing(studentCount, period);
+  const countText = quote.isCustomQuote ? `${MAX_STUDENT_COUNT}+ Öğrenci` : `${quote.studentCount} Öğrenci`;
 
   return `
     <div class="institutional-capacity">
-      <div class="institutional-tiers" role="group" aria-label="Öğrenci kapasitesi">${selector}</div>
-      ${periodSwitch}
+      <div class="is-slider-head">
+        <label class="is-slider-label" for="institutionalStudentSlider">Öğrenci Sayısı</label>
+        <strong class="is-slider-value" data-student-count-label>${countText}</strong>
+      </div>
+      <input
+        id="institutionalStudentSlider"
+        class="is-student-slider"
+        data-student-slider
+        type="range"
+        min="${MIN_STUDENT_COUNT}"
+        max="${MAX_STUDENT_COUNT}"
+        step="${STUDENT_STEP}"
+        value="${quote.studentCount}"
+        aria-label="Öğrenci sayısı"
+      />
+      <div class="is-period-switch" role="group" aria-label="Ödeme dönemi">
+        <button type="button" class="is-period-btn ${period === 'education_term' ? 'is-active' : ''}" data-period-toggle="education_term" aria-pressed="${period === 'education_term'}">9 Aylık (%${PER_STUDENT_TERM_DISCOUNT_PERCENT} indirim)</button>
+        <button type="button" class="is-period-btn ${period === 'monthly' ? 'is-active' : ''}" data-period-toggle="monthly" aria-pressed="${period === 'monthly'}">Aylık</button>
+      </div>
     </div>
-    <div class="institutional-plans is-single-plan" aria-live="polite">${card}</div>
-    <p class="institutional-trust">Öğrencileriniz her zaman ücretsiz katılır.</p>`;
+    <div data-plan-card-slot aria-live="polite">${renderPlanCard(quote.studentCount, period)}</div>`;
 }
 
-export function selectionSummary(tierId: StudentTierId, period: BillingPeriod): string {
-  const tier = getStudentTier(tierId);
-  return `Seçiminiz: ${tier.label} · ${tier.isCustomQuote ? 'Kuruma Özel Teklif' : period === 'monthly' ? 'Aylık Plan' : 'Eğitim Dönemi Planı'}`;
+export function updatePricingCard(root: HTMLElement, studentCount: number, period: BillingPeriod): void {
+  const quote = calculateStudentPricing(studentCount, period);
+  const label = root.querySelector<HTMLElement>('[data-student-count-label]');
+  if (label) label.textContent = quote.isCustomQuote ? `${MAX_STUDENT_COUNT}+ Öğrenci` : `${quote.studentCount} Öğrenci`;
+  const slot = root.querySelector<HTMLElement>('[data-plan-card-slot]');
+  if (slot) slot.innerHTML = renderPlanCard(quote.studentCount, period);
+}
+
+export function selectionSummary(studentCount: number, period: BillingPeriod): string {
+  const quote = calculateStudentPricing(studentCount, period);
+  if (quote.isCustomQuote) return `Seçiminiz: ${MAX_STUDENT_COUNT}+ Öğrenci · Kuruma Özel Teklif`;
+  return `Seçiminiz: ${quote.studentCount} Öğrenci · ${formatTry(quote.monthlyTotalTry)}/ay (${period === 'monthly' ? 'Aylık' : '9 Aylık'})`;
 }

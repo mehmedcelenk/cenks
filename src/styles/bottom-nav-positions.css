@@ -31,7 +31,9 @@ body:not(.auth-gate-active)[data-dock-free="true"] .bottom-navigation {
   bottom: auto;
   transform: none;
   flex-direction: row;
-  width: auto;
+  width: max-content;
+  min-width: 0;
+  height: auto;
   max-width: calc(100vw - 16px);
   min-height: 56px;
   padding: 6px 8px;
@@ -82,7 +84,7 @@ body:not(.dark-mode) #btnDockCollapse {
 }
 body:not(.auth-gate-active)[data-dock-collapsed="true"] .bottom-navigation > :not(.bottom-nav-collapse) { display: none !important; }
 body:not(.auth-gate-active)[data-dock-collapsed="true"] .bottom-navigation {
-  width: auto; min-height: 0; padding: 0; border: 0; background: transparent;
+  width: 52px; height: 52px; max-width: 52px; min-height: 0; padding: 0; border: 0; background: transparent;
   box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
 }
 body:not(.auth-gate-active)[data-dock-collapsed="true"] #btnDockCollapse {

@@ -1,58 +1,138 @@
-.institutional-modal-overlay {
-  position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center;
-  padding: 16px; background: rgb(0 0 0 / 65%); backdrop-filter: blur(4px);
+/* Kurumsal Tam Ekran — Sıfır gürültü, StoryBrand (SB7) odaklı sade satış sayfası */
+.institutional-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow-y: auto;
+  background: var(--ambient-bg);
+  color: var(--paper-text);
+  padding: calc(16px + var(--safe-top)) calc(20px + var(--safe-right)) calc(56px + var(--safe-bottom)) calc(20px + var(--safe-left));
+  box-sizing: border-box;
 }
 .institutional-modal {
-  position: relative; width: min(100%, 760px); max-height: calc(100dvh - 32px); overflow-y: auto;
-  padding: clamp(24px, 5vw, 44px); background: var(--paper-bg); color: var(--paper-text);
-  border: 1px solid var(--paper-border); border-radius: 16px; box-shadow: 0 24px 80px rgb(0 0 0 / 30%);
+  width: min(100%, 520px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
-.institutional-close {
-  position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border: 0;
-  background: transparent; color: var(--paper-text); font-size: 28px; cursor: pointer;
+.is-screen-header { display: flex; align-items: center; }
+.is-back-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--paper-border);
+  background: transparent;
+  color: var(--paper-text);
+  cursor: pointer;
 }
-.institutional-intro { padding-right: 24px; }
-.institutional-eyebrow { color: var(--brand-accent); font-size: .75rem; font-weight: 800; letter-spacing: .08em; }
-.institutional-intro h2 { margin: 12px 0; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; }
-.institutional-intro p { color: var(--paper-text-muted); line-height: 1.55; }
-.institutional-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
-.institutional-plan { padding: 20px; border: 1px solid var(--paper-border); border-radius: 10px; }
-.institutional-plan-pro { border-color: var(--brand-accent); border-top-width: 4px; }
-.institutional-plan h3 { margin: 0 0 12px; font-size: 1rem; }
-.institutional-plan-pro h3 { color: var(--brand-accent); }
-.institutional-plan ul { margin: 0; padding-left: 20px; line-height: 1.5; }
-.institutional-plan li + li { margin-top: 8px; }
-.institutional-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.institutional-actions button { min-height: 44px; padding: 10px 20px; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
-.institutional-primary { background: var(--brand-accent); color: var(--paper-bg); border: 1px solid var(--brand-accent); }
+.is-back-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.is-sb7 { display: flex; flex-direction: column; gap: 32px; }
+.is-sb7-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 4.5vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.is-sb7-hero p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--paper-text-muted);
+}
+
+.is-sb7-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.is-sb7-points li { display: flex; flex-direction: column; gap: 3px; }
+.is-sb7-points strong { font-size: 15px; font-weight: 750; color: var(--paper-text); }
+.is-sb7-points span { font-size: 13.5px; line-height: 1.5; color: var(--paper-text-muted); }
+
+.is-sb7-steps {
+  list-style: none;
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--paper-border);
+  border-bottom: 1px solid var(--paper-border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.is-sb7-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--paper-text);
+}
+.is-sb7-steps span { font-size: 12px; font-weight: 800; color: var(--brand-accent); }
+
+.is-pricing-section { display: flex; flex-direction: column; gap: 16px; }
+.institutional-plan { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.institutional-plan .institutional-price {
+  margin: 0;
+  color: var(--paper-text);
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.institutional-price small { font-size: 0.86rem; font-weight: 500; color: var(--paper-text-muted); }
+.institutional-plan .institutional-detail { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--paper-text-muted); font-variant-numeric: tabular-nums; }
+.is-no-risk { margin: 0; text-align: center; font-size: 12.5px; color: var(--paper-text-muted); }
+
+.institutional-primary,
+.institutional-secondary {
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.institutional-primary { width: 100%; background: var(--brand-accent); color: var(--paper-bg); border: 0; }
 .institutional-secondary { background: transparent; color: var(--paper-text); border: 1px solid var(--paper-border); }
-.institutional-modal :focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
-.institutional-modal form label { display: block; margin-top: 16px; font-weight: 700; }
-.institutional-modal input { display: block; box-sizing: border-box; width: 100%; min-height: 44px; margin-top: 6px; padding: 10px; border: 1px solid var(--paper-border); border-radius: 8px; background: var(--paper-bg); color: var(--paper-text); font: inherit; }
-.institutional-error { color: var(--danger-accent); }
+.institutional-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.institutional-modal :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+.institutional-modal form label { display: block; margin-top: 16px; font-size: 13.5px; font-weight: 700; }
+.institutional-modal input:not([type="range"]) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--paper-border);
+  border-radius: 10px;
+  background: var(--paper-bg);
+  color: var(--paper-text);
+  font: inherit;
+}
+.institutional-selection,
+.is-success-box { font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--paper-text); }
+.institutional-error { color: var(--danger-accent); font-size: 13px; font-weight: 600; }
 .unified-dropdown-item.is-locked { opacity: 0.65; }
 .institutional-modal [hidden] { display: none; }
-@media (max-width: 640px) { .institutional-plans { grid-template-columns: 1fr; } .institutional-actions button { width: 100%; } }
-@media print { .institutional-modal-overlay { display: none !important; } }
-
-.institutional-capacity { margin-top: 24px; }
-.institutional-capacity h3 { margin: 0 0 10px; font-size: .95rem; }
-.institutional-tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.institutional-tier { min-height: 68px; padding: 10px; border: 1px solid var(--paper-border); border-radius: 8px; background: var(--paper-bg); color: var(--paper-text); text-align: left; cursor: pointer; touch-action: manipulation; }
-.institutional-tier strong, .institutional-tier span { display: block; }
-.institutional-tier span { margin-top: 4px; color: var(--paper-text-muted); font-size: .72rem; }
-.institutional-tier[aria-pressed="true"] { border-color: var(--brand-accent); box-shadow: inset 0 0 0 1px var(--brand-accent); background: color-mix(in srgb, var(--brand-accent) 8%, var(--paper-bg)); }
-.institutional-plan { display: flex; flex-direction: column; }
-.institutional-plan p { color: var(--paper-text-muted); line-height: 1.45; }
-.institutional-plan .institutional-price { margin: 12px 0; color: var(--paper-text); font-size: 1.65rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.institutional-price small { font-size: .8rem; font-weight: 500; }
-.institutional-plan .institutional-detail { margin: 0; font-size: .82rem; font-variant-numeric: tabular-nums; }
-.institutional-plan ul { flex: 1; margin: 12px 0 20px; }
-.institutional-plan button { min-height: 50px; padding: 10px 14px; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
-.institutional-plan-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--brand-accent); font-size: .75rem; font-weight: 800; }
-.institutional-custom { grid-column: 1 / -1; }
-.institutional-custom button { align-self: flex-start; }
-.institutional-plan-label { color: var(--brand-accent); font-size: .75rem; font-weight: 800; }
-.institutional-trust, .institutional-selection { padding: 14px; border-radius: 8px; background: color-mix(in srgb, var(--brand-accent) 8%, var(--paper-bg)); line-height: 1.5; }
-.institutional-selection { font-weight: 700; }
-@media (max-width: 640px) { .institutional-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .institutional-custom button { align-self: stretch; } }
+@media (max-width: 460px) { .is-sb7-steps { grid-template-columns: 1fr; gap: 12px; } .is-sb7-steps li { flex-direction: row; align-items: center; gap: 8px; } }
+@media print { .institutional-screen { display: none !important; } }

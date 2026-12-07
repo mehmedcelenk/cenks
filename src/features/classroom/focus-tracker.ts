@@ -4,17 +4,27 @@ import { roomService } from './room-service.ts';
 export const FOCUS_TRACKING_ENABLED = true;
 
 const AWAY_GRACE_MS = 2000;
-const SHRINK_RATIO_THRESHOLD = 0.78;
+const SHRINK_RATIO_THRESHOLD = 0.84;
+const FOCUS_POLL_MS = 1500;
 
 let initialized = false;
 let awayTimer: ReturnType<typeof setTimeout> | null = null;
+let focusPollTimer: ReturnType<typeof setInterval> | null = null;
 let wakeLock: { release?: () => Promise<void> } | null = null;
 let baselineHeight = 0;
+let wasViewportShrunk = false;
 
 function clearAwayTimer(): void {
   if (awayTimer) {
     clearTimeout(awayTimer);
     awayTimer = null;
+  }
+}
+
+function stopFocusPoll(): void {
+  if (focusPollTimer) {
+    clearInterval(focusPollTimer);
+    focusPollTimer = null;
   }
 }
 
@@ -93,8 +103,38 @@ function markReturned(): void {
 
 function handleViewportResize(): void {
   if (!FOCUS_TRACKING_ENABLED || !roomService.getState().roomId) return;
-  if (isUnexpectedViewportShrink()) scheduleAway();
-  else if (!isCurrentlyDistracted()) markReturned();
+  const shrunk = isUnexpectedViewportShrink();
+  if (shrunk) {
+    wasViewportShrunk = true;
+    scheduleAway();
+    return;
+  }
+  const recoveredFromShrink = wasViewportShrunk;
+  wasViewportShrunk = false;
+  if (!document.hidden && (recoveredFromShrink || !isCurrentlyDistracted())) {
+    markReturned();
+  }
+}
+
+function syncFocusPoll(active: boolean): void {
+  if (!active || !FOCUS_TRACKING_ENABLED) {
+    stopFocusPoll();
+    return;
+  }
+  if (focusPollTimer) return;
+  focusPollTimer = setInterval(() => {
+    if (!roomService.getState().roomId) {
+      stopFocusPoll();
+      return;
+    }
+    if (isCurrentlyDistracted()) {
+      wasViewportShrunk = wasViewportShrunk || isUnexpectedViewportShrink();
+      scheduleAway();
+    } else {
+      wasViewportShrunk = false;
+      markReturned();
+    }
+  }, FOCUS_POLL_MS);
 }
 
 /**
@@ -106,9 +146,15 @@ export function initFocusTracker(): void {
   baselineHeight = currentViewportHeight();
 
   roomService.subscribe(room => {
-    if (!room.roomId) clearAwayTimer();
-    else baselineHeight = Math.max(baselineHeight, currentViewportHeight());
-    void syncWakeLock(Boolean(room.roomId));
+    const inRoom = Boolean(room.roomId);
+    if (!inRoom) {
+      clearAwayTimer();
+      wasViewportShrunk = false;
+    } else {
+      baselineHeight = Math.max(baselineHeight, currentViewportHeight());
+    }
+    syncFocusPoll(inRoom);
+    void syncWakeLock(inRoom);
   });
 
   document.addEventListener('visibilitychange', () => {
@@ -129,4 +175,7 @@ export function initFocusTracker(): void {
   window.addEventListener('focus', markReturned);
   window.addEventListener('resize', handleViewportResize);
   window.visualViewport?.addEventListener('resize', handleViewportResize);
+  window.addEventListener('touchstart', () => {
+    if (!document.hidden && !isUnexpectedViewportShrink()) markReturned();
+  }, { passive: true });
 }

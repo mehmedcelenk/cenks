@@ -165,7 +165,7 @@ test('renderOrganizationCardSection Öğrenci Planında sadece vitrin bağlantı
   assert.equal(renderOrganizationCardSection(null, baseUi, false), '');
 
   const emptyHtml = renderOrganizationCardSection(null, baseUi, true);
-  assert.match(emptyHtml, /Kurumsal Plan/);
+  assert.match(emptyHtml, /Kurumsal [Pp]lan/);
   assert.doesNotMatch(emptyHtml, /ps-org-card/);
   assert.match(emptyHtml, /data-action="org-open-upgrade"/);
 
@@ -174,7 +174,7 @@ test('renderOrganizationCardSection Öğrenci Planında sadece vitrin bağlantı
     baseUi,
     true,
   );
-  assert.match(expiredOwnerHtml, /Kurumsal Plan/);
+  assert.match(expiredOwnerHtml, /Kurumsal [Pp]lan/);
   assert.doesNotMatch(expiredOwnerHtml, /ps-org-card/);
   assert.doesNotMatch(expiredOwnerHtml, /data-action="org-copy-link"/);
   assert.match(expiredOwnerHtml, /data-action="org-open-upgrade"/);

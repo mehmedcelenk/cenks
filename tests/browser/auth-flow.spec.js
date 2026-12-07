@@ -68,9 +68,7 @@ test('hesap güncelleme, misafir ve kurumsal modal akışları çalışır', asy
 
   await page.click('.welcome-org-pro-btn');
   await expect(page.locator('#institutionalUpgradeModal')).toBeVisible();
-  await expect(page.locator('[data-post-slide="0"]')).toBeVisible();
-  await page.click('[data-post-goto="1"]');
-  await expect(page.locator('[data-post-slide="1"]')).toBeVisible();
+  await expect(page.locator('[data-student-slider]')).toBeVisible();
   await page.click('[data-modal-action="close"]');
   await expect(page.locator('#institutionalUpgradeModal')).toHaveCount(0);
 

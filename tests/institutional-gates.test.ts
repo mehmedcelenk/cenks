@@ -248,10 +248,10 @@ test('Kurumsal modal formu talebi gönderir ve kapandığında odağı geri veri
   try {
     showInstitutionalUpgradeNotice('canvas');
     assert.equal(overlay.id, 'institutionalUpgradeModal');
-    assert.match(overlay.innerHTML, /1\.490 TL/);
-    const tierButton = { dataset: { tier: 'up_to_15' } };
-    handlers.get('click')?.({ target: { closest: (selector: string) => selector === '[data-tier]' ? tierButton : null } } as unknown as Event);
-    assert.match(overview.innerHTML, /360 TL/);
+    assert.match(overlay.innerHTML, /1\.200 TL/);
+    assert.match(overlay.innerHTML, /14 Gün Ücretsiz Dene/);
+    const sliderTarget = { value: '15', dataset: { studentSlider: '' } };
+    handlers.get('input')?.({ target: sliderTarget } as unknown as Event);
     const action = { dataset: { modalAction: 'select-plan', billingPeriod: 'education_term' } };
     handlers.get('click')?.({ target: { closest: () => action } } as unknown as Event);
     assert.equal(form.hidden, false);
@@ -271,12 +271,15 @@ test('Kurumsal modal formu talebi gönderir ve kapandığında odağı geri veri
 });
 
 
-test('kapasite seçimi dönem fiyatını ve özel teklif görünümünü değiştirir', async () => {
+test('öğrenci sayısı kaydırıcısı dönem fiyatını ve özel teklif görünümünü hesaplar', async () => {
   const { renderPricing, selectionSummary } = await import('../src/app/institutional-pricing-view.ts');
-  assert.match(renderPricing('up_to_150'), /1\.490 TL/);
-  assert.match(renderPricing('up_to_15'), /360 TL/);
-  assert.match(renderPricing('up_to_15'), /aria-pressed="true"/);
-  assert.match(renderPricing('over_150'), /Kuruma Özel Teklif/);
-  assert.doesNotMatch(renderPricing('over_150'), /Aylık Plan ile Başla/);
-  assert.equal(selectionSummary('up_to_15', 'monthly'), 'Seçiminiz: 1–15 Öğrenci · Aylık Plan');
+  assert.match(renderPricing(10), /400 TL/);
+  assert.match(renderPricing(10, 'monthly'), /500 TL/);
+  assert.match(renderPricing(50), /2\.000 TL/);
+  assert.match(renderPricing(55), /2\.200 TL/);
+  assert.match(renderPricing(50, 'monthly'), /2\.500 TL/);
+  assert.match(renderPricing(15), /14 Gün Ücretsiz Dene/);
+  assert.match(renderPricing(200), /Kuruma Özel Teklif/);
+  assert.equal(selectionSummary(50, 'monthly'), 'Seçiminiz: 50 Öğrenci · 2.500 TL/ay (Aylık)');
+  assert.equal(selectionSummary(200, 'education_term'), 'Seçiminiz: 200+ Öğrenci · Kuruma Özel Teklif');
 });

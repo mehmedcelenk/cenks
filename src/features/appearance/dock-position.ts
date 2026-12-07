@@ -16,9 +16,13 @@ export function clampDockFreeCoords(x: number, y: number): { x: number; y: numbe
   if (typeof window === 'undefined' || typeof document === 'undefined') return { x, y };
   const nav = document.querySelector<HTMLElement>('.bottom-navigation');
   const rect = nav?.getBoundingClientRect();
-  const w = rect?.width || 56;
-  const h = rect?.height || 56;
   const pad = 8;
+  const maxAllowedW = Math.max(56, window.innerWidth - pad * 2);
+  const maxAllowedH = Math.max(56, window.innerHeight - pad * 2);
+  const rawW = (nav?.offsetWidth || rect?.width || 56);
+  const rawH = (nav?.offsetHeight || rect?.height || 56);
+  const w = Math.min(rawW, maxAllowedW);
+  const h = Math.min(rawH, maxAllowedH);
   const maxX = Math.max(pad, window.innerWidth - w - pad);
   const maxY = Math.max(pad, window.innerHeight - h - pad);
   return {

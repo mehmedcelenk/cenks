@@ -142,7 +142,7 @@ export function initDockFloating(): void {
       curY = originTop;
       activePointerId = e.pointerId;
       samples = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
-      btn.setPointerCapture?.(e.pointerId);
+      try { btn.setPointerCapture?.(e.pointerId); } catch { /* Ignore unsupported capture. */ }
     });
 
     btn.addEventListener('pointermove', e => {
@@ -156,6 +156,8 @@ export function initDockFloating(): void {
       }
       if (!moved && Math.hypot(dx, dy) > 6) {
         moved = true;
+        if (document.getElementById('consoleMenuPopup')?.classList.contains('open')) document.getElementById('btnMasterConsole')?.click();
+        if (document.getElementById('unifiedDropdownMenu')?.classList.contains('is-open')) document.getElementById('btnUnifiedTrigger')?.click();
         btn.classList.add('is-dragging');
         nav.classList.add('is-dock-dragging');
       }
@@ -166,13 +168,23 @@ export function initDockFloating(): void {
       }
     });
 
-    const finishDrag = (e: PointerEvent) => {
-      if (!dragging || e.pointerId !== activePointerId) return;
+    const resetDragState = (pointerId?: number) => {
       dragging = false;
-      btn.releasePointerCapture?.(e.pointerId);
+      activePointerId = -1;
+      if (typeof pointerId === 'number') {
+        try {
+          if (btn.hasPointerCapture?.(pointerId)) btn.releasePointerCapture(pointerId);
+        } catch { /* Pointer capture may already be released. */ }
+      }
       btn.classList.remove('is-dragging');
       nav.classList.remove('is-dock-dragging');
-      if (!moved) return;
+    };
+
+    const finishDrag = (e: PointerEvent) => {
+      if (!dragging || e.pointerId !== activePointerId) return;
+      const didMove = moved;
+      resetDragState(e.pointerId);
+      if (!didMove) return;
 
       suppressNextClick = true;
       if (suppressTimer) clearTimeout(suppressTimer);
@@ -186,6 +198,9 @@ export function initDockFloating(): void {
 
     btn.addEventListener('pointerup', finishDrag);
     btn.addEventListener('pointercancel', finishDrag);
+    btn.addEventListener('lostpointercapture', () => {
+      if (dragging) resetDragState();
+    });
 
     window.addEventListener('resize', () => {
       if (!isDockFree()) return;

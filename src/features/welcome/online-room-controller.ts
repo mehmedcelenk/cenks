@@ -58,7 +58,6 @@ export function initOnlineRoomController(actions: OnlineRoomActions): void {
   onStateChange('welcome:home', closeOnlineRoomModal);
   onStateChange('study:changed', closeOnlineRoomModal);
   onStateChange('booklet:refresh', closeOnlineRoomModal);
-  onStateChange('filter:updated', closeOnlineRoomModal);
   document.addEventListener?.('profile-screen:opening', closeOnlineRoomModal);
   const input = document.getElementById('onlineRoomNameInput');
   const syncRoomButtons = () => {
@@ -116,6 +115,9 @@ export function openOnlineRoomModal(trigger?: HTMLElement | null): void {
   lastTrigger = trigger ?? (typeof document !== 'undefined' ? document.activeElement as HTMLElement | null : null);
   modalState.actionError = '';
   modalState.pendingAction = null;
+  document.getElementById('consoleMenuPopup')?.classList.remove('open');
+  document.getElementById('btnMasterConsole')?.setAttribute('aria-expanded', 'false');
+  document.getElementById('drawerOverlay')?.classList.remove('open');
   document.body.classList.add('online-screen-active');
   setOnlineRoomModalOpen(true);
   renderOrganization();
