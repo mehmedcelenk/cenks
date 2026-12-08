@@ -1,61 +1,48 @@
-/* Sessiz Sınıf Nabzı — Öğrenci alt hapı & Öğretmen üst-sağ bildirim sayacı */
-.student-pulse-bar {
-  position: fixed;
-  left: 50%;
-  bottom: calc(74px + var(--safe-bottom));
-  transform: translateX(-50%);
-  z-index: 1450;
+/* Sessiz Sınıf Nabzı — Botbar tek el-kaldır ikonu & Öğretmen üst-sağ sayacı */
+.bottom-navigation .bottom-nav-pulse {
+  flex: 0 0 auto;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 6px;
-  border-radius: 9999px;
-  border: 1px solid var(--hud-border);
-  background: color-mix(in srgb, var(--hud-bg) 88%, transparent);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-/* Botbar gizliyken veya üstte/yandayken altta nefes alan konuma iner */
-body:is([data-dock-collapsed="true"], [data-dock-position="top"], [data-dock-position="left"], [data-dock-position="right"]) .student-pulse-bar {
-  bottom: calc(14px + var(--safe-bottom));
-}
-body:is(.auth-gate-active, .welcome-active, .profile-active, .online-screen-active) .student-pulse-bar,
-body:is(.auth-gate-active, .welcome-active, .profile-active, .online-screen-active) .host-pulse-pill {
-  display: none !important;
-}
-
-.student-pulse-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0 11px;
+  justify-content: center;
   border: 0;
   border-radius: 9999px;
   background: transparent;
-  color: var(--paper-text);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
+  color: #f59e0b;
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
 }
-.student-pulse-btn:hover { background: color-mix(in srgb, var(--paper-text) 8%, transparent); }
-.student-pulse-btn:active { transform: scale(0.95); }
-.student-pulse-btn:disabled { opacity: 0.6; cursor: default; }
-.student-pulse-btn.is-sent { background: color-mix(in srgb, #10b981 18%, transparent); color: #10b981; }
+.bottom-navigation .bottom-nav-pulse:hover {
+  background: rgba(245, 158, 11, 0.14);
+}
+.bottom-navigation .bottom-nav-pulse:active { transform: scale(0.92); }
+.bottom-navigation .bottom-nav-pulse:disabled { opacity: 0.55; cursor: default; }
+.bottom-navigation .bottom-nav-pulse.is-sent {
+  background: rgba(16, 185, 129, 0.18);
+  color: #10b981;
+}
+.bottom-navigation .bottom-nav-pulse svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 400px) {
+  .bottom-navigation .bottom-nav-pulse { width: 40px; min-width: 40px; height: 40px; min-height: 40px; }
+}
 
-.spulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  flex-shrink: 0;
+body:is(.auth-gate-active, .welcome-active, .profile-active, .online-screen-active) .bottom-navigation .bottom-nav-pulse,
+body:is(.auth-gate-active, .welcome-active, .profile-active, .online-screen-active) .host-pulse-pill {
+  display: none !important;
 }
-.student-pulse-btn.is-missed .spulse-dot { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.55); }
-.student-pulse-btn.is-confused .spulse-dot { background: #f43f5e; box-shadow: 0 0 6px rgba(244, 63, 94, 0.55); }
 
 .host-pulse-pill {
   position: fixed;
@@ -129,4 +116,4 @@ body:is(.auth-gate-active, .welcome-active, .profile-active, .online-screen-acti
   background: #ef4444;
   animation: hostPulseWave 1.5s ease-out infinite;
 }
-@media print { .student-pulse-bar, .host-pulse-pill, .live-draw-badge { display: none !important; } }
+@media print { .bottom-nav-pulse, .host-pulse-pill, .live-draw-badge { display: none !important; } }

@@ -2,30 +2,26 @@ import { createRoomBroadcastChannel, type RoomBroadcastHandle } from '../../data
 import { roomService, type RoomState } from './room-service.ts';
 import { showRoomToast } from './toast.ts';
 
-export type StudentPulseKind = 'missed' | 'confused';
-
-interface PulseEntry {
-  kind: StudentPulseKind;
-  at: number;
-}
-
 const PULSE_TTL_MS = 45000;
 const STUDENT_COOLDOWN_MS = 12000;
+
+const LUCIDE_HAND_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>`;
+const LUCIDE_CHECK_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
 
 let initialized = false;
 let activeRoomId = '';
 let channel: RoomBroadcastHandle | null = null;
-let studentBarEl: HTMLElement | null = null;
+let studentBtnEl: HTMLButtonElement | null = null;
 let hostPillEl: HTMLButtonElement | null = null;
-let lastSentAt: Record<StudentPulseKind, number> = { missed: 0, confused: 0 };
-const hostPulses = new Map<string, PulseEntry>();
+let lastSentAt = 0;
+const hostPulses = new Map<string, number>();
 let decayTimer: ReturnType<typeof setInterval> | null = null;
 
 function pruneExpired(): boolean {
   const now = Date.now();
   let changed = false;
-  for (const [key, entry] of hostPulses) {
-    if (now - entry.at > PULSE_TTL_MS) {
+  for (const [key, at] of hostPulses) {
+    if (now - at > PULSE_TTL_MS) {
       hostPulses.delete(key);
       changed = true;
     }
@@ -33,23 +29,9 @@ function pruneExpired(): boolean {
   return changed;
 }
 
-function summarizePulses(): { missed: number; confused: number; text: string } {
-  pruneExpired();
-  let missed = 0;
-  let confused = 0;
-  for (const entry of hostPulses.values()) {
-    if (entry.kind === 'missed') missed += 1;
-    else confused += 1;
-  }
-  const parts: string[] = [];
-  if (missed > 0) parts.push(`${missed} öğrenci kaçırdı`);
-  if (confused > 0) parts.push(`${confused} öğrenci anlamadı`);
-  return { missed, confused, text: parts.join(' · ') };
-}
-
 function renderHostPill(): void {
-  const { missed, confused } = summarizePulses();
-  const total = missed + confused;
+  pruneExpired();
+  const total = hostPulses.size;
   if (total === 0) {
     if (hostPillEl) hostPillEl.hidden = true;
     return;
@@ -65,62 +47,53 @@ function renderHostPill(): void {
     });
     document.body.appendChild(hostPillEl);
   }
-  const labels: string[] = [];
-  if (missed > 0) labels.push(`${missed} Kaçırdım`);
-  if (confused > 0) labels.push(`${confused} Anlamadım`);
-  hostPillEl.innerHTML = `<span class="host-pulse-dot" aria-hidden="true"></span><span>${labels.join(' · ')}</span>`;
+  hostPillEl.innerHTML = `<span class="host-pulse-dot" aria-hidden="true"></span><span>${total} Anlamadım</span>`;
   hostPillEl.hidden = false;
   hostPillEl.classList.remove('is-bump');
   void hostPillEl.offsetWidth;
   hostPillEl.classList.add('is-bump');
 }
 
-function sendStudentPulse(kind: StudentPulseKind, btn: HTMLButtonElement): void {
+function sendStudentPulse(btn: HTMLButtonElement): void {
   const now = Date.now();
-  if (now - lastSentAt[kind] < STUDENT_COOLDOWN_MS) return;
-  lastSentAt[kind] = now;
+  if (now - lastSentAt < STUDENT_COOLDOWN_MS) return;
+  lastSentAt = now;
   const senderId = roomService.getPeerId() || 'anon';
-  channel?.send('student_pulse', { kind, senderId });
+  channel?.send('student_pulse', { kind: 'confused', senderId });
 
-  const original = btn.dataset.label || btn.textContent || '';
   btn.classList.add('is-sent');
   btn.disabled = true;
-  const textSpan = btn.querySelector<HTMLElement>('.spulse-text');
-  if (textSpan) textSpan.textContent = 'İletildi ✓';
+  btn.innerHTML = LUCIDE_CHECK_SVG;
   setTimeout(() => {
-    if (textSpan) textSpan.textContent = original;
+    btn.innerHTML = LUCIDE_HAND_SVG;
     btn.classList.remove('is-sent');
   }, 2200);
   setTimeout(() => { btn.disabled = false; }, STUDENT_COOLDOWN_MS);
 }
 
-function ensureStudentBar(show: boolean): void {
+function ensureStudentNavButton(show: boolean): void {
   if (!show) {
-    studentBarEl?.remove();
-    studentBarEl = null;
+    studentBtnEl?.remove();
+    studentBtnEl = null;
     return;
   }
-  if (studentBarEl) return;
-  const bar = document.createElement('div');
-  bar.className = 'student-pulse-bar';
-  bar.setAttribute('role', 'region');
-  bar.setAttribute('aria-label', 'Hocaya sessiz bildirim');
-  bar.innerHTML = `
-    <button type="button" class="student-pulse-btn is-missed" data-pulse="missed" data-label="Kaçırdım" title="Hocaya anonim olarak bildir (sınıf görmez)">
-      <span class="spulse-dot" aria-hidden="true"></span><span class="spulse-text">Kaçırdım</span>
-    </button>
-    <button type="button" class="student-pulse-btn is-confused" data-pulse="confused" data-label="Anlamadım" title="Hocaya anonim olarak bildir (sınıf görmez)">
-      <span class="spulse-dot" aria-hidden="true"></span><span class="spulse-text">Anlamadım</span>
-    </button>
-  `;
-  bar.addEventListener('click', ev => {
-    const btn = (ev.target as HTMLElement)?.closest<HTMLButtonElement>('[data-pulse]');
-    if (!btn) return;
-    const kind = btn.dataset.pulse as StudentPulseKind;
-    if (kind === 'missed' || kind === 'confused') sendStudentPulse(kind, btn);
-  });
-  document.body.appendChild(bar);
-  studentBarEl = bar;
+  if (studentBtnEl?.isConnected) return;
+  const nav = document.querySelector<HTMLElement>('.bottom-navigation');
+  if (!nav) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'btnStudentPulse';
+  btn.className = 'bottom-nav-pulse';
+  btn.title = 'Anlamadım / Kaçırdım (Hocaya sessiz bildir)';
+  btn.setAttribute('aria-label', 'Anlamadım / Kaçırdım');
+  btn.innerHTML = LUCIDE_HAND_SVG;
+  btn.addEventListener('click', () => sendStudentPulse(btn));
+
+  const consoleWrap = nav.querySelector('.floating-console-container');
+  if (consoleWrap) nav.insertBefore(btn, consoleWrap);
+  else nav.appendChild(btn);
+  studentBtnEl = btn;
 }
 
 function teardownChannel(): void {
@@ -131,33 +104,30 @@ function teardownChannel(): void {
   if (decayTimer) { clearInterval(decayTimer); decayTimer = null; }
   hostPillEl?.remove();
   hostPillEl = null;
-  ensureStudentBar(false);
+  ensureStudentNavButton(false);
 }
 
 function syncPulseWithRoom(room: RoomState): void {
   if (!room.roomId) {
-    if (activeRoomId || studentBarEl || hostPillEl) teardownChannel();
+    if (activeRoomId || studentBtnEl || hostPillEl) teardownChannel();
     return;
   }
   if (room.roomId !== activeRoomId) {
     teardownChannel();
     activeRoomId = room.roomId;
-    lastSentAt = { missed: 0, confused: 0 };
+    lastSentAt = 0;
     channel = createRoomBroadcastChannel(room.roomId, (event, payload) => {
       if (event !== 'student_pulse' || !roomService.isHost()) return;
-      const kind = payload.kind === 'confused' ? 'confused' : payload.kind === 'missed' ? 'missed' : null;
       const senderId = typeof payload.senderId === 'string' && payload.senderId ? payload.senderId : `s_${Date.now()}`;
-      if (!kind) return;
-      hostPulses.set(`${senderId}:${kind}`, { kind, at: Date.now() });
-      const summary = summarizePulses();
+      hostPulses.set(senderId, Date.now());
       renderHostPill();
-      if (summary.text) showRoomToast('Sınıf Nabzı (Anonim)', summary.text);
+      showRoomToast('Sınıf Nabzı (Anonim)', `${hostPulses.size} öğrenci el kaldırdı`);
     });
     decayTimer = setInterval(() => {
       if (pruneExpired()) renderHostPill();
     }, 5000);
   }
-  ensureStudentBar(!room.isHost);
+  ensureStudentNavButton(!room.isHost);
   if (!room.isHost && hostPillEl) hostPillEl.hidden = true;
 }
 
