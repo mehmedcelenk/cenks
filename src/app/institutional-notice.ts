@@ -48,10 +48,10 @@ export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource 
         <label>Kurum Adı<input name="organization" autocomplete="organization" maxlength="100" required></label>
         <label>Telefon / WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
         <p class="institutional-error" role="alert" data-modal-error></p>
-        <div class="institutional-actions"><button class="institutional-primary" type="submit">14 Gün Ücretsiz Deneme İste</button>
+        <div class="institutional-actions"><button class="institutional-primary" type="submit">Özel Teklif & Ücretsiz Deneme İste</button>
           <button class="institutional-secondary" type="button" data-modal-action="back">Geri Dön</button></div>
       </form>
-      <div class="is-success-box" data-modal-view="success" hidden tabindex="-1" role="status">Talebinizi aldık, 14 günlük deneme erişiminiz için en kısa sürede iletişime geçeceğiz.</div>
+      <div class="is-success-box" data-modal-view="success" hidden tabindex="-1" role="status">Talebinizi aldık, kurumunuza özel plan ve 14 günlük deneme erişiminiz için en kısa sürede iletişime geçeceğiz.</div>
     </section>`;
 
   let studentCount = DEFAULT_STUDENT_COUNT;

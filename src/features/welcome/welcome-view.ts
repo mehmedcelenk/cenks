@@ -87,7 +87,7 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
             <span class="welcome-org-pro-badge">KURUMSAL</span>
             <span class="welcome-org-pro-arrow" aria-hidden="true">→</span>
           </span>
-          <span class="welcome-org-pro-text">Öğrencilere her zaman ücretsizdir. Kurumlar için <strong>14 gün ücretsiz deneme</strong> ve ilk 10 kuruma özel öğrenci başı <strong>40 TL/ay</strong>'dan başlayan Kurucu Fiyatı.</span>
+          <span class="welcome-org-pro-text">Öğrencilere her zaman ücretsizdir. Kurumunuz için <strong>14 gün ücretsiz deneme</strong> ve öğrenci sayınız ile kullanım şeklinize göre <strong>özel teklif</strong>.</span>
         </button>
       </section>
 

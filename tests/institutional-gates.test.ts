@@ -248,8 +248,8 @@ test('Kurumsal modal formu talebi gönderir ve kapandığında odağı geri veri
   try {
     showInstitutionalUpgradeNotice('canvas');
     assert.equal(overlay.id, 'institutionalUpgradeModal');
-    assert.match(overlay.innerHTML, /1\.200 TL/);
-    assert.match(overlay.innerHTML, /14 Gün Ücretsiz Dene/);
+    assert.match(overlay.innerHTML, /30 Öğrenci · Kuruma Özel Teklif/);
+    assert.match(overlay.innerHTML, /Kurumunuza Özel Teklif Alın/);
     const sliderTarget = { value: '15', dataset: { studentSlider: '' } };
     handlers.get('input')?.({ target: sliderTarget } as unknown as Event);
     const action = { dataset: { modalAction: 'select-plan', billingPeriod: 'education_term' } };
@@ -271,15 +271,12 @@ test('Kurumsal modal formu talebi gönderir ve kapandığında odağı geri veri
 });
 
 
-test('öğrenci sayısı kaydırıcısı dönem fiyatını ve özel teklif görünümünü hesaplar', async () => {
+test('öğrenci sayısı kaydırıcısı özel teklif görünümünü ve özetini üretir', async () => {
   const { renderPricing, selectionSummary } = await import('../src/app/institutional-pricing-view.ts');
-  assert.match(renderPricing(10), /400 TL/);
-  assert.match(renderPricing(10, 'monthly'), /500 TL/);
-  assert.match(renderPricing(50), /2\.000 TL/);
-  assert.match(renderPricing(55), /2\.200 TL/);
-  assert.match(renderPricing(50, 'monthly'), /2\.500 TL/);
-  assert.match(renderPricing(15), /14 Gün Ücretsiz Dene/);
-  assert.match(renderPricing(200), /Kuruma Özel Teklif/);
-  assert.equal(selectionSummary(50, 'monthly'), 'Seçiminiz: 50 Öğrenci · 2.500 TL/ay (Aylık)');
+  assert.match(renderPricing(10), /10 Öğrenci · Kuruma Özel Teklif/);
+  assert.match(renderPricing(50), /50 Öğrenci · Kuruma Özel Teklif/);
+  assert.match(renderPricing(15), /Kurumunuza Özel Teklif Alın/);
+  assert.match(renderPricing(200), /200\+ Öğrenci · Kuruma Özel Teklif/);
+  assert.equal(selectionSummary(50, 'monthly'), 'Seçiminiz: 50 Öğrenci · Kuruma Özel Teklif');
   assert.equal(selectionSummary(200, 'education_term'), 'Seçiminiz: 200+ Öğrenci · Kuruma Özel Teklif');
 });
