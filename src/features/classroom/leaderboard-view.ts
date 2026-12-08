@@ -1,3 +1,4 @@
+import { renderAvatarSvg } from '../../shared/avatars.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { getSkyRank, renderSkyIconSvg } from '../../shared/sky-rank.ts';
 import type { StudentStats } from './types.ts';
@@ -13,9 +14,8 @@ export function sortLeaderboard(students: readonly StudentStats[]): StudentStats
 }
 
 function presenceDot(student: StudentStats): { cls: string; label: string } {
-  if (!student.isOnline) return { cls: 'is-offline', label: 'Bağlantı yok' };
-  if (!student.visible) return { cls: 'is-away', label: 'Sayfa dışında' };
-  return { cls: 'is-online', label: 'Sayfada' };
+  if (!student.isOnline || !student.visible) return { cls: 'is-offline', label: 'Sınıftan ayrıldı' };
+  return { cls: 'is-online', label: 'Sınıfta' };
 }
 
 /** Hem öğretmen hem öğrenci oturum çekmecesinde ortak kullanılan canlı skor tablosu HTML'ini üretir. */
@@ -39,11 +39,13 @@ export function renderLeaderboardHtml(
     const kickBtn = canKick && !isSelf
       ? `<button type="button" class="btn-kick-member" data-action="room-kick-member" data-target-user-id="${escapeHtml(student.id)}" title="Odadan çıkar" aria-label="${escapeHtml(student.name)} kişisini odadan çıkar">Çıkar</button>`
       : '';
+    const avatarHtml = student.avatarId ? renderAvatarSvg(student.avatarId, 24) : '';
     return `
       <div class="student-stat-row ${isSelf ? 'is-self' : ''}" data-student-id="${escapeHtml(student.id)}">
         <div class="student-stat-identity">
           <span class="stat-rank">#${idx + 1}</span>
           <span class="presence-dot ${dot.cls}" title="${dot.label}" aria-label="${dot.label}"></span>
+          ${avatarHtml}
           <div class="student-stat-meta">
             <span class="stat-name">${escapeHtml(student.name)}${isSelf ? ' (Sen)' : ''}</span>
             <span class="stat-sky-badge" title="${escapeHtml(rank.label)}">

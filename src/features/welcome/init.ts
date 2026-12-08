@@ -21,6 +21,7 @@ import {
 } from './online-room-controller.ts';
 import { initArenaReport, renderArenaReport } from './arena-report.ts';
 import { consumePendingOrgInviteFromUrl, initOrganizationController } from './organization-controller.ts';
+import { autoRegisterFromQrIfNeeded, getPendingOnboardingCreds } from './qr-auto-signup.ts';
 import { closeProfileScreen, reconcileRequiredSetup, requireResponsibleCourses } from './profile-screen.ts';
 
 let initialized = false;
@@ -201,7 +202,7 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
   onStateChange('study:changed', () => {
     setWelcomeProgram(state.programMode);
     renderArenaReport();
-    promptMissingFullNameIfNeeded();
+    if (!getPendingOnboardingCreds()) promptMissingFullNameIfNeeded();
     if (!state.progressReady) showWelcomeError('İlerleme taşınamadı. Tarayıcı depolamasında yer açıp yeniden deneyin.');
   });
 
@@ -279,13 +280,14 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
     showAuthModal('reset', 'Yeni şifrenizi belirleyin.');
   } else if (!isAuthenticated() || (!dependencies.getRoomState?.().roomId && options.autoShow !== false)) {
     showWelcomePortal();
-    if (pendingOrgInvite && !isAuthenticated()) {
-      showAuthModal('signin', 'Kuruma katılmak için hesabınla giriş yap veya kayıt ol.');
-    } else if (isAuthenticated()) {
-      requireResponsibleCourses();
-      void syncCloudProgress().then(reconcileRequiredSetup).then(() => {
-        if (isStudyGeneration(generation)) { reconcileRequiredSetup(); }
+    if (!isAuthenticated()) {
+      void autoRegisterFromQrIfNeeded().then(ok => {
+        if (ok) requireResponsibleCourses();
+        else if (pendingOrgInvite && !isAuthenticated()) showAuthModal('signin', 'Kuruma katılmak için hesabınla giriş yap veya kayıt ol.');
       });
+    } else {
+      requireResponsibleCourses();
+      void syncCloudProgress().then(reconcileRequiredSetup).then(() => { if (isStudyGeneration(generation)) reconcileRequiredSetup(); });
     }
   } else {
     requireResponsibleCourses(() => void resumeSavedSession());

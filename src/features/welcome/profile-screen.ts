@@ -10,6 +10,8 @@ import {
   AYT_ALL_SUBJECTS, YDT_SUBJECTS, ILMIHAL_SUBJECTS, GIRISIMCILIK_SUBJECTS, MEDRESE_SUBJECTS,
 } from '../../data/subjects.js';
 import { PROGRAM_OPTIONS, renderProfileReadOnlyHtml, type ProfileEditSection, type ProgramMode } from './profile-screen-view.ts';
+import { initProfileAccountEdit, resetProfileAccountEdit } from './profile-account-edit.ts';
+import { advanceOnboarding, getOnboardingStep, renderOnboardingStepHtml, resetOnboarding, startOnboardingIfPending } from './profile-setup-onboarding.ts';
 import { hasValidCourses, renderProfileSetup, renderInlineProfileEditor, termsValid, SETUP_STEPS, type SetupContext } from './profile-setup.ts';
 
 function isProgramMode(value: string): value is ProgramMode {
@@ -35,6 +37,7 @@ let draftByProgram: Record<string, Set<string>> = {};
 let setupStep = 'program';
 let selectedSubjects = new Set<string>();
 let required = false;
+let skippedCourseSetup = false;
 let pendingAction: (() => void) | null = null;
 let onSavedCallback: (() => void) | null = null;
 
@@ -65,7 +68,7 @@ export function hasActiveResponsibleCourses(): boolean {
 }
 
 export function requireResponsibleCourses(action?: () => void): boolean {
-  if (!isAuthenticated() || isInstitutionalStaff(state.organization) || hasActiveResponsibleCourses()) return false;
+  if (!isAuthenticated() || isInstitutionalStaff(state.organization) || hasActiveResponsibleCourses() || skippedCourseSetup) return false;
   pendingAction = action ?? null;
   required = true;
   openProfileScreen(true);
@@ -86,15 +89,11 @@ function getScreenEl(): HTMLElement | null {
 }
 
 function getSelectedSummary(mode: ProgramMode, selected: ReadonlySet<string>): { count: number; credits: number } {
-  const subjects = getSubjectsForProgram(mode);
   let count = 0;
   let credits = 0;
-  for (const subj of subjects) {
+  for (const subj of getSubjectsForProgram(mode)) {
     for (const entry of getCourseCatalogBySubject(subj.id)) {
-      if (selected.has(entry.ders)) {
-        count++;
-        credits += entry.kredi;
-      }
+      if (selected.has(entry.ders)) { count++; credits += entry.kredi; }
     }
   }
   return { count, credits };
@@ -115,6 +114,7 @@ function renderProfileScreen(): void {
       : (state.responsibleCourses[opt.id]?.length ?? 0);
   }
   const input = { editSection, mode, mascotId: state.mascotId, subjects, selectedSet, countByProgram, selectedCount: count, selectedCredits: credits };
+  if (required && getOnboardingStep() !== 'none') { screen.innerHTML = renderOnboardingStepHtml(); return; }
   screen.innerHTML = required ? renderProfileSetup(context(), setupStep, true) : renderProfileReadOnlyHtml(input, editingCourses ? renderInlineProfileEditor(context()) : '');
 }
 
@@ -148,7 +148,9 @@ function openCourseEditor(): void {
 }
 
 export function closeProfileScreen(): void {
-  if (required && !hasActiveResponsibleCourses()) return;
+  if (required && !skippedCourseSetup && !hasActiveResponsibleCourses()) return;
+  resetProfileAccountEdit();
+  resetOnboarding();
   required = false;
   pendingAction = null;
   editSection = 'none';
@@ -169,26 +171,23 @@ export function initProfileScreen(onSaved: () => void): void {
   onSavedCallback = onSaved;
   if (screenInitialized) return;
   screenInitialized = true;
+  initProfileAccountEdit(() => {
+    if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) renderProfileScreen();
+  });
 
   if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || event.defaultPrevented) return;
-      if (document.body.classList.contains('profile-active')) {
-        event.preventDefault();
-        if (required) return;
-        if (editSection !== 'none') {
-          editSection = 'none';
-          resetDraftFromState();
-          renderProfileScreen();
-        } else {
-          closeProfileScreen();
-        }
-      }
+      if (event.key !== 'Escape' || event.defaultPrevented || !document.body.classList.contains('profile-active')) return;
+      event.preventDefault();
+      if (required) return;
+      if (editSection !== 'none') { editSection = 'none'; resetDraftFromState(); renderProfileScreen(); }
+      else closeProfileScreen();
     });
   }
 
   onStateChange('study:changed', () => {
     pendingAction = null;
+    skippedCourseSetup = false;
     reconcileRequiredSetup();
     resetDraftFromState();
     resetSubjects();
@@ -262,14 +261,22 @@ export function initProfileScreen(onSaved: () => void): void {
       getDraftSet(draftProgram).clear();
       renderProfileScreen();
     },
+    'setup-skip-courses': () => {
+      skippedCourseSetup = true;
+      if (startOnboardingIfPending()) { renderProfileScreen(); return; }
+      const action = pendingAction;
+      required = false;
+      closeProfileScreen();
+      action?.();
+    },
+    'setup-onboard-next': () => { void advanceOnboarding(false, renderProfileScreen, () => { const a = pendingAction; required = false; closeProfileScreen(); a?.(); }); },
+    'setup-onboard-skip': () => { void advanceOnboarding(true, renderProfileScreen, () => { const a = pendingAction; required = false; closeProfileScreen(); a?.(); }); },
     'save-responsible-courses': () => {
       const ctx = context();
       const steps = SETUP_STEPS.filter(step => step.isApplicable(ctx));
       if ((required && steps[steps.length - 1]?.id !== setupStep) || !termsValid(ctx)) return;
       const nextMap: Record<string, string[]> = {};
-      for (const [prog, set] of Object.entries(draftByProgram)) {
-        nextMap[prog] = Array.from(set);
-      }
+      for (const [prog, set] of Object.entries(draftByProgram)) nextMap[prog] = Array.from(set);
       store.setProgramMode(draftProgram);
       store.setResponsibleCourses(nextMap, true);
       const selectedCourse = nextMap[draftProgram]?.find(course => {
@@ -281,6 +288,7 @@ export function initProfileScreen(onSaved: () => void): void {
       notifyStateChange('progress:changed', { delayMs: 250 });
       const action = pendingAction;
       const wasRequired = required;
+      if (wasRequired && startOnboardingIfPending()) { renderProfileScreen(); onSavedCallback?.(); return; }
       required = false;
       if (wasRequired) closeProfileScreen();
       else { editSection = 'none'; renderProfileScreen(); }

@@ -7,6 +7,8 @@ import { MASCOT_ENABLED } from '../../shared/mascot-config.ts';
 import { renderMascotOptionSvg } from '../../shared/mascot-svgs.ts';
 import { state } from '../../app/state.ts';
 import type { AppState } from '../../app/state-types.ts';
+import { renderAvatarSvg } from '../../shared/avatars.ts';
+import { getActiveAvatarId, renderAccountInlineEditorHtml, renderAvatarPickerHtml } from './profile-account-edit.ts';
 import { getActiveSession, isGuest } from './study-session.ts';
 
 export type ProgramMode = AppState['programMode'];
@@ -89,12 +91,19 @@ function renderHero(): string {
     ? `<button type="button" class="ps-org-pill" data-action="welcome-open-online"><span>${escapeHtml(org.name)}</span><span class="ps-org-pill-dot" aria-hidden="true">·</span><span class="ps-org-pill-role">${ROLE_LABELS[org.role]}</span></button>`
     : '';
 
+  const avatarId = guest ? null : getActiveAvatarId();
+  const avatarInner = avatarId
+    ? renderAvatarSvg(avatarId, 84)
+    : `<span class="ps-avatar">${escapeHtml(initials)}</span>`;
+  const avatarRing = guest
+    ? `<div class="ps-avatar-ring" aria-hidden="true">${avatarInner}</div>`
+    : `<button type="button" class="ps-avatar-ring ps-avatar-btn" data-action="profile-open-avatar-picker" aria-label="Simge avatarını değiştir" title="Simge değiştir">${avatarInner}<span class="ps-avatar-edit-dot" aria-hidden="true">✎</span></button>`;
+
   return `<section class="ps-hero">
-    <div class="ps-avatar-ring" aria-hidden="true">
-      <span class="ps-avatar">${escapeHtml(initials)}</span>
-    </div>
+    ${avatarRing}
     ${nameHtml}
     <div class="ps-hero-meta">${handleChip}${orgBadge}</div>
+    ${renderAvatarPickerHtml()}
   </section>`;
 }
 
@@ -145,18 +154,23 @@ function renderAccountGroup(): string {
   const org = state.organization && isInstitutionalPlanActive(state.organization) ? state.organization : null;
   const showOrgInAccount = Boolean(org && !isInstitutionalStaff(org));
 
-  const nameRow = `<div class="ps-row">
+  const nameRow = `<button type="button" class="ps-row ps-row-btn" data-action="profile-edit-account" data-field="name">
     <span class="ps-row-label">Ad Soyad</span>
     <span class="ps-row-val ${fullName ? '' : 'is-muted'}">${escapeHtml(fullName || 'Eklenmedi')}</span>
-  </div>`;
+    ${CHEVRON_SVG}
+  </button>`;
 
-  const handleRow = username
-    ? `<button type="button" class="ps-row ps-row-btn" data-action="copy-profile-handle" data-handle="@${escapeHtml(username)}">
-        <span class="ps-row-label">Kullanıcı Adı</span>
-        <span class="ps-row-val">@${escapeHtml(username)}</span>
-        <span class="ps-row-action-icon" aria-hidden="true">${COPY_SVG}</span>
-      </button>`
-    : '';
+  const handleRow = `<button type="button" class="ps-row ps-row-btn" data-action="profile-edit-account" data-field="username">
+    <span class="ps-row-label">Kullanıcı Adı</span>
+    <span class="ps-row-val">${username ? `@${escapeHtml(username)}` : 'Belirle'}</span>
+    ${CHEVRON_SVG}
+  </button>`;
+
+  const passRow = `<button type="button" class="ps-row ps-row-btn" data-action="profile-edit-account" data-field="password">
+    <span class="ps-row-label">Şifre</span>
+    <span class="ps-row-val is-muted">Değiştir</span>
+    ${CHEVRON_SVG}
+  </button>`;
 
   const orgRow = showOrgInAccount && org
     ? `<button type="button" class="ps-row ps-row-btn" data-action="welcome-open-online">
@@ -168,7 +182,7 @@ function renderAccountGroup(): string {
 
   return `<section class="ps-group" aria-label="Hesap bilgileri">
     <h3 class="ps-group-title">Hesap</h3>
-    <div class="ps-inset-card">${nameRow}${handleRow}${orgRow}</div>
+    <div class="ps-inset-card">${nameRow}${handleRow}${passRow}${orgRow}${renderAccountInlineEditorHtml()}</div>
   </section>`;
 }
 

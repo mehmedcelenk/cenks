@@ -11,6 +11,7 @@ import { initFocusTracker } from './focus-tracker.ts';
 import { initRoomAnswerEvents } from './room-answer-events.ts';
 import { initClassroomCardHook } from './card-hook.ts';
 import { initOrgAutoJoin } from './org-auto-join.ts';
+import { initRoomPresenceRealtime } from './room-presence-realtime.ts';
 import { initRoomPulse } from './room-pulse.ts';
 import { closeRoomOverlays, setupRoomEvents } from './room-ui-actions.ts';
 
@@ -27,6 +28,7 @@ export function initRoomFeature(): void {
   initRoomAnswerEvents();
   initClassroomCardHook();
   initOrgAutoJoin();
+  initRoomPresenceRealtime();
   initRoomPulse();
   if (initialized || typeof document === 'undefined') return;
   initialized = true;
@@ -67,7 +69,7 @@ async function tryAutoJoinPendingRoom(): Promise<void> {
   const pendingRoomId = takePendingRoomJoin();
   if (!pendingRoomId) return;
   try {
-    await roomService.joinRoom({ roomId: pendingRoomId });
+    await roomService.joinRoom({ roomId: pendingRoomId, autoJoinOrg: true });
   } catch {
     // Oda kapalı veya bağlantı hatası varsa sessizce bırak.
   }

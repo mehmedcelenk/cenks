@@ -133,7 +133,7 @@
 .stat-rank { font-size: 12px; font-weight: 800; color: var(--paper-text-muted); min-width: 22px; }
 .presence-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .presence-dot.is-online { background: #22c55e; }
-.presence-dot.is-away { background: #f59e0b; }
+.presence-dot.is-away,
 .presence-dot.is-offline { background: #ef4444; }
 .stat-sky-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--paper-text-muted); }
 .stat-total { font-size: 11.5px; font-weight: 700; color: var(--paper-text-muted); }

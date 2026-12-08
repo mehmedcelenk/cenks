@@ -12,6 +12,7 @@ export interface RoomFeedItem {
 export interface StudentStats {
   id: string;
   name: string;
+  avatarId?: string | null;
   stars: number;
   correctCount: number;
   incorrectCount: number;

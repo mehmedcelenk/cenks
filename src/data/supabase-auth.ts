@@ -1,4 +1,5 @@
 import { getSupabaseConfig } from './supabase-client.ts';
+import { translateAuthError } from './auth-errors.ts';
 import { parseProgressRow, type UserProgressData } from './progress-validation.ts';
 export type { UserProgressData } from './progress-validation.ts';
 
@@ -53,18 +54,17 @@ async function postAuthToken(
 
     const json = (await res.json()) as Record<string, unknown>;
     if (!res.ok) {
-      const msg = typeof json.error_description === 'string'
-        ? json.error_description
-        : (typeof json.msg === 'string' ? json.msg : 'İşlem başarısız.');
-      const code = typeof json.error_code === 'string' ? json.error_code : json.error;
+      const raw = typeof json.error_description === 'string'
+        ? json.error_description : (typeof json.msg === 'string' ? json.msg : '');
+      const code = typeof json.error_code === 'string' ? json.error_code : (typeof json.error === 'string' ? json.error : '');
       const invalidRefreshToken = endpoint.includes('grant_type=refresh_token') && res.status === 400 &&
         (code === 'refresh_token_not_found' || code === 'refresh_token_already_used' ||
           code === 'invalid_grant' || json.error_description === 'invalid_grant');
-      return { data: null, error: msg, invalidRefreshToken };
+      return { data: null, error: translateAuthError(raw, code, res.status), invalidRefreshToken };
     }
     return { data: parseSessionFromGoTrue(json), error: null };
   } catch (err) {
-    return { data: null, error: err instanceof Error ? err.message : 'Ağ hatası.' };
+    return { data: null, error: translateAuthError(err instanceof Error ? err.message : '') };
   } finally {
     clearTimeout(timer);
   }
@@ -82,13 +82,9 @@ export async function signUpWithEmail(
 
   const res = await postAuthToken(
     `${config.url}/auth/v1/signup`,
-    { email, password, data: { username: username || '', display_name: displayName || username || '' } },
+    { email, password, data: { username: username || '', display_name: displayName ?? '' } },
     timeoutMs
   );
-  if (res.error) {
-    if (res.error.includes('already registered')) return { data: null, error: 'Bu e-posta ile zaten kayıtlı bir hesap var.' };
-    if (res.error.includes('Password should be at least')) return { data: null, error: 'Şifre en az 6 karakter olmalıdır.' };
-  }
   return res;
 }
 

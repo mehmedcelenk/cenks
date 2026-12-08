@@ -1,4 +1,9 @@
-import { STRICT_USERNAME_RE } from '../../shared/user-identity.ts';
+import {
+  validateNamePartInput,
+  validatePasswordConfirmInput,
+  validatePasswordInput,
+  validateUsernameInput,
+} from '../../data/auth-errors.ts';
 import { updateAccountCredentials } from '../../data/account-update.ts';
 
 export async function submitAccountUpdate(onSuccess: () => void): Promise<void> {
@@ -33,23 +38,61 @@ export async function submitAccountUpdate(onSuccess: () => void): Promise<void> 
 export type AuthMode = 'signin' | 'signup' | 'forgot' | 'reset' | 'update';
 export type SigninStep = 'identifier' | 'password';
 
+function setFieldInvalid(el: HTMLInputElement | null, invalid: boolean): void {
+  if (!el) return;
+  el.classList?.toggle?.('is-invalid', invalid);
+  el.setAttribute?.('aria-invalid', String(invalid));
+}
+
+export function clearAuthInvalidStates(): void {
+  if (typeof document === 'undefined') return;
+  ['authEmailInput', 'authFirstNameInput', 'authLastNameInput', 'authUsernameInput', 'authPasswordInput', 'authPasswordConfirmInput'].forEach(id => {
+    setFieldInvalid(document.getElementById(id) as HTMLInputElement | null, false);
+  });
+}
+
 export function syncSignupProgress(): void {
   if (typeof document === 'undefined') return;
   if (document.getElementById('welcomeAuthSection')?.dataset?.authMode !== 'signup') return;
-  const first = (document.getElementById('authFirstNameInput') as HTMLInputElement | null)?.value.trim() || '';
-  const last = (document.getElementById('authLastNameInput') as HTMLInputElement | null)?.value.trim() || '';
-  const user = (document.getElementById('authUsernameInput') as HTMLInputElement | null)?.value.trim().toLowerCase() || '';
-  const pass = (document.getElementById('authPasswordInput') as HTMLInputElement | null)?.value || '';
-  const confirm = (document.getElementById('authPasswordConfirmInput') as HTMLInputElement | null)?.value || '';
+  const userEl = document.getElementById('authUsernameInput') as HTMLInputElement | null;
+  const firstEl = document.getElementById('authFirstNameInput') as HTMLInputElement | null;
+  const lastEl = document.getElementById('authLastNameInput') as HTMLInputElement | null;
+  const passEl = document.getElementById('authPasswordInput') as HTMLInputElement | null;
+  const confirmEl = document.getElementById('authPasswordConfirmInput') as HTMLInputElement | null;
+  const errorEl = document.getElementById('authDialogError');
 
-  const userReady = STRICT_USERNAME_RE.test(user);
-  const nameReady = userReady && first.length >= 2 && last.length >= 2;
-  const passReady = nameReady && pass.length >= 6;
-  const allReady = passReady && confirm === pass;
+  const userVal = userEl?.value || '';
+  const firstVal = firstEl?.value || '';
+  const lastVal = lastEl?.value || '';
+  const passVal = passEl?.value || '';
+  const confirmVal = confirmEl?.value || '';
+
+  const uRes = validateUsernameInput(userVal);
+  const fRes = validateNamePartInput(firstVal, 'Ad');
+  const lRes = validateNamePartInput(lastVal, 'Soyad');
+  const pRes = validatePasswordInput(passVal);
+  const cRes = validatePasswordConfirmInput(passVal, confirmVal);
+
+  setFieldInvalid(userEl, userVal.length > 0 && !uRes.valid);
+  setFieldInvalid(firstEl, firstVal.length > 0 && !fRes.valid);
+  setFieldInvalid(lastEl, lastVal.length > 0 && !lRes.valid);
+  setFieldInvalid(passEl, passVal.length > 0 && !pRes.valid);
+  setFieldInvalid(confirmEl, confirmVal.length > 0 && !cRes.valid);
+
+  const firstError = (userVal.length > 0 && !uRes.valid) ? uRes.message
+    : (firstVal.length > 0 && !fRes.valid) ? fRes.message
+    : (lastVal.length > 0 && !lRes.valid) ? lRes.message
+    : (passVal.length > 0 && !pRes.valid) ? pRes.message
+    : (confirmVal.length > 0 && !cRes.valid) ? cRes.message
+    : '';
+  if (errorEl) errorEl.textContent = firstError;
+
+  const userReady = uRes.valid;
+  const nameReady = userReady && fRes.valid && lRes.valid;
+  const passReady = nameReady && pRes.valid;
+  const allReady = passReady && cRes.valid;
 
   const nameRow = document.getElementById('authNameRow');
-  const passEl = document.getElementById('authPasswordInput');
-  const confirmEl = document.getElementById('authPasswordConfirmInput');
   const submitEl = document.getElementById('btnAuthSubmit');
   if (nameRow) nameRow.hidden = !userReady;
   if (passEl) passEl.hidden = !nameReady;
@@ -102,6 +145,7 @@ export function applyAuthModeUi(mode: AuthMode, signinStep: SigninStep): void {
   const errorEl = document.getElementById('authDialogError');
 
   if (errorEl) errorEl.textContent = '';
+  clearAuthInvalidStates();
   noticeEl?.classList?.remove('is-success');
   if (inlineGo) inlineGo.hidden = !isIdStep || !(emailInput?.value.trim());
   if (passConfirmInput) {

@@ -26,6 +26,7 @@ export function snapshotToState(snapshot: RoomSnapshot, userId: string): RoomSta
     if (member.userId === snapshot.hostId) continue;
     const answers = member.answers;
     state.studentStats[member.userId] = { id: member.userId, name: member.name,
+      avatarId: typeof (member as { avatarId?: unknown }).avatarId === 'string' ? (member as { avatarId?: string }).avatarId : null,
       stars: typeof member.stars === 'number' && Number.isFinite(member.stars) ? member.stars : 0,
       joinedAt: member.joinedAt, lastSeenAt: member.lastSeenAt, isOnline: member.online,
       isHost: Boolean(member.isHost),

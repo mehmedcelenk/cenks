@@ -114,6 +114,13 @@ body.dark-mode .welcome-auth-section {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-accent) 20%, transparent);
 }
 
+.welcome-auth-fields input.is-invalid,
+.welcome-auth-fields input[aria-invalid="true"] {
+  border-color: #ef4444;
+  background: color-mix(in srgb, #ef4444 7%, var(--ambient-bg));
+  box-shadow: 0 0 0 3px color-mix(in srgb, #ef4444 18%, transparent);
+}
+
 #btnAuthSubmit {
   height: 48px;
   border-radius: 12px;

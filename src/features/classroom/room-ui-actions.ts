@@ -40,6 +40,10 @@ export interface RoomUiActionDeps {
 
 export function setupRoomEvents(deps: RoomUiActionDeps): void {
   registerActions({
+    'open-online-from-drawer': el => {
+      deps.closeTeacherDrawer();
+      runAction('welcome-open-online', el, new Event('click'));
+    },
     'toggle-teacher-drawer': () => deps.toggleRoomDrawer(),
     'close-teacher-drawer': () => deps.closeTeacherDrawer(),
     'close-student-drawer': () => deps.closeStudentDrawer(),

@@ -51,8 +51,8 @@ export class RoomService {
   async createRoom(name: string): Promise<void> {
     await this.connectWithRpc('create_room', (id, vis) => ({ p_name: name, p_connection_id: id, p_visible: vis }));
   }
-  async joinRoom(target: { roomId?: string; name?: string }): Promise<void> {
-    await this.connectWithRpc('join_room', (id, vis) => ({ p_room_id: target.roomId ?? null, p_name: target.name ?? null, p_connection_id: id, p_visible: vis }));
+  async joinRoom(target: { roomId?: string; name?: string; autoJoinOrg?: boolean }): Promise<void> {
+    await this.connectWithRpc('join_room', (id, vis) => ({ p_room_id: target.roomId ?? null, p_name: target.name ?? null, p_connection_id: id, p_visible: vis, ...(target.autoJoinOrg ? { p_auto_join_org: true } : {}) }));
   }
 
   private async connectWithRpc(
@@ -175,6 +175,12 @@ export class RoomService {
     }
   }
 
+  applyInstantPresence(userId: string, visible: boolean, online: boolean): void {
+    const existing = this.state.studentStats[userId];
+    if (!existing || (existing.visible === visible && existing.isOnline === online)) return;
+    this.state = { ...this.state, studentStats: { ...this.state.studentStats, [userId]: { ...existing, visible, isOnline: online } } };
+    this.notify();
+  }
   setVisibility(visible: boolean): void {
     if (!this.session || this.visible === visible) return;
     this.visible = visible;
@@ -264,10 +270,7 @@ export class RoomService {
   private persistPending(): void {
     if (!this.session) return;
     this.storageFailed = !savePendingAnswers(this.session.userId, this.session.roomId, this.pending);
-    if (this.storageFailed) {
-      this.state.error = 'Cihazda kayıt yapılamadı. Bu sayfayı kapatmadan bağlantınızı kontrol edin.';
-      this.notify();
-    }
+    if (this.storageFailed) { this.state.error = 'Cihazda kayıt yapılamadı. Bu sayfayı kapatmadan bağlantınızı kontrol edin.'; this.notify(); }
   }
   private errorText(error: unknown): string { return error instanceof Error ? error.message : 'Sınıf bağlantısı kurulamadı.'; }
   private stopTimer(): void { if (this.timer) clearTimeout(this.timer); this.timer = null; }
