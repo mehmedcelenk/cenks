@@ -12,6 +12,7 @@ export interface DrawingStroke {
 export interface QuestionDrawingRecord {
   readonly questionId: number;
   readonly strokes: readonly DrawingStroke[];
+  readonly hasAudio?: boolean;
   readonly audioData?: string | null;
   readonly updatedAt: string;
 }
@@ -56,10 +57,12 @@ export async function fetchQuestionDrawings(
       if (typeof r.question_id !== 'number' || !Array.isArray(r.strokes)) continue;
       const strokes = r.strokes.filter(isStroke);
       if (strokes.length === 0) continue;
+      const audioData = typeof r.audio_data === 'string' && r.audio_data ? r.audio_data : null;
       out[r.question_id] = {
         questionId: r.question_id,
         strokes,
-        audioData: typeof r.audio_data === 'string' && r.audio_data ? r.audio_data : null,
+        hasAudio: Boolean(r.has_audio) || Boolean(audioData),
+        audioData,
         updatedAt: typeof r.updated_at === 'string' ? r.updated_at : '',
       };
     }
@@ -92,5 +95,31 @@ export async function saveQuestionDrawing(
     return res.ok;
   } catch {
     return false;
+  }
+}
+
+/** Yalnızca oynatılan sorunun sesli anlatımını tembel (lazy) olarak indirir. */
+export async function fetchQuestionDrawingAudio(
+  session: AuthSession,
+  questionId: number,
+): Promise<string | null> {
+  const config = getSupabaseConfig();
+  if (!config || !session.accessToken || !Number.isSafeInteger(questionId) || questionId <= 0) return null;
+  try {
+    const res = await fetch(`${config.url}/rest/v1/rpc/get_question_drawing_audio`, {
+      method: 'POST',
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${session.accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ p_question_id: questionId }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) return null;
+    const raw = (await res.json().catch(() => null)) as unknown;
+    return typeof raw === 'string' && raw.length > 0 ? raw : null;
+  } catch {
+    return null;
   }
 }

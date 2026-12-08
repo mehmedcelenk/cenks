@@ -2,8 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { state, store } from '../src/app/state.ts';
 import {
+  getOrganizationKey,
   isInstitutionalStaff,
   isOrganizationMembership,
+  resolveAccountMode,
   type OrganizationMembership,
 } from '../src/shared/entitlements.ts';
 import { StorageKeys, progressKeys, progressStorageKey } from '../src/shared/storage-keys.ts';
@@ -56,6 +58,29 @@ test('isInstitutionalStaff ve isOrganizationMembership yalnızca geçerli kurums
   assert.equal(isOrganizationMembership(staffTeacher), true);
   assert.equal(isOrganizationMembership({ id: '', name: 'X' }), false);
   assert.equal(isOrganizationMembership(null), false);
+
+  assert.equal(resolveAccountMode(false, staffOwner), 'guest');
+  assert.equal(resolveAccountMode(true, null), 'student');
+  assert.equal(resolveAccountMode(true, freeOwner), 'student');
+  assert.equal(resolveAccountMode(true, orgStudent), 'org_student');
+  assert.equal(resolveAccountMode(true, staffOwner), 'org_staff');
+  assert.equal(getOrganizationKey(null), '');
+  assert.notEqual(getOrganizationKey(staffOwner), getOrganizationKey(orgStudent));
+});
+
+test('setProgressOwner hesap değişiminde sınıf ve kurumsal durumları temizler', () => {
+  store.setIsRoomActive(true);
+  store.setBookletFilterMode('institution');
+  store.setContentViewMode('notes');
+  store.setInstitutionStats({ 101: { wrongCount: 4, studentCount: 2 } });
+
+  store.setProgressOwner('guest', true);
+
+  assert.equal(state.isRoomActive, false);
+  assert.equal(state.bookletFilterMode, 'all');
+  assert.equal(state.contentViewMode, 'questions');
+  assert.deepEqual(state.institutionStats, {});
+  store.setProgressOwner('legacy', true);
 });
 
 test('ORGANIZATION_CACHE hesap bazlı izole edilir ve başka hesaba veya misafire sızmaz', () => {

@@ -188,12 +188,12 @@ export function initScreenPen(): void {
   onStateChange('organization:changed', () => {
     if (!canUseInstitutionalFeature(state.organization, 'canvas')) resetAll();
   });
-  onStateChange('welcome:home', () => { closeScreenPen(); });
+  onStateChange('welcome:home', closeScreenPen);
+  if (typeof document !== 'undefined') document.addEventListener('screen:transition', closeScreenPen);
   bindGlobalPenHoldTrigger(
     () => !overlay
       && canUseInstitutionalFeature(state.organization, 'canvas')
-      && !document.body.classList.contains('auth-gate-active')
-      && !document.body.classList.contains('welcome-active'),
+      && !document.body.matches('.auth-gate-active, .welcome-active, .profile-active, .online-screen-active'),
     (x, y, pointerId) => { openScreenPenWithLaser(x, y, pointerId); },
   );
 }

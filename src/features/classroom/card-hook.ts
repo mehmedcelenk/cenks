@@ -1,4 +1,4 @@
-import { notifyStateChange, state as appState } from '../../app/state.ts';
+import { notifyStateChange, onStateChange, state as appState } from '../../app/state.ts';
 import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
 import { registerCardHook, type CardHook } from '../booklet/card-hooks.ts';
 import { hasQuestionDrawing, initQuestionDrawingFeature } from './question-drawing.ts';
@@ -13,12 +13,13 @@ const svgPlay = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" str
 const hostRevealHook: CardHook = {
   toolbar(q) {
     const isHost = roomService.isHost();
+    const canManage = isHost && canUseInstitutionalFeature(appState.organization, 'classroom_manage');
     const canDraw = canUseInstitutionalFeature(appState.organization, 'canvas');
     const parts: string[] = [];
     if (isHost && !q.sekilli) {
       parts.push(`<button class="btn-companion-icon" data-action="toggle-answer-reveal" data-qid="${q.id}" title="Cevabı Göster / Gizle">${svgEye}</button>`);
     }
-    if (isHost) {
+    if (canManage) {
       parts.push(`<button class="btn-companion-icon" data-action="room-focus-question" data-qid="${q.id}" title="Herkesi Bu Soruya Çek">${svgTarget}</button>`);
       parts.push(`<button class="btn-companion-icon" data-action="room-toggle-choice-dist" data-qid="${q.id}" title="Canlı Şık Dağılımı Aç / Kapa">${svgChart}</button>`);
     }
@@ -39,10 +40,17 @@ export function initClassroomCardHook(): void {
   initialized = true;
   initQuestionDrawingFeature();
   registerCardHook(hostRevealHook);
-  let previous = roomService.isHost();
-  roomService.subscribe(state => {
-    if (state.isHost === previous) return;
-    previous = state.isHost;
+  let prevHost = roomService.isHost();
+  let prevCanDraw = canUseInstitutionalFeature(appState.organization, 'canvas');
+  let prevCanManage = prevHost && canUseInstitutionalFeature(appState.organization, 'classroom_manage');
+  const syncHooks = () => {
+    const host = roomService.isHost();
+    const canDraw = canUseInstitutionalFeature(appState.organization, 'canvas');
+    const canManage = host && canUseInstitutionalFeature(appState.organization, 'classroom_manage');
+    if (host === prevHost && canDraw === prevCanDraw && canManage === prevCanManage) return;
+    prevHost = host; prevCanDraw = canDraw; prevCanManage = canManage;
     notifyStateChange('booklet:refresh-hooks');
-  });
+  };
+  roomService.subscribe(syncHooks);
+  onStateChange('organization:changed', syncHooks);
 }

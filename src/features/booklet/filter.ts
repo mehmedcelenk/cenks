@@ -75,6 +75,10 @@ if (typeof document !== 'undefined') {
     }
   });
 
+  document.addEventListener('screen:transition', () => {
+    isDropdownOpen = false;
+  });
+
   window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && isDropdownOpen) {
       closeUnifiedDropdown();

@@ -4,7 +4,7 @@ import { consumePendingRoomJoinFromUrl, peekPendingRoomJoin, takePendingRoomJoin
 import { isAuthenticated, showAuthModal } from '../../app/auth-bridge.ts';
 import { isPushSubscribed } from './push-notifications.ts';
 import { state as appState, store, notifyStateChange, onStateChange } from '../../app/state.ts';
-import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
+import { canUseInstitutionalFeature, getOrganizationKey } from '../../shared/entitlements.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
 import { roomService, type RoomState } from './room-service.ts';
 import { initFocusTracker } from './focus-tracker.ts';
@@ -41,7 +41,13 @@ export function initRoomFeature(): void {
     sendAnnouncement,
     syncPushButtonState,
   });
-  onStateChange('organization:changed', () => renderRoom(roomService.getState()));
+  let lastOrgKey = getOrganizationKey(appState.organization);
+  onStateChange('organization:changed', () => {
+    const nextOrgKey = getOrganizationKey(appState.organization);
+    if (nextOrgKey === lastOrgKey) return;
+    lastOrgKey = nextOrgKey;
+    renderRoom(roomService.getState());
+  });
   onStateChange('study:changed', () => {
     void syncPushButtonState();
     void tryAutoJoinPendingRoom();
@@ -97,7 +103,7 @@ function renderRoom(state: RoomState): void {
     store.setRoomQuestionStats(roomStats);
     notifyStateChange('filter:updated');
   }
-  if (!state.roomId || !managed) { closeTeacherDrawer(); closeRoomOverlays(); }
+  if (!state.roomId || !managed) closeTeacherDrawer();
   if (!state.roomId || managed) closeStudentDrawer();
   if (!state.isHost && state.focusQuestionId && state.focusQuestionId !== lastFocusedQuestionId) {
     lastFocusedQuestionId = state.focusQuestionId;

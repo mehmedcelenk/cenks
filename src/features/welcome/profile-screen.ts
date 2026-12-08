@@ -1,3 +1,4 @@
+import { dismissTransientOverlays } from '../../app/screen-guard.ts';
 import { isAuthenticated } from './study-session.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { saveSessionSnapshot } from '../booklet/resume.ts';
@@ -120,9 +121,11 @@ function renderProfileScreen(): void {
 export function openProfileScreen(edit = false): void {
   const screen = getScreenEl();
   if (!screen) return;
+  dismissTransientOverlays();
+  const onlineModal = document.getElementById('onlineRoomModal');
+  if (onlineModal) onlineModal.hidden = true;
+  document.body.classList.remove('online-screen-active');
   document.dispatchEvent?.(new Event('profile-screen:opening'));
-  document.getElementById('consoleMenuPopup')?.classList.remove('open');
-  document.getElementById('btnMasterConsole')?.setAttribute('aria-expanded', 'false');
   editSection = edit ? 'courses' : 'none';
   if (!edit) required = false;
   setupStep = 'program';

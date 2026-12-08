@@ -2,11 +2,17 @@ import { registerActions } from '../../app/actions.ts';
 import { ensureFreshSession } from '../../app/auth-bridge.ts';
 import { onStateChange, state as appState } from '../../app/state.ts';
 import { fetchActiveOrganizationRoom, startOrganizationRoom } from '../../data/org-room.ts';
-import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
+import {
+  canUseInstitutionalFeature,
+  getOrganizationKey,
+  isInstitutionalPlanActive,
+} from '../../shared/entitlements.ts';
 import { roomService } from './room-service.ts';
 import { showRoomToast } from './toast.ts';
 
 let initialized = false;
+let inFlightKey = '';
+let lastAttemptKey = '';
 const leftOrgRoomIds = new Set<string>();
 
 export function markOrgRoomLeft(roomId: string | null): void {
@@ -14,17 +20,23 @@ export function markOrgRoomLeft(roomId: string | null): void {
 }
 
 async function tryAutoJoinOrgRoom(): Promise<void> {
-  if (!appState.organization || roomService.getState().roomId) return;
+  if (!isInstitutionalPlanActive(appState.organization) || roomService.getState().roomId) return;
   const generation = appState.studyGeneration;
-  const session = await ensureFreshSession();
-  if (!session || generation !== appState.studyGeneration || roomService.getState().roomId) return;
-  const active = await fetchActiveOrganizationRoom(session);
-  if (!active || generation !== appState.studyGeneration || roomService.getState().roomId) return;
-  if (leftOrgRoomIds.has(active.roomId)) return;
+  const attemptKey = `${generation}:${getOrganizationKey(appState.organization)}`;
+  if (attemptKey === inFlightKey || attemptKey === lastAttemptKey) return;
+  inFlightKey = attemptKey;
   try {
+    const session = await ensureFreshSession();
+    if (!session || generation !== appState.studyGeneration || roomService.getState().roomId) return;
+    lastAttemptKey = attemptKey;
+    const active = await fetchActiveOrganizationRoom(session);
+    if (!active || generation !== appState.studyGeneration || roomService.getState().roomId) return;
+    if (leftOrgRoomIds.has(active.roomId)) return;
     await roomService.joinRoom({ roomId: active.roomId });
   } catch {
-    // Oturum kapalıysa veya bağlantı yoksa sessizce geç.
+    // Sınıf kapalıysa veya bağlantı yoksa sessizce geç.
+  } finally {
+    if (inFlightKey === attemptKey) inFlightKey = '';
   }
 }
 
@@ -34,6 +46,7 @@ export function initOrgAutoJoin(): void {
   onStateChange('organization:changed', () => { void tryAutoJoinOrgRoom(); });
   onStateChange('study:changed', () => {
     leftOrgRoomIds.clear();
+    lastAttemptKey = '';
     void tryAutoJoinOrgRoom();
   });
   registerActions({

@@ -21,6 +21,10 @@ export function createSessionActions(_state: MutableAppState) {
       _state.activeMealQuestionIds.clear();
       _state.activeBoardQuestionId = null;
       _state.isLibraryMode = false;
+      _state.bookletFilterMode = 'all';
+      _state.contentViewMode = 'questions';
+      _state.isRoomActive = false;
+      _state.institutionStats = {};
       _state.roomQuestionStats = {};
       _state.questionSourceMode = 'original';
       _state.variantData = [];

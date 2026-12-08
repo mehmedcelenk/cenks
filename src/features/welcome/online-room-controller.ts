@@ -1,3 +1,4 @@
+import { dismissTransientOverlays } from '../../app/screen-guard.ts';
 import { onStateChange, state } from '../../app/state.ts';
 import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { getActiveSession, isGuest, isStudyGeneration } from './study-session.ts';
@@ -115,9 +116,12 @@ export function openOnlineRoomModal(trigger?: HTMLElement | null): void {
   lastTrigger = trigger ?? (typeof document !== 'undefined' ? document.activeElement as HTMLElement | null : null);
   modalState.actionError = '';
   modalState.pendingAction = null;
-  document.getElementById('consoleMenuPopup')?.classList.remove('open');
-  document.getElementById('btnMasterConsole')?.setAttribute('aria-expanded', 'false');
-  document.getElementById('drawerOverlay')?.classList.remove('open');
+  dismissTransientOverlays();
+  const profileEl = document.getElementById('profileScreen');
+  if (profileEl && !document.body.classList.contains('setup-required-active')) {
+    profileEl.hidden = true;
+    document.body.classList.remove('profile-active');
+  }
   document.body.classList.add('online-screen-active');
   setOnlineRoomModalOpen(true);
   renderOrganization();

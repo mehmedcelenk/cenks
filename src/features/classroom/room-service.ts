@@ -242,18 +242,11 @@ export class RoomService {
 
   disconnect(auth?: AuthSession): void {
     const session = this.session;
-    this.generation++;
-    this.stopTimer();
-    this.controller?.abort();
-    this.releaseTab?.();
-    this.releaseTab = null;
-    this.session = null;
-    this.pending = {};
-    this.failures = 0;
-    this.dirtyVisibility = false;
-    this.eventCursor = 0n;
-    this.eventBacklog = false; this.dismissedEventIds.clear(); this.clearedBeforeId = 0n; this.pendingStreak = null;
-    this.announcementId = '';
+    this.generation++; this.stopTimer(); this.controller?.abort();
+    this.releaseTab?.(); this.releaseTab = null; this.session = null;
+    this.pending = {}; this.failures = 0; this.dirtyVisibility = false;
+    this.eventCursor = 0n; this.eventBacklog = false; this.announcementId = '';
+    this.dismissedEventIds.clear(); this.clearedBeforeId = 0n; this.pendingStreak = null;
     this.storageFailed = false; clearRoomSession(); this.state = emptyRoomState(); this.notify();
     if (auth && session?.userId === auth.user.id) {
       void classroomRpc(auth, 'leave_room', this.args(session), { keepalive: true }).catch(() => {});
@@ -288,13 +281,15 @@ export class RoomService {
 }
 
 export const roomService = new RoomService();
+const disconnectIfOwnerChanged = () => {
+  if (roomService.getPeerId() && roomService.getPeerId() !== getActiveSession()?.user.id) roomService.disconnect();
+};
 onStateChange('auth:signout', payload => {
   const auth = payload && typeof payload === 'object' && 'accessToken' in payload ? payload as AuthSession : undefined;
   roomService.disconnect(auth);
 });
+onStateChange('study:changed', disconnectIfOwnerChanged);
 if (typeof window !== 'undefined') {
   window.addEventListener('online', () => { void roomService.refresh(); });
-  window.addEventListener('storage', () => {
-    if (roomService.getPeerId() && roomService.getPeerId() !== getActiveSession()?.user.id) roomService.disconnect();
-  });
+  window.addEventListener('storage', disconnectIfOwnerChanged);
 }

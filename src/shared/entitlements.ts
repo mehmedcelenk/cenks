@@ -77,6 +77,25 @@ export function isInstitutionalStaff(
   return canUseInstitutionalFeature(org, 'course_analytics', now);
 }
 
+export type AccountMode = 'guest' | 'student' | 'org_student' | 'org_staff';
+
+/** Kullanıcının efektif rol/modunu tek noktadan çözer (guest | student | org_student | org_staff). */
+export function resolveAccountMode(
+  authenticated: boolean,
+  org: OrganizationMembership | null,
+  now: Date = new Date(),
+): AccountMode {
+  if (!authenticated) return 'guest';
+  if (!isInstitutionalPlanActive(org, now)) return 'student';
+  return org?.role === 'owner' || org?.role === 'teacher' ? 'org_staff' : 'org_student';
+}
+
+/** Kurum üyeliğinin gerçek değişimini (yerel UI olaylarından ayırarak) izlemek için kararlı anahtar üretir. */
+export function getOrganizationKey(org: OrganizationMembership | null): string {
+  if (!org) return '';
+  return `${org.id}:${org.role}:${org.plan}:${org.planExpiresAt ?? ''}`;
+}
+
 /** Önbellekten okunan verinin geçerli bir OrganizationMembership olup olmadığını doğrular. */
 export function isOrganizationMembership(value: unknown): value is OrganizationMembership {
   if (!value || typeof value !== 'object') return false;

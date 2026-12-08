@@ -1,3 +1,4 @@
+import { dismissTransientOverlays } from '../../app/screen-guard.ts';
 import { canStudyLocally } from './study-session.ts';
 import type { AppState } from '../../app/state-types.ts';
 import type { SubjectId } from '../../data/question.ts';
@@ -115,12 +116,10 @@ export function updateWelcomeActiveRoom(_roomId: string | null, _roomName: strin
 export function showWelcomePortal(): void {
   const portal = getPortal();
   if (!portal) return;
+  dismissTransientOverlays();
   portal.hidden = false;
   portal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('welcome-active');
-  document.getElementById('consoleMenuPopup')?.classList.remove('open');
-  document.getElementById('btnMasterConsole')?.setAttribute('aria-expanded', 'false');
-  closeProfileMenu();
   renderArenaReport();
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
@@ -132,12 +131,10 @@ export function hideWelcomePortal(): void {
   }
   const portal = getPortal();
   if (!portal) return;
+  dismissTransientOverlays();
   portal.hidden = true;
   portal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('welcome-active');
-  document.getElementById('consoleMenuPopup')?.classList.remove('open');
-  document.getElementById('btnMasterConsole')?.setAttribute('aria-expanded', 'false');
-  closeProfileMenu();
 }
 
 export function setWelcomeProgram(mode: ProgramMode): void {

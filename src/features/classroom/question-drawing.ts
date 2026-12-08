@@ -1,15 +1,17 @@
 import { notifyStateChange, onStateChange, state as appState } from '../../app/state.ts';
 import {
+  fetchQuestionDrawingAudio,
   fetchQuestionDrawings,
   saveQuestionDrawing,
   type DrawingStroke,
   type QuestionDrawingRecord,
 } from '../../data/question-drawings.ts';
-import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
+import { canUseInstitutionalFeature, getOrganizationKey } from '../../shared/entitlements.ts';
 import { openQuestionPenSession, type QuestionPenSessionHandle } from '../../app/pen-bridge.ts';
 import { ensureFreshSession } from '../../app/auth-bridge.ts';
 import { createSyncedAudioPlayer, startDrawingAudioRecorder, type AudioRecorderHandle } from './drawing-audio.ts';
 import { initLiveDrawing, startHostLiveDrawStream } from './live-drawing.ts';
+import { renderQuestionDrawingStrokes as renderAllStrokes } from './question-drawing-render.ts';
 import { showRoomToast } from './toast.ts';
 
 type ReplayPhase = 'idle' | 'playing' | 'final';
@@ -65,11 +67,14 @@ export async function hydrateQuestionDrawings(): Promise<void> {
   notifyStateChange('booklet:refresh-hooks');
 }
 
+let lastHydratedOrgKey = '';
+
 export function initQuestionDrawingFeature(): void {
   if (initialized) return;
   initialized = true;
   initLiveDrawing();
   onStateChange('study:changed', () => {
+    lastHydratedOrgKey = '';
     cleanupDrawOverlays(false);
     if (drawingsCache.size > 0) {
       drawingsCache.clear();
@@ -78,45 +83,14 @@ export function initQuestionDrawingFeature(): void {
   });
   onStateChange('booklet:rendered', () => cleanupDrawOverlays(false));
   onStateChange('organization:changed', () => {
+    const nextKey = `${appState.studyGeneration}:${getOrganizationKey(appState.organization)}`;
+    if (nextKey === lastHydratedOrgKey) return;
+    lastHydratedOrgKey = nextKey;
     if (!canUseInstitutionalFeature(appState.organization, 'canvas')) cleanupDrawOverlays(true);
     void hydrateQuestionDrawings();
   });
+  lastHydratedOrgKey = `${appState.studyGeneration}:${getOrganizationKey(appState.organization)}`;
   void hydrateQuestionDrawings();
-}
-
-function drawStrokeOnCanvas(ctx: CanvasRenderingContext2D, stroke: DrawingStroke, rect: DOMRect, maxDt = Infinity): void {
-  const pts: [number, number][] = [];
-  for (const [nx, ny, dt] of stroke.points) {
-    if (dt > maxDt) break;
-    pts.push([rect.left + (nx / 1000) * rect.width, rect.top + (ny / 1000) * rect.height]);
-  }
-  if (pts.length === 0) return;
-  ctx.strokeStyle = stroke.color;
-  ctx.lineWidth = stroke.width;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.beginPath();
-  ctx.moveTo(pts[0][0], pts[0][1]);
-  if (pts.length === 1) { ctx.lineTo(pts[0][0] + 0.1, pts[0][1] + 0.1); ctx.stroke(); return; }
-  for (let i = 1; i < pts.length - 1; i += 1) {
-    ctx.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2);
-  }
-  const last = pts[pts.length - 1];
-  ctx.lineTo(last[0], last[1]);
-  ctx.stroke();
-}
-
-function renderAllStrokes(canvas: HTMLCanvasElement, card: HTMLElement, strokes: readonly DrawingStroke[], maxDt = Infinity): void {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-  const bw = Math.round(Math.max(1, window.innerWidth) * dpr);
-  const bh = Math.round(Math.max(1, window.innerHeight) * dpr);
-  if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  const rect = card.getBoundingClientRect();
-  for (const stroke of strokes) drawStrokeOnCanvas(ctx, stroke, rect, maxDt);
 }
 
 function createCanvasOverlay(interactive: boolean): { overlay: HTMLElement; canvas: HTMLCanvasElement } {
@@ -155,8 +129,8 @@ export function cycleQuestionDrawingReplay(questionId: number, triggerEl: HTMLEl
 
   const { overlay, canvas } = createCanvasOverlay(false);
   const maxDt = rec.strokes.reduce((m, s) => Math.max(m, s.points[s.points.length - 1]?.[2] ?? 0), 0);
-  const audio = createSyncedAudioPlayer(rec.audioData);
-  const startedAt = performance.now();
+  let audio = createSyncedAudioPlayer(rec.audioData);
+  let startedAt = performance.now();
   let lastElapsed = 0;
 
   const onViewport = () => {
@@ -175,27 +149,46 @@ export function cycleQuestionDrawingReplay(questionId: number, triggerEl: HTMLEl
       if (entry.rafId !== null) cancelAnimationFrame(entry.rafId);
       window.removeEventListener('scroll', onViewport);
       window.removeEventListener('resize', onViewport);
-      audio?.pause();
+      entry.audio?.pause();
       overlay.remove();
     },
   };
   replayState.set(card, entry);
   activeReplays.add(entry);
-  if (audio) void audio.play().catch(() => {});
 
-  const step = (now: number): void => {
+  const startLoop = () => {
     if (!overlay.isConnected || entry.phase !== 'playing') return;
-    lastElapsed = audio && !audio.paused && audio.currentTime > 0 ? audio.currentTime * 1000 : (now - startedAt) * 1.35;
-    renderAllStrokes(canvas, card, rec.strokes, lastElapsed);
-    if (lastElapsed >= maxDt && (!audio || audio.ended || audio.paused)) {
-      entry.phase = 'final';
-      entry.rafId = null;
-      renderAllStrokes(canvas, card, rec.strokes, Infinity);
-      return;
-    }
+    startedAt = performance.now();
+    if (audio) void audio.play().catch(() => {});
+    const step = (now: number): void => {
+      if (!overlay.isConnected || entry.phase !== 'playing') return;
+      lastElapsed = audio && !audio.paused && audio.currentTime > 0 ? audio.currentTime * 1000 : (now - startedAt) * 1.35;
+      renderAllStrokes(canvas, card, rec.strokes, lastElapsed);
+      if (lastElapsed >= maxDt && (!audio || audio.ended || audio.paused)) {
+        entry.phase = 'final';
+        entry.rafId = null;
+        renderAllStrokes(canvas, card, rec.strokes, Infinity);
+        return;
+      }
+      entry.rafId = requestAnimationFrame(step);
+    };
     entry.rafId = requestAnimationFrame(step);
   };
-  entry.rafId = requestAnimationFrame(step);
+
+  if (rec.hasAudio && !rec.audioData) {
+    void (async () => {
+      const session = await ensureFreshSession();
+      const loaded = session ? await fetchQuestionDrawingAudio(session, questionId) : null;
+      if (loaded) {
+        drawingsCache.set(questionId, { ...rec, audioData: loaded, hasAudio: true });
+        audio = createSyncedAudioPlayer(loaded);
+        entry.audio = audio;
+      }
+      startLoop();
+    })();
+  } else {
+    startLoop();
+  }
 }
 
 let activeEditorHandle: QuestionPenSessionHandle | null = null;
@@ -273,7 +266,7 @@ export function toggleQuestionDrawEditor(questionId: number, triggerEl: HTMLElem
         if (generation !== appState.studyGeneration) return;
         if (ok) {
           if (strokes.length > 0) {
-            drawingsCache.set(questionId, { questionId, strokes: [...strokes], audioData: recordedAudio, updatedAt: new Date().toISOString() });
+            drawingsCache.set(questionId, { questionId, strokes: [...strokes], hasAudio: Boolean(recordedAudio), audioData: recordedAudio, updatedAt: new Date().toISOString() });
           } else {
             drawingsCache.delete(questionId);
           }

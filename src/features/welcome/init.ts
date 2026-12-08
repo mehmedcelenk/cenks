@@ -88,6 +88,7 @@ function signOut(_element: HTMLElement, event: Event): Promise<void> {
     await handleSignOut();
     if (!isAuthenticated()) {
       reconcileRequiredSetup();
+      closeOnlineRoomModal();
       closeProfileScreen();
     }
   }, true);
@@ -133,6 +134,7 @@ async function connectToRoom(runRpc: (userName: string) => Promise<void>): Promi
 }
 
 function returnHome(): void {
+  closeOnlineRoomModal();
   closeProfileScreen();
   notifyStateChange('welcome:home');
   roomHomeScrollY = dependencies.getRoomState?.().roomId ? window.scrollY : null;
@@ -254,13 +256,12 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
     'setup-signout': signOut,
     'welcome-home': () => returnHome(),
     'set-filter-mode': el => {
-      closeOnlineRoomModal();
+      closeOnlineRoomModal(); closeProfileScreen();
       const raw = el.dataset.mode;
-      const targetMode = raw === 'institution' || raw === 'rematch' ? raw : 'all';
-      void resumeSavedSession(targetMode);
+      void resumeSavedSession(raw === 'institution' || raw === 'rematch' ? raw : 'all');
     },
     'bottom-nav-questions': () => {
-      closeOnlineRoomModal();
+      closeOnlineRoomModal(); closeProfileScreen();
       if (!document.body.classList.contains('welcome-active') && !document.body.classList.contains('profile-active')) {
         dependencies.setUnifiedMode('all');
         return;
