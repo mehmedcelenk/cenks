@@ -45,7 +45,8 @@ test('rastgele anlamlı kullanıcı adı ve sayısal şifre kurallara uyar', () 
 
 test('avatar simgeleri geçerli SVG üretir', () => {
   assert.equal(AVATAR_OPTIONS.length >= 12, true);
-  assert.equal(isValidAvatarId('eagle'), true);
+  assert.equal(isValidAvatarId('kizilelma'), true);
+  assert.equal(isValidAvatarId('tb2'), true);
   assert.equal(isValidAvatarId('nonexistent'), false);
-  assert.match(renderAvatarSvg('eagle', 32), /<svg/);
+  assert.match(renderAvatarSvg('kizilelma', 32), /<svg/);
 });

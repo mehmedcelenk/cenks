@@ -6,55 +6,55 @@ export interface AvatarOption {
   readonly path: string;
 }
 
-/** İnsan yüzü içermeyen, LoL simge seçimi tarzında 12 rozet avatarı. */
+/** Türk Savunma Sanayii ürünlerinden oluşan 12 stilize rozet avatarı. */
 export const AVATAR_OPTIONS: readonly AvatarOption[] = [
   {
-    id: 'eagle', label: 'Kartal', bg: '#0ea5e9', fg: '#ffffff',
-    path: 'M3 16c4-6 7-9 10-9 2 0 4 1 7 0-2 3-4 5-7 6l5 4-6-1-3 3-1-4-5 1z',
+    id: 'kizilelma', label: 'Kızılelma', bg: '#dc2626', fg: '#ffffff',
+    path: 'M12 2l2 6 7 6-1 2-6-2-1 5 3 2v1l-4-1-4 1v-1l3-2-1-5-6 2-1-2 7-6 2-6zM9 7l-2 1M15 7l2 1',
   },
   {
-    id: 'wolf', label: 'Kurt', bg: '#475569', fg: '#f8fafc',
-    path: 'M5 4l3 5h8l3-5 1 9-4 7-4 2-4-2-4-7 1-9zm4 8l2 2m4-2l-2 2',
+    id: 'tb2', label: 'TB2', bg: '#0284c7', fg: '#ffffff',
+    path: 'M12 4v11M3 10h18M9 15l-3 5M15 15l3 5M9 19l3-2 3 2',
   },
   {
-    id: 'owl', label: 'Baykuş', bg: '#7c3aed', fg: '#ffffff',
-    path: 'M6 5l3 2h6l3-2 1 8a7 7 0 0 1-14 0l1-8zm3.5 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 14l-1.5 2h3L12 14z',
+    id: 'akinci', label: 'Akıncı', bg: '#1d4ed8', fg: '#ffffff',
+    path: 'M12 3v16M2 12l5-2h10l5 2M8 9v4M16 9v4M9 19h6',
   },
   {
-    id: 'fox', label: 'Tilki', bg: '#ea580c', fg: '#ffffff',
-    path: 'M4 4l5 5h6l5-5-1 10-7 6-7-6L4 4zm5 8h1m4 0h1m-3 4l-1-1h2l-1 1z',
+    id: 'kaan', label: 'KAAN', bg: '#334155', fg: '#f8fafc',
+    path: 'M12 2l2.5 7 6.5 5-2 2-5-1.5V19l2.5 2-4.5-1-4.5 1L10 19v-4.5L5 16l-2-2 6.5-5L12 2z',
   },
   {
-    id: 'lion', label: 'Aslan', bg: '#d97706', fg: '#ffffff',
-    path: 'M12 3l3 2 3-1 1 3 3 2-1 3 1 3-3 2-1 3-3-1-3 2-3-2-3 1-1-3-3-2 1-3-1-3 3-2 1-3 3 1 3-2zm-2 8h.01M14 11h.01M10 15c1.2 1 2.8 1 4 0',
+    id: 'hurjet', label: 'HÜRJET', bg: '#0ea5e9', fg: '#ffffff',
+    path: 'M12 3l2 6 6 4-1 2-5-1v5l3 2H7l3-2v-5l-5 1-1-2 6-4 2-6z',
   },
   {
-    id: 'compass', label: 'Pusula', bg: '#0284c7', fg: '#ffffff',
-    path: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.2 5.8l-2.4 6.4-6.4 2.4 2.4-6.4 6.4-2.4z',
+    id: 'atak', label: 'ATAK', bg: '#0f766e', fg: '#ffffff',
+    path: 'M3 6h18M12 6v4M5 13h9l4-2 2 1-2 3H8l-3-2zM7 18h10M9 15v3M14 15v3',
   },
   {
-    id: 'book', label: 'Kitap', bg: '#059669', fg: '#ffffff',
-    path: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5zm16 0A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2V5.5z',
+    id: 'altay', label: 'ALTAY', bg: '#4d7c0f', fg: '#ffffff',
+    path: 'M13 9h8M7 11l2-3h5l2 3M4 13h16l-1 4H5l-1-4zM6 17h12M6 15h.01M10 15h.01M14 15h.01M18 15h.01',
   },
   {
-    id: 'pen', label: 'Kalem', bg: '#2563eb', fg: '#ffffff',
-    path: 'M16.5 3.5l4 4L8 20H4v-4L16.5 3.5zM14 6l4 4',
+    id: 'anadolu', label: 'TCG Anadolu', bg: '#1e3a8a', fg: '#ffffff',
+    path: 'M3 15l3-3h14l1 3-2 4H5l-2-4zM13 12V7h4v5M15 7V5',
   },
   {
-    id: 'shield', label: 'Kalkan', bg: '#0f766e', fg: '#ffffff',
-    path: 'M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3zm-2 9l1.5 1.5L15 10',
+    id: 'tayfun', label: 'TAYFUN', bg: '#ea580c', fg: '#ffffff',
+    path: 'M16 4l4 4-9 9-4-4 9-9zM7 13l-3 1 2 2-1 3 3-1 2 2 1-3',
   },
   {
-    id: 'bolt', label: 'Şimşek', bg: '#eab308', fg: '#1e293b',
-    path: 'M13 2L4 14h6l-1 8 9-12h-6l1-8z',
+    id: 'hisar', label: 'HİSAR', bg: '#7c3aed', fg: '#ffffff',
+    path: 'M12 3l2.5 5v8l3.5 3h-3l-3-2-3 2H6l3.5-3V8L12 3zM5 8a9 9 0 0 1 2-3M19 8a9 9 0 0 0-2-3',
   },
   {
-    id: 'crescent', label: 'Hilal', bg: '#1d4ed8', fg: '#fef08a',
-    path: 'M18 14.5A7.5 7.5 0 0 1 9.5 6a7.5 7.5 0 1 0 8.5 8.5zM16 5l.6 1.8L18.4 7l-1.5 1 .5 1.8L16 8.8l-1.4 1 .5-1.8-1.5-1 1.8-.2L16 5z',
+    id: 'siper', label: 'SİPER', bg: '#059669', fg: '#ffffff',
+    path: 'M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3zm0 4v8m-2-3l2-2 2 2',
   },
   {
-    id: 'rocket', label: 'Roket', bg: '#e11d48', fg: '#ffffff',
-    path: 'M14 4c3 0 6 3 6 6-2 3-5 6-8 7l-4-4c1-3 4-6 6-9zm-6 9l-3 1 2 2-1 3 3-1 2 2 1-3',
+    id: 'koral', label: 'KORAL', bg: '#d97706', fg: '#ffffff',
+    path: 'M12 19v-7M8 19h8M9 9a4.5 4.5 0 0 1 6 0M6 6.5a8.5 8.5 0 0 1 12 0M12 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
   },
 ];
 
@@ -72,5 +72,5 @@ export function getAvatarOption(id: string | null | undefined): AvatarOption | n
 export function renderAvatarSvg(avatarId: string | null | undefined, size = 32): string {
   const opt = getAvatarOption(avatarId);
   if (!opt) return '';
-  return `<svg class="avatar-emblem-svg" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="background:${opt.bg};color:${opt.fg};border-radius:50%;padding:4px;box-sizing:border-box;"><path d="${opt.path}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<svg class="avatar-emblem-svg" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="background:${opt.bg};color:${opt.fg};border-radius:50%;padding:4px;box-sizing:border-box;"><path d="${opt.path}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
