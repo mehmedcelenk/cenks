@@ -14,8 +14,38 @@ const QUICK_PROMPTS = [
   'Bu dersten 1 örnek soru yaz ve adım adım çöz',
 ] as const;
 
+function formatInline(raw: string): string {
+  return escapeHtml(raw)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
 function formatReply(text: string): string {
-  return escapeHtml(text).replace(/\n/g, '<br>');
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const out: string[] = [];
+  let inList = false;
+  const closeList = () => { if (inList) { out.push('</ul>'); inList = false; } };
+
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) { closeList(); continue; }
+    if (line === '---') { closeList(); out.push('<hr>'); continue; }
+    const h = line.match(/^#{1,3}\s+(.+)$/);
+    if (h) { closeList(); out.push(`<h4>${formatInline(h[1])}</h4>`); continue; }
+    const q = line.match(/^>\s*(.+)$/);
+    if (q) { closeList(); out.push(`<blockquote>${formatInline(q[1])}</blockquote>`); continue; }
+    const li = line.match(/^(?:[-*•]|\d+\.)\s+(.+)$/);
+    if (li) {
+      if (!inList) { out.push('<ul>'); inList = true; }
+      out.push(`<li>${formatInline(li[1])}</li>`);
+      continue;
+    }
+    closeList();
+    out.push(`<p>${formatInline(line)}</p>`);
+  }
+  closeList();
+  return out.join('');
 }
 
 export function renderAiAssistantHtml(st: AiViewState): string {
