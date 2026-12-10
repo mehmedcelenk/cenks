@@ -10,6 +10,24 @@ export interface YoutubeVideoItem {
   readonly channelId: string;
   readonly thumbnailUrl: string;
   readonly publishedAt: number;
+  readonly publishedText?: string;
+  readonly durationText?: string;
+  readonly viewsText?: string;
+}
+
+export interface YoutubePlaylistItem {
+  readonly playlistId: string;
+  readonly title: string;
+  readonly channelId: string;
+  readonly channelTitle: string;
+  readonly thumbnailUrl: string;
+  readonly videoCountText: string;
+}
+
+export interface YoutubeChannelMeta {
+  readonly input: string;
+  readonly channelId: string;
+  readonly title: string;
 }
 
 function isStringArray(v: unknown): v is string[] {
@@ -24,11 +42,14 @@ function writeLocalChannels(list: string[]): void {
   writeJson(StorageKeys.YOUTUBE_CHANNELS, list);
 }
 
-async function callOrgChannelsRpc(fnName: string, body?: Record<string, unknown>): Promise<string[] | null> {
+async function callOrgChannelsRpc(
+  fnName: string,
+  body?: Record<string, unknown>,
+): Promise<{ ok: boolean; data: string[] | null }> {
   const cfg = getSupabaseConfig();
-  if (!cfg) return null;
+  if (!cfg) return { ok: false, data: null };
   const session = await ensureFreshSession();
-  if (!session?.accessToken) return null;
+  if (!session?.accessToken) return { ok: false, data: null };
   try {
     const res = await fetch(`${cfg.url}/rest/v1/rpc/${fnName}`, {
       method: 'POST',
@@ -39,47 +60,139 @@ async function callOrgChannelsRpc(fnName: string, body?: Record<string, unknown>
       },
       body: JSON.stringify(body ?? {}),
     });
-    if (!res.ok) return null;
+    if (!res.ok) return { ok: false, data: null };
     const data: unknown = await res.json();
-    return isStringArray(data) ? data : null;
+    return { ok: true, data: isStringArray(data) ? data : [] };
   } catch {
-    return null;
+    return { ok: false, data: null };
   }
 }
 
 export async function loadOrgYoutubeChannels(): Promise<string[]> {
-  const remote = await callOrgChannelsRpc('get_my_org_video_channels');
-  if (remote) {
-    writeLocalChannels(remote);
-    return remote;
+  const res = await callOrgChannelsRpc('get_my_org_video_channels');
+  if (res.ok && res.data) {
+    writeLocalChannels(res.data);
+    return res.data;
   }
   return getSavedYoutubeChannels();
 }
 
-export async function addSavedYoutubeChannel(raw: string): Promise<string[]> {
+export async function addSavedYoutubeChannel(raw: string): Promise<{ channels: string[]; synced: boolean }> {
   const clean = raw.trim();
   const list = getSavedYoutubeChannels();
-  if (!clean || list.includes(clean)) return list;
+  if (!clean || list.includes(clean)) return { channels: list, synced: true };
   const next = [...list, clean];
   writeLocalChannels(next);
-  await callOrgChannelsRpc('set_my_org_video_channels', { p_channels: next });
-  return next;
+  const res = await callOrgChannelsRpc('set_my_org_video_channels', { p_channels: next });
+  if (res.ok && res.data) {
+    writeLocalChannels(res.data);
+    return { channels: res.data, synced: true };
+  }
+  return { channels: next, synced: false };
 }
 
-export async function removeSavedYoutubeChannel(target: string): Promise<string[]> {
+export async function removeSavedYoutubeChannel(target: string): Promise<{ channels: string[]; synced: boolean }> {
   const next = getSavedYoutubeChannels().filter((item) => item !== target);
   writeLocalChannels(next);
-  await callOrgChannelsRpc('set_my_org_video_channels', { p_channels: next });
-  return next;
+  const res = await callOrgChannelsRpc('set_my_org_video_channels', { p_channels: next });
+  if (res.ok && res.data) {
+    writeLocalChannels(res.data);
+    return { channels: res.data, synced: true };
+  }
+  return { channels: next, synced: false };
 }
 
-export async function fetchYoutubeFeedVideos(channels: readonly string[]): Promise<YoutubeVideoItem[]> {
-  if (channels.length === 0) return [];
+export async function fetchYoutubeFeed(channels: readonly string[]): Promise<{
+  videos: YoutubeVideoItem[];
+  channelsMeta: YoutubeChannelMeta[];
+}> {
+  if (channels.length === 0) return { videos: [], channelsMeta: [] };
   const params = new URLSearchParams({ channels: channels.join(',') });
   const res = await fetch(`/api/org-videos?${params.toString()}`, { cache: 'no-store' });
   if (!res.ok) throw new Error('Videolar yüklenemedi.');
+  const data = (await res.json()) as {
+    videos?: YoutubeVideoItem[];
+    channelsMeta?: YoutubeChannelMeta[];
+  };
+  return {
+    videos: Array.isArray(data.videos) ? data.videos : [],
+    channelsMeta: Array.isArray(data.channelsMeta) ? data.channelsMeta : [],
+  };
+}
+
+export async function fetchChannelVideos(channelId: string, channelTitle: string): Promise<{
+  videos: YoutubeVideoItem[];
+  continuation: string | null;
+}> {
+  const params = new URLSearchParams({ channelId, channelTitle, tab: 'videos' });
+  const res = await fetch(`/api/org-videos?${params.toString()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('Kanal videoları yüklenemedi.');
+  const data = (await res.json()) as { videos?: YoutubeVideoItem[]; continuation?: string | null };
+  return {
+    videos: Array.isArray(data.videos) ? data.videos : [],
+    continuation: data.continuation ?? null,
+  };
+}
+
+export async function fetchChannelPlaylists(channelId: string, channelTitle: string): Promise<{
+  playlists: YoutubePlaylistItem[];
+  continuation: string | null;
+}> {
+  const params = new URLSearchParams({ channelId, channelTitle, tab: 'playlists' });
+  const res = await fetch(`/api/org-videos?${params.toString()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('Oynatma listeleri yüklenemedi.');
+  const data = (await res.json()) as { playlists?: YoutubePlaylistItem[]; continuation?: string | null };
+  return {
+    playlists: Array.isArray(data.playlists) ? data.playlists : [],
+    continuation: data.continuation ?? null,
+  };
+}
+
+export async function fetchPlaylistVideos(playlistId: string, channelId: string, channelTitle: string): Promise<{
+  videos: YoutubeVideoItem[];
+  continuation: string | null;
+}> {
+  const params = new URLSearchParams({ playlistId, channelId, channelTitle });
+  const res = await fetch(`/api/org-videos?${params.toString()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('Liste videoları yüklenemedi.');
+  const data = (await res.json()) as { videos?: YoutubeVideoItem[]; continuation?: string | null };
+  return {
+    videos: Array.isArray(data.videos) ? data.videos : [],
+    continuation: data.continuation ?? null,
+  };
+}
+
+export async function searchChannelVideos(channelId: string, channelTitle: string, q: string): Promise<YoutubeVideoItem[]> {
+  const params = new URLSearchParams({ channelId, channelTitle, tab: 'search', q });
+  const res = await fetch(`/api/org-videos?${params.toString()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('Arama yapılamadı.');
   const data = (await res.json()) as { videos?: YoutubeVideoItem[] };
   return Array.isArray(data.videos) ? data.videos : [];
+}
+
+export async function fetchYoutubeContinuation(
+  continuation: string,
+  kind: 'videos' | 'playlists',
+  channelId: string,
+  channelTitle: string,
+): Promise<{
+  videos: YoutubeVideoItem[];
+  playlists: YoutubePlaylistItem[];
+  continuation: string | null;
+}> {
+  const params = new URLSearchParams({ continuation, kind, channelId, channelTitle });
+  const res = await fetch(`/api/org-videos?${params.toString()}`, { cache: 'no-store' });
+  if (!res.ok) return { videos: [], playlists: [], continuation: null };
+  const data = (await res.json()) as {
+    videos?: YoutubeVideoItem[];
+    playlists?: YoutubePlaylistItem[];
+    continuation?: string | null;
+  };
+  return {
+    videos: Array.isArray(data.videos) ? data.videos : [],
+    playlists: Array.isArray(data.playlists) ? data.playlists : [],
+    continuation: data.continuation ?? null,
+  };
 }
 
 export function filterYoutubeVideos(

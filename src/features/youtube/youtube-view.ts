@@ -1,22 +1,33 @@
 import { escapeHtml } from '../../shared/escape.ts';
-import type { YoutubeVideoItem } from './youtube-store.ts';
+import type { YoutubeChannelMeta, YoutubePlaylistItem, YoutubeVideoItem } from './youtube-store.ts';
+
+export type YoutubeChannelTab = 'videos' | 'playlists';
 
 export interface YoutubeViewState {
   readonly isOwner: boolean;
   readonly channels: readonly string[];
+  readonly channelsMeta: readonly YoutubeChannelMeta[];
   readonly videos: readonly YoutubeVideoItem[];
+  readonly playlists: readonly YoutubePlaylistItem[];
   readonly activeChannelId: string | null;
   readonly activeChannelTitle: string;
+  readonly activeTab: YoutubeChannelTab;
+  readonly activePlaylistId: string | null;
+  readonly activePlaylistTitle: string;
   readonly query: string;
   readonly loading: boolean;
+  readonly loadingMore: boolean;
+  readonly hasMore: boolean;
   readonly error: string;
+  readonly statusMessage: string;
   readonly playingId: string | null;
   readonly addOpen: boolean;
 }
 
-function formatRelDate(ts: number): string {
-  if (!ts) return '';
-  const hrs = Math.floor(Math.max(0, Date.now() - ts) / 3_600_000);
+function formatRelDate(v: YoutubeVideoItem): string {
+  if (v.publishedText) return v.publishedText;
+  if (!v.publishedAt) return '';
+  const hrs = Math.floor(Math.max(0, Date.now() - v.publishedAt) / 3_600_000);
   if (hrs < 1) return 'az önce';
   if (hrs < 24) return `${hrs} sa önce`;
   const days = Math.floor(hrs / 24);
@@ -25,11 +36,27 @@ function formatRelDate(ts: number): string {
 }
 
 function renderVideoCard(v: YoutubeVideoItem, playingId: string | null, compact = false): string {
+  const rel = formatRelDate(v);
+  const subParts = [v.channelTitle, v.viewsText, rel].filter(Boolean);
+  const durBadge = v.durationText ? `<span class="yt-badge">${escapeHtml(v.durationText)}</span>` : '';
   return `<button type="button" class="yt-card ${compact ? 'yt-card-rail' : ''} ${playingId === v.videoId ? 'is-playing' : ''}" data-action="yt-play-video" data-video-id="${escapeHtml(v.videoId)}">
-    <div class="yt-thumb"><img src="${escapeHtml(v.thumbnailUrl)}" alt="" loading="lazy"></div>
+    <div class="yt-thumb"><img src="${escapeHtml(v.thumbnailUrl)}" alt="" loading="lazy">${durBadge}</div>
     <div class="yt-card-body">
       <strong class="yt-card-title">${escapeHtml(v.title)}</strong>
-      <span class="yt-card-sub">${escapeHtml(v.channelTitle)}${v.publishedAt ? ` · ${formatRelDate(v.publishedAt)}` : ''}</span>
+      <span class="yt-card-sub">${escapeHtml(subParts.join(' · '))}</span>
+    </div>
+  </button>`;
+}
+
+function renderPlaylistCard(p: YoutubePlaylistItem): string {
+  return `<button type="button" class="yt-card yt-playlist-card" data-action="yt-open-playlist" data-playlist-id="${escapeHtml(p.playlistId)}" data-playlist-title="${escapeHtml(p.title)}">
+    <div class="yt-thumb">
+      ${p.thumbnailUrl ? `<img src="${escapeHtml(p.thumbnailUrl)}" alt="" loading="lazy">` : ''}
+      <span class="yt-badge is-playlist">${escapeHtml(p.videoCountText)}</span>
+    </div>
+    <div class="yt-card-body">
+      <strong class="yt-card-title">${escapeHtml(p.title)}</strong>
+      <span class="yt-card-sub">Oynatma listesi · ${escapeHtml(p.videoCountText)}</span>
     </div>
   </button>`;
 }
@@ -45,6 +72,7 @@ function renderChannelRails(videos: readonly YoutubeVideoItem[], playingId: stri
     <section class="yt-channel-row">
       <button type="button" class="yt-channel-head" data-action="yt-open-channel" data-channel-id="${escapeHtml(cid)}" data-channel-title="${escapeHtml(group.title)}">
         <span>${escapeHtml(group.title)}</span>
+        <span class="yt-channel-more">Tümü</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
       <div class="yt-rail">${group.items.map((v) => renderVideoCard(v, playingId, true)).join('')}</div>
@@ -52,59 +80,110 @@ function renderChannelRails(videos: readonly YoutubeVideoItem[], playingId: stri
   `).join('');
 }
 
-export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
-  const playing = st.playingId ? st.videos.find((v) => v.videoId === st.playingId) ?? null : null;
-  const playerHtml = playing
-    ? `<section class="yt-player-card">
-        <div class="yt-player-frame">
-          <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(playing.videoId)}?autoplay=1&rel=0" title="${escapeHtml(playing.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <div class="yt-player-meta">
-          <div class="yt-player-info">
-            <h3>${escapeHtml(playing.title)}</h3>
-            <p>${escapeHtml(playing.channelTitle)}${playing.publishedAt ? ` · ${formatRelDate(playing.publishedAt)}` : ''}</p>
-          </div>
-          <button type="button" class="yt-icon-btn" data-action="yt-close-player" aria-label="Oynatıcıyı kapat">×</button>
-        </div>
-      </section>`
-    : '';
+function renderPlayer(st: YoutubeViewState): string {
+  if (!st.playingId) return '';
+  const idx = st.videos.findIndex((v) => v.videoId === st.playingId);
+  const playing = idx >= 0 ? st.videos[idx] : null;
+  if (!playing) return '';
+  const hasPrev = idx > 0;
+  const hasNext = idx >= 0 && idx < st.videos.length - 1;
+  const prevId = hasPrev ? st.videos[idx - 1].videoId : '';
+  const nextId = hasNext ? st.videos[idx + 1].videoId : '';
+  const rel = formatRelDate(playing);
+  const ytHref = `https://www.youtube.com/watch?v=${encodeURIComponent(playing.videoId)}`;
 
-  const ownerAddBtn = st.isOwner && !st.activeChannelId
+  return `<section class="yt-player-card">
+    <div class="yt-player-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(playing.videoId)}?autoplay=1&rel=0" title="${escapeHtml(playing.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="yt-player-meta">
+      <div class="yt-player-info">
+        <h3>${escapeHtml(playing.title)}</h3>
+        <div class="yt-player-subrow">
+          <button type="button" class="yt-player-channel" data-action="yt-open-channel" data-channel-id="${escapeHtml(playing.channelId)}" data-channel-title="${escapeHtml(playing.channelTitle)}">${escapeHtml(playing.channelTitle)}</button>
+          ${rel ? `<span>· ${escapeHtml(rel)}</span>` : ''}
+        </div>
+      </div>
+      <div class="yt-player-actions">
+        ${hasPrev ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(prevId)}" title="Önceki video">‹ Önceki</button>` : ''}
+        ${hasNext ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(nextId)}" title="Sonraki video">Sonraki ›</button>` : ''}
+        <a class="yt-pill-btn" href="${ytHref}" target="_blank" rel="noopener noreferrer" title="YouTube'da aç">YouTube ↗</a>
+        <button type="button" class="yt-icon-btn" data-action="yt-close-player" aria-label="Oynatıcıyı kapat">×</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
+  const isHome = !st.activeChannelId && !st.activePlaylistId;
+  const ownerAddBtn = st.isOwner && isHome
     ? `<button type="button" class="yt-add-toggle ${st.addOpen ? 'is-active' : ''}" data-action="yt-toggle-add">+ Kanal</button>`
     : '';
 
-  const channelChips = st.channels.map((ch) =>
-    `<span class="yt-channel-chip"><span>${escapeHtml(ch)}</span><button type="button" data-action="yt-remove-channel" data-channel="${escapeHtml(ch)}" aria-label="Kanalı kaldır">×</button></span>`,
-  ).join('');
+  const labelMap = new Map(st.channelsMeta.map((m) => [m.input, m.title]));
+  const channelChips = st.channels.map((ch) => {
+    const label = labelMap.get(ch) || ch;
+    return `<span class="yt-channel-chip" title="${escapeHtml(ch)}"><span>${escapeHtml(label)}</span><button type="button" data-action="yt-remove-channel" data-channel="${escapeHtml(ch)}" aria-label="Kanalı kaldır">×</button></span>`;
+  }).join('');
 
-  const addPanelHtml = st.isOwner && st.addOpen && !st.activeChannelId
+  const addPanelHtml = st.isOwner && st.addOpen && isHome
     ? `<div class="yt-add-panel">
         <div class="yt-add-row">
           <input id="ytChannelInput" type="text" placeholder="YouTube kanal linki veya @kanal..." autocomplete="off" aria-label="YouTube kanal linki">
           <button type="button" class="yt-add-submit" data-action="yt-add-channel">Ekle</button>
         </div>
+        ${st.statusMessage ? `<p class="yt-status-msg">${escapeHtml(st.statusMessage)}</p>` : ''}
         ${channelChips ? `<div class="yt-channel-chips">${channelChips}</div>` : ''}
       </div>`
     : '';
 
+  const tabsHtml = st.activeChannelId && !st.activePlaylistId && !st.query.trim()
+    ? `<div class="yt-tabs" role="tablist" aria-label="Kanal sekmeleri">
+        <button type="button" class="yt-tab ${st.activeTab === 'videos' ? 'is-active' : ''}" data-action="yt-switch-tab" data-tab="videos" role="tab" aria-selected="${st.activeTab === 'videos'}">Videolar</button>
+        <button type="button" class="yt-tab ${st.activeTab === 'playlists' ? 'is-active' : ''}" data-action="yt-switch-tab" data-tab="playlists" role="tab" aria-selected="${st.activeTab === 'playlists'}">Oynatma Listeleri</button>
+      </div>`
+    : '';
+
   let bodyHtml = '';
-  if (st.loading && st.videos.length === 0) {
-    bodyHtml = `<p class="yt-empty">Videolar yükleniyor...</p>`;
+  const showPlaylists = Boolean(st.activeChannelId && !st.activePlaylistId && st.activeTab === 'playlists' && !st.query.trim());
+
+  if (st.loading && (showPlaylists ? st.playlists.length === 0 : st.videos.length === 0)) {
+    bodyHtml = `<p class="yt-empty">${showPlaylists ? 'Oynatma listeleri yükleniyor...' : 'Videolar yükleniyor...'}</p>`;
   } else if (st.error) {
     bodyHtml = `<p class="yt-empty is-error">${escapeHtml(st.error)}</p>`;
-  } else if (st.channels.length === 0) {
+  } else if (isHome && st.channels.length === 0) {
     bodyHtml = `<p class="yt-empty">${st.isOwner ? 'Henüz kanal eklenmedi. Üstten "+ Kanal" ile YouTube kanal linki ekle.' : 'Kurucu henüz YouTube kanalı eklemedi.'}</p>`;
+  } else if (showPlaylists) {
+    bodyHtml = st.playlists.length === 0
+      ? `<p class="yt-empty">Bu kanalda oynatma listesi bulunamadı.</p>`
+      : `<div class="yt-grid">${st.playlists.map(renderPlaylistCard).join('')}</div>`;
   } else if (st.videos.length === 0) {
-    bodyHtml = `<p class="yt-empty">Aramana uygun uzun video bulunamadı.</p>`;
-  } else if (st.activeChannelId || st.query.trim()) {
+    bodyHtml = `<p class="yt-empty">Aramana uygun video bulunamadı.</p>`;
+  } else if (st.activeChannelId || st.activePlaylistId || st.query.trim()) {
     bodyHtml = `<div class="yt-grid">${st.videos.map((v) => renderVideoCard(v, st.playingId, false)).join('')}</div>`;
   } else {
     bodyHtml = renderChannelRails(st.videos, st.playingId);
   }
 
-  const backAction = st.activeChannelId ? 'yt-close-channel' : 'close-youtube-feed';
-  const titleText = st.activeChannelId ? st.activeChannelTitle : 'YouTube';
-  const searchPlaceholder = st.activeChannelId ? `${st.activeChannelTitle} içinde ara...` : 'Video veya kanal ara...';
+  const loadMoreHtml = st.hasMore && !st.loading && !st.query.trim() && (st.activeChannelId || st.activePlaylistId)
+    ? `<div class="yt-more-wrap"><button type="button" class="yt-more-btn" data-action="yt-load-more" ${st.loadingMore ? 'disabled' : ''}>${st.loadingMore ? 'Yükleniyor...' : 'Daha fazla yükle'}</button></div>`
+    : '';
+
+  const backAction = st.activePlaylistId
+    ? 'yt-close-playlist'
+    : st.activeChannelId
+      ? 'yt-close-channel'
+      : 'close-youtube-feed';
+  const titleText = st.activePlaylistId
+    ? st.activePlaylistTitle
+    : st.activeChannelId
+      ? st.activeChannelTitle
+      : 'YouTube';
+  const searchPlaceholder = st.activePlaylistId
+    ? `${st.activePlaylistTitle} içinde ara...`
+    : st.activeChannelId
+      ? `${st.activeChannelTitle} tüm videolarında ara (Enter)...`
+      : 'Video veya kanal ara...';
 
   return `<div class="yt-container">
     <header class="yt-topbar">
@@ -116,7 +195,9 @@ export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
       <input id="ytSearchInput" type="search" value="${escapeHtml(st.query)}" placeholder="${escapeHtml(searchPlaceholder)}" autocomplete="off" aria-label="Video ara">
     </div>
     ${addPanelHtml}
-    ${playerHtml}
+    ${tabsHtml}
+    ${renderPlayer(st)}
     ${bodyHtml}
+    ${loadMoreHtml}
   </div>`;
 }

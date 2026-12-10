@@ -1,0 +1,110 @@
+import { registerActions } from '../../app/actions.ts';
+import { dismissTransientOverlays } from '../../app/screen-guard.ts';
+import { onStateChange, state } from '../../app/state.ts';
+import { askAiAssistant, type AiMessage } from './ai-store.ts';
+import { renderAiAssistantHtml } from './ai-view.ts';
+
+let initialized = false;
+let messages: AiMessage[] = [];
+let busy = false;
+let error = '';
+
+function getOverlay(): HTMLElement | null {
+  if (typeof document === 'undefined') return null;
+  let el = document.getElementById('aiAssistantScreen');
+  if (!el && document.body) {
+    el = document.createElement('section');
+    el.id = 'aiAssistantScreen';
+    el.className = 'ai-screen';
+    el.hidden = true;
+    document.body.appendChild(el);
+  }
+  return el;
+}
+
+function getSubjectLabel(): string {
+  const badge = typeof document !== 'undefined' ? document.getElementById('badgeMainText')?.textContent?.trim() : '';
+  return badge || state.currentSubject || '';
+}
+
+function render(): void {
+  const el = getOverlay();
+  if (!el) return;
+  el.innerHTML = renderAiAssistantHtml({
+    subjectLabel: getSubjectLabel(),
+    messages,
+    busy,
+    error,
+  });
+
+  const form = el.querySelector<HTMLFormElement>('#aiComposerForm');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = el.querySelector<HTMLInputElement>('#aiPromptInput');
+    const text = input?.value.trim() || '';
+    if (text) void sendPrompt(text);
+  });
+
+  const body = el.querySelector<HTMLElement>('#aiMessagesBody');
+  if (body) body.scrollTop = body.scrollHeight;
+}
+
+async function sendPrompt(prompt: string): Promise<void> {
+  if (busy || !prompt.trim()) return;
+  const history = [...messages];
+  messages = [...messages, { role: 'user', content: prompt }];
+  busy = true;
+  error = '';
+  render();
+  try {
+    const res = await askAiAssistant({
+      prompt,
+      subject: getSubjectLabel(),
+      history,
+    });
+    messages = [...messages, { role: 'assistant', content: res.reply }];
+  } catch (err) {
+    error = err instanceof Error ? err.message : 'Yapay zeka şu an yanıt veremedi.';
+  } finally {
+    busy = false;
+    render();
+    document.getElementById('aiPromptInput')?.focus();
+  }
+}
+
+export function openAiAssistant(): void {
+  const el = getOverlay();
+  if (!el) return;
+  dismissTransientOverlays();
+  el.hidden = false;
+  document.body.classList.add('ai-screen-active');
+  render();
+  document.getElementById('aiPromptInput')?.focus();
+}
+
+export function closeAiAssistant(): void {
+  const el = document.getElementById('aiAssistantScreen');
+  if (el) el.hidden = true;
+  if (typeof document !== 'undefined') document.body.classList.remove('ai-screen-active');
+}
+
+export function initAiAssistant(): void {
+  if (initialized) return;
+  initialized = true;
+  onStateChange('welcome:home', closeAiAssistant);
+  onStateChange('study:changed', closeAiAssistant);
+  onStateChange('booklet:refresh', closeAiAssistant);
+  if (typeof document !== 'undefined') {
+    document.addEventListener('screen:transition', closeAiAssistant);
+    document.addEventListener('profile-screen:opening', closeAiAssistant);
+  }
+  registerActions({
+    'open-ai-assistant': () => openAiAssistant(),
+    'close-ai-assistant': () => closeAiAssistant(),
+    'ai-clear': () => { messages = []; error = ''; render(); },
+    'ai-quick-prompt': (el) => {
+      const prompt = el.dataset.prompt || '';
+      if (prompt) void sendPrompt(prompt);
+    },
+  });
+}

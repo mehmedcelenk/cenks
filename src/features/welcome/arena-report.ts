@@ -185,9 +185,7 @@ function renderTotalHeader(metrics: StudyMetrics, isAnalyzing: boolean): string 
 
   let subtext: string;
   if (!metrics.hasResponsibleCourses) {
-    subtext = metrics.totalSolved > 0
-      ? `Önce sorumlu derslerini seç • ${metrics.totalSolved} soru çözüldü`
-      : 'Önce sorumlu olduğun dersleri seç';
+    subtext = metrics.totalSolved > 0 ? `${metrics.totalSolved} soru çözüldü` : 'Ders seçimi bekleniyor';
   } else if (isAnalyzing) {
     subtext = `${metrics.startedCourseCount}/${metrics.responsibleCount} ders • analiz ediliyor…`;
   } else {
@@ -277,7 +275,7 @@ export function renderArenaReport(allowBackgroundLoad = true): void {
       : '';
     listHtml = `
       <div class="arena-subjects">
-        <span class="arena-section-label">SORUMLU DERSLERİN</span>
+        <button type="button" class="arena-section-label" style="border:0;background:transparent;padding:0;cursor:pointer;" data-action="open-profile-screen" data-edit="true" title="Sorumlu derslerini düzenle">SORUMLU DERSLERİN ✎</button>
         <ul class="arena-subjects-list">
           ${metrics.courses.map(renderResponsibleCourseRow).join('')}
         </ul>

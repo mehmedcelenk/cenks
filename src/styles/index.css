@@ -59,5 +59,6 @@
 
 @import './variant-mode.css';
 @import './youtube-feed.css';
+@import './ai-assistant.css';
 @import './app-update.css';
 @import './compat-fallbacks.css';

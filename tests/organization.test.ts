@@ -183,7 +183,6 @@ test('renderOrganizationCardSection Öğrenci Planında sadece vitrin bağlantı
   assert.match(ownerClosedHtml, /Test &lt;Kurum&gt;/);
   assert.match(ownerClosedHtml, /data-action="org-copy-link"/);
   assert.match(ownerClosedHtml, /data-action="org-toggle-members"/);
-  assert.match(ownerClosedHtml, /data-panel="add-member"/);
   assert.match(ownerClosedHtml, /data-panel="start-room"/);
   assert.doesNotMatch(ownerClosedHtml, /Ayşe Yılmaz/);
   assert.doesNotMatch(ownerClosedHtml, /data-action="org-leave"/);
@@ -194,6 +193,7 @@ test('renderOrganizationCardSection Öğrenci Planında sadece vitrin bağlantı
     true,
   );
   assert.match(ownerOpenHtml, /Ayşe Yılmaz/);
+  assert.match(ownerOpenHtml, /data-panel="add-member"/);
   assert.match(ownerOpenHtml, /data-action="org-toggle-member-role"/);
   assert.match(ownerOpenHtml, /data-next-role="teacher"/);
   assert.match(ownerOpenHtml, /data-next-role="owner"/);

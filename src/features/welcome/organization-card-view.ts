@@ -97,13 +97,15 @@ function renderOwnerMembersSection(ui: OrganizationCardUiState): string {
   const studentCount = members.filter(m => m.role === 'student').length;
   const filter: OrganizationMemberFilter = ui.memberFilter ?? 'all';
 
-  const filterHtml = members.length >= 6
-    ? `<div class="ps-org-filter-row" role="tablist" aria-label="Üye filtresi">
+  const addMemberBtn = `<button type="button" class="ps-link-btn" data-action="org-toggle-inline" data-panel="add-member" style="margin-left:auto;">+ Üye ekle</button>`;
+  const filterHtml = `<div class="ps-org-filter-row" role="tablist" aria-label="Üye filtresi">
+        ${members.length >= 6 ? `
         <button type="button" class="ps-org-filter-btn ${filter === 'all' ? 'is-active' : ''}" data-action="org-filter-members" data-filter="all">${members.length}</button>
         <button type="button" class="ps-org-filter-btn ${filter === 'staff' ? 'is-active' : ''}" data-action="org-filter-members" data-filter="staff">Hoca (${ownerCount + teacherCount})</button>
         <button type="button" class="ps-org-filter-btn ${filter === 'student' ? 'is-active' : ''}" data-action="org-filter-members" data-filter="student">Öğrenci (${studentCount})</button>
-      </div>`
-    : '';
+        ` : `<span class="ps-section-label">ÜYELER (${members.length})</span>`}
+        ${addMemberBtn}
+      </div>`;
 
   const visibleMembers = members.filter(m => {
     if (filter === 'staff') return m.role === 'owner' || m.role === 'teacher';
@@ -176,7 +178,6 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
     ? `<button type="button" class="ps-org-icon-btn" data-action="org-share-link" aria-label="Paylaş" title="Paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>`
     : '';
   const ownerBtns = isOwner ? `
-    <button type="button" class="ps-org-icon-btn ${panel === 'add-member' ? 'is-active' : ''}" data-action="org-toggle-inline" data-panel="add-member" aria-label="Üye ekle" title="Üye ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
     <button type="button" class="ps-org-icon-btn ${ui.membersOpen ? 'is-active' : ''}" data-action="org-toggle-members" aria-label="Üyeler" title="Üyeler (${ui.members.length})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
   ` : '';
   const toolbarBtns = canInvite

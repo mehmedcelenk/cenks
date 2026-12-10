@@ -36,6 +36,7 @@ import { closeSubjectDrawer, openSubjectDrawer } from '../features/subjects/draw
 import { setSubject } from '../features/subjects/selection.js';
 import { initAppUpdate } from './update.ts';
 import { initYoutubeFeed } from '../features/youtube/init.ts';
+import { initAiAssistant } from '../features/ai/init.ts';
 
 export async function startApp() {
   initializeStudySession();
@@ -88,6 +89,7 @@ export async function startApp() {
     }, { autoShow: !hasActiveRoom });
     initAppUpdate(roomService);
     initYoutubeFeed();
+    initAiAssistant();
   } catch (error) {
     console.error(error);
   }

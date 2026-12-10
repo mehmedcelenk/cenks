@@ -11,13 +11,13 @@
 .yt-topbar { display: flex; align-items: center; gap: 10px; }
 .yt-back-btn {
   width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--paper-border);
-  background: var(--paper-bg); color: var(--paper-text); cursor: pointer; display: grid; place-items: center;
+  background: var(--paper-bg); color: var(--paper-text); cursor: pointer; display: grid; place-items: center; flex: none;
 }
 .yt-back-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.yt-title { margin: 0; font-size: 1.15rem; font-weight: 800; flex: 1; }
+.yt-title { margin: 0; font-size: 1.15rem; font-weight: 800; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .yt-add-toggle {
   height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--paper-border);
-  background: var(--paper-bg); color: var(--brand-accent); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  background: var(--paper-bg); color: var(--brand-accent); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; flex: none;
 }
 .yt-add-toggle.is-active { background: var(--brand-accent); color: #fff; border-color: var(--brand-accent); }
 .yt-search-wrap input, .yt-add-row input {
@@ -31,18 +31,36 @@
   height: 42px; padding: 0 16px; border: 0; border-radius: 12px;
   background: var(--brand-accent); color: #fff; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; flex: none;
 }
+.yt-status-msg { margin: 0; font-size: 12px; color: var(--brand-accent); font-weight: 600; }
 .yt-channel-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .yt-channel-chip {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
   background: color-mix(in srgb, var(--paper-text) 7%, transparent); font-size: 12px; font-weight: 600;
 }
 .yt-channel-chip button { border: 0; background: transparent; color: var(--paper-text-muted); cursor: pointer; font-size: 15px; line-height: 1; padding: 0; }
+.yt-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--paper-border); padding-bottom: 8px; }
+.yt-tab {
+  height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--paper-border);
+  background: transparent; color: var(--paper-text-muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.yt-tab.is-active { background: var(--brand-accent); color: #fff; border-color: var(--brand-accent); }
 .yt-player-card { border-radius: 16px; overflow: hidden; background: var(--paper-bg); border: 1px solid var(--paper-border); }
 .yt-player-frame { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; }
 .yt-player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.yt-player-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 14px; }
-.yt-player-info h3 { margin: 0 0 4px; font-size: 14.5px; line-height: 1.35; }
-.yt-player-info p { margin: 0; font-size: 12.5px; color: var(--paper-text-muted); }
+.yt-player-meta { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+.yt-player-info { flex: 1; min-width: 200px; }
+.yt-player-info h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.35; }
+.yt-player-subrow { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--paper-text-muted); }
+.yt-player-channel {
+  border: 0; background: transparent; padding: 0; color: var(--brand-accent); font: inherit; font-weight: 700; cursor: pointer;
+}
+.yt-player-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.yt-pill-btn {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid var(--paper-border); background: transparent; color: var(--paper-text);
+  font: inherit; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.yt-pill-btn:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
 .yt-icon-btn { width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--paper-text-muted); font-size: 22px; cursor: pointer; }
 .yt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .yt-channel-row { display: flex; flex-direction: column; gap: 10px; }
@@ -52,6 +70,7 @@
   cursor: pointer; padding: 2px 4px; border-radius: 8px;
 }
 .yt-channel-head:hover { color: var(--brand-accent); }
+.yt-channel-more { font-size: 12px; font-weight: 600; color: var(--paper-text-muted); margin-left: 4px; }
 .yt-channel-head svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
 .yt-rail { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; }
 .yt-card-rail { flex: 0 0 250px; scroll-snap-align: start; }
@@ -59,11 +78,23 @@
   display: flex; flex-direction: column; text-align: left; padding: 0; overflow: hidden;
   border-radius: 14px; border: 1px solid var(--paper-border); background: var(--paper-bg); color: inherit; cursor: pointer;
 }
-.yt-card.is-playing { border-color: var(--brand-accent); }
-.yt-thumb { aspect-ratio: 16 / 9; width: 100%; background: #111; overflow: hidden; }
+.yt-card.is-playing { border-color: var(--brand-accent); box-shadow: 0 0 0 1px var(--brand-accent); }
+.yt-thumb { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #111; overflow: hidden; }
 .yt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yt-badge {
+  position: absolute; right: 6px; bottom: 6px; padding: 2px 6px; border-radius: 6px;
+  background: rgba(0, 0, 0, 0.82); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.01em;
+}
+.yt-badge.is-playlist { background: color-mix(in srgb, var(--brand-accent) 90%, #000); }
 .yt-card-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; }
 .yt-card-title { font-size: 13.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .yt-card-sub { font-size: 12px; color: var(--paper-text-muted); }
+.yt-more-wrap { display: flex; justify-content: center; padding: 6px 0 12px; }
+.yt-more-btn {
+  height: 40px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--paper-border);
+  background: var(--paper-bg); color: var(--paper-text); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+}
+.yt-more-btn:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+.yt-more-btn:disabled { opacity: 0.6; cursor: default; }
 .yt-empty { text-align: center; padding: 48px 16px; color: var(--paper-text-muted); font-size: 14px; }
 .yt-empty.is-error { color: var(--danger-accent); }

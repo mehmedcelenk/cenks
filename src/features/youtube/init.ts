@@ -1,28 +1,22 @@
 import { registerActions } from '../../app/actions.ts';
 import { dismissTransientOverlays } from '../../app/screen-guard.ts';
-import { onStateChange, state } from '../../app/state.ts';
-import { isInstitutionalStaff } from '../../shared/entitlements.ts';
+import { onStateChange } from '../../app/state.ts';
 import {
-  addSavedYoutubeChannel,
-  fetchYoutubeFeedVideos,
-  filterYoutubeVideos,
-  getSavedYoutubeChannels,
-  loadOrgYoutubeChannels,
-  removeSavedYoutubeChannel,
-  type YoutubeVideoItem,
-} from './youtube-store.ts';
+  buildYoutubeViewState,
+  canManageChannels,
+  handleAddChannel,
+  handleLoadMore,
+  handleRemoveChannel,
+  loadActiveChannel,
+  loadActivePlaylist,
+  reloadFeed,
+  runChannelSearch,
+  ytState,
+} from './youtube-controller.ts';
 import { renderYoutubeFeedHtml } from './youtube-view.ts';
 
 let initialized = false;
-let videos: YoutubeVideoItem[] = [];
-let query = '';
-let loading = false;
-let error = '';
-let playingId: string | null = null;
-let addOpen = false;
-let activeChannelId: string | null = null;
-let activeChannelTitle = '';
-let fetchSeq = 0;
+let searchTimer: ReturnType<typeof setTimeout> | null = null;
 
 function getOverlay(): HTMLElement | null {
   if (typeof document === 'undefined') return null;
@@ -37,32 +31,32 @@ function getOverlay(): HTMLElement | null {
   return el;
 }
 
-function canManageChannels(): boolean {
-  return isInstitutionalStaff(state.organization);
-}
-
 function render(): void {
   const el = getOverlay();
   if (!el) return;
   const activeElId = document.activeElement?.id || '';
-  const channels = getSavedYoutubeChannels();
-  el.innerHTML = renderYoutubeFeedHtml({
-    isOwner: canManageChannels(),
-    channels,
-    videos: filterYoutubeVideos(videos, query, activeChannelId),
-    activeChannelId,
-    activeChannelTitle,
-    query,
-    loading,
-    error,
-    playingId,
-    addOpen,
-  });
+  el.innerHTML = renderYoutubeFeedHtml(buildYoutubeViewState());
 
   const searchInput = el.querySelector<HTMLInputElement>('#ytSearchInput');
   searchInput?.addEventListener('input', () => {
-    query = searchInput.value;
+    ytState.query = searchInput.value;
+    if (ytState.activeChannelId && !ytState.activePlaylistId) {
+      if (searchTimer) clearTimeout(searchTimer);
+      if (!ytState.query.trim()) {
+        ytState.searchResults = null;
+        render();
+        return;
+      }
+      searchTimer = setTimeout(() => { void runChannelSearch(render); }, 420);
+    }
     render();
+  });
+  searchInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && ytState.activeChannelId && !ytState.activePlaylistId && ytState.query.trim()) {
+      e.preventDefault();
+      if (searchTimer) clearTimeout(searchTimer);
+      void runChannelSearch(render);
+    }
   });
   if (activeElId === 'ytSearchInput' && searchInput) {
     searchInput.focus();
@@ -72,47 +66,9 @@ function render(): void {
   chInput?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      void handleAddChannel();
+      void handleAddChannel(render);
     }
   });
-}
-
-async function reloadVideos(syncRemote = false): Promise<void> {
-  const seq = ++fetchSeq;
-  loading = true;
-  error = '';
-  render();
-  const channels = syncRemote ? await loadOrgYoutubeChannels() : getSavedYoutubeChannels();
-  if (seq !== fetchSeq) return;
-  if (channels.length === 0) {
-    videos = [];
-    loading = false;
-    render();
-    return;
-  }
-  try {
-    const fetched = await fetchYoutubeFeedVideos(channels);
-    if (seq !== fetchSeq) return;
-    videos = fetched;
-  } catch {
-    if (seq !== fetchSeq) return;
-    error = 'Videolar şu an alınamadı. Lütfen tekrar dene.';
-  } finally {
-    if (seq === fetchSeq) {
-      loading = false;
-      render();
-    }
-  }
-}
-
-async function handleAddChannel(): Promise<void> {
-  if (!canManageChannels()) return;
-  const input = document.getElementById('ytChannelInput') as HTMLInputElement | null;
-  const val = input?.value.trim() || '';
-  if (!val) return;
-  await addSavedYoutubeChannel(val);
-  if (input) input.value = '';
-  void reloadVideos(false);
 }
 
 export function openYoutubeFeed(): void {
@@ -122,15 +78,20 @@ export function openYoutubeFeed(): void {
   el.hidden = false;
   document.body.classList.add('yt-feed-active');
   render();
-  void reloadVideos(true);
+  void reloadFeed(render, true);
 }
 
 export function closeYoutubeFeed(): void {
   const el = document.getElementById('youtubeFeedScreen');
   if (el) el.hidden = true;
-  playingId = null;
-  activeChannelId = null;
-  activeChannelTitle = '';
+  ytState.playingId = null;
+  ytState.activeChannelId = null;
+  ytState.activeChannelTitle = '';
+  ytState.activePlaylistId = null;
+  ytState.activePlaylistTitle = '';
+  ytState.searchResults = null;
+  ytState.continuation = null;
+  ytState.statusMessage = '';
   if (typeof document !== 'undefined') document.body.classList.remove('yt-feed-active');
 }
 
@@ -148,33 +109,66 @@ export function initYoutubeFeed(): void {
     'open-youtube-feed': () => openYoutubeFeed(),
     'close-youtube-feed': () => closeYoutubeFeed(),
     'yt-open-channel': (el) => {
-      activeChannelId = el.dataset.channelId || null;
-      activeChannelTitle = el.dataset.channelTitle || 'Kanal';
-      query = '';
-      render();
+      ytState.activeChannelId = el.dataset.channelId || null;
+      ytState.activeChannelTitle = el.dataset.channelTitle || 'Kanal';
+      ytState.activePlaylistId = null;
+      ytState.activePlaylistTitle = '';
+      ytState.activeTab = 'videos';
+      ytState.query = '';
+      ytState.searchResults = null;
+      ytState.channelVideos = [];
+      ytState.channelPlaylists = [];
       getOverlay()?.scrollTo({ top: 0, behavior: 'auto' });
+      void loadActiveChannel(render);
     },
     'yt-close-channel': () => {
-      activeChannelId = null;
-      activeChannelTitle = '';
-      query = '';
+      ytState.activeChannelId = null;
+      ytState.activeChannelTitle = '';
+      ytState.activePlaylistId = null;
+      ytState.activePlaylistTitle = '';
+      ytState.query = '';
+      ytState.searchResults = null;
+      ytState.continuation = null;
       render();
     },
-    'yt-toggle-add': () => { if (!canManageChannels()) return; addOpen = !addOpen; render(); },
-    'yt-add-channel': () => { void handleAddChannel(); },
-    'yt-remove-channel': (el) => {
-      if (!canManageChannels()) return;
-      const ch = el.dataset.channel || '';
-      if (!ch) return;
-      void removeSavedYoutubeChannel(ch).then(() => reloadVideos(false));
+    'yt-switch-tab': (el) => {
+      const next = el.dataset.tab === 'playlists' ? 'playlists' : 'videos';
+      if (next === ytState.activeTab) return;
+      ytState.activeTab = next;
+      void loadActiveChannel(render);
     },
+    'yt-open-playlist': (el) => {
+      ytState.activePlaylistId = el.dataset.playlistId || null;
+      ytState.activePlaylistTitle = el.dataset.playlistTitle || 'Oynatma Listesi';
+      ytState.playlistVideos = [];
+      ytState.query = '';
+      getOverlay()?.scrollTo({ top: 0, behavior: 'auto' });
+      void loadActivePlaylist(render);
+    },
+    'yt-close-playlist': () => {
+      ytState.activePlaylistId = null;
+      ytState.activePlaylistTitle = '';
+      ytState.playlistVideos = [];
+      ytState.query = '';
+      ytState.continuation = null;
+      render();
+    },
+    'yt-load-more': () => { void handleLoadMore(render); },
+    'yt-toggle-add': () => {
+      if (!canManageChannels()) return;
+      ytState.addOpen = !ytState.addOpen;
+      ytState.statusMessage = '';
+      render();
+    },
+    'yt-add-channel': () => { void handleAddChannel(render); },
+    'yt-remove-channel': (el) => { void handleRemoveChannel(el.dataset.channel || '', render); },
     'yt-play-video': (el) => {
       const id = el.dataset.videoId || '';
       if (!id) return;
-      playingId = id;
+      ytState.playingId = id;
       render();
       getOverlay()?.scrollTo({ top: 0, behavior: 'smooth' });
     },
-    'yt-close-player': () => { playingId = null; render(); },
+    'yt-close-player': () => { ytState.playingId = null; render(); },
   });
 }
