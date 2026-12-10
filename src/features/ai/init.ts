@@ -99,7 +99,11 @@ export function initAiAssistant(): void {
     document.addEventListener('profile-screen:opening', closeAiAssistant);
   }
   registerActions({
-    'open-ai-assistant': () => openAiAssistant(),
+    'open-ai-assistant': (el) => {
+      openAiAssistant();
+      const prompt = el?.dataset?.prompt || '';
+      if (prompt) void sendPrompt(prompt);
+    },
     'close-ai-assistant': () => closeAiAssistant(),
     'ai-clear': () => { messages = []; error = ''; render(); },
     'ai-quick-prompt': (el) => {

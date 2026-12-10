@@ -5,9 +5,11 @@ import type { FeedEventType, RoomFeedItem, RoomState } from './types.ts';
 
 const REPORT_REFRESH_MS = 60_000;
 let activeReportRange = '1h';
+let reportAllowanceMin = 3;
 let lastReportRenderAt = 0;
 let lastReportRoomId: string | null = null;
 let reportClickBound = false;
+let settingsBound = false;
 
 const eventLabels: Record<FeedEventType, { text: string; icon: string; className: string }> = {
   JOIN: { text: 'sınıfa katıldı', icon: '🟢', className: 'row-success' },
@@ -57,7 +59,11 @@ function renderReportNow(state: RoomState, reportList: HTMLElement): void {
     const uid = el.dataset.reportUser;
     if (uid) openIds.add(uid);
   });
-  reportList.innerHTML = renderExitReportHtml(state, Date.now(), { range: activeReportRange, openIds });
+  reportList.innerHTML = renderExitReportHtml(state, Date.now(), {
+    range: activeReportRange,
+    openIds,
+    allowanceMs: reportAllowanceMin * 60_000,
+  });
   lastReportRenderAt = Date.now();
   lastReportRoomId = state.roomId;
 }
@@ -76,6 +82,21 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
       activeReportRange = btn.dataset.reportRange;
       renderReportNow(state, reportList);
     });
+  }
+  if (!settingsBound) {
+    const settingsBox = document.getElementById('roomTabContentSettings');
+    if (settingsBox) {
+      settingsBound = true;
+      settingsBox.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-allowance-min]');
+        if (!btn?.dataset.allowanceMin) return;
+        reportAllowanceMin = Number(btn.dataset.allowanceMin) || 3;
+        settingsBox.querySelectorAll<HTMLButtonElement>('[data-allowance-min]').forEach(b => {
+          b.classList.toggle('is-active', Number(b.dataset.allowanceMin) === reportAllowanceMin);
+        });
+        renderReportNow(state, reportList);
+      });
+    }
   }
   const now = Date.now();
   const roomChanged = state.roomId !== lastReportRoomId;

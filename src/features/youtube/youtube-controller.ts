@@ -32,6 +32,7 @@ export const ytState = {
   error: '',
   statusMessage: '',
   playingId: null as string | null,
+  watchedIds: new Set<string>(),
   addOpen: false,
   activeChannelId: null as string | null,
   activeChannelTitle: '',
@@ -73,6 +74,7 @@ export function buildYoutubeViewState(): YoutubeViewState {
     error: ytState.error,
     statusMessage: ytState.statusMessage,
     playingId: ytState.playingId,
+    watchedIds: ytState.watchedIds,
     addOpen: ytState.addOpen,
   };
 }

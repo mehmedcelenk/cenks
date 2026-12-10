@@ -22,7 +22,7 @@ test('buildExitReport gir-çık sürelerini biriktirir ve en çok çıkandan sı
   assert.equal(report[0]?.exitCount, 2);
   assert.equal(report[0]?.totalAwayMs, 15000);
   assert.equal(report[0]?.maxAwayMs, 10000);
-  assert.equal(report[0]?.severity, 'warn');
+  assert.equal(report[0]?.severity, 'good');
   assert.equal(report[1]?.name, 'Ali');
   assert.equal(report[1]?.exitCount, 0);
   assert.equal(report[1]?.severity, 'good');

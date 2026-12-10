@@ -21,6 +21,7 @@ export interface YoutubeViewState {
   readonly error: string;
   readonly statusMessage: string;
   readonly playingId: string | null;
+  readonly watchedIds?: ReadonlySet<string>;
   readonly addOpen: boolean;
 }
 
@@ -35,12 +36,13 @@ function formatRelDate(v: YoutubeVideoItem): string {
   return `${Math.floor(days / 30)} ay önce`;
 }
 
-function renderVideoCard(v: YoutubeVideoItem, playingId: string | null, compact = false): string {
+function renderVideoCard(v: YoutubeVideoItem, playingId: string | null, compact = false, watched = false): string {
   const rel = formatRelDate(v);
   const subParts = [v.channelTitle, v.viewsText, rel].filter(Boolean);
   const durBadge = v.durationText ? `<span class="yt-badge">${escapeHtml(v.durationText)}</span>` : '';
+  const watchedBadge = watched ? `<span class="yt-badge" style="left:6px;right:auto;background:var(--brand-accent);">✓</span>` : '';
   return `<button type="button" class="yt-card ${compact ? 'yt-card-rail' : ''} ${playingId === v.videoId ? 'is-playing' : ''}" data-action="yt-play-video" data-video-id="${escapeHtml(v.videoId)}">
-    <div class="yt-thumb"><img src="${escapeHtml(v.thumbnailUrl)}" alt="" loading="lazy">${durBadge}</div>
+    <div class="yt-thumb"><img src="${escapeHtml(v.thumbnailUrl)}" alt="" loading="lazy">${watchedBadge}${durBadge}</div>
     <div class="yt-card-body">
       <strong class="yt-card-title">${escapeHtml(v.title)}</strong>
       <span class="yt-card-sub">${escapeHtml(subParts.join(' · '))}</span>
@@ -61,7 +63,7 @@ function renderPlaylistCard(p: YoutubePlaylistItem): string {
   </button>`;
 }
 
-function renderChannelRails(videos: readonly YoutubeVideoItem[], playingId: string | null): string {
+function renderChannelRails(videos: readonly YoutubeVideoItem[], playingId: string | null, watchedIds?: ReadonlySet<string>): string {
   const byChannel = new Map<string, { title: string; items: YoutubeVideoItem[] }>();
   for (const v of videos) {
     const group = byChannel.get(v.channelId) ?? { title: v.channelTitle, items: [] };
@@ -75,7 +77,7 @@ function renderChannelRails(videos: readonly YoutubeVideoItem[], playingId: stri
         <span class="yt-channel-more">Tümü</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
-      <div class="yt-rail">${group.items.map((v) => renderVideoCard(v, playingId, true)).join('')}</div>
+      <div class="yt-rail">${group.items.map((v) => renderVideoCard(v, playingId, true, Boolean(watchedIds?.has(v.videoId)))).join('')}</div>
     </section>
   `).join('');
 }
@@ -107,6 +109,8 @@ function renderPlayer(st: YoutubeViewState): string {
       <div class="yt-player-actions">
         ${hasPrev ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(prevId)}" title="Önceki video">‹ Önceki</button>` : ''}
         ${hasNext ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(nextId)}" title="Sonraki video">Sonraki ›</button>` : ''}
+        <button type="button" class="yt-pill-btn" data-action="open-ai-assistant" data-prompt="${escapeHtml(`"${playing.title}" ders videosunun konusunu 5 maddede özetle`)}" title="Yapay Zeka ile özetle">✨ AI Özet</button>
+        <button type="button" class="yt-pill-btn" data-action="yt-copy-link" data-url="${escapeHtml(ytHref)}" title="Linki kopyala">Link</button>
         <a class="yt-pill-btn" href="${ytHref}" target="_blank" rel="noopener noreferrer" title="YouTube'da aç">YouTube ↗</a>
         <button type="button" class="yt-icon-btn" data-action="yt-close-player" aria-label="Oynatıcıyı kapat">×</button>
       </div>
@@ -160,9 +164,9 @@ export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
   } else if (st.videos.length === 0) {
     bodyHtml = `<p class="yt-empty">Aramana uygun video bulunamadı.</p>`;
   } else if (st.activeChannelId || st.activePlaylistId || st.query.trim()) {
-    bodyHtml = `<div class="yt-grid">${st.videos.map((v) => renderVideoCard(v, st.playingId, false)).join('')}</div>`;
+    bodyHtml = `<div class="yt-grid">${st.videos.map((v) => renderVideoCard(v, st.playingId, false, Boolean(st.watchedIds?.has(v.videoId)))).join('')}</div>`;
   } else {
-    bodyHtml = renderChannelRails(st.videos, st.playingId);
+    bodyHtml = renderChannelRails(st.videos, st.playingId, st.watchedIds);
   }
 
   const loadMoreHtml = st.hasMore && !st.loading && !st.query.trim() && (st.activeChannelId || st.activePlaylistId)

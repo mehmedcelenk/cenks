@@ -18,6 +18,7 @@ export interface StudentExitSummary {
 export interface ReportRenderOptions {
   readonly range?: string;
   readonly openIds?: ReadonlySet<string>;
+  readonly allowanceMs?: number;
 }
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -39,10 +40,16 @@ export function formatDurationTr(ms: number): string {
   return rem > 0 ? `${min} dk ${rem} sn` : `${min} dk`;
 }
 
-function evaluateSeverity(exitCount: number, leaveCount: number, totalAwayMs: number, maxAwayMs: number): ReportSeverity {
-  if (leaveCount > 0 || exitCount >= 5 || totalAwayMs >= 120_000 || maxAwayMs >= 60_000) return 'critical';
-  if (exitCount >= 2 || totalAwayMs >= 15_000) return 'warn';
-  return 'good';
+const DEFAULT_ALLOWANCE_MS = 3 * 60 * 1000;
+
+function evaluateSeverity(
+  totalAwayMs: number,
+  allowanceMs: number,
+  isPacketFinished: boolean,
+): ReportSeverity {
+  if (totalAwayMs <= allowanceMs) return 'good';
+  if (isPacketFinished && totalAwayMs > allowanceMs * 2) return 'critical';
+  return 'warn';
 }
 
 function buildFlags(exitCount: number, leaveCount: number, totalAwayMs: number, maxAwayMs: number, currentlyAway: boolean): string[] {
@@ -65,7 +72,13 @@ function getSessionStartMs(state: RoomState, now: number): number {
   return minTs;
 }
 
-export function buildExitReportInBounds(state: RoomState, startMs: number, endMs: number): StudentExitSummary[] {
+export function buildExitReportInBounds(
+  state: RoomState,
+  startMs: number,
+  endMs: number,
+  allowanceMs = DEFAULT_ALLOWANCE_MS,
+  isPacketFinished = true,
+): StudentExitSummary[] {
   const map = new Map<string, { name: string; exitCount: number; leaveCount: number; totalAwayMs: number; maxAwayMs: number; awaySince: number | null }>();
   for (const s of Object.values(state.studentStats)) {
     map.set(s.id, { name: s.name, exitCount: 0, leaveCount: 0, totalAwayMs: 0, maxAwayMs: 0, awaySince: null });
@@ -101,7 +114,7 @@ export function buildExitReportInBounds(state: RoomState, startMs: number, endMs
       total += openDur;
       if (openDur > max) max = openDur;
     }
-    const severity = evaluateSeverity(rec.exitCount, rec.leaveCount, total, max);
+    const severity = evaluateSeverity(total, allowanceMs, isPacketFinished);
     const flags = buildFlags(rec.exitCount, rec.leaveCount, total, max, currentlyAway);
     results.push({ userId, name: rec.name, exitCount: rec.exitCount, leaveCount: rec.leaveCount, totalAwayMs: total, maxAwayMs: max, currentlyAway, severity, flags });
   }
@@ -125,14 +138,20 @@ export function renderExitReportHtml(state: RoomState, now = Date.now(), opts: R
   const sessionStart = getSessionStartMs(state, now);
   const packetCount = Math.max(1, Math.ceil(Math.max(1, now - sessionStart) / HOUR_MS));
 
+  const allowanceMs = opts.allowanceMs ?? DEFAULT_ALLOWANCE_MS;
   let startMs = now - HOUR_MS;
   let endMs = now;
-  if (range === '2h') startMs = now - 2 * HOUR_MS;
-  else if (range === 'all') startMs = 0;
+  let isPacketFinished = false;
+  if (range === '2h') { startMs = now - 2 * HOUR_MS; isPacketFinished = now - sessionStart >= HOUR_MS; }
+  else if (range === 'all') { startMs = 0; isPacketFinished = now - sessionStart >= HOUR_MS; }
   else if (range.startsWith('p')) {
     const idx = Math.max(1, Number(range.slice(1)) || 1) - 1;
     startMs = sessionStart + idx * HOUR_MS;
-    endMs = Math.min(now, startMs + HOUR_MS);
+    const packetEnd = startMs + HOUR_MS;
+    endMs = Math.min(now, packetEnd);
+    isPacketFinished = now >= packetEnd;
+  } else {
+    isPacketFinished = now - sessionStart >= HOUR_MS;
   }
 
   const pills: Array<{ id: string; label: string }> = [
@@ -148,7 +167,7 @@ export function renderExitReportHtml(state: RoomState, now = Date.now(), opts: R
     ${pills.map(p => `<button type="button" class="btn-room-tool ${range === p.id ? 'is-active' : ''}" data-report-range="${p.id}">${p.label}</button>`).join('')}
   </div>`;
 
-  const rows = buildExitReportInBounds(state, startMs, endMs);
+  const rows = buildExitReportInBounds(state, startMs, endMs, allowanceMs, isPacketFinished);
   if (rows.length === 0) return `${toolbar}<div class="exit-log-empty">Bu aralıkta kayıtlı katılımcı yok.</div>`;
 
   const body = rows.map(r => {

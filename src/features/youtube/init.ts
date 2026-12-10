@@ -166,8 +166,17 @@ export function initYoutubeFeed(): void {
       const id = el.dataset.videoId || '';
       if (!id) return;
       ytState.playingId = id;
+      ytState.watchedIds.add(id);
       render();
       getOverlay()?.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    'yt-copy-link': (el) => {
+      const url = el.dataset.url || '';
+      if (url && typeof navigator !== 'undefined' && navigator.clipboard) {
+        void navigator.clipboard.writeText(url).catch(() => {});
+        el.textContent = 'Kopyalandı ✓';
+        setTimeout(() => { el.textContent = 'Link'; }, 1500);
+      }
     },
     'yt-close-player': () => { ytState.playingId = null; render(); },
   });

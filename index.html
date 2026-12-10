@@ -219,6 +219,7 @@
           <button type="button" class="btn-drawer-tab active" data-action="switch-room-tab" data-tab="feed" role="tab" aria-selected="true">Akış</button>
           <button type="button" class="btn-drawer-tab" data-action="switch-room-tab" data-tab="stats" role="tab" aria-selected="false">Katılımcılar</button>
           <button type="button" class="btn-drawer-tab" data-action="switch-room-tab" data-tab="report" role="tab" aria-selected="false">Rapor</button>
+          <button type="button" class="btn-drawer-tab" data-action="switch-room-tab" data-tab="settings" role="tab" aria-selected="false" title="Oturum Ayarları">⚙</button>
         </div>
         <div class="teacher-drawer-tools">
           <button type="button" class="btn-room-tool" data-action="open-online-from-drawer" title="Sınıf Kur, Kurum QR ve Açık Sınıflar">Yönetim</button>
@@ -236,6 +237,18 @@
       </div>
       <div class="room-tab-content" id="roomTabContentReport" style="display:none;">
         <div class="room-stats-list" id="teacherReportList"></div>
+      </div>
+      <div class="room-tab-content" id="roomTabContentSettings" style="display:none;">
+        <div class="room-settings-box">
+          <p class="room-settings-title">Öğrenci Çıkma Hakkı (60 dk pakette)</p>
+          <p class="room-settings-desc">Bu süreye kadar dışarı çıkmalar yeşil (normal) sayılır. Kırmızı yalnızca 60 dk paket sonunda 2× aşılınca verilir.</p>
+          <div class="report-range-bar" role="group" aria-label="Çıkma hakkı süresi">
+            <button type="button" class="btn-room-tool" data-allowance-min="1">1 dk</button>
+            <button type="button" class="btn-room-tool is-active" data-allowance-min="3">3 dk</button>
+            <button type="button" class="btn-room-tool" data-allowance-min="5">5 dk</button>
+            <button type="button" class="btn-room-tool" data-allowance-min="10">10 dk</button>
+          </div>
+        </div>
       </div>
       <p class="room-announcement" data-role="room-announcement"></p>
       <div class="room-announcement-box">
