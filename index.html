@@ -221,6 +221,7 @@
         <div class="teacher-drawer-tabs" role="tablist" aria-label="Sınıf görünümü">
           <button type="button" class="btn-drawer-tab active" data-action="switch-room-tab" data-tab="feed" role="tab" aria-selected="true">Akış</button>
           <button type="button" class="btn-drawer-tab" data-action="switch-room-tab" data-tab="stats" role="tab" aria-selected="false">Katılımcılar</button>
+          <button type="button" class="btn-drawer-tab" data-action="switch-room-tab" data-tab="report" role="tab" aria-selected="false">Rapor</button>
         </div>
         <div class="teacher-drawer-tools">
           <button type="button" class="btn-room-tool" data-action="open-online-from-drawer" title="Sınıf Kur, Kurum QR ve Açık Sınıflar">Yönetim</button>
@@ -237,6 +238,9 @@
       </div>
       <div class="room-tab-content" id="roomTabContentStats" style="display:none;">
         <div class="room-stats-list" id="teacherStatsList"></div>
+      </div>
+      <div class="room-tab-content" id="roomTabContentReport" style="display:none;">
+        <div class="room-stats-list" id="teacherReportList"></div>
       </div>
       <p class="room-announcement" data-role="room-announcement"></p>
       <div class="room-announcement-box">

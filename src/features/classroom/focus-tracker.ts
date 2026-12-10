@@ -4,7 +4,7 @@ import { roomService } from './room-service.ts';
 /** Odak/çıkış takibi (AWAY) aktif. Yalnızca gerçek sekme/uygulama çıkışı (document.hidden) sayılır. */
 export const FOCUS_TRACKING_ENABLED = true;
 
-const AWAY_GRACE_MS = 2000;
+const AWAY_GRACE_MS = 3000;
 
 let initialized = false;
 let awayTimer: ReturnType<typeof setTimeout> | null = null;

@@ -218,8 +218,9 @@ export function closeStudentDrawer(): void {
 }
 
 function switchTab(tab: string): void {
-  for (const name of ['feed', 'stats']) {
-    const content = document.getElementById(name === 'feed' ? 'roomTabContentFeed' : 'roomTabContentStats');
+  for (const name of ['feed', 'stats', 'report']) {
+    const id = name === 'feed' ? 'roomTabContentFeed' : name === 'stats' ? 'roomTabContentStats' : 'roomTabContentReport';
+    const content = document.getElementById(id);
     if (content) content.style.display = name === tab ? 'block' : 'none';
     document.querySelectorAll<HTMLElement>(`[data-action="switch-room-tab"][data-tab="${name}"]`).forEach(el => {
       el.classList.toggle('active', name === tab);

@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../shared/escape.ts';
+import { renderExitReportHtml } from './exit-report.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import type { FeedEventType, RoomFeedItem, RoomState } from './types.ts';
 
@@ -46,6 +47,7 @@ function renderFeedRow(item: RoomFeedItem): string {
 
 export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = false): void {
   const list = document.getElementById('teacherStatsList');
-  if (!list) return;
-  list.innerHTML = renderLeaderboardHtml(Object.values(state.studentStats), selfUserId, canKick);
+  if (list) list.innerHTML = renderLeaderboardHtml(Object.values(state.studentStats), selfUserId, canKick);
+  const reportList = document.getElementById('teacherReportList');
+  if (reportList) reportList.innerHTML = renderExitReportHtml(state);
 }

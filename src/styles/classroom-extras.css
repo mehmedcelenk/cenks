@@ -135,6 +135,14 @@
 .presence-dot.is-online { background: #22c55e; }
 .presence-dot.is-away,
 .presence-dot.is-offline { background: #ef4444; }
+.report-student-row { border-bottom: 1px solid var(--paper-border); padding: 6px 2px; }
+.report-student-summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; padding: 6px 4px; font-weight: 600; }
+.report-student-summary::-webkit-details-marker { display: none; }
+.report-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.report-dot.is-good { background: #22c55e; }
+.report-dot.is-warn { background: #f59e0b; }
+.report-dot.is-critical { background: #ef4444; }
+.report-student-details { margin: 4px 0 6px 22px; padding: 0 0 0 14px; font-size: 13px; color: var(--paper-text-muted); display: flex; flex-direction: column; gap: 3px; }
 .stat-sky-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--paper-text-muted); }
 .stat-total { font-size: 11.5px; font-weight: 700; color: var(--paper-text-muted); }
 .student-stat-row.is-self { border-color: var(--brand-accent); background: color-mix(in srgb, var(--brand-accent) 7%, transparent); }
