@@ -45,6 +45,16 @@
 .yt-player-info p { margin: 0; font-size: 12.5px; color: var(--paper-text-muted); }
 .yt-icon-btn { width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--paper-text-muted); font-size: 22px; cursor: pointer; }
 .yt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.yt-channel-row { display: flex; flex-direction: column; gap: 10px; }
+.yt-channel-head {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  border: 0; background: transparent; color: var(--paper-text); font: inherit; font-size: 15px; font-weight: 800;
+  cursor: pointer; padding: 2px 4px; border-radius: 8px;
+}
+.yt-channel-head:hover { color: var(--brand-accent); }
+.yt-channel-head svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
+.yt-rail { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; }
+.yt-card-rail { flex: 0 0 250px; scroll-snap-align: start; }
 .yt-card {
   display: flex; flex-direction: column; text-align: left; padding: 0; overflow: hidden;
   border-radius: 14px; border: 1px solid var(--paper-border); background: var(--paper-bg); color: inherit; cursor: pointer;

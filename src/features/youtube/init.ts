@@ -7,6 +7,7 @@ import {
   fetchYoutubeFeedVideos,
   filterYoutubeVideos,
   getSavedYoutubeChannels,
+  loadOrgYoutubeChannels,
   removeSavedYoutubeChannel,
   type YoutubeVideoItem,
 } from './youtube-store.ts';
@@ -19,6 +20,8 @@ let loading = false;
 let error = '';
 let playingId: string | null = null;
 let addOpen = false;
+let activeChannelId: string | null = null;
+let activeChannelTitle = '';
 let fetchSeq = 0;
 
 function getOverlay(): HTMLElement | null {
@@ -46,7 +49,9 @@ function render(): void {
   el.innerHTML = renderYoutubeFeedHtml({
     isOwner: canManageChannels(),
     channels,
-    videos: filterYoutubeVideos(videos, query),
+    videos: filterYoutubeVideos(videos, query, activeChannelId),
+    activeChannelId,
+    activeChannelTitle,
     query,
     loading,
     error,
@@ -67,24 +72,24 @@ function render(): void {
   chInput?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      handleAddChannel();
+      void handleAddChannel();
     }
   });
 }
 
-async function reloadVideos(): Promise<void> {
-  const channels = getSavedYoutubeChannels();
+async function reloadVideos(syncRemote = false): Promise<void> {
   const seq = ++fetchSeq;
-  if (channels.length === 0) {
-    videos = [];
-    loading = false;
-    error = '';
-    render();
-    return;
-  }
   loading = true;
   error = '';
   render();
+  const channels = syncRemote ? await loadOrgYoutubeChannels() : getSavedYoutubeChannels();
+  if (seq !== fetchSeq) return;
+  if (channels.length === 0) {
+    videos = [];
+    loading = false;
+    render();
+    return;
+  }
   try {
     const fetched = await fetchYoutubeFeedVideos(channels);
     if (seq !== fetchSeq) return;
@@ -100,14 +105,14 @@ async function reloadVideos(): Promise<void> {
   }
 }
 
-function handleAddChannel(): void {
+async function handleAddChannel(): Promise<void> {
   if (!canManageChannels()) return;
   const input = document.getElementById('ytChannelInput') as HTMLInputElement | null;
   const val = input?.value.trim() || '';
   if (!val) return;
-  addSavedYoutubeChannel(val);
+  await addSavedYoutubeChannel(val);
   if (input) input.value = '';
-  void reloadVideos();
+  void reloadVideos(false);
 }
 
 export function openYoutubeFeed(): void {
@@ -117,13 +122,15 @@ export function openYoutubeFeed(): void {
   el.hidden = false;
   document.body.classList.add('yt-feed-active');
   render();
-  void reloadVideos();
+  void reloadVideos(true);
 }
 
 export function closeYoutubeFeed(): void {
   const el = document.getElementById('youtubeFeedScreen');
   if (el) el.hidden = true;
   playingId = null;
+  activeChannelId = null;
+  activeChannelTitle = '';
   if (typeof document !== 'undefined') document.body.classList.remove('yt-feed-active');
 }
 
@@ -140,14 +147,26 @@ export function initYoutubeFeed(): void {
   registerActions({
     'open-youtube-feed': () => openYoutubeFeed(),
     'close-youtube-feed': () => closeYoutubeFeed(),
+    'yt-open-channel': (el) => {
+      activeChannelId = el.dataset.channelId || null;
+      activeChannelTitle = el.dataset.channelTitle || 'Kanal';
+      query = '';
+      render();
+      getOverlay()?.scrollTo({ top: 0, behavior: 'auto' });
+    },
+    'yt-close-channel': () => {
+      activeChannelId = null;
+      activeChannelTitle = '';
+      query = '';
+      render();
+    },
     'yt-toggle-add': () => { if (!canManageChannels()) return; addOpen = !addOpen; render(); },
-    'yt-add-channel': () => handleAddChannel(),
+    'yt-add-channel': () => { void handleAddChannel(); },
     'yt-remove-channel': (el) => {
       if (!canManageChannels()) return;
       const ch = el.dataset.channel || '';
       if (!ch) return;
-      removeSavedYoutubeChannel(ch);
-      void reloadVideos();
+      void removeSavedYoutubeChannel(ch).then(() => reloadVideos(false));
     },
     'yt-play-video': (el) => {
       const id = el.dataset.videoId || '';
