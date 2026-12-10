@@ -209,9 +209,9 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
   renderWelcomePortal({ programMode: state.programMode });
   initOnlineRoomController({
     listOpenRooms: () => dependencies.listOpenRooms ? dependencies.listOpenRooms() : Promise.resolve([]),
-    onCreateRoom: (name) => connectToRoom((userName) => dependencies.createRoom
-      ? dependencies.createRoom(name, userName) : dependencies.joinRoom({ name }, userName)),
-    onJoinRoom: (target) => connectToRoom((userName) => dependencies.joinRoom(target, userName)),
+    getActiveRoomId: () => dependencies.getRoomState?.().roomId ?? null,
+    onCreateRoom: (name) => connectToRoom(u => dependencies.createRoom ? dependencies.createRoom(name, u) : dependencies.joinRoom({ name }, u)),
+    onJoinRoom: (target) => connectToRoom(u => dependencies.joinRoom(target, u)),
   });
   dependencies.subscribeRoom?.(room => {
     updateWelcomeActiveRoom(room.roomId, room.roomName, room.participantCount);

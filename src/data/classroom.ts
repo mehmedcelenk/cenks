@@ -64,6 +64,7 @@ const messages: Record<string, string> = {
   CONNECTION_ACTIVE: 'Bu hesap başka bir sekmede veya cihazda odada. Önce oradan ayrılın.',
   CONNECTION_REPLACED: 'Sınıf bağlantınız başka bir oturumla değiştirilmiş. Yeniden katılın.',
   FORBIDDEN: 'Bu sınıf işlemi için yetkiniz yok.',
+  ORG_MEMBER_REQUIRED: 'Bu sınıf yalnızca kurum üyelerine açıktır. Kurum davet linki veya QR ile katılın.',
   INVALID_INPUT: 'Oda bilgilerini kontrol edip yeniden deneyin.',
   CLIENT_OUTDATED: 'Uygulama sürümünüz eski. Sayfayı yenileyin; düzelmezse tarayıcıyı kapatıp yeniden açın.',
 };

@@ -16,6 +16,7 @@ import {
 
 export interface OnlineRoomActions {
   readonly listOpenRooms: () => Promise<OpenRoom[]>;
+  readonly getActiveRoomId?: () => string | null;
   readonly onCreateRoom: (name: string) => Promise<void>;
   readonly onJoinRoom: (target: { roomId?: string; name?: string }) => Promise<void>;
 }
@@ -191,5 +192,11 @@ export async function submitJoinByName(): Promise<void> {
 
 export async function submitJoinListedRoom(roomId: string): Promise<void> {
   if (!roomId) return;
+  if (controllerActions?.getActiveRoomId?.() === roomId) {
+    lastTrigger = null;
+    closeOnlineRoomModal();
+    document.getElementById('topRoomPill')?.click();
+    return;
+  }
   await runRoomSubmit('join', () => controllerActions!.onJoinRoom({ roomId }));
 }

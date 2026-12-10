@@ -12,8 +12,9 @@ import { showRoomToast } from './toast.ts';
 
 let initialized = false;
 let inFlightKey = '';
-let lastAttemptKey = '';
+let pollTimer: ReturnType<typeof setInterval> | null = null;
 const leftOrgRoomIds = new Set<string>();
+const ORG_POLL_MS = 15000;
 
 export function markOrgRoomLeft(roomId: string | null): void {
   if (roomId) leftOrgRoomIds.add(roomId);
@@ -21,14 +22,14 @@ export function markOrgRoomLeft(roomId: string | null): void {
 
 async function tryAutoJoinOrgRoom(): Promise<void> {
   if (!isInstitutionalPlanActive(appState.organization) || roomService.getState().roomId) return;
+  if (typeof document !== 'undefined' && document.hidden) return;
   const generation = appState.studyGeneration;
   const attemptKey = `${generation}:${getOrganizationKey(appState.organization)}`;
-  if (attemptKey === inFlightKey || attemptKey === lastAttemptKey) return;
+  if (attemptKey === inFlightKey) return;
   inFlightKey = attemptKey;
   try {
     const session = await ensureFreshSession();
     if (!session || generation !== appState.studyGeneration || roomService.getState().roomId) return;
-    lastAttemptKey = attemptKey;
     const active = await fetchActiveOrganizationRoom(session);
     if (!active || generation !== appState.studyGeneration || roomService.getState().roomId) return;
     if (leftOrgRoomIds.has(active.roomId)) return;
@@ -46,9 +47,16 @@ export function initOrgAutoJoin(): void {
   onStateChange('organization:changed', () => { void tryAutoJoinOrgRoom(); });
   onStateChange('study:changed', () => {
     leftOrgRoomIds.clear();
-    lastAttemptKey = '';
     void tryAutoJoinOrgRoom();
   });
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) void tryAutoJoinOrgRoom();
+    });
+  }
+  if (!pollTimer) {
+    pollTimer = setInterval(() => { void tryAutoJoinOrgRoom(); }, ORG_POLL_MS);
+  }
   registerActions({
     'start-org-room': async () => {
       if (!appState.organization || !canUseInstitutionalFeature(appState.organization, 'classroom_manage')) return;
