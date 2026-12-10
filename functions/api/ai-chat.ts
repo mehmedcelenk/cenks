@@ -1,4 +1,5 @@
 import { runAiCompletion, type AiChatMessage, type AiEnv } from './ai-provider.ts';
+import { AI_SYSTEM_PROMPT } from './ai-system-prompt.ts';
 
 interface AiRequestBody {
   readonly prompt?: string;
@@ -7,12 +8,6 @@ interface AiRequestBody {
   readonly cacheKey?: string;
   readonly history?: Array<{ role?: string; content?: string }>;
 }
-
-const SYSTEM_PROMPT = [
-  'Sen Anlatan Sorular öğrencilerine yardım eden sade, anlaşılır bir Türkçe ders asistanısın.',
-  'Cevapların kısa, net, maddeli ve pedagojik olsun; gereksiz uzatma yapma.',
-  'Soru çözümünde adımları açıkça göster, emin olmadığın bilgiyi uydurma.',
-].join(' ');
 
 function jsonRes(payload: unknown, status = 200, cached = false): Response {
   return new Response(JSON.stringify(payload), {
@@ -30,7 +25,7 @@ function getEdgeCache(): Cache | null {
 }
 
 function buildCacheRequest(key: string): Request {
-  return new Request(`https://ai-cache.cenks.local/v1/${encodeURIComponent(key)}`, { method: 'GET' });
+  return new Request(`https://ai-cache.cenks.local/v2/${encodeURIComponent(key)}`, { method: 'GET' });
 }
 
 export async function onRequestPost(context: { request: Request; env?: AiEnv }): Promise<Response> {
@@ -58,7 +53,7 @@ export async function onRequestPost(context: { request: Request; env?: AiEnv }):
     if (hit) return hit;
   }
 
-  const messages: AiChatMessage[] = [{ role: 'system', content: SYSTEM_PROMPT }];
+  const messages: AiChatMessage[] = [{ role: 'system', content: AI_SYSTEM_PROMPT }];
   if (subject || extraCtx) {
     messages.push({
       role: 'system',

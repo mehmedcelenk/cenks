@@ -4,7 +4,10 @@ export interface AiChatMessage {
 }
 
 export interface WorkersAiBinding {
-  run(model: string, input: { messages: AiChatMessage[]; max_tokens?: number }): Promise<{ response?: string }>;
+  run(
+    model: string,
+    input: { messages: AiChatMessage[]; max_tokens?: number; temperature?: number },
+  ): Promise<{ response?: string }>;
 }
 
 export interface AiEnv {
@@ -21,8 +24,8 @@ export interface AiCompletionResult {
   readonly model: string;
 }
 
-const DEFAULT_WORKERS_MODEL = '@cf/meta/llama-3.1-8b-instruct-fast';
-const FALLBACK_WORKERS_MODEL = '@cf/meta/llama-3.2-3b-instruct';
+const DEFAULT_WORKERS_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const FALLBACK_WORKERS_MODEL = '@cf/meta/llama-3.1-8b-instruct-fast';
 
 async function runBilgeProvider(
   env: AiEnv,
@@ -57,13 +60,13 @@ async function runWorkersAiProvider(
   if (!env.AI) throw new Error('Workers AI bağlantısı henüz etkin değil.');
   const primary = env.AI_MODEL || DEFAULT_WORKERS_MODEL;
   try {
-    const out = await env.AI.run(primary, { messages: [...messages], max_tokens: 550 });
+    const out = await env.AI.run(primary, { messages: [...messages], max_tokens: 900, temperature: 0.3 });
     const text = (out?.response || '').trim();
     if (text) return { reply: text, provider: 'workers-ai', model: primary };
   } catch {
     // Birincil model kota/hata verirse daha hafif modele düş
   }
-  const fallback = await env.AI.run(FALLBACK_WORKERS_MODEL, { messages: [...messages], max_tokens: 500 });
+  const fallback = await env.AI.run(FALLBACK_WORKERS_MODEL, { messages: [...messages], max_tokens: 700, temperature: 0.3 });
   const text = (fallback?.response || '').trim();
   if (!text) throw new Error('Yapay zeka yanıt üretemedi.');
   return { reply: text, provider: 'workers-ai', model: FALLBACK_WORKERS_MODEL };
