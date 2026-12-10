@@ -188,5 +188,13 @@
 body.in-room .guest-study-status, body.in-room .online-org-tip { display: none !important; }
 .report-range-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .report-range-bar .btn-room-tool.is-active { background: var(--brand-accent); color: #fff; border-color: var(--brand-accent); }
-.teacher-action-group .btn-room-ctrl { display: inline-flex; align-items: center; justify-content: center; }
+.room-settings-box {
+  padding: 12px 14px; border-radius: 12px; border: 1px solid var(--paper-border);
+  background: color-mix(in srgb, var(--paper-text) 4%, transparent); display: flex; flex-direction: column; gap: 8px;
+}
+.room-settings-title { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--paper-text); }
+.room-settings-desc { margin: 0; font-size: 12px; line-height: 1.45; color: var(--paper-text-muted); }
+.teacher-drawer-tools .btn-leave-room,
+.teacher-drawer-tools .btn-close-room { display: inline-flex; align-items: center; justify-content: center; padding: 5px 8px; }
+.teacher-drawer-tools .btn-close-room.is-confirming { background: var(--danger-accent); color: #fff; border-color: var(--danger-accent); }
 @media print { .mini-room-qr, .q-draw-toolbar, .room-choice-dist-bar { display: none !important; } }

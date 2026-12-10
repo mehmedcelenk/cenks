@@ -177,8 +177,8 @@ export function initYoutubeFeed(): void {
       const url = el.dataset.url || '';
       if (url && typeof navigator !== 'undefined' && navigator.clipboard) {
         void navigator.clipboard.writeText(url).catch(() => {});
-        el.textContent = 'Kopyalandı ✓';
-        setTimeout(() => { el.textContent = 'Link'; }, 1500);
+        el.textContent = '✓';
+        setTimeout(() => { el.textContent = '🔗'; }, 1500);
       }
     },
     'yt-toggle-save': (el) => {

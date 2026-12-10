@@ -49,7 +49,8 @@ export async function startApp() {
   initPrint();
   initSearch();
   initTde();
-  initLessons();
+  const LESSONS_ENABLED = false;
+  if (LESSONS_ENABLED) initLessons();
   if (MASCOT_ENABLED) initMascot();
   if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});

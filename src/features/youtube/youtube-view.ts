@@ -119,14 +119,14 @@ function renderPlayer(st: YoutubeViewState): string {
         </div>
       </div>
       <div class="yt-player-actions">
-        ${hasPrev ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(prevId)}" title="Önceki video">‹ Önceki</button>` : ''}
-        ${hasNext ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(nextId)}" title="Sonraki video">Sonraki ›</button>` : ''}
-        <button type="button" class="yt-pill-btn ${isSaved ? 'is-saved' : ''}" data-action="yt-toggle-save" data-video-id="${escapeHtml(playing.videoId)}" title="${isSaved ? 'Kayıttan çıkar' : 'Videoyu kaydet'}">${isSaved ? '★ Kaydedildi' : '☆ Kaydet'}</button>
-        <button type="button" class="yt-pill-btn" data-action="yt-float-player" data-video-id="${escapeHtml(playing.videoId)}" title="Yüzen pencerede izle">⧉ Yüzen</button>
-        <button type="button" class="yt-pill-btn" data-action="open-ai-assistant" data-prompt="${escapeHtml(`"${playing.title}" ders videosunun konusunu 5 maddede özetle`)}" title="Yapay Zeka ile özetle">✨ AI Özet</button>
-        <button type="button" class="yt-pill-btn" data-action="yt-copy-link" data-url="${escapeHtml(ytHref)}" title="Linki kopyala">Link</button>
-        <a class="yt-pill-btn" href="${ytHref}" target="_blank" rel="noopener noreferrer" title="YouTube'da aç">YouTube ↗</a>
-        <button type="button" class="yt-icon-btn" data-action="yt-close-player" aria-label="Oynatıcıyı kapat">×</button>
+        ${hasPrev ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(prevId)}" title="Önceki video" aria-label="Önceki video">‹</button>` : ''}
+        ${hasNext ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(nextId)}" title="Sonraki video" aria-label="Sonraki video">›</button>` : ''}
+        <button type="button" class="yt-pill-btn ${isSaved ? 'is-saved' : ''}" data-action="yt-toggle-save" data-video-id="${escapeHtml(playing.videoId)}" title="${isSaved ? 'Kayıttan çıkar' : 'Videoyu kaydet'}" aria-label="${isSaved ? 'Kayıttan çıkar' : 'Videoyu kaydet'}">${isSaved ? '★' : '☆'}</button>
+        <button type="button" class="yt-pill-btn" data-action="yt-float-player" data-video-id="${escapeHtml(playing.videoId)}" title="Yüzen pencerede izle" aria-label="Yüzen pencerede izle">⧉</button>
+        <button type="button" class="yt-pill-btn" data-action="open-ai-assistant" data-prompt="${escapeHtml(`"${playing.title}" ders videosunun konusunu 5 maddede özetle`)}" title="Yapay Zeka ile özetle" aria-label="Yapay Zeka ile özetle">✨</button>
+        <button type="button" class="yt-pill-btn" data-action="yt-copy-link" data-url="${escapeHtml(ytHref)}" title="Linki kopyala" aria-label="Linki kopyala">🔗</button>
+        <a class="yt-pill-btn" href="${ytHref}" target="_blank" rel="noopener noreferrer" title="YouTube'da aç" aria-label="YouTube'da aç">↗</a>
+        <button type="button" class="yt-icon-btn" data-action="yt-close-player" aria-label="Oynatıcıyı kapat" title="Oynatıcıyı kapat">×</button>
       </div>
     </div>
   </section>`;
@@ -135,7 +135,7 @@ function renderPlayer(st: YoutubeViewState): string {
 export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
   const isHome = !st.activeChannelId && !st.activePlaylistId;
   const ownerAddBtn = st.isOwner && isHome
-    ? `<button type="button" class="yt-add-toggle ${st.addOpen ? 'is-active' : ''}" data-action="yt-toggle-add">+ Kanal</button>`
+    ? `<button type="button" class="yt-add-toggle ${st.addOpen ? 'is-active' : ''}" data-action="yt-toggle-add" title="Kanal ekle / yönet" aria-label="Kanal ekle / yönet">+</button>`
     : '';
 
   const labelMap = new Map(st.channelsMeta.map((m) => [m.input, m.title]));

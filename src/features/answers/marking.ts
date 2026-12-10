@@ -33,13 +33,26 @@ export function handleSelectOpticalBubble(qid: number, letter: Choice, sourceEl?
   if (!isCurrentStudy()) return;
   const targetQ = findQuestionById(qid);
   if (targetQ && targetQ.sekilli) return; // Görselli/şekilli soru pasif, tıklanamaz
-  if (state.revealedAnswers.has(qid)) return; // Cevap anahtarı açıkken işaretleme yapılamaz
+  if (state.revealedAnswers.has(qid)) {
+    if (targetQ && letter === targetQ.dogru_cevap) {
+      showAnswerExplanationBubble(qid, sourceEl?.closest<HTMLElement>('.opt-row') ?? sourceEl);
+    }
+    return;
+  }
   const isReviewMode = state.bookletFilterMode === 'review';
   // Tekrar modunda önceden doğru çözülen sorular bu oturumda bir kez yeniden sınanabilir.
   if (isReviewMode) {
-    if (reviewSessionAnswered.has(qid)) return;
+    if (reviewSessionAnswered.has(qid)) {
+      if (targetQ && letter === targetQ.dogru_cevap) {
+        showAnswerExplanationBubble(qid, sourceEl?.closest<HTMLElement>('.opt-row') ?? sourceEl);
+      }
+      return;
+    }
   } else if (state.userMarkedChoices[qid]) {
-    // Onaylanan cevap kalıcıdır; aynı şık üzerinden silip yeniden cevaplama yolu yoktur.
+    // Onaylanan cevap kalıcıdır; doğru şıkka tekrar tıklanınca açıklama balonu yeniden açılır.
+    if (targetQ && letter === targetQ.dogru_cevap) {
+      showAnswerExplanationBubble(qid, sourceEl?.closest<HTMLElement>('.opt-row') ?? sourceEl);
+    }
     return;
   }
   if (!canMarkAnswer(qid, sourceEl)) return;

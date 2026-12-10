@@ -19,7 +19,10 @@ export function resetCloseConfirm(): void {
   closeConfirmArmed = false;
   if (typeof document === 'undefined') return;
   const btn = document.querySelector<HTMLElement>('[data-action="close-room-globally"]');
-  if (btn) btn.textContent = 'Sınıfı bitir';
+  if (btn) {
+    btn.classList.remove('is-confirming');
+    btn.title = 'Sınıfı bitir';
+  }
 }
 
 export function closeRoomOverlays(): void {
