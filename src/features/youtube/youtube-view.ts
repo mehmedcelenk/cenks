@@ -26,6 +26,19 @@ export interface YoutubeViewState {
   readonly addOpen: boolean;
 }
 
+const YT_ICONS = {
+  plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  prev: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
+  next: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>',
+  bookmark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+  bookmarkFilled: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+  pip: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4"/><rect width="10" height="7" x="12" y="13" rx="2"/></svg>',
+  sparkles: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>',
+  link: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>',
+  ext: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+  close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+} as const;
+
 function formatRelDate(v: YoutubeVideoItem): string {
   if (v.publishedText) return v.publishedText;
   if (!v.publishedAt) return '';
@@ -119,14 +132,14 @@ function renderPlayer(st: YoutubeViewState): string {
         </div>
       </div>
       <div class="yt-player-actions">
-        ${hasPrev ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(prevId)}" title="Önceki video" aria-label="Önceki video">‹</button>` : ''}
-        ${hasNext ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(nextId)}" title="Sonraki video" aria-label="Sonraki video">›</button>` : ''}
-        <button type="button" class="yt-pill-btn ${isSaved ? 'is-saved' : ''}" data-action="yt-toggle-save" data-video-id="${escapeHtml(playing.videoId)}" title="${isSaved ? 'Kayıttan çıkar' : 'Videoyu kaydet'}" aria-label="${isSaved ? 'Kayıttan çıkar' : 'Videoyu kaydet'}">${isSaved ? '★' : '☆'}</button>
-        <button type="button" class="yt-pill-btn" data-action="yt-float-player" data-video-id="${escapeHtml(playing.videoId)}" title="Yüzen pencerede izle" aria-label="Yüzen pencerede izle">⧉</button>
-        <button type="button" class="yt-pill-btn" data-action="open-ai-assistant" data-prompt="${escapeHtml(`"${playing.title}" ders videosunun konusunu 5 maddede özetle`)}" title="Yapay Zeka ile özetle" aria-label="Yapay Zeka ile özetle">✨</button>
-        <button type="button" class="yt-pill-btn" data-action="yt-copy-link" data-url="${escapeHtml(ytHref)}" title="Linki kopyala" aria-label="Linki kopyala">🔗</button>
-        <a class="yt-pill-btn" href="${ytHref}" target="_blank" rel="noopener noreferrer" title="YouTube'da aç" aria-label="YouTube'da aç">↗</a>
-        <button type="button" class="yt-icon-btn" data-action="yt-close-player" aria-label="Oynatıcıyı kapat" title="Oynatıcıyı kapat">×</button>
+        ${hasPrev ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(prevId)}" title="Önceki video" aria-label="Önceki video">${YT_ICONS.prev}</button>` : ''}
+        ${hasNext ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(nextId)}" title="Sonraki video" aria-label="Sonraki video">${YT_ICONS.next}</button>` : ''}
+        <button type="button" class="yt-pill-btn ${isSaved ? 'is-saved' : ''}" data-action="yt-toggle-save" data-video-id="${escapeHtml(playing.videoId)}" title="${isSaved ? 'Kayıttan çıkar' : 'Videoyu kaydet'}" aria-label="${isSaved ? 'Kayıttan çıkar' : 'Videoyu kaydet'}">${isSaved ? YT_ICONS.bookmarkFilled : YT_ICONS.bookmark}</button>
+        <button type="button" class="yt-pill-btn" data-action="yt-float-player" data-video-id="${escapeHtml(playing.videoId)}" title="Yüzen pencerede izle" aria-label="Yüzen pencerede izle">${YT_ICONS.pip}</button>
+        <button type="button" class="yt-pill-btn" data-action="open-ai-assistant" data-prompt="${escapeHtml(`"${playing.title}" ders videosunun konusunu 5 maddede özetle`)}" title="Yapay Zeka ile özetle" aria-label="Yapay Zeka ile özetle">${YT_ICONS.sparkles}</button>
+        <button type="button" class="yt-pill-btn" data-action="yt-copy-link" data-url="${escapeHtml(ytHref)}" title="Linki kopyala" aria-label="Linki kopyala">${YT_ICONS.link}</button>
+        <a class="yt-pill-btn" href="${ytHref}" target="_blank" rel="noopener noreferrer" title="YouTube'da aç" aria-label="YouTube'da aç">${YT_ICONS.ext}</a>
+        <button type="button" class="yt-icon-btn" data-action="yt-close-player" aria-label="Oynatıcıyı kapat" title="Oynatıcıyı kapat">${YT_ICONS.close}</button>
       </div>
     </div>
   </section>`;
@@ -135,7 +148,7 @@ function renderPlayer(st: YoutubeViewState): string {
 export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
   const isHome = !st.activeChannelId && !st.activePlaylistId;
   const ownerAddBtn = st.isOwner && isHome
-    ? `<button type="button" class="yt-add-toggle ${st.addOpen ? 'is-active' : ''}" data-action="yt-toggle-add" title="Kanal ekle / yönet" aria-label="Kanal ekle / yönet">+</button>`
+    ? `<button type="button" class="yt-add-toggle ${st.addOpen ? 'is-active' : ''}" data-action="yt-toggle-add" title="Kanal ekle / yönet" aria-label="Kanal ekle / yönet">${YT_ICONS.plus}</button>`
     : '';
 
   const labelMap = new Map(st.channelsMeta.map((m) => [m.input, m.title]));

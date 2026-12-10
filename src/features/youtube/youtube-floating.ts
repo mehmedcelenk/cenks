@@ -7,12 +7,17 @@ let currentSize: FloatSize = 'md';
 let offsetX = 0;
 let offsetY = 0;
 
+const ICONS = {
+  move: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/></svg>',
+  resize: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>',
+  close: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+} as const;
+
 function bindDrag(card: HTMLElement, handle: HTMLElement): void {
   let dragging = false;
   let startX = 0;
   let startY = 0;
   handle.addEventListener('pointerdown', (e) => {
-    if ((e.target as HTMLElement | null)?.closest('button')) return;
     dragging = true;
     startX = e.clientX - offsetX;
     startY = e.clientY - offsetY;
@@ -41,10 +46,10 @@ export function openFloatingYoutubePlayer(video: YoutubeVideoItem): void {
   card.className = `yt-floating is-${currentSize}`;
   card.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
   card.innerHTML = `
-    <div class="yt-float-bar" data-role="yt-float-drag">
-      <span class="yt-float-title" title="${escapeHtml(video.title)}">${escapeHtml(video.title)}</span>
-      <button type="button" class="yt-float-btn" data-role="yt-float-resize" title="Boyutu değiştir" aria-label="Boyutu değiştir">⤢</button>
-      <button type="button" class="yt-float-btn" data-role="yt-float-close" title="Kapat" aria-label="Kapat">×</button>
+    <div class="yt-float-overlay-tools">
+      <button type="button" class="yt-float-btn" data-role="yt-float-drag" title="Sürükle" aria-label="Sürükle">${ICONS.move}</button>
+      <button type="button" class="yt-float-btn" data-role="yt-float-resize" title="Boyutu değiştir" aria-label="Boyutu değiştir">${ICONS.resize}</button>
+      <button type="button" class="yt-float-btn" data-role="yt-float-close" title="Kapat" aria-label="Kapat">${ICONS.close}</button>
     </div>
     <div class="yt-player-frame">
       <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}?autoplay=1&rel=0" title="${escapeHtml(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -52,8 +57,8 @@ export function openFloatingYoutubePlayer(video: YoutubeVideoItem): void {
   `;
   document.body.appendChild(card);
 
-  const dragBar = card.querySelector<HTMLElement>('[data-role="yt-float-drag"]');
-  if (dragBar) bindDrag(card, dragBar);
+  const dragBtn = card.querySelector<HTMLElement>('[data-role="yt-float-drag"]');
+  if (dragBtn) bindDrag(card, dragBtn);
 
   card.querySelector<HTMLButtonElement>('[data-role="yt-float-resize"]')?.addEventListener('click', () => {
     const nextIdx = (SIZE_ORDER.indexOf(currentSize) + 1) % SIZE_ORDER.length;

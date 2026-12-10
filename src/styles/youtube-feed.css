@@ -108,15 +108,18 @@
 .yt-floating.is-sm { width: min(280px, calc(100vw - 24px)); }
 .yt-floating.is-md { width: min(420px, calc(100vw - 24px)); }
 .yt-floating.is-lg { width: min(620px, calc(100vw - 24px)); }
-.yt-float-bar {
-  display: flex; align-items: center; gap: 6px; padding: 6px 10px;
-  background: color-mix(in srgb, var(--paper-bg) 92%, var(--brand-accent));
-  cursor: grab; user-select: none; touch-action: none;
+.yt-float-overlay-tools {
+  position: absolute; top: 8px; right: 8px; z-index: 3;
+  display: flex; align-items: center; gap: 4px; padding: 3px;
+  border-radius: 999px; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity 0.18s ease;
 }
-.yt-float-bar:active { cursor: grabbing; }
-.yt-float-title { flex: 1; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yt-floating:hover .yt-float-overlay-tools,
+.yt-floating:focus-within .yt-float-overlay-tools { opacity: 1; }
 .yt-float-btn {
   width: 26px; height: 26px; border: 0; border-radius: 50%; background: transparent;
-  color: var(--paper-text); font-size: 15px; cursor: pointer; display: grid; place-items: center;
+  color: #fff; cursor: pointer; display: grid; place-items: center; touch-action: none;
 }
-.yt-float-btn:hover { background: color-mix(in srgb, var(--paper-text) 12%, transparent); }
+.yt-float-btn[data-role="yt-float-drag"] { cursor: grab; }
+.yt-float-btn[data-role="yt-float-drag"]:active { cursor: grabbing; }
+.yt-float-btn:hover { background: rgba(255, 255, 255, 0.18); }
