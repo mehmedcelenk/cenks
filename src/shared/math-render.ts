@@ -211,8 +211,7 @@ export function formatConceptBubbleHtml(rawSegment: string): string {
       listItems.push(`<li>${formatInlineBubbleText(bulletMatch[1].trim())}</li>`);
     } else if (line.startsWith('💡')) {
       flushList();
-      const tip = line.replace(/^💡\s*(?:<b>|<strong>)?\s*(?:Sınav\s+Hilesi|Hile|Sınav\s+Şifresi|Şifre|Formül\s*\/\s*Şifre|Formül|İpucu)\s*:?\s*(?:<\/b>|<\/strong>)?\s*/i, '💡 İpucu: ');
-      blocks.push(`<div class="vocab-bubble-more-wrap"><button type="button" class="vocab-bubble-more" aria-expanded="false">Daha fazla</button><div class="vocab-bubble-tip" hidden>${formatInlineBubbleText(tip)}</div></div>`);
+      // Kavram baloncuklarında "Daha fazla" ipucu bölümü devre dışı.
     } else {
       flushList();
       blocks.push(`<div class="vocab-bubble-p">${formatInlineBubbleText(line)}</div>`);

@@ -11,6 +11,7 @@ import {
 } from '../../data/subjects.js';
 import { PROGRAM_OPTIONS, renderProfileReadOnlyHtml, type ProfileEditSection, type ProgramMode } from './profile-screen-view.ts';
 import { initProfileAccountEdit, resetProfileAccountEdit } from './profile-account-edit.ts';
+import { initProfileResetMarks, resetMarksPanelState } from './profile-reset-marks.ts';
 import { advanceOnboarding, getOnboardingStep, renderOnboardingStepHtml, resetOnboarding, startOnboardingIfPending } from './profile-setup-onboarding.ts';
 import { hasValidCourses, renderProfileSetup, renderInlineProfileEditor, termsValid, SETUP_STEPS, type SetupContext } from './profile-setup.ts';
 
@@ -150,6 +151,7 @@ function openCourseEditor(): void {
 export function closeProfileScreen(): void {
   if (required && !skippedCourseSetup && !hasActiveResponsibleCourses()) return;
   resetProfileAccountEdit();
+  resetMarksPanelState();
   resetOnboarding();
   required = false;
   pendingAction = null;
@@ -171,9 +173,9 @@ export function initProfileScreen(onSaved: () => void): void {
   onSavedCallback = onSaved;
   if (screenInitialized) return;
   screenInitialized = true;
-  initProfileAccountEdit(() => {
-    if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) renderProfileScreen();
-  });
+  const refreshIfOpen = () => { if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) renderProfileScreen(); };
+  initProfileAccountEdit(refreshIfOpen);
+  initProfileResetMarks(refreshIfOpen);
 
   if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     document.addEventListener('keydown', event => {
@@ -194,14 +196,8 @@ export function initProfileScreen(onSaved: () => void): void {
     if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) renderProfileScreen();
   });
 
-  onStateChange('mascot:changed', () => {
-    if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) renderProfileScreen();
-  });
-
-  onStateChange('organization:changed', () => {
-    reconcileRequiredSetup();
-    if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) renderProfileScreen();
-  });
+  onStateChange('mascot:changed', refreshIfOpen);
+  onStateChange('organization:changed', () => { reconcileRequiredSetup(); refreshIfOpen(); });
 
   registerActions({
     'open-profile-screen': (el) => openProfileScreen(el?.dataset.edit === 'true'),

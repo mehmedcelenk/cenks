@@ -19,6 +19,7 @@ export type StateEventType =
   | 'welcome:home'
   | 'mascot:changed'
   | 'organization:changed'
+  | 'classroom:rooms-changed'
   | 'study:changed'
   | 'study:reconcile'
   | 'progress:changed'

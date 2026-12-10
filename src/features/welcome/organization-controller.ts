@@ -219,7 +219,6 @@ async function handleCopyInviteLink(): Promise<void> {
     await navigator.clipboard.writeText(url);
     if (copyResetTimer) clearTimeout(copyResetTimer);
     setUiState({ copied: true, error: '' });
-    flashStatus('Davet linki panoya kopyalandı.');
     copyResetTimer = setTimeout(() => {
       copyResetTimer = null;
       setUiState({ copied: false });

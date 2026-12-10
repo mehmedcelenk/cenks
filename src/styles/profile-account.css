@@ -77,14 +77,22 @@
 
 .ps-inline-input {
   width: 100%;
+  min-height: 44px;
   height: 44px;
-  padding: 0 12px;
+  padding: 10px 14px;
   border-radius: 10px;
   border: 1px solid var(--paper-border);
   background: var(--ambient-bg);
   color: var(--paper-text);
+  font: inherit;
   font-size: 14.5px;
+  line-height: 1.35;
+  outline: none;
   box-sizing: border-box;
+}
+
+.ps-inline-input:focus {
+  border-color: var(--brand-accent);
 }
 
 .ps-inline-input.is-invalid {
@@ -150,3 +158,38 @@
   font-size: 14px;
   text-align: center;
 }
+
+.ps-hero-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+.ps-hero-edit-btn:hover { background: color-mix(in srgb, var(--paper-text) 6%, transparent); }
+.ps-stats-strip-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.ps-stat-tile-btn {
+  border: 1px solid var(--paper-border);
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+  transition: border-color 0.14s ease, transform 0.1s ease;
+}
+.ps-stat-tile-btn:hover { border-color: var(--brand-accent); }
+.ps-stat-tile-btn:active { transform: scale(0.98); }
+.ps-stat-tile-btn .ps-stat-lbl { display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+.ps-stat-tile-btn .ps-chevron { width: 13px; height: 13px; opacity: 0.7; }
+.ps-reset-note { margin: 0; font-size: 12.5px; color: var(--paper-text-muted); line-height: 1.45; }
+.ps-reset-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ps-reset-chip {
+  padding: 6px 11px; border-radius: 999px; border: 1px solid var(--paper-border);
+  background: transparent; color: var(--paper-text); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.ps-reset-chip.is-selected {
+  border-color: var(--brand-accent); background: color-mix(in srgb, var(--brand-accent) 14%, transparent); color: var(--brand-accent);
+}
+.ps-inline-save.is-destructive-btn { background: var(--danger-accent, #ef4444); }

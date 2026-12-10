@@ -57,6 +57,7 @@ export function initOnlineRoomController(actions: OnlineRoomActions): void {
   if (!modal) return;
   initialized = true;
   onStateChange('organization:changed', () => { if (!modal.hidden) renderOrganization(); });
+  onStateChange('classroom:rooms-changed', () => { if (!modal.hidden) void refreshOpenRooms(); });
   onStateChange('welcome:home', closeOnlineRoomModal);
   onStateChange('study:changed', closeOnlineRoomModal);
   onStateChange('booklet:refresh', closeOnlineRoomModal);

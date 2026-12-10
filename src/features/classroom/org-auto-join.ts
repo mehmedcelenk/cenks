@@ -1,6 +1,6 @@
 import { registerActions } from '../../app/actions.ts';
 import { ensureFreshSession } from '../../app/auth-bridge.ts';
-import { onStateChange, state as appState } from '../../app/state.ts';
+import { notifyStateChange, onStateChange, state as appState } from '../../app/state.ts';
 import { fetchActiveOrganizationRoom, startOrganizationRoom } from '../../data/org-room.ts';
 import {
   canUseInstitutionalFeature,
@@ -63,20 +63,36 @@ export function initOrgAutoJoin(): void {
       if (!appState.organization || !canUseInstitutionalFeature(appState.organization, 'classroom_manage')) return;
       const session = await ensureFreshSession();
       if (!session) return;
-      const input = typeof document !== 'undefined' ? document.getElementById('orgRoomNameInput') as HTMLInputElement | null : null;
-      const roomName = input?.value.trim() || `${appState.organization.name} Sınıfı`;
+      const roomName = appState.organization.name;
       const created = await startOrganizationRoom(session, roomName);
       if (created) {
-        if (input) input.value = '';
         leftOrgRoomIds.delete(created.roomId);
         await roomService.joinRoom({ roomId: created.roomId });
+        notifyStateChange('classroom:rooms-changed');
         showRoomToast('Kurum sınıfı başladı', `${created.roomName} · Öğrenciler otomatik katılacak.`);
         return;
       }
       try {
         await roomService.createRoom(roomName);
-        if (input) input.value = '';
+        notifyStateChange('classroom:rooms-changed');
         showRoomToast('Sınıf başladı', roomName);
+      } catch {
+        showRoomToast('Sınıf başlatılamadı', 'Bağlantıyı kontrol edip tekrar deneyin.');
+      }
+    },
+    'start-org-room-custom': async () => {
+      if (!appState.organization || !canUseInstitutionalFeature(appState.organization, 'classroom_manage')) return;
+      const input = typeof document !== 'undefined' ? document.getElementById('orgRoomNameInput') as HTMLInputElement | null : null;
+      const roomName = input?.value.trim() || '';
+      if (!roomName) {
+        input?.focus();
+        return;
+      }
+      try {
+        await roomService.createRoom(roomName);
+        if (input) input.value = '';
+        notifyStateChange('classroom:rooms-changed');
+        showRoomToast('Özel sınıf başladı', roomName);
       } catch {
         showRoomToast('Sınıf başlatılamadı', 'Bağlantıyı kontrol edip tekrar deneyin.');
       }

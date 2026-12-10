@@ -138,8 +138,8 @@ function renderInlineSlot(organization: OrganizationMembership, ui: Organization
     return `
       <div class="ps-org-inline-slot">
         <div class="ps-org-inline-field">
-          <input id="orgRoomNameInput" type="text" maxlength="24" autocomplete="off" placeholder="Sınıf adı (${escapeHtml(organization.name)})" aria-label="Sınıf adı" ${disabledAttr}>
-          <button type="button" class="ps-org-inline-ok" data-action="start-org-room" aria-label="Sınıfı başlat" title="Başlat" ${disabledAttr}>${goSvg}</button>
+          <input id="orgRoomNameInput" type="text" maxlength="24" autocomplete="off" placeholder="Özel sınıf adı..." aria-label="Özel sınıf adı" ${disabledAttr}>
+          <button type="button" class="ps-org-inline-ok" data-action="start-org-room-custom" aria-label="Özel sınıfı başlat" title="Başlat" ${disabledAttr}>${goSvg}</button>
         </div>
       </div>
     `;
@@ -182,7 +182,8 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
   const toolbarBtns = canInvite
     ? `
       <div class="ps-org-invite-actions">
-        <button type="button" class="ps-org-icon-btn is-primary ${panel === 'start-room' ? 'is-active' : ''}" data-action="org-toggle-inline" data-panel="start-room" aria-label="Sınıf başlat" title="Sınıf başlat"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+        <button type="button" class="ps-org-icon-btn is-primary" data-action="start-org-room" aria-label="Kurum adıyla sınıf başlat" title="${escapeHtml(organization.name)} sınıfını başlat"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+        <button type="button" class="ps-org-icon-btn ${panel === 'start-room' ? 'is-active' : ''}" data-action="org-toggle-inline" data-panel="start-room" aria-label="Özel sınıf adıyla başlat" title="Özel adla sınıf aç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
         ${ownerBtns}
         <button type="button" class="ps-org-icon-btn ${ui.copied ? 'is-copied' : ''}" data-action="org-copy-link" aria-label="Davet linkini kopyala" title="Davet linkini kopyala">${copyIcon}</button>
         <button type="button" class="ps-org-icon-btn" data-action="org-show-qr" aria-label="QR" title="QR"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg></button>

@@ -1,0 +1,158 @@
+import { registerActions } from '../../app/actions.ts';
+import { dismissTransientOverlays } from '../../app/screen-guard.ts';
+import { onStateChange, state } from '../../app/state.ts';
+import {
+  addSavedYoutubeChannel,
+  fetchYoutubeFeedVideos,
+  filterYoutubeVideos,
+  getSavedYoutubeChannels,
+  removeSavedYoutubeChannel,
+  type YoutubeVideoItem,
+} from './youtube-store.ts';
+import { renderYoutubeFeedHtml } from './youtube-view.ts';
+
+let initialized = false;
+let videos: YoutubeVideoItem[] = [];
+let query = '';
+let loading = false;
+let error = '';
+let playingId: string | null = null;
+let addOpen = false;
+let fetchSeq = 0;
+
+function getOverlay(): HTMLElement | null {
+  if (typeof document === 'undefined') return null;
+  let el = document.getElementById('youtubeFeedScreen');
+  if (!el && document.body) {
+    el = document.createElement('section');
+    el.id = 'youtubeFeedScreen';
+    el.className = 'yt-screen';
+    el.hidden = true;
+    document.body.appendChild(el);
+  }
+  return el;
+}
+
+function isOwner(): boolean {
+  return state.organization?.role === 'owner';
+}
+
+function render(): void {
+  const el = getOverlay();
+  if (!el) return;
+  const activeElId = document.activeElement?.id || '';
+  const channels = getSavedYoutubeChannels();
+  el.innerHTML = renderYoutubeFeedHtml({
+    isOwner: isOwner(),
+    channels,
+    videos: filterYoutubeVideos(videos, query),
+    query,
+    loading,
+    error,
+    playingId,
+    addOpen,
+  });
+
+  const searchInput = el.querySelector<HTMLInputElement>('#ytSearchInput');
+  searchInput?.addEventListener('input', () => {
+    query = searchInput.value;
+    render();
+  });
+  if (activeElId === 'ytSearchInput' && searchInput) {
+    searchInput.focus();
+    searchInput.setSelectionRange(searchInput.value.length, searchInput.value.length);
+  }
+  const chInput = el.querySelector<HTMLInputElement>('#ytChannelInput');
+  chInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleAddChannel();
+    }
+  });
+}
+
+async function reloadVideos(): Promise<void> {
+  const channels = getSavedYoutubeChannels();
+  const seq = ++fetchSeq;
+  if (channels.length === 0) {
+    videos = [];
+    loading = false;
+    error = '';
+    render();
+    return;
+  }
+  loading = true;
+  error = '';
+  render();
+  try {
+    const fetched = await fetchYoutubeFeedVideos(channels);
+    if (seq !== fetchSeq) return;
+    videos = fetched;
+  } catch {
+    if (seq !== fetchSeq) return;
+    error = 'Videolar şu an alınamadı. Lütfen tekrar dene.';
+  } finally {
+    if (seq === fetchSeq) {
+      loading = false;
+      render();
+    }
+  }
+}
+
+function handleAddChannel(): void {
+  if (!isOwner()) return;
+  const input = document.getElementById('ytChannelInput') as HTMLInputElement | null;
+  const val = input?.value.trim() || '';
+  if (!val) return;
+  addSavedYoutubeChannel(val);
+  if (input) input.value = '';
+  void reloadVideos();
+}
+
+export function openYoutubeFeed(): void {
+  const el = getOverlay();
+  if (!el) return;
+  dismissTransientOverlays();
+  el.hidden = false;
+  document.body.classList.add('yt-feed-active');
+  render();
+  void reloadVideos();
+}
+
+export function closeYoutubeFeed(): void {
+  const el = document.getElementById('youtubeFeedScreen');
+  if (el) el.hidden = true;
+  playingId = null;
+  if (typeof document !== 'undefined') document.body.classList.remove('yt-feed-active');
+}
+
+export function initYoutubeFeed(): void {
+  if (initialized) return;
+  initialized = true;
+  onStateChange('welcome:home', closeYoutubeFeed);
+  onStateChange('study:changed', closeYoutubeFeed);
+  registerActions({
+    'open-ai-assistant': () => {
+      if (typeof window !== 'undefined') window.alert('Yapay Zeka yakında burada olacak.');
+    },
+    'open-youtube-feed': () => openYoutubeFeed(),
+    'close-youtube-feed': () => closeYoutubeFeed(),
+    'yt-toggle-add': () => { if (!isOwner()) return; addOpen = !addOpen; render(); },
+    'yt-add-channel': () => handleAddChannel(),
+    'yt-remove-channel': (el) => {
+      if (!isOwner()) return;
+      const ch = el.dataset.channel || '';
+      if (!ch) return;
+      removeSavedYoutubeChannel(ch);
+      void reloadVideos();
+    },
+    'yt-play-video': (el) => {
+      const id = el.dataset.videoId || '';
+      if (!id) return;
+      playingId = id;
+      render();
+      getOverlay()?.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    'yt-close-player': () => { playingId = null; render(); },
+  });
+}

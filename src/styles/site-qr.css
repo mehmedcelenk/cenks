@@ -20,7 +20,35 @@
 .site-qr-close { position: absolute; top: 8px; right: 8px; min-width: 44px; min-height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 30px; cursor: pointer; }
 .site-qr-close:hover { background: rgba(125, 125, 125, 0.14); }
 .site-qr-close:focus-visible, .site-qr-content a:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
-@media print { .site-qr-dialog { display: none !important; } }
+@media print { .site-qr-dialog, .floating-qr-win { display: none !important; } }
+
+.floating-qr-win {
+  position: fixed;
+  z-index: 10050;
+  padding: 10px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-sizing: border-box;
+}
+.floating-qr-win:active { cursor: grabbing; }
+.floating-qr-body { width: 100%; height: 100%; display: grid; place-items: center; }
+.floating-qr-body svg, .floating-qr-body img { width: 100%; height: 100%; display: block; border-radius: 8px; pointer-events: none; }
+.floating-qr-close {
+  position: absolute; top: -10px; right: -10px; width: 28px; height: 28px;
+  border: 0; border-radius: 50%; background: rgba(15, 23, 42, 0.88); color: #fff;
+  font-size: 18px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); z-index: 2;
+}
+.floating-qr-close:hover { background: #0f172a; }
+.floating-qr-resize { position: absolute; width: 18px; height: 18px; z-index: 1; }
+.floating-qr-resize.is-nw { top: -4px; left: -4px; cursor: nwse-resize; }
+.floating-qr-resize.is-ne { top: -4px; right: -4px; cursor: nesw-resize; }
+.floating-qr-resize.is-sw { bottom: -4px; left: -4px; cursor: nesw-resize; }
+.floating-qr-resize.is-se { bottom: -4px; right: -4px; cursor: nwse-resize; }
 
 /* Test görünümü kapalı: tam ekran EPUB okuma yüzeyi */
 body.full-width-reading .booklet-stream-container,

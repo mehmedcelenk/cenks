@@ -1,6 +1,5 @@
-import QRCode from 'qrcode';
 import { readSessionJson, removeSession, writeSessionJson } from '../../app/storage.ts';
-import { escapeHtml } from '../../shared/escape.ts';
+import { closeFloatingQr, showFloatingQr } from '../../app/floating-qr.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -37,48 +36,18 @@ export function takePendingRoomJoin(): string | null {
   return roomId;
 }
 
-/** Oturuma özel karekodu ortalanmış dialog içinde gösterir. */
+/** Oturuma özel karekodu sürüklenebilir, boyutlandırılabilir saf pencere içinde gösterir. */
 export async function showRoomQrDialog(roomId: string, roomName: string): Promise<void> {
   if (typeof document === 'undefined' || !roomId) return;
   const joinUrl = buildRoomJoinUrl(roomId, window.location.origin);
-  let dialog = document.querySelector<HTMLDialogElement>('.room-qr-dialog');
-  if (!dialog) {
-    dialog = document.createElement('dialog');
-    dialog.className = 'site-qr-dialog room-qr-dialog';
-    dialog.setAttribute('aria-labelledby', 'room-qr-title');
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog?.close();
-    });
-    document.body.appendChild(dialog);
-  }
-
-  let svgHtml = '';
-  try {
-    svgHtml = await QRCode.toString(joinUrl, { type: 'svg', margin: 2, width: 320 });
-  } catch {
-    svgHtml = '<p>Karekod oluşturulamadı.</p>';
-  }
-
-  dialog.innerHTML = `
-    <div class="site-qr-content">
-      <button type="button" class="site-qr-close" aria-label="Sınıf karekodunu kapat">×</button>
-      <h2 id="room-qr-title">${escapeHtml(roomName)} — Sınıf QR</h2>
-      <p>Telefonunla okut, doğrudan katılımcı olarak sınıfa katıl</p>
-      <div class="room-qr-svg-wrap">${svgHtml}</div>
-      <a href="${escapeHtml(joinUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(joinUrl)}</a>
-    </div>
-  `;
-  dialog.querySelector('.site-qr-close')?.addEventListener('click', () => dialog?.close());
-
-  if (dialog.open) return;
-  if (typeof dialog.showModal === 'function') dialog.showModal();
-  else dialog.setAttribute('open', '');
+  await showFloatingQr({
+    id: 'room-qr',
+    ariaLabel: `${roomName} sınıf karekodu`,
+    url: joinUrl,
+  });
 }
 
 /** Açık oturum karekod penceresini kapatır. */
 export function closeRoomQrDialog(): void {
-  if (typeof document === 'undefined') return;
-  const dialog = document.querySelector<HTMLDialogElement>('.room-qr-dialog');
-  if (dialog?.open) dialog.close();
-  else dialog?.removeAttribute('open');
+  closeFloatingQr('room-qr');
 }

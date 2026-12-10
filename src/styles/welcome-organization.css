@@ -282,7 +282,8 @@
 .ps-org-icon-btn.is-primary { background: var(--brand-accent); color: var(--paper-bg); border-color: var(--brand-accent); }
 .ps-org-icon-btn.is-active { border-color: var(--brand-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-accent) 25%, transparent); }
 .ps-org-inline-field { display: flex; align-items: center; gap: 6px; padding: 5px 5px 5px 14px; border: 1px solid var(--paper-border); border-radius: 12px; background: var(--ambient-bg); }
-.ps-org-inline-field input { flex: 1 1 120px; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--paper-text); font: inherit; font-size: .9rem; min-height: 36px; }
+.ps-org-inline-field input { flex: 1 1 120px; min-width: 0; border: 0; outline: 0; box-shadow: none; background: transparent; color: var(--paper-text); font: inherit; font-size: .9rem; min-height: 36px; }
+.ps-org-inline-field input:focus, .ps-org-inline-field input:focus-visible { outline: none; box-shadow: none; }
 .ps-org-inline-field select { border: 0; background: transparent; color: var(--paper-text-muted); font: inherit; font-size: .82rem; padding: 4px 2px; cursor: pointer; }
 .ps-org-inline-ok { width: 34px; height: 34px; flex: none; padding: 0; border: 0; border-radius: 50%; background: var(--brand-accent); color: #fff; cursor: pointer; display: grid; place-items: center; }
 .ps-org-inline-ok svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }

@@ -35,6 +35,7 @@ import { roomService } from '../features/classroom/room-service.ts';
 import { closeSubjectDrawer, openSubjectDrawer } from '../features/subjects/drawer.ts';
 import { setSubject } from '../features/subjects/selection.js';
 import { initAppUpdate } from './update.ts';
+import { initYoutubeFeed } from '../features/youtube/init.ts';
 
 export async function startApp() {
   initializeStudySession();
@@ -86,6 +87,7 @@ export async function startApp() {
       setUnifiedMode,
     }, { autoShow: !hasActiveRoom });
     initAppUpdate(roomService);
+    initYoutubeFeed();
   } catch (error) {
     console.error(error);
   }

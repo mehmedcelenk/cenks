@@ -118,43 +118,40 @@ test('getBaseSubject önekli ve çoklu dönemli ders kodlarını kök branşa in
 
 test('showSiteQr oda/kurum karekod dialoglarıyla sınıf çakışması yaşamaz', () => {
   const prevDoc = globalThis.document;
-  const dialogs: Array<{ className: string; open: boolean; attrs: Record<string, string>; innerHTML: string }> = [];
-  const makeDialog = () => {
+  const prevWin = globalThis.window;
+  const created: Array<{ className: string; dataset: Record<string, string>; style: Record<string, string>; attrs: Record<string, string>; innerHTML: string }> = [];
+  const makeEl = () => {
     const el = {
       className: '',
-      open: false,
+      dataset: {} as Record<string, string>,
+      style: {} as Record<string, string>,
       attrs: {} as Record<string, string>,
       innerHTML: '',
       setAttribute(k: string, v: string) { el.attrs[k] = v; },
       querySelector() { return { addEventListener() {} }; },
+      querySelectorAll() { return []; },
       addEventListener() {},
-      showModal() { el.open = true; },
-      close() { el.open = false; },
+      remove() {},
     };
-    dialogs.push(el);
+    created.push(el);
     return el;
   };
-  const roomDialog = makeDialog();
-  roomDialog.className = 'site-qr-dialog room-qr-dialog';
+  Object.defineProperty(globalThis, 'window', { value: { innerWidth: 1200, innerHeight: 800 }, configurable: true });
   Object.defineProperty(globalThis, 'document', {
     value: {
-      querySelector(sel: string) {
-        if (sel === '.site-qr-dialog.is-site-qr') return dialogs.find(d => d.className.includes('is-site-qr')) ?? null;
-        if (sel === '.site-qr-dialog') return dialogs.find(d => d.className.includes('site-qr-dialog')) ?? null;
-        return null;
-      },
-      createElement() { return makeDialog(); },
-      body: { append() {} },
+      querySelectorAll() { return []; },
+      createElement() { return makeEl(); },
+      body: { appendChild() {} },
     },
     configurable: true,
   });
   try {
     showSiteQr();
-    assert.equal(roomDialog.open, false, 'Mevcut .room-qr-dialog açılmamalı');
-    const siteDialog = dialogs.find(d => d.className.includes('is-site-qr'));
-    assert.ok(siteDialog);
-    assert.equal(siteDialog.open, true);
+    const win = created.find(d => d.className.includes('floating-qr-win'));
+    assert.ok(win);
+    assert.equal(win.dataset.floatingQrId, 'site-qr');
   } finally {
     Object.defineProperty(globalThis, 'document', { value: prevDoc, configurable: true });
+    Object.defineProperty(globalThis, 'window', { value: prevWin, configurable: true });
   }
 });

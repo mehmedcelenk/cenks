@@ -14,7 +14,7 @@ const MODE_META: Record<UnifiedMode, { label: string; icon: string; title: strin
   all: {
     label: 'Tüm Sorular',
     title: 'Tüm Sorular (Test Modu)',
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/><line x1="8" y1="9" x2="10" y2="9"/></svg>`
   },
   rematch: {
     label: 'Rövanş',
@@ -233,7 +233,7 @@ export function updateUnifiedToggleUI(): void {
 
   if (pill) {
     pill.innerHTML = `
-      <button type="button" class="btn-top-unified btn-top-unified-trigger ${!document.body.classList.contains('welcome-active') || isLibraryActive ? 'is-active-tab active' : ''} ${isDropdownOpen ? 'is-expanded' : ''}" id="btnUnifiedTrigger" data-action="${activeMode === 'notes' ? 'set-content-view' : 'toggle-unified-dropdown'}" data-view="questions" data-mode="${activeMode}" title="${activeMode === 'notes' ? 'Sorulara dön' : `Kayıtlar: ${isStaff ? 'Tüm Sorular, Medrese, Sınıf' : 'Rövanş, Tekrar Çöz, Kaydedilenler, Medrese'}${LIBRARY_CATALOG_ENABLED ? ' ve Kütüphane' : ''}`}" aria-label="${activeMode === 'notes' ? 'Sorulara dön' : 'Kayıtlar'}" ${activeMode === 'notes' ? '' : `aria-expanded="${isDropdownOpen}" aria-haspopup="menu"`}>
+      <button type="button" class="btn-top-unified btn-top-unified-trigger ${!document.body.classList.contains('welcome-active') || isLibraryActive ? 'is-active-tab active' : ''} ${isDropdownOpen ? 'is-expanded' : ''}" id="btnUnifiedTrigger" data-action="${activeMode === 'notes' ? 'set-content-view' : 'toggle-unified-dropdown'}" data-view="questions" data-mode="${activeMode}" title="${activeMode === 'notes' ? 'Sorulara dön' : `Kayıtlar: ${isStaff ? 'Tüm Sorular, Medrese, Sınıf' : 'Rövanş, Tekrar Çöz, Kaydedilenler, Medrese'}`}" aria-label="${activeMode === 'notes' ? 'Sorulara dön' : 'Kayıtlar'}" ${activeMode === 'notes' ? '' : `aria-expanded="${isDropdownOpen}" aria-haspopup="menu"`}>
         ${MODE_META.all.icon}
         <span class="top-unified-label">Kayıtlar</span>
         ${activeBadge}
@@ -257,9 +257,9 @@ export function updateUnifiedToggleUI(): void {
           ${instBadge}
         </button>
         ${roomItemHtml}
-        <button type="button" class="unified-dropdown-item ${activeMode === 'notes' ? 'is-selected' : ''}" id="btnUnifiedNotes" data-action="set-unified-mode" data-mode="notes" role="menuitem" ${LIBRARY_CATALOG_ENABLED ? '' : 'hidden'}>
-          ${MODE_META.notes.icon}
-          <span class="top-unified-label">Kütüphane</span>
+        <button type="button" class="unified-dropdown-item" id="btnUnifiedYoutube" data-action="open-youtube-feed" role="menuitem">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span class="top-unified-label">YouTube</span>
         </button>
       </div>
     `;

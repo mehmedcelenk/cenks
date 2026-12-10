@@ -56,8 +56,8 @@ test('formatConceptBubbleHtml: Kısa düz cümleyi sade bırakır, madde işaret
   assert.ok(rich.includes('<strong>önerme</strong>'), 'Markdown **kalın** vurgusu <strong> olarak render edilmeli');
   assert.ok(rich.includes('<strong>Ve (<span class="katex">'), 'Matematik içeren **bold** etiketleri düzgün sarılmalı');
   assert.ok(!rich.includes('katex-error'), 'KaTeX parse hatası içermemeli, prime ve tek tırnaklar çözülmeli');
-  assert.ok(rich.includes('<button type="button" class="vocab-bubble-more" aria-expanded="false">Daha fazla</button>'));
-  assert.ok(rich.includes('<div class="vocab-bubble-tip" hidden>💡 İpucu: '));
+  assert.ok(!rich.includes('vocab-bubble-more'), 'Kavram baloncuklarında Daha fazla butonu gösterilmemeli');
+  assert.ok(!rich.includes('vocab-bubble-tip'), 'Kavram baloncuklarında gizli ipucu bölümü gösterilmemeli');
 
   const htmlTagsSample = formatConceptBubbleHtml(
     "🔊 <b>Ünlü Düşmesi</b>: Kökü 'yalın'dır (yalın-ız > yalnız).\n" +
@@ -65,7 +65,6 @@ test('formatConceptBubbleHtml: Kısa düz cümleyi sade bırakır, madde işaret
   );
   assert.ok(htmlTagsSample.includes('<strong>Ünlü Düşmesi</strong>'), '<b> etiketleri <strong> olarak çözümlenmeli');
   assert.ok(!htmlTagsSample.includes('&lt;b&gt;'), 'Ham &lt;b&gt; metni ekrana basılmamalı');
-  assert.ok(htmlTagsSample.includes('💡 İpucu: MEB sınavlarında'));
   assert.ok(!htmlTagsSample.includes('Sınav Şifresi'));
 });
 

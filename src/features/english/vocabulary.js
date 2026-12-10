@@ -166,18 +166,33 @@ export function showVocabBubble(el, event) {
 
   const positionBubble = () => {
     const rect = el.getBoundingClientRect();
-    const card = el.closest('.booklet-question');
-    const bounds = card ? card.getBoundingClientRect() : document.documentElement.getBoundingClientRect();
-    const leftBound = Math.max(0, bounds.left);
-    const rightBound = Math.min(window.innerWidth, bounds.right);
-    bubble.style.maxWidth = `${Math.max(0, Math.min(380, rightBound - leftBound - 16))}px`;
+    const pad = 12;
+    const maxW = Math.max(180, Math.min(380, window.innerWidth - pad * 2));
+    bubble.style.maxWidth = `${maxW}px`;
+    bubble.style.fontSize = '';
+
+    const spaceAbove = Math.max(80, rect.top - pad);
+    const spaceBelow = Math.max(80, window.innerHeight - rect.bottom - pad);
+    const maxAvailH = Math.max(spaceAbove, spaceBelow);
+
+    let fontPx = parseFloat(window.getComputedStyle(bubble).fontSize) || 13;
+    while (bubble.scrollHeight > maxAvailH && fontPx > 12) {
+      fontPx = Math.max(12, fontPx - 2);
+      bubble.style.fontSize = `${fontPx}px`;
+    }
+
+    bubble.style.maxHeight = `${Math.floor(maxAvailH)}px`;
+    bubble.style.overflowY = 'auto';
+
     const bubbleRect = bubble.getBoundingClientRect();
-    const below = rect.top < bubbleRect.height + 8 && window.innerHeight - rect.bottom > rect.top;
+    const below = rect.top < bubbleRect.height + pad && spaceBelow >= spaceAbove;
     bubble.classList.toggle('bubble-below', below);
     bubble.style.top = `${(below ? rect.bottom : rect.top) + window.scrollY}px`;
+
     const center = rect.left + rect.width / 2;
-    const left = Math.max(leftBound + bubbleRect.width / 2 + 8,
-      Math.min(center, rightBound - bubbleRect.width / 2 - 8));
+    const minCenter = pad + bubbleRect.width / 2;
+    const maxCenter = Math.max(minCenter, window.innerWidth - pad - bubbleRect.width / 2);
+    const left = Math.max(minCenter, Math.min(center, maxCenter));
     bubble.style.left = `${left + window.scrollX}px`;
     bubble.style.setProperty('--arrow-left', `${Math.max(14, Math.min(bubbleRect.width - 14, center - left + bubbleRect.width / 2))}px`);
   };
