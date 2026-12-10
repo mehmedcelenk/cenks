@@ -60,13 +60,13 @@ async function runWorkersAiProvider(
   if (!env.AI) throw new Error('Workers AI bağlantısı henüz etkin değil.');
   const primary = env.AI_MODEL || DEFAULT_WORKERS_MODEL;
   try {
-    const out = await env.AI.run(primary, { messages: [...messages], max_tokens: 900, temperature: 0.3 });
+    const out = await env.AI.run(primary, { messages: [...messages], max_tokens: 420, temperature: 0.25 });
     const text = (out?.response || '').trim();
     if (text) return { reply: text, provider: 'workers-ai', model: primary };
   } catch {
     // Birincil model kota/hata verirse daha hafif modele düş
   }
-  const fallback = await env.AI.run(FALLBACK_WORKERS_MODEL, { messages: [...messages], max_tokens: 700, temperature: 0.3 });
+  const fallback = await env.AI.run(FALLBACK_WORKERS_MODEL, { messages: [...messages], max_tokens: 380, temperature: 0.25 });
   const text = (fallback?.response || '').trim();
   if (!text) throw new Error('Yapay zeka yanıt üretemedi.');
   return { reply: text, provider: 'workers-ai', model: FALLBACK_WORKERS_MODEL };
