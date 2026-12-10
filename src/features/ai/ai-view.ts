@@ -3,15 +3,20 @@ import type { AiMessage } from './ai-store.ts';
 
 export interface AiViewState {
   readonly subjectLabel: string;
+  readonly points: number | null;
+  readonly cost: number;
   readonly messages: readonly AiMessage[];
   readonly busy: boolean;
   readonly error: string;
 }
 
 const QUICK_PROMPTS = [
-  'Bu dersten en çok çıkan kavramları 5 maddede özetle',
-  'Sınavda dikkat etmem gereken tuzakları kısaca anlat',
-  'Bu dersten 1 örnek soru yaz ve adım adım çöz',
+  'Bu dersten en çok çıkan kavramları 4 maddede özetle',
+  'Sınavda en çok düşülen 3 tuzağı kısaca anlat',
+  'Bu dersten 1 özgün sınav sorusu yaz ve çöz',
+  'Bu dersi sıfırdan 1 haftada nasıl bitiririm?',
+  'En çok karıştırılan 2 kavramı karşılaştır',
+  'Ezber gerektiren konuları akılda tutma tekniği ver',
 ] as const;
 
 function formatInline(raw: string): string {
@@ -48,10 +53,25 @@ function formatReply(text: string): string {
   return out.join('');
 }
 
+function splitFollowup(text: string): { body: string; followup: string } {
+  const m = text.match(/\n?\s*Sonraki:\s*(.+)\s*$/i);
+  if (!m) return { body: text, followup: '' };
+  return {
+    body: text.slice(0, m.index).trim(),
+    followup: m[1].replace(/^["«']|["»']$/g, '').trim(),
+  };
+}
+
 export function renderAiAssistantHtml(st: AiViewState): string {
   const subjectPill = st.subjectLabel
     ? `<span class="ai-subject-pill">${escapeHtml(st.subjectLabel)}</span>`
     : '';
+  const pointsPill = st.points !== null
+    ? `<span class="ai-points-pill" title="Her soru ${st.cost} puan">⚡ ${st.points}</span>`
+    : '';
+
+  const lastMsg = st.messages[st.messages.length - 1];
+  const lastFollowup = lastMsg?.role === 'assistant' && !st.busy ? splitFollowup(lastMsg.content).followup : '';
 
   const messagesHtml = st.messages.length === 0
     ? `<div class="ai-welcome">
@@ -62,8 +82,12 @@ export function renderAiAssistantHtml(st: AiViewState): string {
         </div>
       </div>`
     : `<div class="ai-thread">
-        ${st.messages.map((m) => `<div class="ai-msg is-${m.role}"><div class="ai-bubble">${formatReply(m.content)}</div></div>`).join('')}
+        ${st.messages.map((m) => {
+          const content = m.role === 'assistant' ? splitFollowup(m.content).body : m.content;
+          return `<div class="ai-msg is-${m.role}"><div class="ai-bubble">${formatReply(content)}</div></div>`;
+        }).join('')}
         ${st.busy ? `<div class="ai-msg is-assistant"><div class="ai-bubble is-typing">Düşünüyor...</div></div>` : ''}
+        ${lastFollowup ? `<button type="button" class="ai-followup-btn" data-action="ai-quick-prompt" data-prompt="${escapeHtml(lastFollowup)}">↳ ${escapeHtml(lastFollowup)}</button>` : ''}
       </div>`;
 
   const clearBtn = st.messages.length > 0
@@ -76,6 +100,7 @@ export function renderAiAssistantHtml(st: AiViewState): string {
       <div class="ai-title-wrap">
         <h1 class="ai-title">Yapay Zeka</h1>
         ${subjectPill}
+        ${pointsPill}
       </div>
       ${clearBtn}
     </header>

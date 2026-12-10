@@ -1,6 +1,8 @@
 import { registerActions } from '../../app/actions.ts';
+import { AI_QUERY_COST, getPoints, spendPoints } from '../../app/points.ts';
 import { dismissTransientOverlays } from '../../app/screen-guard.ts';
 import { onStateChange, state } from '../../app/state.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { askAiAssistant, type AiMessage } from './ai-store.ts';
 import { renderAiAssistantHtml } from './ai-view.ts';
 
@@ -30,8 +32,11 @@ function getSubjectLabel(): string {
 function render(): void {
   const el = getOverlay();
   if (!el) return;
+  const staff = isInstitutionalStaff(state.organization);
   el.innerHTML = renderAiAssistantHtml({
     subjectLabel: getSubjectLabel(),
+    points: staff ? null : getPoints(),
+    cost: AI_QUERY_COST,
     messages,
     busy,
     error,
@@ -51,6 +56,11 @@ function render(): void {
 
 async function sendPrompt(prompt: string): Promise<void> {
   if (busy || !prompt.trim()) return;
+  if (!isInstitutionalStaff(state.organization) && getPoints() < AI_QUERY_COST) {
+    error = `Yapay Zeka için ${AI_QUERY_COST} puan gerekir (mevcut: ${getPoints()}). Soru çözerek puan kazanabilirsin!`;
+    render();
+    return;
+  }
   const history = [...messages];
   messages = [...messages, { role: 'user', content: prompt }];
   busy = true;
@@ -62,6 +72,7 @@ async function sendPrompt(prompt: string): Promise<void> {
       subject: getSubjectLabel(),
       history,
     });
+    spendPoints(AI_QUERY_COST);
     messages = [...messages, { role: 'assistant', content: res.reply }];
   } catch (err) {
     error = err instanceof Error ? err.message : 'Yapay zeka şu an yanıt veremedi.';

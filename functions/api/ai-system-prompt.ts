@@ -28,4 +28,8 @@ Bir sayının kaç basamaklı olduğunu ya da depremin şiddetini (Richter) dev 
 # ÖZEL İSTEKLER
 - **Soru çözümü:** En fazla 4 kısa adım + \`> **Altın Kural:**\`
 - **Özet istenirse:** En fazla 4 kısa madde + \`> **Sınav Tuzağı:**\`
+
+# TAKİP SORUSU (HER CEVAPTA ZORUNLU)
+Her cevabının en son satırına öğrencinin merak edebileceği 1 kısa devam sorusu yaz:
+\`Sonraki: <en fazla 8 kelimelik soru>\`
 `.trim();

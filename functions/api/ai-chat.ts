@@ -25,7 +25,7 @@ function getEdgeCache(): Cache | null {
 }
 
 function buildCacheRequest(key: string): Request {
-  return new Request(`https://ai-cache.cenks.local/v4/${encodeURIComponent(key)}`, { method: 'GET' });
+  return new Request(`https://ai-cache.cenks.local/v5/${encodeURIComponent(key)}`, { method: 'GET' });
 }
 
 export async function onRequestPost(context: { request: Request; env?: AiEnv }): Promise<Response> {

@@ -1,4 +1,5 @@
 import { onStateChange, state, findQuestionById, type AnswerMarkedPayload } from '../../app/state.ts';
+import { addPoints, computeQuestionPoints, RANK_UP_POINT_BONUS, updatePointsUI } from '../../app/points.ts';
 import { getCourseEntry } from '../../data/course-catalog.ts';
 import { computeQuestionStarReward, formatStars, getSkyRank, renderSkyIconSvg } from '../../shared/sky-rank.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
@@ -38,11 +39,12 @@ export function initGamification(): void {
       closeSkyRankPopover();
     } else {
       updateStreakUI();
+      updatePointsUI();
     }
   };
   syncStaffClass();
   onStateChange('organization:changed', syncStaffClass);
-  onStateChange('study:changed', () => { resetComboState(); updateStreakUI(); });
+  onStateChange('study:changed', () => { resetComboState(); updateStreakUI(); updatePointsUI(); });
 
   onStateChange('answer:marked', (payload) => {
     if (!isAnswerMarkedPayload(payload) || payload.isReview || isInstitutionalStaff(state.organization)) return;
@@ -52,16 +54,20 @@ export function initGamification(): void {
   onStateChange('answer:marked', (payload) => {
     if (!isAnswerMarkedPayload(payload) || !payload.isCorrect || payload.isReview || isInstitutionalStaff(state.organization)) return;
     const wasRematch = state.rematchQuestionIds.has(payload.qid);
-    const earned = computeQuestionStarReward(resolveQuestionCredit(payload.qid), wasRematch);
+    const credit = resolveQuestionCredit(payload.qid);
+    const earned = computeQuestionStarReward(credit, wasRematch);
+    const earnedPoints = computeQuestionPoints(credit);
     const prevLayer = getSkyRank(state.waterStreak).layer;
     addStreakPoints(earned);
+    addPoints(earnedPoints);
     launchStarsToBank(payload.qid, earned);
     const nextRank = getSkyRank(state.waterStreak);
     if (nextRank.layer > prevLayer) {
+      addPoints(RANK_UP_POINT_BONUS);
       showComboToast({
         type: 'combo',
         title: `${nextRank.label}'a Yükseldin`,
-        subtitle: `${formatStars(nextRank.stars)} yıldız`,
+        subtitle: `${formatStars(nextRank.stars)} yıldız · +${RANK_UP_POINT_BONUS} puan`,
         icon: renderSkyIconSvg(nextRank.layer, 28),
         badgeClass: 'combo-tier',
         skyLayer: nextRank.layer,

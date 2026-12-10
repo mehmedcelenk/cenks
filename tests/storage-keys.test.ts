@@ -32,6 +32,7 @@ test('StorageKeys tarayıcıda kullanılan tam anahtar değerlerini korur', () =
     PENDING_ROOM_JOIN: 'aol_pending_room_join',
     YOUTUBE_CHANNELS: 'aol_youtube_channels',
     YOUTUBE_SAVED_VIDEOS: 'aol_youtube_saved_videos',
+    AI_POINTS: 'aol_ai_points_v1',
     BOOKLET_VIEW: 'aol_booklet_view_v1',
     STUDY_MODE: 'aol_study_mode_v1',
     DOCK_POSITION: 'aol_dock_position_v1',
