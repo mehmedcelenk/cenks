@@ -98,3 +98,25 @@
 .yt-more-btn:disabled { opacity: 0.6; cursor: default; }
 .yt-empty { text-align: center; padding: 48px 16px; color: var(--paper-text-muted); font-size: 14px; }
 .yt-empty.is-error { color: var(--danger-accent); }
+.yt-pill-btn.is-saved { border-color: var(--brand-accent); color: var(--brand-accent); }
+.yt-floating {
+  position: fixed; right: 16px; bottom: 84px; z-index: 1200;
+  border-radius: 14px; overflow: hidden; background: var(--paper-bg);
+  border: 1px solid var(--paper-border); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  width: min(400px, calc(100vw - 24px));
+}
+.yt-floating.is-sm { width: min(280px, calc(100vw - 24px)); }
+.yt-floating.is-md { width: min(420px, calc(100vw - 24px)); }
+.yt-floating.is-lg { width: min(620px, calc(100vw - 24px)); }
+.yt-float-bar {
+  display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+  background: color-mix(in srgb, var(--paper-bg) 92%, var(--brand-accent));
+  cursor: grab; user-select: none; touch-action: none;
+}
+.yt-float-bar:active { cursor: grabbing; }
+.yt-float-title { flex: 1; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yt-float-btn {
+  width: 26px; height: 26px; border: 0; border-radius: 50%; background: transparent;
+  color: var(--paper-text); font-size: 15px; cursor: pointer; display: grid; place-items: center;
+}
+.yt-float-btn:hover { background: color-mix(in srgb, var(--paper-text) 12%, transparent); }

@@ -7,12 +7,15 @@ import {
   handleAddChannel,
   handleLoadMore,
   handleRemoveChannel,
+  handleToggleSaveVideo,
   loadActiveChannel,
   loadActivePlaylist,
   reloadFeed,
   runChannelSearch,
   ytState,
 } from './youtube-controller.ts';
+import { openFloatingYoutubePlayer } from './youtube-floating.ts';
+import { getSavedYoutubeVideos } from './youtube-store.ts';
 import { renderYoutubeFeedHtml } from './youtube-view.ts';
 
 let initialized = false;
@@ -177,6 +180,18 @@ export function initYoutubeFeed(): void {
         el.textContent = 'Kopyalandı ✓';
         setTimeout(() => { el.textContent = 'Link'; }, 1500);
       }
+    },
+    'yt-toggle-save': (el) => {
+      const id = el.dataset.videoId || '';
+      if (id) handleToggleSaveVideo(id, render);
+    },
+    'yt-float-player': (el) => {
+      const id = el.dataset.videoId || '';
+      const all = [...getSavedYoutubeVideos(), ...ytState.feedVideos, ...ytState.channelVideos, ...ytState.playlistVideos, ...(ytState.searchResults ?? [])];
+      const video = all.find((v) => v.videoId === id);
+      if (!video) return;
+      openFloatingYoutubePlayer(video);
+      closeYoutubeFeed();
     },
     'yt-close-player': () => { ytState.playingId = null; render(); },
   });

@@ -9,9 +9,11 @@ import {
   fetchYoutubeFeed,
   filterYoutubeVideos,
   getSavedYoutubeChannels,
+  getSavedYoutubeVideos,
   loadOrgYoutubeChannels,
   removeSavedYoutubeChannel,
   searchChannelVideos,
+  toggleSavedYoutubeVideo,
   type YoutubeChannelMeta,
   type YoutubePlaylistItem,
   type YoutubeVideoItem,
@@ -59,6 +61,7 @@ export function buildYoutubeViewState(): YoutubeViewState {
   return {
     isOwner: canManageChannels(),
     channels: getSavedYoutubeChannels(),
+    savedVideos: getSavedYoutubeVideos(),
     channelsMeta: ytState.channelsMeta,
     videos: getVisibleVideos(),
     playlists: ytState.channelPlaylists,
@@ -215,6 +218,20 @@ export async function handleAddChannel(render: () => void): Promise<void> {
   if (input) input.value = '';
   ytState.statusMessage = res.synced ? 'Kanal eklendi ve tüm kurumla eşitlendi.' : 'Kanal eklendi (yerel).';
   void reloadFeed(render, false);
+}
+
+export function handleToggleSaveVideo(videoId: string, render: () => void): void {
+  const all = [
+    ...getSavedYoutubeVideos(),
+    ...ytState.feedVideos,
+    ...ytState.channelVideos,
+    ...ytState.playlistVideos,
+    ...(ytState.searchResults ?? []),
+  ];
+  const found = all.find((v) => v.videoId === videoId);
+  if (!found) return;
+  toggleSavedYoutubeVideo(found);
+  render();
 }
 
 export async function handleRemoveChannel(ch: string, render: () => void): Promise<void> {

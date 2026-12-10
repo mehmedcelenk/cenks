@@ -6,6 +6,7 @@ export type YoutubeChannelTab = 'videos' | 'playlists';
 export interface YoutubeViewState {
   readonly isOwner: boolean;
   readonly channels: readonly string[];
+  readonly savedVideos: readonly YoutubeVideoItem[];
   readonly channelsMeta: readonly YoutubeChannelMeta[];
   readonly videos: readonly YoutubeVideoItem[];
   readonly playlists: readonly YoutubePlaylistItem[];
@@ -63,6 +64,14 @@ function renderPlaylistCard(p: YoutubePlaylistItem): string {
   </button>`;
 }
 
+function renderSavedRail(savedVideos: readonly YoutubeVideoItem[], playingId: string | null, watchedIds?: ReadonlySet<string>): string {
+  if (savedVideos.length === 0) return '';
+  return `<section class="yt-channel-row">
+    <div class="yt-channel-head" style="cursor:default;"><span>★ Kaydedilen Videolar</span><span class="yt-channel-more">${savedVideos.length}</span></div>
+    <div class="yt-rail">${savedVideos.map((v) => renderVideoCard(v, playingId, true, Boolean(watchedIds?.has(v.videoId)))).join('')}</div>
+  </section>`;
+}
+
 function renderChannelRails(videos: readonly YoutubeVideoItem[], playingId: string | null, watchedIds?: ReadonlySet<string>): string {
   const byChannel = new Map<string, { title: string; items: YoutubeVideoItem[] }>();
   for (const v of videos) {
@@ -85,8 +94,11 @@ function renderChannelRails(videos: readonly YoutubeVideoItem[], playingId: stri
 function renderPlayer(st: YoutubeViewState): string {
   if (!st.playingId) return '';
   const idx = st.videos.findIndex((v) => v.videoId === st.playingId);
-  const playing = idx >= 0 ? st.videos[idx] : null;
+  const playing = idx >= 0
+    ? st.videos[idx]
+    : st.savedVideos.find((v) => v.videoId === st.playingId) ?? null;
   if (!playing) return '';
+  const isSaved = st.savedVideos.some((v) => v.videoId === playing.videoId);
   const hasPrev = idx > 0;
   const hasNext = idx >= 0 && idx < st.videos.length - 1;
   const prevId = hasPrev ? st.videos[idx - 1].videoId : '';
@@ -109,6 +121,8 @@ function renderPlayer(st: YoutubeViewState): string {
       <div class="yt-player-actions">
         ${hasPrev ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(prevId)}" title="Önceki video">‹ Önceki</button>` : ''}
         ${hasNext ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(nextId)}" title="Sonraki video">Sonraki ›</button>` : ''}
+        <button type="button" class="yt-pill-btn ${isSaved ? 'is-saved' : ''}" data-action="yt-toggle-save" data-video-id="${escapeHtml(playing.videoId)}" title="${isSaved ? 'Kayıttan çıkar' : 'Videoyu kaydet'}">${isSaved ? '★ Kaydedildi' : '☆ Kaydet'}</button>
+        <button type="button" class="yt-pill-btn" data-action="yt-float-player" data-video-id="${escapeHtml(playing.videoId)}" title="Yüzen pencerede izle">⧉ Yüzen</button>
         <button type="button" class="yt-pill-btn" data-action="open-ai-assistant" data-prompt="${escapeHtml(`"${playing.title}" ders videosunun konusunu 5 maddede özetle`)}" title="Yapay Zeka ile özetle">✨ AI Özet</button>
         <button type="button" class="yt-pill-btn" data-action="yt-copy-link" data-url="${escapeHtml(ytHref)}" title="Linki kopyala">Link</button>
         <a class="yt-pill-btn" href="${ytHref}" target="_blank" rel="noopener noreferrer" title="YouTube'da aç">YouTube ↗</a>
@@ -166,7 +180,8 @@ export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
   } else if (st.activeChannelId || st.activePlaylistId || st.query.trim()) {
     bodyHtml = `<div class="yt-grid">${st.videos.map((v) => renderVideoCard(v, st.playingId, false, Boolean(st.watchedIds?.has(v.videoId)))).join('')}</div>`;
   } else {
-    bodyHtml = renderChannelRails(st.videos, st.playingId, st.watchedIds);
+    bodyHtml = renderSavedRail(st.savedVideos, st.playingId, st.watchedIds)
+      + renderChannelRails(st.videos, st.playingId, st.watchedIds);
   }
 
   const loadMoreHtml = st.hasMore && !st.loading && !st.query.trim() && (st.activeChannelId || st.activePlaylistId)

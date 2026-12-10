@@ -38,6 +38,22 @@ export function getSavedYoutubeChannels(): string[] {
   return readJson(StorageKeys.YOUTUBE_CHANNELS, isStringArray, []);
 }
 
+function isVideoArray(v: unknown): v is YoutubeVideoItem[] {
+  return Array.isArray(v) && v.every((item) => item && typeof item === 'object' && typeof (item as YoutubeVideoItem).videoId === 'string');
+}
+
+export function getSavedYoutubeVideos(): YoutubeVideoItem[] {
+  return readJson(StorageKeys.YOUTUBE_SAVED_VIDEOS, isVideoArray, []);
+}
+
+export function toggleSavedYoutubeVideo(video: YoutubeVideoItem): YoutubeVideoItem[] {
+  const list = getSavedYoutubeVideos();
+  const exists = list.some((v) => v.videoId === video.videoId);
+  const next = exists ? list.filter((v) => v.videoId !== video.videoId) : [video, ...list].slice(0, 60);
+  writeJson(StorageKeys.YOUTUBE_SAVED_VIDEOS, next);
+  return next;
+}
+
 function writeLocalChannels(list: string[]): void {
   writeJson(StorageKeys.YOUTUBE_CHANNELS, list);
 }
