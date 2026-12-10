@@ -67,9 +67,14 @@ export function initOrgAutoJoin(): void {
       const created = await startOrganizationRoom(session, roomName);
       if (created) {
         leftOrgRoomIds.delete(created.roomId);
-        await roomService.joinRoom({ roomId: created.roomId });
-        notifyStateChange('classroom:rooms-changed');
-        showRoomToast('Kurum sınıfı başladı', `${created.roomName} · Öğrenciler otomatik katılacak.`);
+        try {
+          await roomService.joinRoom({ roomId: created.roomId });
+          notifyStateChange('classroom:rooms-changed');
+          showRoomToast('Kurum sınıfı başladı', `${created.roomName} · Öğrenciler otomatik katılacak.`);
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : 'Odaya bağlanılamadı.';
+          showRoomToast('Sınıfa bağlanılamadı', msg);
+        }
         return;
       }
       try {

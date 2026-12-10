@@ -154,7 +154,9 @@ export async function classroomRpc(
       const message = record(body) && typeof body.message === 'string' ? body.message : '';
       const code = Object.keys(messages).find(candidate => message === candidate)
         ?? (response.status === 401 ? 'AUTH_REQUIRED' : response.status === 403 ? 'FORBIDDEN' : 'SERVER_ERROR');
-      throw new ClassroomError(code, messages[code] ?? 'Sınıfa bağlanılamadı. Yeniden deneyin.');
+      if (code === 'SERVER_ERROR') console.error('[Classroom RPC]', name, response.status, body);
+      const detail = code === 'SERVER_ERROR' && message ? ` (${message})` : '';
+      throw new ClassroomError(code, (messages[code] ?? 'Sınıfa bağlanılamadı. Yeniden deneyin.') + detail);
     }
     return response.status === 204 ? null : await response.json();
   } catch (error) {
