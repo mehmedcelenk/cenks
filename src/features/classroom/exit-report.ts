@@ -15,7 +15,12 @@ export interface StudentExitSummary {
   readonly flags: readonly string[];
 }
 
-const REPORT_WINDOW_MS = 60 * 60 * 1000;
+export interface ReportRenderOptions {
+  readonly range?: string;
+  readonly openIds?: ReadonlySet<string>;
+}
+
+const HOUR_MS = 60 * 60 * 1000;
 const SEVERITY_RANK: Readonly<Record<ReportSeverity, number>> = { critical: 2, warn: 1, good: 0 };
 
 function isExitEvent(type: RoomFeedItem['type']): boolean {
@@ -52,16 +57,22 @@ function buildFlags(exitCount: number, leaveCount: number, totalAwayMs: number, 
   return flags;
 }
 
-/** Son 1 saatteki olaylardan her öğrencinin odak raporunu ve önem derecesini (yeşil/sarı/kırmızı) hesaplar. */
-export function buildExitReport(state: RoomState, now = Date.now(), windowMs = REPORT_WINDOW_MS): StudentExitSummary[] {
-  const cutoff = now - windowMs;
-  const map = new Map<string, { name: string; exitCount: number; leaveCount: number; totalAwayMs: number; maxAwayMs: number; awaySince: number | null }>();
+function getSessionStartMs(state: RoomState, now: number): number {
+  let minTs = now;
+  for (const item of state.feedItems) {
+    if (item.timestamp > 0 && item.timestamp < minTs) minTs = item.timestamp;
+  }
+  return minTs;
+}
 
+export function buildExitReportInBounds(state: RoomState, startMs: number, endMs: number): StudentExitSummary[] {
+  const map = new Map<string, { name: string; exitCount: number; leaveCount: number; totalAwayMs: number; maxAwayMs: number; awaySince: number | null }>();
   for (const s of Object.values(state.studentStats)) {
     map.set(s.id, { name: s.name, exitCount: 0, leaveCount: 0, totalAwayMs: 0, maxAwayMs: 0, awaySince: null });
   }
-
-  const ordered = [...state.feedItems].filter(item => item.timestamp >= cutoff).sort((a, b) => a.timestamp - b.timestamp);
+  const ordered = [...state.feedItems]
+    .filter(item => item.timestamp >= startMs && item.timestamp <= endMs)
+    .sort((a, b) => a.timestamp - b.timestamp);
 
   for (const item of ordered) {
     const rec = map.get(item.studentId) ?? { name: item.studentName, exitCount: 0, leaveCount: 0, totalAwayMs: 0, maxAwayMs: 0, awaySince: null };
@@ -86,7 +97,7 @@ export function buildExitReport(state: RoomState, now = Date.now(), windowMs = R
     let max = rec.maxAwayMs;
     const currentlyAway = rec.awaySince !== null;
     if (rec.awaySince !== null) {
-      const openDur = Math.max(0, now - rec.awaySince);
+      const openDur = Math.max(0, endMs - rec.awaySince);
       total += openDur;
       if (openDur > max) max = openDur;
     }
@@ -103,14 +114,48 @@ export function buildExitReport(state: RoomState, now = Date.now(), windowMs = R
   });
 }
 
-export function renderExitReportHtml(state: RoomState, now = Date.now()): string {
-  const rows = buildExitReport(state, now);
-  if (rows.length === 0) return '<div class="exit-log-empty">Son 1 saatte kayıtlı katılımcı yok.</div>';
+/** Son 1 saatteki (veya belirtilen penceredeki) olaylardan her öğrencinin odak raporunu hesaplar. */
+export function buildExitReport(state: RoomState, now = Date.now(), windowMs = HOUR_MS): StudentExitSummary[] {
+  return buildExitReportInBounds(state, now - windowMs, now);
+}
 
-  return rows.map(r => {
+export function renderExitReportHtml(state: RoomState, now = Date.now(), opts: ReportRenderOptions = {}): string {
+  const range = opts.range || '1h';
+  const openIds = opts.openIds ?? new Set<string>();
+  const sessionStart = getSessionStartMs(state, now);
+  const packetCount = Math.max(1, Math.ceil(Math.max(1, now - sessionStart) / HOUR_MS));
+
+  let startMs = now - HOUR_MS;
+  let endMs = now;
+  if (range === '2h') startMs = now - 2 * HOUR_MS;
+  else if (range === 'all') startMs = 0;
+  else if (range.startsWith('p')) {
+    const idx = Math.max(1, Number(range.slice(1)) || 1) - 1;
+    startMs = sessionStart + idx * HOUR_MS;
+    endMs = Math.min(now, startMs + HOUR_MS);
+  }
+
+  const pills: Array<{ id: string; label: string }> = [
+    { id: '1h', label: 'Son 1 sa' },
+    { id: '2h', label: 'Son 2 sa' },
+    { id: 'all', label: 'Tümü' },
+  ];
+  for (let i = 1; i <= Math.min(packetCount, 6); i++) {
+    pills.push({ id: `p${i}`, label: `${i}. Paket` });
+  }
+
+  const toolbar = `<div class="report-range-bar" role="tablist" aria-label="Rapor aralığı">
+    ${pills.map(p => `<button type="button" class="btn-room-tool ${range === p.id ? 'is-active' : ''}" data-report-range="${p.id}">${p.label}</button>`).join('')}
+  </div>`;
+
+  const rows = buildExitReportInBounds(state, startMs, endMs);
+  if (rows.length === 0) return `${toolbar}<div class="exit-log-empty">Bu aralıkta kayıtlı katılımcı yok.</div>`;
+
+  const body = rows.map(r => {
     const label = r.severity === 'critical' ? 'Çok sıkıntılı' : r.severity === 'warn' ? 'Problemli' : 'İyi';
     const items = r.flags.map(f => `<li>${escapeHtml(f)}</li>`).join('');
-    return `<details class="report-student-row is-${r.severity}">
+    const openAttr = openIds.has(r.userId) ? ' open' : '';
+    return `<details class="report-student-row is-${r.severity}" data-report-user="${escapeHtml(r.userId)}"${openAttr}>
       <summary class="report-student-summary">
         <span class="report-dot is-${r.severity}" title="${label}" aria-label="${label}"></span>
         <span class="stat-name">${escapeHtml(r.name)}</span>
@@ -118,4 +163,6 @@ export function renderExitReportHtml(state: RoomState, now = Date.now()): string
       <ul class="report-student-details">${items}</ul>
     </details>`;
   }).join('');
+
+  return `${toolbar}${body}`;
 }

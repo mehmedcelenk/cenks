@@ -33,11 +33,15 @@ export function renderLeaderboardHtml(
     const total = student.correctCount + student.incorrectCount;
     const dot = presenceDot(student);
     const isSelf = selfUserId && student.id === selfUserId;
+    const hostIcon = student.isHost
+      ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+    const kickIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
     const hostBtn = canKick && !isSelf
-      ? `<button type="button" class="btn-room-tool btn-host-toggle" data-action="room-toggle-host" data-target-user-id="${escapeHtml(student.id)}" data-next-host="${student.isHost ? 'false' : 'true'}">${student.isHost ? 'Hostluğu Al' : 'Host Yap'}</button>`
+      ? `<button type="button" class="btn-room-tool btn-host-toggle ${student.isHost ? 'is-active' : ''}" data-action="room-toggle-host" data-target-user-id="${escapeHtml(student.id)}" data-next-host="${student.isHost ? 'false' : 'true'}" title="${student.isHost ? 'Hostluğu Al' : 'Host Yap'}" aria-label="${student.isHost ? 'Hostluğu Al' : 'Host Yap'}">${hostIcon}</button>`
       : '';
     const kickBtn = canKick && !isSelf
-      ? `<button type="button" class="btn-kick-member" data-action="room-kick-member" data-target-user-id="${escapeHtml(student.id)}" title="Odadan çıkar" aria-label="${escapeHtml(student.name)} kişisini odadan çıkar">Çıkar</button>`
+      ? `<button type="button" class="btn-kick-member" data-action="room-kick-member" data-target-user-id="${escapeHtml(student.id)}" title="Odadan çıkar" aria-label="${escapeHtml(student.name)} kişisini odadan çıkar">${kickIcon}</button>`
       : '';
     const avatarHtml = student.avatarId ? renderAvatarSvg(student.avatarId, 24) : '';
     return `

@@ -34,6 +34,7 @@ export function initRoomFeature(): void {
   initialized = true;
   consumePendingRoomJoinFromUrl();
   initFocusTracker();
+  initTeacherDrawerDrag();
   setupRoomEvents({
     toggleRoomDrawer,
     closeTeacherDrawer,
@@ -205,6 +206,35 @@ export function toggleRoomDrawer(): void {
     drawer.style.display = nextOpen ? 'flex' : 'none';
     if (nextOpen) void syncPushButtonState();
   }
+}
+
+function initTeacherDrawerDrag(): void {
+  const card = document.querySelector<HTMLElement>('.teacher-drawer-card');
+  const header = card?.querySelector<HTMLElement>('.teacher-drawer-header');
+  if (!card || !header) return;
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let offsetX = 0;
+  let offsetY = 0;
+  header.style.cursor = 'grab';
+  header.addEventListener('pointerdown', (e) => {
+    if ((e.target as HTMLElement | null)?.closest('button')) return;
+    dragging = true;
+    startX = e.clientX - offsetX;
+    startY = e.clientY - offsetY;
+    header.style.cursor = 'grabbing';
+    header.setPointerCapture?.(e.pointerId);
+  });
+  header.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    offsetX = e.clientX - startX;
+    offsetY = e.clientY - startY;
+    card.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+  });
+  const stop = () => { dragging = false; header.style.cursor = 'grab'; };
+  header.addEventListener('pointerup', stop);
+  header.addEventListener('pointercancel', stop);
 }
 
 export function closeTeacherDrawer(): void {

@@ -3,6 +3,12 @@ import { renderExitReportHtml } from './exit-report.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import type { FeedEventType, RoomFeedItem, RoomState } from './types.ts';
 
+const REPORT_REFRESH_MS = 60_000;
+let activeReportRange = '1h';
+let lastReportRenderAt = 0;
+let lastReportRoomId: string | null = null;
+let reportClickBound = false;
+
 const eventLabels: Record<FeedEventType, { text: string; icon: string; className: string }> = {
   JOIN: { text: 'sınıfa katıldı', icon: '🟢', className: 'row-success' },
   LEAVE: { text: 'sınıftan ayrıldı', icon: '🔴', className: 'row-danger' },
@@ -45,9 +51,35 @@ function renderFeedRow(item: RoomFeedItem): string {
   </div>`;
 }
 
-export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = false): void {
+function renderReportNow(state: RoomState, reportList: HTMLElement): void {
+  const openIds = new Set<string>();
+  reportList.querySelectorAll<HTMLDetailsElement>('details[open][data-report-user]').forEach(el => {
+    const uid = el.dataset.reportUser;
+    if (uid) openIds.add(uid);
+  });
+  reportList.innerHTML = renderExitReportHtml(state, Date.now(), { range: activeReportRange, openIds });
+  lastReportRenderAt = Date.now();
+  lastReportRoomId = state.roomId;
+}
+
+export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = false, forceReport = false): void {
   const list = document.getElementById('teacherStatsList');
   if (list) list.innerHTML = renderLeaderboardHtml(Object.values(state.studentStats), selfUserId, canKick);
+
   const reportList = document.getElementById('teacherReportList');
-  if (reportList) reportList.innerHTML = renderExitReportHtml(state);
+  if (!reportList) return;
+  if (!reportClickBound) {
+    reportClickBound = true;
+    reportList.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-report-range]');
+      if (!btn?.dataset.reportRange) return;
+      activeReportRange = btn.dataset.reportRange;
+      renderReportNow(state, reportList);
+    });
+  }
+  const now = Date.now();
+  const roomChanged = state.roomId !== lastReportRoomId;
+  if (forceReport || roomChanged || !reportList.innerHTML || now - lastReportRenderAt >= REPORT_REFRESH_MS) {
+    renderReportNow(state, reportList);
+  }
 }

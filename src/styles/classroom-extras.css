@@ -186,4 +186,7 @@
 .q-draw-btn.is-primary { border: 0; background: var(--brand-accent); color: #fff; }
 .btn-companion-icon.is-drawing-available { color: var(--brand-accent); }
 body.in-room .guest-study-status, body.in-room .online-org-tip { display: none !important; }
+.report-range-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.report-range-bar .btn-room-tool.is-active { background: var(--brand-accent); color: #fff; border-color: var(--brand-accent); }
+.teacher-action-group .btn-room-ctrl { display: inline-flex; align-items: center; justify-content: center; }
 @media print { .mini-room-qr, .q-draw-toolbar, .room-choice-dist-bar { display: none !important; } }

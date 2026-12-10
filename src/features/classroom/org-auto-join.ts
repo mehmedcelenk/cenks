@@ -59,30 +59,38 @@ export function initOrgAutoJoin(): void {
     (pollTimer as unknown as { unref?: () => void }).unref?.();
   }
   registerActions({
-    'start-org-room': async () => {
+    'start-org-room': async (el) => {
       if (!appState.organization || !canUseInstitutionalFeature(appState.organization, 'classroom_manage')) return;
-      const session = await ensureFreshSession();
-      if (!session) return;
-      const roomName = appState.organization.name;
-      const created = await startOrganizationRoom(session, roomName);
-      if (created) {
-        leftOrgRoomIds.delete(created.roomId);
-        try {
-          await roomService.joinRoom({ roomId: created.roomId });
-          notifyStateChange('classroom:rooms-changed');
-          showRoomToast('Kurum sınıfı başladı', `${created.roomName} · Öğrenciler otomatik katılacak.`);
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : 'Odaya bağlanılamadı.';
-          showRoomToast('Sınıfa bağlanılamadı', msg);
-        }
-        return;
-      }
+      const btn = el instanceof HTMLButtonElement ? el : null;
+      if (btn?.disabled) return;
+      if (btn) { btn.disabled = true; btn.classList.add('is-loading'); }
+      showRoomToast('Sınıf başlatılıyor…', 'Lütfen bekleyin.');
       try {
-        await roomService.createRoom(roomName);
-        notifyStateChange('classroom:rooms-changed');
-        showRoomToast('Sınıf başladı', roomName);
-      } catch {
-        showRoomToast('Sınıf başlatılamadı', 'Bağlantıyı kontrol edip tekrar deneyin.');
+        const session = await ensureFreshSession();
+        if (!session) return;
+        const roomName = appState.organization.name;
+        const created = await startOrganizationRoom(session, roomName);
+        if (created) {
+          leftOrgRoomIds.delete(created.roomId);
+          try {
+            await roomService.joinRoom({ roomId: created.roomId });
+            notifyStateChange('classroom:rooms-changed');
+            showRoomToast('Kurum sınıfı başladı', `${created.roomName} · Öğrenciler otomatik katılacak.`);
+          } catch (err) {
+            const msg = err instanceof Error ? err.message : 'Odaya bağlanılamadı.';
+            showRoomToast('Sınıfa bağlanılamadı', msg);
+          }
+          return;
+        }
+        try {
+          await roomService.createRoom(roomName);
+          notifyStateChange('classroom:rooms-changed');
+          showRoomToast('Sınıf başladı', roomName);
+        } catch {
+          showRoomToast('Sınıf başlatılamadı', 'Bağlantıyı kontrol edip tekrar deneyin.');
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.classList.remove('is-loading'); }
       }
     },
     'start-org-room-custom': async () => {

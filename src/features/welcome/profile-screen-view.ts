@@ -151,9 +151,16 @@ function renderAccountGroup(subjects: readonly ProfileSubjectItem[]): string {
     ${CHEVRON_SVG}
   </button>`;
 
+  const pushRow = !guest
+    ? `<div class="ps-row">
+        <span class="ps-row-label">Arka Plan Bildirimleri</span>
+        <button type="button" class="ps-theme-btn" id="btnRoomPushToggle" data-action="room-toggle-push" aria-pressed="false">Aç / Kapa</button>
+      </div>`
+    : '';
+
   return `<section class="ps-group" aria-label="Hesap bilgileri">
     <h3 class="ps-group-title">Hesap</h3>
-    <div class="ps-inset-card">${passRow}${passEditor}${resetRow}${renderResetMarksPanelHtml(subjects)}</div>
+    <div class="ps-inset-card">${passRow}${passEditor}${pushRow}${resetRow}${renderResetMarksPanelHtml(subjects)}</div>
   </section>`;
 }
 
