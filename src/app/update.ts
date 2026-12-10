@@ -12,7 +12,6 @@ let initialized = false;
 export function initAppUpdate(room: RoomStatus): void {
   if (initialized || !release) return;
   initialized = true;
-  const attemptedRelease = new URL(window.location.href).searchParams.get('_app_release');
   let available = '';
   let checking = false;
   let notice: HTMLElement | null = null;
@@ -30,8 +29,20 @@ export function initAppUpdate(room: RoomStatus): void {
     return Boolean(state.roomId) || state.connection === 'connecting';
   }
 
-  function reload(): void {
+  async function reload(): Promise<void> {
     if (!available || busy()) return;
+    try {
+      if ('caches' in window) {
+        const keys = await window.caches.keys();
+        await Promise.all(keys.map(k => window.caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.update().catch(() => {})));
+      }
+    } catch {
+      // Cache temizleme başarısız olsa da zorla yenile.
+    }
     const url = new URL(window.location.href);
     url.searchParams.set('_app_release', available);
     url.searchParams.set('_app_reload', String(Date.now()));
@@ -40,29 +51,34 @@ export function initAppUpdate(room: RoomStatus): void {
 
   function render(): void {
     if (!available) return;
+    const isBusy = busy();
     if (!notice) {
       notice = document.createElement('aside');
       notice.className = 'app-update';
-      notice.setAttribute('role', 'status');
-      notice.setAttribute('aria-live', 'polite');
+      notice.setAttribute('role', 'dialog');
+      notice.setAttribute('aria-modal', 'true');
+      const card = document.createElement('div');
+      card.className = 'app-update__card';
       const message = document.createElement('span');
       message.className = 'app-update__message';
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = 'Güncelle';
-      button.addEventListener('click', reload);
-      notice.append(message, button);
+      button.addEventListener('click', () => { void reload(); });
+      card.append(message, button);
+      notice.append(card);
       document.body.append(notice);
     }
+    notice.classList.toggle('is-blocking', !isBusy);
     const message = notice.querySelector<HTMLElement>('.app-update__message');
     const button = notice.querySelector<HTMLButtonElement>('button');
-    if (message) message.textContent = busy()
-      ? 'Yeni sürüm hazır. Sınıf oturumu bittikten sonra güncelleyebilirsiniz.'
-      : 'Yeni sürüm hazır.';
-    if (button) button.disabled = busy();
+    if (message) message.textContent = isBusy
+      ? 'Yeni sürüm hazır. Sınıf bittikten sonra güncelleyebilirsin.'
+      : 'Yeni sürüm hazır. Devam etmek için güncelle.';
+    if (button) button.disabled = isBusy;
   }
 
-  async function check(autoReload: boolean): Promise<void> {
+  async function check(): Promise<void> {
     if (checking || document.hidden) return;
     checking = true;
     try {
@@ -75,20 +91,18 @@ export function initAppUpdate(room: RoomStatus): void {
         || !/^[0-9a-f-]{36}$/i.test(data.release)) return;
       available = data.release === release ? '' : data.release;
       if (!available) { notice?.remove(); notice = null; cleanUpdateQueryParams(); return; }
-      // A stale HTML response must never create an automatic reload loop.
-      if (autoReload && !busy() && attemptedRelease !== available) reload();
-      else { cleanUpdateQueryParams(); render(); }
+      cleanUpdateQueryParams();
+      render();
     } catch {
       // Offline and temporary deployment errors are retried on the next check.
     } finally { checking = false; }
   }
 
   room.subscribe(() => {
-    if (available && !busy() && attemptedRelease !== available) reload();
-    else render();
+    if (available) render();
   });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) void check(true); });
-  window.addEventListener('online', () => { void check(true); });
-  window.setInterval(() => { void check(true); }, interval);
-  void check(true);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) void check(); });
+  window.addEventListener('online', () => { void check(); });
+  window.setInterval(() => { void check(); }, interval);
+  void check();
 }

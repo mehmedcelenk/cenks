@@ -54,8 +54,9 @@ export function initOrgAutoJoin(): void {
       if (!document.hidden) void tryAutoJoinOrgRoom();
     });
   }
-  if (!pollTimer) {
+  if (typeof window !== 'undefined' && !pollTimer) {
     pollTimer = setInterval(() => { void tryAutoJoinOrgRoom(); }, ORG_POLL_MS);
+    (pollTimer as unknown as { unref?: () => void }).unref?.();
   }
   registerActions({
     'start-org-room': async () => {
