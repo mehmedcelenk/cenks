@@ -1,6 +1,7 @@
 import { registerActions } from '../../app/actions.ts';
 import { dismissTransientOverlays } from '../../app/screen-guard.ts';
 import { onStateChange, state } from '../../app/state.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import {
   addSavedYoutubeChannel,
   fetchYoutubeFeedVideos,
@@ -33,8 +34,8 @@ function getOverlay(): HTMLElement | null {
   return el;
 }
 
-function isOwner(): boolean {
-  return state.organization?.role === 'owner';
+function canManageChannels(): boolean {
+  return isInstitutionalStaff(state.organization);
 }
 
 function render(): void {
@@ -43,7 +44,7 @@ function render(): void {
   const activeElId = document.activeElement?.id || '';
   const channels = getSavedYoutubeChannels();
   el.innerHTML = renderYoutubeFeedHtml({
-    isOwner: isOwner(),
+    isOwner: canManageChannels(),
     channels,
     videos: filterYoutubeVideos(videos, query),
     query,
@@ -100,7 +101,7 @@ async function reloadVideos(): Promise<void> {
 }
 
 function handleAddChannel(): void {
-  if (!isOwner()) return;
+  if (!canManageChannels()) return;
   const input = document.getElementById('ytChannelInput') as HTMLInputElement | null;
   const val = input?.value.trim() || '';
   if (!val) return;
@@ -131,16 +132,18 @@ export function initYoutubeFeed(): void {
   initialized = true;
   onStateChange('welcome:home', closeYoutubeFeed);
   onStateChange('study:changed', closeYoutubeFeed);
+  onStateChange('booklet:refresh', closeYoutubeFeed);
+  if (typeof document !== 'undefined') {
+    document.addEventListener('screen:transition', closeYoutubeFeed);
+    document.addEventListener('profile-screen:opening', closeYoutubeFeed);
+  }
   registerActions({
-    'open-ai-assistant': () => {
-      if (typeof window !== 'undefined') window.alert('Yapay Zeka yakında burada olacak.');
-    },
     'open-youtube-feed': () => openYoutubeFeed(),
     'close-youtube-feed': () => closeYoutubeFeed(),
-    'yt-toggle-add': () => { if (!isOwner()) return; addOpen = !addOpen; render(); },
+    'yt-toggle-add': () => { if (!canManageChannels()) return; addOpen = !addOpen; render(); },
     'yt-add-channel': () => handleAddChannel(),
     'yt-remove-channel': (el) => {
-      if (!isOwner()) return;
+      if (!canManageChannels()) return;
       const ch = el.dataset.channel || '';
       if (!ch) return;
       removeSavedYoutubeChannel(ch);
