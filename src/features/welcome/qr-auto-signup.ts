@@ -64,7 +64,7 @@ export async function autoRegisterFromQrIfNeeded(): Promise<boolean> {
   try {
     const username = await pickAvailableUsername();
     const password = generateMeaningfulPassword();
-    const email = `${username}@users.anlatansorular.com`;
+    const email = `${username}@users.cenks.hiyel.studio`;
     const res = await signUpWithEmail(email, password, username, '');
     if (res.error || !res.data) return false;
     pendingCreds = { username, password };

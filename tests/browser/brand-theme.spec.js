@@ -7,7 +7,7 @@ test('yeni ad görünür, ilk açılış koyudur ve açık tema seçimi korunur'
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto('/');
   await expect(page).toHaveTitle(/ANLATAN SORULAR/);
-  await expect(page.locator('#welcomePortal h1')).toHaveText('anlatansorular.com');
+  await expect(page.locator('#welcomePortal h1')).toHaveText('cenks.hiyel.studio');
   const heading = await page.locator('#welcomePortal h1').boundingBox();
   expect(heading.x).toBeGreaterThanOrEqual(0);
   expect(heading.x + heading.width).toBeLessThanOrEqual(320);

@@ -24,8 +24,8 @@ function makeStudent(overrides: Partial<StudentStats> = {}): StudentStats {
 
 test('buildRoomJoinUrl oturum ID ile ?oda= linki üretir', () => {
   assert.equal(
-    buildRoomJoinUrl('11111111-1111-4111-8111-111111111111', 'https://anlatansorular.com/'),
-    'https://anlatansorular.com/?oda=11111111-1111-4111-8111-111111111111',
+    buildRoomJoinUrl('11111111-1111-4111-8111-111111111111', 'https://cenks.hiyel.studio/'),
+    'https://cenks.hiyel.studio/?oda=11111111-1111-4111-8111-111111111111',
   );
 });
 

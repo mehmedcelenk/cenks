@@ -194,7 +194,7 @@ export async function submitAuth(): Promise<void> {
   try {
     const isSignupFlow = authMode === 'signup';
     const cleanUser = username.toLowerCase();
-    const signupEmail = `${cleanUser}@users.anlatansorular.com`;
+    const signupEmail = `${cleanUser}@users.cenks.hiyel.studio`;
     const combinedDisplay = formatUserIdentity(fullName, cleanUser);
     const res = authMode === 'signin'
       ? await signInWithEmail(identifier, password)

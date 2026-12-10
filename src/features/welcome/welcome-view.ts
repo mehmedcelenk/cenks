@@ -35,7 +35,7 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
     <div class="welcome-card">
       <header class="welcome-header">
         <p class="welcome-bismillah" lang="ar" dir="rtl">بسم الله</p>
-        <h1>anlatansorular.com</h1>
+        <h1>cenks.hiyel.studio</h1>
         <p class="welcome-version" aria-label="Sürüm">v2.4</p>
       </header>
 

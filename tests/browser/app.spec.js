@@ -36,7 +36,7 @@ test('karşılama portalı ilk açılışı sade tutar ve program seçimini ders
   await page.goto('/');
 
   await expect(page.locator('#welcomePortal')).toBeVisible();
-  await expect(page.locator('#welcomePortal h1')).toHaveText('anlatansorular.com');
+  await expect(page.locator('#welcomePortal h1')).toHaveText('cenks.hiyel.studio');
   await expect(page.locator('.welcome-kicker')).toHaveCount(0);
   await expect(page.locator('#welcomeUserName')).toHaveCount(0);
   await expect(page.locator('[data-action="welcome-start-single"]')).toHaveCount(0);

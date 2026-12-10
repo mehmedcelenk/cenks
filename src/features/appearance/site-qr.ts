@@ -1,4 +1,4 @@
-const siteUrl = 'https://anlatansorular.surge.sh/';
+const siteUrl = 'https://cenks.hiyel.studio/';
 const qrImageUrl = new URL('./site-qr.svg', import.meta.url).href;
 
 export function showSiteQr(): void {
@@ -13,7 +13,7 @@ export function showSiteQr(): void {
         <h2 id="site-qr-title">Karekod ile aç</h2>
         <p>Telefonunun kamerasını karekoda tut.</p>
         <img src="${qrImageUrl}" alt="Anlatan Sorular web sitesine giden karekod" width="370" height="370">
-        <a href="${siteUrl}">anlatansorular.surge.sh</a>
+        <a href="${siteUrl}">cenks.hiyel.studio</a>
       </div>`;
     const currentDialog = dialog;
     dialog.querySelector('button')?.addEventListener('click', () => currentDialog.close());
