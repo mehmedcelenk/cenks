@@ -1,6 +1,6 @@
 import { state } from './state.ts';
 import { readString, writeString } from './storage.ts';
-import { isInstitutionalPlanActive, isInstitutionalStaff } from '../shared/entitlements.ts';
+import { isInstitutionalStaff } from '../shared/entitlements.ts';
 import { StorageKeys } from '../shared/storage-keys.ts';
 
 export const AI_QUERY_COST = 20;
@@ -10,7 +10,7 @@ export const RANK_UP_POINT_BONUS = 100;
 export const COIN_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 3.5a2.5 2.5 0 0 1-5 0"/></svg>';
 
 export function hasUnlimitedPoints(): boolean {
-  return isInstitutionalStaff(state.organization) || isInstitutionalPlanActive(state.organization);
+  return isInstitutionalStaff(state.organization);
 }
 
 export function computeQuestionPoints(credit?: number): number {
