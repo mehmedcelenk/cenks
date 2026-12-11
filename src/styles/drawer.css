@@ -1,3 +1,18 @@
 @import './drawer-layout.css';
 @import './drawer-search.css';
 
+
+/* SS3: Kitap kapağı hissi (ders & dönem seçici) */
+.drawer-subject-row {
+  border-left: 5px solid var(--brand-accent) !important;
+  border-radius: 4px 12px 12px 4px !important;
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.08), 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* SS2: Sınav kağıdı / yaprak hissi (çıkmış sınav dönemleri) */
+.drawer-topic-list .topic-item,
+.drawer-topic-list .exam-period-item {
+  border-radius: 3px 8px 8px 3px;
+  border-left: 3px solid color-mix(in srgb, var(--paper-text) 24%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--paper-bg) 97%, #fff), var(--paper-bg));
+}

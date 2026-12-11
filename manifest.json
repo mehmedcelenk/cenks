@@ -1,7 +1,7 @@
 {
-  "name": "ANLATAN SORULAR — Dijital Sınav Kitapçığı",
-  "short_name": "ANLATAN SORULAR",
-  "description": "ANLATAN SORULAR — Dijital Sınav ve Soru Kitapçığı (AÖL, AÖF, YKS)",
+  "name": "cenks — Dijital Sınav Kitapçığı",
+  "short_name": "cenks",
+  "description": "cenks — Dijital Sınav ve Soru Kitapçığı (AÖL, AÖF, YKS)",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "any",

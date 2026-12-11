@@ -53,7 +53,7 @@ function getBookletHeaderMeta(programMode, selectedCoursesSize, selectedTopicKey
   } else if (programMode === 'AOO') {
     institution = 'T.C. MİLLÎ EĞİTİM BAKANLIĞI • AÇIK ÖĞRETİM ORTAOKULU';
     defaultTitle = 'AÖO ÇIKMIŞ SINAV SORULARI';
-    footerName = 'ANLATAN SORULAR AÖO REHBERİ';
+    footerName = 'CENKS AÖO REHBERİ';
   } else if (programMode === 'AOF') {
     institution = 'ANADOLU ÜNİVERSİTESİ • AÇIKÖĞRETİM FAKÜLTESİ';
     defaultTitle = 'AÖF ÇIKMIŞ SINAV SORULARI';
@@ -61,19 +61,19 @@ function getBookletHeaderMeta(programMode, selectedCoursesSize, selectedTopicKey
   } else if (programMode === 'ILMIHAL') {
     institution = 'DİYANET İŞLERİ BAŞKANLIĞI • EĞİTİM MERKEZİ';
     defaultTitle = 'İLMİHAL ÇALIŞMA SORULARI';
-    footerName = 'ANLATAN SORULAR İLMİHAL REHBERİ';
+    footerName = 'CENKS İLMİHAL REHBERİ';
   } else if (programMode === 'GIRISIMCILIK') {
     institution = 'T.C. MİLLÎ EĞİTİM BAKANLIĞI • AÇIK ÖĞRETİM LİSESİ';
     defaultTitle = 'GİRİŞİMCİLİK ÇALIŞMA SORULARI';
-    footerName = 'ANLATAN SORULAR GİRİŞİMCİLİK REHBERİ';
+    footerName = 'CENKS GİRİŞİMCİLİK REHBERİ';
   } else if (programMode === 'MEDRESE') {
     institution = 'MEDRESE USÜLÜ • KLASİK İLİMLER';
     defaultTitle = 'MEDRESE USÜLÜ ÇALIŞMA SORULARI';
-    footerName = 'ANLATAN SORULAR MEDRESE USÜLÜ REHBERİ';
+    footerName = 'CENKS MEDRESE USÜLÜ REHBERİ';
   } else if (['TYT', 'AYT', 'YDT'].includes(programMode)) {
     institution = 'ÖSYM • YÜKSEKÖĞRETİM KURUMLARI SINAVI';
     defaultTitle = `${programMode} ÇIKMIŞ SINAV SORULARI`;
-    footerName = `ANLATAN SORULAR ${programMode} REHBERİ`;
+    footerName = `CENKS ${programMode} REHBERİ`;
   }
 
   const topicTitle = selectedTopicKeys.size === 1 ? Array.from(selectedTopicKeys)[0] : '';

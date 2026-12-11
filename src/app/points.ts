@@ -1,11 +1,17 @@
 import { state } from './state.ts';
 import { readString, writeString } from './storage.ts';
-import { isInstitutionalStaff } from '../shared/entitlements.ts';
+import { isInstitutionalPlanActive, isInstitutionalStaff } from '../shared/entitlements.ts';
 import { StorageKeys } from '../shared/storage-keys.ts';
 
 export const AI_QUERY_COST = 20;
 export const INITIAL_POINTS = 40;
 export const RANK_UP_POINT_BONUS = 100;
+
+export const COIN_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 3.5a2.5 2.5 0 0 1-5 0"/></svg>';
+
+export function hasUnlimitedPoints(): boolean {
+  return isInstitutionalStaff(state.organization) || isInstitutionalPlanActive(state.organization);
+}
 
 export function computeQuestionPoints(credit?: number): number {
   const c = typeof credit === 'number' && Number.isFinite(credit) && credit > 0 ? Math.round(credit) : 2;
@@ -26,14 +32,14 @@ function setPoints(next: number): number {
 }
 
 export function addPoints(amount: number): number {
-  if (amount <= 0 || isInstitutionalStaff(state.organization)) return getPoints();
+  if (amount <= 0 || hasUnlimitedPoints()) return getPoints();
   const next = setPoints(getPoints() + amount);
   updatePointsUI(amount);
   return next;
 }
 
 export function spendPoints(amount: number): boolean {
-  if (isInstitutionalStaff(state.organization)) return true;
+  if (hasUnlimitedPoints()) return true;
   const current = getPoints();
   if (current < amount) return false;
   setPoints(current - amount);
@@ -67,13 +73,13 @@ export function updatePointsUI(delta = 0): void {
   if (typeof document === 'undefined') return;
   const pill = ensurePointsPill();
   if (!pill) return;
-  if (isInstitutionalStaff(state.organization)) {
+  if (hasUnlimitedPoints()) {
     pill.hidden = true;
     return;
   }
   pill.hidden = false;
   const pts = getPoints();
-  pill.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>${pts}</span>`;
+  pill.innerHTML = `${COIN_ICON_SVG}<span>${pts}</span>`;
   if (delta !== 0) {
     pill.classList.remove('is-pop');
     void pill.offsetWidth;

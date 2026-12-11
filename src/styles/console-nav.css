@@ -281,3 +281,8 @@ body.study-chips-open .booklet-stream-container {
 @media print {
   .study-mode-chips-bar { display: none !important; }
 }
+
+button.profile-menu-header {
+  background: transparent; border: 0; width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit;
+}
+button.profile-menu-header:hover { background: color-mix(in srgb, var(--paper-text) 6%, transparent); }

@@ -78,11 +78,22 @@
 }
 .ai-composer input:focus { border-color: var(--brand-accent); }
 .ai-send-btn {
-  height: 44px; padding: 0 18px; border: 0; border-radius: 12px;
-  background: var(--brand-accent); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; flex: none;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px;
+  background: var(--brand-accent); color: #fff; cursor: pointer; flex: none;
+  display: grid; place-items: center;
 }
 .ai-send-btn:disabled { opacity: 0.55; cursor: default; }
+.ai-test-badge {
+  padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
+  background: color-mix(in srgb, var(--paper-text) 10%, transparent); color: var(--paper-text-muted);
+}
+.ai-icon-action {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--paper-border);
+  background: var(--paper-bg); color: var(--paper-text-muted); cursor: pointer; display: grid; place-items: center;
+}
+.ai-icon-action:hover { border-color: var(--danger-accent); color: var(--danger-accent); }
 .ai-points-pill {
+  display: inline-flex; align-items: center; gap: 4px;
   padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
   background: rgba(245, 158, 11, 0.16); color: #f59e0b; white-space: nowrap;
 }

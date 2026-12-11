@@ -1,8 +1,7 @@
 import { registerActions } from '../../app/actions.ts';
-import { AI_QUERY_COST, getPoints, spendPoints } from '../../app/points.ts';
+import { AI_QUERY_COST, getPoints, hasUnlimitedPoints, spendPoints } from '../../app/points.ts';
 import { dismissTransientOverlays } from '../../app/screen-guard.ts';
 import { onStateChange, state } from '../../app/state.ts';
-import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { askAiAssistant, type AiMessage } from './ai-store.ts';
 import { renderAiAssistantHtml } from './ai-view.ts';
 
@@ -32,10 +31,10 @@ function getSubjectLabel(): string {
 function render(): void {
   const el = getOverlay();
   if (!el) return;
-  const staff = isInstitutionalStaff(state.organization);
+  const unlimited = hasUnlimitedPoints();
   el.innerHTML = renderAiAssistantHtml({
     subjectLabel: getSubjectLabel(),
-    points: staff ? null : getPoints(),
+    points: unlimited ? null : getPoints(),
     cost: AI_QUERY_COST,
     messages,
     busy,
@@ -56,7 +55,7 @@ function render(): void {
 
 async function sendPrompt(prompt: string): Promise<void> {
   if (busy || !prompt.trim()) return;
-  if (!isInstitutionalStaff(state.organization) && getPoints() < AI_QUERY_COST) {
+  if (!hasUnlimitedPoints() && getPoints() < AI_QUERY_COST) {
     error = `Yapay Zeka için ${AI_QUERY_COST} puan gerekir (mevcut: ${getPoints()}). Soru çözerek puan kazanabilirsin!`;
     render();
     return;

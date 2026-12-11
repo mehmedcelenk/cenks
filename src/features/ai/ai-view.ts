@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../shared/escape.ts';
+import { COIN_ICON_SVG } from '../../app/points.ts';
 import type { AiMessage } from './ai-store.ts';
 
 export interface AiViewState {
@@ -67,8 +68,9 @@ export function renderAiAssistantHtml(st: AiViewState): string {
     ? `<span class="ai-subject-pill">${escapeHtml(st.subjectLabel)}</span>`
     : '';
   const pointsPill = st.points !== null
-    ? `<span class="ai-points-pill" title="Her soru ${st.cost} puan">⚡ ${st.points}</span>`
-    : '';
+    ? `<span class="ai-points-pill" title="Her soru ${st.cost} puan">${COIN_ICON_SVG}<span>${st.points}</span></span>`
+    : '<span class="ai-points-pill" title="Kurumsal sınırsız">∞</span>';
+  const testBadge = '<span class="ai-test-badge">TEST</span>';
 
   const lastMsg = st.messages[st.messages.length - 1];
   const lastFollowup = lastMsg?.role === 'assistant' && !st.busy ? splitFollowup(lastMsg.content).followup : '';
@@ -91,14 +93,15 @@ export function renderAiAssistantHtml(st: AiViewState): string {
       </div>`;
 
   const clearBtn = st.messages.length > 0
-    ? `<button type="button" class="ai-clear-btn" data-action="ai-clear" title="Sohbeti temizle">Temizle</button>`
+    ? `<button type="button" class="ai-icon-action" data-action="ai-clear" title="Sohbeti temizle" aria-label="Sohbeti temizle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>`
     : '';
 
   return `<div class="ai-container">
     <header class="ai-topbar">
-      <button type="button" class="ai-back-btn" data-action="close-ai-assistant" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button type="button" class="ai-back-btn" data-action="close-ai-assistant" aria-label="Geri" title="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
       <div class="ai-title-wrap">
         <h1 class="ai-title">Yapay Zeka</h1>
+        ${testBadge}
         ${subjectPill}
         ${pointsPill}
       </div>
@@ -110,7 +113,7 @@ export function renderAiAssistantHtml(st: AiViewState): string {
     </div>
     <form class="ai-composer" id="aiComposerForm">
       <input id="aiPromptInput" type="text" maxlength="1000" placeholder="Sorunu veya konuyu yaz..." autocomplete="off" aria-label="Yapay zeka sorusu" ${st.busy ? 'disabled' : ''}>
-      <button type="submit" class="ai-send-btn" ${st.busy ? 'disabled' : ''}>Gönder</button>
+      <button type="submit" class="ai-send-btn" title="Gönder" aria-label="Gönder" ${st.busy ? 'disabled' : ''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
     </form>
   </div>`;
 }
