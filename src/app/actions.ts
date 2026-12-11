@@ -1,3 +1,5 @@
+import { trackUiAction } from './ui-analytics.ts';
+
 export type ActionHandler = (el: HTMLElement, ev: Event) => void | Promise<void>;
 
 const actions = new Map<string, ActionHandler>();
@@ -15,6 +17,7 @@ export function registerActions(map: Readonly<Record<string, ActionHandler>>): v
 export function runAction(name: string, el: HTMLElement, ev: Event): boolean {
   const handler = actions.get(name);
   if (!handler) return false;
+  trackUiAction(name);
   try {
     const result = handler(el, ev);
     if (result) {

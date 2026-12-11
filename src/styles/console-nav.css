@@ -282,7 +282,19 @@ body.study-chips-open .booklet-stream-container {
   .study-mode-chips-bar { display: none !important; }
 }
 
-button.profile-menu-header {
-  background: transparent; border: 0; width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit;
+.console-menu-popup button.profile-menu-header,
+button#btnOpenProfileScreen.profile-menu-header {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  appearance: none;
 }
-button.profile-menu-header:hover { background: color-mix(in srgb, var(--paper-text) 6%, transparent); }
+.console-menu-popup button.profile-menu-header:hover,
+button#btnOpenProfileScreen.profile-menu-header:hover {
+  background: color-mix(in srgb, var(--paper-text) 6%, transparent) !important;
+}

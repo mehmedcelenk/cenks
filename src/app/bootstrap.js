@@ -40,7 +40,10 @@ import { initAiAssistant } from '../features/ai/init.ts';
 
 export async function startApp() {
   initializeStudySession();
-  if (!parseRecoveryTokenFromHash(window.location.hash)) requireResponsibleCourses();
+  // Bulut senkronu tamamlanmadan kullanıcıyı hemen ders seçimine atma
+  if (!parseRecoveryTokenFromHash(window.location.hash)) {
+    setTimeout(() => requireResponsibleCourses(), 1400);
+  }
   initAnswers();
   initAppearance();
   initBooklet();

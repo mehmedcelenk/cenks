@@ -1,4 +1,4 @@
-import QRCode from 'qrcode';
+import { buildModernQrSvg } from '../shared/modern-qr.ts';
 
 export interface FloatingQrOptions {
   readonly id: string;
@@ -107,7 +107,7 @@ export async function showFloatingQr(options: FloatingQrOptions): Promise<void> 
   let mediaHtml = '';
   if (options.url) {
     try {
-      mediaHtml = await QRCode.toString(options.url, { type: 'svg', margin: 2, width: 320 });
+      mediaHtml = buildModernQrSvg(options.url, 'hile');
     } catch {
       return;
     }

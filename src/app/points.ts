@@ -47,43 +47,40 @@ export function spendPoints(amount: number): boolean {
   return true;
 }
 
-function ensurePointsPill(): HTMLElement | null {
+function ensurePointsSlot(): HTMLElement | null {
   if (typeof document === 'undefined') return null;
-  let pill = document.getElementById('topPointsPill');
-  if (pill) return pill;
-  const container = document.querySelector('.top-center-badge-container');
-  if (!container) return null;
-  pill = document.createElement('span');
-  pill.id = 'topPointsPill';
-  pill.className = 'top-points-pill';
-  pill.title = 'Yapay Zeka Puanı';
-  container.appendChild(pill);
-  return pill;
+  document.getElementById('topPointsPill')?.remove();
+  const streakPill = document.getElementById('topStreakPill');
+  if (!streakPill) return null;
+  let slot = document.getElementById('topPointsInline');
+  if (!slot) {
+    slot = document.createElement('span');
+    slot.id = 'topPointsInline';
+    slot.className = 'top-points-inline';
+    streakPill.appendChild(slot);
+  }
+  return slot;
 }
 
-function spawnPointDelta(pill: HTMLElement, delta: number): void {
+function spawnPointDelta(slot: HTMLElement, delta: number): void {
   const badge = document.createElement('span');
   badge.className = `points-float-delta ${delta > 0 ? 'is-gain' : 'is-spend'}`;
   badge.textContent = delta > 0 ? `+${delta}` : `${delta}`;
-  pill.appendChild(badge);
+  slot.appendChild(badge);
   setTimeout(() => badge.remove(), 1100);
 }
 
 export function updatePointsUI(delta = 0): void {
   if (typeof document === 'undefined') return;
-  const pill = ensurePointsPill();
-  if (!pill) return;
-  if (hasUnlimitedPoints()) {
-    pill.hidden = true;
-    return;
-  }
-  pill.hidden = false;
+  const slot = ensurePointsSlot();
+  if (!slot) return;
+  const unlimited = hasUnlimitedPoints();
   const pts = getPoints();
-  pill.innerHTML = `${COIN_ICON_SVG}<span>${pts}</span>`;
+  slot.innerHTML = `<span class="top-points-sep" aria-hidden="true"></span>${COIN_ICON_SVG}<span>${unlimited ? '∞' : pts}</span>`;
   if (delta !== 0) {
-    pill.classList.remove('is-pop');
-    void pill.offsetWidth;
-    pill.classList.add('is-pop');
-    spawnPointDelta(pill, delta);
+    slot.classList.remove('is-pop');
+    void slot.offsetWidth;
+    slot.classList.add('is-pop');
+    spawnPointDelta(slot, delta);
   }
 }
