@@ -37,10 +37,11 @@ export function snapshotToState(snapshot: RoomSnapshot, userId: string, previous
       correctCount: Object.values(answers).filter(Boolean).length,
       incorrectCount: Object.values(answers).filter(v => !v).length };
   }
+  const hostIds = new Set<string>([snapshot.hostId, ...snapshot.members.filter(m => m.isHost).map(m => m.userId)]);
   state.feedItems = snapshot.events.map(event => ({ id: event.id, type: event.type,
     studentId: event.userId, studentName: event.name, timestamp: event.at,
     streak: typeof event.streak === 'number' ? event.streak : undefined }));
-  state.reportEvents = state.feedItems.filter(item => item.type !== 'STREAK');
+  state.reportEvents = state.feedItems.filter(item => item.type !== 'STREAK' && !hostIds.has(item.studentId));
   return state;
 }
 
@@ -58,8 +59,11 @@ export function mergeSnapshotIntoState(
   const state = snapshotToState(snapshot, userId, previous);
   const keepItem = (id: string): boolean => !dismissedIds.has(id) && BigInt(id) > clearedBeforeId;
   if (state.isHost) {
+    const hostIds = new Set<string>([snapshot.hostId, ...snapshot.members.filter(m => m.isHost).map(m => m.userId)]);
     const prevReport = previous.reportEvents ?? (initial ? [] : previous.feedItems.filter(item => item.type !== 'STREAK'));
-    const combinedReport = new Map([...prevReport, ...(state.reportEvents ?? [])].map(item => [item.id, item]));
+    const combinedReport = new Map([...prevReport, ...(state.reportEvents ?? [])]
+      .filter(item => !hostIds.has(item.studentId))
+      .map(item => [item.id, item]));
     state.reportEvents = Array.from(combinedReport.values()).slice(-5000);
   }
   if (!initial && state.isHost) {
