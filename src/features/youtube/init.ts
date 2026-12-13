@@ -78,6 +78,7 @@ function render(): void {
 export function openYoutubeFeed(): void {
   const el = getOverlay();
   if (!el) return;
+  document.dispatchEvent(new CustomEvent('screen:transition'));
   dismissTransientOverlays();
   el.hidden = false;
   document.body.classList.add('yt-feed-active');

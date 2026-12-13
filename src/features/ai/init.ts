@@ -87,6 +87,7 @@ async function sendPrompt(prompt: string): Promise<void> {
 export function openAiAssistant(): void {
   const el = getOverlay();
   if (!el) return;
+  document.dispatchEvent(new CustomEvent('screen:transition'));
   dismissTransientOverlays();
   el.hidden = false;
   document.body.classList.add('ai-screen-active');

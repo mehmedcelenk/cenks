@@ -232,3 +232,5 @@ body:not(.dark-mode) .student-drawer-card {
 .stat-sep { color: var(--paper-text-muted); opacity: 0.45; }
 .stat-correct { color: #10b981; }
 .stat-incorrect { color: #ef4444; }
+.btn-close-room { color: #ef4444; border-color: rgba(239, 68, 68, 0.35); }
+.btn-close-room:hover { background: rgba(239, 68, 68, 0.14); border-color: #ef4444; color: #ef4444; }

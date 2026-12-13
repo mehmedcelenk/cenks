@@ -234,6 +234,7 @@ body:not(.auth-gate-active) .bottom-navigation .btn-square-console { width: 44px
 .bottom-nav-collapse {
   flex: 0 0 auto;
 }
+body:not([data-dock-collapsed="true"]) .bottom-nav-collapse,
 body.auth-gate-active .bottom-nav-collapse { display: none; }
 
 body.auth-gate-active .bottom-navigation { display: none !important; }

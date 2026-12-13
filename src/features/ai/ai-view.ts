@@ -89,19 +89,22 @@ export function renderAiAssistantHtml(st: AiViewState): string {
   </div>`;
 
   const libDrawerHtml = st.libOpen && st.messages.length > 0
-    ? `<div class="ai-welcome" style="padding-bottom:10px;border-bottom:1px solid var(--paper-border);margin-bottom:10px;">
-        <p class="ai-welcome-title">Neler Yapabilirim? (Prompt Kütüphanesi)</p>
+    ? `<div class="ai-commands-sheet" role="region" aria-label="Komutlar">
+        <div class="ai-commands-head">
+          <span>Komutlar</span>
+          <button type="button" class="ai-icon-action" data-action="ai-toggle-lib" aria-label="Komutları kapat">×</button>
+        </div>
         ${promptCardsHtml}
       </div>`
     : '';
 
   const messagesHtml = st.messages.length === 0
     ? `<div class="ai-welcome">
-        <p class="ai-welcome-title">Neler yapabilirim?</p>
-        <p class="ai-welcome-sub">Hazır yeteneklerden birine dokun veya kendi sorunu yaz.</p>
+        <p class="ai-welcome-title">Komutlar</p>
+        <p class="ai-welcome-sub">Hazır komutlardan birine dokun veya kendi sorunu yaz.</p>
         ${promptCardsHtml}
       </div>`
-    : `${libDrawerHtml}<div class="ai-thread">
+    : `<div class="ai-thread">
         ${st.messages.map((m) => {
           const content = m.role === 'assistant' ? splitFollowup(m.content).body : m.content;
           return `<div class="ai-msg is-${m.role}"><div class="ai-bubble">${formatReply(content)}</div></div>`;
@@ -111,7 +114,7 @@ export function renderAiAssistantHtml(st: AiViewState): string {
       </div>`;
 
   const libToggleBtn = st.messages.length > 0
-    ? `<button type="button" class="ai-icon-action ${st.libOpen ? 'is-active' : ''}" data-action="ai-toggle-lib" title="Prompt Kütüphanesi (Neler yapabilirim?)" aria-label="Prompt Kütüphanesi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></button>`
+    ? `<button type="button" class="ai-icon-action ${st.libOpen ? 'is-active' : ''}" data-action="ai-toggle-lib" title="Komutlar" aria-label="Komutlar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></button>`
     : '';
   const clearBtn = st.messages.length > 0
     ? `<button type="button" class="ai-icon-action" data-action="ai-clear" title="Sohbeti temizle" aria-label="Sohbeti temizle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>`
@@ -133,9 +136,10 @@ export function renderAiAssistantHtml(st: AiViewState): string {
       ${messagesHtml}
       ${st.error ? `<p class="ai-error" role="alert">${escapeHtml(st.error)}</p>` : ''}
     </div>
+    ${libDrawerHtml}
     <form class="ai-composer" id="aiComposerForm">
       <input id="aiPromptInput" type="text" maxlength="1000" placeholder="Sorunu veya konuyu yaz..." autocomplete="off" aria-label="Yapay zeka sorusu" ${st.busy ? 'disabled' : ''}>
-      <button type="submit" class="ai-send-btn" title="Gönder" aria-label="Gönder" ${st.busy ? 'disabled' : ''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+      <button type="submit" class="ai-send-btn" title="Gönder" aria-label="Gönder" ${st.busy ? 'disabled' : ''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
     </form>
   </div>`;
 }
