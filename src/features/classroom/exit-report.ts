@@ -18,10 +18,27 @@ export interface StudentExitSummary {
   readonly flags: readonly string[];
 }
 
+export interface BreakInterval {
+  readonly from: number;
+  readonly to: number | null;
+}
+
 export interface ReportRenderOptions {
   readonly range?: string;
   readonly openIds?: ReadonlySet<string>;
   readonly allowanceMs?: number;
+  readonly breaks?: readonly BreakInterval[];
+}
+
+function effectiveAwayDuration(from: number, to: number, breaks: readonly BreakInterval[], now: number): number {
+  let dur = Math.max(0, to - from);
+  if (dur <= 0 || breaks.length === 0) return dur;
+  for (const br of breaks) {
+    const bStart = Math.max(from, br.from);
+    const bEnd = Math.min(to, br.to ?? now);
+    if (bEnd > bStart) dur -= (bEnd - bStart);
+  }
+  return Math.max(0, dur);
 }
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -96,6 +113,7 @@ export function buildExitReportInBounds(
   endMs: number,
   allowanceMs = DEFAULT_ALLOWANCE_MS,
   isPacketFinished = true,
+  breaks: readonly BreakInterval[] = [],
 ): StudentExitSummary[] {
   interface IntervalRec {
     name: string;
@@ -141,7 +159,8 @@ export function buildExitReportInBounds(
       const clipStart = Math.max(iv.from, startMs);
       const clipEnd = Math.min(rawEnd, endMs);
       if (clipEnd <= clipStart) continue;
-      const dur = clipEnd - clipStart;
+      const dur = effectiveAwayDuration(clipStart, clipEnd, breaks, endMs);
+      if (dur === 0 && breaks.length > 0) continue;
       exitCount++;
       if (iv.isLeave && iv.from >= startMs && iv.from <= endMs) leaveCount++;
       total += dur;
@@ -201,7 +220,7 @@ export function renderExitReportHtml(state: RoomState, now = Date.now(), opts: R
   pills.push({ id: 'all', label: 'Tümü' });
 
   const effectiveAllowanceMs = range === 'all' ? allowanceMs * Math.max(1, packetCount) : allowanceMs;
-  const rows = buildExitReportInBounds(state, startMs, endMs, effectiveAllowanceMs, isPacketFinished);
+  const rows = buildExitReportInBounds(state, startMs, endMs, effectiveAllowanceMs, isPacketFinished, opts.breaks ?? []);
   const goodCount = rows.filter(r => r.severity === 'good').length;
   const warnCount = rows.filter(r => r.severity === 'warn').length;
   const critCount = rows.filter(r => r.severity === 'critical').length;

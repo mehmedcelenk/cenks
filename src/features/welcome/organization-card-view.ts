@@ -36,7 +36,7 @@ export interface OrganizationCardUiState {
 
 const ROLE_LABELS: Readonly<Record<OrganizationRole, string>> = {
   owner: 'Kurucu',
-  teacher: 'Öğretmen',
+  teacher: 'Hoca',
   student: 'Öğrenci',
 };
 
@@ -152,7 +152,7 @@ function renderInlineSlot(organization: OrganizationMembership, ui: Organization
         <input id="orgAddUsernameInput" type="text" maxlength="32" autocomplete="off" placeholder="@kullanici" aria-label="Kullanıcı adı" ${disabledAttr}>
         <select id="orgAddRoleSelect" aria-label="Rol" ${disabledAttr}>
           <option value="student">Öğrenci</option>
-          <option value="teacher">Öğretmen</option>
+          <option value="teacher">Hoca</option>
           <option value="owner">Kurucu</option>
         </select>
         <button type="button" class="ps-org-inline-ok" data-action="org-add-member" aria-label="Üye ekle" title="Ekle" ${disabledAttr}>${goSvg}</button>

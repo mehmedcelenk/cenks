@@ -209,7 +209,7 @@ export class RoomService {
     await this.command('publish_room_announcement', { p_text: text.trim() });
   }
   async closeRoomGlobally(): Promise<void> {
-    if (!this.state.isHost) throw new Error('Yalnızca öğretmen sınıfı bitirebilir.');
+    if (!this.state.isHost) throw new Error('Yalnızca hoca sınıfı bitirebilir.');
     await this.command('close_classroom_room');
     this.disconnect();
   }

@@ -146,7 +146,7 @@ function updateTopRoomPill(state: RoomState): void {
   const text = pill.querySelector('.room-pill-text');
   if (text) {
     if (inRoom) {
-      const role = state.isHost ? 'Öğretmen' : 'Katılımcı';
+      const role = state.isHost ? 'Hoca' : 'Katılımcı';
       const pending = state.connection === 'connected' ? '' : ' • Bağlantı bekleniyor';
       const fullDetail = `${state.roomName} • ${role} • ${state.participantCount} kişi${pending}`;
       text.textContent = `${state.roomName} • ${state.participantCount} kişi`;

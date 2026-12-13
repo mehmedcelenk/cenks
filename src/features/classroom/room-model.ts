@@ -89,7 +89,7 @@ export function mergeSnapshotIntoState(
   }
   const announcement = snapshot.announcement;
   if (!initial && announcement && announcement.id !== announcementId && !state.isHost) {
-    showRoomToast('Öğretmen duyurusu', announcement.text);
+    showRoomToast('Hoca duyurusu', announcement.text);
   }
   return { state, eventCursor: nextCursor, announcementId: announcement?.id ?? '' };
 }

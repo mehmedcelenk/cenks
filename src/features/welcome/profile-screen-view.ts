@@ -47,7 +47,7 @@ export interface ProfileViewRenderInput {
 
 const ROLE_LABELS: Readonly<Record<OrganizationRole, string>> = {
   owner: 'Kurucu',
-  teacher: 'Öğretmen',
+  teacher: 'Hoca',
   student: 'Öğrenci',
 };
 

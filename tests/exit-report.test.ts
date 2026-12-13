@@ -85,3 +85,22 @@ test('12 saatlik oturumda paketler, ölçeklenen tolerans, soru sayısı ve soru
   assert.match(html, /Sorunsuz öğrenciler \(1\)/);
   assert.match(html, /🟢 1.*🟡 0.*🔴 1/);
 });
+
+test('teneffüs süresince talebenin dışarıda kalması süreden düşülmez', () => {
+  const t0 = 1_700_000_000_000;
+  const min = 60 * 1000;
+  const now = t0 + 60 * min;
+  const state = emptyRoomState();
+  state.studentStats = {
+    u1: { id: 'u1', name: 'Talebe (@t1)', stars: 10, correctCount: 5, incorrectCount: 0, joinedAt: t0, lastSeenAt: now, isOnline: true, visible: true, answers: {} },
+  };
+  // 10. dk - 25. dk arası 15 dk teneffüs; talebe 10. dk - 25. dk arası dışarıda
+  state.reportEvents = [
+    { id: '1', type: 'AWAY', studentId: 'u1', studentName: 'Talebe (@t1)', timestamp: t0 + 10 * min },
+    { id: '2', type: 'RETURN', studentId: 'u1', studentName: 'Talebe (@t1)', timestamp: t0 + 25 * min },
+  ];
+  const breaks = [{ from: t0 + 10 * min, to: t0 + 25 * min }];
+  const rows = buildExitReportInBounds(state, t0, now, 15 * min, true, breaks);
+  assert.equal(rows[0].totalAwayMs, 0);
+  assert.equal(rows[0].severity, 'good');
+});

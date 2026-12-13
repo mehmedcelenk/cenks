@@ -1,12 +1,14 @@
 import { escapeHtml } from '../../shared/escape.ts';
 import { formatVisibleRoomName } from '../../shared/user-identity.ts';
-import { renderExitReportHtml } from './exit-report.ts';
+import { renderExitReportHtml, type BreakInterval } from './exit-report.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import type { FeedEventType, RoomFeedItem, RoomState } from './types.ts';
 
 const REPORT_REFRESH_MS = 60_000;
-let activeReportRange = '1h';
-let reportAllowanceMin = 3;
+let activeReportRange = 'all';
+let reportAllowanceMin = 15;
+let breakIntervals: BreakInterval[] = [];
+let breakEndTimer: ReturnType<typeof setTimeout> | null = null;
 let lastReportRenderAt = 0;
 let lastReportRoomId: string | null = null;
 let reportClickBound = false;
@@ -67,6 +69,7 @@ function renderReportNow(state: RoomState, reportList: HTMLElement): void {
     range: activeReportRange,
     openIds,
     allowanceMs: reportAllowanceMin * 60_000,
+    breaks: breakIntervals,
   });
   lastReportRenderAt = Date.now();
   lastReportRoomId = state.roomId;
@@ -92,12 +95,36 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
     if (settingsBox) {
       settingsBound = true;
       settingsBox.addEventListener('click', (e) => {
-        const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-allowance-min]');
-        if (!btn?.dataset.allowanceMin) return;
-        reportAllowanceMin = Number(btn.dataset.allowanceMin) || 3;
-        settingsBox.querySelectorAll<HTMLButtonElement>('[data-allowance-min]').forEach(b => {
-          b.classList.toggle('is-active', Number(b.dataset.allowanceMin) === reportAllowanceMin);
-        });
+        const allowBtn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-allowance-min]');
+        if (allowBtn?.dataset.allowanceMin) {
+          reportAllowanceMin = Number(allowBtn.dataset.allowanceMin) || 15;
+          settingsBox.querySelectorAll<HTMLButtonElement>('[data-allowance-min]').forEach(b => {
+            b.classList.toggle('is-active', Number(b.dataset.allowanceMin) === reportAllowanceMin);
+          });
+          renderReportNow(state, reportList);
+          return;
+        }
+        const breakBtn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-break-action]');
+        if (!breakBtn?.dataset.breakAction) return;
+        const action = breakBtn.dataset.breakAction;
+        const statusEl = document.getElementById('roomBreakStatus');
+        const endBtn = settingsBox.querySelector<HTMLButtonElement>('[data-break-action="end"]');
+        const stopBreak = () => {
+          if (breakEndTimer) { clearTimeout(breakEndTimer); breakEndTimer = null; }
+          const last = breakIntervals[breakIntervals.length - 1];
+          if (last && last.to === null) breakIntervals = [...breakIntervals.slice(0, -1), { from: last.from, to: Date.now() }];
+          if (endBtn) endBtn.hidden = true;
+          if (statusEl) statusEl.textContent = 'Ders devam ediyor. Teneffüs süresince talebeden süre düşülmez.';
+          renderReportNow(state, reportList);
+        };
+        if (action === 'end') { stopBreak(); return; }
+        if (breakEndTimer) { clearTimeout(breakEndTimer); breakEndTimer = null; }
+        const now = Date.now();
+        const mins = Number(breakBtn.dataset.breakMin) || 0;
+        breakIntervals = [...breakIntervals, { from: now, to: mins > 0 ? now + mins * 60_000 : null }];
+        if (endBtn) endBtn.hidden = false;
+        if (statusEl) statusEl.textContent = mins > 0 ? `☕ ${mins} dk teneffüs aktif — talebeden süre düşülmüyor.` : '☕ Teneffüs aktif — "Dersi Başlat" diyene kadar süre düşülmez.';
+        if (mins > 0) breakEndTimer = setTimeout(stopBreak, mins * 60_000);
         renderReportNow(state, reportList);
       });
     }
