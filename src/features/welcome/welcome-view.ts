@@ -36,7 +36,7 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
       <header class="welcome-header">
         <p class="welcome-bismillah" lang="ar" dir="rtl">بسم الله</p>
         <h1>cenks.hiyel.studio</h1>
-        <p class="welcome-version" aria-label="Sürüm">v2.6</p>
+        <p class="welcome-version" aria-label="Sürüm">v2.6 · ${typeof __APP_RELEASE__ === 'string' ? __APP_RELEASE__.slice(0, 6) : 'dev'}</p>
       </header>
 
       <!-- GİRİŞ / KAYIT BÖLÜMÜ (Giriş yapılmamışken direkt ekranda görünür) -->
