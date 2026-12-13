@@ -11,10 +11,6 @@
 @import './profile-account.css';
 @import './welcome-organization.css';
 @import './welcome-organization-controls.css';
-
-input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select:focus, select:focus-visible {
-  outline: none !important;
-}
 @import './welcome-organization-upgrade.css';
 @import './institutional-showcase.css';
 @import './profile-courses.css';
@@ -67,3 +63,7 @@ input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select
 @import './ai-assistant.css';
 @import './app-update.css';
 @import './compat-fallbacks.css';
+
+input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select:focus, select:focus-visible {
+  outline: none !important;
+}
