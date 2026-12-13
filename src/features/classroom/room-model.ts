@@ -23,7 +23,7 @@ export function snapshotToState(snapshot: RoomSnapshot, userId: string, previous
   state.announcement = snapshot.announcement;
   for (const member of snapshot.members) {
     if (member.userId === userId) state.userName = member.name;
-    if (member.userId === snapshot.hostId) continue;
+    if (member.userId === snapshot.hostId || member.isHost) continue;
     const answers = member.answers;
     const prevStudent = previous?.studentStats[member.userId];
     state.studentStats[member.userId] = { id: member.userId, name: member.name,
