@@ -265,3 +265,13 @@ body.dark-mode .welcome-auth-section {
 .welcome-org-pro-text { color: var(--paper-text-muted); }
 .welcome-org-pro-text strong { color: var(--paper-text); font-weight: 750; }
 .welcome-org-pro-arrow { flex: none; color: var(--paper-text-muted); font-weight: 700; font-size: 14px; }
+.welcome-org-teacher-box { display: flex; flex-direction: column; gap: 10px; }
+.welcome-org-teacher-box[hidden] { display: none; }
+.welcome-org-teacher-title { margin: 0; font-size: 13px; font-weight: 700; color: var(--paper-text); text-align: center; }
+.welcome-org-teacher-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.welcome-org-teacher-chip {
+  min-height: 38px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--paper-border); background: color-mix(in srgb, var(--paper-text) 5%, transparent);
+  color: var(--paper-text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.welcome-org-teacher-chip:hover { border-color: var(--brand-accent); color: var(--brand-accent); }

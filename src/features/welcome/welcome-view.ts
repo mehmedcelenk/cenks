@@ -75,6 +75,7 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
             <input id="authUpdateUsernameInput" type="text" maxlength="24" autocomplete="username" placeholder="Yeni Kullanıcı Adı (opsiyonel)" aria-label="Yeni Kullanıcı Adı">
             <input id="authUpdatePasswordInput" type="password" autocomplete="new-password" placeholder="Yeni Şifre (opsiyonel)" aria-label="Yeni Şifre">
           </div>
+          <div class="welcome-org-teacher-box" id="authOrgTeacherBox" hidden></div>
           <p class="welcome-name-error" id="authDialogError" role="alert" aria-live="polite"></p>
           <button type="button" class="welcome-name-confirm" id="btnAuthSubmit" data-action="welcome-submit-auth" hidden>Giriş Yap →</button>
         </div>

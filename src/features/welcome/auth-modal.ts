@@ -3,24 +3,14 @@ import { applyAuthModeUi, submitAccountUpdate, type AuthMode, type SigninStep } 
 import { getPendingRecoveryToken, submitRecovery } from './auth-recovery.ts';
 import { reconcileRequiredSetup, requireResponsibleCourses } from './profile-screen.ts';
 import { state, onStateChange } from '../../app/state.ts';
+import { checkOrgTeacherCode, completeOrgTeacherSignin, getPendingOrgTeacher, setPendingOrgTeacher } from './org-teacher-login.ts';
 import { registerAuthUiProvider } from '../../app/auth-bridge.ts';
 import { canStudyLocally, isGuest, isStudyGeneration } from './study-session.ts';
 import { writeString } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { formatUserIdentity, STRICT_USERNAME_RE } from '../../shared/user-identity.ts';
-import {
-  signInWithEmail,
-  signUpWithEmail,
-  checkUsernameAvailable,
-  checkIdentifierExists,
-} from '../../data/supabase-auth.ts';
-import {
-  getActiveSession,
-  saveActiveSession,
-  isAuthenticated,
-  syncCloudProgress,
-  handleSignOut as baseHandleSignOut,
-} from './cloud-sync.ts';
+import { signInWithEmail, signUpWithEmail, checkUsernameAvailable, checkIdentifierExists } from '../../data/supabase-auth.ts';
+import { getActiveSession, saveActiveSession, isAuthenticated, syncCloudProgress, handleSignOut as baseHandleSignOut } from './cloud-sync.ts';
 
 export * from './cloud-sync.ts';
 
@@ -59,7 +49,7 @@ function bindIdentifierReset(): void {
 
 export function setAuthMode(mode: AuthMode, keepStep = false): void {
   authMode = mode;
-  if (mode !== 'signin' || !keepStep) signinStep = 'identifier';
+  if (mode !== 'signin' || !keepStep) { signinStep = 'identifier'; setPendingOrgTeacher(null); }
   if (typeof document === 'undefined') return;
   bindIdentifierReset();
   applyAuthModeUi(mode, signinStep);
@@ -148,6 +138,14 @@ export async function submitAuth(): Promise<void> {
     if (inlineGo) inlineGo.disabled = true;
     if (errorEl) errorEl.textContent = '';
     try {
+      const orgCheck = await checkOrgTeacherCode(identifier);
+      if (!isStudyGeneration(generation)) return;
+      if (orgCheck.isOrgCode) {
+        setPendingOrgTeacher({ code: identifier.toLowerCase(), orgName: orgCheck.orgName || identifier.toUpperCase() });
+        signinStep = 'password';
+        setAuthMode('signin', true);
+        return;
+      }
       const status = await checkIdentifierExists(identifier);
       if (!isStudyGeneration(generation)) return;
       if (status === 'exists' || status === 'error') {
@@ -196,6 +194,18 @@ export async function submitAuth(): Promise<void> {
   if (errorEl) errorEl.textContent = '';
 
   try {
+    if (authMode === 'signin' && getPendingOrgTeacher()) {
+      const nameInput = document.getElementById('authOrgTeacherNameInput') as HTMLInputElement | null;
+      const orgRes = await completeOrgTeacherSignin(password, nameInput?.value.trim() || '', async (session) => {
+        saveActiveSession(session, true);
+        if (session.user.displayName) writeString(StorageKeys.USER_NAME, session.user.displayName);
+        if (passInput) passInput.value = '';
+        hideAuthModal(); updateAuthUiState();
+        await syncCloudProgress().then(reconcileRequiredSetup);
+      });
+      if (orgRes.error && errorEl) errorEl.textContent = orgRes.error;
+      return;
+    }
     const isSignupFlow = authMode === 'signup';
     const cleanUser = username.toLowerCase();
     const signupEmail = `${cleanUser}@users.cenks.hiyel.studio`;
