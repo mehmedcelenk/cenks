@@ -1,5 +1,4 @@
 import type { AuthSession } from '../../data/supabase-auth-types.ts';
-import { buildModernQrSvg } from '../../shared/modern-qr.ts';
 import { onStateChange } from '../../app/state.ts';
 import { writeString } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
@@ -55,7 +54,14 @@ export async function toggleQrLoginFlow(): Promise<void> {
 
   const token = res.token;
   const approveUrl = `${window.location.origin}/?qrlogin=${encodeURIComponent(token)}`;
-  const svg = await buildModernQrSvg(approveUrl);
+  const { default: QRCode } = await import('qrcode');
+  const svg = await QRCode.toString(approveUrl, {
+    type: 'svg',
+    margin: 4,
+    width: 240,
+    errorCorrectionLevel: 'M',
+    color: { dark: '#000000', light: '#ffffff' },
+  });
   box.innerHTML = `
     <div class="welcome-qr-frame">${svg}</div>
     <p class="welcome-qr-status">Telefonundan kamerayla okut — okuttuğun an tahta otomatik açılır (2 dk geçerli).</p>

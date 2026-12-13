@@ -44,7 +44,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }): Pr
   const headers = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, 'Content-Type': 'application/json' };
 
   if (action === 'create') {
-    const token = randomHex(24);
+    const token = randomHex(12);
     const expiresAt = new Date(Date.now() + 2 * 60_000).toISOString();
     await fetch(`${url}/rest/v1/qr_login_sessions?expires_at=lt.${encodeURIComponent(new Date().toISOString())}`, {
       method: 'DELETE',
