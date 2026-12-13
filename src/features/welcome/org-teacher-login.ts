@@ -4,6 +4,7 @@ import { escapeHtml } from '../../shared/escape.ts';
 export interface PendingOrgTeacher {
   readonly code: string;
   readonly orgName: string;
+  role?: 'owner' | 'teacher';
   password?: string;
   teacherNames?: readonly string[];
 }
@@ -51,14 +52,14 @@ export async function checkOrgTeacherCode(code: string): Promise<{ isOrgCode: bo
 export async function verifyOrgTeacherCode(
   code: string,
   password: string,
-): Promise<{ ok: boolean; orgName?: string; teacherNames?: string[]; error?: string }> {
+): Promise<{ ok: boolean; orgName?: string; role?: 'owner' | 'teacher'; teacherNames?: string[]; error?: string }> {
   try {
-    const res = await postOrgTeacher<{ ok?: boolean; orgName?: string; teacherNames?: string[] }>({
+    const res = await postOrgTeacher<{ ok?: boolean; orgName?: string; role?: 'owner' | 'teacher'; teacherNames?: string[] }>({
       action: 'verify',
       code,
       password,
     });
-    return { ok: Boolean(res.ok), orgName: res.orgName, teacherNames: res.teacherNames ?? [], error: res.error };
+    return { ok: Boolean(res.ok), orgName: res.orgName, role: res.role, teacherNames: res.teacherNames ?? [], error: res.error };
   } catch {
     return { ok: false, error: 'Sunucuya ulaşılamadı.' };
   }
@@ -86,17 +87,19 @@ export function renderOrgTeacherPicker(
   orgName: string,
   teacherNames: readonly string[],
   onPick: (name: string) => void,
+  role: 'owner' | 'teacher' = 'teacher',
 ): void {
   if (typeof document === 'undefined') return;
   const box = document.getElementById('authOrgTeacherBox');
   if (!box) return;
+  const roleTag = role === 'owner' ? ' (Yönetici)' : '';
   const chips = teacherNames.length > 0
     ? `<div class="welcome-org-teacher-chips" role="group" aria-label="Kayıtlı hoca adları">
         ${teacherNames.map(n => `<button type="button" class="welcome-org-teacher-chip" data-teacher-name="${escapeHtml(n)}">${escapeHtml(n)}</button>`).join('')}
       </div>`
     : '';
   box.innerHTML = `
-    <p class="welcome-org-teacher-title">${escapeHtml(orgName)} · Sınıfta görünecek adın</p>
+    <p class="welcome-org-teacher-title">${escapeHtml(orgName)}${roleTag} · Sınıfta görünecek adın</p>
     ${chips}
     <input id="authOrgTeacherNameInput" type="text" maxlength="48" autocomplete="name" placeholder="Adın listede yoksa yaz (opsiyonel)" aria-label="Hoca adı">
   `;
@@ -132,13 +135,13 @@ export async function completeOrgTeacherSignin(
   if (!pending.password) {
     const v = await verifyOrgTeacherCode(pending.code, password);
     if (!v.ok) return { handled: true, error: v.error || 'Şifre hatalı.' };
-    const updated: PendingOrgTeacher = { ...pending, password, orgName: v.orgName || pending.orgName, teacherNames: v.teacherNames ?? [] };
+    const updated: PendingOrgTeacher = { ...pending, password, role: v.role || 'teacher', orgName: v.orgName || pending.orgName, teacherNames: v.teacherNames ?? [] };
     setPendingOrgTeacher(updated);
     renderOrgTeacherPicker(updated.orgName, updated.teacherNames ?? [], (picked) => {
       const inp = document.getElementById('authOrgTeacherNameInput') as HTMLInputElement | null;
       if (inp) inp.value = picked;
       document.getElementById('btnAuthSubmit')?.click();
-    });
+    }, updated.role);
     return { handled: true };
   }
   const entered = await enterOrgTeacherSession(pending.code, pending.password, displayName);

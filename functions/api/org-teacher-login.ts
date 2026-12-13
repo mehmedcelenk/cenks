@@ -11,6 +11,7 @@ interface OrgRow {
   readonly name: string;
   readonly teacher_login_code: string | null;
   readonly teacher_login_pin: string | null;
+  readonly owner_login_pin: string | null;
   readonly teacher_names: readonly string[] | null;
 }
 
@@ -38,7 +39,7 @@ async function findOrgByCode(url: string, serviceKey: string, rawCode: string): 
   const code = rawCode.trim().toLowerCase();
   if (!code || code.length > 32) return null;
   const res = await fetch(
-    `${url}/rest/v1/organizations?select=id,name,teacher_login_code,teacher_login_pin,teacher_names&teacher_login_code=ilike.${encodeURIComponent(code)}&limit=1`,
+    `${url}/rest/v1/organizations?select=id,name,teacher_login_code,teacher_login_pin,owner_login_pin,teacher_names&teacher_login_code=ilike.${encodeURIComponent(code)}&limit=1`,
     { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` } },
   );
   if (!res.ok) return null;
@@ -79,18 +80,23 @@ export const onRequestPost = async (context: { request: Request; env: Env }): Pr
     return json(org ? { isOrgCode: true, orgName: org.name } : { isOrgCode: false });
   }
 
-  if (!org || !org.teacher_login_pin) return json({ error: 'Kurum giriş kodu bulunamadı.' }, 404);
+  if (!org || (!org.teacher_login_pin && !org.owner_login_pin)) return json({ error: 'Kurum giriş kodu bulunamadı.' }, 404);
   const pin = (payload?.password || '').trim();
-  if (!pin || pin !== org.teacher_login_pin) return json({ error: 'Şifre hatalı.' }, 401);
+  const role: 'owner' | 'teacher' | null = (org.owner_login_pin && pin === org.owner_login_pin)
+    ? 'owner'
+    : (org.teacher_login_pin && pin === org.teacher_login_pin)
+      ? 'teacher'
+      : null;
+  if (!pin || !role) return json({ error: 'Şifre hatalı.' }, 401);
 
   if (action === 'verify') {
-    return json({ ok: true, orgId: org.id, orgName: org.name, teacherNames: org.teacher_names ?? [] });
+    return json({ ok: true, orgId: org.id, orgName: org.name, role, teacherNames: org.teacher_names ?? [] });
   }
 
   if (action !== 'enter') return json({ error: 'Geçersiz işlem.' }, 400);
 
   const rawName = (payload?.displayName || '').trim().replace(/\s+/g, ' ').slice(0, 48);
-  const displayName = rawName.length >= 2 ? rawName : `${org.name} Hoca`;
+  const displayName = rawName.length >= 2 ? rawName : `${org.name} ${role === 'owner' ? 'Yönetici' : 'Hoca'}`;
   if (rawName.length >= 2) {
     await appendTeacherName(url, serviceKey, org, displayName);
   }
@@ -123,7 +129,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }): Pr
       'Content-Type': 'application/json',
       Prefer: 'resolution=merge-duplicates,return=minimal',
     },
-    body: JSON.stringify({ organization_id: org.id, user_id: created.id, role: 'teacher' }),
+    body: JSON.stringify({ organization_id: org.id, user_id: created.id, role }),
   });
 
   const tokenRes = await fetch(`${url}/auth/v1/token?grant_type=password`, {
