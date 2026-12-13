@@ -1,5 +1,6 @@
 import { readJson, remove, removeSession, writeJson } from '../../app/storage.ts';
-import { StorageKeys, type ClassroomPendingKey } from '../../shared/storage-keys.ts';
+import { StorageKeys, type ClassroomPendingKey, type ClassroomReportKey } from '../../shared/storage-keys.ts';
+import type { RoomFeedItem } from './types.ts';
 
 export interface RoomSession {
   userId: string;
@@ -52,4 +53,22 @@ export function loadPendingAnswers(userId: string, roomId: string): PendingAnswe
 
 export function savePendingAnswers(userId: string, roomId: string, pending: PendingAnswers): boolean {
   return writeJson(pendingKey(userId, roomId), pending);
+}
+
+function reportKey(roomId: string): ClassroomReportKey {
+  return `${StorageKeys.CLASSROOM_REPORT_PREFIX}${encodeURIComponent(roomId)}`;
+}
+
+function isReportEvents(value: unknown): value is RoomFeedItem[] {
+  return Array.isArray(value) && value.every(item => item && typeof item === 'object'
+    && typeof (item as RoomFeedItem).id === 'string' && typeof (item as RoomFeedItem).studentId === 'string'
+    && typeof (item as RoomFeedItem).timestamp === 'number');
+}
+
+export function loadRoomReportEvents(roomId: string): RoomFeedItem[] {
+  return readJson(reportKey(roomId), isReportEvents, []);
+}
+
+export function saveRoomReportEvents(roomId: string, events: readonly RoomFeedItem[]): boolean {
+  return writeJson(reportKey(roomId), events.slice(-5000));
 }

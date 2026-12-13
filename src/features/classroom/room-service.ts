@@ -1,12 +1,8 @@
 import { onStateChange } from '../../app/state.ts';
-import {
-  classroomRpc, fetchOpenRooms, fetchRoomSnapshot, ClassroomError,
-  type OpenRoom, type RoomSnapshot, type ClassroomRpc, type SnapshotRpc,
-} from '../../data/classroom.ts';
+import { classroomRpc, fetchOpenRooms, fetchRoomSnapshot, ClassroomError, type OpenRoom, type RoomSnapshot, type ClassroomRpc, type SnapshotRpc } from '../../data/classroom.ts';
 import type { AuthSession } from '../../data/supabase-auth.ts';
 import { ensureFreshSession, getActiveSession } from '../../app/auth-bridge.ts';
-import { clearRoomSession, loadPendingAnswers, loadRoomSession, savePendingAnswers, saveRoomSession,
-  type PendingAnswers, type RoomSession } from './session-store.ts';
+import { clearRoomSession, loadPendingAnswers, loadRoomReportEvents, loadRoomSession, savePendingAnswers, saveRoomReportEvents, saveRoomSession, type PendingAnswers, type RoomSession } from './session-store.ts';
 import { acknowledgeAnswers, emptyRoomState, mergeSnapshotIntoState } from './room-model.ts';
 import { showRoomToast } from './toast.ts';
 import type { RoomState } from './types.ts';
@@ -21,19 +17,11 @@ export class RoomService {
   private timer: ReturnType<typeof setTimeout> | null = null;
   private flight: Promise<void> | null = null;
   private controller: AbortController | null = null;
-  private generation = 0;
-  private failures = 0;
-  private revision = 0;
-  private visible = true;
-  private dirtyVisibility = false;
-  private eventCursor = 0n;
-  private eventBacklog = false;
-  private announcementId = '';
-  private releaseTab: (() => void) | null = null;
-  private storageFailed = false;
-  private dismissedEventIds = new Set<string>();
-  private clearedBeforeId = 0n;
-  private pendingStreak: number | null = null;
+  private generation = 0; private failures = 0; private revision = 0;
+  private visible = true; private dirtyVisibility = false;
+  private eventCursor = 0n; private eventBacklog = false; private announcementId = '';
+  private releaseTab: (() => void) | null = null; private storageFailed = false;
+  private dismissedEventIds = new Set<string>(); private clearedBeforeId = 0n; private pendingStreak: number | null = null;
 
   constructor(private readonly autoPoll = true) {}
   getState(): RoomState { return this.state; }
@@ -181,10 +169,19 @@ export class RoomService {
     this.state = { ...this.state, studentStats: { ...this.state.studentStats, [userId]: { ...existing, visible, isOnline: online } } };
     this.notify();
   }
+  applyStudentIdle(userId: string, idle: boolean, idleMs: number): void {
+    const existing = this.state.studentStats[userId];
+    if (!existing) return;
+    const nextIdle = idle ? Math.max(existing.idleMs ?? 0, idleMs) : 0;
+    if ((existing.idleMs ?? 0) === nextIdle) return;
+    this.state = { ...this.state, studentStats: { ...this.state.studentStats, [userId]: { ...existing, idleMs: nextIdle } } };
+    this.notify();
+  }
   setVisibility(visible: boolean): void {
     if (!this.session || this.visible === visible) return;
     this.visible = visible;
     this.dirtyVisibility = true;
+    if (!visible && this.flight) { this.controller?.abort(); }
     void this.refresh(!visible);
   }
 
@@ -260,8 +257,10 @@ export class RoomService {
   }
   private applySnapshot(snapshot: RoomSnapshot, initial = false): void {
     if (!this.session) return;
-    const merged = mergeSnapshotIntoState(this.state, snapshot, this.session.userId, this.eventCursor, this.announcementId, this.storageFailed, initial, this.dismissedEventIds, this.clearedBeforeId);
+    const prev = initial ? { ...this.state, reportEvents: loadRoomReportEvents(snapshot.roomId) } : this.state;
+    const merged = mergeSnapshotIntoState(prev, snapshot, this.session.userId, this.eventCursor, this.announcementId, this.storageFailed, initial, this.dismissedEventIds, this.clearedBeforeId);
     this.state = merged.state; this.eventCursor = merged.eventCursor; this.announcementId = merged.announcementId;
+    if (this.state.isHost && this.state.reportEvents?.length) saveRoomReportEvents(snapshot.roomId, this.state.reportEvents);
     this.notify();
   }
   private args(session: RoomSession): Record<string, unknown> {

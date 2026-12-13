@@ -18,6 +18,7 @@ export const StorageKeys = {
   CLASSROOM_CHANNEL_PREFIX: 'aol_room_',
   CLASSROOM_TAB: 'aol_classroom_tab_v2',
   CLASSROOM_PENDING_PREFIX: 'aol_classroom_pending_v2:',
+  CLASSROOM_REPORT_PREFIX: 'aol_classroom_report_v1:',
   TTS_GENDER: 'aol_tts_gender',
   TTS_ENGINE: 'aol_tts_engine',
   ELIMINATED_CHOICES: 'aol_eliminated_choices',
@@ -43,7 +44,8 @@ export const StorageKeys = {
 type FixedStorageKey = typeof StorageKeys[keyof typeof StorageKeys];
 export type ClassroomSyncStorageKey = `sync_${typeof StorageKeys.CLASSROOM_CHANNEL_PREFIX}${string}`;
 export type ClassroomPendingKey = `${typeof StorageKeys.CLASSROOM_PENDING_PREFIX}${string}`;
-export type StorageKey = FixedStorageKey | ClassroomSyncStorageKey | ClassroomPendingKey;
+export type ClassroomReportKey = `${typeof StorageKeys.CLASSROOM_REPORT_PREFIX}${string}`;
+export type StorageKey = FixedStorageKey | ClassroomSyncStorageKey | ClassroomPendingKey | ClassroomReportKey;
 
 
 export type ProgressOwner = 'legacy' | 'locked' | 'guest' | `account:${string}`;

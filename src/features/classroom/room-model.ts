@@ -57,12 +57,14 @@ export function mergeSnapshotIntoState(
 ): { state: RoomState; eventCursor: bigint; announcementId: string } {
   const state = snapshotToState(snapshot, userId, previous);
   const keepItem = (id: string): boolean => !dismissedIds.has(id) && BigInt(id) > clearedBeforeId;
+  if (state.isHost) {
+    const prevReport = previous.reportEvents ?? (initial ? [] : previous.feedItems.filter(item => item.type !== 'STREAK'));
+    const combinedReport = new Map([...prevReport, ...(state.reportEvents ?? [])].map(item => [item.id, item]));
+    state.reportEvents = Array.from(combinedReport.values()).slice(-5000);
+  }
   if (!initial && state.isHost) {
     const combinedFeed = new Map([...previous.feedItems, ...state.feedItems].map(item => [item.id, item]));
     state.feedItems = Array.from(combinedFeed.values()).filter(item => keepItem(item.id)).slice(-100);
-    const prevReport = previous.reportEvents ?? previous.feedItems.filter(item => item.type !== 'STREAK');
-    const combinedReport = new Map([...prevReport, ...(state.reportEvents ?? [])].map(item => [item.id, item]));
-    state.reportEvents = Array.from(combinedReport.values()).slice(-5000);
   } else {
     state.feedItems = state.feedItems.filter(item => keepItem(item.id));
   }

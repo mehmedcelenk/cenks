@@ -19,6 +19,7 @@ test('StorageKeys tarayıcıda kullanılan tam anahtar değerlerini korur', () =
     CLASSROOM_CHANNEL_PREFIX: 'aol_room_',
     CLASSROOM_TAB: 'aol_classroom_tab_v2',
     CLASSROOM_PENDING_PREFIX: 'aol_classroom_pending_v2:',
+    CLASSROOM_REPORT_PREFIX: 'aol_classroom_report_v1:',
     TTS_GENDER: 'aol_tts_gender',
     TTS_ENGINE: 'aol_tts_engine',
     ELIMINATED_CHOICES: 'aol_eliminated_choices',
