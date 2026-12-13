@@ -123,13 +123,15 @@ function renderStatsStrip(mode: ProgramMode): string {
   const solved = Object.keys(state.userMarkedChoices).length;
   const starred = state.starredQuestionIds.size;
   const streak = state.waterStreak;
-  return `<section class="ps-stats-strip" aria-label="Çalışma özeti">
-    <div class="ps-stat-tile"><span class="ps-stat-val">${solved}</span><span class="ps-stat-lbl">Çözülen</span></div>
-    <div class="ps-stat-tile"><span class="ps-stat-val">${starred}</span><span class="ps-stat-lbl">Kaydedilen</span></div>
-    <div class="ps-stat-tile"><span class="ps-stat-val">${streak}</span><span class="ps-stat-lbl">Seri</span></div>
-    ${programTile}
-    ${orgTile}
-  </section>`;
+  const secondaryStrip = `<section class="ps-stats-strip ${orgTile ? 'ps-stats-strip-2' : 'ps-stats-strip-1'}" aria-label="Program ve kurum">${programTile}${orgTile}</section>`;
+  return `<div class="ps-stats-stack">
+    <section class="ps-stats-strip" aria-label="Çalışma özeti">
+      <div class="ps-stat-tile"><span class="ps-stat-val">${solved}</span><span class="ps-stat-lbl">Çözülen</span></div>
+      <div class="ps-stat-tile"><span class="ps-stat-val">${starred}</span><span class="ps-stat-lbl">Kaydedilen</span></div>
+      <div class="ps-stat-tile"><span class="ps-stat-val">${streak}</span><span class="ps-stat-lbl">Seri</span></div>
+    </section>
+    ${secondaryStrip}
+  </div>`;
 }
 
 function renderAccountGroup(subjects: readonly ProfileSubjectItem[]): string {

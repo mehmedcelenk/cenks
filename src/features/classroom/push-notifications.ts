@@ -33,7 +33,10 @@ export async function isPushSubscribed(): Promise<boolean> {
 export async function enableRoomPushNotifications(): Promise<{ ok: boolean; message: string }> {
   if (!isPushSupported()) return { ok: false, message: 'Bu tarayıcı arka plan bildirimlerini desteklemiyor.' };
   const vapidKey = getVapidPublicKey();
-  if (!vapidKey) return { ok: false, message: 'Push sunucu anahtarı (VAPID) henüz tanımlanmamış.' };
+  if (!vapidKey) {
+    console.warn('[push] Push sunucu anahtarı (VAPID) henüz tanımlanmamış.');
+    return { ok: false, message: '' };
+  }
 
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') return { ok: false, message: 'Bildirim izni verilmedi.' };

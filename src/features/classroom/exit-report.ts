@@ -193,46 +193,22 @@ export function buildExitReport(state: RoomState, now = Date.now(), windowMs = H
 }
 
 export function renderExitReportHtml(state: RoomState, now = Date.now(), opts: ReportRenderOptions = {}): string {
-  const sessionStart = getSessionStartMs(state, now);
-  const packetCount = Math.max(1, Math.ceil(Math.max(1, now - sessionStart) / HOUR_MS));
-  const defaultRange = `p${packetCount}`;
-  const range = (!opts.range || opts.range === '1h') ? defaultRange : opts.range;
   const openIds = opts.openIds ?? new Set<string>();
   const allowanceMs = opts.allowanceMs ?? DEFAULT_ALLOWANCE_MS;
 
-  let startMs = 0;
-  let endMs = now;
-  let isPacketFinished = now - sessionStart >= HOUR_MS;
-  if (range.startsWith('p')) {
-    const idx = Math.max(1, Number(range.slice(1)) || 1) - 1;
-    startMs = sessionStart + idx * HOUR_MS;
-    const packetEnd = startMs + HOUR_MS;
-    endMs = Math.min(now, packetEnd);
-    isPacketFinished = now >= packetEnd;
-  }
-
-  const pills: Array<{ id: string; label: string }> = [];
-  const startPacket = packetCount > 6 ? packetCount - 4 : 1;
-  if (startPacket > 1) pills.push({ id: 'p1', label: '1. Paket' });
-  for (let i = startPacket; i <= packetCount; i++) {
-    pills.push({ id: `p${i}`, label: `${i}. Paket` });
-  }
-  pills.push({ id: 'all', label: 'Tümü' });
-
-  const effectiveAllowanceMs = range === 'all' ? allowanceMs * Math.max(1, packetCount) : allowanceMs;
-  const rows = buildExitReportInBounds(state, startMs, endMs, effectiveAllowanceMs, isPacketFinished, opts.breaks ?? []);
+  const rows = buildExitReportInBounds(state, 0, now, allowanceMs, true, opts.breaks ?? []);
   const goodCount = rows.filter(r => r.severity === 'good').length;
   const warnCount = rows.filter(r => r.severity === 'warn').length;
   const critCount = rows.filter(r => r.severity === 'critical').length;
 
-  const toolbar = `<div class="report-range-bar" role="tablist" aria-label="Rapor aralığı">
-    ${pills.map(p => `<button type="button" class="btn-room-tool ${range === p.id ? 'is-active' : ''}" data-report-range="${p.id}">${p.label}</button>`).join('')}
+  const toolbar = `<div class="report-range-bar" aria-label="Oturum özeti">
+    <span class="report-session-label" style="font-size:12px;font-weight:700;color:var(--paper-text);">Oturum Özeti · Hak: ${formatDurationTr(allowanceMs)}</span>
     <span class="report-summary-counts" style="margin-left:auto;font-size:12px;color:var(--paper-text-muted);display:inline-flex;align-items:center;gap:6px;">
       <span>🟢 ${goodCount}</span><span>🟡 ${warnCount}</span><span>🔴 ${critCount}</span>
     </span>
   </div>`;
 
-  if (rows.length === 0) return `${toolbar}<div class="exit-log-empty">Bu pakette kayıtlı katılımcı yok.</div>`;
+  if (rows.length === 0) return `${toolbar}<div class="exit-log-empty">Bu oturumda kayıtlı katılımcı yok.</div>`;
 
   const renderRow = (r: StudentExitSummary): string => {
     const label = r.severity === 'critical' ? 'Çok sıkıntılı' : r.severity === 'warn' ? 'Problemli' : 'İyi';

@@ -151,7 +151,7 @@ body.dark-mode .welcome-auth-section {
 .welcome-auth-update-fields[hidden] { display: none; }
 .welcome-auth-hint-link {
   border: 0;
-  padding: 0;
+  padding: 8px 4px;
   background: transparent;
   color: var(--paper-text);
   font: inherit;

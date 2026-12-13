@@ -8,7 +8,7 @@ body.profile-active #bookletZoomIndicator { display: none !important; }
 .profile-screen {
   width: 100%;
   min-height: 100vh;
-  padding: calc(16px + var(--safe-top)) 16px calc(112px + var(--safe-bottom));
+  padding: calc(16px + var(--safe-top)) 16px calc(116px + var(--safe-bottom));
   display: flex;
   justify-content: center;
   background: var(--ambient-bg);
@@ -137,7 +137,7 @@ body.profile-active #bookletZoomIndicator { display: none !important; }
 .ps-group-title {
   margin: 0; padding: 0 14px;
   font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-  color: var(--paper-text-muted); opacity: .82;
+  color: var(--paper-text-muted); opacity: .95;
 }
 .ps-inset-card {
   display: flex; flex-direction: column; min-width: 0; overflow: hidden;
@@ -167,8 +167,8 @@ body.profile-active #bookletZoomIndicator { display: none !important; }
   margin-left: auto; font-size: 14px; font-weight: 600; color: var(--paper-text-muted);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 62%;
 }
-.ps-row-val.is-muted { opacity: .55; font-style: italic; }
-.ps-row-subval { font-size: 12.5px; font-weight: 650; color: var(--paper-text-muted); opacity: .75; white-space: nowrap; }
+.ps-row-val.is-muted { opacity: .85; font-style: italic; }
+.ps-row-subval { font-size: 12.5px; font-weight: 650; color: var(--paper-text-muted); opacity: .9; white-space: nowrap; }
 .ps-chevron { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--paper-text-muted); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
 .ps-row-action-icon { display: inline-flex; color: var(--paper-text-muted); opacity: .7; }
 
@@ -256,7 +256,7 @@ body.profile-active #bookletZoomIndicator { display: none !important; }
 .ps-row-center.is-destructive:hover { background: rgba(239, 68, 68, 0.1); }
 .ps-row-center.is-accent { color: var(--brand-accent); }
 .ps-row-center.is-accent:hover { background: color-mix(in srgb, var(--brand-accent) 10%, transparent); }
-.ps-brand-foot { margin: 4px 0 0; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--paper-text-muted); opacity: .45; letter-spacing: .04em; }
+.ps-brand-foot { margin: 4px 0 0; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--paper-text-muted); opacity: .85; letter-spacing: .04em; }
 
 @media (max-width: 380px) {
   .profile-screen { padding-left: 12px; padding-right: 12px; }

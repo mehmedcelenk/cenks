@@ -72,7 +72,7 @@ body:not(.auth-gate-active) .bottom-navigation .btn-square-console:hover,
   transform: none !important;
 }
 
-body.welcome-active .bottom-navigation .bottom-nav-home,
+body.welcome-active:not(.yt-feed-active):not(.ai-screen-active):not(.profile-active):not(.online-screen-active) .bottom-navigation .bottom-nav-home,
 body:not(.welcome-active) .bottom-navigation .is-active-tab {
   color: var(--brand-accent) !important;
 }

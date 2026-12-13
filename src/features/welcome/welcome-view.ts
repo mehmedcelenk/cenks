@@ -31,12 +31,15 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
   const portal = getPortal();
   if (!portal) return;
 
+  const isDevHost = typeof location !== 'undefined' && location.hostname.startsWith('cenksdev.');
+  const devBadge = isDevHost ? ' <span class="welcome-dev-badge" aria-label="Geliştirme ortamı">DEV</span>' : '';
+
   portal.innerHTML = `
     <div class="welcome-card">
       <header class="welcome-header">
         <p class="welcome-bismillah" lang="ar" dir="rtl">بسم الله</p>
         <h1>cenks.hiyel.studio</h1>
-        <p class="welcome-version" aria-label="Sürüm">v2.6 · ${typeof __APP_RELEASE__ === 'string' ? __APP_RELEASE__.slice(0, 6) : 'dev'}</p>
+        <p class="welcome-version" aria-label="Sürüm">v2.6 · ${typeof __APP_RELEASE__ === 'string' ? __APP_RELEASE__.slice(0, 6) : 'dev'}${devBadge}</p>
       </header>
 
       <!-- GİRİŞ / KAYIT BÖLÜMÜ (Giriş yapılmamışken direkt ekranda görünür) -->

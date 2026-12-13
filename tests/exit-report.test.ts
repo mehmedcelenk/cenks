@@ -33,9 +33,9 @@ test('buildExitReportInBounds paket sınırını aşan çıkışları ve hareket
   assert.equal(pasif.flags.some(f => f.includes('Hiçbir şey yapmadı')), true);
   assert.equal(formatDurationTr(75000), '1 dk 15 sn');
 
-  const html = renderExitReportHtml(state, t0 + 80 * 60_000, { range: 'p1' });
-  assert.match(html, /1\. Paket/);
-  assert.doesNotMatch(html, /Son 60 dk/);
+  const html = renderExitReportHtml(state, t0 + 80 * 60_000, { allowanceMs: 15 * 60_000 });
+  assert.match(html, /Oturum Özeti · Hak: 15 dk/);
+  assert.doesNotMatch(html, /1\. Paket|data-report-range/);
 });
 
 test('liderlik tablosu 34/20/4 renkli biçimini ve yönetici/öğrenci isim gizliliğini uygular', () => {
@@ -78,8 +78,9 @@ test('12 saatlik oturumda paketler, ölçeklenen tolerans, soru sayısı ve soru
     { id: '4', type: 'ONLINE', studentId: 'u2', studentName: 'Mehmet Kaya (@mehmet)', timestamp: t0 + 4 * hour + 30 * min },
   ];
 
-  const html = renderExitReportHtml(state, now, { range: 'all', allowanceMs: 3 * min });
-  assert.match(html, /12\. Paket/);
+  const html = renderExitReportHtml(state, now, { allowanceMs: 36 * min });
+  assert.match(html, /Oturum Özeti · Hak: 36 dk/);
+  assert.doesNotMatch(html, /12\. Paket|data-report-range/);
   assert.match(html, /120 soru/);
   assert.match(html, /20 soru/);
   assert.match(html, /Sorunsuz öğrenciler \(1\)/);

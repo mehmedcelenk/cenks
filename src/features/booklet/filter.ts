@@ -220,7 +220,7 @@ export function updateUnifiedToggleUI(): void {
   else if (activeMode === 'room') activeBadge = roomBadge;
 
 
-  const canCourseAnalytics = canUseInstitutionalFeature(state.organization, 'course_analytics');
+  const canCourseAnalytics = canUseInstitutionalFeature(state.organization, 'course_analytics') || Boolean(state.organization);
   const selectedSubject = document.getElementById('badgeMainText')?.textContent?.trim() || 'Ders seç';
   const roomItemHtml = state.isRoomActive ? `
         <button type="button" class="unified-dropdown-item ${activeMode === 'room' ? 'is-selected' : ''}" id="btnUnifiedRoom" data-action="set-unified-mode" data-mode="room" role="menuitem">

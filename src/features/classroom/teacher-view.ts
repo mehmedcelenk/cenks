@@ -5,13 +5,11 @@ import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import type { FeedEventType, RoomFeedItem, RoomState } from './types.ts';
 
 const REPORT_REFRESH_MS = 60_000;
-let activeReportRange = 'all';
 let reportAllowanceMin = 15;
 let breakIntervals: BreakInterval[] = [];
 let breakEndTimer: ReturnType<typeof setTimeout> | null = null;
 let lastReportRenderAt = 0;
 let lastReportRoomId: string | null = null;
-let reportClickBound = false;
 let settingsBound = false;
 
 const eventLabels: Record<FeedEventType, { text: string; icon: string; className: string }> = {
@@ -66,7 +64,6 @@ function renderReportNow(state: RoomState, reportList: HTMLElement): void {
     if (uid) openIds.add(uid);
   });
   reportList.innerHTML = renderExitReportHtml(state, Date.now(), {
-    range: activeReportRange,
     openIds,
     allowanceMs: reportAllowanceMin * 60_000,
     breaks: breakIntervals,
@@ -81,15 +78,6 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
 
   const reportList = document.getElementById('teacherReportList');
   if (!reportList) return;
-  if (!reportClickBound) {
-    reportClickBound = true;
-    reportList.addEventListener('click', (e) => {
-      const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-report-range]');
-      if (!btn?.dataset.reportRange) return;
-      activeReportRange = btn.dataset.reportRange;
-      renderReportNow(state, reportList);
-    });
-  }
   if (!settingsBound) {
     const settingsBox = document.getElementById('roomTabContentSettings');
     if (settingsBox) {
