@@ -20,6 +20,7 @@ import {
   closeOnlineRoomModal, initOnlineRoomController, openOnlineRoomModal,
   refreshOpenRooms, submitCreateRoom, submitJoinByName, submitJoinListedRoom,
 } from './online-room-controller.ts';
+import { initQrLoginAutoApprove, toggleQrLoginFlow } from './qr-login.ts';
 import { initArenaReport, renderArenaReport } from './arena-report.ts';
 import { consumePendingOrgInviteFromUrl, initOrganizationController } from './organization-controller.ts';
 import { autoRegisterFromQrIfNeeded, getPendingOnboardingCreds } from './qr-auto-signup.ts';
@@ -191,6 +192,7 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
   initialized = true;
   dependencies = welcomeDependencies;
   initArenaReport();
+  initQrLoginAutoApprove();
   const pendingOrgInvite = consumePendingOrgInviteFromUrl();
   initOrganizationController();
   onStateChange('study:changed', () => {
@@ -246,6 +248,7 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
     'copy-profile-handle': el => copyProfileHandle(el),
     'welcome-cancel-auth': () => hideAuthModal(),
     'welcome-submit-auth': () => void submitAuth(),
+    'welcome-qr-login': () => void toggleQrLoginFlow(),
     'welcome-toggle-auth-mode': () => toggleAuthMode(),
     'welcome-signout': signOut,
     'setup-signout': signOut,
