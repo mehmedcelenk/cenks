@@ -1,6 +1,7 @@
 import { renderAvatarSvg } from '../../shared/avatars.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { getSkyRank, renderSkyIconSvg } from '../../shared/sky-rank.ts';
+import { formatVisibleRoomName } from '../../shared/user-identity.ts';
 import type { StudentStats } from './types.ts';
 
 /** Katılımcıları doğru sayısı, toplam çözülen ve isme göre oyun sıralamasına dizer. */
@@ -40,8 +41,9 @@ export function renderLeaderboardHtml(
     const hostBtn = canKick && !isSelf
       ? `<button type="button" class="btn-room-tool btn-host-toggle ${student.isHost ? 'is-active' : ''}" data-action="room-toggle-host" data-target-user-id="${escapeHtml(student.id)}" data-next-host="${student.isHost ? 'false' : 'true'}" title="${student.isHost ? 'Hostluğu Al' : 'Host Yap'}" aria-label="${student.isHost ? 'Hostluğu Al' : 'Host Yap'}">${hostIcon}</button>`
       : '';
+    const visibleName = formatVisibleRoomName(student.name, canKick);
     const kickBtn = canKick && !isSelf
-      ? `<button type="button" class="btn-kick-member" data-action="room-kick-member" data-target-user-id="${escapeHtml(student.id)}" title="Odadan çıkar" aria-label="${escapeHtml(student.name)} kişisini odadan çıkar">${kickIcon}</button>`
+      ? `<button type="button" class="btn-kick-member" data-action="room-kick-member" data-target-user-id="${escapeHtml(student.id)}" title="Odadan çıkar" aria-label="${escapeHtml(visibleName)} kişisini odadan çıkar">${kickIcon}</button>`
       : '';
     const avatarHtml = student.avatarId ? renderAvatarSvg(student.avatarId, 24) : '';
     return `
@@ -51,17 +53,15 @@ export function renderLeaderboardHtml(
           <span class="presence-dot ${dot.cls}" title="${dot.label}" aria-label="${dot.label}"></span>
           ${avatarHtml}
           <div class="student-stat-meta">
-            <span class="stat-name">${escapeHtml(student.name)}${isSelf ? ' (Sen)' : ''}</span>
+            <span class="stat-name">${escapeHtml(visibleName)}</span>
             <span class="stat-sky-badge" title="${escapeHtml(rank.label)}">
               ${renderSkyIconSvg(rank.layer, 15)}
               <span>${escapeHtml(rank.label)}</span>
             </span>
           </div>
         </div>
-        <div class="stat-badges">
-          <span class="stat-total" title="Toplam çözülen">${total} soru</span>
-          <span class="stat-correct" title="Doğru sayısı">${student.correctCount} doğru</span>
-          <span class="stat-incorrect" title="Yanlış sayısı">${student.incorrectCount} yanlış</span>
+        <div class="stat-badges" title="Toplam / Doğru / Yanlış">
+          <span class="stat-total">${total}</span><span class="stat-sep">/</span><span class="stat-correct">${student.correctCount}</span><span class="stat-sep">/</span><span class="stat-incorrect">${student.incorrectCount}</span>
           ${hostBtn}
           ${kickBtn}
         </div>

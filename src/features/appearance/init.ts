@@ -1,7 +1,7 @@
 import { registerActions } from '../../app/actions.ts';
 import { readString, writeString } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
-import { cycleDockPosition, initDockPosition, toggleDockCollapsed } from './dock-position.ts';
+import { cycleDockPosition, initDockPosition, setDockPosition, toggleDockCollapsed } from './dock-position.ts';
 import { initDockFloating, shouldSuppressDockClick } from './dock-floating.ts';
 import { showSiteQr } from './site-qr.ts';
 import {
@@ -47,6 +47,9 @@ export function initAppearance(): void {
     'toggle-dock-collapse': () => {
       if (shouldSuppressDockClick()) return;
       toggleDockCollapsed();
+    },
+    'set-dock-position': el => {
+      if (el.dataset.pos) setDockPosition(el.dataset.pos, true);
     },
     'cycle-dock-position': () => { cycleDockPosition(); },
     'reset-canvas-zoom': () => resetBookletCanvasZoom(),

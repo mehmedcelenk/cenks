@@ -37,11 +37,15 @@ test('renderLeaderboardHtml doğru sayısına göre sıralar ve Arz/Kat seviyesi
   assert.equal(ranked[0].id, 's2');
   const html = renderLeaderboardHtml(ranked, 's1');
   assert.match(html, /#1/);
-  assert.match(html, /Kerem/);
+  assert.match(html, /@kerem/);
   assert.match(html, /2\. Kat/);
-  assert.match(html, /Zeynep \(Sen\)/);
+  assert.match(html, /@zeynep/);
   assert.match(html, /Arz/);
-  assert.match(html, /5 soru/);
+  assert.match(html, />5<.*>5<.*>0</);
+
+  const hostHtml = renderLeaderboardHtml(ranked, 'host-1', true);
+  assert.match(hostHtml, /Kerem/);
+  assert.match(hostHtml, /Zeynep/);
 });
 
 test('mergeSnapshotIntoState silinen ve temizlenen bildirimleri geri getirmez', () => {

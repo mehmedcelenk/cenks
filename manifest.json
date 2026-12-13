@@ -1,6 +1,6 @@
 {
-  "name": "cenks — Dijital Sınav Kitapçığı",
-  "short_name": "cenks",
+  "name": "CENKS",
+  "short_name": "CENKS",
   "description": "cenks — Dijital Sınav ve Soru Kitapçığı (AÖL, AÖF, YKS)",
   "start_url": "./index.html",
   "display": "standalone",
@@ -9,8 +9,8 @@
   "theme_color": "#0284c7",
   "icons": [
     {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>",
-      "sizes": "192x192 512x512",
+      "src": "./cenks-icon.svg",
+      "sizes": "any",
       "type": "image/svg+xml"
     }
   ]

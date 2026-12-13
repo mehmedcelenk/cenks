@@ -1,3 +1,4 @@
+import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { updateActiveAccountCredentials } from '../../data/account-update.ts';
 import { validateNamePartInput, validatePasswordInput, validateUsernameInput } from '../../data/auth-errors.ts';
 import { escapeHtml } from '../../shared/escape.ts';
@@ -133,6 +134,7 @@ export async function advanceOnboarding(skip: boolean, onRender: () => void, onD
   }
 
   busy = true;
+  setBusyOverlay(true, 'Kaydediliyor…');
   onRender();
   try {
     const res = await updateActiveAccountCredentials(session, payload);
@@ -150,6 +152,7 @@ export async function advanceOnboarding(skip: boolean, onRender: () => void, onD
     moveNext();
   } finally {
     busy = false;
+    setBusyOverlay(false);
     onRender();
   }
 }

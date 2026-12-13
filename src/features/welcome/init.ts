@@ -1,3 +1,4 @@
+import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { consumeRecoveryTokenFromLocation } from './auth-recovery.ts';
 import { canStudyLocally, enterGuestMode, isStudyGeneration } from './study-session.ts';
 import { registerActions } from '../../app/actions.ts';
@@ -25,17 +26,8 @@ import { autoRegisterFromQrIfNeeded, getPendingOnboardingCreds } from './qr-auto
 import { closeProfileScreen, reconcileRequiredSetup, requireResponsibleCourses } from './profile-screen.ts';
 
 let initialized = false;
-interface WelcomeSession {
-  readonly subject: string;
-  readonly questionId?: number;
-  readonly programMode?: ProgramMode;
-}
-
-export interface WelcomeRoomSnapshot {
-  readonly roomId: string | null;
-  readonly roomName: string;
-  readonly participantCount: number;
-}
+interface WelcomeSession { readonly subject: string; readonly questionId?: number; readonly programMode?: ProgramMode; }
+export interface WelcomeRoomSnapshot { readonly roomId: string | null; readonly roomName: string; readonly participantCount: number; }
 
 export interface WelcomeDependencies {
   readonly closeSubjectDrawer: () => void;
@@ -63,6 +55,7 @@ async function runWelcomeTransition(action: () => Promise<void>, roomAction = fa
   if (transitionPending) return;
   transitionPending = true;
   setWelcomeBusy(true);
+  if (!roomAction) setBusyOverlay(true, 'Yükleniyor…');
   showWelcomeError();
   const generation = state.studyGeneration;
   try {
@@ -78,6 +71,7 @@ async function runWelcomeTransition(action: () => Promise<void>, roomAction = fa
   } finally {
     transitionPending = false;
     setWelcomeBusy(false);
+    if (!roomAction) setBusyOverlay(false);
   }
 }
 

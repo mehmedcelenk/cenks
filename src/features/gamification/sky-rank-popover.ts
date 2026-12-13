@@ -2,6 +2,7 @@ import { registerActions } from '../../app/actions.ts';
 import { state } from '../../app/state.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { escapeHtml } from '../../shared/escape.ts';
+import { getPoints, POINT_ICON_SVG } from '../../app/points.ts';
 import { formatStars, getSkyRank, renderSkyIconSvg, renderWhiteStarSvg, SKY_TIERS } from '../../shared/sky-rank.ts';
 
 let initialized = false;
@@ -50,6 +51,7 @@ function renderSkyRankCard(): void {
             <span class="sky-card-eyebrow">SEMA DERECESİ</span>
             <h2 id="skyRankDialogTitle">${escapeHtml(rank.label)}</h2>
             <span class="sky-card-stars">${renderWhiteStarSvg(12)}<span>${formatStars(rank.stars)} yıldız</span></span>
+            <span class="sky-card-points">${POINT_ICON_SVG}<span>${getPoints()} puan</span></span>
           </div>
         </div>
         <button type="button" class="sky-card-close" data-action="close-sky-rank-popover" aria-label="Kapat">✕</button>
@@ -63,7 +65,7 @@ function renderSkyRankCard(): void {
       <ul class="sky-ladder" aria-label="7 Sema Katmanı">
         ${ladderHtml}
       </ul>
-      <p class="sky-card-hint">Doğru soru ders kredisi kadar, Rövanş başarısı %50 yıldız kazandırır; yanlışta yıldız düşmez.</p>
+      <p class="sky-card-hint">Yıldızlar sema dereceni yükseltir. Doğru cevap yıldız kazandırır; Rövanşta yarısı verilir. Puanlar yapay zekâ yardımında kullanılır.</p>
     </section>
   `;
 }

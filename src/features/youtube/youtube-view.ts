@@ -121,7 +121,7 @@ function renderPlayer(st: YoutubeViewState): string {
 
   return `<section class="yt-player-card">
     <div class="yt-player-frame">
-      <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(playing.videoId)}?autoplay=1&rel=0" title="${escapeHtml(playing.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(playing.videoId)}?autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3" title="${escapeHtml(playing.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
     <div class="yt-player-meta">
       <div class="yt-player-info">
@@ -201,11 +201,15 @@ export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
     ? `<div class="yt-more-wrap"><button type="button" class="yt-more-btn" data-action="yt-load-more" ${st.loadingMore ? 'disabled' : ''}>${st.loadingMore ? 'Yükleniyor...' : 'Daha fazla yükle'}</button></div>`
     : '';
 
-  const backAction = st.activePlaylistId
-    ? 'yt-close-playlist'
-    : st.activeChannelId
-      ? 'yt-close-channel'
-      : 'close-youtube-feed';
+  const backAction = st.playingId
+    ? 'yt-close-player'
+    : st.activePlaylistId
+      ? 'yt-close-playlist'
+      : st.activeChannelId
+        ? 'yt-close-channel'
+        : st.query.trim()
+          ? 'yt-clear-query'
+          : 'close-youtube-feed';
   const titleText = st.activePlaylistId
     ? st.activePlaylistTitle
     : st.activeChannelId

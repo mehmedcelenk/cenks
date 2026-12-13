@@ -113,5 +113,5 @@ export function renderSkyRankStripHtml(stars: number): string {
   const meta = rank.isMax
     ? `${formatStars(rank.stars)} · Zirve`
     : `${formatStars(rank.stars)} / ${formatStars(rank.nextMin ?? 0)}`;
-  return `<button type="button" class="arena-sky-strip" id="btnHomeSkyRank" data-sky-layer="${rank.layer}" data-action="toggle-sky-rank-popover"><span class="arena-sky-left">${renderSkyIconSvg(rank.layer, 24)}<span class="arena-sky-label">${rank.label}</span></span><span class="arena-sky-right"><span class="arena-sky-stars-pill">${renderWhiteStarSvg(11)}<span>${meta}</span></span><span class="arena-sky-bar" aria-hidden="true"><span class="arena-sky-bar-fill" style="width: ${rank.progressPercent}%"></span></span></span></button>`;
+  return `<button type="button" class="arena-sky-strip" id="btnProfileSkyRank" data-sky-layer="${rank.layer}" data-action="toggle-sky-rank-popover"><span class="arena-sky-left">${renderSkyIconSvg(rank.layer, 24)}<span class="arena-sky-label">${rank.label}</span></span><span class="arena-sky-right"><span class="arena-sky-stars-pill">${renderWhiteStarSvg(11)}<span>${meta}</span></span><span class="arena-sky-bar" aria-hidden="true"><span class="arena-sky-bar-fill" style="width: ${rank.progressPercent}%"></span></span></span></button>`;
 }

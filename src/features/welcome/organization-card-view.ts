@@ -97,7 +97,7 @@ function renderOwnerMembersSection(ui: OrganizationCardUiState): string {
   const studentCount = members.filter(m => m.role === 'student').length;
   const filter: OrganizationMemberFilter = ui.memberFilter ?? 'all';
 
-  const addMemberBtn = `<button type="button" class="ps-link-btn" data-action="org-toggle-inline" data-panel="add-member" style="margin-left:auto;">+ Üye ekle</button>`;
+  const addMemberBtn = `<button type="button" class="ps-link-btn ps-org-add-member-btn" data-action="org-toggle-inline" data-panel="add-member">+ Üye ekle</button>`;
   const filterHtml = `<div class="ps-org-filter-row" role="tablist" aria-label="Üye filtresi">
         ${members.length >= 6 ? `
         <button type="button" class="ps-org-filter-btn ${filter === 'all' ? 'is-active' : ''}" data-action="org-filter-members" data-filter="all">${members.length}</button>
@@ -217,7 +217,7 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
   const ownerCount = ui.members.filter(m => m.role === 'owner').length;
   const canLeave = !isOwner || ownerCount > 1;
   const leaveAction = canLeave
-    ? `<button type="button" class="ps-link-btn ps-org-leave-btn" data-action="org-leave" ${disabledAttr}>Ayrıl</button>`
+    ? `<button type="button" class="ps-link-btn ps-org-leave-btn" data-action="org-leave" aria-label="Kurumdan ayrıl" title="Kurumdan ayrıl" ${disabledAttr}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>`
     : '';
 
   return `

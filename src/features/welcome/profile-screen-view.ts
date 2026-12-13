@@ -11,6 +11,7 @@ import { renderAvatarSvg } from '../../shared/avatars.ts';
 import { getActiveAvatarId, getActiveProfileAccountField, renderAccountInlineEditorHtml, renderAvatarPickerHtml } from './profile-account-edit.ts';
 import { renderResetMarksPanelHtml } from './profile-reset-marks.ts';
 import { getActiveSession, isGuest } from './study-session.ts';
+import { renderProfileProgressSummary } from './profile-progress.ts';
 
 export type ProgramMode = AppState['programMode'];
 
@@ -257,8 +258,10 @@ export function renderProfileReadOnlyHtml(input: ProfileViewRenderInput, editor 
         <span></span>
       </header>
       ${renderHero()}
+      ${renderProfileProgressSummary()}
       ${renderStatsStrip(input.mode)}
       ${input.editSection === 'courses' ? renderCoursesGroup(input, editor) : ''}
+      <div id="profileArenaSubjects"></div>
       ${renderAccountGroup(input.subjects)}
       ${renderAppearanceGroup()}
       ${staff ? '' : renderMascotGroup(input.mascotId)}

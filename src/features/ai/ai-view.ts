@@ -9,16 +9,25 @@ export interface AiViewState {
   readonly messages: readonly AiMessage[];
   readonly busy: boolean;
   readonly error: string;
+  readonly libOpen?: boolean;
 }
 
-const QUICK_PROMPTS = [
-  'Bu dersten en çok çıkan kavramları 4 maddede özetle',
-  'Sınavda en çok düşülen 3 tuzağı kısaca anlat',
-  'Bu dersten 1 özgün sınav sorusu yaz ve çöz',
-  'Bu dersi sıfırdan 1 haftada nasıl bitiririm?',
-  'En çok karıştırılan 2 kavramı karşılaştır',
-  'Ezber gerektiren konuları akılda tutma tekniği ver',
-] as const;
+export interface PromptCapability {
+  readonly badge: string;
+  readonly title: string;
+  readonly prompt: string;
+}
+
+export const PROMPT_LIBRARY: readonly PromptCapability[] = [
+  { badge: 'Özetlerim', title: 'En çok çıkan kavramları 5 maddede özetlerim', prompt: 'Bu dersten sınavda en çok çıkan kavramları 5 maddede özetle' },
+  { badge: 'Tuzak Avı', title: 'Sınavda en çok düşülen 3 tuzağı gösteririm', prompt: 'Bu derste öğrencilerin en çok düştüğü 3 sınav tuzağını örneklerle anlat' },
+  { badge: 'Soru Yazarım', title: 'Tam sınav ayarında özgün soru yazar ve çözerim', prompt: 'Bu dersten 1 özgün sınav sorusu yaz ve adım adım çöz' },
+  { badge: 'Kıyaslarım', title: 'En çok karıştırılan 2 kavramı net ayırırım', prompt: 'Bu derste en çok karıştırılan 2 kavramı tablo gibi net karşılaştır' },
+  { badge: 'Şifrelerim', title: 'Ezber konuları akılda tutma tekniğiyle kodlarım', prompt: 'Bu dersteki ezber gerektiren konular için akılda kalıcı hafıza kodlaması ver' },
+  { badge: 'Planlarım', title: '1 haftalık sıfırdan bitirme rotası çıkarırım', prompt: 'Bu dersi sıfırdan 1 haftada bitirmek için günlük çalışma planı çıkar' },
+  { badge: 'Test Yaparım', title: '5 soruluk hızlı Doğru-Yanlış mini sınav yaparım', prompt: 'Bu dersten 5 maddelik hızlı Doğru/Yanlış testi sor ve sonunda cevapları açıkla' },
+  { badge: 'Sadeleştiririm', title: 'En zor konuyu hiç bilmeyene anlatır gibi açarım', prompt: 'Bu dersin en zor konusunu sıfır önkoşulla, günlük hayattan benzetmeyle anlat' },
+];
 
 function formatInline(raw: string): string {
   return escapeHtml(raw)
@@ -75,15 +84,24 @@ export function renderAiAssistantHtml(st: AiViewState): string {
   const lastMsg = st.messages[st.messages.length - 1];
   const lastFollowup = lastMsg?.role === 'assistant' && !st.busy ? splitFollowup(lastMsg.content).followup : '';
 
+  const promptCardsHtml = `<div class="ai-quick-list">
+    ${PROMPT_LIBRARY.map((item) => `<button type="button" class="ai-quick-btn" data-action="ai-quick-prompt" data-prompt="${escapeHtml(item.prompt)}" ${st.busy ? 'disabled' : ''}><strong>${escapeHtml(item.badge)}:</strong> ${escapeHtml(item.title)}</button>`).join('')}
+  </div>`;
+
+  const libDrawerHtml = st.libOpen && st.messages.length > 0
+    ? `<div class="ai-welcome" style="padding-bottom:10px;border-bottom:1px solid var(--paper-border);margin-bottom:10px;">
+        <p class="ai-welcome-title">Neler Yapabilirim? (Prompt Kütüphanesi)</p>
+        ${promptCardsHtml}
+      </div>`
+    : '';
+
   const messagesHtml = st.messages.length === 0
     ? `<div class="ai-welcome">
-        <p class="ai-welcome-title">Ne çalışmak istersin?</p>
-        <p class="ai-welcome-sub">Kısa özet, soru mantığı veya takıldığın bir kavramı sorabilirsin.</p>
-        <div class="ai-quick-list">
-          ${QUICK_PROMPTS.map((q) => `<button type="button" class="ai-quick-btn" data-action="ai-quick-prompt" data-prompt="${escapeHtml(q)}" ${st.busy ? 'disabled' : ''}>${escapeHtml(q)}</button>`).join('')}
-        </div>
+        <p class="ai-welcome-title">Neler yapabilirim?</p>
+        <p class="ai-welcome-sub">Hazır yeteneklerden birine dokun veya kendi sorunu yaz.</p>
+        ${promptCardsHtml}
       </div>`
-    : `<div class="ai-thread">
+    : `${libDrawerHtml}<div class="ai-thread">
         ${st.messages.map((m) => {
           const content = m.role === 'assistant' ? splitFollowup(m.content).body : m.content;
           return `<div class="ai-msg is-${m.role}"><div class="ai-bubble">${formatReply(content)}</div></div>`;
@@ -92,6 +110,9 @@ export function renderAiAssistantHtml(st: AiViewState): string {
         ${lastFollowup ? `<button type="button" class="ai-followup-btn" data-action="ai-quick-prompt" data-prompt="${escapeHtml(lastFollowup)}">↳ ${escapeHtml(lastFollowup)}</button>` : ''}
       </div>`;
 
+  const libToggleBtn = st.messages.length > 0
+    ? `<button type="button" class="ai-icon-action ${st.libOpen ? 'is-active' : ''}" data-action="ai-toggle-lib" title="Prompt Kütüphanesi (Neler yapabilirim?)" aria-label="Prompt Kütüphanesi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></button>`
+    : '';
   const clearBtn = st.messages.length > 0
     ? `<button type="button" class="ai-icon-action" data-action="ai-clear" title="Sohbeti temizle" aria-label="Sohbeti temizle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>`
     : '';
@@ -105,6 +126,7 @@ export function renderAiAssistantHtml(st: AiViewState): string {
         ${subjectPill}
         ${pointsPill}
       </div>
+      ${libToggleBtn}
       ${clearBtn}
     </header>
     <div class="ai-body" id="aiMessagesBody">

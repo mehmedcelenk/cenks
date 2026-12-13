@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../shared/escape.ts';
+import { formatVisibleRoomName } from '../../shared/user-identity.ts';
 import { renderExitReportHtml } from './exit-report.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import type { FeedEventType, RoomFeedItem, RoomState } from './types.ts';
@@ -19,6 +20,8 @@ const eventLabels: Record<FeedEventType, { text: string; icon: string; className
   OFFLINE: { text: 'sınıftan ayrıldı', icon: '🔴', className: 'row-danger' },
   ONLINE: { text: 'sınıfa döndü', icon: '🟢', className: 'row-success' },
   STREAK: { text: 'seri yaptı', icon: '🔥', className: 'row-success' },
+  IDLE: { text: 'hareketsiz kaldı', icon: '🟡', className: 'row-warning' },
+  ACTIVE: { text: 'etkileşime döndü', icon: '🟢', className: 'row-success' },
 };
 
 export function updateTeacherFeed(state: RoomState): void {
@@ -44,9 +47,10 @@ function renderFeedRow(item: RoomFeedItem): string {
     ? `${item.streak}'li seri yaptı`
     : label.text;
   const id = escapeHtml(item.id);
+  const visibleName = formatVisibleRoomName(item.studentName, true);
   return `<div class="exit-log-row ${label.className}" data-event-id="${id}">
     <span aria-hidden="true">${label.icon}</span>
-    <span class="exit-log-name">${escapeHtml(item.studentName)}</span>
+    <span class="exit-log-name">${escapeHtml(visibleName)}</span>
     <span class="exit-log-status">${escapeHtml(statusText)}</span>
     <time class="exit-log-time">${escapeHtml(time)}</time>
     <button type="button" class="exit-log-dismiss-btn" data-action="room-dismiss-feed" data-dismiss-id="${id}" aria-label="Bildirimi sil" title="Bildirimi sil">×</button>

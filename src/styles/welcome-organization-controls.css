@@ -1,0 +1,36 @@
+.ps-link-btn {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 13px;
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 38%, var(--paper-border));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--brand-accent) 8%, var(--paper-bg));
+  color: var(--brand-accent);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ps-link-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--brand-accent) 15%, var(--paper-bg));
+}
+.ps-link-btn:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+.ps-link-btn:disabled { opacity: 0.55; cursor: wait; }
+.ps-org-add-member-btn { min-height: 44px; margin-left: auto; white-space: nowrap; }
+
+.ps-org-inline-field:focus-within {
+  border-color: color-mix(in srgb, var(--brand-accent) 65%, var(--paper-border));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-accent) 14%, transparent);
+}
+.ps-org-inline-ok {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}

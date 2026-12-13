@@ -52,7 +52,7 @@ export function openFloatingYoutubePlayer(video: YoutubeVideoItem): void {
       <button type="button" class="yt-float-btn" data-role="yt-float-close" title="Kapat" aria-label="Kapat">${ICONS.close}</button>
     </div>
     <div class="yt-player-frame">
-      <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}?autoplay=1&rel=0" title="${escapeHtml(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}?autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3" title="${escapeHtml(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   `;
   document.body.appendChild(card);

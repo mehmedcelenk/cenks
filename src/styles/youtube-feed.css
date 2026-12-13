@@ -45,8 +45,25 @@
 }
 .yt-tab.is-active { background: var(--brand-accent); color: #fff; border-color: var(--brand-accent); }
 .yt-player-card { border-radius: 16px; overflow: hidden; background: var(--paper-bg); border: 1px solid var(--paper-border); }
-.yt-player-frame { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; }
+.yt-player-frame { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; overflow: hidden; }
 .yt-player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-floating .yt-player-frame iframe {
+  width: 145%;
+  height: 145%;
+  transform: scale(0.6897);
+  transform-origin: 0 0;
+}
+@media (max-width: 600px) {
+  .yt-player-card .yt-player-frame iframe {
+    width: 135%;
+    height: 135%;
+    transform: scale(0.7408);
+    transform-origin: 0 0;
+  }
+}
+@media (hover: none) {
+  .yt-float-overlay-tools { opacity: 0.92; }
+}
 .yt-player-meta { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 14px; }
 .yt-player-info { flex: 1; min-width: 200px; }
 .yt-player-info h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.35; }

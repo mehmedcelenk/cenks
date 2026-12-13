@@ -9,6 +9,7 @@ let initialized = false;
 let messages: AiMessage[] = [];
 let busy = false;
 let error = '';
+let libOpen = false;
 
 function getOverlay(): HTMLElement | null {
   if (typeof document === 'undefined') return null;
@@ -39,6 +40,7 @@ function render(): void {
     messages,
     busy,
     error,
+    libOpen,
   });
 
   const form = el.querySelector<HTMLFormElement>('#aiComposerForm');
@@ -115,9 +117,11 @@ export function initAiAssistant(): void {
       if (prompt) void sendPrompt(prompt);
     },
     'close-ai-assistant': () => closeAiAssistant(),
-    'ai-clear': () => { messages = []; error = ''; render(); },
+    'ai-toggle-lib': () => { libOpen = !libOpen; render(); },
+    'ai-clear': () => { messages = []; error = ''; libOpen = false; render(); },
     'ai-quick-prompt': (el) => {
       const prompt = el.dataset.prompt || '';
+      libOpen = false;
       if (prompt) void sendPrompt(prompt);
     },
   });

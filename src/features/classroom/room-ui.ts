@@ -131,6 +131,7 @@ function updateTopRoomPill(state: RoomState): void {
   const profileBtn = document.getElementById('btnMasterConsole');
   if (profileBtn) {
     profileBtn.classList.toggle('is-in-room', inRoom);
+    profileBtn.dataset.roomConnection = state.connection;
     profileBtn.title = inRoom ? `Seçenekler • Sınıf: ${state.roomName}` : 'Seçenekler';
     profileBtn.setAttribute('aria-label', inRoom ? `Seçenekler — Canlı Sınıf: ${state.roomName}` : 'Seçenekler');
   }
@@ -180,15 +181,12 @@ function renderStatus(state: RoomState): void {
 
 function updateStudentDrawer(state: RoomState): void {
   const title = document.getElementById('studentDrawerTitle');
-  if (title) title.textContent = `${state.roomName} • ${state.userName}`;
+  if (title) title.textContent = state.roomName ? `${state.roomName} · ${state.participantCount}` : 'Sınıf';
   const summary = document.getElementById('studentRoomSummary');
+  if (summary) { summary.textContent = ''; summary.hidden = true; }
   const selfId = roomService.getPeerId();
-  const self = state.studentStats[selfId];
-  if (summary) {
-    summary.textContent = `${state.participantCount} kişi • ${self?.correctCount ?? 0} doğru • ${self?.incorrectCount ?? 0} yanlış`;
-  }
   const board = document.getElementById('studentLeaderboardList');
-  if (board) board.innerHTML = canManageRoom(state) ? '' : renderLeaderboardHtml(Object.values(state.studentStats), selfId);
+  if (board) board.innerHTML = canManageRoom(state) ? '' : renderLeaderboardHtml(Object.values(state.studentStats), selfId, false);
 }
 
 export function toggleRoomDrawer(): void {

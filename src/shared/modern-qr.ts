@@ -1,7 +1,7 @@
 import QRCode from 'qrcode';
 
-/** Yuvarlak noktalı, modern köşe gözlü ve ortasında 'hile' rozetli SVG QR üretir. */
-export function buildModernQrSvg(text: string, label = 'hile'): string {
+/** Yuvarlak noktalı, modern köşe gözlü ve ortasında okutma etiketi bulunan SVG QR üretir. */
+export function buildModernQrSvg(text: string, label = 'OKUT'): string {
   const qr = QRCode.create(text, { errorCorrectionLevel: 'H' });
   const size = qr.modules.size;
   const data = qr.modules.data;

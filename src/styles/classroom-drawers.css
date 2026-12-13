@@ -41,9 +41,63 @@ body:not(.dark-mode) .student-drawer-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 14px;
+  gap: 8px;
+  min-width: 0;
+  padding-bottom: 12px;
   border-bottom: 1px solid color-mix(in srgb, var(--paper-border) 70%, transparent);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+}
+
+.teacher-drawer-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.btn-room-tool-icon,
+.btn-room-close {
+  width: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.btn-leave-room,
+.btn-kick-member,
+.ps-org-leave-btn {
+  color: #ef4444 !important;
+}
+.btn-leave-room:hover,
+.btn-kick-member:hover,
+.ps-org-leave-btn:hover {
+  background: rgba(239, 68, 68, 0.14) !important;
+  color: #dc2626 !important;
+}
+.btn-room-tool-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 560px) {
+  .teacher-drawer-overlay,
+  .student-drawer-overlay { padding: 10px; }
+  .teacher-drawer-card,
+  .student-drawer-card { padding: 14px; border-radius: 18px; box-sizing: border-box; }
+  .teacher-drawer-header { flex-wrap: wrap; align-items: center; gap: 8px; }
+  .student-drawer-header { flex-wrap: nowrap; align-items: center; gap: 8px; }
+  .teacher-drawer-tabs { flex: 1 1 auto; min-width: 0; }
+  .teacher-drawer-tools { gap: 4px; margin-left: auto; }
+  .student-drawer-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
 .student-drawer-title {
@@ -62,15 +116,28 @@ body:not(.dark-mode) .student-drawer-card {
 }
 
 .btn-drawer-tab {
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
   background: transparent;
   border: none;
-  font-size: 12.5px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
   font-weight: 750;
   color: var(--paper-text-muted);
-  padding: 6px 14px;
   border-radius: 9999px;
   cursor: pointer;
   transition: all 0.16s ease;
+}
+.btn-drawer-tab svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .btn-drawer-tab.active {
@@ -155,11 +222,13 @@ body:not(.dark-mode) .student-drawer-card {
 .stat-badges {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 3px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
 }
-
+.stat-total { color: #38bdf8; }
+.stat-sep { color: var(--paper-text-muted); opacity: 0.45; }
 .stat-correct { color: #10b981; }
 .stat-incorrect { color: #ef4444; }

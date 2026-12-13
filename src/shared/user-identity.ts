@@ -21,3 +21,14 @@ export function extractEditableFullName(displayName?: string, username?: string)
   if (username && stripped.toLowerCase() === username.trim().toLowerCase()) return '';
   return stripped;
 }
+
+/** Sınıfta yöneticiye yalnız Ad Soyad, öğrenciye ise yalnız @kullaniciadi gösterir. */
+export function formatVisibleRoomName(rawName: string, viewerIsManager: boolean): string {
+  const raw = (rawName || '').trim();
+  if (!raw) return 'Katılımcı';
+  const handleMatch = raw.match(/\(@([a-z0-9_-]+)\)\s*$/i) ?? raw.match(/^@([a-z0-9_-]+)$/i);
+  const handle = handleMatch ? `@${handleMatch[1].toLowerCase()}` : '';
+  const full = extractEditableFullName(raw);
+  if (viewerIsManager) return full || handle || raw;
+  return handle || (raw.includes(' ') ? `@${raw.split(/\s+/)[0].toLowerCase()}` : `@${raw.replace(/^@+/, '').toLowerCase()}`);
+}

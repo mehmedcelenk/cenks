@@ -4,6 +4,7 @@ import { LIBRARY_CATALOG_ENABLED } from '../../shared/library-catalog-config.ts'
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
 import { matchesSubject } from '../../data/subjects.js';
 import { Question } from '../../data/question.ts';
+import { escapeHtml } from '../../shared/escape.ts';
 import { getQuestionInstitutionMetrics, getQuestionRoomMetrics } from '../../shared/question-filter.ts';
 import { updateBookletQuestions } from './selection.js';
 import { renderBookletPages } from './render.js';
@@ -70,6 +71,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('click', (event) => {
     if (!isDropdownOpen) return;
     const target = event.target as HTMLElement | null;
+    if (target?.closest('[data-action="open-subject-drawer"]')) { closeUnifiedDropdown(); return; }
     if (!target?.closest('#topUnifiedPill')) {
       closeUnifiedDropdown();
     }
@@ -217,6 +219,7 @@ export function updateUnifiedToggleUI(): void {
 
 
   const canCourseAnalytics = canUseInstitutionalFeature(state.organization, 'course_analytics');
+  const selectedSubject = document.getElementById('badgeMainText')?.textContent?.trim() || 'Ders seç';
   const roomItemHtml = state.isRoomActive ? `
         <button type="button" class="unified-dropdown-item ${activeMode === 'room' ? 'is-selected' : ''}" id="btnUnifiedRoom" data-action="set-unified-mode" data-mode="room" role="menuitem">
           ${MODE_META.room.icon}
@@ -239,6 +242,7 @@ export function updateUnifiedToggleUI(): void {
         ${activeBadge}
       </button>
       <div class="unified-dropdown-menu ${isDropdownOpen ? 'is-open' : ''}" id="unifiedDropdownMenu" role="menu">
+        <button type="button" class="unified-dropdown-item" data-action="open-subject-drawer" role="menuitem" aria-label="Ders değiştir">${MODE_META.all.icon}<span>Ders: ${escapeHtml(selectedSubject)}</span></button>
         <button type="button" class="unified-dropdown-item ${activeMode === 'all' ? 'is-selected' : ''}" id="btnBottomQuestions" data-action="bottom-nav-questions" data-mode="all" role="menuitem">${MODE_META.all.icon}<span class="top-unified-label">Tüm Sorular</span></button>
         ${rematchItemHtml}
         <button type="button" class="unified-dropdown-item ${activeMode === 'review' ? 'is-selected' : ''}" id="btnUnifiedReview" data-action="set-unified-mode" data-mode="review" role="menuitem">

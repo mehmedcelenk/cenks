@@ -1,6 +1,7 @@
 import { state, onStateChange, notifyStateChange } from '../../app/state.ts';
 import { getShortCourseName } from '../../data/subjects.js';
 import { getQuestionDifficulty } from '../../shared/difficulty.ts';
+import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
 import { renderMathWithXray } from '../../shared/math-render.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import type { Question, Choice } from '../../data/question.ts';
@@ -43,11 +44,12 @@ export function renderCardHeader(q: Question, globalIdx: number, isPassive: bool
     </button>
   `;
 
-  const boardBtnHtml = `
+  const canUseBoard = canUseInstitutionalFeature(state.organization, 'canvas');
+  const boardBtnHtml = canUseBoard ? `
     <button class="btn-companion-icon btn-board-mode" data-action="open-board-focus" data-qid="${q.id}" title="Akıllı Tahta Modu">
       ${svgBoard}
     </button>
-  `;
+  ` : '';
 
   const isStarred = Boolean(state.starredQuestionIds && state.starredQuestionIds.has(q.id));
   const saveButtonLabel = isStarred ? 'Kaydı Kaldır' : 'Soruyu Kaydet';
@@ -272,6 +274,14 @@ onStateChange('board:render-question', (payload) => {
     const cards = Array.from(stage.querySelectorAll<HTMLElement>('.booklet-question'));
     if (cards.length > 0) notifyStateChange('booklet:rendered', { cards });
   }
+});
+
+onStateChange('organization:changed', () => {
+  if (typeof document === 'undefined') return;
+  const allowCanvas = canUseInstitutionalFeature(state.organization, 'canvas');
+  const penBtn = document.getElementById('btnScreenPen');
+  if (penBtn) penBtn.hidden = !allowCanvas;
+  document.querySelectorAll<HTMLElement>('.btn-board-mode').forEach(btn => { btn.hidden = !allowCanvas; });
 });
 
 onStateChange('booklet:refresh-hooks', () => {

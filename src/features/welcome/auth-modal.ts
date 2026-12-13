@@ -1,3 +1,4 @@
+import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { applyAuthModeUi, submitAccountUpdate, type AuthMode, type SigninStep } from './auth-modal-ui.ts';
 import { getPendingRecoveryToken, submitRecovery } from './auth-recovery.ts';
 import { reconcileRequiredSetup, requireResponsibleCourses } from './profile-screen.ts';
@@ -105,13 +106,13 @@ let isSubmitting = false;
 export async function submitAuth(): Promise<void> {
   if (isSubmitting) return;
   if (authMode === 'forgot' || authMode === 'reset') {
-    isSubmitting = true;
-    try { await submitRecovery(authMode, () => setAuthMode('signin')); } finally { isSubmitting = false; }
+    isSubmitting = true; setBusyOverlay(true, 'İşleniyor…');
+    try { await submitRecovery(authMode, () => setAuthMode('signin')); } finally { isSubmitting = false; setBusyOverlay(false); }
     return;
   }
   if (authMode === 'update') {
-    isSubmitting = true;
-    try { await submitAccountUpdate(() => setAuthMode('signin')); } finally { isSubmitting = false; }
+    isSubmitting = true; setBusyOverlay(true, 'Güncelleniyor…');
+    try { await submitAccountUpdate(() => setAuthMode('signin')); } finally { isSubmitting = false; setBusyOverlay(false); }
     return;
   }
   getActiveSession();
@@ -143,6 +144,7 @@ export async function submitAuth(): Promise<void> {
     if (!identifier) return showError('Lütfen kullanıcı adını gir.', emailInput);
     const inlineGo = document.getElementById('btnAuthContinueInline') as HTMLButtonElement | null;
     isSubmitting = true;
+    setBusyOverlay(true, 'Kontrol ediliyor…');
     if (inlineGo) inlineGo.disabled = true;
     if (errorEl) errorEl.textContent = '';
     try {
@@ -157,6 +159,7 @@ export async function submitAuth(): Promise<void> {
       }
     } finally {
       isSubmitting = false;
+      setBusyOverlay(false);
       if (inlineGo) inlineGo.disabled = false;
     }
     return;
@@ -185,6 +188,7 @@ export async function submitAuth(): Promise<void> {
   }
 
   isSubmitting = true;
+  setBusyOverlay(true, authMode === 'signup' ? 'Hesap oluşturuluyor…' : 'Giriş yapılıyor…');
   if (submitBtn) {
     submitBtn.disabled = true;
     submitBtn.textContent = 'İşleniyor...';
@@ -232,6 +236,7 @@ export async function submitAuth(): Promise<void> {
     reconcileRequiredSetup();
   } finally {
     isSubmitting = false;
+    setBusyOverlay(false);
     if (submitBtn) {
       submitBtn.disabled = false;
       submitBtn.textContent = authMode === 'signin' ? 'Giriş Yap →' : 'Kayıt Ol →';

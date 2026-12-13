@@ -10,5 +10,7 @@ export function renderGuestArena(container: HTMLElement): boolean {
   `;
   const subjects = document.getElementById('welcomeArenaSubjects');
   if (subjects) subjects.innerHTML = '';
+  const profileSubjects = document.getElementById('profileArenaSubjects');
+  if (profileSubjects) profileSubjects.innerHTML = '';
   return true;
 }

@@ -20,7 +20,7 @@ test('kitapçık ve yazdırma akışı cevap anahtarı sunmaz', async ({ page })
   await expect(page.locator('.page-bottom-answer-strip, .btn-page-key-toggle')).toHaveCount(0);
   await page.evaluate(() => { window.print = () => { document.body.dataset.printCalled = 'yes'; }; });
   await page.locator('#btnMasterConsole').click();
-  await page.locator('#consoleMenuPopup details').filter({ hasText: 'Diğer' }).locator('summary').click();
+  await page.locator('#consoleMenuPopup details').filter({ hasText: 'Araçlar' }).locator('summary').click();
   await page.locator('[data-action="open-pdf-dialog"]').click();
   await expect(page.locator('input[name="pdfKeyLocation"]')).toHaveCount(0);
   await page.locator('[data-action="execute-pdf-print"]').click();
@@ -52,8 +52,8 @@ test('hesabın görünen adı profil özetinde gösterilir', async ({ page }) =>
   await page.goto('/');
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await expect(page.locator('#profileUserNameDisplay')).toHaveText('Ali');
-  await page.locator('#btnProfileEditMode').click();
+  await expect(page.locator('#profileUserNameDisplay')).toHaveText('ali');
+  await page.locator('[data-action="edit-profile-courses"]').click();
   await expect(page.locator('#profileProgramSelector')).toBeVisible();
 });
 
@@ -92,21 +92,26 @@ test('dar pencerede sütunlar okunabilir kalırken tercih ve yazdırma korunur',
 });
 
 test('profilde görünen ad kaydedilir ve iki görünüm güncellenir', async ({ page }) => {
+  let savedName = 'Ali';
+  await page.route('**/rest/v1/user_profiles*', route => route.fulfill({ status: 200, json: [{ id: 'user-1', username: 'ali', full_name: savedName, display_name: savedName }] }));
+  await page.route('**/rest/v1/profiles*', route => route.fulfill({ status: 200, json: [] }));
   await page.route('**/auth/v1/user', async route => {
-    const body = route.request().postDataJSON();
-    await route.fulfill({ json: { id: 'user-1', user_metadata: { display_name: body.data.display_name } } });
+    const body = route.request().postDataJSON?.() || {};
+    if (body.data?.full_name || body.data?.display_name) savedName = body.data.full_name || body.data.display_name;
+    await route.fulfill({ json: { id: 'user-1', user_metadata: { ...(body.data || {}), full_name: savedName, display_name: savedName } } });
   });
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto('/');
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await page.locator('#profileScreen [data-action="welcome-edit-name"]').click();
-  await page.locator('#profileDisplayNameInput').fill('  Ayşe Yılmaz  ');
-  await page.locator('#btnProfileNameSave').click();
+  await page.locator('#profileUserNameDisplay').click();
+  await page.locator('#psEditFullName').fill('  Ayşe Yılmaz  ');
+  await page.locator('[data-action="profile-save-account-edit"]').click();
   await expect(page.locator('#profileUserNameDisplay')).toHaveText('Ayşe Yılmaz');
-  await expect(page.locator('#authUserNameDisplay')).toHaveText('Ayşe Yılmaz');
-  await expect(page.locator('#displayNameEditor')).toBeHidden();
+  await expect(page.locator('#psEditFullName')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.reload();
-  await expect(page.locator('#authUserNameDisplay')).toHaveText('Ayşe Yılmaz');
+  await page.locator('#btnMasterConsole').click();
+  await page.locator('#btnOpenProfileScreen').click();
+  await expect(page.locator('#profileUserNameDisplay')).toHaveText('Ayşe Yılmaz');
 });

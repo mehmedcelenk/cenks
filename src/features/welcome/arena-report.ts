@@ -3,7 +3,6 @@ import { resolveSelectedCourseEntries } from '../../data/course-catalog.ts';
 import { loadSubjectData, loadedSubjects, subjectQuestionCache } from '../../data/questions.js';
 import { SUBJECTS } from '../../data/subjects.js';
 import { escapeHtml } from '../../shared/escape.ts';
-import { renderSkyRankStripHtml } from '../../shared/sky-rank.ts';
 import {
   buildStudyMetrics,
   CALIBRATION_THRESHOLD,
@@ -26,6 +25,9 @@ export function initArenaReport(): void {
   if (arenaInitialized) return;
   arenaInitialized = true;
   initProfileScreen(() => renderArenaReport());
+  if (typeof document?.addEventListener === 'function') {
+    document.addEventListener('profile-screen:opening', () => setTimeout(renderArenaReport, 0));
+  }
   (['answer:marked', 'progress:changed', 'organization:changed'] as const).forEach(ev => onStateChange(ev, () => renderArenaReport()));
   onStateChange('booklet:refresh', () => {
     if (typeof document !== 'undefined' && document.body.classList.contains('welcome-active')) {
@@ -107,73 +109,9 @@ function renderResponsibleCourseRow(course: CourseMetric): string {
 }
 
 function renderArenaCallout(metrics: StudyMetrics): string {
-  if (!metrics.hasResponsibleCourses) {
-    return `
-      <div class="arena-strip is-setup">
-        <div class="arena-strip-head">
-          <span class="arena-strip-title">📋 Sorumlu Derslerini Seç</span>
-        </div>
-        <p class="arena-strip-desc">Gerçek başarı oranın, bu dönem sınava gireceğin tüm dersler üzerinden hesaplanır.</p>
-        <button type="button" class="arena-cta-btn" id="btnOpenResponsiblePicker" data-action="open-profile-screen" data-edit="true">
-          <span>Sorumlu Dersleri Seç</span>
-          <span aria-hidden="true">→</span>
-        </button>
-      </div>
-    `;
-  }
-
   if (metrics.rematchCount > 0) {
-    const hasBoost = metrics.isTotalCalibrated && metrics.potentialPercentage > metrics.totalPercentage;
-    const desc = hasBoost
-      ? `<strong>${metrics.rematchCount} rakip</strong> bekliyor — temizle, sorumlu başarını <strong>%${metrics.totalPercentage} → %${metrics.potentialPercentage}</strong>'e çıkar.`
-      : `<strong>${metrics.rematchCount} rakip</strong> bekliyor — yanlışlarını devirip meydanı temizle.`;
-    const clearedRatio = metrics.totalSolved > 0
-      ? Math.max(6, Math.round(((metrics.totalSolved - metrics.rematchCount) / metrics.totalSolved) * 100))
-      : 6;
-
-    return `
-      <div class="arena-strip is-active">
-        <div class="arena-strip-head">
-          <span class="arena-strip-title">⚔️ Rövanş Meydanı</span>
-          <span class="arena-strip-count">${metrics.rematchCount} bekleyen</span>
-        </div>
-        <p class="arena-strip-desc">${desc}</p>
-        <div class="arena-track" role="progressbar" aria-label="Rövanş Meydanı ilerlemesi" aria-valuenow="${clearedRatio}" aria-valuemin="0" aria-valuemax="100">
-          <span class="arena-track-fill" style="width: ${clearedRatio}%"></span>
-        </div>
-        <button type="button" class="arena-cta-btn" data-action="welcome-start-rematch">
-          <span>Rövanş Meydanına Gir</span>
-          <span aria-hidden="true">→</span>
-        </button>
-      </div>
-    `;
+    return `<button type="button" class="arena-cta-btn arena-rematch-button" data-action="welcome-start-rematch">Rövanş <span class="arena-rematch-count">${metrics.rematchCount}</span></button>`;
   }
-
-  if (!metrics.isTotalCalibrated) {
-    const remaining = metrics.responsibleCount - metrics.calibratedCourseCount;
-    return `
-      <div class="arena-strip is-empty">
-        <div class="arena-strip-head">
-          <span class="arena-strip-title">🧭 Kapsam Uyarısı</span>
-          <span class="arena-strip-count">${metrics.calibratedCourseCount}/${metrics.responsibleCount} ders hazır</span>
-        </div>
-        <p class="arena-strip-desc">Sorumlu başarı yüzdesinin açılması için kalan <strong>${remaining} sorumlu dersin</strong> her birinden en az ${CALIBRATION_THRESHOLD} soru çöz.</p>
-      </div>
-    `;
-  }
-
-  if (metrics.totalSolved > 0) {
-    return `
-      <div class="arena-strip is-clean">
-        <div class="arena-strip-head">
-          <span class="arena-strip-title">🏆 Rövanş Meydanı</span>
-          <span class="arena-strip-count">Temiz</span>
-        </div>
-        <p class="arena-strip-desc">Bekleyen yanlış soru kalmadı. Tüm sorumlu derslerde oranını koru.</p>
-      </div>
-    `;
-  }
-
   return '';
 }
 
@@ -239,9 +177,11 @@ export function renderArenaReport(allowBackgroundLoad = true): void {
   if (!container || renderGuestArena(container)) return;
 
   const subjectsContainer = document.getElementById('welcomeArenaSubjects');
+  const profileSubjects = document.getElementById('profileArenaSubjects');
   if (isInstitutionalStaff(state.organization) && state.organization) {
     container.innerHTML = renderInstitutionalCourseSummaryHtml(state.organization, state.institutionStats);
     if (subjectsContainer) subjectsContainer.innerHTML = '';
+    if (profileSubjects) profileSubjects.innerHTML = '';
     return;
   }
 
@@ -293,6 +233,7 @@ export function renderArenaReport(allowBackgroundLoad = true): void {
     `;
   }
 
-  container.innerHTML = `<div class="arena-report">${renderSkyRankStripHtml(state.waterStreak)}${renderTotalHeader(metrics, isAnalyzing)}${renderArenaCallout(metrics)}</div>`;
-  if (subjectsContainer) subjectsContainer.innerHTML = listHtml;
+  container.innerHTML = `<div class="arena-report">${renderTotalHeader(metrics, isAnalyzing)}${renderArenaCallout(metrics)}</div>`;
+  if (subjectsContainer) subjectsContainer.innerHTML = '';
+  if (profileSubjects) profileSubjects.innerHTML = listHtml;
 }

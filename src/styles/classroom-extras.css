@@ -29,9 +29,9 @@
 
 .btn-leave-room,
 .btn-close-room {
-  background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: #dc2626;
+  color: #fff;
+  border: 1px solid #dc2626;
   padding: 8px 14px;
   border-radius: 8px;
   font-size: 12px;
@@ -45,7 +45,8 @@
 }
 
 .btn-room-ctrl { flex: 1; }
-.btn-close-room { background: rgba(239, 68, 68, 0.18); }
+.btn-leave-room:hover,
+.btn-close-room:hover { background: #b91c1c; border-color: #b91c1c; }
 .btn-room-ctrl:disabled,
 .btn-send-announcement:disabled { opacity: 0.5; cursor: wait; }
 

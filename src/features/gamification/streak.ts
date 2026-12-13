@@ -2,6 +2,7 @@ import { state, store } from '../../app/state.ts';
 import { readString } from '../../app/storage.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
+import { getPoints } from '../../app/points.ts';
 import { formatStars, getSkyRank, renderWhiteStarSvg } from '../../shared/sky-rank.ts';
 
 export function loadStreak(): number {
@@ -49,9 +50,10 @@ export function updateStreakUI(animate = false): void {
   if (pill) {
     pill.dataset.skyLayer = String(rank.layer);
     pill.classList.toggle('has-streak', rank.stars > 0);
-    pill.title = rank.isMax
+    const rankText = rank.isMax
       ? `${rank.label} • ${formatStars(rank.stars)} yıldız (Zirve)`
       : `${rank.label} • ${formatStars(rank.stars)} yıldız (${rank.nextLabel} için ${formatStars(rank.remainingToNext)} kaldı)`;
+    pill.title = `${rankText} • ${getPoints()} puan`;
     pill.setAttribute('aria-label', pill.title);
     if (animate) {
       pill.classList.remove('streak-pulse');
