@@ -92,7 +92,7 @@
       </button>
       <nav class="console-welcome-actions" aria-label="Seçenekler menüsü">
         <button type="button" class="console-nav-action" data-guest-only data-action="welcome-open-auth" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span>Hesabımla Giriş Yap</span></button>
-        <details class="console-nav-group" id="consoleGroupAppearance" open><summary class="console-nav-action console-nav-group-toggle">Ayarlar</summary><div class="console-nav-group-items">
+        <details class="console-nav-group" id="consoleGroupAppearance"><summary class="console-nav-action console-nav-group-toggle">Ayarlar</summary><div class="console-nav-group-items">
         <div class="console-dock-pos-bar" role="group" aria-label="Menü konumu ve gizleme">
           <button type="button" class="console-dock-pos-btn" data-action="set-dock-position" data-pos="left" title="Sola sabitle" aria-label="Sola sabitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
           <button type="button" class="console-dock-pos-btn" data-action="set-dock-position" data-pos="top" title="Üste sabitle" aria-label="Üste sabitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -253,21 +253,20 @@
       <div class="room-tab-content" id="roomTabContentSettings" style="display:none;">
         <div class="room-settings-box">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <p class="room-settings-title" style="margin:0;">Toplam Çıkma Hakkı</p>
+            <p class="room-settings-title" style="margin:0;">Çıkma Hakkı</p>
             <strong id="roomAllowanceVal" style="font-size:13px;color:var(--brand-accent);">15 dk</strong>
           </div>
-          <p class="room-settings-desc">Oturum boyunca bu süreye kadar dışarı çıkmalar normal sayılır.</p>
           <input type="range" id="roomAllowanceSlider" min="1" max="60" step="1" value="15" aria-label="Toplam çıkma hakkı (dakika)" style="width:100%;accent-color:var(--brand-accent);cursor:pointer;">
         </div>
-        <div class="room-settings-box" style="margin-top:10px;">
+        <div class="room-settings-box" style="margin-top:8px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <p class="room-settings-title" style="margin:0;">Teneffüs</p>
             <strong id="roomBreakMinVal" style="font-size:13px;color:var(--brand-accent);">15 dk</strong>
           </div>
-          <p class="room-settings-desc" id="roomBreakStatus">Ders devam ediyor. Teneffüs süresince talebeden süre düşülmez.</p>
-          <input type="range" id="roomBreakSlider" min="5" max="60" step="5" value="15" aria-label="Teneffüs süresi (dakika)" style="width:100%;accent-color:var(--brand-accent);cursor:pointer;margin-bottom:8px;">
+          <p class="room-settings-desc" id="roomBreakStatus">Ders devam ediyor</p>
+          <input type="range" id="roomBreakSlider" min="5" max="60" step="5" value="15" aria-label="Teneffüs süresi (dakika)" style="width:100%;accent-color:var(--brand-accent);cursor:pointer;margin-bottom:6px;">
           <div class="report-range-bar" role="group" aria-label="Teneffüs kontrolü">
-            <button type="button" class="btn-room-tool" data-break-action="start">Süresiz Başlat</button>
+            <button type="button" class="btn-room-tool" data-break-action="start">Süresiz</button>
             <button type="button" class="btn-room-tool" id="btnTimedBreak" data-break-action="timed" data-break-min="15">15 dk Başlat</button>
             <button type="button" class="btn-room-tool is-active" data-break-action="end" hidden>Dersi Başlat</button>
           </div>

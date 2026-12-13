@@ -1,4 +1,5 @@
 import type { AuthSession } from '../../data/supabase-auth-types.ts';
+import { closeFloatingQr, showFloatingQr } from '../../app/floating-qr.ts';
 import { onStateChange } from '../../app/state.ts';
 import { writeString } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
@@ -27,19 +28,12 @@ function armBoardIdleLogout(): void {
 
 export function stopQrLoginFlow(): void {
   if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-  if (typeof document === 'undefined') return;
-  const box = document.getElementById('authQrLoginBox');
-  if (box) { box.hidden = true; box.innerHTML = ''; }
+  closeFloatingQr('qr-login');
 }
 
 export async function toggleQrLoginFlow(): Promise<void> {
   if (typeof document === 'undefined') return;
-  const box = document.getElementById('authQrLoginBox');
-  if (!box) return;
-  if (!box.hidden) { stopQrLoginFlow(); return; }
-
-  box.hidden = false;
-  box.innerHTML = '<p class="welcome-qr-status">Karekod hazırlanıyor…</p>';
+  if (document.querySelector('[data-floating-qr-id="qr-login"]')) { stopQrLoginFlow(); return; }
 
   const res = await fetch('/api/qr-login', {
     method: 'POST',
@@ -48,27 +42,17 @@ export async function toggleQrLoginFlow(): Promise<void> {
   }).then(r => r.json()).catch(() => null) as { ok?: boolean; token?: string; error?: string } | null;
 
   if (!res?.ok || !res.token) {
-    box.innerHTML = `<p class="welcome-qr-status is-error">${res?.error || 'Karekod oluşturulamadı.'}</p>`;
+    showQrToast(res?.error || 'Karekod oluşturulamadı.');
     return;
   }
 
   const token = res.token;
   const approveUrl = `${window.location.origin}/?qrlogin=${encodeURIComponent(token)}`;
-  const { default: QRCode } = await import('qrcode');
-  const svg = await QRCode.toString(approveUrl, {
-    type: 'svg',
-    margin: 4,
-    width: 240,
-    errorCorrectionLevel: 'M',
-    color: { dark: '#000000', light: '#ffffff' },
-  });
-  box.innerHTML = `
-    <div class="welcome-qr-frame">${svg}</div>
-    <p class="welcome-qr-status">Telefonundan kamerayla okut — okuttuğun an tahta otomatik açılır (2 dk geçerli).</p>
-  `;
+  await showFloatingQr({ id: 'qr-login', url: approveUrl, ariaLabel: 'Akıllı tahta karekod girişi' });
 
   if (pollTimer) clearInterval(pollTimer);
   pollTimer = setInterval(async () => {
+    if (!document.querySelector('[data-floating-qr-id="qr-login"]')) { stopQrLoginFlow(); return; }
     const poll = await fetch('/api/qr-login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -78,16 +62,14 @@ export async function toggleQrLoginFlow(): Promise<void> {
     if (!poll || poll.status === 'pending') return;
     stopQrLoginFlow();
     if (poll.status === 'approved' && poll.session) {
-      // Ephemeral session (remember = false -> sessionStorage only, auto-clears on close or 3h idle)
       saveActiveSession(poll.session, false);
       if (poll.session.user.displayName) writeString(StorageKeys.USER_NAME, poll.session.user.displayName);
       armBoardIdleLogout();
       hideAuthModal();
       updateAuthUiState();
       await syncCloudProgress().then(reconcileRequiredSetup);
-    } else if (box) {
-      box.hidden = false;
-      box.innerHTML = '<p class="welcome-qr-status is-error">Karekodun süresi doldu. Tekrar tıkla.</p>';
+    } else {
+      showQrToast('Karekodun süresi doldu. Tekrar tıkla.');
     }
   }, 2000);
 }

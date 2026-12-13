@@ -52,10 +52,10 @@ export function renderLeaderboardHtml(
           <span class="stat-rank">#${idx + 1}</span>
           <span class="presence-dot ${dot.cls}" title="${dot.label}" aria-label="${dot.label}"></span>
           ${avatarHtml}
-          <div class="student-stat-meta">
+          <div class="student-stat-meta" style="display:flex;align-items:center;gap:6px;flex-direction:row;flex-wrap:nowrap;min-width:0;">
             <span class="stat-name">${escapeHtml(visibleName)}</span>
             <span class="stat-sky-badge" title="${escapeHtml(rank.label)}">
-              ${renderSkyIconSvg(rank.layer, 15)}
+              ${renderSkyIconSvg(rank.layer, 14)}
               <span>${escapeHtml(rank.label)}</span>
             </span>
           </div>

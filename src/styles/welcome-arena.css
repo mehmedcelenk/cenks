@@ -265,3 +265,27 @@ body.in-room-session .console-nav-room-panel {
 @media (prefers-reduced-motion: reduce) {
   .revans-flame { animation: none; }
 }
+.welcome-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.welcome-quick-btn {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--paper-border);
+  background: color-mix(in srgb, var(--paper-bg) 82%, transparent);
+  color: var(--paper-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.welcome-quick-btn:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+.welcome-quick-btn svg { flex: none; opacity: 0.85; }

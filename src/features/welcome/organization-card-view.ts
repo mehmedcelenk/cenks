@@ -217,7 +217,7 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
   const ownerCount = ui.members.filter(m => m.role === 'owner').length;
   const canLeave = !isOwner || ownerCount > 1;
   const leaveAction = canLeave
-    ? `<button type="button" class="ps-link-btn ps-org-leave-btn" data-action="org-leave" aria-label="Kurumdan ayrıl" title="Kurumdan ayrıl" ${disabledAttr}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>`
+    ? `<button type="button" class="ps-org-icon-btn is-danger" data-action="org-leave" aria-label="Kurumdan ayrıl" title="Kurumdan ayrıl" ${disabledAttr}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>`
     : '';
 
   return `
@@ -227,9 +227,8 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
           <div class="ps-org-ident">
             <strong class="ps-org-name">${escapeHtml(organization.name)}</strong>
             <span class="ps-org-badge is-institutional">${ROLE_LABELS[organization.role]}</span>
-            ${leaveAction}
           </div>
-          ${toolbarBtns}
+          ${toolbarBtns.replace('</div>', `${leaveAction}</div>`)}
         </div>
         ${renderInlineSlot(organization, ui)}
         ${statusHtml}

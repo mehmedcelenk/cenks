@@ -8,6 +8,7 @@ const REPORT_REFRESH_MS = 60_000;
 let reportAllowanceMin = 15;
 let breakIntervals: BreakInterval[] = [];
 let breakEndTimer: ReturnType<typeof setTimeout> | null = null;
+let breakTickTimer: ReturnType<typeof setInterval> | null = null;
 let lastReportRenderAt = 0;
 let lastReportRoomId: string | null = null;
 let settingsBound = false;
@@ -103,21 +104,35 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
         const action = breakBtn.dataset.breakAction;
         const statusEl = document.getElementById('roomBreakStatus');
         const endBtn = settingsBox.querySelector<HTMLButtonElement>('[data-break-action="end"]');
+        const fmtClock = (ms: number): string => {
+          const s = Math.max(0, Math.ceil(ms / 1000));
+          return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        };
         const stopBreak = () => {
           if (breakEndTimer) { clearTimeout(breakEndTimer); breakEndTimer = null; }
+          if (breakTickTimer) { clearInterval(breakTickTimer); breakTickTimer = null; }
           const last = breakIntervals[breakIntervals.length - 1];
           if (last && last.to === null) breakIntervals = [...breakIntervals.slice(0, -1), { from: last.from, to: Date.now() }];
           if (endBtn) endBtn.hidden = true;
-          if (statusEl) statusEl.textContent = 'Ders devam ediyor. Teneffüs süresince talebeden süre düşülmez.';
+          if (statusEl) statusEl.textContent = 'Ders devam ediyor';
           renderReportNow(state, reportList);
         };
         if (action === 'end') { stopBreak(); return; }
         if (breakEndTimer) { clearTimeout(breakEndTimer); breakEndTimer = null; }
+        if (breakTickTimer) { clearInterval(breakTickTimer); breakTickTimer = null; }
         const now = Date.now();
         const mins = Number(breakBtn.dataset.breakMin) || 0;
-        breakIntervals = [...breakIntervals, { from: now, to: mins > 0 ? now + mins * 60_000 : null }];
+        const endAt = mins > 0 ? now + mins * 60_000 : null;
+        breakIntervals = [...breakIntervals, { from: now, to: endAt }];
         if (endBtn) endBtn.hidden = false;
-        if (statusEl) statusEl.textContent = mins > 0 ? `☕ ${mins} dk teneffüs aktif — talebeden süre düşülmüyor.` : '☕ Teneffüs aktif — "Dersi Başlat" diyene kadar süre düşülmez.';
+        const updateTick = () => {
+          if (!statusEl) return;
+          statusEl.textContent = endAt
+            ? `☕ Teneffüs: ${fmtClock(endAt - Date.now())} kaldı`
+            : `☕ Teneffüs aktif · ${fmtClock(Date.now() - now)}`;
+        };
+        updateTick();
+        breakTickTimer = setInterval(updateTick, 1000);
         if (mins > 0) breakEndTimer = setTimeout(stopBreak, mins * 60_000);
         renderReportNow(state, reportList);
       });

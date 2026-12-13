@@ -68,7 +68,17 @@ export function mergeSnapshotIntoState(
   }
   if (!initial && state.isHost) {
     const combinedFeed = new Map([...previous.feedItems, ...state.feedItems].map(item => [item.id, item]));
-    state.feedItems = Array.from(combinedFeed.values()).filter(item => keepItem(item.id)).slice(-100);
+    const deduped: typeof state.feedItems = [];
+    const lastExitByStudent = new Map<string, number>();
+    for (const item of Array.from(combinedFeed.values()).filter(i => keepItem(i.id))) {
+      if (item.type === 'AWAY' || item.type === 'OFFLINE' || item.type === 'LEAVE') {
+        const prevTs = lastExitByStudent.get(item.studentId) ?? 0;
+        if (Math.abs(item.timestamp - prevTs) < 30_000) continue;
+        lastExitByStudent.set(item.studentId, item.timestamp);
+      }
+      deduped.push(item);
+    }
+    state.feedItems = deduped.slice(-100);
   } else {
     state.feedItems = state.feedItems.filter(item => keepItem(item.id));
   }
