@@ -7,10 +7,10 @@ import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
 
 export function emptyRoomState(): RoomState {
   return { roomId: null, roomName: '', userName: '', isHost: false, connection: 'idle',
-    error: null, participantCount: 0, focusQuestionId: null, studentStats: {}, feedItems: [], announcement: null };
+    error: null, participantCount: 0, focusQuestionId: null, studentStats: {}, feedItems: [], reportEvents: [], announcement: null };
 }
 
-export function snapshotToState(snapshot: RoomSnapshot, userId: string): RoomState {
+export function snapshotToState(snapshot: RoomSnapshot, userId: string, previous?: RoomState): RoomState {
   const state = emptyRoomState();
   state.roomId = snapshot.roomId;
   state.roomName = snapshot.roomName;
@@ -25,18 +25,22 @@ export function snapshotToState(snapshot: RoomSnapshot, userId: string): RoomSta
     if (member.userId === userId) state.userName = member.name;
     if (member.userId === snapshot.hostId) continue;
     const answers = member.answers;
+    const prevStudent = previous?.studentStats[member.userId];
     state.studentStats[member.userId] = { id: member.userId, name: member.name,
       avatarId: typeof (member as { avatarId?: unknown }).avatarId === 'string' ? (member as { avatarId?: string }).avatarId : null,
       stars: typeof member.stars === 'number' && Number.isFinite(member.stars) ? member.stars : 0,
       joinedAt: member.joinedAt, lastSeenAt: member.lastSeenAt, isOnline: member.online,
       isHost: Boolean(member.isHost),
-      visible: member.visible, answers, choices: member.choices,
+      visible: member.visible,
+      idleMs: Object.keys(answers).length > Object.keys(prevStudent?.answers ?? {}).length ? 0 : prevStudent?.idleMs,
+      answers, choices: member.choices,
       correctCount: Object.values(answers).filter(Boolean).length,
       incorrectCount: Object.values(answers).filter(v => !v).length };
   }
   state.feedItems = snapshot.events.map(event => ({ id: event.id, type: event.type,
     studentId: event.userId, studentName: event.name, timestamp: event.at,
     streak: typeof event.streak === 'number' ? event.streak : undefined }));
+  state.reportEvents = state.feedItems.filter(item => item.type !== 'STREAK');
   return state;
 }
 
@@ -51,11 +55,14 @@ export function mergeSnapshotIntoState(
   dismissedIds: ReadonlySet<string> = new Set(),
   clearedBeforeId = 0n,
 ): { state: RoomState; eventCursor: bigint; announcementId: string } {
-  const state = snapshotToState(snapshot, userId);
+  const state = snapshotToState(snapshot, userId, previous);
   const keepItem = (id: string): boolean => !dismissedIds.has(id) && BigInt(id) > clearedBeforeId;
   if (!initial && state.isHost) {
-    const combined = new Map([...previous.feedItems, ...state.feedItems].map(item => [item.id, item]));
-    state.feedItems = Array.from(combined.values()).filter(item => keepItem(item.id)).slice(-100);
+    const combinedFeed = new Map([...previous.feedItems, ...state.feedItems].map(item => [item.id, item]));
+    state.feedItems = Array.from(combinedFeed.values()).filter(item => keepItem(item.id)).slice(-100);
+    const prevReport = previous.reportEvents ?? previous.feedItems.filter(item => item.type !== 'STREAK');
+    const combinedReport = new Map([...prevReport, ...(state.reportEvents ?? [])].map(item => [item.id, item]));
+    state.reportEvents = Array.from(combinedReport.values()).slice(-5000);
   } else {
     state.feedItems = state.feedItems.filter(item => keepItem(item.id));
   }
