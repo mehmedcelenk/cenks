@@ -135,33 +135,9 @@ body.dark-mode .welcome-auth-section {
 #btnAuthSubmit:disabled { opacity: 0.55; cursor: not-allowed; }
 
 /* İkincil yol: sade satır içi yönlendirme */
-.welcome-auth-hint {
-  margin: 2px 0;
-  text-align: center;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--paper-text-muted);
-}
-.welcome-auth-hint[hidden] { display: none; }
-.welcome-auth-update-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+.welcome-auth-hint, .welcome-auth-hint[hidden] { display: none; }
+.welcome-auth-update-fields { display: flex; flex-direction: column; gap: 10px; }
 .welcome-auth-update-fields[hidden] { display: none; }
-.welcome-auth-hint-link {
-  border: 0;
-  padding: 8px 4px;
-  background: transparent;
-  color: var(--paper-text);
-  font: inherit;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.welcome-auth-hint-link.is-primary { color: var(--brand-accent); font-weight: 750; }
-.welcome-auth-hint-link:hover { opacity: 0.8; }
 
 #welcomeAuthSection button:focus-visible {
   outline: 2px solid var(--brand-accent);
@@ -275,13 +251,22 @@ body.dark-mode .welcome-auth-section {
   color: var(--paper-text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
 }
 .welcome-org-teacher-chip:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
-.welcome-qr-trigger {
-  width: 100%; min-height: 42px; padding: 8px 14px; border-radius: 12px;
+.welcome-auth-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.welcome-auth-actions[hidden] { display: none; }
+.welcome-auth-action-btn {
+  min-height: 40px; padding: 8px 6px; border-radius: 10px;
   border: 1px solid var(--paper-border); background: color-mix(in srgb, var(--paper-text) 4%, transparent);
-  color: var(--paper-text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  color: var(--paper-text); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
 }
-.welcome-qr-trigger:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+.welcome-auth-action-btn.is-primary { border-color: color-mix(in srgb, var(--brand-accent) 45%, transparent); color: var(--brand-accent); }
+.welcome-auth-action-btn:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+.welcome-qr-fab {
+  position: fixed; right: calc(16px + var(--safe-right)); bottom: calc(16px + var(--safe-bottom)); z-index: 1600;
+  width: 42px; height: 42px; padding: 0; border-radius: 12px;
+  border: 1px solid var(--paper-border); background: var(--paper-bg); color: var(--paper-text-muted);
+  display: inline-grid; place-items: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+.welcome-qr-fab:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
 .welcome-qr-box { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; border-radius: 14px; border: 1px solid var(--paper-border); background: color-mix(in srgb, var(--paper-bg) 80%, transparent); }
 .welcome-qr-box[hidden] { display: none; }
 .welcome-qr-frame { width: min(210px, 100%); }

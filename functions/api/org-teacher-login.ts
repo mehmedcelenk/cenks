@@ -35,8 +35,12 @@ function randomHex(bytes: number): string {
   return Array.from(buf, b => b.toString(16).padStart(2, '0')).join('');
 }
 
+function normalizeOrgCode(raw: string): string {
+  return raw.trim().replace(/[İIı]/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
 async function findOrgByCode(url: string, serviceKey: string, rawCode: string): Promise<OrgRow | null> {
-  const code = rawCode.trim().toLowerCase();
+  const code = normalizeOrgCode(rawCode);
   if (!code || code.length > 32) return null;
   const res = await fetch(
     `${url}/rest/v1/organizations?select=id,name,teacher_login_code,teacher_login_pin,owner_login_pin,teacher_names&teacher_login_code=ilike.${encodeURIComponent(code)}&limit=1`,
@@ -72,7 +76,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }): Pr
 
   const payload = (await request.json().catch(() => null)) as RequestPayload | null;
   const action = payload?.action;
-  const code = (payload?.code || '').trim().toLowerCase();
+  const code = normalizeOrgCode(payload?.code || '');
   if (!action || !code) return json({ error: 'Geçersiz istek.' }, 400);
 
   const org = await findOrgByCode(url, serviceKey, code);

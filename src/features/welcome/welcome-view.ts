@@ -79,18 +79,15 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
           <p class="welcome-name-error" id="authDialogError" role="alert" aria-live="polite"></p>
           <button type="button" class="welcome-name-confirm" id="btnAuthSubmit" data-action="welcome-submit-auth" hidden>Giriş Yap →</button>
         </div>
-        <p class="welcome-auth-hint" id="authNoAccountHint">
-          <button type="button" class="welcome-auth-hint-link" data-action="welcome-set-auth-update">Bilgilerini güncellemek</button>,
-          <button type="button" class="welcome-auth-hint-link is-primary" data-action="welcome-start-signup-with-id">kayıt olmak</button>
-          veya
-          <button type="button" id="btnGuestContinue" class="welcome-auth-hint-link" data-action="welcome-enter-guest">misafir olmak</button>
-          için tıkla.
-        </p>
-        <button type="button" class="welcome-qr-trigger" data-action="welcome-qr-login">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
-          <span>Karekodla Giriş (Akıllı Tahta)</span>
-        </button>
+        <div class="welcome-auth-actions" id="authNoAccountHint" role="group" aria-label="Diğer giriş seçenekleri">
+          <button type="button" class="welcome-auth-action-btn is-primary" data-action="welcome-start-signup-with-id">Kayıt Ol</button>
+          <button type="button" id="btnGuestContinue" class="welcome-auth-action-btn" data-action="welcome-enter-guest">Misafir</button>
+          <button type="button" class="welcome-auth-action-btn" data-action="welcome-set-auth-update">Bilgi Güncelle</button>
+        </div>
         <div class="welcome-qr-box" id="authQrLoginBox" hidden></div>
+        <button type="button" class="welcome-qr-fab" data-action="welcome-qr-login" title="Karekodla Giriş (Akıllı Tahta)" aria-label="Karekodla Giriş (Akıllı Tahta)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+        </button>
         <button type="button" class="welcome-org-pro-btn" data-action="org-open-upgrade" data-source="welcome">
           <span class="welcome-org-pro-top">
             <span class="welcome-org-pro-badge">KURUMSAL</span>
