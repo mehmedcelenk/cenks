@@ -7,6 +7,8 @@ export async function saveSelectedProgram(page) {
   if (await next.count()) {
     await next.click();
     await page.locator('[data-action="toggle-responsible-course"]').first().click();
+  } else if (await page.locator('#btnSaveResponsibleCourses').isDisabled() && await page.locator('[data-action="toggle-responsible-course"]').count()) {
+    await page.locator('[data-action="toggle-responsible-course"]').first().click();
   }
   await page.locator('#btnSaveResponsibleCourses').click();
 }

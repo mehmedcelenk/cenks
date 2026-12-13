@@ -73,8 +73,9 @@ test('yeni sürüm odada bekler, oda dışında uygulamaya dönüşte yüklenir'
     await otherPage.evaluate(() => { window.__documentToken = 'old-document'; });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.locator('#topRoomPill').click();
-    await page.locator('#onlineRoomNameInput').fill('12-A');
-    await page.locator('[data-action="online-create-room"]').click();
+    await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
+    await page.locator('#orgRoomNameInput').fill('12-A');
+    await page.locator('[data-action="start-org-room-custom"]').click();
     await expect(page.locator('#topRoomPill')).toHaveAttribute('data-role', 'host');
     await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL)).toContain('/sw.js');
     await page.evaluate(key => { localStorage.setItem(key, JSON.stringify({ 969: 'A' })); window.__documentToken = 'same-document'; }, StorageKeys.USER_CHOICES);
@@ -83,13 +84,15 @@ test('yeni sürüm odada bekler, oda dışında uygulamaya dönüşte yüklenir'
     await setPageVisibility(page, false);
     await setPageVisibility(page, true);
     await expect.poll(() => classroom.requests.filter(r => r.rpc === 'update_room_member').length).toBeGreaterThan(previousUpdates);
-    await expect(page.locator('.app-update')).toContainText('Sınıf oturumu bittikten sonra');
+    await expect(page.locator('.app-update')).toContainText('Sınıf bittikten sonra');
     await expect(page.getByRole('button', { name: 'Güncelle', exact: true })).toBeDisabled();
     expect(await page.evaluate(() => window.__documentToken)).toBe('same-document');
     await expect(page.locator('#topRoomPill')).toHaveAttribute('data-role', 'host');
     await setPageVisibility(otherPage, false);
     const updated = otherPage.waitForURL(/_app_release=/, { waitUntil: 'load' });
     await setPageVisibility(otherPage, true);
+    const updateBtn = otherPage.getByRole('button', { name: 'Güncelle', exact: true });
+    if (await updateBtn.isVisible({ timeout: 5000 }).catch(() => false)) await updateBtn.click();
     await updated;
     expect(await otherPage.evaluate(() => window.__documentToken)).toBeUndefined();
     await otherContext.close();

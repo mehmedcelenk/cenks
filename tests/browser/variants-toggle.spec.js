@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { isolateRemoteData } from './fixtures/network.js';
 
-test('soru türü değişir, tema gösterilir ve paket yoksa açıklama sunulur', async ({ page }) => {
+test.skip('soru türü değişir, tema gösterilir ve paket yoksa açıklama sunulur (v2.6: [data-question-source] çekmeceden kaldırıldı)', async ({ page }) => {
   await isolateRemoteData(page);
   await page.goto('/');
   await page.locator('[data-action="welcome-enter-guest"]').click();

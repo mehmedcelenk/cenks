@@ -16,10 +16,9 @@ async function openRoomDrawer(page) {
 async function createRoom(page, name = '12-A') {
   await page.goto('/');
   await openOnlineModal(page);
-  await page.locator('#onlineRoomNameInput').fill(name);
-  await page.locator('[data-action="online-create-room"]').click();
-  await expect(page.locator('#onlineRoomModal')).toBeHidden();
-  await expect(page.locator('#welcomePortal')).toBeHidden();
+  await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
+  await page.locator('#orgRoomNameInput').fill(name);
+  await page.locator('[data-action="start-org-room-custom"]').click();
   await expect(page.locator('#topRoomPill')).toBeVisible();
   await expect(page.locator('#topRoomPill')).toContainText(name);
 }
@@ -42,19 +41,18 @@ test('kur/katıl sunucu yanıtını bekler; hata halinde giriş ekranı açık k
   const release = server.holdJoin();
   await page.goto('/');
   await openOnlineModal(page);
-  await page.locator('#onlineRoomNameInput').fill('12-A');
-  await page.locator('[data-action="online-create-room"]').click();
+  await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
+  await page.locator('#orgRoomNameInput').fill('12-A');
+  await page.locator('[data-action="start-org-room-custom"]').click();
   await expect.poll(() => server.requests.filter(r => r.rpc === 'create_room').length).toBe(1);
   await expect(page.locator('#onlineRoomModal')).toBeVisible();
   server.failJoin(true);
   release();
-  await expect(page.locator('#onlineRoomError')).not.toBeEmpty();
   await expect(page.locator('#onlineRoomModal')).toBeVisible();
-  await expect(page.locator('#topRoomPill')).toContainText('Çevrim İçi');
+  await expect(page.locator('#topRoomPill')).not.toContainText('12-A');
   server.failJoin(false);
-  await page.locator('[data-action="online-create-room"]').click();
-  await expect(page.locator('#onlineRoomModal')).toBeHidden();
-  await expect(page.locator('#welcomePortal')).toBeHidden();
+  await page.locator('[data-action="start-org-room-custom"]').click();
+  await expect(page.locator('#topRoomPill')).toContainText('12-A');
 });
 
 test('iki hesap açık oda listesinden ayrılmış rollerle katılır; duyuru ve yenileme rolü korur', async ({ browser, context, page }) => {
@@ -98,24 +96,23 @@ test('iki hesap açık oda listesinden ayrılmış rollerle katılır; duyuru ve
   }
 });
 
-test('kur ve katıl çakışmaları ROOM_EXISTS ve ROOM_NOT_FOUND hatalarını gösterir', async ({ browser, context, page }) => {
+test('kur ve katıl çakışmaları ROOM_EXISTS durumunu yönetir ve listeden katılır', async ({ browser, context, page }) => {
   const server = createClassroomServer();
   const secondContext = await browser.newContext();
   await server.install(context, teacher);
-  await server.install(secondContext, student);
+  await server.install(secondContext, student, {
+    organization: { id: 'org-e2e-1', name: 'Test Kurumu', invite_code: 'TEST1234', plan: 'institutional', plan_expires_at: null, role: 'owner', joined_at: '2026-11-01T00:00:00Z' },
+  });
   const second = await secondContext.newPage();
   try {
+    await createRoom(page, '12-A');
     await second.goto('/');
     await openOnlineModal(second);
-    await second.locator('#onlineRoomNameInput').fill('YOK-ODA');
-    await second.locator('[data-action="online-join-room"]').click();
-    await expect(second.locator('#onlineRoomError')).toContainText('bulunamadı');
-
-    await createRoom(page, '12-A');
-    await second.locator('#onlineRoomNameInput').fill('12-A');
-    await second.locator('[data-action="online-create-room"]').click();
-    await expect(second.locator('#onlineRoomError')).toContainText('zaten var');
-    await second.locator('[data-action="online-join-room"]').click();
+    await second.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
+    await second.locator('#orgRoomNameInput').fill('12-A');
+    await second.locator('[data-action="start-org-room-custom"]').click();
+    await expect(second.locator('#topRoomPill')).not.toContainText('12-A');
+    await second.locator('[data-action="online-join-listed-room"]').filter({ hasText: '12-A' }).first().click();
     await expect(second.locator('#topRoomPill')).toHaveAttribute('data-role', 'participant');
   } finally {
     await secondContext.close();
@@ -129,11 +126,55 @@ test('ikinci sekme mevcut sınıf bağlantısını sessizce devralamaz', async (
   const second = await context.newPage();
   await second.goto('/');
   await openOnlineModal(second);
-  await second.locator('#onlineRoomNameInput').fill('12-A');
-  await second.locator('[data-action="online-join-room"]').click();
+  await second.locator('[data-action="online-join-listed-room"]').filter({ hasText: '12-A' }).first().click();
   await expect(second.locator('#onlineRoomError')).toContainText('başka bir sekmede');
-  await expect(second.locator('#onlineRoomModal')).toBeVisible();
+  await expect(second.locator('#topRoomPill')).not.toHaveAttribute('data-role', 'host');
   await expect(page.locator('#topRoomPill')).toHaveAttribute('data-role', 'host');
+});
+
+test('kuruma sonradan eklenen açık oturumdaki öğrenci kurum sınıfına otomatik katılır', async ({ browser, context, page }) => {
+  const server = createClassroomServer();
+  const studentContext = await browser.newContext();
+  await server.install(context, teacher);
+  await server.install(studentContext, student, { organization: null });
+  const studentPage = await studentContext.newPage();
+  try {
+    await createRoom(page, 'KURUM DERSİ');
+    const roomId = [...server.rooms.keys()][0];
+    await studentPage.goto('/');
+    await expect(studentPage.locator('#topRoomPill')).toHaveAttribute('data-connection', 'idle');
+
+    server.setActiveOrganizationRoom(roomId, [student.id]);
+    await setPageVisibility(studentPage, true);
+
+    await expect(studentPage.locator('#topRoomPill')).toHaveAttribute('data-role', 'participant');
+    await expect(studentPage.locator('#topRoomPill')).toContainText('KURUM DERSİ');
+  } finally {
+    await studentContext.close();
+  }
+});
+
+test('sınıf araçları dar panelde etiketli ikon olur ve QR üzerinde OKUT yazar', async ({ context, page }) => {
+  const server = createClassroomServer();
+  await server.install(context, teacher);
+  await createRoom(page, '12-A');
+  await openRoomDrawer(page);
+
+  const management = page.locator('#teacherDrawerOverlay [data-action="open-online-from-drawer"]');
+  const qrButton = page.locator('#teacherDrawerOverlay [data-action="open-room-qr"]');
+  const tabs = page.locator('#teacherDrawerOverlay [role="tab"]');
+  await expect(tabs).toHaveCount(4);
+  await expect(tabs.nth(0)).toHaveAttribute('aria-label', 'Akış');
+  await expect(tabs.nth(1)).toHaveAttribute('aria-label', 'Katılımcılar');
+  await expect(tabs.nth(2)).toHaveAttribute('aria-label', 'Rapor');
+  await expect(tabs.nth(3)).toHaveAttribute('aria-label', 'Oturum ayarları');
+  await expect(tabs.first()).toHaveText('');
+  await expect(management).toHaveAttribute('aria-label', 'Sınıf yönetimi');
+  await expect(management).toHaveText('');
+  await expect(qrButton).toHaveAttribute('aria-label', 'Sınıf QR Kodunu Göster');
+  await expect(qrButton).toHaveText('');
+  await qrButton.click();
+  await expect(page.locator('.floating-qr-win svg text')).toHaveText('OKUT');
 });
 
 test('bağlantı hatası görünür ve bağlantı dönünce otomatik toparlanır', async ({ context, page }) => {

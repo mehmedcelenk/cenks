@@ -23,12 +23,12 @@ test('Welcome portal 5 program butonunu içerir ve TYT/AYT/YDT akışını doğr
 
   await expect(page.locator('#welcomePortal')).toBeVisible();
 
-  // Profil menüsünü aç ve 8 program seçeneğinin varlığını doğrula
+  // Profil menüsünü aç ve 9 program seçeneğinin varlığını doğrula
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await page.locator('#btnProfileEditMode').click();
+  await page.locator('[data-action="edit-profile-courses"]').click();
   const programs = page.locator('#profileProgramSelector [data-action="select-profile-program"]');
-  await expect(programs).toHaveCount(8);
+  await expect(programs).toHaveCount(9);
   await expect(page.locator('#profileProgramSelector [data-program="AOIHL"]')).toHaveText('AOİHL');
   await expect(page.locator('#profileProgramSelector [data-program="AOO"]')).toHaveText('AÖO');
   await expect(page.locator('#profileProgramSelector [data-program="AOF"]')).toHaveText('AÖF');
@@ -37,6 +37,7 @@ test('Welcome portal 5 program butonunu içerir ve TYT/AYT/YDT akışını doğr
   await expect(page.locator('#profileProgramSelector [data-program="YDT"]')).toHaveText('YDT');
   await expect(page.locator('#profileProgramSelector [data-program="ILMIHAL"]')).toHaveText('İlmihal');
   await expect(page.locator('#profileProgramSelector [data-program="GIRISIMCILIK"]')).toHaveText('Girişimcilik');
+  await expect(page.locator('#profileProgramSelector [data-program="MEDRESE"]')).toHaveText('Medrese Usülü');
 
   // TYT Seçimi
   await page.locator('#profileProgramSelector [data-program="TYT"]').click();
@@ -64,7 +65,7 @@ test('Welcome portal 5 program butonunu içerir ve TYT/AYT/YDT akışını doğr
 
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await page.locator('#btnProfileEditMode').click();
+  await page.locator('[data-action="edit-profile-courses"]').click();
   await page.locator('#profileProgramSelector [data-program="AYT"]').click();
   await expect(page.locator('#profileProgramSelector [data-program="AYT"]')).toHaveClass(/active/);
   await saveSelectedProgram(page);

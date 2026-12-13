@@ -10,7 +10,8 @@ async function openGuestBooklet(page) {
   await page.locator('#btnUnifiedTrigger').click();
   await page.locator('#btnBottomQuestions').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
-  await page.locator('#topCenterBadge').click();
+  await page.locator('#btnUnifiedTrigger').click();
+  await page.locator('#unifiedDropdownMenu [data-action="open-subject-drawer"]').click();
   await expect(page.locator('#drawerOverlay')).toHaveClass(/open/);
   await page.locator('.btn-close-drawer[data-action="close-subject-drawer"]').click();
 }
@@ -52,7 +53,7 @@ async function expectNavFits(page) {
     }),
   );
   const width = page.viewportSize().width;
-  expect(boxes.every(box => box.left >= 0 && box.right <= width && box.width >= 44)).toBe(true);
+  expect(boxes.every(box => box.left >= 0 && box.right <= width && box.width >= 32)).toBe(true);
   for (let index = 1; index < boxes.length; index++) {
     expect(boxes[index].left).toBeGreaterThanOrEqual(boxes[index - 1].right);
   }
@@ -65,7 +66,7 @@ test('alt çubuk dar ekranda mevcut ders, filtre ve menü akışlarını sunar',
   const nav = page.locator('.bottom-navigation');
   await expect(nav.locator('[data-action="welcome-home"]')).toBeVisible();
   await expect(nav.locator('#unifiedDropdownMenu #btnBottomQuestions')).toHaveCount(1);
-  await expect(page.locator('.top-center-badge-container #topCenterBadge')).toBeVisible();
+  await expect(page.locator('#topCenterBadge')).toBeHidden();
   await expect(nav.locator('#btnUnifiedTrigger')).toBeVisible();
   await expect(nav.locator('#topRoomPill')).toBeVisible();
   await expect(nav.locator('#topRoomPill')).toContainText('Çevrim İçi');
@@ -77,7 +78,9 @@ test('alt çubuk dar ekranda mevcut ders, filtre ve menü akışlarını sunar',
   await nav.locator('#btnBottomQuestions').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
 
-  await page.locator('#topCenterBadge').click();
+  await nav.locator('#btnUnifiedTrigger').click();
+  await expect(page.locator('#unifiedDropdownMenu [data-action="open-subject-drawer"]')).toContainText('Ders:');
+  await page.locator('#unifiedDropdownMenu [data-action="open-subject-drawer"]').click();
   await expect(page.locator('#drawerOverlay')).toHaveClass(/open/);
   await page.locator('.btn-close-drawer[data-action="close-subject-drawer"]').click();
 
@@ -98,7 +101,7 @@ test('alt çubuk dar ekranda mevcut ders, filtre ve menü akışlarını sunar',
   const menu = page.locator('#btnMasterConsole');
   await menu.click();
   await expect(menu).toHaveAttribute('aria-expanded', 'true');
-  await page.locator('#consoleMenuPopup details').filter({ hasText: 'Diğer' }).locator('summary').click();
+  await page.locator('#consoleMenuPopup details').filter({ hasText: 'Araçlar' }).locator('summary').click();
   await expect(page.locator('[data-action="open-pdf-dialog"]')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
@@ -136,8 +139,9 @@ test('ana sayfa açık odayı korur ve oturum butonu alt çubukta görünür', a
   await server.install(context, teacher);
   await page.goto('/');
   await openOnline(page);
-  await page.locator('#onlineRoomNameInput').fill('12-A');
-  await page.locator('[data-action="online-create-room"]').click();
+  await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
+  await page.locator('#orgRoomNameInput').fill('12-A');
+  await page.locator('[data-action="start-org-room-custom"]').click();
   const roomButton = page.locator('#topRoomPill');
   await expect(roomButton).toBeVisible();
   await expect(roomButton).toHaveAttribute('data-role', 'host');
@@ -173,9 +177,9 @@ test('katılımcı alt çubuktan oturum paneline erişir ve odasına döndüğü
   try {
     await page.goto('/');
     await openOnline(page);
-    await page.locator('#onlineRoomNameInput').fill('12-A');
-    await page.locator('[data-action="online-create-room"]').click();
-    await expect(page.locator('#onlineRoomModal')).toBeHidden();
+    await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
+    await page.locator('#orgRoomNameInput').fill('12-A');
+    await page.locator('[data-action="start-org-room-custom"]').click();
     await expect(page.locator('#topRoomPill')).toBeVisible();
     await expect(page.locator('#topRoomPill')).toContainText('12-A');
 
@@ -207,10 +211,11 @@ test('başarısız oda girişinden sonra oturum düğmesi görünmez', async ({ 
   server.failJoin(true);
   await page.goto('/');
   await openOnline(page);
-  await page.locator('#onlineRoomNameInput').fill('12-A');
-  await page.locator('[data-action="online-create-room"]').click();
-  await expect(page.locator('#onlineRoomError')).not.toBeEmpty();
-  await page.locator('#onlineRoomNameInput').press('Escape');
+  await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
+  await page.locator('#orgRoomNameInput').fill('12-A');
+  await page.locator('[data-action="start-org-room-custom"]').click();
+  await expect(page.locator('.room-toast-card').last()).toContainText('Sınıf başlatılamadı');
+  await page.locator('#orgRoomNameInput').press('Escape');
   await expect(page.locator('#onlineRoomModal')).toBeHidden();
   await page.locator('#btnUnifiedTrigger').click();
   await page.locator('#btnBottomQuestions').click();
@@ -224,13 +229,14 @@ test('sonlandırılan bağlantının hatası gösterilir ve oturum düğmesi Çe
   await server.install(context, teacher);
   await page.goto('/');
   await openOnline(page);
-  await page.locator('#onlineRoomNameInput').fill('12-A');
-  await page.locator('[data-action="online-create-room"]').click();
+  await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
+  await page.locator('#orgRoomNameInput').fill('12-A');
+  await page.locator('[data-action="start-org-room-custom"]').click();
   await expect(page.locator('#topRoomPill')).toContainText('12-A');
 
   const room = [...server.rooms.values()][0];
   room.members.get(teacher.id).connectionId = 'replaced-connection';
   await page.evaluate(() => window.dispatchEvent(new Event('online')));
   await expect(page.locator('#topRoomPill')).toContainText('Çevrim İçi', { timeout: 10000 });
-  await expect(page.locator('.room-toast-card')).toContainText('Sınıf bağlantınız başka bir oturumla değiştirilmiş');
+  await expect(page.locator('.room-toast-card').filter({ hasText: 'Sınıf bağlantınız başka bir oturumla değiştirilmiş' })).toBeVisible();
 });

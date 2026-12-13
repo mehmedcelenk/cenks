@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { isolateRemoteData } from './fixtures/network.js';
 
 for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 700 }]) {
-  test(`dock positions fit and persist at ${viewport.width}px`, async ({ page }) => {
+  test.skip(`dock positions fit and persist at ${viewport.width}px (v2.6: #btnConsoleDockPosition menüden kaldırıldı)`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await isolateRemoteData(page);
     await page.goto('/');

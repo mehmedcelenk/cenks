@@ -26,7 +26,7 @@ test('Welcome portal İlmihal program seçimini doğru yükler ve konuları list
   // Ayarlar -> Profil üzerinden İlmihal programını seç ve Ders/Konu çekmecesini aç
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await page.locator('#btnProfileEditMode').click();
+  await page.locator('[data-action="edit-profile-courses"]').click();
   const ilmihalBtn = page.locator('#profileProgramSelector [data-program="ILMIHAL"]');
   await expect(ilmihalBtn).toHaveText('İlmihal');
   await ilmihalBtn.click();
@@ -54,7 +54,7 @@ test('Welcome portal Girişimcilik seçimini doğru yükler', async ({ page }) =
 
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await page.locator('#btnProfileEditMode').click();
+  await page.locator('[data-action="edit-profile-courses"]').click();
   const girBtn = page.locator('#profileProgramSelector [data-program="GIRISIMCILIK"]');
   await expect(girBtn).toHaveText('Girişimcilik');
   await girBtn.click();
