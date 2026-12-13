@@ -1,7 +1,6 @@
-import QRCode from 'qrcode';
-
 /** Yuvarlak noktalı, modern köşe gözlü, her kamerada sorunsuz okunan SVG QR üretir. */
-export function buildModernQrSvg(text: string): string {
+export async function buildModernQrSvg(text: string): Promise<string> {
+  const { default: QRCode } = await import('qrcode');
   const qr = QRCode.create(text, { errorCorrectionLevel: 'M' });
   const size = qr.modules.size;
   const data = qr.modules.data;

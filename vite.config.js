@@ -42,7 +42,7 @@ export default defineConfig(({ mode }) => {
           if (id.includes('node_modules/katex')) {
             return 'katex-vendor';
           }
-          if (id.includes('MEB_VOCAB_DICT.json')) {
+          if (id.includes('vocab_dict.json') || id.includes('MEB_VOCAB_DICT.json')) {
             return 'vocab-dict';
           }
         },

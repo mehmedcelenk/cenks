@@ -108,11 +108,19 @@ function renderResponsibleCourseRow(course: CourseMetric): string {
   `;
 }
 
+const ARROW_RIGHT_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
 function renderArenaCallout(metrics: StudyMetrics): string {
-  if (metrics.rematchCount > 0) {
-    return `<button type="button" class="arena-cta-btn arena-rematch-button" data-action="welcome-start-rematch">Rövanş <span class="arena-rematch-count">${metrics.rematchCount}</span></button>`;
-  }
-  return '';
+  const nextCourse = metrics.hasResponsibleCourses
+    ? (metrics.courses.find(c => !c.isCalibrated) ?? metrics.courses[0])
+    : null;
+  const primaryBtn = nextCourse
+    ? `<button type="button" class="arena-cta-btn is-primary" data-action="welcome-open-subject" data-subject="${escapeHtml(nextCourse.subjectId)}" data-ders="${escapeHtml(nextCourse.ders)}"><span>${metrics.totalSolved > 0 ? 'Sorumlu Derse Devam Et' : 'Sorumlu Derse Başla'} · ${escapeHtml(nextCourse.subjectName)}</span>${ARROW_RIGHT_SVG}</button>`
+    : `<button type="button" class="arena-cta-btn is-primary" data-action="bottom-nav-questions"><span>Sorulara Başla</span>${ARROW_RIGHT_SVG}</button>`;
+  const rematchBtn = metrics.rematchCount > 0
+    ? `<button type="button" class="arena-cta-btn arena-rematch-button" data-action="welcome-start-rematch"><span>Rövanş</span><span class="arena-rematch-count">${metrics.rematchCount}</span></button>`
+    : '';
+  return `<div class="arena-actions">${primaryBtn}${rematchBtn}</div>`;
 }
 
 function renderTotalHeader(metrics: StudyMetrics, isAnalyzing: boolean): string {

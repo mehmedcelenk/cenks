@@ -125,6 +125,12 @@
   transition: background 0.15s, color 0.15s;
 }
 
+.unified-dropdown-item svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
 .unified-dropdown-item:hover {
   background: rgba(125, 125, 125, 0.12);
 }
