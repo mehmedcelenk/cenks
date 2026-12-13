@@ -28,3 +28,18 @@ test('buildExitReport gir-çık sürelerini biriktirir ve en çok çıkandan sı
   assert.equal(report[1]?.severity, 'good');
   assert.equal(formatDurationTr(75000), '1 dk 15 sn');
 });
+
+test('buildExitReport paket bitmeden kırmızı vermez; paket bitince 2x aşımı kritik yapar', () => {
+  const now = 1_700_000_000_000;
+  const state = emptyRoomState();
+  state.studentStats = {
+    s1: { id: 's1', name: 'Veli', stars: 0, correctCount: 0, incorrectCount: 0, joinedAt: now - 3_600_000, lastSeenAt: now, isOnline: true, visible: true, answers: {} },
+  };
+  state.feedItems = [
+    { id: '1', type: 'AWAY', studentId: 's1', studentName: 'Veli', timestamp: now - 500_000 },
+    { id: '2', type: 'RETURN', studentId: 's1', studentName: 'Veli', timestamp: now - 100_000 },
+  ];
+  // 400 sn > 3 dk (180 sn) * 2 = 360 sn -> paket bitince critical
+  const finished = buildExitReport(state, now);
+  assert.equal(finished[0]?.severity, 'critical');
+});

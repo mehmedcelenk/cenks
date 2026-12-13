@@ -6,7 +6,7 @@ import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { recordAnswerForCombo, resetComboState, showComboToast } from './combo-toast.ts';
 import { addStreakPoints, updateStreakUI } from './streak.ts';
 import { closeSkyRankPopover, initSkyRankPopover } from './sky-rank-popover.ts';
-import { launchStarsToBank } from './star-flight.ts';
+import { launchCoinsToBank, launchStarsToBank } from './star-flight.ts';
 
 let initialized = false;
 
@@ -61,6 +61,7 @@ export function initGamification(): void {
     addStreakPoints(earned);
     addPoints(earnedPoints);
     launchStarsToBank(payload.qid, earned);
+    launchCoinsToBank(payload.qid, earnedPoints);
     const nextRank = getSkyRank(state.waterStreak);
     if (nextRank.layer > prevLayer) {
       addPoints(RANK_UP_POINT_BONUS);

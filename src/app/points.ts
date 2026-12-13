@@ -3,11 +3,12 @@ import { readString, writeString } from './storage.ts';
 import { isInstitutionalStaff } from '../shared/entitlements.ts';
 import { StorageKeys } from '../shared/storage-keys.ts';
 
-export const AI_QUERY_COST = 20;
-export const INITIAL_POINTS = 40;
-export const RANK_UP_POINT_BONUS = 100;
+export const AI_QUERY_COST = 50;
+export const INITIAL_POINTS = 100;
+export const RANK_UP_POINT_BONUS = 500;
 
-export const COIN_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 3.5a2.5 2.5 0 0 1-5 0"/></svg>';
+export const POINT_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>';
+export const COIN_ICON_SVG = POINT_ICON_SVG;
 
 export function hasUnlimitedPoints(): boolean {
   return isInstitutionalStaff(state.organization);
@@ -15,7 +16,7 @@ export function hasUnlimitedPoints(): boolean {
 
 export function computeQuestionPoints(credit?: number): number {
   const c = typeof credit === 'number' && Number.isFinite(credit) && credit > 0 ? Math.round(credit) : 2;
-  return c * 10;
+  return c * 25;
 }
 
 export function getPoints(): number {
@@ -76,7 +77,7 @@ export function updatePointsUI(delta = 0): void {
   if (!slot) return;
   const unlimited = hasUnlimitedPoints();
   const pts = getPoints();
-  slot.innerHTML = `<span class="top-points-sep" aria-hidden="true"></span>${COIN_ICON_SVG}<span>${unlimited ? '∞' : pts}</span>`;
+  slot.innerHTML = `<span class="top-points-sep" aria-hidden="true"></span>${POINT_ICON_SVG}<span>${unlimited ? '∞' : pts}</span>`;
   if (delta !== 0) {
     slot.classList.remove('is-pop');
     void slot.offsetWidth;

@@ -1,6 +1,7 @@
 import { state } from '../../app/state.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { getActiveQuestionCard } from '../booklet/card-query.ts';
+import { POINT_ICON_SVG } from '../../app/points.ts';
 import { renderWhiteStarSvg } from '../../shared/sky-rank.ts';
 
 interface FlyingStarSpec {
@@ -43,6 +44,16 @@ function pulseStarBank(pill: HTMLElement): void {
  * rastgele ivme ve kavislerle hızlı, akıcı beyaz yıldızlar uçurur.
  */
 export function launchStarsToBank(qid: number, earnedStars: number): void {
+  launchParticlesToBank(qid, clamp(Math.round(earnedStars) + 2, 4, 10), 'streakIconDisplay', 'star');
+}
+
+/** Doğru bilinen sorunun üzerinden sağ üstteki coin rozetine sarı altın coinler uçurur. */
+export function launchCoinsToBank(qid: number, earnedPoints: number): void {
+  const count = clamp(Math.round(earnedPoints / 15) + 3, 5, 12);
+  launchParticlesToBank(qid, count, 'topPointsInline', 'coin');
+}
+
+function launchParticlesToBank(qid: number, count: number, targetId: string, kind: 'star' | 'coin'): void {
   if (isInstitutionalStaff(state.organization)) return;
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
   if (typeof requestAnimationFrame !== 'function' || prefersReducedMotion()) return;
@@ -55,7 +66,7 @@ export function launchStarsToBank(qid: number, earnedStars: number): void {
   const cardRect = card.getBoundingClientRect();
   if (pillRect.width === 0 || cardRect.width === 0) return;
 
-  const iconEl = document.getElementById('streakIconDisplay');
+  const iconEl = document.getElementById(targetId);
   const targetRect = iconEl && iconEl.getBoundingClientRect().width > 0
     ? iconEl.getBoundingClientRect()
     : pillRect;
@@ -69,7 +80,6 @@ export function launchStarsToBank(qid: number, earnedStars: number): void {
   const visTop = clamp(cardRect.top, 64, vh - 80);
   const visBottom = clamp(cardRect.bottom, visTop + 32, vh - 40);
 
-  const count = clamp(Math.round(earnedStars) + 2, 4, 10);
   const stars: FlyingStarSpec[] = [];
 
   for (let i = 0; i < count; i++) {
@@ -84,7 +94,13 @@ export function launchStarsToBank(qid: number, earnedStars: number): void {
     const el = document.createElement('span');
     el.className = 'flying-star-particle';
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = renderWhiteStarSvg(size);
+    if (kind === 'coin') {
+      el.style.color = '#f59e0b';
+      el.style.filter = 'drop-shadow(0 0 6px rgba(245, 158, 11, 0.7))';
+      el.innerHTML = POINT_ICON_SVG;
+    } else {
+      el.innerHTML = renderWhiteStarSvg(size);
+    }
     el.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(0.3)`;
     el.style.opacity = '0';
     document.body.appendChild(el);

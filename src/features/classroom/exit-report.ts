@@ -155,29 +155,39 @@ export function renderExitReportHtml(state: RoomState, now = Date.now(), opts: R
   }
 
   const pills: Array<{ id: string; label: string }> = [
-    { id: '1h', label: 'Son 1 sa' },
-    { id: '2h', label: 'Son 2 sa' },
+    { id: '1h', label: 'Son 60 dk' },
     { id: 'all', label: 'Tümü' },
   ];
-  for (let i = 1; i <= Math.min(packetCount, 6); i++) {
-    pills.push({ id: `p${i}`, label: `${i}. Paket` });
+  if (packetCount > 1) {
+    for (let i = 1; i <= Math.min(packetCount, 4); i++) {
+      pills.push({ id: `p${i}`, label: `${i}. Paket` });
+    }
   }
+
+  const rows = buildExitReportInBounds(state, startMs, endMs, allowanceMs, isPacketFinished);
+  const goodCount = rows.filter(r => r.severity === 'good').length;
+  const warnCount = rows.filter(r => r.severity === 'warn').length;
+  const critCount = rows.filter(r => r.severity === 'critical').length;
 
   const toolbar = `<div class="report-range-bar" role="tablist" aria-label="Rapor aralığı">
     ${pills.map(p => `<button type="button" class="btn-room-tool ${range === p.id ? 'is-active' : ''}" data-report-range="${p.id}">${p.label}</button>`).join('')}
+    <span class="report-summary-counts" style="margin-left:auto;font-size:12px;color:var(--paper-text-muted);display:inline-flex;align-items:center;gap:6px;">
+      <span>🟢 ${goodCount}</span><span>🟡 ${warnCount}</span><span>🔴 ${critCount}</span>
+    </span>
   </div>`;
 
-  const rows = buildExitReportInBounds(state, startMs, endMs, allowanceMs, isPacketFinished);
   if (rows.length === 0) return `${toolbar}<div class="exit-log-empty">Bu aralıkta kayıtlı katılımcı yok.</div>`;
 
   const body = rows.map(r => {
     const label = r.severity === 'critical' ? 'Çok sıkıntılı' : r.severity === 'warn' ? 'Problemli' : 'İyi';
     const items = r.flags.map(f => `<li>${escapeHtml(f)}</li>`).join('');
     const openAttr = openIds.has(r.userId) ? ' open' : '';
+    const durText = r.totalAwayMs > 0 ? formatDurationTr(r.totalAwayMs) : '—';
     return `<details class="report-student-row is-${r.severity}" data-report-user="${escapeHtml(r.userId)}"${openAttr}>
       <summary class="report-student-summary">
         <span class="report-dot is-${r.severity}" title="${label}" aria-label="${label}"></span>
         <span class="stat-name">${escapeHtml(r.name)}</span>
+        <span style="margin-left:auto;font-size:11.5px;color:var(--paper-text-muted);">${escapeHtml(durText)}</span>
       </summary>
       <ul class="report-student-details">${items}</ul>
     </details>`;
