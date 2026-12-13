@@ -23,7 +23,7 @@
   --hud-border: rgba(255, 255, 255, 0.70);
   --hud-text: #0f172a;
 
-  --user-accent: #0284c7;
+  --user-accent: #0369a1;
   --user-accent-dark: #38bdf8;
 
   --bubble-border: #334155;
@@ -32,8 +32,8 @@
   --bubble-fill-text: #ffffff;
 
   --brand-accent: var(--user-accent);
-  --success-accent: #10b981;
-  --danger-accent: #ef4444;
+  --success-accent: #047857;
+  --danger-accent: #b91c1c;
 
   --booklet-font-size: 13.5px;
 }

@@ -223,7 +223,7 @@ export function renderArenaReport(allowBackgroundLoad = true): void {
       : '';
     listHtml = `
       <div class="arena-subjects">
-        <button type="button" class="arena-section-label" style="border:0;background:transparent;padding:0;cursor:pointer;" data-action="open-profile-screen" data-edit="true" title="Sorumlu derslerini düzenle">SORUMLU DERSLERİN ✎</button>
+        <button type="button" class="arena-section-label" style="border:0;background:transparent;min-height:36px;padding:8px 0;text-align:left;cursor:pointer;" data-action="open-profile-screen" data-edit="true" title="Sorumlu derslerini düzenle">SORUMLU DERSLERİN ✎</button>
         <ul class="arena-subjects-list">
           ${metrics.courses.map(renderResponsibleCourseRow).join('')}
         </ul>
