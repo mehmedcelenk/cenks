@@ -94,16 +94,22 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
     const settingsBox = document.getElementById('roomTabContentSettings');
     if (settingsBox) {
       settingsBound = true;
-      settingsBox.addEventListener('click', (e) => {
-        const allowBtn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-allowance-min]');
-        if (allowBtn?.dataset.allowanceMin) {
-          reportAllowanceMin = Number(allowBtn.dataset.allowanceMin) || 15;
-          settingsBox.querySelectorAll<HTMLButtonElement>('[data-allowance-min]').forEach(b => {
-            b.classList.toggle('is-active', Number(b.dataset.allowanceMin) === reportAllowanceMin);
-          });
+      settingsBox.addEventListener('input', (e) => {
+        const el = e.target as HTMLInputElement | null;
+        if (el?.id === 'roomAllowanceSlider') {
+          reportAllowanceMin = Math.max(1, Number(el.value) || 15);
+          const lbl = document.getElementById('roomAllowanceVal');
+          if (lbl) lbl.textContent = `${reportAllowanceMin} dk`;
           renderReportNow(state, reportList);
-          return;
+        } else if (el?.id === 'roomBreakSlider') {
+          const mins = Math.max(5, Number(el.value) || 15);
+          const lbl = document.getElementById('roomBreakMinVal');
+          const btn = document.getElementById('btnTimedBreak');
+          if (lbl) lbl.textContent = `${mins} dk`;
+          if (btn) { btn.dataset.breakMin = String(mins); btn.textContent = `${mins} dk Başlat`; }
         }
+      });
+      settingsBox.addEventListener('click', (e) => {
         const breakBtn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-break-action]');
         if (!breakBtn?.dataset.breakAction) return;
         const action = breakBtn.dataset.breakAction;

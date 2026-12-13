@@ -252,21 +252,23 @@
       </div>
       <div class="room-tab-content" id="roomTabContentSettings" style="display:none;">
         <div class="room-settings-box">
-          <p class="room-settings-title">Toplam Çıkma Hakkı</p>
-          <p class="room-settings-desc">Oturum boyunca bu süreye kadar dışarı çıkmalar normal (yeşil) sayılır. Aşılınca uyarı, 2× aşılınca kritik görünür.</p>
-          <div class="report-range-bar" role="group" aria-label="Toplam çıkma hakkı">
-            <button type="button" class="btn-room-tool" data-allowance-min="5">5 dk</button>
-            <button type="button" class="btn-room-tool is-active" data-allowance-min="15">15 dk</button>
-            <button type="button" class="btn-room-tool" data-allowance-min="30">30 dk</button>
-            <button type="button" class="btn-room-tool" data-allowance-min="45">45 dk</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <p class="room-settings-title" style="margin:0;">Toplam Çıkma Hakkı</p>
+            <strong id="roomAllowanceVal" style="font-size:13px;color:var(--brand-accent);">15 dk</strong>
           </div>
+          <p class="room-settings-desc">Oturum boyunca bu süreye kadar dışarı çıkmalar normal sayılır.</p>
+          <input type="range" id="roomAllowanceSlider" min="1" max="60" step="1" value="15" aria-label="Toplam çıkma hakkı (dakika)" style="width:100%;accent-color:var(--brand-accent);cursor:pointer;">
         </div>
         <div class="room-settings-box" style="margin-top:10px;">
-          <p class="room-settings-title">Teneffüs</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <p class="room-settings-title" style="margin:0;">Teneffüs</p>
+            <strong id="roomBreakMinVal" style="font-size:13px;color:var(--brand-accent);">15 dk</strong>
+          </div>
           <p class="room-settings-desc" id="roomBreakStatus">Ders devam ediyor. Teneffüs süresince talebeden süre düşülmez.</p>
+          <input type="range" id="roomBreakSlider" min="5" max="60" step="5" value="15" aria-label="Teneffüs süresi (dakika)" style="width:100%;accent-color:var(--brand-accent);cursor:pointer;margin-bottom:8px;">
           <div class="report-range-bar" role="group" aria-label="Teneffüs kontrolü">
-            <button type="button" class="btn-room-tool" data-break-action="start">Teneffüs Başlat</button>
-            <button type="button" class="btn-room-tool" data-break-action="timed" data-break-min="15">15 dk Teneffüs</button>
+            <button type="button" class="btn-room-tool" data-break-action="start">Süresiz Başlat</button>
+            <button type="button" class="btn-room-tool" id="btnTimedBreak" data-break-action="timed" data-break-min="15">15 dk Başlat</button>
             <button type="button" class="btn-room-tool is-active" data-break-action="end" hidden>Dersi Başlat</button>
           </div>
         </div>
