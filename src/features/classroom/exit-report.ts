@@ -150,11 +150,11 @@ export function buildExitReportInBounds(
     }
 
     const studentNow = state.studentStats[userId];
+    const solvedCount = studentNow ? Math.max(Object.keys(studentNow.answers).length, studentNow.correctCount + studentNow.incorrectCount) : 0;
     const idleMs = endMs >= Date.now() - 5_000
-      ? Math.max(rec.idleMs, (!studentNow || Object.keys(studentNow.answers).length > 0 || studentNow.joinedAt <= 0) ? 0 : (endMs - Math.max(startMs, studentNow.joinedAt) >= IDLE_REPORT_MS * 2 ? endMs - Math.max(startMs, studentNow.joinedAt) : 0))
+      ? Math.max(rec.idleMs, (!studentNow || solvedCount > 0 || studentNow.joinedAt <= 0) ? 0 : (endMs - Math.max(startMs, studentNow.joinedAt) >= IDLE_REPORT_MS * 2 ? endMs - Math.max(startMs, studentNow.joinedAt) : 0))
       : 0;
 
-    const solvedCount = studentNow ? Math.max(Object.keys(studentNow.answers).length, studentNow.correctCount + studentNow.incorrectCount) : 0;
     const severity = evaluateSeverity(total, idleMs, allowanceMs, isPacketFinished);
     const flags = buildFlags(exitCount, leaveCount, total, max, idleMs, currentlyAway);
     results.push({ userId, name: rec.name, solvedCount, exitCount, leaveCount, totalAwayMs: total, maxAwayMs: max, idleMs, currentlyAway, severity, flags });
