@@ -1,4 +1,5 @@
-import { onStateChange } from '../../app/state.ts';
+import { onStateChange, state as appState } from '../../app/state.ts';
+import { sendOrgPushBroadcast } from './push-notifications.ts';
 import { classroomRpc, fetchOpenRooms, fetchRoomSnapshot, ClassroomError, type OpenRoom, type RoomSnapshot, type ClassroomRpc, type SnapshotRpc } from '../../data/classroom.ts';
 import type { AuthSession } from '../../data/supabase-auth.ts';
 import { ensureFreshSession, getActiveSession } from '../../app/auth-bridge.ts';
@@ -38,6 +39,7 @@ export class RoomService {
   }
   async createRoom(name: string): Promise<void> {
     await this.connectWithRpc('create_room', (id, vis) => ({ p_name: name, p_connection_id: id, p_visible: vis }));
+    if (appState.organization?.id) void sendOrgPushBroadcast(appState.organization.id, 'Sınıf Başladı', `${name.trim() || 'Canlı sınıf'} açıldı.`);
   }
   async joinRoom(target: { roomId?: string; name?: string; autoJoinOrg?: boolean }): Promise<void> {
     await this.connectWithRpc('join_room', (id, vis) => ({ p_room_id: target.roomId ?? null, p_name: target.name ?? null, p_connection_id: id, p_visible: vis, ...(target.autoJoinOrg ? { p_auto_join_org: true } : {}) }));
