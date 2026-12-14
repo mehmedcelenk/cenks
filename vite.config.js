@@ -156,6 +156,11 @@ export default defineConfig(({ mode }) => {
       this.emitFile({ type: 'asset', fileName: 'index.html', source: html });
       this.emitFile({ type: 'asset', fileName: '200.html', source: html });
       this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ release: releaseId }) });
+      this.emitFile({
+        type: 'asset',
+        fileName: '_headers',
+        source: '/\n  Cache-Control: no-cache, no-store, must-revalidate\n/index.html\n  Cache-Control: no-cache, no-store, must-revalidate\n/200.html\n  Cache-Control: no-cache, no-store, must-revalidate\n/version.json\n  Cache-Control: no-cache, no-store, must-revalidate\n/sw.js\n  Cache-Control: no-cache, no-store, must-revalidate\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n',
+      });
     },
     closeBundle() {
       // Sadece çalışma anında (runtime) tarayıcının ihtiyaç duyduğu veri ve varlıkları kopyala

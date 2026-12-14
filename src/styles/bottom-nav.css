@@ -100,7 +100,7 @@ body:not(.welcome-active) .bottom-navigation .is-active-tab {
 .bottom-navigation .badge-icon { font-size: 19px; line-height: 20px; }
 .bottom-navigation .bottom-nav-subject { display: none !important; }
 body:is(.welcome-active, .profile-active, .online-screen-active, .auth-gate-active, .library-active) .bottom-navigation .bottom-nav-subject { display: none !important; }
-body.welcome-active .bottom-navigation .top-unified-pill { display: none !important; }
+.bottom-navigation .top-unified-pill { display: none !important; }
 .bottom-navigation .bottom-nav-label,
 .bottom-navigation .btn-top-unified-trigger .top-unified-label,
 .bottom-navigation .top-room-pill .room-pill-text { display: none !important; }
