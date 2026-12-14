@@ -166,7 +166,7 @@ body:not(.in-room-session) .bottom-navigation .top-room-pill .room-dot {
 }
 
 .bottom-navigation #btnMasterConsole.is-in-room .console-room-dot {
-  display: block;
+  display: none;
 }
 .bottom-navigation #btnMasterConsole[data-room-connection="connecting"] .console-room-dot,
 .bottom-navigation #btnMasterConsole[data-room-connection="reconnecting"] .console-room-dot {

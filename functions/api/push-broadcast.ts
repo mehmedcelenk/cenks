@@ -72,8 +72,10 @@ export const onRequestPost = async (context: { request: Request; env: Env }): Pr
   if (subs.length === 0) return json({ ok: true, sent: 0 });
 
   let sent = 0;
+  const statuses: number[] = [];
   await Promise.allSettled(subs.map(async (sub) => {
     const res = await sendWebPush(sub, { title, body }, vapidPub, vapidPriv);
+    statuses.push(res.status);
     if (res.ok) { sent += 1; return; }
     if (res.status === 404 || res.status === 410) {
       await fetch(`${url}/rest/v1/push_subscriptions?endpoint=eq.${encodeURIComponent(sub.endpoint)}`, {
@@ -83,5 +85,5 @@ export const onRequestPost = async (context: { request: Request; env: Env }): Pr
     }
   }));
 
-  return json({ ok: true, sent, total: subs.length });
+  return json({ ok: true, sent, total: subs.length, statuses });
 };
