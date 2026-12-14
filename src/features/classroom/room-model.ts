@@ -70,11 +70,16 @@ export function mergeSnapshotIntoState(
     const combinedFeed = new Map([...previous.feedItems, ...state.feedItems].map(item => [item.id, item]));
     const deduped: typeof state.feedItems = [];
     const lastExitByStudent = new Map<string, number>();
+    const lastReturnByStudent = new Map<string, number>();
     for (const item of Array.from(combinedFeed.values()).filter(i => keepItem(i.id))) {
       if (item.type === 'AWAY' || item.type === 'OFFLINE' || item.type === 'LEAVE') {
         const prevTs = lastExitByStudent.get(item.studentId) ?? 0;
         if (Math.abs(item.timestamp - prevTs) < 30_000) continue;
         lastExitByStudent.set(item.studentId, item.timestamp);
+      } else if (item.type === 'RETURN' || item.type === 'ONLINE' || item.type === 'JOIN') {
+        const prevTs = lastReturnByStudent.get(item.studentId) ?? 0;
+        if (Math.abs(item.timestamp - prevTs) < 30_000) continue;
+        lastReturnByStudent.set(item.studentId, item.timestamp);
       }
       deduped.push(item);
     }

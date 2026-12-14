@@ -105,6 +105,18 @@ export async function sendRoomPushBroadcast(roomId: string, title: string, body:
   }).catch(() => {});
 }
 
+/** Kurumdaki PWA abonelerine minimal bildirim gönderir (örn. yeni sınıf başladı). */
+export async function sendOrgPushBroadcast(orgId: string, title: string, body: string): Promise<void> {
+  if (!orgId || !body) return;
+  const session = await ensureFreshSession();
+  if (!session) return;
+  await fetch('/api/push-broadcast', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.accessToken}` },
+    body: JSON.stringify({ orgId, title, body }),
+  }).catch(() => {});
+}
+
 let pushPromptDismissed = false;
 
 /** Giriş/kayıt sonrası bildirim izni henüz sorulmamışsa tek tık izin çubuğu gösterir (iOS PWA uyumlu). */

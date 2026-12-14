@@ -10,6 +10,7 @@ interface Env {
 
 interface BroadcastPayload {
   readonly roomId?: string;
+  readonly orgId?: string;
   readonly title?: string;
   readonly body?: string;
 }
@@ -44,18 +45,19 @@ export const onRequestPost = async (context: { request: Request; env: Env }): Pr
 
   const payload = (await request.json().catch(() => null)) as BroadcastPayload | null;
   const roomId = (payload?.roomId || '').trim();
+  const orgId = (payload?.orgId || '').trim();
   const title = (payload?.title || 'Sınıf Duyurusu').trim().slice(0, 80);
   const body = (payload?.body || '').trim().slice(0, 280);
-  if (!roomId || !body) return json({ ok: false, error: 'INVALID_INPUT' }, 400);
+  if ((!roomId && !orgId) || !body) return json({ ok: false, error: 'INVALID_INPUT' }, 400);
 
   let vapidPriv: JsonWebKey;
   try { vapidPriv = JSON.parse(vapidPrivRaw) as JsonWebKey; } catch { return json({ ok: false, error: 'BAD_VAPID' }, 500); }
 
   const headers = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` };
-  const memRes = await fetch(
-    `${url}/rest/v1/classroom_members?select=user_id&room_id=eq.${encodeURIComponent(roomId)}`,
-    { headers },
-  );
+  const memberEndpoint = orgId
+    ? `${url}/rest/v1/organization_members?select=user_id&organization_id=eq.${encodeURIComponent(orgId)}`
+    : `${url}/rest/v1/classroom_members?select=user_id&room_id=eq.${encodeURIComponent(roomId)}`;
+  const memRes = await fetch(memberEndpoint, { headers });
   const members = (await memRes.json().catch(() => [])) as MemberRow[];
   const userIds = [...new Set(members.map(m => m.user_id).filter(id => id && id !== sender.id))];
   if (userIds.length === 0) return json({ ok: true, sent: 0 });

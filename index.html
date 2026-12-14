@@ -11,6 +11,7 @@
   <link rel="manifest" href="./manifest.json">
   <title>cenks — Dijital Sınav Kitapçığı</title>
   <link rel="icon" href="./cenks-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./cenks-icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./dist/assets/styles.css">
@@ -227,8 +228,7 @@
       <div class="teacher-drawer-header">
         <div class="teacher-drawer-tabs" role="tablist" aria-label="Sınıf görünümü">
           <button type="button" class="btn-drawer-tab active" data-action="switch-room-tab" data-tab="feed" role="tab" aria-label="Akış" title="Akış" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r=".5"/><circle cx="3.5" cy="12" r=".5"/><circle cx="3.5" cy="18" r=".5"/></svg></button>
-          <button type="button" class="btn-drawer-tab" data-action="switch-room-tab" data-tab="stats" role="tab" aria-label="Katılımcılar" title="Katılımcılar" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
-          <button type="button" class="btn-drawer-tab" data-action="switch-room-tab" data-tab="report" role="tab" aria-label="Rapor" title="Rapor" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
+          <button type="button" class="btn-drawer-tab" data-action="switch-room-tab" data-tab="stats" role="tab" aria-label="Katılımcılar ve Rapor" title="Katılımcılar ve Rapor" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
           <button type="button" class="btn-drawer-tab" data-action="switch-room-tab" data-tab="settings" role="tab" aria-label="Oturum ayarları" aria-selected="false" title="Oturum ayarları"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg></button>
         </div>
         <div class="teacher-drawer-tools">
@@ -246,28 +246,31 @@
       </div>
       <div class="room-tab-content" id="roomTabContentStats" style="display:none;">
         <div class="room-stats-list" id="teacherStatsList"></div>
-      </div>
-      <div class="room-tab-content" id="roomTabContentReport" style="display:none;">
-        <div class="room-stats-list" id="teacherReportList"></div>
+        <div class="room-stats-list" id="teacherReportList" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--paper-border);"></div>
       </div>
       <div class="room-tab-content" id="roomTabContentSettings" style="display:none;">
         <div class="room-settings-box">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
             <p class="room-settings-title" style="margin:0;">Çıkma Hakkı</p>
             <strong id="roomAllowanceVal" style="font-size:13px;color:var(--brand-accent);">15 dk</strong>
           </div>
-          <input type="range" id="roomAllowanceSlider" min="1" max="60" step="1" value="15" aria-label="Toplam çıkma hakkı (dakika)" style="width:100%;accent-color:var(--brand-accent);cursor:pointer;">
+          <div class="report-range-bar" role="group" aria-label="Çıkma hakkı seçimi">
+            <button type="button" class="btn-room-tool" data-allowance-min="1">1 dk</button>
+            <button type="button" class="btn-room-tool" data-allowance-min="5">5 dk</button>
+            <button type="button" class="btn-room-tool is-active" data-allowance-min="15">15 dk</button>
+            <button type="button" class="btn-room-tool" data-allowance-min="30">30 dk</button>
+          </div>
         </div>
         <div class="room-settings-box" style="margin-top:8px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
             <p class="room-settings-title" style="margin:0;">Teneffüs</p>
-            <strong id="roomBreakMinVal" style="font-size:13px;color:var(--brand-accent);">15 dk</strong>
+            <span class="room-settings-desc" id="roomBreakStatus" style="margin:0;">Ders devam ediyor</span>
           </div>
-          <p class="room-settings-desc" id="roomBreakStatus">Ders devam ediyor</p>
-          <input type="range" id="roomBreakSlider" min="5" max="60" step="5" value="15" aria-label="Teneffüs süresi (dakika)" style="width:100%;accent-color:var(--brand-accent);cursor:pointer;margin-bottom:6px;">
           <div class="report-range-bar" role="group" aria-label="Teneffüs kontrolü">
+            <button type="button" class="btn-room-tool" data-break-action="timed" data-break-min="5">5 dk</button>
+            <button type="button" class="btn-room-tool" data-break-action="timed" data-break-min="10">10 dk</button>
+            <button type="button" class="btn-room-tool" data-break-action="timed" data-break-min="15">15 dk</button>
             <button type="button" class="btn-room-tool" data-break-action="start">Süresiz</button>
-            <button type="button" class="btn-room-tool" id="btnTimedBreak" data-break-action="timed" data-break-min="15">15 dk Başlat</button>
             <button type="button" class="btn-room-tool is-active" data-break-action="end" hidden>Dersi Başlat</button>
           </div>
         </div>

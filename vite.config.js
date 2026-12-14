@@ -181,7 +181,7 @@ export default defineConfig(({ mode }) => {
         cpSync(src, destination);
       }
       writeAssetManifest(`${root}dist`);
-      for (const name of ['audio', 'CNAME', 'manifest.json', 'cenks-icon.svg', 'sw.js']) {
+      for (const name of ['audio', 'CNAME', 'manifest.json', 'cenks-icon.svg', 'cenks-icon-192.png', 'cenks-icon-512.png', 'sw.js']) {
         if (existsSync(`${root}${name}`)) {
           cpSync(`${root}${name}`, `${root}dist/${name}`, { recursive: true });
         } else if (name === 'audio' && existsSync(`${root}archive/audio`)) {

@@ -99,6 +99,15 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
         }
       });
       settingsBox.addEventListener('click', (e) => {
+        const allowBtn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-allowance-min]');
+        if (allowBtn?.dataset.allowanceMin) {
+          reportAllowanceMin = Math.max(1, Number(allowBtn.dataset.allowanceMin) || 15);
+          settingsBox.querySelectorAll<HTMLButtonElement>('[data-allowance-min]').forEach(b => b.classList.toggle('is-active', b === allowBtn));
+          const lbl = document.getElementById('roomAllowanceVal');
+          if (lbl) lbl.textContent = `${reportAllowanceMin} dk`;
+          renderReportNow(state, reportList);
+          return;
+        }
         const breakBtn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-break-action]');
         if (!breakBtn?.dataset.breakAction) return;
         const action = breakBtn.dataset.breakAction;

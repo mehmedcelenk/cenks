@@ -74,8 +74,8 @@ function evaluateSeverity(
   allowanceMs: number,
   isPacketFinished: boolean,
 ): ReportSeverity {
-  if (isPacketFinished && (totalAwayMs > allowanceMs * 2 || idleMs >= IDLE_REPORT_MS * 3)) return 'critical';
-  if (totalAwayMs > allowanceMs || idleMs >= IDLE_REPORT_MS) return 'warn';
+  if (isPacketFinished && (totalAwayMs > allowanceMs || idleMs >= IDLE_REPORT_MS * 3)) return 'critical';
+  if (totalAwayMs > allowanceMs * 0.75 || idleMs >= IDLE_REPORT_MS) return 'warn';
   return 'good';
 }
 
