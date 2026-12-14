@@ -4,7 +4,7 @@ import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { getActiveSession, isGuest, isStudyGeneration } from './study-session.ts';
 import { renderOrganizationCardSection } from './organization-card-view.ts';
 import { getOrganizationCardState } from './organization-controller.ts';
-import { searchOrganizations, type OrganizationSearchItem } from '../../data/organization-requests.ts';
+import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import type { OpenRoom } from '../../data/classroom.ts';
 import { isAuthenticated, showAuthModal } from './auth-modal.ts';
 import {
@@ -48,27 +48,10 @@ function render(): void {
   }
 }
 
-let availableOrgs: OrganizationSearchItem[] = [];
-
 function renderOrganization(): void {
   if (typeof document === 'undefined') return;
   const section = document.getElementById('onlineOrgSection');
-  if (!section) return;
-  const ui = getOrganizationCardState();
-  const mergedUi = (!state.organization && (!ui.searchResults || ui.searchResults.length === 0) && availableOrgs.length > 0)
-    ? { ...ui, searchResults: availableOrgs }
-    : ui;
-  section.innerHTML = renderOrganizationCardSection(state.organization, mergedUi, !isGuest() && Boolean(getActiveSession()));
-}
-
-async function loadAvailableOrgsIfNeeded(): Promise<void> {
-  if (state.organization || isGuest()) return;
-  const session = getActiveSession();
-  if (!session) return;
-  try {
-    availableOrgs = await searchOrganizations(session, '');
-    renderOrganization();
-  } catch { /* ignore */ }
+  if (section) section.innerHTML = renderOrganizationCardSection(state.organization, getOrganizationCardState(), !isGuest() && Boolean(getActiveSession()));
 }
 
 export function initOnlineRoomController(actions: OnlineRoomActions): void {
@@ -148,7 +131,6 @@ export function openOnlineRoomModal(trigger?: HTMLElement | null): void {
   document.body.classList.add('online-screen-active');
   setOnlineRoomModalOpen(true);
   renderOrganization();
-  void loadAvailableOrgsIfNeeded();
   render();
   document.dispatchEvent?.(new CustomEvent('online-room:opened'));
   window.scrollTo({ top: 0, behavior: 'auto' });
@@ -175,8 +157,14 @@ async function runRoomSubmit(mode: 'create' | 'join', task: () => Promise<void>)
   try {
     await task();
     if (!isStudyGeneration(generation)) return;
-    lastTrigger = null;
-    closeOnlineRoomModal();
+    if (isInstitutionalStaff(state.organization)) {
+      document.dispatchEvent?.(new CustomEvent('online-room:opened'));
+      void refreshOpenRooms();
+      window.scrollTo?.({ top: 0, behavior: 'smooth' });
+    } else {
+      lastTrigger = null;
+      closeOnlineRoomModal();
+    }
   } catch (error) {
     if (!isStudyGeneration(generation)) return;
     modalState.actionError = error instanceof Error ? error.message : 'İşlem tamamlanamadı.';
