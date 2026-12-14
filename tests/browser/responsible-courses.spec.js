@@ -56,7 +56,7 @@ test('yeni kayıt doğrudan yalıtılmış kurulum ekranına açılır', async (
   await page.goto('/');
   await page.locator('#authEmailInput').fill('newuser');
   await page.locator('#btnAuthContinueInline').click();
-  await page.locator('[data-action="welcome-start-signup-with-id"]').click();
+  await page.locator('.welcome-auth-notfound-btn[data-action="welcome-start-signup-with-id"]').click();
   await page.locator('#authFirstNameInput').fill('Yeni');
   await page.locator('#authLastNameInput').fill('Kullanıcı');
   await page.locator('#authPasswordInput').fill('password123');

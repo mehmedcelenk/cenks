@@ -2,7 +2,7 @@ import { updateTeacherFeed, updateTeacherStats } from './teacher-view.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import { consumePendingRoomJoinFromUrl, peekPendingRoomJoin, takePendingRoomJoin } from './room-qr.ts';
 import { isAuthenticated, showAuthModal } from '../../app/auth-bridge.ts';
-import { isPushSubscribed } from './push-notifications.ts';
+import { isPushSubscribed, maybeShowPushOptInBar, sendRoomPushBroadcast } from './push-notifications.ts';
 import { state as appState, store, notifyStateChange, onStateChange } from '../../app/state.ts';
 import { canUseInstitutionalFeature, getOrganizationKey } from '../../shared/entitlements.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
@@ -34,7 +34,6 @@ export function initRoomFeature(): void {
   initialized = true;
   consumePendingRoomJoinFromUrl();
   initFocusTracker();
-  initTeacherDrawerDrag();
   setupRoomEvents({
     toggleRoomDrawer,
     closeTeacherDrawer,
@@ -54,7 +53,9 @@ export function initRoomFeature(): void {
   onStateChange('study:changed', () => {
     void syncPushButtonState();
     void tryAutoJoinPendingRoom();
+    if (isAuthenticated()) maybeShowPushOptInBar();
   });
+  document.addEventListener?.('online-room:opened', () => renderRoom(roomService.getState()));
   roomService.subscribe(renderRoom);
   void tryAutoJoinPendingRoom();
   void syncPushButtonState();
@@ -118,10 +119,28 @@ function renderRoom(state: RoomState): void {
     closeRoomOverlays();
   }
   updateTopRoomPill(state);
+  updateActiveRoomView(state, managed);
   renderStatus(state);
   updateStudentDrawer(state);
-  updateTeacherFeed(state);
-  updateTeacherStats(state, roomService.getPeerId(), managed);
+  if (managed) {
+    updateTeacherFeed(state);
+    updateTeacherStats(state, roomService.getPeerId(), managed);
+  }
+}
+
+function updateActiveRoomView(state: RoomState, managed: boolean): void {
+  const slot = document.getElementById('onlineActiveRoomSlot');
+  if (!slot) return;
+  const inRoom = Boolean(state.roomId);
+  slot.hidden = !inRoom;
+  const nameEl = document.getElementById('activeRoomName');
+  if (nameEl) nameEl.textContent = state.roomName || 'Sınıf';
+  const closeBtn = document.getElementById('btnActiveCloseRoom');
+  if (closeBtn) closeBtn.hidden = !managed;
+  const teacherPanel = document.getElementById('onlineTeacherPanel');
+  const studentPanel = document.getElementById('onlineStudentPanel');
+  if (teacherPanel) teacherPanel.hidden = !inRoom || !managed;
+  if (studentPanel) studentPanel.hidden = !inRoom || managed;
 }
 
 function updateTopRoomPill(state: RoomState): void {
@@ -131,6 +150,7 @@ function updateTopRoomPill(state: RoomState): void {
   const profileBtn = document.getElementById('btnMasterConsole');
   if (profileBtn) {
     profileBtn.classList.toggle('is-in-room', inRoom);
+    profileBtn.dataset.roomConnection = state.connection;
     profileBtn.title = inRoom ? `Seçenekler • Sınıf: ${state.roomName}` : 'Seçenekler';
     profileBtn.setAttribute('aria-label', inRoom ? `Seçenekler — Canlı Sınıf: ${state.roomName}` : 'Seçenekler');
   }
@@ -141,11 +161,11 @@ function updateTopRoomPill(state: RoomState): void {
   pill.hidden = false;
   pill.dataset.connection = state.connection;
   pill.dataset.role = state.isHost ? 'host' : 'participant';
-  pill.dataset.action = inRoom ? 'toggle-teacher-drawer' : 'welcome-open-online';
+  pill.dataset.action = 'welcome-open-online';
   const text = pill.querySelector('.room-pill-text');
   if (text) {
     if (inRoom) {
-      const role = state.isHost ? 'Öğretmen' : 'Katılımcı';
+      const role = state.isHost ? 'Hoca' : 'Katılımcı';
       const pending = state.connection === 'connected' ? '' : ' • Bağlantı bekleniyor';
       const fullDetail = `${state.roomName} • ${role} • ${state.participantCount} kişi${pending}`;
       text.textContent = `${state.roomName} • ${state.participantCount} kişi`;
@@ -180,61 +200,22 @@ function renderStatus(state: RoomState): void {
 
 function updateStudentDrawer(state: RoomState): void {
   const title = document.getElementById('studentDrawerTitle');
-  if (title) title.textContent = `${state.roomName} • ${state.userName}`;
+  if (title) title.textContent = state.roomName ? `${state.roomName} · ${state.participantCount}` : 'Sınıf';
   const summary = document.getElementById('studentRoomSummary');
+  if (summary) { summary.textContent = ''; summary.hidden = true; }
   const selfId = roomService.getPeerId();
-  const self = state.studentStats[selfId];
-  if (summary) {
-    summary.textContent = `${state.participantCount} kişi • ${self?.correctCount ?? 0} doğru • ${self?.incorrectCount ?? 0} yanlış`;
-  }
   const board = document.getElementById('studentLeaderboardList');
-  if (board) board.innerHTML = canManageRoom(state) ? '' : renderLeaderboardHtml(Object.values(state.studentStats), selfId);
+  if (board) board.innerHTML = canManageRoom(state) ? '' : renderLeaderboardHtml(Object.values(state.studentStats), selfId, false);
 }
 
 export function toggleRoomDrawer(): void {
-  const state = roomService.getState();
-  if (!state.roomId) {
-    const pill = document.getElementById('topRoomPill');
-    if (pill?.dataset.action === 'welcome-open-online') pill.click();
-    return;
-  }
   document.getElementById('consoleMenuPopup')?.classList.remove('open');
   document.getElementById('btnMasterConsole')?.setAttribute('aria-expanded', 'false');
-  const drawer = document.getElementById(canManageRoom(state) ? 'teacherDrawerOverlay' : 'studentDrawerOverlay');
-  if (drawer) {
-    const nextOpen = drawer.style.display !== 'flex';
-    drawer.style.display = nextOpen ? 'flex' : 'none';
-    if (nextOpen) void syncPushButtonState();
+  const pill = document.getElementById('topRoomPill');
+  if (pill) {
+    pill.dataset.action = 'welcome-open-online';
+    pill.click();
   }
-}
-
-function initTeacherDrawerDrag(): void {
-  const card = document.querySelector<HTMLElement>('.teacher-drawer-card');
-  const header = card?.querySelector<HTMLElement>('.teacher-drawer-header');
-  if (!card || !header) return;
-  let dragging = false;
-  let startX = 0;
-  let startY = 0;
-  let offsetX = 0;
-  let offsetY = 0;
-  header.style.cursor = 'grab';
-  header.addEventListener('pointerdown', (e) => {
-    if ((e.target as HTMLElement | null)?.closest('button')) return;
-    dragging = true;
-    startX = e.clientX - offsetX;
-    startY = e.clientY - offsetY;
-    header.style.cursor = 'grabbing';
-    header.setPointerCapture?.(e.pointerId);
-  });
-  header.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    offsetX = e.clientX - startX;
-    offsetY = e.clientY - startY;
-    card.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
-  });
-  const stop = () => { dragging = false; header.style.cursor = 'grab'; };
-  header.addEventListener('pointerup', stop);
-  header.addEventListener('pointercancel', stop);
 }
 
 export function closeTeacherDrawer(): void {
@@ -290,6 +271,8 @@ async function sendAnnouncement(button: HTMLElement | null): Promise<void> {
   if (!input || !text) return;
   await runRoomAction(button, async () => {
     await roomService.broadcastAnnouncement(text);
+    const st = roomService.getState();
+    if (st.roomId) void sendRoomPushBroadcast(st.roomId, st.roomName || 'Sınıf Duyurusu', text);
     input.value = '';
   });
 }

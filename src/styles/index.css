@@ -10,6 +10,7 @@
 @import './profile-screen.css';
 @import './profile-account.css';
 @import './welcome-organization.css';
+@import './welcome-organization-controls.css';
 @import './welcome-organization-upgrade.css';
 @import './institutional-showcase.css';
 @import './profile-courses.css';
@@ -62,3 +63,7 @@
 @import './ai-assistant.css';
 @import './app-update.css';
 @import './compat-fallbacks.css';
+
+input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select:focus, select:focus-visible {
+  outline: none !important;
+}

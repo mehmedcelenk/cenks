@@ -11,11 +11,18 @@ function teardown(): void {
   activeRoomId = '';
 }
 
-/** Öğrenci döndüğünde veya aktifleştiğinde anında (0ms poll beklemeden) yayın yapar. */
+/** Öğrenci döndüğünde veya çıktığında anında (poll beklemeden) yayın yapar. */
 export function broadcastInstantPresence(visible: boolean): void {
   const peerId = roomService.getPeerId();
   if (!channel || !peerId || roomService.isHost()) return;
   channel.send('member_presence', { userId: peerId, visible, online: true });
+}
+
+/** Öğrenci ekranda hiçbir şeye dokunmadan uzun süre beklediğinde hocaya bildirir. */
+export function broadcastStudentIdle(idle: boolean, idleMs: number): void {
+  const peerId = roomService.getPeerId();
+  if (!channel || !peerId || roomService.isHost()) return;
+  channel.send('member_idle', { userId: peerId, idle, idleMs });
 }
 
 function syncChannel(room: RoomState): void {
@@ -27,11 +34,17 @@ function syncChannel(room: RoomState): void {
     teardown();
     activeRoomId = room.roomId;
     channel = createRoomBroadcastChannel(room.roomId, (event, payload) => {
-      if (event !== 'member_presence') return;
-      const userId = typeof payload.userId === 'string' ? payload.userId : '';
-      const visible = payload.visible === true;
-      const online = payload.online !== false;
-      if (userId) roomService.applyInstantPresence(userId, visible, online);
+      if (event === 'member_presence') {
+        const userId = typeof payload.userId === 'string' ? payload.userId : '';
+        const visible = payload.visible === true;
+        const online = payload.online !== false;
+        if (userId) roomService.applyInstantPresence(userId, visible, online);
+      } else if (event === 'member_idle') {
+        const userId = typeof payload.userId === 'string' ? payload.userId : '';
+        const idle = payload.idle === true;
+        const idleMs = typeof payload.idleMs === 'number' ? payload.idleMs : 0;
+        if (userId) roomService.applyStudentIdle(userId, idle, idleMs);
+      }
     });
     if (!room.isHost) {
       setTimeout(() => broadcastInstantPresence(typeof document === 'undefined' || !document.hidden), 120);

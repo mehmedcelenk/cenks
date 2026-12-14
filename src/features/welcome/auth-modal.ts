@@ -1,25 +1,16 @@
+import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { applyAuthModeUi, submitAccountUpdate, type AuthMode, type SigninStep } from './auth-modal-ui.ts';
 import { getPendingRecoveryToken, submitRecovery } from './auth-recovery.ts';
 import { reconcileRequiredSetup, requireResponsibleCourses } from './profile-screen.ts';
 import { state, onStateChange } from '../../app/state.ts';
+import { checkOrgTeacherCode, completeOrgTeacherSignin, getPendingOrgTeacher, setPendingOrgTeacher } from './org-teacher-login.ts';
 import { registerAuthUiProvider } from '../../app/auth-bridge.ts';
 import { canStudyLocally, isGuest, isStudyGeneration } from './study-session.ts';
 import { writeString } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { formatUserIdentity, STRICT_USERNAME_RE } from '../../shared/user-identity.ts';
-import {
-  signInWithEmail,
-  signUpWithEmail,
-  checkUsernameAvailable,
-  checkIdentifierExists,
-} from '../../data/supabase-auth.ts';
-import {
-  getActiveSession,
-  saveActiveSession,
-  isAuthenticated,
-  syncCloudProgress,
-  handleSignOut as baseHandleSignOut,
-} from './cloud-sync.ts';
+import { signInWithEmail, signUpWithEmail, checkUsernameAvailable, checkIdentifierExists } from '../../data/supabase-auth.ts';
+import { getActiveSession, saveActiveSession, isAuthenticated, syncCloudProgress, handleSignOut as baseHandleSignOut } from './cloud-sync.ts';
 
 export * from './cloud-sync.ts';
 
@@ -58,7 +49,7 @@ function bindIdentifierReset(): void {
 
 export function setAuthMode(mode: AuthMode, keepStep = false): void {
   authMode = mode;
-  if (mode !== 'signin' || !keepStep) signinStep = 'identifier';
+  if (mode !== 'signin' || !keepStep) { signinStep = 'identifier'; setPendingOrgTeacher(null); }
   if (typeof document === 'undefined') return;
   bindIdentifierReset();
   applyAuthModeUi(mode, signinStep);
@@ -105,13 +96,13 @@ let isSubmitting = false;
 export async function submitAuth(): Promise<void> {
   if (isSubmitting) return;
   if (authMode === 'forgot' || authMode === 'reset') {
-    isSubmitting = true;
-    try { await submitRecovery(authMode, () => setAuthMode('signin')); } finally { isSubmitting = false; }
+    isSubmitting = true; setBusyOverlay(true, 'İşleniyor…');
+    try { await submitRecovery(authMode, () => setAuthMode('signin')); } finally { isSubmitting = false; setBusyOverlay(false); }
     return;
   }
   if (authMode === 'update') {
-    isSubmitting = true;
-    try { await submitAccountUpdate(() => setAuthMode('signin')); } finally { isSubmitting = false; }
+    isSubmitting = true; setBusyOverlay(true, 'Güncelleniyor…');
+    try { await submitAccountUpdate(() => setAuthMode('signin')); } finally { isSubmitting = false; setBusyOverlay(false); }
     return;
   }
   getActiveSession();
@@ -143,9 +134,18 @@ export async function submitAuth(): Promise<void> {
     if (!identifier) return showError('Lütfen kullanıcı adını gir.', emailInput);
     const inlineGo = document.getElementById('btnAuthContinueInline') as HTMLButtonElement | null;
     isSubmitting = true;
+    setBusyOverlay(true, 'Kontrol ediliyor…');
     if (inlineGo) inlineGo.disabled = true;
     if (errorEl) errorEl.textContent = '';
     try {
+      const orgCheck = await checkOrgTeacherCode(identifier);
+      if (!isStudyGeneration(generation)) return;
+      if (orgCheck.isOrgCode) {
+        setPendingOrgTeacher({ code: identifier.toLowerCase(), orgName: orgCheck.orgName || identifier.toUpperCase() });
+        signinStep = 'password';
+        setAuthMode('signin', true);
+        return;
+      }
       const status = await checkIdentifierExists(identifier);
       if (!isStudyGeneration(generation)) return;
       if (status === 'exists' || status === 'error') {
@@ -157,6 +157,7 @@ export async function submitAuth(): Promise<void> {
       }
     } finally {
       isSubmitting = false;
+      setBusyOverlay(false);
       if (inlineGo) inlineGo.disabled = false;
     }
     return;
@@ -185,6 +186,7 @@ export async function submitAuth(): Promise<void> {
   }
 
   isSubmitting = true;
+  setBusyOverlay(true, authMode === 'signup' ? 'Hesap oluşturuluyor…' : 'Giriş yapılıyor…');
   if (submitBtn) {
     submitBtn.disabled = true;
     submitBtn.textContent = 'İşleniyor...';
@@ -192,6 +194,18 @@ export async function submitAuth(): Promise<void> {
   if (errorEl) errorEl.textContent = '';
 
   try {
+    if (authMode === 'signin' && getPendingOrgTeacher()) {
+      const nameInput = document.getElementById('authOrgTeacherNameInput') as HTMLInputElement | null;
+      const orgRes = await completeOrgTeacherSignin(password, nameInput?.value.trim() || '', async (session) => {
+        saveActiveSession(session, true);
+        if (session.user.displayName) writeString(StorageKeys.USER_NAME, session.user.displayName);
+        if (passInput) passInput.value = '';
+        hideAuthModal(); updateAuthUiState();
+        await syncCloudProgress().then(reconcileRequiredSetup);
+      });
+      if (orgRes.error && errorEl) errorEl.textContent = orgRes.error;
+      return;
+    }
     const isSignupFlow = authMode === 'signup';
     const cleanUser = username.toLowerCase();
     const signupEmail = `${cleanUser}@users.cenks.hiyel.studio`;
@@ -232,6 +246,7 @@ export async function submitAuth(): Promise<void> {
     reconcileRequiredSetup();
   } finally {
     isSubmitting = false;
+    setBusyOverlay(false);
     if (submitBtn) {
       submitBtn.disabled = false;
       submitBtn.textContent = authMode === 'signin' ? 'Giriş Yap →' : 'Kayıt Ol →';

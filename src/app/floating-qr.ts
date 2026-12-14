@@ -107,7 +107,7 @@ export async function showFloatingQr(options: FloatingQrOptions): Promise<void> 
   let mediaHtml = '';
   if (options.url) {
     try {
-      mediaHtml = buildModernQrSvg(options.url, 'hile');
+      mediaHtml = await buildModernQrSvg(options.url);
     } catch {
       return;
     }

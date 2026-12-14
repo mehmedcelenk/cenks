@@ -1,4 +1,5 @@
 import { registerActions } from '../../app/actions.ts';
+import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
 import { notifyStateChange, onStateChange, state } from '../../app/state.ts';
 import { readSessionJson, removeSession, writeSessionJson } from '../../app/storage.ts';
@@ -43,6 +44,7 @@ export function getOrganizationCardState(): OrganizationCardUiState {
 }
 
 function setUiState(patch: Partial<OrganizationCardUiState>, notify = true): void {
+  if (typeof patch.busy === 'boolean') setBusyOverlay(patch.busy, 'İşleniyor…');
   uiState = { ...uiState, ...patch };
   if (notify) notifyStateChange('organization:changed');
 }

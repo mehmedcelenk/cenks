@@ -167,10 +167,13 @@
   background: transparent;
   color: inherit;
   cursor: pointer;
-  padding: 2px 6px;
+  padding: 6px 8px;
+  min-height: 36px;
   border-radius: 8px;
 }
 .ps-hero-edit-btn:hover { background: color-mix(in srgb, var(--paper-text) 6%, transparent); }
+.ps-stats-stack { display: flex; flex-direction: column; gap: 10px; }
+.ps-stats-strip-1 { grid-template-columns: 1fr !important; }
 .ps-stats-strip-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .ps-stat-tile-btn {
   border: 1px solid var(--paper-border);

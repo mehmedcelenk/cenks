@@ -11,6 +11,7 @@ import { renderAvatarSvg } from '../../shared/avatars.ts';
 import { getActiveAvatarId, getActiveProfileAccountField, renderAccountInlineEditorHtml, renderAvatarPickerHtml } from './profile-account-edit.ts';
 import { renderResetMarksPanelHtml } from './profile-reset-marks.ts';
 import { getActiveSession, isGuest } from './study-session.ts';
+import { renderProfileProgressSummary } from './profile-progress.ts';
 
 export type ProgramMode = AppState['programMode'];
 
@@ -46,8 +47,8 @@ export interface ProfileViewRenderInput {
 
 const ROLE_LABELS: Readonly<Record<OrganizationRole, string>> = {
   owner: 'Kurucu',
-  teacher: 'Öğretmen',
-  student: 'Öğrenci',
+  teacher: 'Hoca',
+  student: 'Talebe',
 };
 
 const ACCENT_SWATCHES = [
@@ -122,13 +123,15 @@ function renderStatsStrip(mode: ProgramMode): string {
   const solved = Object.keys(state.userMarkedChoices).length;
   const starred = state.starredQuestionIds.size;
   const streak = state.waterStreak;
-  return `<section class="ps-stats-strip" aria-label="Çalışma özeti">
-    <div class="ps-stat-tile"><span class="ps-stat-val">${solved}</span><span class="ps-stat-lbl">Çözülen</span></div>
-    <div class="ps-stat-tile"><span class="ps-stat-val">${starred}</span><span class="ps-stat-lbl">Kaydedilen</span></div>
-    <div class="ps-stat-tile"><span class="ps-stat-val">${streak}</span><span class="ps-stat-lbl">Seri</span></div>
-    ${programTile}
-    ${orgTile}
-  </section>`;
+  const secondaryStrip = `<section class="ps-stats-strip ${orgTile ? 'ps-stats-strip-2' : 'ps-stats-strip-1'}" aria-label="Program ve kurum">${programTile}${orgTile}</section>`;
+  return `<div class="ps-stats-stack">
+    <section class="ps-stats-strip" aria-label="Çalışma özeti">
+      <div class="ps-stat-tile"><span class="ps-stat-val">${solved}</span><span class="ps-stat-lbl">Çözülen</span></div>
+      <div class="ps-stat-tile"><span class="ps-stat-val">${starred}</span><span class="ps-stat-lbl">Kaydedilen</span></div>
+      <div class="ps-stat-tile"><span class="ps-stat-val">${streak}</span><span class="ps-stat-lbl">Seri</span></div>
+    </section>
+    ${secondaryStrip}
+  </div>`;
 }
 
 function renderAccountGroup(subjects: readonly ProfileSubjectItem[]): string {
@@ -257,8 +260,10 @@ export function renderProfileReadOnlyHtml(input: ProfileViewRenderInput, editor 
         <span></span>
       </header>
       ${renderHero()}
+      ${renderProfileProgressSummary()}
       ${renderStatsStrip(input.mode)}
       ${input.editSection === 'courses' ? renderCoursesGroup(input, editor) : ''}
+      <div id="profileArenaSubjects"></div>
       ${renderAccountGroup(input.subjects)}
       ${renderAppearanceGroup()}
       ${staff ? '' : renderMascotGroup(input.mascotId)}

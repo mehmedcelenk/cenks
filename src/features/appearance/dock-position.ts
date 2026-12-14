@@ -106,6 +106,11 @@ export function setDockPosition(position: DockPosition | string, persist = true)
   if (typeof document !== 'undefined') {
     document.body.dataset.dockPosition = next;
     document.documentElement.dataset.dockPosition = next;
+    document.querySelectorAll?.<HTMLButtonElement>('[data-action="set-dock-position"]')?.forEach(btn => {
+      const active = btn.dataset.pos === next;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
     const button = document.getElementById('btnConsoleDockPosition');
     if (button) {
       const [label, action] = labels[next];

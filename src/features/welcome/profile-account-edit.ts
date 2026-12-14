@@ -1,4 +1,5 @@
 import { registerActions } from '../../app/actions.ts';
+import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { onStateChange } from '../../app/state.ts';
 import { updateActiveAccountCredentials } from '../../data/account-update.ts';
 import { validatePasswordInput, validateUsernameInput } from '../../data/auth-errors.ts';
@@ -143,6 +144,7 @@ async function handleSaveAccountEdit(): Promise<void> {
   }
 
   busy = true;
+  setBusyOverlay(true, 'Kaydediliyor…');
   rerenderCb?.();
   try {
     const res = await updateActiveAccountCredentials(session, payload);
@@ -160,6 +162,7 @@ async function handleSaveAccountEdit(): Promise<void> {
     statusMsg = '';
   } finally {
     busy = false;
+    setBusyOverlay(false);
     rerenderCb?.();
   }
 }

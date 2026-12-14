@@ -20,6 +20,7 @@ import { renderYoutubeFeedHtml } from './youtube-view.ts';
 
 let initialized = false;
 let searchTimer: ReturnType<typeof setTimeout> | null = null;
+let pushedHistory = false;
 
 function getOverlay(): HTMLElement | null {
   if (typeof document === 'undefined') return null;
@@ -77,16 +78,25 @@ function render(): void {
 export function openYoutubeFeed(): void {
   const el = getOverlay();
   if (!el) return;
+  document.dispatchEvent(new CustomEvent('screen:transition'));
   dismissTransientOverlays();
   el.hidden = false;
   document.body.classList.add('yt-feed-active');
+  if (typeof window !== 'undefined' && !pushedHistory) {
+    window.history?.pushState?.({ ytFeed: true }, '');
+    pushedHistory = true;
+  }
   render();
   void reloadFeed(render, true);
 }
 
 export function closeYoutubeFeed(): void {
   const el = document.getElementById('youtubeFeedScreen');
-  if (el) el.hidden = true;
+  if (el) {
+    el.hidden = true;
+    el.innerHTML = '';
+  }
+  pushedHistory = false;
   ytState.playingId = null;
   ytState.activeChannelId = null;
   ytState.activeChannelTitle = '';
@@ -96,6 +106,40 @@ export function closeYoutubeFeed(): void {
   ytState.continuation = null;
   ytState.statusMessage = '';
   if (typeof document !== 'undefined') document.body.classList.remove('yt-feed-active');
+}
+
+function stepBackYoutube(): boolean {
+  if (ytState.playingId) {
+    ytState.playingId = null;
+    render();
+    return true;
+  }
+  if (ytState.activePlaylistId) {
+    ytState.activePlaylistId = null;
+    ytState.activePlaylistTitle = '';
+    ytState.playlistVideos = [];
+    ytState.query = '';
+    ytState.continuation = null;
+    render();
+    return true;
+  }
+  if (ytState.activeChannelId) {
+    ytState.activeChannelId = null;
+    ytState.activeChannelTitle = '';
+    ytState.query = '';
+    ytState.searchResults = null;
+    ytState.continuation = null;
+    render();
+    return true;
+  }
+  if (ytState.query.trim()) {
+    ytState.query = '';
+    ytState.searchResults = null;
+    render();
+    return true;
+  }
+  closeYoutubeFeed();
+  return false;
 }
 
 export function initYoutubeFeed(): void {
@@ -108,9 +152,20 @@ export function initYoutubeFeed(): void {
     document.addEventListener('screen:transition', closeYoutubeFeed);
     document.addEventListener('profile-screen:opening', closeYoutubeFeed);
   }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('popstate', () => {
+      if (!document.body.classList.contains('yt-feed-active')) return;
+      const stayed = stepBackYoutube();
+      if (stayed) {
+        window.history?.pushState?.({ ytFeed: true }, '');
+        pushedHistory = true;
+      }
+    });
+  }
   registerActions({
     'open-youtube-feed': () => openYoutubeFeed(),
     'close-youtube-feed': () => closeYoutubeFeed(),
+    'yt-clear-query': () => { ytState.query = ''; ytState.searchResults = null; render(); },
     'yt-open-channel': (el) => {
       ytState.activeChannelId = el.dataset.channelId || null;
       ytState.activeChannelTitle = el.dataset.channelTitle || 'Kanal';
@@ -191,8 +246,9 @@ export function initYoutubeFeed(): void {
       const all = [...getSavedYoutubeVideos(), ...ytState.feedVideos, ...ytState.channelVideos, ...ytState.playlistVideos, ...(ytState.searchResults ?? [])];
       const video = all.find((v) => v.videoId === id);
       if (!video) return;
+      ytState.playingId = null;
+      render();
       openFloatingYoutubePlayer(video);
-      closeYoutubeFeed();
     },
     'yt-close-player': () => { ytState.playingId = null; render(); },
   });

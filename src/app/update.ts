@@ -1,6 +1,6 @@
 declare const __APP_RELEASE__: string | undefined;
 const release = typeof __APP_RELEASE__ === 'string' ? __APP_RELEASE__ : '';
-const interval = 5 * 60 * 1000;
+const interval = 60 * 1000;
 
 interface RoomStatus {
   getState(): { roomId: string | null; connection: string };
@@ -102,6 +102,8 @@ export function initAppUpdate(room: RoomStatus): void {
     if (available) render();
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) void check(); });
+  window.addEventListener('pageshow', () => { void check(); });
+  window.addEventListener('focus', () => { void check(); });
   window.addEventListener('online', () => { void check(); });
   window.setInterval(() => { void check(); }, interval);
   void check();

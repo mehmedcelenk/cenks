@@ -82,17 +82,20 @@ body:not(.dark-mode) #btnDockCollapse {
   transform: scale(1.06);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38), 0 0 0 3px color-mix(in srgb, var(--brand-accent) 32%, transparent);
 }
+body:not([data-dock-collapsed="true"]) #btnDockCollapse {
+  display: none !important;
+}
 body:not(.auth-gate-active)[data-dock-collapsed="true"] .bottom-navigation > :not(.bottom-nav-collapse) { display: none !important; }
 body:not(.auth-gate-active)[data-dock-collapsed="true"] .bottom-navigation {
-  width: 52px; height: 52px; max-width: 52px; min-height: 0; padding: 0; border: 0; background: transparent;
+  width: 48px; height: 48px; max-width: 48px; min-height: 0; padding: 0; border: 0; background: transparent;
   box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
 }
 body:not(.auth-gate-active)[data-dock-collapsed="true"] #btnDockCollapse {
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
-  min-height: 52px;
-  cursor: grab;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  cursor: pointer;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(18, 18, 22, 0.78);
   color: #f8fafc;
@@ -125,6 +128,44 @@ body:not(.dark-mode):not(.auth-gate-active)[data-dock-collapsed="true"] #btnDock
   :root { --dock-rail-width: 56px; --dock-rail-clearance: 68px; }
   body:not(.auth-gate-active)[data-dock-position="left"] .bottom-navigation { left: calc(6px + var(--safe-left)); }
   body:not(.auth-gate-active)[data-dock-position="right"] .bottom-navigation { right: calc(6px + var(--safe-right)); }
+}
+.console-dock-pos-bar,
+.console-icon-tools-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 6px;
+}
+.console-dock-pos-btn,
+.console-icon-only-btn {
+  flex: 1 1 0;
+  height: 34px;
+  min-width: 34px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--paper-border) 75%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--paper-text) 5%, transparent);
+  color: var(--paper-text);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+.console-dock-pos-btn[hidden],
+.console-icon-only-btn[hidden] { display: none !important; }
+.console-dock-pos-btn svg,
+.console-icon-only-btn svg {
+  width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.console-dock-pos-btn.is-active {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #fff;
+}
+.console-dock-pos-btn:hover:not(.is-active),
+.console-icon-only-btn:hover {
+  border-color: var(--brand-accent);
+  color: var(--brand-accent);
 }
 @media (prefers-reduced-motion: reduce) {
   #btnConsoleDockPosition svg, #btnDockCollapse { transition: none; animation: none !important; }

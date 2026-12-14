@@ -10,6 +10,7 @@ export function createClassroomServer() {
   let nextEvent = 0;
   let joinGate = Promise.resolve();
   let joinError = false;
+  let activeOrganizationRoom = null;
 
   function addEvent(room, member, type) {
     room.events.push({
@@ -83,6 +84,12 @@ export function createClassroomServer() {
       });
       if (rpc === 'get_my_organization') {
         return reply(200, options.organization !== undefined ? options.organization : defaultOrg);
+      }
+      if (rpc === 'get_active_organization_room') {
+        const room = activeOrganizationRoom ? rooms.get(activeOrganizationRoom.roomId) : null;
+        return reply(200, room && !room.closed && activeOrganizationRoom.memberIds.includes(user.id)
+          ? { roomId: room.id, roomName: room.name }
+          : null);
       }
       const allowed = ['create_room', 'join_room', 'resume_room', 'list_open_rooms',
         'update_room_member', 'get_room_snapshot', 'leave_room', 'publish_room_announcement', 'close_classroom_room'];
@@ -160,6 +167,7 @@ export function createClassroomServer() {
 
   return {
     install, rooms, requests, offline,
+    setActiveOrganizationRoom(roomId, memberIds) { activeOrganizationRoom = { roomId, memberIds }; },
     failJoin(value) { joinError = value; },
     holdJoin() {
       let release;

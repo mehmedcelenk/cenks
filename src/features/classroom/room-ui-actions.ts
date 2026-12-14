@@ -65,7 +65,10 @@ export function setupRoomEvents(deps: RoomUiActionDeps): void {
     'room-toggle-push': el => deps.runRoomAction(el, async () => {
       const active = await isPushSubscribed();
       const res = active ? await disableRoomPushNotifications() : await enableRoomPushNotifications();
-      if (!res.ok) throw new Error(res.message);
+      if (!res.ok) {
+        if (res.message) throw new Error(res.message);
+        return;
+      }
       await deps.syncPushButtonState();
     }),
     'send-broadcast-message': el => deps.sendAnnouncement(el),

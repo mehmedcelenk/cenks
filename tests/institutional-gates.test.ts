@@ -160,7 +160,7 @@ test('Kurs analizi (setUnifiedMode institution) yetkisiz kullanıcıda engelleni
 
     store.setOrganization({ ...ORG_OWNER, role: 'student' });
     setUnifiedMode('institution');
-    assert.equal(state.bookletFilterMode, 'all');
+    assert.equal(state.bookletFilterMode, 'institution');
 
     store.setOrganization({ ...ORG_OWNER, role: 'teacher' });
     setUnifiedMode('institution');

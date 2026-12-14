@@ -58,11 +58,11 @@ export const FEATURE_SLIDES: readonly ShowcaseSlide[] = [
     label: 'Kurumsal · Odak Takibi',
     isFree: false,
     title: 'Dersten kopan öğrenci hocanın paneline anında düşer',
-    desc: 'Başka uygulamaya geçen öğrenci öğretmen çekmecesinde görünür; derse geri döndüğünde otomatik güncellenir.',
+    desc: 'Başka uygulamaya geçen öğrenci hoca çekmecesinde görünür; derse geri döndüğünde otomatik güncellenir.',
     scene: `
       <div class="is-preview" aria-hidden="true">
         <div class="is-prev-bar">
-          <span class="is-prev-meta">Öğretmen Paneli · Canlı Akış</span>
+          <span class="is-prev-meta">Hoca Paneli · Canlı Akış</span>
           <span class="is-prev-ok">23 odakta · 1 ayrıldı</span>
         </div>
         <div class="is-prev-feed">

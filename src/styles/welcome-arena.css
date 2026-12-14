@@ -163,6 +163,12 @@
   background: var(--danger-accent);
 }
 
+.arena-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .arena-cta-btn {
   width: 100%;
   min-height: 46px;
@@ -170,16 +176,33 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding: 10px 16px;
   border: 0;
   border-radius: 10px;
-  background: var(--danger-accent);
+  background: #dc2626;
   color: #ffffff;
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
   touch-action: manipulation;
   transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.arena-cta-btn.is-primary {
+  background: #0369a1;
+  color: #ffffff;
+}
+
+body.dark-mode .arena-cta-btn.is-primary {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.arena-cta-btn.is-secondary {
+  background: color-mix(in srgb, var(--paper-text) 8%, transparent);
+  color: var(--paper-text);
+  border: 1px solid var(--paper-border);
 }
 
 .arena-cta-btn:hover {
@@ -242,3 +265,27 @@ body.in-room-session .console-nav-room-panel {
 @media (prefers-reduced-motion: reduce) {
   .revans-flame { animation: none; }
 }
+.welcome-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.welcome-quick-btn {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--paper-border);
+  background: color-mix(in srgb, var(--paper-bg) 82%, transparent);
+  color: var(--paper-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.welcome-quick-btn:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+.welcome-quick-btn svg { flex: none; opacity: 0.85; }

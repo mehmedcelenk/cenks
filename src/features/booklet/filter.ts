@@ -4,6 +4,7 @@ import { LIBRARY_CATALOG_ENABLED } from '../../shared/library-catalog-config.ts'
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
 import { matchesSubject } from '../../data/subjects.js';
 import { Question } from '../../data/question.ts';
+import { escapeHtml } from '../../shared/escape.ts';
 import { getQuestionInstitutionMetrics, getQuestionRoomMetrics } from '../../shared/question-filter.ts';
 import { updateBookletQuestions } from './selection.js';
 import { renderBookletPages } from './render.js';
@@ -14,37 +15,37 @@ const MODE_META: Record<UnifiedMode, { label: string; icon: string; title: strin
   all: {
     label: 'Tüm Sorular',
     title: 'Tüm Sorular (Test Modu)',
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/><line x1="8" y1="9" x2="10" y2="9"/></svg>`
+    icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/><line x1="8" y1="9" x2="10" y2="9"/></svg>`
   },
   rematch: {
     label: 'Rövanş',
     title: 'Rövanşlar (Yanlışlar & Şüpheliler)',
-    icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/></svg>`
+    icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/></svg>`
   },
   review: {
     label: 'Tekrar Çöz',
     title: 'Tekrar Çöz (Doğru Çözülenleri Yeniden Dene)',
-    icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`
+    icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`
   },
   starred: {
     label: 'Kaydedilenler',
     title: 'Kaydedilen Sorular',
-    icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
+    icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
   },
   institution: {
     label: 'Medrese',
     title: 'Medrese Yanlışları (En Çok Hata Yapılanlar)',
-    icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`
+    icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`
   },
   room: {
     label: 'Sınıf',
     title: 'Sınıf Yanlışları (Canlı Sınıf Hataları)',
-    icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+    icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
   },
   notes: {
     label: 'Kütüphane',
     title: 'Kütüphane',
-    icon: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+    icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
   }
 };
 
@@ -70,6 +71,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('click', (event) => {
     if (!isDropdownOpen) return;
     const target = event.target as HTMLElement | null;
+    if (target?.closest('[data-action="open-subject-drawer"]')) { closeUnifiedDropdown(); return; }
     if (!target?.closest('#topUnifiedPill')) {
       closeUnifiedDropdown();
     }
@@ -93,7 +95,9 @@ export function setUnifiedMode(mode: UnifiedMode): void {
     setUnifiedMode('all');
     return;
   }
-  if (mode === 'institution' && !canUseInstitutionalFeature(state.organization, 'course_analytics')) {
+  const hasInstitutionAccess = canUseInstitutionalFeature(state.organization, 'course_analytics')
+    || Boolean(state.organization);
+  if (mode === 'institution' && !hasInstitutionAccess) {
     showInstitutionalUpgradeNotice('course_analytics');
     return;
   }
@@ -216,7 +220,8 @@ export function updateUnifiedToggleUI(): void {
   else if (activeMode === 'room') activeBadge = roomBadge;
 
 
-  const canCourseAnalytics = canUseInstitutionalFeature(state.organization, 'course_analytics');
+  const canCourseAnalytics = canUseInstitutionalFeature(state.organization, 'course_analytics') || Boolean(state.organization);
+  const selectedSubject = document.getElementById('badgeMainText')?.textContent?.trim() || 'Ders seç';
   const roomItemHtml = state.isRoomActive ? `
         <button type="button" class="unified-dropdown-item ${activeMode === 'room' ? 'is-selected' : ''}" id="btnUnifiedRoom" data-action="set-unified-mode" data-mode="room" role="menuitem">
           ${MODE_META.room.icon}
@@ -226,7 +231,7 @@ export function updateUnifiedToggleUI(): void {
 
   const rematchItemHtml = isStaff ? '' : `
         <button type="button" class="unified-dropdown-item ${activeMode === 'rematch' ? 'is-selected' : ''}" id="btnUnifiedRematch" data-action="set-unified-mode" data-mode="rematch" role="menuitem">
-          <svg class="revans-flame" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          <svg class="revans-flame" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
           <span class="top-unified-label">Rövanş</span>
           ${rematchBadge}
         </button>`;
@@ -239,6 +244,7 @@ export function updateUnifiedToggleUI(): void {
         ${activeBadge}
       </button>
       <div class="unified-dropdown-menu ${isDropdownOpen ? 'is-open' : ''}" id="unifiedDropdownMenu" role="menu">
+        <button type="button" class="unified-dropdown-item" data-action="open-subject-drawer" role="menuitem" aria-label="Ders değiştir">${MODE_META.all.icon}<span>Ders: ${escapeHtml(selectedSubject)}</span></button>
         <button type="button" class="unified-dropdown-item ${activeMode === 'all' ? 'is-selected' : ''}" id="btnBottomQuestions" data-action="bottom-nav-questions" data-mode="all" role="menuitem">${MODE_META.all.icon}<span class="top-unified-label">Tüm Sorular</span></button>
         ${rematchItemHtml}
         <button type="button" class="unified-dropdown-item ${activeMode === 'review' ? 'is-selected' : ''}" id="btnUnifiedReview" data-action="set-unified-mode" data-mode="review" role="menuitem">
@@ -258,11 +264,11 @@ export function updateUnifiedToggleUI(): void {
         </button>
         ${roomItemHtml}
         <button type="button" class="unified-dropdown-item" id="btnUnifiedYoutube" data-action="open-youtube-feed" role="menuitem">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           <span class="top-unified-label">YouTube</span>
         </button>
         <button type="button" class="unified-dropdown-item" id="btnUnifiedAi" data-action="open-ai-assistant" role="menuitem">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
           <span class="top-unified-label">Yapay Zeka</span>
         </button>
       </div>

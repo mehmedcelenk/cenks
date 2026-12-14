@@ -111,6 +111,7 @@
   background: transparent;
   border: none;
   color: var(--paper-text);
+  min-height: 40px;
   padding: 7px 11px;
   border-radius: 9px;
   display: flex;
@@ -122,6 +123,12 @@
   width: 100%;
   white-space: nowrap;
   transition: background 0.15s, color 0.15s;
+}
+
+.unified-dropdown-item svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
 }
 
 .unified-dropdown-item:hover {

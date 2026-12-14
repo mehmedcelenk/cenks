@@ -1,5 +1,5 @@
 import { registerActions } from '../../app/actions.ts';
-import { ensureFreshSession } from '../../app/auth-bridge.ts';
+import { ensureFreshSession, isAuthenticated } from '../../app/auth-bridge.ts';
 import { notifyStateChange, onStateChange, state as appState } from '../../app/state.ts';
 import { fetchActiveOrganizationRoom, startOrganizationRoom } from '../../data/org-room.ts';
 import {
@@ -21,7 +21,8 @@ export function markOrgRoomLeft(roomId: string | null): void {
 }
 
 async function tryAutoJoinOrgRoom(): Promise<void> {
-  if (!isInstitutionalPlanActive(appState.organization) || roomService.getState().roomId) return;
+  if (!isAuthenticated()) return;
+  if ((appState.organization && !isInstitutionalPlanActive(appState.organization)) || roomService.getState().roomId) return;
   if (typeof document !== 'undefined' && document.hidden) return;
   const generation = appState.studyGeneration;
   const attemptKey = `${generation}:${getOrganizationKey(appState.organization)}`;
@@ -75,7 +76,7 @@ export function initOrgAutoJoin(): void {
           try {
             await roomService.joinRoom({ roomId: created.roomId });
             notifyStateChange('classroom:rooms-changed');
-            showRoomToast('Kurum sınıfı başladı', `${created.roomName} · Öğrenciler otomatik katılacak.`);
+            showRoomToast('Kurum sınıfı başladı', `${created.roomName} · Talebeler otomatik katılacak.`);
           } catch (err) {
             const msg = err instanceof Error ? err.message : 'Odaya bağlanılamadı.';
             showRoomToast('Sınıfa bağlanılamadı', msg);

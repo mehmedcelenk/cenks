@@ -233,3 +233,54 @@ body.online-screen-active #bookletZoomIndicator { display: none !important; }
 @media print { .online-screen { display: none !important; } }
 
 body.is-institutional-staff .online-room-footer { display: none; }
+
+.active-room-card[hidden], .active-room-body[hidden], .online-room-list-section[hidden], .online-room-icon-btn[hidden] { display: none !important; }
+@keyframes flameIdle {
+  0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.45)); }
+  50% { transform: scale(1.12) rotate(2.5deg) translateY(-1px); filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.8)); }
+}
+.flame-idle-icon { animation: flameIdle 1.9s ease-in-out infinite; transform-origin: 50% 80%; }
+@media (prefers-reduced-motion: reduce) { .flame-idle-icon { animation: none; } }
+.active-room-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--paper-text) 10%, transparent);
+  background: color-mix(in srgb, var(--paper-bg) 92%, transparent);
+}
+.active-room-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.active-room-ident { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.active-room-dot { width: 8px; height: 8px; border-radius: 999px; background: #10b981; flex: 0 0 auto; }
+.active-room-name { font-size: 16px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.active-room-meta { font-size: 12px; font-weight: 600; color: var(--paper-text-muted); white-space: nowrap; }
+.active-room-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.online-room-icon-btn.is-sm { width: 34px; height: 34px; }
+.online-room-icon-btn.is-sm svg { width: 16px; height: 16px; }
+.online-room-icon-btn.is-danger:hover { color: var(--danger-accent); border-color: color-mix(in srgb, var(--danger-accent) 45%, transparent); }
+.active-room-body { display: flex; flex-direction: column; gap: 12px; }
+.room-seg-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--paper-text) 6%, transparent);
+}
+.room-seg-tab {
+  min-height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--paper-text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.room-seg-tab.active {
+  background: var(--paper-bg);
+  color: var(--paper-text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}

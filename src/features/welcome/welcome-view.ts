@@ -31,12 +31,15 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
   const portal = getPortal();
   if (!portal) return;
 
+  const isDevHost = typeof location !== 'undefined' && location.hostname.startsWith('cenksdev.');
+  const devBadge = isDevHost ? ' <span class="welcome-dev-badge" aria-label="Geliştirme ortamı">DEV</span>' : '';
+
   portal.innerHTML = `
     <div class="welcome-card">
       <header class="welcome-header">
         <p class="welcome-bismillah" lang="ar" dir="rtl">بسم الله</p>
         <h1>cenks.hiyel.studio</h1>
-        <p class="welcome-version" aria-label="Sürüm">v2.6</p>
+        <p class="welcome-version" aria-label="Sürüm">v2.6 · ${typeof __APP_RELEASE__ === 'string' ? __APP_RELEASE__.slice(0, 6) : 'dev'}${devBadge}</p>
       </header>
 
       <!-- GİRİŞ / KAYIT BÖLÜMÜ (Giriş yapılmamışken direkt ekranda görünür) -->
@@ -72,28 +75,41 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
             <input id="authUpdateUsernameInput" type="text" maxlength="24" autocomplete="username" placeholder="Yeni Kullanıcı Adı (opsiyonel)" aria-label="Yeni Kullanıcı Adı">
             <input id="authUpdatePasswordInput" type="password" autocomplete="new-password" placeholder="Yeni Şifre (opsiyonel)" aria-label="Yeni Şifre">
           </div>
+          <div class="welcome-org-teacher-box" id="authOrgTeacherBox" hidden></div>
           <p class="welcome-name-error" id="authDialogError" role="alert" aria-live="polite"></p>
           <button type="button" class="welcome-name-confirm" id="btnAuthSubmit" data-action="welcome-submit-auth" hidden>Giriş Yap →</button>
         </div>
-        <p class="welcome-auth-hint" id="authNoAccountHint">
-          <button type="button" class="welcome-auth-hint-link" data-action="welcome-set-auth-update">Bilgilerini güncellemek</button>,
-          <button type="button" class="welcome-auth-hint-link is-primary" data-action="welcome-start-signup-with-id">kayıt olmak</button>
-          veya
-          <button type="button" id="btnGuestContinue" class="welcome-auth-hint-link" data-action="welcome-enter-guest">misafir olmak</button>
-          için tıkla.
-        </p>
+        <div class="welcome-auth-actions" id="authNoAccountHint" role="group" aria-label="Diğer giriş seçenekleri">
+          <button type="button" class="welcome-auth-action-btn is-primary" data-action="welcome-start-signup-with-id">Kayıt Ol</button>
+          <button type="button" id="btnGuestContinue" class="welcome-auth-action-btn" data-action="welcome-enter-guest">Misafir</button>
+          <button type="button" class="welcome-auth-action-btn" data-action="welcome-set-auth-update">Bilgi Güncelle</button>
+        </div>
+        <div class="welcome-qr-box" id="authQrLoginBox" hidden></div>
+        <button type="button" class="welcome-qr-fab" data-action="welcome-qr-login" title="Karekodla Giriş (Akıllı Tahta)" aria-label="Karekodla Giriş (Akıllı Tahta)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+        </button>
         <button type="button" class="welcome-org-pro-btn" data-action="org-open-upgrade" data-source="welcome">
           <span class="welcome-org-pro-top">
             <span class="welcome-org-pro-badge">KURUMSAL</span>
             <span class="welcome-org-pro-arrow" aria-hidden="true">→</span>
           </span>
-          <span class="welcome-org-pro-text">Öğrencilere her zaman ücretsizdir. Kurumunuz için <strong>14 gün ücretsiz deneme</strong> ve öğrenci sayınız ile kullanım şeklinize göre <strong>özel teklif</strong>.</span>
+          <span class="welcome-org-pro-text">Talebeler için her zaman ücretsizdir. Kurumunuz için <strong>14 gün ücretsiz deneme</strong> ve talebe sayınız ile kullanım şeklinize göre <strong>özel teklif</strong>.</span>
         </button>
       </section>
 
       <!-- Bireysel erişim: gerçek hesap veya yerel misafir -->
       <section class="welcome-main-section" id="welcomeMainSection" aria-label="Hızlı Başlat" hidden>
         <div class="welcome-arena-report" id="welcomeArenaReport"></div>
+        <div class="welcome-quick-grid" role="navigation" aria-label="Hızlı erişim">
+          <button type="button" class="welcome-quick-btn" data-action="open-subject-drawer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Ders Seç</span></button>
+          <button type="button" class="welcome-quick-btn" data-action="bottom-nav-questions"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Tüm Sorular</span></button>
+          <button type="button" class="welcome-quick-btn is-revenge" data-action="set-unified-mode" data-mode="review"><svg class="flame-idle-icon" width="17" height="17" viewBox="0 0 24 24" fill="rgba(249,115,22,0.22)" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>Rövanş</span></button>
+          <button type="button" class="welcome-quick-btn" data-action="set-unified-mode" data-mode="starred"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Kaydedilenler</span></button>
+          <button type="button" class="welcome-quick-btn" data-action="set-unified-mode" data-mode="institution"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>Medrese</span></button>
+          <button type="button" class="welcome-quick-btn" data-action="welcome-open-online"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Sınıf</span></button>
+          <button type="button" class="welcome-quick-btn" data-action="open-youtube-feed"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>YouTube</span></button>
+          <button type="button" class="welcome-quick-btn" data-action="open-ai-assistant"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg><span>Yapay Zeka</span></button>
+        </div>
         <div class="welcome-arena-subjects" id="welcomeArenaSubjects"></div>
       </section>
 

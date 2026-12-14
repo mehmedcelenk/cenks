@@ -33,7 +33,10 @@ export async function isPushSubscribed(): Promise<boolean> {
 export async function enableRoomPushNotifications(): Promise<{ ok: boolean; message: string }> {
   if (!isPushSupported()) return { ok: false, message: 'Bu tarayıcı arka plan bildirimlerini desteklemiyor.' };
   const vapidKey = getVapidPublicKey();
-  if (!vapidKey) return { ok: false, message: 'Push sunucu anahtarı (VAPID) henüz tanımlanmamış.' };
+  if (!vapidKey) {
+    console.warn('[push] Push sunucu anahtarı (VAPID) henüz tanımlanmamış.');
+    return { ok: false, message: '' };
+  }
 
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') return { ok: false, message: 'Bildirim izni verilmedi.' };
@@ -88,4 +91,52 @@ export async function disableRoomPushNotifications(): Promise<{ ok: boolean; mes
     }).catch(() => {});
   }
   return { ok: true, message: 'Arka plan bildirimleri kapatıldı.' };
+}
+
+/** Odadaki PWA abonelerine arka plan Web Push duyurusu gönderir (hata durumunda sessiz geçer). */
+export async function sendRoomPushBroadcast(roomId: string, title: string, body: string): Promise<void> {
+  if (!roomId || !body) return;
+  const session = await ensureFreshSession();
+  if (!session) return;
+  await fetch('/api/push-broadcast', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.accessToken}` },
+    body: JSON.stringify({ roomId, title, body }),
+  }).catch(() => {});
+}
+
+/** Kurumdaki PWA abonelerine minimal bildirim gönderir (örn. yeni sınıf başladı). */
+export async function sendOrgPushBroadcast(orgId: string, title: string, body: string): Promise<void> {
+  if (!orgId || !body) return;
+  const session = await ensureFreshSession();
+  if (!session) return;
+  await fetch('/api/push-broadcast', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.accessToken}` },
+    body: JSON.stringify({ orgId, title, body }),
+  }).catch(() => {});
+}
+
+let pushPromptDismissed = false;
+
+/** Giriş/kayıt sonrası bildirim izni henüz sorulmamışsa tek tık izin çubuğu gösterir (iOS PWA uyumlu). */
+export function maybeShowPushOptInBar(): void {
+  if (typeof document === 'undefined' || pushPromptDismissed || !isPushSupported()) return;
+  if (!getVapidPublicKey() || Notification.permission !== 'default') return;
+  if (document.getElementById('pushOptInBar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'pushOptInBar';
+  bar.className = 'welcome-qr-toast';
+  bar.style.cssText = 'display:inline-flex;align-items:center;gap:10px;padding:8px 12px 8px 16px;';
+  bar.innerHTML = '<span>Sınıf duyuruları için bildirimleri aç?</span><button type="button" data-push-ok style="border:0;border-radius:999px;padding:6px 12px;background:#38bdf8;color:#0f172a;font:inherit;font-weight:800;cursor:pointer;">Aç</button><button type="button" data-push-no aria-label="Kapat" style="border:0;background:transparent;color:#94a3b8;font:inherit;font-size:16px;cursor:pointer;padding:2px 6px;">×</button>';
+  bar.querySelector('[data-push-ok]')?.addEventListener('click', () => {
+    bar.remove();
+    pushPromptDismissed = true;
+    void enableRoomPushNotifications();
+  });
+  bar.querySelector('[data-push-no]')?.addEventListener('click', () => {
+    bar.remove();
+    pushPromptDismissed = true;
+  });
+  document.body.appendChild(bar);
 }

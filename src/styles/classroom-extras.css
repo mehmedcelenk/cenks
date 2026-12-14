@@ -29,9 +29,9 @@
 
 .btn-leave-room,
 .btn-close-room {
-  background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: #dc2626;
+  color: #fff;
+  border: 1px solid #dc2626;
   padding: 8px 14px;
   border-radius: 8px;
   font-size: 12px;
@@ -45,7 +45,8 @@
 }
 
 .btn-room-ctrl { flex: 1; }
-.btn-close-room { background: rgba(239, 68, 68, 0.18); }
+.btn-leave-room:hover,
+.btn-close-room:hover { background: #b91c1c; border-color: #b91c1c; }
 .btn-room-ctrl:disabled,
 .btn-send-announcement:disabled { opacity: 0.5; cursor: wait; }
 
@@ -193,8 +194,88 @@ body.in-room .guest-study-status, body.in-room .online-org-tip { display: none !
   background: color-mix(in srgb, var(--paper-text) 4%, transparent); display: flex; flex-direction: column; gap: 8px;
 }
 .room-settings-title { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--paper-text); }
+.student-stat-row.is-sev-critical { border-color: #ef4444 !important; }
+.student-stat-row.is-sev-warn { border-color: #eab308 !important; }
+.student-stat-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; cursor: pointer; }
+.student-stat-summary::-webkit-details-marker { display: none; }
+.stat-more-menu { position: relative; }
+.stat-more-btn { list-style: none; width: 30px; height: 30px; padding: 0; border: 0 !important; background: transparent !important; display: inline-grid; place-items: center; color: var(--paper-text-muted); }
+.stat-more-btn:hover { color: var(--paper-text); }
+.stat-more-btn::-webkit-details-marker { display: none; }
+.stat-more-pop {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 132px; padding: 6px;
+  border-radius: 12px; border: 1px solid var(--paper-border); background: var(--paper-bg);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.34); display: flex; flex-direction: column; gap: 4px;
+}
+.stat-more-pop button {
+  width: 100% !important; height: auto !important; min-height: 34px; padding: 6px 10px !important;
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+  white-space: nowrap; font-size: 12.5px; font-weight: 700; border-radius: 8px;
+}
+.room-wheel-row { display: flex; align-items: center; gap: 12px; }
+.room-wheel {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--paper-border); background: color-mix(in srgb, var(--paper-text) 5%, transparent);
+  cursor: ew-resize; user-select: none; touch-action: none;
+}
+.rw-side { font-size: 12px; color: var(--paper-text-muted); opacity: 0.45; min-width: 16px; text-align: center; cursor: pointer; }
+.rw-main { font-size: 16px; font-weight: 800; color: var(--brand-accent); min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
 .room-settings-desc { margin: 0; font-size: 12px; line-height: 1.45; color: var(--paper-text-muted); }
 .teacher-drawer-tools .btn-leave-room,
 .teacher-drawer-tools .btn-close-room { display: inline-flex; align-items: center; justify-content: center; padding: 5px 8px; }
 .teacher-drawer-tools .btn-close-room.is-confirming { background: var(--danger-accent); color: #fff; border-color: var(--danger-accent); }
 @media print { .mini-room-qr, .q-draw-toolbar, .room-choice-dist-bar { display: none !important; } }
+
+.online-teacher-slot[hidden] { display: none !important; }
+.online-teacher-slot { display: flex; flex-direction: column; gap: 12px; }
+.room-ctrl-card {
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--paper-text) 9%, transparent);
+  background: color-mix(in srgb, var(--paper-bg) 88%, transparent);
+  overflow: hidden;
+}
+.room-ctrl-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 11px 14px; }
+.room-ctrl-row + .room-ctrl-row { border-top: 1px solid color-mix(in srgb, var(--paper-text) 7%, transparent); }
+.room-ctrl-row.is-col { flex-direction: column; align-items: stretch; gap: 8px; }
+.room-ctrl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.room-ctrl-label { font-size: 12.5px; font-weight: 700; color: var(--paper-text); min-width: 58px; }
+.room-ctrl-hint { font-size: 11px; color: var(--paper-text-muted); }
+.room-ctrl-status { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--paper-text-muted); padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--paper-text) 5%, transparent); }
+.room-ctrl-pill, .room-ctrl-add {
+  min-height: 34px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--brand-accent) 12%, transparent);
+  color: var(--brand-accent); font-size: 12.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.room-ctrl-add { width: 36px; padding: 0; }
+.room-ctrl-pill:hover, .room-ctrl-add:hover { background: color-mix(in srgb, var(--brand-accent) 20%, transparent); }
+.room-ctrl-pill:active, .room-ctrl-add:active { transform: scale(0.95); }
+.room-ctrl-time-row { display: flex; align-items: center; gap: 8px; }
+.room-ctrl-time {
+  flex: 1; min-width: 0; max-width: 128px; min-height: 36px; padding: 0 10px; border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--paper-text) 11%, transparent);
+  background: color-mix(in srgb, var(--paper-text) 4%, transparent);
+  color: var(--paper-text); font: 600 13.5px inherit;
+}
+.room-ctrl-dash { color: var(--paper-text-muted); }
+.room-slot-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.room-slot-chips:empty { display: none; }
+.room-slot-chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 650;
+  background: color-mix(in srgb, var(--paper-text) 7%, transparent); color: var(--paper-text);
+}
+.room-slot-chip-del {
+  border: 0; background: transparent; color: var(--paper-text-muted);
+  cursor: pointer; padding: 0; display: grid; place-items: center;
+}
+.room-slot-chip-del:hover { color: var(--danger-accent); }
+.online-teacher-slot .room-announcement-box { margin-top: 0; gap: 8px; }
+.online-teacher-slot .room-announcement-box .room-form-input {
+  min-height: 44px; padding: 0 14px; border-radius: 14px; font-size: 14px;
+}
+.online-teacher-slot .btn-send-announcement {
+  width: 44px; min-height: 44px; padding: 0; border-radius: 14px; display: grid; place-items: center;
+}

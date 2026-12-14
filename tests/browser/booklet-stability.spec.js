@@ -198,7 +198,7 @@ test('yazdırma öncesi kalan tüm sorular DOM içine tamamlanır', async ({ pag
   await expect(page.locator('#bookletPagesContainer .booklet-question')).toHaveCount(20);
   await page.evaluate(() => { window.print = () => {}; });
   await page.locator('#btnMasterConsole').click();
-  await page.locator('#consoleMenuPopup details').filter({ hasText: 'Diğer' }).locator('summary').click();
+  await page.locator('#consoleMenuPopup details').filter({ hasText: 'Araçlar' }).locator('summary').click();
   await page.locator('[data-action="open-pdf-dialog"]').click();
   await page.locator('[data-action="execute-pdf-print"]').click();
 

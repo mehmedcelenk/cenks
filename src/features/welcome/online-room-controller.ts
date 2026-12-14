@@ -41,7 +41,7 @@ const modalState: OnlineRoomRenderState & {
 };
 
 function render(): void {
-  renderOnlineRoomModal(modalState);
+  renderOnlineRoomModal({ ...modalState, activeRoomId: controllerActions?.getActiveRoomId?.() ?? null });
 }
 
 function renderOrganization(): void {
@@ -128,6 +128,7 @@ export function openOnlineRoomModal(trigger?: HTMLElement | null): void {
   setOnlineRoomModalOpen(true);
   renderOrganization();
   render();
+  document.dispatchEvent?.(new CustomEvent('online-room:opened'));
   window.scrollTo({ top: 0, behavior: 'auto' });
   void refreshOpenRooms();
 }
@@ -194,9 +195,7 @@ export async function submitJoinByName(): Promise<void> {
 export async function submitJoinListedRoom(roomId: string): Promise<void> {
   if (!roomId) return;
   if (controllerActions?.getActiveRoomId?.() === roomId) {
-    lastTrigger = null;
-    closeOnlineRoomModal();
-    document.getElementById('topRoomPill')?.click();
+    document.getElementById('onlineActiveRoomSlot')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
   await runRoomSubmit('join', () => controllerActions!.onJoinRoom({ roomId }));

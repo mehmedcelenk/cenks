@@ -72,7 +72,7 @@ body:not(.auth-gate-active) .bottom-navigation .btn-square-console:hover,
   transform: none !important;
 }
 
-body.welcome-active .bottom-navigation .bottom-nav-home,
+body.welcome-active:not(.yt-feed-active):not(.ai-screen-active):not(.profile-active):not(.online-screen-active) .bottom-navigation .bottom-nav-home,
 body:not(.welcome-active) .bottom-navigation .is-active-tab {
   color: var(--brand-accent) !important;
 }
@@ -98,8 +98,9 @@ body:not(.welcome-active) .bottom-navigation .is-active-tab {
 }
 
 .bottom-navigation .badge-icon { font-size: 19px; line-height: 20px; }
-.bottom-navigation .bottom-nav-subject .badge-text { display: none; }
+.bottom-navigation .bottom-nav-subject { display: none !important; }
 body:is(.welcome-active, .profile-active, .online-screen-active, .auth-gate-active, .library-active) .bottom-navigation .bottom-nav-subject { display: none !important; }
+.bottom-navigation .top-unified-pill { display: none !important; }
 .bottom-navigation .bottom-nav-label,
 .bottom-navigation .btn-top-unified-trigger .top-unified-label,
 .bottom-navigation .top-room-pill .room-pill-text { display: none !important; }
@@ -165,7 +166,16 @@ body:not(.in-room-session) .bottom-navigation .top-room-pill .room-dot {
 }
 
 .bottom-navigation #btnMasterConsole.is-in-room .console-room-dot {
-  display: block;
+  display: none;
+}
+.bottom-navigation #btnMasterConsole[data-room-connection="connecting"] .console-room-dot,
+.bottom-navigation #btnMasterConsole[data-room-connection="reconnecting"] .console-room-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 5px rgba(245, 158, 11, 0.55);
+}
+.bottom-navigation #btnMasterConsole[data-room-connection="error"] .console-room-dot {
+  background: #ef4444;
+  box-shadow: 0 0 5px rgba(239, 68, 68, 0.55);
 }
 
 .bottom-navigation .room-nav-icon { position: relative; width: 20px; height: 20px; }
@@ -225,6 +235,7 @@ body:not(.auth-gate-active) .bottom-navigation .btn-square-console { width: 44px
 .bottom-nav-collapse {
   flex: 0 0 auto;
 }
+body:not([data-dock-collapsed="true"]) .bottom-nav-collapse,
 body.auth-gate-active .bottom-nav-collapse { display: none; }
 
 body.auth-gate-active .bottom-navigation { display: none !important; }

@@ -1,3 +1,4 @@
+import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { readSessionJson } from '../../app/storage.ts';
 import { checkUsernameAvailable, signUpWithEmail } from '../../data/supabase-auth.ts';
 import { generateMeaningfulPassword, generateMeaningfulUsername } from '../../shared/random-credentials.ts';
@@ -61,6 +62,7 @@ async function pickAvailableUsername(): Promise<string> {
 export async function autoRegisterFromQrIfNeeded(): Promise<boolean> {
   if (autoSignupInFlight || isAuthenticated() || !hasPendingQrEntry()) return false;
   autoSignupInFlight = true;
+  setBusyOverlay(true, 'Hesabın hazırlanıyor…');
   try {
     const username = await pickAvailableUsername();
     const password = generateMeaningfulPassword();
@@ -74,5 +76,6 @@ export async function autoRegisterFromQrIfNeeded(): Promise<boolean> {
     return false;
   } finally {
     autoSignupInFlight = false;
+    setBusyOverlay(false);
   }
 }

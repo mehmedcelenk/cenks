@@ -42,7 +42,7 @@ export default defineConfig(({ mode }) => {
           if (id.includes('node_modules/katex')) {
             return 'katex-vendor';
           }
-          if (id.includes('MEB_VOCAB_DICT.json')) {
+          if (id.includes('vocab_dict.json') || id.includes('MEB_VOCAB_DICT.json')) {
             return 'vocab-dict';
           }
         },
@@ -156,6 +156,11 @@ export default defineConfig(({ mode }) => {
       this.emitFile({ type: 'asset', fileName: 'index.html', source: html });
       this.emitFile({ type: 'asset', fileName: '200.html', source: html });
       this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ release: releaseId }) });
+      this.emitFile({
+        type: 'asset',
+        fileName: '_headers',
+        source: '/\n  Cache-Control: no-cache, no-store, must-revalidate\n/index.html\n  Cache-Control: no-cache, no-store, must-revalidate\n/200.html\n  Cache-Control: no-cache, no-store, must-revalidate\n/version.json\n  Cache-Control: no-cache, no-store, must-revalidate\n/sw.js\n  Cache-Control: no-cache, no-store, must-revalidate\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n',
+      });
     },
     closeBundle() {
       // Sadece çalışma anında (runtime) tarayıcının ihtiyaç duyduğu veri ve varlıkları kopyala
@@ -176,7 +181,7 @@ export default defineConfig(({ mode }) => {
         cpSync(src, destination);
       }
       writeAssetManifest(`${root}dist`);
-      for (const name of ['audio', 'CNAME', 'manifest.json', 'sw.js']) {
+      for (const name of ['audio', 'CNAME', 'manifest.json', 'cenks-icon.svg', 'cenks-icon-192.png', 'cenks-icon-512.png', 'sw.js']) {
         if (existsSync(`${root}${name}`)) {
           cpSync(`${root}${name}`, `${root}dist/${name}`, { recursive: true });
         } else if (name === 'audio' && existsSync(`${root}archive/audio`)) {

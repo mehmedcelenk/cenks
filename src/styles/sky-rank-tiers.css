@@ -1,6 +1,6 @@
 /* 7 Sema Katmanı — Katman Bazlı Renk Paleti, Görkem & Beyaz Yıldız Puan Hapı */
 [data-sky-layer="0"] {
-  --sky-accent: #64748b;
+  --sky-accent: #475569;
   --sky-accent-bright: #cbd5e1;
   --sky-pill-bg: linear-gradient(135deg, #334155, #1e293b);
   --sky-pill-border: rgba(148, 163, 184, 0.45);
@@ -8,6 +8,7 @@
   --sky-card-glow: none;
   --sky-star-glow: none;
 }
+body.dark-mode [data-sky-layer="0"] { --sky-accent: #cbd5e1; }
 
 [data-sky-layer="1"] {
   --sky-accent: #0ea5e9;

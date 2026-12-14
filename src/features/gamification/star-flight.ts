@@ -49,7 +49,7 @@ export function launchStarsToBank(qid: number, earnedStars: number): void {
 
 /** Doğru bilinen sorunun üzerinden sağ üstteki coin rozetine sarı altın coinler uçurur. */
 export function launchCoinsToBank(qid: number, earnedPoints: number): void {
-  const count = clamp(Math.round(earnedPoints / 15) + 3, 5, 12);
+  const count = clamp(Math.round(earnedPoints / 10), 5, 16);
   launchParticlesToBank(qid, count, 'topPointsInline', 'coin');
 }
 
@@ -137,19 +137,39 @@ function launchParticlesToBank(qid: number, count: number, targetId: string, kin
       }
 
       const rawT = Math.min(1, elapsed / s.duration);
-      // Her yıldız için rastgele ivmelenme (başta yumuşak çıkış, hedefe doğru roket hızı)
-      const eased = Math.pow(rawT, s.accelPower);
-      const inv = 1 - eased;
+      let x: number;
+      let y: number;
+      let scaleX = 1;
+      let rot = 0;
 
-      const x = inv * inv * s.startX + 2 * inv * eased * s.cpX + eased * eased * s.endX;
-      const y = inv * inv * s.startY + 2 * inv * eased * s.cpY + eased * eased * s.endY;
+      if (kind === 'coin') {
+        const split = 0.28;
+        if (rawT < split) {
+          const p = rawT / split;
+          const easeOut = 1 - Math.pow(1 - p, 3);
+          x = s.startX + (s.cpX - s.startX) * easeOut;
+          y = s.startY + (s.cpY - s.startY) * easeOut;
+        } else {
+          const p = (rawT - split) / (1 - split);
+          const easeIn = p * p * p;
+          x = s.cpX + (s.endX - s.cpX) * easeIn;
+          y = s.cpY + (s.endY - s.cpY) * easeIn;
+        }
+        scaleX = Math.cos(rawT * Math.PI * 5);
+        rot = s.spinDeg * 0.25 * rawT;
+      } else {
+        const eased = Math.pow(rawT, s.accelPower);
+        const inv = 1 - eased;
+        x = inv * inv * s.startX + 2 * inv * eased * s.cpX + eased * eased * s.endX;
+        y = inv * inv * s.startY + 2 * inv * eased * s.cpY + eased * eased * s.endY;
+        rot = s.spinDeg * eased;
+      }
 
       const pop = rawT < 0.16 ? 0.35 + (rawT / 0.16) * 0.85 : 1.2 - rawT * 0.68;
       const scale = Math.max(0.35, pop * s.baseScale);
       const opacity = rawT < 0.1 ? rawT / 0.1 : rawT > 0.86 ? (1 - rawT) / 0.14 : 1;
-      const rot = s.spinDeg * eased;
 
-      s.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+      s.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${(scale * scaleX).toFixed(3)}, ${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
       s.el.style.opacity = opacity.toFixed(3);
 
       if (rawT >= 1) {

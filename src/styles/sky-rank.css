@@ -141,6 +141,14 @@
   color: #ffffff;
   filter: var(--sky-star-glow, none);
 }
+.sky-card-points {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #fbbf24;
+  font-size: 12px;
+  font-weight: 800;
+}
 
 .sky-card-close {
   width: 34px;

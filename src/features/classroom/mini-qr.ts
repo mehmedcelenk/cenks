@@ -1,4 +1,3 @@
-import QRCode from 'qrcode';
 import { escapeHtml } from '../../shared/escape.ts';
 import { buildRoomJoinUrl, showRoomQrDialog } from './room-qr.ts';
 
@@ -62,6 +61,7 @@ export async function toggleMiniRoomQr(roomId: string, roomName: string): Promis
   const url = buildRoomJoinUrl(roomId, window.location.origin);
   let svgHtml = '';
   try {
+    const { default: QRCode } = await import('qrcode');
     svgHtml = await QRCode.toString(url, { type: 'svg', margin: 1, width: 132 });
   } catch {
     return;
