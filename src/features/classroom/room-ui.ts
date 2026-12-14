@@ -34,7 +34,6 @@ export function initRoomFeature(): void {
   initialized = true;
   consumePendingRoomJoinFromUrl();
   initFocusTracker();
-  initTeacherDrawerDrag();
   setupRoomEvents({
     toggleRoomDrawer,
     closeTeacherDrawer,
@@ -56,6 +55,7 @@ export function initRoomFeature(): void {
     void tryAutoJoinPendingRoom();
     if (isAuthenticated()) maybeShowPushOptInBar();
   });
+  document.addEventListener?.('online-room:opened', () => renderRoom(roomService.getState()));
   roomService.subscribe(renderRoom);
   void tryAutoJoinPendingRoom();
   void syncPushButtonState();
@@ -119,10 +119,28 @@ function renderRoom(state: RoomState): void {
     closeRoomOverlays();
   }
   updateTopRoomPill(state);
+  updateActiveRoomView(state, managed);
   renderStatus(state);
   updateStudentDrawer(state);
-  updateTeacherFeed(state);
-  updateTeacherStats(state, roomService.getPeerId(), managed);
+  if (managed) {
+    updateTeacherFeed(state);
+    updateTeacherStats(state, roomService.getPeerId(), managed);
+  }
+}
+
+function updateActiveRoomView(state: RoomState, managed: boolean): void {
+  const slot = document.getElementById('onlineActiveRoomSlot');
+  if (!slot) return;
+  const inRoom = Boolean(state.roomId);
+  slot.hidden = !inRoom;
+  const nameEl = document.getElementById('activeRoomName');
+  if (nameEl) nameEl.textContent = state.roomName || 'Sınıf';
+  const closeBtn = document.getElementById('btnActiveCloseRoom');
+  if (closeBtn) closeBtn.hidden = !managed;
+  const teacherPanel = document.getElementById('onlineTeacherPanel');
+  const studentPanel = document.getElementById('onlineStudentPanel');
+  if (teacherPanel) teacherPanel.hidden = !inRoom || !managed;
+  if (studentPanel) studentPanel.hidden = !inRoom || managed;
 }
 
 function updateTopRoomPill(state: RoomState): void {
@@ -143,7 +161,7 @@ function updateTopRoomPill(state: RoomState): void {
   pill.hidden = false;
   pill.dataset.connection = state.connection;
   pill.dataset.role = state.isHost ? 'host' : 'participant';
-  pill.dataset.action = inRoom ? 'toggle-teacher-drawer' : 'welcome-open-online';
+  pill.dataset.action = 'welcome-open-online';
   const text = pill.querySelector('.room-pill-text');
   if (text) {
     if (inRoom) {
@@ -191,49 +209,13 @@ function updateStudentDrawer(state: RoomState): void {
 }
 
 export function toggleRoomDrawer(): void {
-  const state = roomService.getState();
-  if (!state.roomId) {
-    const pill = document.getElementById('topRoomPill');
-    if (pill?.dataset.action === 'welcome-open-online') pill.click();
-    return;
-  }
   document.getElementById('consoleMenuPopup')?.classList.remove('open');
   document.getElementById('btnMasterConsole')?.setAttribute('aria-expanded', 'false');
-  const drawer = document.getElementById(canManageRoom(state) ? 'teacherDrawerOverlay' : 'studentDrawerOverlay');
-  if (drawer) {
-    const nextOpen = drawer.style.display !== 'flex';
-    drawer.style.display = nextOpen ? 'flex' : 'none';
-    if (nextOpen) void syncPushButtonState();
+  const pill = document.getElementById('topRoomPill');
+  if (pill) {
+    pill.dataset.action = 'welcome-open-online';
+    pill.click();
   }
-}
-
-function initTeacherDrawerDrag(): void {
-  const card = document.querySelector<HTMLElement>('.teacher-drawer-card');
-  const header = card?.querySelector<HTMLElement>('.teacher-drawer-header');
-  if (!card || !header) return;
-  let dragging = false;
-  let startX = 0;
-  let startY = 0;
-  let offsetX = 0;
-  let offsetY = 0;
-  header.style.cursor = 'grab';
-  header.addEventListener('pointerdown', (e) => {
-    if ((e.target as HTMLElement | null)?.closest('button')) return;
-    dragging = true;
-    startX = e.clientX - offsetX;
-    startY = e.clientY - offsetY;
-    header.style.cursor = 'grabbing';
-    header.setPointerCapture?.(e.pointerId);
-  });
-  header.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    offsetX = e.clientX - startX;
-    offsetY = e.clientY - startY;
-    card.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
-  });
-  const stop = () => { dragging = false; header.style.cursor = 'grab'; };
-  header.addEventListener('pointerup', stop);
-  header.addEventListener('pointercancel', stop);
 }
 
 export function closeTeacherDrawer(): void {

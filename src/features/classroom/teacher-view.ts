@@ -113,18 +113,9 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
   if (list) list.innerHTML = renderLeaderboardHtml(Object.values(state.studentStats), selfUserId, canKick, reportMap);
   if (!breakActive && lessonSlots.length > 0) {
     const statusEl = document.getElementById('roomBreakStatus');
-    if (statusEl) statusEl.textContent = isInsideLessonSlots(now, lessonSlots) ? '📚 Ders saatinde' : '☕ Ders dışı (otomatik teneffüs)';
+    if (statusEl) statusEl.textContent = isInsideLessonSlots(now, lessonSlots) ? 'Ders saatinde' : 'Otomatik teneffüs';
   }
-
-  const slot = document.getElementById('onlineTeacherControlsSlot');
-  const settingsEl = document.getElementById('roomTabContentSettings');
-  const annBox = document.querySelector<HTMLElement>('.room-announcement-box');
-  if (slot && settingsEl && settingsEl.parentElement !== slot) {
-    settingsEl.style.display = 'block';
-    slot.appendChild(settingsEl);
-    if (annBox) { annBox.style.marginTop = '10px'; slot.appendChild(annBox); }
-  }
-  if (!settingsBound) {
+  if (!settingsBound && canKick) {
     const settingsBox = document.getElementById('roomTabContentSettings');
     if (settingsBox) {
       settingsBound = true;
@@ -158,7 +149,7 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
         if (toggleBtn) toggleBtn.textContent = 'Dersi Başlat';
         const tick = () => {
           if (!statusEl) return;
-          statusEl.textContent = endAt ? `☕ Teneffüs: ${fmtClock(endAt - Date.now())} kaldı` : `☕ Teneffüs · ${fmtClock(Date.now() - now)}`;
+          statusEl.textContent = endAt ? `Teneffüs · ${fmtClock(endAt - Date.now())}` : `Teneffüs · ${fmtClock(Date.now() - now)}`;
         };
         tick();
         breakTickTimer = setInterval(tick, 1000);
@@ -169,7 +160,7 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
       const slotsList = document.getElementById('lessonSlotsList');
       const renderSlots = () => {
         if (!slotsList) return;
-        slotsList.innerHTML = lessonSlots.map((s, i) => `<span class="ps-course-chip" style="display:inline-flex;align-items:center;gap:6px;">${escapeHtml(s.from)}–${escapeHtml(s.to)}<button type="button" data-del-slot="${i}" aria-label="Sil" style="border:0;background:transparent;color:inherit;cursor:pointer;padding:0 2px;font-weight:800;">×</button></span>`).join('');
+        slotsList.innerHTML = lessonSlots.map((s, i) => `<span class="room-slot-chip">${escapeHtml(s.from)}–${escapeHtml(s.to)}<button type="button" class="room-slot-chip-del" data-del-slot="${i}" aria-label="Sil"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>`).join('');
       };
       renderSlots();
       slotsList?.addEventListener('click', e => {
