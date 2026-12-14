@@ -19,14 +19,14 @@ export interface PromptCapability {
 }
 
 export const PROMPT_LIBRARY: readonly PromptCapability[] = [
-  { badge: 'Özetlerim', title: 'En çok çıkan kavramları 5 maddede özetlerim', prompt: 'Bu dersten sınavda en çok çıkan kavramları 5 maddede özetle' },
-  { badge: 'Tuzak Avı', title: 'Sınavda en çok düşülen 3 tuzağı gösteririm', prompt: 'Bu derste öğrencilerin en çok düştüğü 3 sınav tuzağını örneklerle anlat' },
-  { badge: 'Soru Yazarım', title: 'Tam sınav ayarında özgün soru yazar ve çözerim', prompt: 'Bu dersten 1 özgün sınav sorusu yaz ve adım adım çöz' },
-  { badge: 'Kıyaslarım', title: 'En çok karıştırılan 2 kavramı net ayırırım', prompt: 'Bu derste en çok karıştırılan 2 kavramı tablo gibi net karşılaştır' },
-  { badge: 'Şifrelerim', title: 'Ezber konuları akılda tutma tekniğiyle kodlarım', prompt: 'Bu dersteki ezber gerektiren konular için akılda kalıcı hafıza kodlaması ver' },
-  { badge: 'Planlarım', title: '1 haftalık sıfırdan bitirme rotası çıkarırım', prompt: 'Bu dersi sıfırdan 1 haftada bitirmek için günlük çalışma planı çıkar' },
-  { badge: 'Test Yaparım', title: '5 soruluk hızlı Doğru-Yanlış mini sınav yaparım', prompt: 'Bu dersten 5 maddelik hızlı Doğru/Yanlış testi sor ve sonunda cevapları açıkla' },
-  { badge: 'Sadeleştiririm', title: 'En zor konuyu hiç bilmeyene anlatır gibi açarım', prompt: 'Bu dersin en zor konusunu sıfır önkoşulla, günlük hayattan benzetmeyle anlat' },
+  { badge: 'Kısa Özet', title: 'Sınavda en çok çıkan 5 konuyu kısaca anlat', prompt: 'Bu dersten sınavda en çok çıkan kavramları 5 maddede kısaca özetle' },
+  { badge: 'Sık Hatalar', title: 'Sınavda en çok düşülen 3 hatayı göster', prompt: 'Bu derste en çok düşülen 3 sınav hatasını örneklerle anlat' },
+  { badge: 'Örnek Soru', title: '1 örnek sınav sorusu yaz ve adım adım çöz', prompt: 'Bu dersten 1 özgün sınav sorusu yaz ve adım adım çöz' },
+  { badge: 'Farkı Ne?', title: 'En çok karıştırılan 2 kavramın farkını anlat', prompt: 'Bu derste en çok karıştırılan 2 kavramı tablo gibi net karşılaştır' },
+  { badge: 'Kolay Ezber', title: 'Ezber konuları akılda kalıcı ipuçlarıyla anlat', prompt: 'Bu dersteki ezber gerektiren konular için akılda kalıcı ipuçları ver' },
+  { badge: 'Çalışma Planı', title: 'Bu dersi 1 haftada bitirme planı çıkar', prompt: 'Bu dersi sıfırdan 1 haftada bitirmek için günlük çalışma planı çıkar' },
+  { badge: 'Mini Test', title: '5 soruluk hızlı Doğru-Yanlış testi yap', prompt: 'Bu dersten 5 maddelik hızlı Doğru/Yanlış testi sor ve sonunda cevapları açıkla' },
+  { badge: 'Basit Anlatım', title: 'En zor konuyu hiç bilmeyene anlatır gibi aç', prompt: 'Bu dersin en zor konusunu sıfırdan, günlük hayattan örneklerle anlat' },
 ];
 
 function formatInline(raw: string): string {
@@ -88,10 +88,10 @@ export function renderAiAssistantHtml(st: AiViewState): string {
   </div>`;
 
   const libDrawerHtml = st.libOpen && st.messages.length > 0
-    ? `<div class="ai-commands-sheet" role="region" aria-label="Komutlar">
+    ? `<div class="ai-commands-sheet" role="region" aria-label="Hızlı Seçenekler">
         <div class="ai-commands-head">
-          <span>Komutlar</span>
-          <button type="button" class="ai-icon-action" data-action="ai-toggle-lib" aria-label="Komutları kapat">×</button>
+          <span>Hızlı Seçenekler</span>
+          <button type="button" class="ai-icon-action" data-action="ai-toggle-lib" aria-label="Kapat">×</button>
         </div>
         ${promptCardsHtml}
       </div>`
@@ -99,8 +99,8 @@ export function renderAiAssistantHtml(st: AiViewState): string {
 
   const messagesHtml = st.messages.length === 0
     ? `<div class="ai-welcome">
-        <p class="ai-welcome-title">Komutlar</p>
-        <p class="ai-welcome-sub">Hazır komutlardan birine dokun veya kendi sorunu yaz.</p>
+        <p class="ai-welcome-title">Nasıl yardımcı olayım?</p>
+        <p class="ai-welcome-sub">Aşağıdan birini seç veya aklındaki soruyu yaz.</p>
         ${promptCardsHtml}
       </div>`
     : `<div class="ai-thread">
@@ -136,7 +136,7 @@ export function renderAiAssistantHtml(st: AiViewState): string {
     </div>
     ${libDrawerHtml}
     <form class="ai-composer" id="aiComposerForm">
-      <input id="aiPromptInput" type="text" maxlength="1000" placeholder="Sorunu veya konuyu yaz..." autocomplete="off" aria-label="Yapay zeka sorusu" ${st.busy ? 'disabled' : ''}>
+      <input id="aiPromptInput" type="text" maxlength="1000" placeholder="Anlamadığın konuyu veya soruyu yaz..." autocomplete="off" aria-label="Yapay zeka sorusu" ${st.busy ? 'disabled' : ''}>
       <button type="submit" class="ai-send-btn" title="Gönder" aria-label="Gönder" ${st.busy ? 'disabled' : ''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
     </form>
   </div>`;
