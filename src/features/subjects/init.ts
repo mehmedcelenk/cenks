@@ -37,8 +37,8 @@ export function initSubjects(): void {
         notifyStateChange('filter:updated');
         notifyStateChange('booklet:refresh');
       }
-      openSubjectDrawer();
       notifyStateChange('subjects:drawer-opened');
+      openSubjectDrawer();
     },
     'close-subject-drawer': () => closeSubjectDrawer(),
     'toggle-subject-dropdown': () => toggleSubjectDropdown(),

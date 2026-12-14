@@ -6,6 +6,7 @@ import { getAggregatedTopics } from '../subjects/topic-model.js';
 import { getExamPeriodKey } from '../subjects/exam-periods.ts';
 import { renderBookletPages } from './render.js';
 import { filterQuestionsByMode } from '../../shared/question-filter.ts';
+import { applyMultiFiltersAndSort } from './multi-filter.ts';
 
 export function updateBookletQuestions() {
   if (!state.currentSubject && state.selectedCourses.size === 0) {
@@ -51,27 +52,22 @@ export function updateBookletQuestions() {
     return true;
   });
 
+  const prepared = applyMultiFiltersAndSort(filtered, state);
   const sortMode = typeof document !== 'undefined'
     ? (document.getElementById('drawerSortRow')?.dataset.sort || (document.getElementById('chkShuffleSelected')?.checked ? 'shuffle' : 'default'))
     : 'default';
   if (sortMode === 'shuffle') {
-    for (let i = filtered.length - 1; i > 0; i--) {
+    for (let i = prepared.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+      [prepared[i], prepared[j]] = [prepared[j], prepared[i]];
     }
   } else if (sortMode === 'short' || sortMode === 'long') {
     const dir = sortMode === 'short' ? 1 : -1;
-    filtered.sort((a, b) => ((a.soru || '').length - (b.soru || '').length) * dir);
-  } else if (state.selectedExamPeriod) {
-    filtered.sort((a, b) => {
-      const noA = Number(a.soru_no || 0);
-      const noB = Number(b.soru_no || 0);
-      return noA - noB;
-    });
+    prepared.sort((a, b) => ((a.soru || '').length - (b.soru || '').length) * dir);
   }
 
   store.setBookletQuestions(filterQuestionsByMode(
-    filtered,
+    prepared,
     state.bookletFilterMode,
     state.userMarkedChoices,
     state.rematchQuestionIds,
