@@ -180,12 +180,16 @@ export async function syncCloudProgress(): Promise<void> {
   }
   if (cloud.starred && cloud.starred.length > 0) {
     const valid = cloud.starred.filter(Number.isSafeInteger);
-    store.setStarredQuestionIds(new Set([...valid, ...state.starredQuestionIds]));
+    if (state.starredQuestionIds.size === 0) {
+      store.setStarredQuestionIds(new Set(valid));
+    }
   }
   const isStaff = isInstitutionalStaff(state.organization);
   if (!isStaff && cloud.rematch && cloud.rematch.length > 0) {
     const valid = cloud.rematch.filter(Number.isSafeInteger);
-    store.setRematchQuestionIds(new Set([...valid, ...state.rematchQuestionIds]));
+    if (state.rematchQuestionIds.size === 0) {
+      store.setRematchQuestionIds(new Set(valid));
+    }
   }
   if (cloud.eliminatedChoices && typeof cloud.eliminatedChoices === 'object') {
     const finalElim: Record<number, Choice[]> = {};
