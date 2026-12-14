@@ -91,3 +91,20 @@ export function renderMultiFilterPanelHtml(): string {
     </div>
   `;
 }
+
+import { SUBJECTS, matchesSubject } from '../../data/subjects.js';
+import { loadSubjectData } from '../../data/questions.js';
+import { store } from '../../app/state.ts';
+
+export function preloadResponsibleSubjects(appState: AppState, onLoaded: () => void): void {
+  const resp = appState.responsibleCourses[appState.programMode] ?? [];
+  const needed = new Set<string>();
+  for (const ders of resp) {
+    if (appState.allData.some(q => q.ders === ders)) continue;
+    const hit = SUBJECTS.find(s => matchesSubject({ ders }, s.id));
+    if (hit) needed.add(hit.id);
+  }
+  if (needed.size === 0) return;
+  void Promise.all(Array.from(needed).map(sid => loadSubjectData(sid).then(qs => store.appendQuestions(qs)).catch(() => {})))
+    .then(onLoaded);
+}

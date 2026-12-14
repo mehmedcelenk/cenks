@@ -66,7 +66,7 @@ export function updateBookletQuestions() {
     prepared.sort((a, b) => ((a.soru || '').length - (b.soru || '').length) * dir);
   }
 
-  store.setBookletQuestions(filterQuestionsByMode(
+  let modeFiltered = filterQuestionsByMode(
     prepared,
     state.bookletFilterMode,
     state.userMarkedChoices,
@@ -74,7 +74,19 @@ export function updateBookletQuestions() {
     state.starredQuestionIds,
     state.institutionStats,
     state.roomQuestionStats
-  ));
+  );
+  if (modeFiltered.length === 0 && (state.bookletFilterMode === 'rematch' || state.bookletFilterMode === 'starred')) {
+    modeFiltered = filterQuestionsByMode(
+      pool,
+      state.bookletFilterMode,
+      state.userMarkedChoices,
+      state.rematchQuestionIds,
+      state.starredQuestionIds,
+      state.institutionStats,
+      state.roomQuestionStats
+    );
+  }
+  store.setBookletQuestions(modeFiltered);
 
   updateTopBadge();
   renderBookletPages();

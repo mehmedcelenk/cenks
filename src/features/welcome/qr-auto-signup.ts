@@ -1,7 +1,7 @@
 import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { readSessionJson } from '../../app/storage.ts';
 import { checkUsernameAvailable, signUpWithEmail } from '../../data/supabase-auth.ts';
-import { generateMeaningfulPassword, generateMeaningfulUsername } from '../../shared/random-credentials.ts';
+import { generateMeaningfulPassword } from '../../shared/random-credentials.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { saveActiveSession } from './cloud-sync.ts';
 import { isAuthenticated } from './study-session.ts';
@@ -29,14 +29,11 @@ export function updatePendingOnboardingCreds(patch: Partial<AutoSignupCredential
 
 function hasPendingQrEntry(): boolean {
   if (typeof window === 'undefined') return false;
-  const orgCode = readSessionJson(
-    StorageKeys.PENDING_ORG_INVITE,
-    (v): v is string => typeof v === 'string' && v.length > 0,
-  );
-  if (orgCode) return true;
   try {
     const url = new URL(window.location.href);
-    if (url.searchParams.get('oda') || url.searchParams.get('kurum')) return true;
+    // Kurum QR'ında (?kurum=) mevcut hesabı olan kullanıcıyı sıfırdan kaydetme; giriş ekranına yönlendir.
+    if (url.searchParams.get('kurum')) return false;
+    if (url.searchParams.get('oda')) return true;
     const roomPending = readSessionJson(
       StorageKeys.PENDING_ROOM_JOIN,
       (v): v is string => typeof v === 'string' && v.trim().length > 0,
@@ -47,12 +44,17 @@ function hasPendingQrEntry(): boolean {
   }
 }
 
+function generateNumericUsername(): string {
+  const num = Math.floor(10000 + Math.random() * 90000);
+  return `t${num}`;
+}
+
 async function pickAvailableUsername(): Promise<string> {
-  for (let i = 0; i < 4; i++) {
-    const candidate = generateMeaningfulUsername(i >= 2);
+  for (let i = 0; i < 6; i++) {
+    const candidate = generateNumericUsername();
     if (await checkUsernameAvailable(candidate)) return candidate;
   }
-  return generateMeaningfulUsername(true);
+  return `t${Date.now().toString().slice(-6)}`;
 }
 
 /**
