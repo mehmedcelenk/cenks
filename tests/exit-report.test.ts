@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildExitReportInBounds, formatDurationTr, renderExitReportHtml } from '../src/features/classroom/exit-report.ts';
+import { computeAutoBreakIntervals } from '../src/features/classroom/lesson-schedule.ts';
 import { renderLeaderboardHtml } from '../src/features/classroom/leaderboard-view.ts';
 import { emptyRoomState } from '../src/features/classroom/room-model.ts';
 import { formatVisibleRoomName } from '../src/shared/user-identity.ts';
@@ -102,6 +103,24 @@ test('teneffüs süresince talebenin dışarıda kalması süreden düşülmez',
   ];
   const breaks = [{ from: t0 + 10 * min, to: t0 + 25 * min }];
   const rows = buildExitReportInBounds(state, t0, now, 15 * min, true, breaks);
+  assert.equal(rows[0].totalAwayMs, 0);
+  assert.equal(rows[0].severity, 'good');
+});
+
+test('ders saatleri dışındaki çıkışlar otomatik teneffüs sayılır', () => {
+  const base = new Date('2026-12-14T08:00:00').getTime();
+  const min = 60_000;
+  // Ders: 08:30 - 12:30. Öğrenci 08:05 - 08:25 arası (ders dışı) dışarıda.
+  const autoBreaks = computeAutoBreakIntervals(base, base + 60 * min, [{ from: '08:30', to: '12:30' }]);
+  const state = emptyRoomState();
+  state.studentStats = {
+    u1: { id: 'u1', name: 'Talebe (@t1)', stars: 0, correctCount: 1, incorrectCount: 0, joinedAt: base, lastSeenAt: base + 60 * min, isOnline: true, visible: true, answers: {} },
+  };
+  state.reportEvents = [
+    { id: '1', type: 'AWAY', studentId: 'u1', studentName: 'Talebe (@t1)', timestamp: base + 5 * min },
+    { id: '2', type: 'RETURN', studentId: 'u1', studentName: 'Talebe (@t1)', timestamp: base + 25 * min },
+  ];
+  const rows = buildExitReportInBounds(state, base, base + 60 * min, 5 * min, true, autoBreaks);
   assert.equal(rows[0].totalAwayMs, 0);
   assert.equal(rows[0].severity, 'good');
 });

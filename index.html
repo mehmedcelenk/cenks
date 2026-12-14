@@ -270,6 +270,16 @@
           </div>
           <p class="room-settings-desc" id="roomBreakStatus" style="margin:6px 0 0;">Ders devam ediyor</p>
         </div>
+        <div class="room-settings-box" style="margin-top:8px;">
+          <p class="room-settings-title" style="margin:0 0 6px;">Ders Saatleri <span style="font-weight:500;opacity:0.65;font-size:11px;">(dışı otomatik teneffüs)</span></p>
+          <div id="lessonSlotsList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div>
+          <div class="room-wheel-row" style="gap:6px;">
+            <input type="time" id="lessonSlotFrom" value="08:30" aria-label="Ders başlangıç" class="room-form-input" style="padding:6px 8px;min-height:36px;">
+            <span style="opacity:0.6;">–</span>
+            <input type="time" id="lessonSlotTo" value="12:30" aria-label="Ders bitiş" class="room-form-input" style="padding:6px 8px;min-height:36px;">
+            <button type="button" class="btn-room-tool is-active" id="btnAddLessonSlot" aria-label="Ders saati ekle" title="Ekle">+</button>
+          </div>
+        </div>
       </div>
       <div class="room-announcement-box">
         <input type="text" id="inputBroadcastMsg" class="room-form-input" maxlength="280" placeholder="Sınıfa duyuru gönder…" aria-label="Sınıf duyurusu" autocomplete="off">

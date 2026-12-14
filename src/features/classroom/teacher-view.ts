@@ -1,12 +1,14 @@
 import { escapeHtml } from '../../shared/escape.ts';
 import { formatVisibleRoomName } from '../../shared/user-identity.ts';
-import { buildExitReportInBounds, type BreakInterval } from './exit-report.ts';
+import { buildExitReportInBounds, getSessionStartMs, type BreakInterval } from './exit-report.ts';
+import { computeAutoBreakIntervals, isInsideLessonSlots, parseHhMm, type LessonSlot } from './lesson-schedule.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import type { FeedEventType, RoomFeedItem, RoomState } from './types.ts';
 
 let reportAllowanceMin = 15;
 let breakMin = 10;
 let breakIntervals: BreakInterval[] = [];
+let lessonSlots: LessonSlot[] = [];
 let breakEndTimer: ReturnType<typeof setTimeout> | null = null;
 let breakTickTimer: ReturnType<typeof setInterval> | null = null;
 let breakActive = false;
@@ -98,9 +100,16 @@ function bindMinuteWheel(el: HTMLElement, getVal: () => number, onChange: (next:
 
 export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = false): void {
   const list = document.getElementById('teacherStatsList');
-  const rows = buildExitReportInBounds(state, 0, Date.now(), Math.max(1, reportAllowanceMin) * 60_000, true, breakIntervals);
+  const now = Date.now();
+  const autoBreaks = computeAutoBreakIntervals(getSessionStartMs(state, now), now, lessonSlots);
+  const allBreaks = [...breakIntervals, ...autoBreaks];
+  const rows = buildExitReportInBounds(state, 0, now, Math.max(1, reportAllowanceMin) * 60_000, true, allBreaks);
   const reportMap = new Map(rows.map(r => [r.userId, r]));
   if (list) list.innerHTML = renderLeaderboardHtml(Object.values(state.studentStats), selfUserId, canKick, reportMap);
+  if (!breakActive && lessonSlots.length > 0) {
+    const statusEl = document.getElementById('roomBreakStatus');
+    if (statusEl) statusEl.textContent = isInsideLessonSlots(now, lessonSlots) ? '📚 Ders saatinde' : '☕ Ders dışı (otomatik teneffüs)';
+  }
 
   if (!settingsBound) {
     const settingsBox = document.getElementById('roomTabContentSettings');
@@ -141,6 +150,28 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
         tick();
         breakTickTimer = setInterval(tick, 1000);
         if (endAt) breakEndTimer = setTimeout(stopBreak, breakMin * 60_000);
+        updateTeacherStats(state, selfUserId, canKick);
+      });
+
+      const slotsList = document.getElementById('lessonSlotsList');
+      const renderSlots = () => {
+        if (!slotsList) return;
+        slotsList.innerHTML = lessonSlots.map((s, i) => `<span class="ps-course-chip" style="display:inline-flex;align-items:center;gap:6px;">${escapeHtml(s.from)}–${escapeHtml(s.to)}<button type="button" data-del-slot="${i}" aria-label="Sil" style="border:0;background:transparent;color:inherit;cursor:pointer;padding:0 2px;font-weight:800;">×</button></span>`).join('');
+      };
+      slotsList?.addEventListener('click', e => {
+        const del = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-del-slot]');
+        if (!del) return;
+        lessonSlots = lessonSlots.filter((_, idx) => idx !== Number(del.dataset.delSlot));
+        renderSlots();
+        updateTeacherStats(state, selfUserId, canKick);
+      });
+      document.getElementById('btnAddLessonSlot')?.addEventListener('click', () => {
+        const from = (document.getElementById('lessonSlotFrom') as HTMLInputElement | null)?.value || '';
+        const to = (document.getElementById('lessonSlotTo') as HTMLInputElement | null)?.value || '';
+        const a = parseHhMm(from); const b = parseHhMm(to);
+        if (a === null || b === null || b <= a) return;
+        lessonSlots = [...lessonSlots, { from, to }].sort((x, y) => (parseHhMm(x.from) ?? 0) - (parseHhMm(y.from) ?? 0));
+        renderSlots();
         updateTeacherStats(state, selfUserId, canKick);
       });
     }
