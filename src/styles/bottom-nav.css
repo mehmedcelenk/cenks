@@ -99,6 +99,7 @@ body:not(.welcome-active) .bottom-navigation .is-active-tab {
 
 .bottom-navigation .badge-icon { font-size: 19px; line-height: 20px; }
 body:is(.welcome-active, .profile-active, .online-screen-active, .auth-gate-active, .library-active, .yt-feed-active, .ai-screen-active) .bottom-navigation .bottom-nav-subject { display: none !important; }
+.bottom-navigation .bottom-nav-subject .badge-text { display: none !important; }
 .bottom-navigation .top-unified-pill { display: none !important; }
 .bottom-navigation .bottom-nav-label,
 .bottom-navigation .btn-top-unified-trigger .top-unified-label,
