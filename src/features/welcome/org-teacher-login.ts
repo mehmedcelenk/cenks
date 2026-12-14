@@ -27,6 +27,8 @@ export function hideOrgTeacherPicker(): void {
     box.hidden = true;
     box.innerHTML = '';
   }
+  const idWrap = document.getElementById('authIdWrap');
+  if (idWrap) idWrap.hidden = false;
 }
 
 async function postOrgTeacher<T>(body: Record<string, unknown>): Promise<T & { error?: string }> {
@@ -107,6 +109,8 @@ export function renderOrgTeacherPicker(
   box.querySelectorAll<HTMLButtonElement>('[data-teacher-name]').forEach(btn => {
     btn.addEventListener('click', () => onPick(btn.dataset.teacherName || ''));
   });
+  const idWrap = document.getElementById('authIdWrap');
+  if (idWrap) idWrap.hidden = true;
   const passInput = document.getElementById('authPasswordInput') as HTMLInputElement | null;
   if (passInput) passInput.hidden = true;
   const submitBtn = document.getElementById('btnAuthSubmit') as HTMLButtonElement | null;

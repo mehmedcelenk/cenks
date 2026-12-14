@@ -2,7 +2,7 @@ import { updateTeacherFeed, updateTeacherStats } from './teacher-view.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import { consumePendingRoomJoinFromUrl, peekPendingRoomJoin, takePendingRoomJoin } from './room-qr.ts';
 import { isAuthenticated, showAuthModal } from '../../app/auth-bridge.ts';
-import { isPushSubscribed, sendRoomPushBroadcast } from './push-notifications.ts';
+import { isPushSubscribed, maybeShowPushOptInBar, sendRoomPushBroadcast } from './push-notifications.ts';
 import { state as appState, store, notifyStateChange, onStateChange } from '../../app/state.ts';
 import { canUseInstitutionalFeature, getOrganizationKey } from '../../shared/entitlements.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
@@ -54,6 +54,7 @@ export function initRoomFeature(): void {
   onStateChange('study:changed', () => {
     void syncPushButtonState();
     void tryAutoJoinPendingRoom();
+    if (isAuthenticated()) maybeShowPushOptInBar();
   });
   roomService.subscribe(renderRoom);
   void tryAutoJoinPendingRoom();
