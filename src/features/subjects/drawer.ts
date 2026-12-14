@@ -1,6 +1,7 @@
 import { onStateChange, state } from '../../app/state.ts';
 import { renderDrawerCourses } from './selection.js';
 import { renderDrawerTopics } from './topics.js';
+import { renderStudentBookPicker } from './student-book-picker.ts';
 
 export function syncDrawerProgramButtons(mode: string = state.programMode): void {
   document.querySelectorAll<HTMLButtonElement>('[data-program]').forEach(button => {
@@ -34,7 +35,9 @@ export function openSubjectDrawer(): void {
   const normalContainer = document.getElementById('drawerNormalSelectorContainer');
   if (normalContainer) normalContainer.style.display = 'block';
 
-  renderDrawerCourses();
+  if (!renderStudentBookPicker()) {
+    renderDrawerCourses();
+  }
   renderDrawerTopics();
 }
 

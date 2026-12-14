@@ -241,3 +241,48 @@ body.dark-mode .topic-error-badge { background: rgba(239, 68, 68, 0.22); color: 
 }
 .drawer-go-btn:hover { opacity: 0.92; }
 .drawer-go-btn:active { transform: scale(0.98); }
+
+.book-picker-wrap[hidden] { display: none !important; }
+.book-picker-wrap { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+.book-cover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+.book-cover-card {
+  position: relative;
+  min-height: 78px;
+  padding: 12px 12px 12px 16px;
+  border-radius: 6px 12px 12px 6px;
+  border: 1px solid color-mix(in srgb, var(--paper-text) 13%, transparent);
+  background: color-mix(in srgb, var(--paper-text) 4%, transparent);
+  color: var(--paper-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+.book-cover-card:active { transform: scale(0.96); }
+.book-cover-spine {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+  background: color-mix(in srgb, var(--paper-text) 18%, transparent);
+  transition: background-color 0.15s ease;
+}
+.book-cover-name { font-size: 12.5px; font-weight: 700; line-height: 1.25; }
+.book-cover-num { font-size: 16px; font-weight: 850; color: var(--paper-text-muted); margin-top: 6px; }
+.book-cover-card.is-selected {
+  border-color: var(--brand-accent);
+  background: color-mix(in srgb, var(--brand-accent) 14%, transparent);
+}
+.book-cover-card.is-selected .book-cover-spine { background: var(--brand-accent); }
+.book-cover-card.is-selected .book-cover-num { color: var(--brand-accent); }
+.book-picker-empty { text-align: center; padding: 12px 0; font-size: 13px; color: var(--paper-text-muted); }
+.book-picker-missing {
+  border: 0; background: transparent; padding: 4px 0; text-align: left;
+  color: var(--danger-accent); font-size: 12px; font-weight: 650; line-height: 1.45; cursor: pointer;
+}
+.book-picker-missing:hover { text-decoration: underline; }
