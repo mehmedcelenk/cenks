@@ -84,7 +84,7 @@ test('12 saatlik oturumda paketler, ölçeklenen tolerans, soru sayısı ve soru
   assert.doesNotMatch(html, /12\. Paket|data-report-range/);
   assert.match(html, /120 soru/);
   assert.match(html, /20 soru/);
-  assert.match(html, /Sorunsuz öğrenciler \(1\)/);
+  assert.match(html, /Sorunsuz talebeler \(1\)/);
   assert.match(html, /🟢 1.*🟡 0.*🔴 1/);
 });
 

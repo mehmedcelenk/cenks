@@ -108,7 +108,7 @@ test('yüzden fazla yeni olayda öğretmen sayfaları sırayla alır ve son 100 
   try {
     await service.createRoom('12-A');
     f.snapshot.events = Array.from({ length: 120 }, (_, i) => ({ id: String(i + 1),
-      type: 'AWAY' as const, userId: `student-${i}`, name: 'Öğrenci', at: i + 1 }));
+      type: 'AWAY' as const, userId: `student-${i}`, name: 'Öğrenci', at: (i + 1) * 60_000 }));
     await service.refresh();
     assert.equal(service.getState().feedItems.length, 100);
     await service.refresh();
