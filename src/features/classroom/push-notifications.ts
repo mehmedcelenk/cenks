@@ -92,3 +92,15 @@ export async function disableRoomPushNotifications(): Promise<{ ok: boolean; mes
   }
   return { ok: true, message: 'Arka plan bildirimleri kapatıldı.' };
 }
+
+/** Odadaki PWA abonelerine arka plan Web Push duyurusu gönderir (hata durumunda sessiz geçer). */
+export async function sendRoomPushBroadcast(roomId: string, title: string, body: string): Promise<void> {
+  if (!roomId || !body) return;
+  const session = await ensureFreshSession();
+  if (!session) return;
+  await fetch('/api/push-broadcast', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.accessToken}` },
+    body: JSON.stringify({ roomId, title, body }),
+  }).catch(() => {});
+}

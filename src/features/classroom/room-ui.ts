@@ -2,7 +2,7 @@ import { updateTeacherFeed, updateTeacherStats } from './teacher-view.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import { consumePendingRoomJoinFromUrl, peekPendingRoomJoin, takePendingRoomJoin } from './room-qr.ts';
 import { isAuthenticated, showAuthModal } from '../../app/auth-bridge.ts';
-import { isPushSubscribed } from './push-notifications.ts';
+import { isPushSubscribed, sendRoomPushBroadcast } from './push-notifications.ts';
 import { state as appState, store, notifyStateChange, onStateChange } from '../../app/state.ts';
 import { canUseInstitutionalFeature, getOrganizationKey } from '../../shared/entitlements.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
@@ -288,6 +288,8 @@ async function sendAnnouncement(button: HTMLElement | null): Promise<void> {
   if (!input || !text) return;
   await runRoomAction(button, async () => {
     await roomService.broadcastAnnouncement(text);
+    const st = roomService.getState();
+    if (st.roomId) void sendRoomPushBroadcast(st.roomId, st.roomName || 'Sınıf Duyurusu', text);
     input.value = '';
   });
 }
