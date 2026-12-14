@@ -106,7 +106,7 @@ async function tryApprovePendingQr(): Promise<void> {
 }
 
 export function initQrLoginAutoApprove(): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || !window.location?.search) return;
   const params = new URLSearchParams(window.location.search);
   const token = params.get('qrlogin')?.trim() || '';
   if (!token) return;
