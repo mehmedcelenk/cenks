@@ -31,6 +31,7 @@ export function ensureOnlineRoomModal(): HTMLElement | null {
         <p class="online-room-error" id="onlineRoomError" role="alert" aria-live="polite"></p>
       </section>
       <div id="onlineOrgSection"></div>
+      <div id="onlineTeacherControlsSlot" style="margin-top:12px;"></div>
     </div>
   `;
   document.body?.appendChild?.(modal);

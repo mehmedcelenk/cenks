@@ -1,14 +1,19 @@
 import { escapeHtml } from '../../shared/escape.ts';
+import { readJson, writeJson } from '../../app/storage.ts';
+import { StorageKeys } from '../../shared/storage-keys.ts';
 import { formatVisibleRoomName } from '../../shared/user-identity.ts';
 import { buildExitReportInBounds, getSessionStartMs, type BreakInterval } from './exit-report.ts';
 import { computeAutoBreakIntervals, isInsideLessonSlots, parseHhMm, type LessonSlot } from './lesson-schedule.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import type { FeedEventType, RoomFeedItem, RoomState } from './types.ts';
 
+const isLessonSlots = (v: unknown): v is LessonSlot[] =>
+  Array.isArray(v) && v.every(x => !!x && typeof x === 'object' && typeof (x as LessonSlot).from === 'string' && typeof (x as LessonSlot).to === 'string');
+
 let reportAllowanceMin = 15;
 let breakMin = 10;
 let breakIntervals: BreakInterval[] = [];
-let lessonSlots: LessonSlot[] = [];
+let lessonSlots: LessonSlot[] = readJson(StorageKeys.CLASSROOM_LESSON_SLOTS, isLessonSlots, []);
 let breakEndTimer: ReturnType<typeof setTimeout> | null = null;
 let breakTickTimer: ReturnType<typeof setInterval> | null = null;
 let breakActive = false;
@@ -111,6 +116,14 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
     if (statusEl) statusEl.textContent = isInsideLessonSlots(now, lessonSlots) ? '📚 Ders saatinde' : '☕ Ders dışı (otomatik teneffüs)';
   }
 
+  const slot = document.getElementById('onlineTeacherControlsSlot');
+  const settingsEl = document.getElementById('roomTabContentSettings');
+  const annBox = document.querySelector<HTMLElement>('.room-announcement-box');
+  if (slot && settingsEl && settingsEl.parentElement !== slot) {
+    settingsEl.style.display = 'block';
+    slot.appendChild(settingsEl);
+    if (annBox) { annBox.style.marginTop = '10px'; slot.appendChild(annBox); }
+  }
   if (!settingsBound) {
     const settingsBox = document.getElementById('roomTabContentSettings');
     if (settingsBox) {
@@ -158,10 +171,12 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
         if (!slotsList) return;
         slotsList.innerHTML = lessonSlots.map((s, i) => `<span class="ps-course-chip" style="display:inline-flex;align-items:center;gap:6px;">${escapeHtml(s.from)}–${escapeHtml(s.to)}<button type="button" data-del-slot="${i}" aria-label="Sil" style="border:0;background:transparent;color:inherit;cursor:pointer;padding:0 2px;font-weight:800;">×</button></span>`).join('');
       };
+      renderSlots();
       slotsList?.addEventListener('click', e => {
         const del = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-del-slot]');
         if (!del) return;
         lessonSlots = lessonSlots.filter((_, idx) => idx !== Number(del.dataset.delSlot));
+        writeJson(StorageKeys.CLASSROOM_LESSON_SLOTS, lessonSlots);
         renderSlots();
         updateTeacherStats(state, selfUserId, canKick);
       });
@@ -171,6 +186,7 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
         const a = parseHhMm(from); const b = parseHhMm(to);
         if (a === null || b === null || b <= a) return;
         lessonSlots = [...lessonSlots, { from, to }].sort((x, y) => (parseHhMm(x.from) ?? 0) - (parseHhMm(y.from) ?? 0));
+        writeJson(StorageKeys.CLASSROOM_LESSON_SLOTS, lessonSlots);
         renderSlots();
         updateTeacherStats(state, selfUserId, canKick);
       });
