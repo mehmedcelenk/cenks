@@ -121,7 +121,7 @@ function syncPulseWithRoom(room: RoomState): void {
       const senderId = typeof payload.senderId === 'string' && payload.senderId ? payload.senderId : `s_${Date.now()}`;
       hostPulses.set(senderId, Date.now());
       renderHostPill();
-      showRoomToast('Sınıf Nabzı (Anonim)', 'Bir öğrencinin anlamadığı bir yer var.');
+      showRoomToast('Sınıf Nabzı (Anonim)', 'Bir talebenin anlamadığı bir yer var.');
     });
     decayTimer = setInterval(() => {
       if (pruneExpired()) renderHostPill();

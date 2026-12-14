@@ -229,7 +229,7 @@ export function renderExitReportHtml(state: RoomState, now = Date.now(), opts: R
   const good = rows.filter(r => r.severity === 'good');
   const body = flagged.length > 0 && good.length > 0
     ? flagged.map(renderRow).join('')
-      + `<details class="report-good-group" style="margin-top:6px;"><summary style="cursor:pointer;font-size:12px;color:var(--paper-text-muted);padding:6px 4px;">🟢 Sorunsuz öğrenciler (${good.length})</summary>${good.map(renderRow).join('')}</details>`
+      + `<details class="report-good-group" style="margin-top:6px;"><summary style="cursor:pointer;font-size:12px;color:var(--paper-text-muted);padding:6px 4px;">🟢 Sorunsuz talebeler (${good.length})</summary>${good.map(renderRow).join('')}</details>`
     : rows.map(renderRow).join('');
 
   return `${toolbar}${body}`;

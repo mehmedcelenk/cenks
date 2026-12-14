@@ -271,7 +271,7 @@ export function toggleQuestionDrawEditor(questionId: number, triggerEl: HTMLElem
             drawingsCache.delete(questionId);
           }
           notifyStateChange('booklet:refresh-hooks');
-          showRoomToast('Anlatım kaydedildi', recordedAudio ? 'Öğrenciler çizim ve sesli anlatımı izleyebilir.' : 'Öğrenciler bu sorunun anlatımını artık izleyebilir.');
+          showRoomToast('Anlatım kaydedildi', recordedAudio ? 'Talebeler çizim ve sesli anlatımı izleyebilir.' : 'Talebeler bu sorunun anlatımını artık izleyebilir.');
           handle.close();
         }
       })();

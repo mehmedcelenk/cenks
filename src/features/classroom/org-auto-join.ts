@@ -76,7 +76,7 @@ export function initOrgAutoJoin(): void {
           try {
             await roomService.joinRoom({ roomId: created.roomId });
             notifyStateChange('classroom:rooms-changed');
-            showRoomToast('Kurum sınıfı başladı', `${created.roomName} · Öğrenciler otomatik katılacak.`);
+            showRoomToast('Kurum sınıfı başladı', `${created.roomName} · Talebeler otomatik katılacak.`);
           } catch (err) {
             const msg = err instanceof Error ? err.message : 'Odaya bağlanılamadı.';
             showRoomToast('Sınıfa bağlanılamadı', msg);

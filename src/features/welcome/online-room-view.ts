@@ -6,6 +6,7 @@ export interface OnlineRoomRenderState {
   readonly listError: string;
   readonly actionError: string;
   readonly rooms: readonly OpenRoom[];
+  readonly activeRoomId?: string | null;
   readonly pendingAction: 'create' | 'join' | null;
 }
 
@@ -128,7 +129,15 @@ export function renderOnlineRoomModal(state: OnlineRoomRenderState): void {
   }
   if (!listEl) return;
 
-  if (state.loading && state.rooms.length === 0) {
+  const listSection = listEl.closest<HTMLElement>('.online-room-list-section');
+  const visibleRooms = state.activeRoomId
+    ? state.rooms.filter(room => room.roomId !== state.activeRoomId)
+    : state.rooms;
+  if (listSection) {
+    listSection.hidden = Boolean(state.activeRoomId) && !state.loading && !state.listError && visibleRooms.length === 0;
+  }
+
+  if (state.loading && visibleRooms.length === 0) {
     listEl.innerHTML = '<div class="online-room-state">Sınıflar yükleniyor…</div>';
     return;
   }
@@ -136,11 +145,11 @@ export function renderOnlineRoomModal(state: OnlineRoomRenderState): void {
     listEl.innerHTML = `<div class="online-room-state is-error"><span>${escapeHtml(state.listError)}</span><button type="button" class="online-room-retry" data-action="online-refresh-rooms" aria-label="Tekrar dene" title="Tekrar dene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button></div>`;
     return;
   }
-  if (state.rooms.length === 0) {
+  if (visibleRooms.length === 0) {
     listEl.innerHTML = '<div class="online-room-state">Şu anda açık sınıf yok.</div>';
     return;
   }
-  listEl.innerHTML = state.rooms.map(room => `
+  listEl.innerHTML = visibleRooms.map(room => `
     <button type="button" class="online-room-row" data-action="online-join-listed-room" data-room-id="${escapeHtml(room.roomId)}"${state.pendingAction ? ' disabled' : ''}>
       <span class="online-room-row-name">${escapeHtml(room.roomName)}</span>
       <span class="online-room-row-meta">${room.participantCount} kişi</span>

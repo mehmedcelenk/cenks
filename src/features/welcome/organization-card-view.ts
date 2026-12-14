@@ -37,7 +37,7 @@ export interface OrganizationCardUiState {
 const ROLE_LABELS: Readonly<Record<OrganizationRole, string>> = {
   owner: 'Kurucu',
   teacher: 'Hoca',
-  student: 'Öğrenci',
+  student: 'Talebe',
 };
 
 const ALL_ROLES: readonly OrganizationRole[] = ['student', 'teacher', 'owner'];
@@ -102,7 +102,7 @@ function renderOwnerMembersSection(ui: OrganizationCardUiState): string {
         ${members.length >= 6 ? `
         <button type="button" class="ps-org-filter-btn ${filter === 'all' ? 'is-active' : ''}" data-action="org-filter-members" data-filter="all">${members.length}</button>
         <button type="button" class="ps-org-filter-btn ${filter === 'staff' ? 'is-active' : ''}" data-action="org-filter-members" data-filter="staff">Hoca (${ownerCount + teacherCount})</button>
-        <button type="button" class="ps-org-filter-btn ${filter === 'student' ? 'is-active' : ''}" data-action="org-filter-members" data-filter="student">Öğrenci (${studentCount})</button>
+        <button type="button" class="ps-org-filter-btn ${filter === 'student' ? 'is-active' : ''}" data-action="org-filter-members" data-filter="student">Talebe (${studentCount})</button>
         ` : `<span class="ps-section-label">ÜYELER (${members.length})</span>`}
         ${addMemberBtn}
       </div>`;
@@ -151,7 +151,7 @@ function renderInlineSlot(organization: OrganizationMembership, ui: Organization
       <div class="ps-org-inline-field">
         <input id="orgAddUsernameInput" type="text" maxlength="32" autocomplete="off" placeholder="@kullanici" aria-label="Kullanıcı adı" ${disabledAttr}>
         <select id="orgAddRoleSelect" aria-label="Rol" ${disabledAttr}>
-          <option value="student">Öğrenci</option>
+          <option value="student">Talebe</option>
           <option value="teacher">Hoca</option>
           <option value="owner">Kurucu</option>
         </select>
@@ -220,6 +220,16 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
     ? `<button type="button" class="ps-org-icon-btn is-danger" data-action="org-leave" aria-label="Kurumdan ayrıl" title="Kurumdan ayrıl" ${disabledAttr}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>`
     : '';
 
+  const studentBtns = !canInvite
+    ? `
+      <div class="ps-org-invite-actions">
+        <button type="button" class="ps-org-icon-btn" data-action="welcome-home" aria-label="Sıralama" title="Sıralama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></button>
+        <button type="button" class="ps-org-icon-btn" data-action="${organization.inviteCode ? 'org-show-qr' : 'open-room-qr'}" aria-label="Karekod" title="Karekod"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg></button>
+        ${leaveAction}
+      </div>
+    `
+    : '';
+
   return `
     <div class="ps-section" data-role="profile-org-section">
       <div class="ps-org-card">
@@ -228,7 +238,7 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
             <strong class="ps-org-name">${escapeHtml(organization.name)}</strong>
             <span class="ps-org-badge is-institutional">${ROLE_LABELS[organization.role]}</span>
           </div>
-          ${toolbarBtns.replace('</div>', `${leaveAction}</div>`)}
+          ${canInvite ? toolbarBtns.replace('</div>', `${leaveAction}</div>`) : studentBtns}
         </div>
         ${renderInlineSlot(organization, ui)}
         ${statusHtml}

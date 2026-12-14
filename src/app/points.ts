@@ -7,7 +7,7 @@ export const AI_QUERY_COST = 50;
 export const INITIAL_POINTS = 100;
 export const RANK_UP_POINT_BONUS = 500;
 
-export const POINT_ICON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>';
+export const POINT_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="rgba(245,158,11,0.22)"/><path d="M12 7v10"/><path d="M14.8 9.6A2.3 2.3 0 0 0 12.6 8h-1.2a1.9 1.9 0 0 0 0 3.8h1.2a1.9 1.9 0 0 1 0 3.8h-1.2a2.3 2.3 0 0 1-2.2-1.6"/></svg>';
 export const COIN_ICON_SVG = POINT_ICON_SVG;
 
 export function hasUnlimitedPoints(): boolean {

@@ -234,7 +234,13 @@ body.online-screen-active #bookletZoomIndicator { display: none !important; }
 
 body.is-institutional-staff .online-room-footer { display: none; }
 
-.active-room-card[hidden], .active-room-body[hidden] { display: none !important; }
+.active-room-card[hidden], .active-room-body[hidden], .online-room-list-section[hidden], .online-room-icon-btn[hidden] { display: none !important; }
+@keyframes flameIdle {
+  0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.45)); }
+  50% { transform: scale(1.12) rotate(2.5deg) translateY(-1px); filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.8)); }
+}
+.flame-idle-icon { animation: flameIdle 1.9s ease-in-out infinite; transform-origin: 50% 80%; }
+@media (prefers-reduced-motion: reduce) { .flame-idle-icon { animation: none; } }
 .active-room-card {
   display: flex;
   flex-direction: column;

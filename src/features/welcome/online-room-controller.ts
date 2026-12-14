@@ -41,7 +41,7 @@ const modalState: OnlineRoomRenderState & {
 };
 
 function render(): void {
-  renderOnlineRoomModal(modalState);
+  renderOnlineRoomModal({ ...modalState, activeRoomId: controllerActions?.getActiveRoomId?.() ?? null });
 }
 
 function renderOrganization(): void {

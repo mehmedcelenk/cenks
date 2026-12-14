@@ -48,7 +48,7 @@ export interface ProfileViewRenderInput {
 const ROLE_LABELS: Readonly<Record<OrganizationRole, string>> = {
   owner: 'Kurucu',
   teacher: 'Hoca',
-  student: 'Öğrenci',
+  student: 'Talebe',
 };
 
 const ACCENT_SWATCHES = [
