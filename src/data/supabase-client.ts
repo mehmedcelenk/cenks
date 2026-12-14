@@ -179,7 +179,7 @@ export async function fetchLocalSubjectJson(
   const cleanBase = base.endsWith('/') ? base : `${base}/`;
   const dataUrl = `${cleanBase}data/subjects/${subject}.json`;
 
-  const response = await fetch(dataUrl, { cache: 'no-cache' });
+  const response = await fetch(dataUrl);
   if (!response.ok) {
     throw new Error(`${subject} verisi yüklenemedi (${response.status})`);
   }
@@ -199,8 +199,17 @@ export async function fetchQuestionsWithFallback(
   subject: SubjectId | string,
   options?: { baseUrl?: string; timeoutMs?: number }
 ): Promise<Question[]> {
-  const timeoutMs = options?.timeoutMs ?? 5000;
+  try {
+    const localQuestions = await fetchLocalSubjectJson(subject, options?.baseUrl);
+    if (Array.isArray(localQuestions) && localQuestions.length > 0) {
+      return localQuestions;
+    }
+  } catch (localErr) {
+    if (!isSupabaseAvailable() || supabaseQuestionsUnavailable) throw localErr;
+    console.warn(`[CDN] ${subject} yerel JSON yüklenemedi, Supabase yedeğine geçiliyor:`, localErr);
+  }
 
+  const timeoutMs = options?.timeoutMs ?? 5000;
   if (isSupabaseAvailable() && !supabaseQuestionsUnavailable) {
     try {
       const questions = await fetchQuestionsFromSupabase(subject, timeoutMs);
@@ -210,10 +219,8 @@ export async function fetchQuestionsWithFallback(
     } catch (error) {
       if (error instanceof Error && error.message.includes('404')) {
         supabaseQuestionsUnavailable = true;
-        console.info(`[Supabase] Veritabanında 'questions' tablosu bulunamadı, yerel JSON verileri kullanılıyor.`);
-      } else {
-        console.warn(`[Supabase] ${subject} soruları veritabanından çekilemedi, yerel JSON yedeğine geçiliyor:`, error);
       }
+      throw error;
     }
   }
 

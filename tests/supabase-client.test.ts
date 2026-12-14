@@ -58,7 +58,7 @@ test('fetchQuestionsWithFallback: Supabase yapılandırılmamışsa doğrudan ye
   }
 });
 
-test('fetchQuestionsWithFallback: Supabase aktifken başarılı yanıt gelirse Supabase verisini kullanır', async () => {
+test('fetchQuestionsWithFallback: CDN yerel JSON öncelikli yüklenir, Supabase sorgusu atılmaz', async () => {
   setSupabaseConfigOverride({
     url: 'https://mock.supabase.co',
     anonKey: 'mock-key',
@@ -66,12 +66,9 @@ test('fetchQuestionsWithFallback: Supabase aktifken başarılı yanıt gelirse S
 
   const originalFetch = globalThis.fetch;
   try {
-    globalThis.fetch = async (url: string | URL | Request, init?: RequestInit) => {
+    globalThis.fetch = async (url: string | URL | Request) => {
       const urlStr = String(url);
-      if (urlStr.includes('/rest/v1/questions')) {
-        const headers = init?.headers as Record<string, string>;
-        assert.equal(headers?.apikey, 'mock-key');
-        assert.ok(urlStr.includes('subject=eq.KLM'));
+      if (urlStr.includes('data/subjects/KLM.json')) {
         return new Response(JSON.stringify([dummyQuestion]), { status: 200 });
       }
       throw new Error(`Beklenmeyen çağrı: ${urlStr}`);
@@ -86,7 +83,7 @@ test('fetchQuestionsWithFallback: Supabase aktifken başarılı yanıt gelirse S
   }
 });
 
-test('fetchQuestionsWithFallback: Supabase 500 hatası verdiğinde otomatik yerel JSON fallback devreye girer', async () => {
+test('fetchQuestionsWithFallback: yerel JSON başarısız olursa otomatik Supabase fallback devreye girer', async () => {
   setSupabaseConfigOverride({
     url: 'https://mock.supabase.co',
     anonKey: 'mock-key',
@@ -96,13 +93,14 @@ test('fetchQuestionsWithFallback: Supabase 500 hatası verdiğinde otomatik yere
   let fallbackInvoked = false;
 
   try {
-    globalThis.fetch = async (url: string | URL | Request) => {
+    globalThis.fetch = async (url: string | URL | Request, init?: RequestInit) => {
       const urlStr = String(url);
-      if (urlStr.includes('/rest/v1/questions')) {
-        // Supabase sunucu hatası simülasyonu
-        return new Response('Database internal error', { status: 500, statusText: 'Internal Error' });
-      }
       if (urlStr.includes('data/subjects/KLM.json')) {
+        return new Response('Not found', { status: 404, statusText: 'Not Found' });
+      }
+      if (urlStr.includes('/rest/v1/questions')) {
+        const headers = init?.headers as Record<string, string>;
+        assert.equal(headers?.apikey, 'mock-key');
         fallbackInvoked = true;
         return new Response(JSON.stringify([dummyQuestion]), { status: 200 });
       }
@@ -110,7 +108,7 @@ test('fetchQuestionsWithFallback: Supabase 500 hatası verdiğinde otomatik yere
     };
 
     const questions = await fetchQuestionsWithFallback('KLM');
-    assert.ok(fallbackInvoked, 'Yerel JSON fallback çağrılmış olmalı');
+    assert.ok(fallbackInvoked, 'Supabase fallback çağrılmış olmalı');
     assert.equal(questions.length, 1);
     assert.equal(questions[0].id, 99999);
   } finally {
