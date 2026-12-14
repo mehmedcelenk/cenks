@@ -1,52 +1,46 @@
 /* ========================================================= */
-/* 5. DERS & KONU ÇEKMECESİ — MODERN iOS BUZLU CAM SHEET    */
+/* 5. DERS SEÇİM MODALI — MİNİMALİST ORTALANMIŞ MODAL        */
 /* ========================================================= */
+@keyframes drawerModalPop {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.56);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   z-index: 2000;
   display: none;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 16px;
 }
 .drawer-overlay.open { display: flex; }
 
 .drawer-card {
-  width: 100%;
-  max-width: 600px;
-  max-height: 86dvh;
+  width: min(460px, 100%);
+  max-height: 82dvh;
   overflow-y: auto;
-  border-radius: 28px 28px 0 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: none;
-  background: rgba(18, 18, 22, 0.92);
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--paper-text) 11%, transparent);
+  background: rgba(18, 18, 22, 0.94);
   backdrop-filter: blur(28px) saturate(165%);
   -webkit-backdrop-filter: blur(28px) saturate(165%);
-  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.45);
-  padding: 10px 20px calc(24px + env(safe-area-inset-bottom, 12px));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+  padding: 20px 22px 22px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
+  animation: drawerModalPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 body:not(.dark-mode) .drawer-card {
-  background: rgba(248, 250, 252, 0.94);
+  background: rgba(250, 251, 253, 0.96);
   border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
 }
-.drawer-card::before {
-  content: "";
-  display: block;
-  width: 38px;
-  height: 4px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--paper-text) 20%, transparent);
-  margin: 0 auto 2px;
-  flex-shrink: 0;
-}
+@media (prefers-reduced-motion: reduce) { .drawer-card { animation: none; } }
 
 .drawer-header {
   position: sticky;
