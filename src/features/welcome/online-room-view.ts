@@ -131,7 +131,7 @@ export function renderOnlineRoomModal(state: OnlineRoomRenderState): void {
   }
   if (!listEl) return;
 
-  const listSection = listEl.closest<HTMLElement>('.online-room-list-section');
+  const listSection = listEl.closest?.<HTMLElement>('.online-room-list-section');
   const visibleRooms = state.activeRoomId
     ? state.rooms.filter(room => room.roomId !== state.activeRoomId)
     : state.rooms;
