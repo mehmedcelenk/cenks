@@ -219,7 +219,7 @@ test('renderOrganizationCardSection Öğrenci Planında sadece vitrin bağlantı
   assert.equal(buildOrganizationInviteUrl(' code9999 ', 'https://cenks.hiyel.studio/'), 'https://cenks.hiyel.studio/?kurum=CODE9999');
 
   const studentHtml = renderOrganizationCardSection(makeOrg({ role: 'student', inviteCode: '' }), baseUi, true);
-  assert.match(studentHtml, /Öğrenci/);
+  assert.match(studentHtml, /Talebe/);
   assert.match(studentHtml, /data-action="org-leave"/);
   assert.doesNotMatch(studentHtml, /data-action="org-copy-link"/);
   assert.doesNotMatch(studentHtml, /data-action="org-toggle-member-role"/);
