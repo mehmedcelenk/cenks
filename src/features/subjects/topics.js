@@ -97,8 +97,8 @@ export function renderDrawerTopics() {
           const key = el.getAttribute('data-multi-filter');
           if (key) {
             toggleMultiFilter(key);
-            renderDrawerTopics();
             notifyStateChange('booklet:refresh');
+            renderDrawerTopics();
           }
         });
       });
@@ -108,11 +108,16 @@ export function renderDrawerTopics() {
           const mode = el.getAttribute('data-multi-sort');
           if (mode) {
             setActiveSortMode(mode);
-            renderDrawerTopics();
             notifyStateChange('booklet:refresh');
+            renderDrawerTopics();
           }
         });
       });
+    }
+    const startBtn = document.getElementById('btnDrawerStart');
+    if (startBtn) {
+      const count = state.bookletQuestions.length;
+      startBtn.textContent = count > 0 ? `${count} Soru · Başla` : 'Başla';
     }
     return;
   }

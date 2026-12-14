@@ -73,16 +73,16 @@ export function applyMultiFiltersAndSort(questions: Question[], appState: AppSta
 }
 
 const FILTER_ITEMS: readonly { key: MultiFilterKey; label: string }[] = [
-  { key: 'rematch', label: 'Rövanş (Yanlışlarım)' },
-  { key: 'starred', label: 'Kaydedilenler' },
-  { key: 'unanswered', label: 'Çözülmemişler' },
-  { key: 'institution', label: 'Medrese Yanlışları' },
+  { key: 'rematch', label: 'Rövanş' },
+  { key: 'starred', label: 'Kaydedilen' },
+  { key: 'unanswered', label: 'Çözülmemiş' },
+  { key: 'institution', label: 'Medrese' },
 ];
 
 const SORT_ITEMS: readonly { key: QuestionSortMode; label: string }[] = [
-  { key: 'default', label: 'Varsayılan' },
+  { key: 'default', label: 'Sıralı' },
   { key: 'most-wrong', label: 'En Çok Yanlış' },
-  { key: 'shuffle', label: 'Karıştır' },
+  { key: 'shuffle', label: 'Karışık' },
   { key: 'short', label: 'Kısa → Uzun' },
 ];
 
@@ -90,13 +90,13 @@ export function renderMultiFilterPanelHtml(): string {
   return `
     <div class="drawer-filter-panel">
       <div class="drawer-filter-group">
-        <span class="drawer-filter-label">Çoklu Filtre</span>
+        <span class="drawer-filter-label">Filtre</span>
         <div class="drawer-filter-chips">
           ${FILTER_ITEMS.map(f => `<button type="button" class="drawer-filter-chip ${activeFilters.has(f.key) ? 'is-active' : ''}" data-multi-filter="${f.key}" aria-pressed="${activeFilters.has(f.key)}">${f.label}</button>`).join('')}
         </div>
       </div>
       <div class="drawer-filter-group">
-        <span class="drawer-filter-label">Sıralama</span>
+        <span class="drawer-filter-label">Sırala</span>
         <div class="drawer-filter-chips">
           ${SORT_ITEMS.map(s => `<button type="button" class="drawer-filter-chip ${activeSort === s.key ? 'is-active' : ''}" data-multi-sort="${s.key}" aria-pressed="${activeSort === s.key}">${s.label}</button>`).join('')}
         </div>

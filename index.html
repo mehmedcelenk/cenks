@@ -133,7 +133,7 @@
   <div class="drawer-overlay" id="drawerOverlay" data-action="close-subject-drawer" data-action-self="true">
     <div class="drawer-card">
       <div class="drawer-header">
-        <span class="drawer-header-brand">Ders &amp; Konu Seçimi</span>
+        <span class="drawer-header-brand">Ders Seç</span>
         <button class="btn-close-drawer" data-action="close-subject-drawer" aria-label="Kapat" title="Kapat">✕</button>
       </div>
 
@@ -151,10 +151,8 @@
 
       <!-- NORMAL SEÇİM GÖRÜNÜMÜ -->
       <div id="drawerNormalSelectorContainer">
-        <!-- Dinamik Ders & Dönem Satırları -->
         <div class="drawer-subject-rows-container" id="drawerSubjectRowsContainer"></div>
 
-        <!-- Aksiyon Satırı: Ders Ekle (Sol) | Kesişim (Sağ) -->
         <div class="drawer-actions-row" id="drawerActionsRow">
           <button type="button" class="btn-drawer-action btn-add-subject" id="btnAddSubjectRow" data-action="add-subject-row" title="Yeni Ders Ekle">
             <span class="plus-icon">＋</span>
@@ -166,31 +164,10 @@
           </button>
           <input type="checkbox" id="chkIntersectionSwitch" data-action="toggle-intersection" data-action-event="change" style="display:none;">
         </div>
-        <div class="drawer-sort-row" id="drawerSortRow" data-sort="default" role="group" aria-label="Soru sıralaması">
-          <input type="checkbox" id="chkShuffleSelected" class="ios-switch-input" data-action="toggle-shuffle-selected" data-action-event="change" hidden>
-          <button type="button" class="drawer-sort-pill is-active" data-action="set-question-sort" data-sort="default" aria-pressed="true">Sıralı</button>
-          <button type="button" class="drawer-sort-pill" data-action="set-question-sort" data-sort="shuffle" aria-pressed="false">Karışık</button>
-          <button type="button" class="drawer-sort-pill" data-action="set-question-sort" data-sort="short" aria-pressed="false">Kısa → Uzun</button>
-          <button type="button" class="drawer-sort-pill" data-action="set-question-sort" data-sort="long" aria-pressed="false">Uzun → Kısa</button>
-        </div>
 
-        <!-- Konu Listesi / Çıkmış Sınavlar -->
         <div class="drawer-topics-section">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
-            <div style="font-size:12px; font-weight:700; color:var(--paper-text-muted);" id="lblDrawerTopicHeader">
-              Çıkmış Sınav Dönemleri:
-            </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <button type="button" class="btn-drawer-action btn-load-all" id="btnLoadAllTopics" data-action="load-all-topics" title="Tümünü Aç" hidden>
-                Tümünü Aç
-              </button>
-              <div class="console-segmented-pill drawer-view-mode-tabs" id="drawerViewModeTabs" style="display:none; padding:2px; gap:2px;">
-                <button type="button" class="btn-segmented-pill active" style="padding:2px 7px; font-size:11px;" data-action="set-drawer-tab" data-tab="periods">Dönemler</button>
-                <button type="button" class="btn-segmented-pill" style="padding:2px 7px; font-size:11px;" data-action="set-drawer-tab" data-tab="topics">Konular</button>
-              </div>
-            </div>
-          </div>
           <div class="drawer-topic-list" id="drawerTopicList"></div>
+          <button type="button" class="drawer-go-btn" id="btnDrawerStart" data-action="load-all-topics">Başla</button>
         </div>
       </div>
     </div>
