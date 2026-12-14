@@ -11,6 +11,7 @@ const isLessonSlots = (v: unknown): v is LessonSlot[] =>
   Array.isArray(v) && v.every(x => !!x && typeof x === 'object' && typeof (x as LessonSlot).from === 'string' && typeof (x as LessonSlot).to === 'string');
 
 let reportAllowanceMin = 15;
+let reportResetAt = 0;
 let breakMin = 10;
 let breakIntervals: BreakInterval[] = [];
 let lessonSlots: LessonSlot[] = readJson(StorageKeys.CLASSROOM_LESSON_SLOTS, isLessonSlots, []);
@@ -108,7 +109,7 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
   const now = Date.now();
   const autoBreaks = computeAutoBreakIntervals(getSessionStartMs(state, now), now, lessonSlots);
   const allBreaks = [...breakIntervals, ...autoBreaks];
-  const rows = buildExitReportInBounds(state, 0, now, Math.max(1, reportAllowanceMin) * 60_000, true, allBreaks);
+  const rows = buildExitReportInBounds(state, reportResetAt, now, Math.max(1, reportAllowanceMin) * 60_000, true, allBreaks);
   const reportMap = new Map(rows.map(r => [r.userId, r]));
   if (list) list.innerHTML = renderLeaderboardHtml(Object.values(state.studentStats), selfUserId, canKick, reportMap);
   if (!breakActive && lessonSlots.length > 0) {
@@ -123,6 +124,16 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
       const breakWheel = document.getElementById('roomBreakWheel');
       if (allowWheel) bindMinuteWheel(allowWheel, () => reportAllowanceMin, v => { reportAllowanceMin = v; updateTeacherStats(state, selfUserId, canKick); });
       if (breakWheel) bindMinuteWheel(breakWheel, () => breakMin, v => { breakMin = v; });
+      document.getElementById('btnResetReportWindow')?.addEventListener('click', () => {
+        reportResetAt = Date.now();
+        breakIntervals = [];
+        updateTeacherStats(state, selfUserId, canKick);
+        const btn = document.getElementById('btnResetReportWindow');
+        if (btn) {
+          btn.textContent = 'Sıfırlandı ✓';
+          setTimeout(() => { btn.textContent = 'Süreyi Sıfırla'; }, 1600);
+        }
+      });
 
       const toggleBtn = document.getElementById('btnWheelBreakToggle');
       const statusEl = document.getElementById('roomBreakStatus');

@@ -55,8 +55,8 @@ export function renderLeaderboardHtml(
       ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>'
       : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
     const moreMenu = canKick && !isSelf
-      ? `<details class="stat-more-menu" onclick="event.stopPropagation()">
-          <summary class="btn-room-tool stat-more-btn" aria-label="İşlemler" title="İşlemler">${MORE_SVG}</summary>
+      ? `<details class="stat-more-menu">
+          <summary class="btn-room-tool stat-more-btn" onclick="event.stopPropagation()" aria-label="İşlemler" title="İşlemler">${MORE_SVG}</summary>
           <div class="stat-more-pop">
             <button type="button" class="btn-room-tool btn-host-toggle ${student.isHost ? 'is-active' : ''}" data-action="room-toggle-host" data-target-user-id="${escapeHtml(student.id)}" data-next-host="${student.isHost ? 'false' : 'true'}">${hostIcon}<span>${student.isHost ? 'Hostluğu Al' : 'Host Yap'}</span></button>
             <button type="button" class="btn-kick-member" data-action="room-kick-member" data-target-user-id="${escapeHtml(student.id)}">${KICK_SVG}<span>Çıkar</span></button>

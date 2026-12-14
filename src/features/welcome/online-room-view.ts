@@ -65,6 +65,7 @@ export function ensureOnlineRoomModal(): HTMLElement | null {
                   <strong class="rw-main" data-rw-cur>15 dk</strong>
                   <span class="rw-side" data-rw-next>16</span>
                 </div>
+                <button type="button" class="room-ctrl-pill" id="btnResetReportWindow" title="Rapor ve çıkış sürelerini şu andan başlat">Süreyi Sıfırla</button>
               </div>
               <div class="room-ctrl-row">
                 <span class="room-ctrl-label">Teneffüs</span>
