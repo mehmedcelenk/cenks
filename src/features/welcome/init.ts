@@ -217,7 +217,6 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
   bindWelcomeInputs();
   onStateChange('subjects:drawer-opened', () => {
     if (!document.body.classList.contains('welcome-active') || !canStudyLocally()) return;
-    hideWelcomePortal();
     if (!state.allData.length) void loadProgramSubject();
   });
   registerActions({

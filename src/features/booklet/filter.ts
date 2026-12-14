@@ -106,6 +106,9 @@ export function setUnifiedMode(mode: UnifiedMode): void {
     return;
   }
   if (mode !== 'all' && typeof document !== 'undefined' && document.body.classList.contains('welcome-active')) {
+    document.body.classList.remove('welcome-active');
+    const portal = document.getElementById('welcomePortal');
+    if (portal) portal.hidden = true;
     notifyStateChange('subjects:drawer-opened');
   }
   if (mode === 'notes') {
@@ -195,25 +198,12 @@ export function updateUnifiedToggleUI(): void {
             ? 'institution'
             : (currentFilter === 'room' ? 'room' : 'all')))));
 
-  const rematchBadge = counts.rematch > 0
-    ? `<span class="filter-count-badge">${counts.rematch}</span>`
-    : '';
-
-  const reviewBadge = counts.review > 0
-    ? `<span class="filter-count-badge">${counts.review}</span>`
-    : '';
-
-  const starredBadge = counts.starred > 0
-    ? `<span class="filter-count-badge">${counts.starred}</span>`
-    : '';
-
-  const instBadge = counts.institution > 0
-    ? `<span class="filter-count-badge">${counts.institution}</span>`
-    : '';
-
-  const roomBadge = counts.room > 0
-    ? `<span class="filter-count-badge">${counts.room}</span>`
-    : '';
+  const badge = (n: number) => (n > 0 ? `<span class="filter-count-badge">${n}</span>` : '');
+  const rematchBadge = badge(counts.rematch);
+  const reviewBadge = badge(counts.review);
+  const starredBadge = badge(counts.starred);
+  const instBadge = badge(counts.institution);
+  const roomBadge = badge(counts.room);
 
   const isLibraryActive = activeMode !== 'all';
   let activeBadge = '';

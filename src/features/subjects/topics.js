@@ -265,6 +265,11 @@ export function selectTopicFromDrawer(topicKey) {
 }
 
 export function loadAllTopicsToBooklet() {
+  if (typeof document !== 'undefined' && document.body.classList.contains('welcome-active')) {
+    document.body.classList.remove('welcome-active');
+    const portal = document.getElementById('welcomePortal');
+    if (portal) portal.hidden = true;
+  }
   store.setActiveSearchFilter('');
   store.setBookletFilterMode('all');
   notifyStateChange('drawer:close');
