@@ -72,29 +72,16 @@ export function applyMultiFiltersAndSort(questions: Question[], appState: AppSta
   return list;
 }
 
-const FILTER_ITEMS: readonly { key: MultiFilterKey; label: string }[] = [
-  { key: 'rematch', label: 'Rövanş' },
-  { key: 'starred', label: 'Kaydedilen' },
-  { key: 'unanswered', label: 'Çözülmemiş' },
-  { key: 'institution', label: 'Medrese' },
-];
-
 const SORT_ITEMS: readonly { key: QuestionSortMode; label: string }[] = [
   { key: 'default', label: 'Sıralı' },
-  { key: 'most-wrong', label: 'En Çok Yanlış' },
-  { key: 'shuffle', label: 'Karışık' },
+  { key: 'most-wrong', label: 'Kurumda En Çok Yanlış' },
   { key: 'short', label: 'Kısa → Uzun' },
+  { key: 'shuffle', label: 'Karışık' },
 ];
 
 export function renderMultiFilterPanelHtml(): string {
   return `
     <div class="drawer-filter-panel">
-      <div class="drawer-filter-group">
-        <span class="drawer-filter-label">Filtre</span>
-        <div class="drawer-filter-chips">
-          ${FILTER_ITEMS.map(f => `<button type="button" class="drawer-filter-chip ${activeFilters.has(f.key) ? 'is-active' : ''}" data-multi-filter="${f.key}" aria-pressed="${activeFilters.has(f.key)}">${f.label}</button>`).join('')}
-        </div>
-      </div>
       <div class="drawer-filter-group">
         <span class="drawer-filter-label">Sırala</span>
         <div class="drawer-filter-chips">
