@@ -79,7 +79,6 @@ export function renderAiAssistantHtml(st: AiViewState): string {
   const pointsPill = st.points !== null
     ? `<span class="ai-points-pill" title="Her soru ${st.cost} puan">${COIN_ICON_SVG}<span>${st.points}</span></span>`
     : '<span class="ai-points-pill" title="Kurumsal sınırsız">∞</span>';
-  const testBadge = '<span class="ai-test-badge">TEST</span>';
 
   const lastMsg = st.messages[st.messages.length - 1];
   const lastFollowup = lastMsg?.role === 'assistant' && !st.busy ? splitFollowup(lastMsg.content).followup : '';
@@ -125,10 +124,9 @@ export function renderAiAssistantHtml(st: AiViewState): string {
       <button type="button" class="ai-back-btn" data-action="close-ai-assistant" aria-label="Geri" title="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
       <div class="ai-title-wrap">
         <h1 class="ai-title">Yapay Zeka</h1>
-        ${testBadge}
         ${subjectPill}
-        ${pointsPill}
       </div>
+      ${pointsPill}
       ${libToggleBtn}
       ${clearBtn}
     </header>

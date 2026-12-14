@@ -140,3 +140,9 @@ body.ai-screen-active .top-center-badge-container { display: none !important; }
 .points-float-delta.is-spend { color: #f43f5e; }
 @keyframes ptsPop { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
 @keyframes ptsFloat { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -26px); } }
+
+@media (max-width: 640px) {
+  .ai-topbar { gap: 8px; }
+  .ai-title { font-size: 1rem; white-space: nowrap; }
+  .ai-subject-pill { display: none; }
+}
