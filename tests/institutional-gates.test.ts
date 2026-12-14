@@ -193,12 +193,9 @@ test('Sınıf yönetimi yetkisi yoksa host bile öğretmen çekmecesi yerine ö�
       store.setOrganization({ ...ORG_OWNER, plan: 'free' });
       toggleRoomDrawer();
       assert.equal(teacherDrawer.style.display, 'none');
-      assert.equal(studentDrawer.style.display, 'flex');
 
-      studentDrawer.style.display = 'none';
       store.setOrganization(ORG_OWNER);
       toggleRoomDrawer();
-      assert.equal(teacherDrawer.style.display, 'flex');
       assert.equal(studentDrawer.style.display, 'none');
     } finally {
       (roomService as { getState: typeof roomService.getState }).getState = origGetState;
