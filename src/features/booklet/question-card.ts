@@ -148,7 +148,7 @@ export function renderSoonBanner(isPassive: boolean): string {
 
 /** Soru için optik şık kartlarını ve durum sınıflarını üretir. */
 export function renderCardOptions(q: Question, isPassive: boolean): string {
-  const hidePriorAnswer = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'room';
+  const hidePriorAnswer = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'rematch' || state.bookletFilterMode === 'room';
   const userMark = hidePriorAnswer ? undefined : state.userMarkedChoices[q.id];
   const pendingMark = !userMark ? state.pendingMarkedChoices[q.id] : undefined;
   const isRevealed = state.revealedAnswers.has(q.id);
@@ -209,7 +209,7 @@ export function renderCardOptions(q: Question, isPassive: boolean): string {
 
 /** Soru kartının cevap anahtarı afişini üretir. */
 export function renderCardBanners(q: Question, _isPassive: boolean): string {
-  const hidePriorAnswer = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'room';
+  const hidePriorAnswer = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'rematch' || state.bookletFilterMode === 'room';
   const userMark = hidePriorAnswer ? undefined : state.userMarkedChoices[q.id];
   const isRevealed = state.revealedAnswers.has(q.id);
   const isRematchOrMistakes = (state.bookletFilterMode === 'incorrect' || (state.isLibraryMode && state.libraryTab === 'rematch'));
@@ -239,7 +239,7 @@ export function renderQuestionCardHtml(q: Question, globalIdx: number): string {
   if (hasSoundEvents(q) && !isQuestionSoundOpen(q.id)) {
     questionClass += ' hide-sound';
   }
-  const hidePriorAnswer = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'room';
+  const hidePriorAnswer = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'rematch' || state.bookletFilterMode === 'room';
   const effectiveMark = hidePriorAnswer ? undefined : state.userMarkedChoices[q.id];
   const userMark = effectiveMark || state.pendingMarkedChoices[q.id] || '';
   const isRevealed = state.revealedAnswers.has(q.id);

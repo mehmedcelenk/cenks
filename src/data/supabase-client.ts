@@ -178,19 +178,31 @@ export async function fetchLocalSubjectJson(
   const base = baseUrl ?? (getEnv().BASE_URL || './');
   const cleanBase = base.endsWith('/') ? base : `${base}/`;
   const dataUrl = `${cleanBase}data/subjects/${subject}.json`;
+  const cacheName = 'cenks-subjects-v1';
 
-  const response = await fetch(dataUrl);
-  if (!response.ok) {
-    throw new Error(`${subject} verisi yüklenemedi (${response.status})`);
+  try {
+    const response = await fetch(dataUrl);
+    if (!response.ok) {
+      throw new Error(`${subject} verisi yüklenemedi (${response.status})`);
+    }
+    const text = await response.text();
+    if (text.trim().startsWith('<')) {
+      throw new Error(`${subject} verisi JSON yerine HTML olarak döndü (${dataUrl})`);
+    }
+    if (typeof caches !== 'undefined') {
+      void caches.open(cacheName).then(c => c.put(dataUrl, new Response(text, { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
+    }
+    return parseQuestions(JSON.parse(text));
+  } catch (err) {
+    if (typeof caches !== 'undefined') {
+      const cached = await caches.open(cacheName).then(c => c.match(dataUrl)).catch(() => undefined);
+      if (cached) {
+        const text = await cached.text();
+        return parseQuestions(JSON.parse(text));
+      }
+    }
+    throw err;
   }
-
-  const text = await response.text();
-  if (text.trim().startsWith('<')) {
-    throw new Error(`${subject} verisi JSON yerine HTML olarak döndü (${dataUrl})`);
-  }
-
-  const json: unknown = JSON.parse(text);
-  return parseQuestions(json);
 }
 
 let supabaseQuestionsUnavailable = false;

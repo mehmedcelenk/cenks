@@ -98,12 +98,13 @@ export function renderStudentBookPicker(): boolean {
     btn.addEventListener('click', async () => {
       const ders = btn.dataset.bookDers;
       if (!ders) return;
-      const next = new Set(state.selectedCourses);
+      const responsibleSet = new Set(responsible);
+      const next = new Set(Array.from(state.selectedCourses).filter(c => responsibleSet.has(c)));
       if (next.has(ders)) next.delete(ders);
       else next.add(ders);
       store.setSelectedCourses(Array.from(next));
       const firstSid = next.size > 0 ? findSubjectIdForCourse(Array.from(next)[0]) : null;
-      if (firstSid) store.setCurrentSubject(firstSid);
+      store.setCurrentSubject(firstSid);
       renderStudentBookPicker();
       await ensureCoursesLoaded(Array.from(next));
       notifyStateChange('booklet:refresh');
