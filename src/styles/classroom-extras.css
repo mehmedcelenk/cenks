@@ -288,3 +288,5 @@ body.in-room .guest-study-status, body.in-room .online-org-tip { display: none !
 .batch-room-chip.is-active { border-color: var(--brand-accent); background: color-mix(in srgb, var(--brand-accent) 16%, transparent); color: var(--brand-accent); }
 .batch-ctrl-status { margin: 0; font-size: 12px; font-weight: 650; color: #10b981; }
 .batch-ctrl-status:empty { display: none; }
+.batch-room-tag { font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: color-mix(in srgb, var(--brand-accent) 16%, transparent); color: var(--brand-accent); flex: 0 0 auto; }
+.batch-ctrl-body { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
