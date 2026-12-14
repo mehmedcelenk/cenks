@@ -103,6 +103,7 @@ export function ensureOnlineRoomModal(): HTMLElement | null {
         <div class="online-room-list" id="onlineOpenRoomsList" aria-live="polite"></div>
         <p class="online-room-error" id="onlineRoomError" role="alert" aria-live="polite"></p>
       </section>
+      <div id="onlineBatchControlSlot" hidden></div>
       <div id="onlineOrgSection"></div>
     </div>
   `;

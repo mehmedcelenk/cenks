@@ -42,6 +42,9 @@ const modalState: OnlineRoomRenderState & {
 
 function render(): void {
   renderOnlineRoomModal({ ...modalState, activeRoomId: controllerActions?.getActiveRoomId?.() ?? null });
+  if (typeof document !== 'undefined') {
+    document.dispatchEvent?.(new CustomEvent('online-room:rooms-updated', { detail: modalState.rooms }));
+  }
 }
 
 function renderOrganization(): void {
