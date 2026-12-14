@@ -11,7 +11,7 @@ import type { FeedEventType, RoomFeedItem, RoomState } from './types.ts';
 const isLessonSlots = (v: unknown): v is LessonSlot[] =>
   Array.isArray(v) && v.every(x => !!x && typeof x === 'object' && typeof (x as LessonSlot).from === 'string' && typeof (x as LessonSlot).to === 'string');
 
-let reportAllowanceMin = 15;
+let reportAllowanceMin = 5;
 let reportResetAt = 0;
 let breakMin = 10;
 let breakIntervals: BreakInterval[] = [];

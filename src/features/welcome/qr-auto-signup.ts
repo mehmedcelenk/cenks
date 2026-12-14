@@ -1,10 +1,10 @@
 import { setBusyOverlay } from '../../app/busy-overlay.ts';
-import { readSessionJson } from '../../app/storage.ts';
+import { readSessionJson, readString } from '../../app/storage.ts';
 import { checkUsernameAvailable, signUpWithEmail } from '../../data/supabase-auth.ts';
 import { generateMeaningfulPassword } from '../../shared/random-credentials.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { saveActiveSession } from './cloud-sync.ts';
-import { isAuthenticated } from './study-session.ts';
+import { isAuthenticated, isGuest } from './study-session.ts';
 
 export interface AutoSignupCredentials {
   username: string;
@@ -62,7 +62,9 @@ async function pickAvailableUsername(): Promise<string> {
  * anlamlı rastgele ID + anlamlı sayısal şifreyle (ad-soyad boş) otomatik kayıt yapar.
  */
 export async function autoRegisterFromQrIfNeeded(): Promise<boolean> {
-  if (autoSignupInFlight || isAuthenticated() || !hasPendingQrEntry()) return false;
+  const hasStoredSession = Boolean(readString(StorageKeys.AUTH_SESSION))
+    || Boolean(readSessionJson(StorageKeys.AUTH_SESSION, (v): v is object => Boolean(v && typeof v === 'object')));
+  if (autoSignupInFlight || isAuthenticated() || isGuest() || hasStoredSession || !hasPendingQrEntry()) return false;
   autoSignupInFlight = true;
   setBusyOverlay(true, 'Hesabın hazırlanıyor…');
   try {

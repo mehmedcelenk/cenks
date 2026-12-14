@@ -2,6 +2,8 @@ import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { updateActiveAccountCredentials } from '../../data/account-update.ts';
 import { validateNamePartInput, validatePasswordInput, validateUsernameInput } from '../../data/auth-errors.ts';
 import { escapeHtml } from '../../shared/escape.ts';
+import { writeString } from '../../app/storage.ts';
+import { StorageKeys } from '../../shared/storage-keys.ts';
 import { ensureFreshSession, saveActiveSession } from './cloud-sync.ts';
 import {
   clearPendingOnboardingCreds,
@@ -141,14 +143,14 @@ export async function advanceOnboarding(skip: boolean, onRender: () => void, onD
     if (!res.ok) { errorText = res.error || 'Kaydedilemedi.'; return; }
     if (res.username) updatePendingOnboardingCreds({ username: res.username });
     if (payload.newPassword) updatePendingOnboardingCreds({ password: payload.newPassword });
-    saveActiveSession({
-      ...session,
-      user: {
-        ...session.user,
-        username: res.username ?? session.user.username,
-        displayName: res.displayName ?? session.user.displayName,
-      },
-    }, false);
+    const nextUser = {
+      ...session.user,
+      username: res.username ?? session.user.username,
+      displayName: res.displayName ?? session.user.displayName,
+    };
+    saveActiveSession({ ...session, user: nextUser });
+    writeString(StorageKeys.USER_NAME, nextUser.displayName || nextUser.username || '');
+    document.dispatchEvent?.(new CustomEvent('auth:profile-updated'));
     moveNext();
   } finally {
     busy = false;

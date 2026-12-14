@@ -1,4 +1,4 @@
-import { state } from './state.ts';
+import { state, notifyStateChange } from './state.ts';
 import { readString, writeString } from './storage.ts';
 import { isInstitutionalStaff } from '../shared/entitlements.ts';
 import { StorageKeys } from '../shared/storage-keys.ts';
@@ -32,10 +32,18 @@ function setPoints(next: number): number {
   return clamped;
 }
 
+export function setPointsFromCloud(next: number): number {
+  const clamped = Math.max(0, Math.round(next));
+  writeString(StorageKeys.AI_POINTS, String(clamped));
+  updatePointsUI();
+  return clamped;
+}
+
 export function addPoints(amount: number): number {
   if (amount <= 0 || hasUnlimitedPoints()) return getPoints();
   const next = setPoints(getPoints() + amount);
   updatePointsUI(amount);
+  notifyStateChange('progress:changed');
   return next;
 }
 
@@ -45,6 +53,7 @@ export function spendPoints(amount: number): boolean {
   if (current < amount) return false;
   setPoints(current - amount);
   updatePointsUI(-amount);
+  notifyStateChange('progress:changed');
   return true;
 }
 

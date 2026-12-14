@@ -9,16 +9,13 @@ import {
   renderBatchFeedHtml,
   renderBatchMembersHtml,
   type BatchOverviewData,
+  type RoomControlSettings,
 } from './multi-room-overview.ts';
-import type { OpenRoom } from '../../data/classroom.ts';
+export type { RoomControlSettings } from './multi-room-overview.ts';
+import { ensureFreshSession } from '../../app/auth-bridge.ts';
+import { classroomRpc, type OpenRoom } from '../../data/classroom.ts';
 
 const ROOM_SETTINGS_KEY = StorageKeys.CLASSROOM_ROOM_SETTINGS;
-
-export interface RoomControlSettings {
-  readonly allowanceMin?: number;
-  readonly reportResetAt?: number;
-  readonly breakUntil?: number | null;
-}
 
 type SettingsMap = Record<string, RoomControlSettings>;
 type BatchTab = 'feed' | 'members' | 'manage';
@@ -65,7 +62,7 @@ export function renderBatchControlBarHtml(
   const bodyHtml = activeTab === 'feed'
     ? (loading ? '<div class="exit-log-empty">Yükleniyor…</div>' : renderBatchFeedHtml(overview.events))
     : activeTab === 'members'
-      ? (loading ? '<div class="exit-log-empty">Yükleniyor…</div>' : renderBatchMembersHtml(overview.members))
+      ? (loading ? '<div class="exit-log-empty">Yükleniyor…</div>' : renderBatchMembersHtml(overview.members, overview.events, getRoomControlSettings))
       : `
         <div class="batch-ctrl-actions">
           <button type="button" class="room-ctrl-pill" data-batch-action="reset-timer" ${dis}>Süreyi Sıfırla</button>
@@ -156,6 +153,22 @@ export function initBatchRoomControls(onRefreshActive: () => void): void {
         else batchSelectedRoomIds.add(id);
         paint();
         void refreshOverview();
+      });
+    });
+
+    slot.querySelectorAll<HTMLButtonElement>('[data-batch-kick-user]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const roomId = btn.dataset.batchKickRoom;
+        const userId = btn.dataset.batchKickUser;
+        if (!roomId || !userId) return;
+        btn.disabled = true;
+        const auth = await ensureFreshSession();
+        if (!auth) { btn.disabled = false; return; }
+        await classroomRpc(auth, 'kick_room_member', { p_room_id: roomId, p_target_user_id: userId }).catch(() => {});
+        batchOverview = { ...batchOverview, members: batchOverview.members.filter(m => !(m.roomId === roomId && m.userId === userId)) };
+        paint();
+        onRefreshActive();
+        setStatus('Katılımcı sınıftan çıkarıldı ✓');
       });
     });
 

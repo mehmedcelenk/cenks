@@ -5,6 +5,7 @@ export interface UserProgressData {
   eliminatedChoices?: Record<string, string[]>;
   responsibleCourses?: Record<string, string[]>;
   stars?: number;
+  points?: number;
   lastSession?: Record<string, unknown>;
 }
 
@@ -28,6 +29,7 @@ export function parseProgressRow(value: unknown): UserProgressData | null {
   const eliminated = value.eliminated_choices ?? {};
   const responsibleCourses = value.responsible_courses ?? {};
   const rawStars = value.stars ?? 0;
+  const rawPoints = value.ai_points;
   const lastSession = value.last_session ?? undefined;
   if (!isRecord(choices) || !Object.values(choices).every(v => typeof v === 'string')
     || !Array.isArray(starred) || !starred.every(Number.isSafeInteger)
@@ -35,6 +37,7 @@ export function parseProgressRow(value: unknown): UserProgressData | null {
     || !isRecord(eliminated) || !Object.values(eliminated).every(v => Array.isArray(v) && v.every(item => typeof item === 'string'))
     || !isResponsibleCoursesMap(responsibleCourses)
     || typeof rawStars !== 'number' || !Number.isSafeInteger(rawStars) || rawStars < 0
+    || (rawPoints !== undefined && rawPoints !== null && (typeof rawPoints !== 'number' || !Number.isSafeInteger(rawPoints) || rawPoints < 0))
     || (lastSession !== undefined && !isRecord(lastSession))) return null;
   return {
     choices: choices as Record<string, string>,
@@ -43,6 +46,7 @@ export function parseProgressRow(value: unknown): UserProgressData | null {
     eliminatedChoices: eliminated as Record<string, string[]>,
     responsibleCourses,
     stars: rawStars,
+    points: typeof rawPoints === 'number' ? rawPoints : undefined,
     lastSession,
   };
 }
