@@ -2,8 +2,14 @@ import { getAggregatedTopics } from './topic-model.js';
 import { state, store, onStateChange, notifyStateChange } from '../../app/state.ts';
 import { getCondensedCourseCode, matchesSubject } from '../../data/subjects.js';
 import { getProgramSubjectList } from './selection-model.ts';
-import { getExamPeriodsForSelection, renderExamPeriodsHtml, selectExamPeriodFromDrawer } from './exam-periods.ts';
 import { renderTopicsTreeHtml } from './topics-tree.ts';
+import {
+  clearMultiFilters,
+  getActiveMultiFilters,
+  renderMultiFilterPanelHtml,
+  setActiveSortMode,
+  toggleMultiFilter,
+} from '../booklet/multi-filter.ts';
 
 let currentDrawerTab = 'periods';
 
@@ -65,31 +71,48 @@ export function renderDrawerTopics() {
   if (allBtn) allBtn.style.opacity = '1';
 
   if (currentDrawerTab === 'periods') {
-    const examPeriods = getExamPeriodsForSelection();
+    const activeFilters = getActiveMultiFilters();
     if (headerLbl) {
-      headerLbl.textContent = state.selectedExamPeriod
-        ? `Seçili Sınav: ${state.selectedExamPeriod}`
-        : `Çıkmış Sınav Dönemleri (${examPeriods.length}):`;
+      headerLbl.textContent = activeFilters.size > 0
+        ? `Filtreler (${activeFilters.size} seçili)`
+        : 'Filtreler & Sıralama';
     }
     if (allBtn) {
-      allBtn.textContent = state.selectedExamPeriod ? 'Tüm Dönemleri Aç' : 'Tümünü Aç';
+      allBtn.textContent = activeFilters.size > 0 ? 'Filtreleri Temizle' : 'Tüm Soruları Aç';
       allBtn.onclick = function() {
-        selectExamPeriodFromDrawer(null);
+        if (activeFilters.size > 0) {
+          clearMultiFilters();
+          renderDrawerTopics();
+          notifyStateChange('booklet:refresh');
+        } else {
+          loadAllTopicsToBooklet();
+        }
       };
     }
     if (container) {
-      if (examPeriods.length === 0) {
-        container.innerHTML = '<div style="padding:14px; text-align:center; color:var(--paper-text-muted); font-size:12px;">Bu ders için sınav dönemi bulunamadı.</div>';
-      } else {
-        container.innerHTML = renderExamPeriodsHtml(examPeriods);
-        container.querySelectorAll('[data-select-exam-period]').forEach(el => {
-          el.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const periodKey = el.getAttribute('data-select-exam-period');
-            selectExamPeriodFromDrawer(periodKey || null);
-          });
+      container.innerHTML = renderMultiFilterPanelHtml();
+      container.querySelectorAll('[data-multi-filter]').forEach(el => {
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          const key = el.getAttribute('data-multi-filter');
+          if (key) {
+            toggleMultiFilter(key);
+            renderDrawerTopics();
+            notifyStateChange('booklet:refresh');
+          }
         });
-      }
+      });
+      container.querySelectorAll('[data-multi-sort]').forEach(el => {
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          const mode = el.getAttribute('data-multi-sort');
+          if (mode) {
+            setActiveSortMode(mode);
+            renderDrawerTopics();
+            notifyStateChange('booklet:refresh');
+          }
+        });
+      });
     }
     return;
   }

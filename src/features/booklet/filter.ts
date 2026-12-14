@@ -101,6 +101,10 @@ export function setUnifiedMode(mode: UnifiedMode): void {
     showInstitutionalUpgradeNotice('course_analytics');
     return;
   }
+  if (mode !== 'notes' && state.selectedCourses.size === 0 && !state.currentSubject) {
+    document.querySelector<HTMLElement>('[data-action="open-subject-drawer"]')?.click();
+    return;
+  }
   if (mode !== 'all' && typeof document !== 'undefined' && document.body.classList.contains('welcome-active')) {
     notifyStateChange('subjects:drawer-opened');
   }
