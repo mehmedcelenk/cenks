@@ -52,7 +52,9 @@ export async function setSubject(subj, preferredCourses) {
   store.clearSelectedTopicKeys();
   store.setSelectedExamPeriod(null);
   store.setActiveSearchFilter('');
-  store.setBookletFilterMode('all');
+  if (state.bookletFilterMode !== 'rematch' && state.bookletFilterMode !== 'starred' && state.bookletFilterMode !== 'review') {
+    store.setBookletFilterMode('all');
+  }
   notifyStateChange('filter:updated');
 
   const normalContainer = document.getElementById('drawerNormalSelectorContainer');

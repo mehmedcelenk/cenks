@@ -1,3 +1,5 @@
+import { notifyStateChange } from './state.ts';
+
 declare const __APP_RELEASE__: string | undefined;
 const release = typeof __APP_RELEASE__ === 'string' ? __APP_RELEASE__ : '';
 const interval = 60 * 1000;
@@ -31,6 +33,8 @@ export function initAppUpdate(room: RoomStatus): void {
 
   async function reload(): Promise<void> {
     if (!available || busy()) return;
+    notifyStateChange('progress:changed', { delayMs: 0 });
+    await new Promise(resolve => setTimeout(resolve, 350));
     try {
       if ('caches' in window) {
         const keys = await window.caches.keys();

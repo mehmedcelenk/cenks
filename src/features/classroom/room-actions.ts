@@ -11,7 +11,8 @@ export async function kickRoomMember(targetUserId: string): Promise<void> {
   const auth = await ensureFreshSession();
   if (!auth) throw new Error('Oturumunuz sona erdi.');
   await classroomRpc(auth, 'kick_room_member', { p_room_id: room.roomId, p_target_user_id: targetUserId });
-  await roomService.refresh();
+  roomService.removeMemberOptimistically(targetUserId);
+  await roomService.refresh(false, true);
   showRoomToast('Katılımcı çıkarıldı', 'Üye sınıftan çıkarıldı.');
 }
 

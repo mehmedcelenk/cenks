@@ -1,3 +1,4 @@
+import { SUBJECTS, matchesSubject } from '../../data/subjects.js';
 import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { consumeRecoveryTokenFromLocation } from './auth-recovery.ts';
 import { canStudyLocally, enterGuestMode, isStudyGeneration } from './study-session.ts';
@@ -48,7 +49,10 @@ let dependencies: WelcomeDependencies;
 let transitionPending = false;
 let roomHomeScrollY: number | null = null;
 
-async function loadProgramSubject(): Promise<boolean> {
+async function loadProgramSubject(useResponsible = false): Promise<boolean> {
+  const resp = useResponsible ? (state.responsibleCourses[state.programMode] ?? []) : [];
+  const hit = resp.map(ders => SUBJECTS.find(s => matchesSubject({ ders }, s.id))).find(Boolean);
+  if (hit) return dependencies.loadSubject(hit.id, resp.filter(c => matchesSubject({ ders: c }, hit.id)));
   return dependencies.loadSubject(DEFAULT_SUBJECTS[state.programMode]);
 }
 
@@ -101,7 +105,7 @@ async function startMode(mode: 'all' | 'rematch', openDrawer = false, subjectId?
     ? startMode(mode, openDrawer, subjectId, preferredCourses) : resumeSavedSession()))) return;
   const generation = state.studyGeneration;
   await runWelcomeTransition(async () => {
-    const loaded = subjectId ? await dependencies.loadSubject(subjectId, preferredCourses) : await loadProgramSubject();
+    const loaded = subjectId ? await dependencies.loadSubject(subjectId, preferredCourses) : await loadProgramSubject(mode === 'rematch');
     if (!loaded) throw new Error('Ders yüklenemedi. Bağlantını kontrol edip yeniden dene.');
     if (!isStudyGeneration(generation)) return;
     dependencies.setUnifiedMode(mode);

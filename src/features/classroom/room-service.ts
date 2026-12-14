@@ -104,9 +104,15 @@ export class RoomService {
     }
   }
 
-  refresh(keepalive = false): Promise<void> {
-    if (this.flight) return this.flight;
-    if (!this.session) return Promise.resolve();
+  removeMemberOptimistically(userId: string): void {
+    if (!this.state.studentStats[userId]) return;
+    const nextStats = { ...this.state.studentStats }; delete nextStats[userId];
+    this.state = { ...this.state, studentStats: nextStats, participantCount: Math.max(0, this.state.participantCount - 1) };
+    this.notify();
+  }
+  async refresh(keepalive = false, force = false): Promise<void> {
+    if (this.flight) { await this.flight; if (!force) return; }
+    if (!this.session) return;
     this.stopTimer();
     const generation = this.generation;
     this.flight = this.poll(keepalive).finally(() => {
@@ -265,9 +271,7 @@ export class RoomService {
     if (this.state.isHost && this.state.reportEvents?.length) saveRoomReportEvents(snapshot.roomId, this.state.reportEvents);
     this.notify();
   }
-  private args(session: RoomSession): Record<string, unknown> {
-    return { p_room_id: session.roomId, p_connection_id: session.connectionId };
-  }
+  private args(session: RoomSession): Record<string, unknown> { return { p_room_id: session.roomId, p_connection_id: session.connectionId }; }
   private persistPending(): void {
     if (!this.session) return;
     this.storageFailed = !savePendingAnswers(this.session.userId, this.session.roomId, this.pending);
@@ -283,15 +287,9 @@ export class RoomService {
   }
   private notify(): void { for (const listener of this.listeners) listener(this.state); }
 }
-
 export const roomService = new RoomService();
-const disconnectIfOwnerChanged = () => {
-  if (roomService.getPeerId() && roomService.getPeerId() !== getActiveSession()?.user.id) roomService.disconnect();
-};
-onStateChange('auth:signout', payload => {
-  const auth = payload && typeof payload === 'object' && 'accessToken' in payload ? payload as AuthSession : undefined;
-  roomService.disconnect(auth);
-});
+const disconnectIfOwnerChanged = () => { if (roomService.getPeerId() && roomService.getPeerId() !== getActiveSession()?.user.id) roomService.disconnect(); };
+onStateChange('auth:signout', payload => { roomService.disconnect(payload && typeof payload === 'object' && 'accessToken' in payload ? payload as AuthSession : undefined); });
 onStateChange('study:changed', disconnectIfOwnerChanged);
 if (typeof window !== 'undefined') {
   window.addEventListener('online', () => { void roomService.refresh(); });

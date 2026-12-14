@@ -1,4 +1,5 @@
 import { readJson, writeJson, writeString } from '../../app/storage.ts';
+import { getPoints, INITIAL_POINTS, setPointsFromCloud } from '../../app/points.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { choices, type Choice } from '../../data/question.ts';
@@ -103,6 +104,7 @@ export async function saveCloudProgress(): Promise<boolean> {
       eliminatedChoices: Object.fromEntries(Object.entries(state.eliminatedChoices).map(([id, list]) => [id, [...list]])),
       responsibleCourses: Object.fromEntries(Object.entries(state.responsibleCourses).map(([prog, list]) => [prog, [...list]])),
       stars: state.waterStreak,
+      points: getPoints(),
       lastSession: readJson<Record<string, unknown> | null>(StorageKeys.RESUME_STATE,
         (v): v is Record<string, unknown> => typeof v === 'object' && v !== null, null) ?? undefined,
     };
@@ -145,8 +147,8 @@ if (typeof window !== 'undefined') {
 export async function handleSignOut(): Promise<void> {
   const session = getActiveSession();
   const generation = state.studyGeneration;
-  if (syncTimer) {
-    cancelCloudSync();
+  cancelCloudSync();
+  if (session && state.progressReady) {
     await saveCloudProgress();
   }
   if (!isStudyGeneration(generation)) return;
@@ -171,7 +173,6 @@ export async function syncCloudProgress(): Promise<void> {
   const unsubscribe = onStateChange('study:changed', () => controller.abort());
   const cloud = await fetchUserProgressFromSupabase(session, 5000, controller.signal).finally(unsubscribe);
   if (!cloud || !isStudyGeneration(generation)) return;
-  if (cloud.lastSession && !isSessionSnapshot(cloud.lastSession)) return;
 
   if (cloud.choices) {
     const parsedCloud = parseSavedChoicesValue(cloud.choices);
@@ -179,16 +180,12 @@ export async function syncCloudProgress(): Promise<void> {
   }
   if (cloud.starred && cloud.starred.length > 0) {
     const valid = cloud.starred.filter(Number.isSafeInteger);
-    if (state.starredQuestionIds.size === 0) {
-      store.setStarredQuestionIds(new Set(valid));
-    }
+    store.setStarredQuestionIds(new Set([...valid, ...state.starredQuestionIds]));
   }
   const isStaff = isInstitutionalStaff(state.organization);
   if (!isStaff && cloud.rematch && cloud.rematch.length > 0) {
     const valid = cloud.rematch.filter(Number.isSafeInteger);
-    if (state.rematchQuestionIds.size === 0) {
-      store.setRematchQuestionIds(new Set(valid));
-    }
+    store.setRematchQuestionIds(new Set([...valid, ...state.rematchQuestionIds]));
   }
   if (cloud.eliminatedChoices && typeof cloud.eliminatedChoices === 'object') {
     const finalElim: Record<number, Choice[]> = {};
@@ -218,7 +215,10 @@ export async function syncCloudProgress(): Promise<void> {
   if (!isStaff && typeof cloud.stars === 'number' && cloud.stars > state.waterStreak) {
     store.setWaterStreak(cloud.stars);
   }
-  if (cloud.lastSession && typeof cloud.lastSession === 'object' && !readJson(StorageKeys.RESUME_STATE, (v): v is Record<string, unknown> => typeof v === 'object' && v !== null, null)) {
+  if (!isStaff && typeof cloud.points === 'number' && (cloud.points > getPoints() || getPoints() === INITIAL_POINTS)) {
+    setPointsFromCloud(cloud.points);
+  }
+  if (cloud.lastSession && isSessionSnapshot(cloud.lastSession) && !readJson(StorageKeys.RESUME_STATE, (v): v is Record<string, unknown> => typeof v === 'object' && v !== null, null)) {
     writeJson(StorageKeys.RESUME_STATE, cloud.lastSession);
   }
 

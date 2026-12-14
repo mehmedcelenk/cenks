@@ -297,3 +297,4 @@ onStateChange('study:changed', () => {
 });
 
 registerAuthUiProvider({ isAuthenticated, showAuthModal });
+if (typeof document !== 'undefined') document.addEventListener('auth:profile-updated', () => updateAuthUiState());

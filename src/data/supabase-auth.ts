@@ -193,12 +193,10 @@ export async function signOutFromSupabase(accessToken: string, timeoutMs = 4000)
   }
 }
 
-let remoteResponsibleColumnMissing = false;
-let remoteStarsColumnMissing = false;
+const missingProgressColumns = new Set<string>();
 
 export function resetResponsibleColumnFallbackForTest(): void {
-  remoteResponsibleColumnMissing = false;
-  remoteStarsColumnMissing = false;
+  missingProgressColumns.clear();
 }
 
 export async function saveUserProgressToSupabase(
@@ -219,8 +217,9 @@ export async function saveUserProgressToSupabase(
     last_session: progress.lastSession ?? null,
     updated_at: new Date().toISOString(),
   };
-  if (!remoteResponsibleColumnMissing) baseRow.responsible_courses = progress.responsibleCourses ?? {};
-  if (!remoteStarsColumnMissing) baseRow.stars = progress.stars ?? 0;
+  if (!missingProgressColumns.has('responsible_courses')) baseRow.responsible_courses = progress.responsibleCourses ?? {};
+  if (!missingProgressColumns.has('stars')) baseRow.stars = progress.stars ?? 0;
+  if (!missingProgressColumns.has('ai_points') && typeof progress.points === 'number') baseRow.ai_points = progress.points;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -238,17 +237,16 @@ export async function saveUserProgressToSupabase(
   });
 
   try {
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < 4; attempt++) {
       const res = await postRow(baseRow);
       if (res.ok) return true;
       if (res.status !== 400) return false;
       const errText = await res.text().catch(() => '');
       let dropped = false;
-      if (!remoteResponsibleColumnMissing && errText.includes('responsible_courses')) {
-        remoteResponsibleColumnMissing = true; delete baseRow.responsible_courses; dropped = true;
-      }
-      if (!remoteStarsColumnMissing && errText.includes('stars')) {
-        remoteStarsColumnMissing = true; delete baseRow.stars; dropped = true;
+      for (const col of ['responsible_courses', 'stars', 'ai_points']) {
+        if (!missingProgressColumns.has(col) && errText.includes(col)) {
+          missingProgressColumns.add(col); delete baseRow[col]; dropped = true;
+        }
       }
       if (!dropped) return false;
     }

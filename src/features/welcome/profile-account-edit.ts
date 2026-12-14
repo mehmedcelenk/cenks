@@ -7,6 +7,8 @@ import { fetchMyAvatar, saveMyAvatar } from '../../data/avatar.ts';
 import { AVATAR_OPTIONS, renderAvatarSvg } from '../../shared/avatars.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { extractEditableFullName } from '../../shared/user-identity.ts';
+import { writeString } from '../../app/storage.ts';
+import { StorageKeys } from '../../shared/storage-keys.ts';
 import { ensureFreshSession, saveActiveSession } from './cloud-sync.ts';
 import { getActiveSession, isGuest } from './study-session.ts';
 
@@ -163,7 +165,9 @@ async function handleSaveAccountEdit(): Promise<void> {
       username: res.username ?? session.user.username,
       displayName: res.displayName ?? session.user.displayName,
     };
-    saveActiveSession({ ...session, user: nextUser }, false);
+    saveActiveSession({ ...session, user: nextUser });
+    writeString(StorageKeys.USER_NAME, nextUser.displayName || nextUser.username || '');
+    document.dispatchEvent?.(new CustomEvent('auth:profile-updated'));
     document.dispatchEvent?.(new CustomEvent('online-room:opened'));
     activeField = 'none';
     statusMsg = '';

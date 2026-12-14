@@ -44,7 +44,7 @@ function effectiveAwayDuration(from: number, to: number, breaks: readonly BreakI
 const HOUR_MS = 60 * 60 * 1000;
 const MIN_AWAY_MS = 3_000;
 const IDLE_REPORT_MS = 5 * 60 * 1000;
-const DEFAULT_ALLOWANCE_MS = 3 * 60 * 1000;
+const DEFAULT_ALLOWANCE_MS = 5 * 60 * 1000;
 const SEVERITY_RANK: Readonly<Record<ReportSeverity, number>> = { critical: 2, warn: 1, good: 0 };
 
 function isExitEvent(type: RoomFeedItem['type']): boolean {

@@ -89,12 +89,13 @@ export function handleSelectOpticalBubble(qid: number, letter: Choice, sourceEl?
 /** Nihai cevabı işler ve UI'yi günceller */
 function applyFinalChoice(qid: number, choice: Choice, sourceEl?: HTMLElement | null): void {
   store.clearPendingChoice(qid);
-  const isReviewMode = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'rematch';
+  const isReviewOnly = state.bookletFilterMode === 'review';
+  const isRematchMode = state.bookletFilterMode === 'rematch';
   const q = state.bookletQuestions.find(item => item.id === qid)
     || state.allData.find(item => item.id === qid);
   const isCorrect = Boolean(q && choice === q.dogru_cevap);
 
-  if (isReviewMode) {
+  if (isReviewOnly) {
     reviewSessionAnswered.set(qid, choice);
     if (!isCorrect) {
       store.setUserMarkedChoice(qid, choice);
@@ -105,6 +106,10 @@ function applyFinalChoice(qid: number, choice: Choice, sourceEl?: HTMLElement | 
     }
     updateQuestionMarkUI(qid, choice, sourceEl);
     return;
+  }
+
+  if (isRematchMode) {
+    reviewSessionAnswered.set(qid, choice);
   }
 
   store.setUserMarkedChoice(qid, choice);
