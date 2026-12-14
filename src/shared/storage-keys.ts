@@ -40,6 +40,7 @@ export const StorageKeys = {
   PROGRESS_PREFIX: 'aol_progress_v1:',
   LEGACY_PROGRESS_OWNER: 'aol_legacy_progress_owner_v1',
   LEGACY_PROGRESS_COMPLETE: 'aol_legacy_progress_complete_v1',
+  CLASSROOM_ROOM_SETTINGS: 'aol_classroom_room_settings_v1',
 } as const;
 
 type FixedStorageKey = typeof StorageKeys[keyof typeof StorageKeys];

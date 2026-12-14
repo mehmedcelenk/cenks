@@ -5,12 +5,14 @@ import { formatVisibleRoomName } from '../../shared/user-identity.ts';
 import { buildExitReportInBounds, getSessionStartMs, type BreakInterval } from './exit-report.ts';
 import { computeAutoBreakIntervals, isInsideLessonSlots, parseHhMm, type LessonSlot } from './lesson-schedule.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
+import { applyBatchRoomSettings, getRoomControlSettings } from './multi-room-control.ts';
 import type { FeedEventType, RoomFeedItem, RoomState } from './types.ts';
 
 const isLessonSlots = (v: unknown): v is LessonSlot[] =>
   Array.isArray(v) && v.every(x => !!x && typeof x === 'object' && typeof (x as LessonSlot).from === 'string' && typeof (x as LessonSlot).to === 'string');
 
 let reportAllowanceMin = 15;
+let reportResetAt = 0;
 let breakMin = 10;
 let breakIntervals: BreakInterval[] = [];
 let lessonSlots: LessonSlot[] = readJson(StorageKeys.CLASSROOM_LESSON_SLOTS, isLessonSlots, []);
@@ -106,9 +108,15 @@ function bindMinuteWheel(el: HTMLElement, getVal: () => number, onChange: (next:
 export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = false): void {
   const list = document.getElementById('teacherStatsList');
   const now = Date.now();
+  const saved = getRoomControlSettings(state.roomId);
+  const effectiveResetAt = Math.max(reportResetAt, saved.reportResetAt ?? 0);
+  const effectiveAllowance = saved.allowanceMin ?? reportAllowanceMin;
   const autoBreaks = computeAutoBreakIntervals(getSessionStartMs(state, now), now, lessonSlots);
-  const allBreaks = [...breakIntervals, ...autoBreaks];
-  const rows = buildExitReportInBounds(state, 0, now, Math.max(1, reportAllowanceMin) * 60_000, true, allBreaks);
+  const batchBreak: BreakInterval[] = saved.breakUntil && saved.breakUntil > effectiveResetAt
+    ? [{ from: Math.max(effectiveResetAt, saved.breakUntil - 10 * 60_000), to: saved.breakUntil }]
+    : [];
+  const allBreaks = [...breakIntervals, ...batchBreak, ...autoBreaks];
+  const rows = buildExitReportInBounds(state, effectiveResetAt, now, Math.max(1, effectiveAllowance) * 60_000, true, allBreaks);
   const reportMap = new Map(rows.map(r => [r.userId, r]));
   if (list) list.innerHTML = renderLeaderboardHtml(Object.values(state.studentStats), selfUserId, canKick, reportMap);
   if (!breakActive && lessonSlots.length > 0) {
@@ -121,8 +129,23 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
       settingsBound = true;
       const allowWheel = document.getElementById('roomAllowanceWheel');
       const breakWheel = document.getElementById('roomBreakWheel');
-      if (allowWheel) bindMinuteWheel(allowWheel, () => reportAllowanceMin, v => { reportAllowanceMin = v; updateTeacherStats(state, selfUserId, canKick); });
+      if (allowWheel) bindMinuteWheel(allowWheel, () => reportAllowanceMin, v => {
+        reportAllowanceMin = v;
+        if (state.roomId) applyBatchRoomSettings([state.roomId], { allowanceMin: v });
+        updateTeacherStats(state, selfUserId, canKick);
+      });
       if (breakWheel) bindMinuteWheel(breakWheel, () => breakMin, v => { breakMin = v; });
+      document.getElementById('btnResetReportWindow')?.addEventListener('click', () => {
+        reportResetAt = Date.now();
+        breakIntervals = [];
+        if (state.roomId) applyBatchRoomSettings([state.roomId], { reportResetAt, breakUntil: null });
+        updateTeacherStats(state, selfUserId, canKick);
+        const btn = document.getElementById('btnResetReportWindow');
+        if (btn) {
+          btn.textContent = 'Sıfırlandı ✓';
+          setTimeout(() => { btn.textContent = 'Süreyi Sıfırla'; }, 1600);
+        }
+      });
 
       const toggleBtn = document.getElementById('btnWheelBreakToggle');
       const statusEl = document.getElementById('roomBreakStatus');

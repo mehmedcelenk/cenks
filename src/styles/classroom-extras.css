@@ -279,3 +279,12 @@ body.in-room .guest-study-status, body.in-room .online-org-tip { display: none !
 .online-teacher-slot .btn-send-announcement {
   width: 44px; min-height: 44px; padding: 0; border-radius: 14px; display: grid; place-items: center;
 }
+
+.batch-ctrl-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--paper-text) 9%, transparent); background: color-mix(in srgb, var(--paper-bg) 88%, transparent); }
+.batch-ctrl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.batch-ctrl-title { font-size: 12.5px; font-weight: 800; color: var(--paper-text); }
+.batch-ctrl-rooms, .batch-ctrl-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.batch-room-chip { min-height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--paper-text) 14%, transparent); background: color-mix(in srgb, var(--paper-text) 5%, transparent); color: var(--paper-text); font-size: 12px; font-weight: 650; cursor: pointer; }
+.batch-room-chip.is-active { border-color: var(--brand-accent); background: color-mix(in srgb, var(--brand-accent) 16%, transparent); color: var(--brand-accent); }
+.batch-ctrl-status { margin: 0; font-size: 12px; font-weight: 650; color: #10b981; }
+.batch-ctrl-status:empty { display: none; }

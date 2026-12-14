@@ -65,6 +65,7 @@ export function ensureOnlineRoomModal(): HTMLElement | null {
                   <strong class="rw-main" data-rw-cur>15 dk</strong>
                   <span class="rw-side" data-rw-next>16</span>
                 </div>
+                <button type="button" class="room-ctrl-pill" id="btnResetReportWindow" title="Rapor ve çıkış sürelerini şu andan başlat">Süreyi Sıfırla</button>
               </div>
               <div class="room-ctrl-row">
                 <span class="room-ctrl-label">Teneffüs</span>
@@ -102,6 +103,7 @@ export function ensureOnlineRoomModal(): HTMLElement | null {
         <div class="online-room-list" id="onlineOpenRoomsList" aria-live="polite"></div>
         <p class="online-room-error" id="onlineRoomError" role="alert" aria-live="polite"></p>
       </section>
+      <div id="onlineBatchControlSlot" hidden></div>
       <div id="onlineOrgSection"></div>
     </div>
   `;

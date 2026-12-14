@@ -1,4 +1,5 @@
 import { updateTeacherFeed, updateTeacherStats } from './teacher-view.ts';
+import { initBatchRoomControls } from './multi-room-control.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import { consumePendingRoomJoinFromUrl, peekPendingRoomJoin, takePendingRoomJoin } from './room-qr.ts';
 import { isAuthenticated, showAuthModal } from '../../app/auth-bridge.ts';
@@ -56,6 +57,7 @@ export function initRoomFeature(): void {
     if (isAuthenticated()) maybeShowPushOptInBar();
   });
   document.addEventListener?.('online-room:opened', () => renderRoom(roomService.getState()));
+  initBatchRoomControls(() => renderRoom(roomService.getState()));
   roomService.subscribe(renderRoom);
   void tryAutoJoinPendingRoom();
   void syncPushButtonState();
