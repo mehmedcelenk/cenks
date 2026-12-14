@@ -284,3 +284,13 @@ body.is-institutional-staff .online-room-footer { display: none; }
   color: var(--paper-text);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 }
+
+.ps-ident-fields { width: min(320px, 100%); display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.ps-ident-row {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 38px; padding: 6px 12px;
+  border-radius: 12px; border: 1px solid color-mix(in srgb, var(--paper-text) 10%, transparent);
+  background: color-mix(in srgb, var(--paper-text) 4%, transparent); color: var(--paper-text);
+  font-size: 13.5px; text-align: left; cursor: pointer;
+}
+.ps-ident-k { min-width: 52px; font-weight: 600; color: var(--paper-text-muted); }
+.ps-ident-v { flex: 1; font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

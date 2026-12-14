@@ -52,7 +52,7 @@ export function renderOrgSearchResultsHtml(
     const sent = requestedOrgId === org.id;
     return `<li class="ps-org-member-row">
       <span class="ps-org-member-name">${escapeHtml(org.name)}</span>
-      <button type="button" class="ps-link-btn ps-org-action-btn" data-action="org-send-join-request" data-org-id="${escapeHtml(org.id)}" ${busy || sent ? 'disabled' : ''}>${sent ? '✓' : 'Katıl'}</button>
+      <button type="button" class="ps-link-btn ps-org-action-btn" data-action="org-send-join-request" data-org-id="${escapeHtml(org.id)}" ${busy || sent ? 'disabled' : ''}>${sent ? 'İstek Gönderildi ✓' : 'Katılma İsteği'}</button>
     </li>`;
   }).join('');
 }
@@ -62,8 +62,13 @@ function renderStudentTip(ui: OrganizationCardUiState): string {
   const statusHtml = ui.statusMessage
     ? `<p class="ps-org-status" role="status" aria-live="polite">${escapeHtml(ui.statusMessage)}</p>`
     : '';
+  const orgRows = renderOrgSearchResultsHtml(ui.searchResults ?? [], ui.requestedOrgId, ui.busy);
+  const orgListHtml = orgRows
+    ? `<div class="ps-org-members-box" style="margin-bottom:10px;"><span class="ps-section-label">KURUMLAR</span><ul class="ps-org-members-list">${orgRows}</ul></div>`
+    : '';
   return `
     <div class="online-org-tip" data-role="profile-org-section">
+      ${orgListHtml}
       ${statusHtml}
       <p class="online-org-tip-text">
         <button type="button" class="online-org-tip-link" data-action="org-open-upgrade">Kurumsal planı incele →</button>

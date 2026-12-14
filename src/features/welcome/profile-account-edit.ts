@@ -80,8 +80,12 @@ export function renderAccountInlineEditorHtml(): string {
 
   if (activeField === 'name') {
     const current = extractEditableFullName(session.user.displayName, session.user.username);
+    const parts = current ? current.split(/\s+/) : [];
+    const curLast = parts.length > 1 ? parts[parts.length - 1] : '';
+    const curFirst = parts.length > 1 ? parts.slice(0, -1).join(' ') : (parts[0] || '');
     return `<div class="ps-inline-edit-box">
-      <input id="psEditFullName" class="ps-inline-input" type="text" maxlength="60" value="${escapeHtml(current)}" placeholder="Ad Soyad" aria-label="Ad Soyad" ${disabled}>
+      <input id="psEditFirstName" class="ps-inline-input" type="text" maxlength="30" value="${escapeHtml(curFirst)}" placeholder="Ad" aria-label="Ad" ${disabled}>
+      <input id="psEditLastName" class="ps-inline-input" type="text" maxlength="30" value="${escapeHtml(curLast)}" placeholder="Soyad" aria-label="Soyad" ${disabled}>
       ${errHtml}${okHtml}
       <div class="ps-inline-actions">
         <button type="button" class="ps-inline-cancel" data-action="profile-cancel-account-edit" ${disabled}>Vazgeç</button>
@@ -124,8 +128,10 @@ async function handleSaveAccountEdit(): Promise<void> {
 
   const payload: { newFullName?: string; newUsername?: string; newPassword?: string } = {};
   if (activeField === 'name') {
-    const val = (document.getElementById('psEditFullName') as HTMLInputElement | null)?.value.trim() || '';
-    if (val.length < 3) { errorMsg = 'Ad Soyad en az 3 karakter olmalıdır.'; rerenderCb?.(); return; }
+    const first = (document.getElementById('psEditFirstName') as HTMLInputElement | null)?.value.trim() || '';
+    const last = (document.getElementById('psEditLastName') as HTMLInputElement | null)?.value.trim() || '';
+    const val = [first, last].filter(Boolean).join(' ').trim();
+    if (!first || !last) { errorMsg = 'Lütfen hem Ad hem Soyad gir.'; rerenderCb?.(); return; }
     payload.newFullName = val;
   } else if (activeField === 'username') {
     const val = (document.getElementById('psEditUsername') as HTMLInputElement | null)?.value || '';
@@ -158,6 +164,7 @@ async function handleSaveAccountEdit(): Promise<void> {
       displayName: res.displayName ?? session.user.displayName,
     };
     saveActiveSession({ ...session, user: nextUser }, false);
+    document.dispatchEvent?.(new CustomEvent('online-room:opened'));
     activeField = 'none';
     statusMsg = '';
   } finally {

@@ -79,13 +79,17 @@ function renderHero(): string {
   const initialsSource = guest ? 'M' : (fullName || username || 'K');
   const initials = initialsSource.trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toLocaleUpperCase('tr-TR') ?? '').join('');
 
-  const nameHtml = guest
-    ? `<h2 class="ps-hero-name" id="profileUserNameDisplay">Misafir</h2>`
-    : `<button type="button" class="ps-hero-name ps-hero-edit-btn" id="profileUserNameDisplay" data-action="profile-edit-account" data-field="name" title="Ad Soyad düzenle"><span>${escapeHtml(fullName || username || 'Kullanıcı')}</span>${CHEVRON_SVG}</button>`;
+  const parts = fullName ? fullName.trim().split(/\s+/) : [];
+  const lastName = parts.length > 1 ? parts[parts.length - 1] : '';
+  const firstName = parts.length > 1 ? parts.slice(0, -1).join(' ') : (parts[0] || '');
 
-  const handleChip = username
-    ? `<button type="button" class="ps-handle-chip" data-action="profile-edit-account" data-field="username" title="Kullanıcı adını düzenle"><span>@${escapeHtml(username)}</span>${CHEVRON_SVG}</button>`
-    : (guest ? `<span class="ps-hero-sub">Cihazında yerel kayıtlı</span>` : '');
+  const identityCard = guest
+    ? `<h2 class="ps-hero-name" id="profileUserNameDisplay">Misafir</h2><div class="ps-hero-meta"><span class="ps-hero-sub">Cihazında yerel kayıtlı</span></div>`
+    : `<div class="ps-ident-fields" id="profileUserNameDisplay">
+        <button type="button" class="ps-ident-row" data-action="profile-edit-account" data-field="name" title="Ad düzenle"><span class="ps-ident-k">Ad:</span><strong class="ps-ident-v">${escapeHtml(firstName || '—')}</strong>${CHEVRON_SVG}</button>
+        <button type="button" class="ps-ident-row" data-action="profile-edit-account" data-field="name" title="Soyad düzenle"><span class="ps-ident-k">Soyad:</span><strong class="ps-ident-v">${escapeHtml(lastName || '—')}</strong>${CHEVRON_SVG}</button>
+        <button type="button" class="ps-ident-row" data-action="profile-edit-account" data-field="username" title="ID düzenle"><span class="ps-ident-k">ID:</span><strong class="ps-ident-v">${username ? `@${escapeHtml(username)}` : '—'}</strong>${CHEVRON_SVG}</button>
+      </div>`;
 
   const avatarId = guest ? null : getActiveAvatarId();
   const avatarInner = avatarId
@@ -100,8 +104,7 @@ function renderHero(): string {
 
   return `<section class="ps-hero">
     ${avatarRing}
-    ${nameHtml}
-    <div class="ps-hero-meta">${handleChip}</div>
+    ${identityCard}
     ${heroInlineEditor}
     ${renderAvatarPickerHtml()}
   </section>`;

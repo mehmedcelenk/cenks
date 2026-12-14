@@ -3,6 +3,7 @@ import { canUseInstitutionalFeature, isInstitutionalStaff } from '../../shared/e
 import { LIBRARY_CATALOG_ENABLED } from '../../shared/library-catalog-config.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
 import { matchesSubject } from '../../data/subjects.js';
+import { preloadResponsibleSubjects } from './multi-filter.ts';
 import { Question } from '../../data/question.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { getQuestionInstitutionMetrics, getQuestionRoomMetrics } from '../../shared/question-filter.ts';
@@ -101,7 +102,10 @@ export function setUnifiedMode(mode: UnifiedMode): void {
     showInstitutionalUpgradeNotice('course_analytics');
     return;
   }
-  if (mode !== 'notes' && state.selectedCourses.size === 0 && !state.currentSubject) {
+  if (mode === 'rematch' || mode === 'starred') {
+    preloadResponsibleSubjects(state, () => { updateUnifiedToggleUI(); updateBookletQuestions(); });
+  }
+  if (mode !== 'notes' && mode !== 'rematch' && mode !== 'starred' && state.selectedCourses.size === 0 && !state.currentSubject) {
     document.querySelector<HTMLElement>('[data-action="open-subject-drawer"]')?.click();
     return;
   }
