@@ -39,7 +39,7 @@ export function handleSelectOpticalBubble(qid: number, letter: Choice, sourceEl?
     }
     return;
   }
-  const isReviewMode = state.bookletFilterMode === 'review';
+  const isReviewMode = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'rematch';
   // Tekrar modunda önceden doğru çözülen sorular bu oturumda bir kez yeniden sınanabilir.
   if (isReviewMode) {
     if (reviewSessionAnswered.has(qid)) {
@@ -89,7 +89,7 @@ export function handleSelectOpticalBubble(qid: number, letter: Choice, sourceEl?
 /** Nihai cevabı işler ve UI'yi günceller */
 function applyFinalChoice(qid: number, choice: Choice, sourceEl?: HTMLElement | null): void {
   store.clearPendingChoice(qid);
-  const isReviewMode = state.bookletFilterMode === 'review';
+  const isReviewMode = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'rematch';
   const q = state.bookletQuestions.find(item => item.id === qid)
     || state.allData.find(item => item.id === qid);
   const isCorrect = Boolean(q && choice === q.dogru_cevap);

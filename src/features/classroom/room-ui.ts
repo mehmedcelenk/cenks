@@ -22,7 +22,7 @@ let actionError = '';
 let lastFocusedQuestionId: number | null = null;
 
 function canManageRoom(room: RoomState): boolean {
-  return room.isHost && canUseInstitutionalFeature(appState.organization, 'classroom_manage');
+  return Boolean(room.roomId) && canUseInstitutionalFeature(appState.organization, 'classroom_manage');
 }
 
 export function initRoomFeature(): void {
