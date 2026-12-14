@@ -62,9 +62,10 @@ export const onRequestPost = async (context: { request: Request; env: Env }): Pr
   const userIds = [...new Set(members.map(m => m.user_id).filter(id => id && id !== sender.id))];
   if (userIds.length === 0) return json({ ok: true, sent: 0 });
 
-  const inFilter = `(${userIds.map(id => `"${id}"`).join(',')})`;
+  const inFilter = `(${userIds.filter(id => /^[0-9a-f-]{36}$/i.test(id)).join(',')})`;
+  if (inFilter === '()') return json({ ok: true, sent: 0 });
   const subRes = await fetch(
-    `${url}/rest/v1/push_subscriptions?select=user_id,endpoint,p256dh,auth&user_id=in.${encodeURIComponent(inFilter)}`,
+    `${url}/rest/v1/push_subscriptions?select=user_id,endpoint,p256dh,auth&user_id=in.${inFilter}`,
     { headers },
   );
   const subs = (await subRes.json().catch(() => [])) as SubRow[];

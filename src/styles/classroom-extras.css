@@ -194,6 +194,27 @@ body.in-room .guest-study-status, body.in-room .online-org-tip { display: none !
   background: color-mix(in srgb, var(--paper-text) 4%, transparent); display: flex; flex-direction: column; gap: 8px;
 }
 .room-settings-title { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--paper-text); }
+.student-stat-row.is-sev-critical { border-color: #ef4444 !important; }
+.student-stat-row.is-sev-warn { border-color: #eab308 !important; }
+.student-stat-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; cursor: pointer; }
+.student-stat-summary::-webkit-details-marker { display: none; }
+.stat-more-menu { position: relative; }
+.stat-more-btn { list-style: none; width: 30px; height: 30px; padding: 0; display: inline-grid; place-items: center; }
+.stat-more-btn::-webkit-details-marker { display: none; }
+.stat-more-pop {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; min-width: 120px; padding: 6px;
+  border-radius: 12px; border: 1px solid var(--paper-border); background: var(--paper-bg);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.28); display: flex; flex-direction: column; gap: 4px;
+}
+.stat-more-pop button { width: 100%; justify-content: flex-start; gap: 6px; padding: 6px 8px; font-size: 12px; }
+.room-wheel-row { display: flex; align-items: center; gap: 12px; }
+.room-wheel {
+  display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--paper-border); background: color-mix(in srgb, var(--paper-text) 5%, transparent);
+  cursor: ew-resize; user-select: none; touch-action: none;
+}
+.rw-side { font-size: 13px; color: var(--paper-text-muted); opacity: 0.45; min-width: 18px; text-align: center; cursor: pointer; }
+.rw-main { font-size: 19px; font-weight: 800; color: var(--brand-accent); min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
 .room-settings-desc { margin: 0; font-size: 12px; line-height: 1.45; color: var(--paper-text-muted); }
 .teacher-drawer-tools .btn-leave-room,
 .teacher-drawer-tools .btn-close-room { display: inline-flex; align-items: center; justify-content: center; padding: 5px 8px; }

@@ -246,38 +246,34 @@
       </div>
       <div class="room-tab-content" id="roomTabContentStats" style="display:none;">
         <div class="room-stats-list" id="teacherStatsList"></div>
-        <div class="room-stats-list" id="teacherReportList" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--paper-border);"></div>
       </div>
       <div class="room-tab-content" id="roomTabContentSettings" style="display:none;">
         <div class="room-settings-box">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-            <p class="room-settings-title" style="margin:0;">Çıkma Hakkı</p>
-            <strong id="roomAllowanceVal" style="font-size:13px;color:var(--brand-accent);">15 dk</strong>
-          </div>
-          <div class="report-range-bar" role="group" aria-label="Çıkma hakkı seçimi">
-            <button type="button" class="btn-room-tool" data-allowance-min="1">1 dk</button>
-            <button type="button" class="btn-room-tool" data-allowance-min="5">5 dk</button>
-            <button type="button" class="btn-room-tool is-active" data-allowance-min="15">15 dk</button>
-            <button type="button" class="btn-room-tool" data-allowance-min="30">30 dk</button>
+          <div class="room-wheel-row">
+            <span class="room-settings-title" style="margin:0;">Hak:</span>
+            <div class="room-wheel" id="roomAllowanceWheel" data-wheel="allowance" data-val="15" tabindex="0" role="spinbutton" aria-label="Çıkma hakkı (dakika)" aria-valuenow="15" aria-valuemin="0" aria-valuemax="120">
+              <span class="rw-side" data-rw-prev>14</span>
+              <strong class="rw-main" data-rw-cur>15 dk</strong>
+              <span class="rw-side" data-rw-next>16</span>
+            </div>
           </div>
         </div>
         <div class="room-settings-box" style="margin-top:8px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-            <p class="room-settings-title" style="margin:0;">Teneffüs</p>
-            <span class="room-settings-desc" id="roomBreakStatus" style="margin:0;">Ders devam ediyor</span>
+          <div class="room-wheel-row">
+            <span class="room-settings-title" style="margin:0;">Tnfs:</span>
+            <div class="room-wheel" id="roomBreakWheel" data-wheel="break" data-val="10" tabindex="0" role="spinbutton" aria-label="Teneffüs süresi (dakika)" aria-valuenow="10" aria-valuemin="0" aria-valuemax="120">
+              <span class="rw-side" data-rw-prev>9</span>
+              <strong class="rw-main" data-rw-cur>10 dk</strong>
+              <span class="rw-side" data-rw-next>11</span>
+            </div>
+            <button type="button" class="btn-room-tool is-active" id="btnWheelBreakToggle" data-break-action="wheel">Başlat</button>
           </div>
-          <div class="report-range-bar" role="group" aria-label="Teneffüs kontrolü">
-            <button type="button" class="btn-room-tool" data-break-action="timed" data-break-min="5">5 dk</button>
-            <button type="button" class="btn-room-tool" data-break-action="timed" data-break-min="10">10 dk</button>
-            <button type="button" class="btn-room-tool" data-break-action="timed" data-break-min="15">15 dk</button>
-            <button type="button" class="btn-room-tool" data-break-action="start">Süresiz</button>
-            <button type="button" class="btn-room-tool is-active" data-break-action="end" hidden>Dersi Başlat</button>
-          </div>
+          <p class="room-settings-desc" id="roomBreakStatus" style="margin:6px 0 0;">Ders devam ediyor</p>
         </div>
       </div>
       <div class="room-announcement-box">
         <input type="text" id="inputBroadcastMsg" class="room-form-input" maxlength="280" placeholder="Sınıfa duyuru gönder…" aria-label="Sınıf duyurusu" autocomplete="off">
-        <button type="button" class="btn-send-announcement" data-action="send-broadcast-message">Gönder</button>
+        <button type="button" class="btn-send-announcement" data-action="send-broadcast-message" aria-label="Gönder" title="Gönder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/></svg></button>
       </div>
     </section>
   </div>
