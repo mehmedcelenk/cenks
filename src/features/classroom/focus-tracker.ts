@@ -11,6 +11,7 @@ let initialized = false;
 let wakeLock: { release?: () => Promise<void> } | null = null;
 let lastInteractionAt = Date.now();
 let isIdle = false;
+let isAway = false;
 let idleTimer: ReturnType<typeof setInterval> | null = null;
 
 async function syncWakeLock(active: boolean): Promise<void> {
@@ -36,7 +37,8 @@ async function syncWakeLock(active: boolean): Promise<void> {
  * çıkışlar rapor katmanında filtrelenir.
  */
 function markAwayImmediate(): void {
-  if (!FOCUS_TRACKING_ENABLED || !roomService.getState().roomId) return;
+  if (!FOCUS_TRACKING_ENABLED || !roomService.getState().roomId || isAway) return;
+  isAway = true;
   broadcastInstantPresence(false);
   roomService.setVisibility(false);
 }
@@ -52,7 +54,8 @@ function recordInteraction(): void {
 function markReturned(): void {
   recordInteraction();
   if (!document.hidden && roomService.getState().roomId) {
-    if (FOCUS_TRACKING_ENABLED) {
+    if (FOCUS_TRACKING_ENABLED && isAway) {
+      isAway = false;
       broadcastInstantPresence(true);
       roomService.setVisibility(true);
     }

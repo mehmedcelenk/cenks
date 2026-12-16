@@ -19,13 +19,13 @@ let activePointerId: number | null = null;
 
 let lastBoardOpenedTime = 0;
 
-export function openBoardFocusMode(questionId: number, event?: Event): void {
+export function openBoardFocusMode(questionId: number, event?: Event, fromClassroom = false): void {
   if (typeof document === 'undefined') return;
   if (event) {
     event.stopPropagation();
     event.preventDefault();
   }
-  if (!canUseInstitutionalFeature(state.organization, 'canvas')) {
+  if (!fromClassroom && !canUseInstitutionalFeature(state.organization, 'canvas')) {
     showInstitutionalUpgradeNotice('canvas');
     return;
   }
@@ -49,6 +49,13 @@ export function openBoardFocusMode(questionId: number, event?: Event): void {
   overlay.focus();
 
   attachBoardListeners(overlay);
+}
+
+export function showClassroomQuestionOnBoard(questionId: number): void {
+  if (!Number.isSafeInteger(questionId) || questionId <= 0) return;
+  const overlay = typeof document === 'undefined' ? null : document.getElementById('boardSpaceOverlay');
+  if (overlay?.style.display === 'flex' && state.activeBoardQuestionId === questionId) return;
+  openBoardFocusMode(questionId, undefined, true);
 }
 
 export function closeBoardFocusMode(force = false): void {

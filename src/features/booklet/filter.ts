@@ -1,12 +1,11 @@
 import { state, store, notifyStateChange, onStateChange, BookletFilterMode } from '../../app/state.ts';
 import { canUseInstitutionalFeature, isInstitutionalStaff } from '../../shared/entitlements.ts';
-import { LIBRARY_CATALOG_ENABLED } from '../../shared/library-catalog-config.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
 import { matchesSubject } from '../../data/subjects.js';
 import { preloadResponsibleSubjects } from './multi-filter.ts';
 import { Question } from '../../data/question.ts';
 import { escapeHtml } from '../../shared/escape.ts';
-import { getQuestionInstitutionMetrics, getQuestionRoomMetrics } from '../../shared/question-filter.ts';
+import { getQuestionInstitutionMetrics, getQuestionRoomMetrics, isQuestionInRematch } from '../../shared/question-filter.ts';
 import { updateBookletQuestions } from './selection.js';
 import { renderBookletPages } from './render.js';
 
@@ -91,7 +90,7 @@ if (typeof document !== 'undefined') {
 
 export function setUnifiedMode(mode: UnifiedMode): void {
   closeUnifiedDropdown();
-  if (mode === 'notes' && !LIBRARY_CATALOG_ENABLED) return;
+  if (mode === 'notes') return;
   if (mode === 'rematch' && isInstitutionalStaff(state.organization)) {
     setUnifiedMode('all');
     return;
@@ -105,7 +104,7 @@ export function setUnifiedMode(mode: UnifiedMode): void {
   if (mode === 'rematch' || mode === 'starred') {
     preloadResponsibleSubjects(state, () => { updateUnifiedToggleUI(); updateBookletQuestions(); });
   }
-  if (mode !== 'notes' && mode !== 'rematch' && mode !== 'starred' && state.selectedCourses.size === 0 && !state.currentSubject) {
+  if (mode !== 'rematch' && mode !== 'starred' && state.selectedCourses.size === 0 && !state.currentSubject) {
     document.querySelector<HTMLElement>('[data-action="open-subject-drawer"]')?.click();
     return;
   }
@@ -115,23 +114,16 @@ export function setUnifiedMode(mode: UnifiedMode): void {
     if (portal) portal.hidden = true;
     notifyStateChange('subjects:drawer-opened');
   }
-  if (mode === 'notes') {
-    store.setContentViewMode('notes');
-    updateUnifiedToggleUI();
-    notifyStateChange('view-mode:updated', 'notes');
+  store.setBookletFilterMode(mode);
+  store.setLibraryMode(false);
+  const viewChanged = state.contentViewMode !== 'questions';
+  store.setContentViewMode('questions');
+  updateUnifiedToggleUI();
+  if (viewChanged) {
+    notifyStateChange('view-mode:updated', 'questions');
     renderBookletPages();
   } else {
-    store.setBookletFilterMode(mode);
-    store.setLibraryMode(false);
-    const viewChanged = state.contentViewMode !== 'questions';
-    store.setContentViewMode('questions');
-    updateUnifiedToggleUI();
-    if (viewChanged) {
-      notifyStateChange('view-mode:updated', 'questions');
-      renderBookletPages();
-    } else {
-      updateBookletQuestions();
-    }
+    updateBookletQuestions();
   }
 }
 
@@ -159,10 +151,9 @@ export function getFilterCounts(): { rematch: number; review: number; starred: n
     if (state.currentSubject && state.selectedCourses.size > 0 && !state.selectedCourses.has(q.ders)) return;
 
     const userMark = state.userMarkedChoices[q.id];
-    const isWrong = Boolean(userMark && userMark !== q.dogru_cevap);
     const isCorrect = Boolean(userMark && userMark === q.dogru_cevap);
     const inQueue = state.rematchQuestionIds.has(q.id);
-    if (isWrong || inQueue) rematch++;
+    if (isQuestionInRematch(q, state.userMarkedChoices, state.rematchQuestionIds)) rematch++;
     if (isCorrect && !inQueue) review++;
     if (state.starredQuestionIds.has(q.id)) starred++;
 
@@ -176,101 +167,74 @@ export function getFilterCounts(): { rematch: number; review: number; starred: n
   return { rematch, review, starred, institution, room };
 }
 
-export function updateUnifiedToggleUI(): void {
-  if (typeof document === 'undefined') return;
-  const pill = document.getElementById('topUnifiedPill');
-  const counts = getFilterCounts();
+function resolveActiveUnifiedMode(currentView: string, currentFilter: string): UnifiedMode {
+  if (currentView === 'notes') return 'notes';
+  if (currentFilter === 'rematch' || currentFilter === 'review' || currentFilter === 'starred' || currentFilter === 'institution' || currentFilter === 'room') {
+    return currentFilter;
+  }
+  return 'all';
+}
 
-  const currentView = state.contentViewMode || 'questions';
-  let currentFilter = state.bookletFilterMode || 'all';
-
-  const isStaff = isInstitutionalStaff(state.organization);
+function normalizeUnavailableFilter(isStaff: boolean): string {
+  const currentFilter = state.bookletFilterMode || 'all';
   if ((!state.isRoomActive && currentFilter === 'room') || (isStaff && currentFilter === 'rematch')) {
     store.setBookletFilterMode('all');
-    currentFilter = 'all';
+    return 'all';
   }
+  return currentFilter;
+}
 
-  const activeMode: UnifiedMode = (currentView === 'notes')
-    ? 'notes'
-    : (currentFilter === 'rematch'
-      ? 'rematch'
-      : (currentFilter === 'review'
-        ? 'review'
-        : (currentFilter === 'starred'
-          ? 'starred'
-          : (currentFilter === 'institution'
-            ? 'institution'
-            : (currentFilter === 'room' ? 'room' : 'all')))));
-
+function buildUnifiedDropdownHtml(
+  activeMode: UnifiedMode,
+  isStaff: boolean,
+  canCourseAnalytics: boolean,
+  selectedSubject: string,
+  counts: ReturnType<typeof getFilterCounts>,
+): string {
   const badge = (n: number) => (n > 0 ? `<span class="filter-count-badge">${n}</span>` : '');
-  const rematchBadge = badge(counts.rematch);
-  const reviewBadge = badge(counts.review);
-  const starredBadge = badge(counts.starred);
-  const instBadge = badge(counts.institution);
-  const roomBadge = badge(counts.room);
-
+  const activeBadge = activeMode === 'rematch' ? badge(counts.rematch)
+    : activeMode === 'review' ? badge(counts.review)
+    : activeMode === 'starred' ? badge(counts.starred)
+    : activeMode === 'institution' ? badge(counts.institution)
+    : activeMode === 'room' ? badge(counts.room) : '';
   const isLibraryActive = activeMode !== 'all';
-  let activeBadge = '';
-  if (activeMode === 'rematch') activeBadge = rematchBadge;
-  else if (activeMode === 'review') activeBadge = reviewBadge;
-  else if (activeMode === 'starred') activeBadge = starredBadge;
-  else if (activeMode === 'institution') activeBadge = instBadge;
-  else if (activeMode === 'room') activeBadge = roomBadge;
-
-
-  const canCourseAnalytics = canUseInstitutionalFeature(state.organization, 'course_analytics') || Boolean(state.organization);
-  const selectedSubject = document.getElementById('badgeMainText')?.textContent?.trim() || 'Ders seç';
   const roomItemHtml = state.isRoomActive ? `
         <button type="button" class="unified-dropdown-item ${activeMode === 'room' ? 'is-selected' : ''}" id="btnUnifiedRoom" data-action="set-unified-mode" data-mode="room" role="menuitem">
-          ${MODE_META.room.icon}
-          <span class="top-unified-label">Sınıf</span>
-          ${roomBadge}
+          ${MODE_META.room.icon}<span class="top-unified-label">Sınıf</span>${badge(counts.room)}
         </button>` : '';
-
   const rematchItemHtml = isStaff ? '' : `
         <button type="button" class="unified-dropdown-item ${activeMode === 'rematch' ? 'is-selected' : ''}" id="btnUnifiedRematch" data-action="set-unified-mode" data-mode="rematch" role="menuitem">
           <svg class="revans-flame" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-          <span class="top-unified-label">Rövanş</span>
-          ${rematchBadge}
+          <span class="top-unified-label">Rövanş</span>${badge(counts.rematch)}
         </button>`;
-
-  if (pill) {
-    pill.innerHTML = `
+  return `
       <button type="button" class="btn-top-unified btn-top-unified-trigger ${!document.body.classList.contains('welcome-active') || isLibraryActive ? 'is-active-tab active' : ''} ${isDropdownOpen ? 'is-expanded' : ''}" id="btnUnifiedTrigger" data-action="${activeMode === 'notes' ? 'set-content-view' : 'toggle-unified-dropdown'}" data-view="questions" data-mode="${activeMode}" title="${activeMode === 'notes' ? 'Sorulara dön' : `Kayıtlar: ${isStaff ? 'Tüm Sorular, Medrese, Sınıf' : 'Rövanş, Tekrar Çöz, Kaydedilenler, Medrese'}`}" aria-label="${activeMode === 'notes' ? 'Sorulara dön' : 'Kayıtlar'}" ${activeMode === 'notes' ? '' : `aria-expanded="${isDropdownOpen}" aria-haspopup="menu"`}>
-        ${MODE_META.all.icon}
-        <span class="top-unified-label">Kayıtlar</span>
-        ${activeBadge}
+        ${MODE_META.all.icon}<span class="top-unified-label">Kayıtlar</span>${activeBadge}
       </button>
       <div class="unified-dropdown-menu ${isDropdownOpen ? 'is-open' : ''}" id="unifiedDropdownMenu" role="menu">
         <button type="button" class="unified-dropdown-item" data-action="open-subject-drawer" role="menuitem" aria-label="Ders değiştir">${MODE_META.all.icon}<span>Ders: ${escapeHtml(selectedSubject)}</span></button>
         <button type="button" class="unified-dropdown-item ${activeMode === 'all' ? 'is-selected' : ''}" id="btnBottomQuestions" data-action="bottom-nav-questions" data-mode="all" role="menuitem">${MODE_META.all.icon}<span class="top-unified-label">Tüm Sorular</span></button>
         ${rematchItemHtml}
-        <button type="button" class="unified-dropdown-item ${activeMode === 'review' ? 'is-selected' : ''}" id="btnUnifiedReview" data-action="set-unified-mode" data-mode="review" role="menuitem">
-          ${MODE_META.review.icon}
-          <span class="top-unified-label">Tekrar Çöz</span>
-          ${reviewBadge}
-        </button>
-        <button type="button" class="unified-dropdown-item ${activeMode === 'starred' ? 'is-selected' : ''}" id="btnUnifiedStarred" data-action="set-unified-mode" data-mode="starred" role="menuitem">
-          ${MODE_META.starred.icon}
-          <span class="top-unified-label">Kaydedilenler</span>
-          ${starredBadge}
-        </button>
-        <button type="button" class="unified-dropdown-item ${activeMode === 'institution' ? 'is-selected' : ''} ${canCourseAnalytics ? '' : 'is-locked'}" id="btnUnifiedInstitution" data-action="set-unified-mode" data-mode="institution" role="menuitem" ${canCourseAnalytics ? '' : 'title="Kurumsal paket özelliği"'}>
-          ${MODE_META.institution.icon}
-          <span class="top-unified-label">Medrese</span>
-          ${instBadge}
-        </button>
+        <button type="button" class="unified-dropdown-item ${activeMode === 'review' ? 'is-selected' : ''}" id="btnUnifiedReview" data-action="set-unified-mode" data-mode="review" role="menuitem">${MODE_META.review.icon}<span class="top-unified-label">Tekrar Çöz</span>${badge(counts.review)}</button>
+        <button type="button" class="unified-dropdown-item ${activeMode === 'starred' ? 'is-selected' : ''}" id="btnUnifiedStarred" data-action="set-unified-mode" data-mode="starred" role="menuitem">${MODE_META.starred.icon}<span class="top-unified-label">Kaydedilenler</span>${badge(counts.starred)}</button>
+        <button type="button" class="unified-dropdown-item ${activeMode === 'institution' ? 'is-selected' : ''} ${canCourseAnalytics ? '' : 'is-locked'}" id="btnUnifiedInstitution" data-action="set-unified-mode" data-mode="institution" role="menuitem" ${canCourseAnalytics ? '' : 'title="Kurumsal paket özelliği"'}>${MODE_META.institution.icon}<span class="top-unified-label">Medrese</span>${badge(counts.institution)}</button>
         ${roomItemHtml}
-        <button type="button" class="unified-dropdown-item" id="btnUnifiedYoutube" data-action="open-youtube-feed" role="menuitem">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          <span class="top-unified-label">YouTube</span>
-        </button>
-        <button type="button" class="unified-dropdown-item" id="btnUnifiedAi" data-action="open-ai-assistant" role="menuitem">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
-          <span class="top-unified-label">Yapay Zeka</span>
-        </button>
-      </div>
-    `;
+        <button type="button" class="unified-dropdown-item" id="btnUnifiedYoutube" data-action="open-youtube-feed" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span class="top-unified-label">YouTube</span></button>
+        <button type="button" class="unified-dropdown-item" id="btnUnifiedAi" data-action="open-ai-assistant" role="menuitem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg><span class="top-unified-label">Yapay Zeka</span></button>
+      </div>`;
+}
+
+export function updateUnifiedToggleUI(): void {
+  if (typeof document === 'undefined') return;
+  const pill = document.getElementById('topUnifiedPill');
+  const isStaff = isInstitutionalStaff(state.organization);
+  const currentFilter = normalizeUnavailableFilter(isStaff);
+  const activeMode = resolveActiveUnifiedMode(state.contentViewMode || 'questions', currentFilter);
+  const canCourseAnalytics = canUseInstitutionalFeature(state.organization, 'course_analytics') || Boolean(state.organization);
+  const selectedSubject = document.getElementById('badgeMainText')?.textContent?.trim() || 'Ders seç';
+
+  if (pill) {
+    pill.innerHTML = buildUnifiedDropdownHtml(activeMode, isStaff, canCourseAnalytics, selectedSubject, getFilterCounts());
   }
 
   const chipsBar = document.getElementById('studyModeChipsBar');

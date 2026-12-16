@@ -41,6 +41,17 @@ export function getQuestionRoomMetrics(
   return { total, correct: roomStat.correct || 0, wrong: roomStat.wrong || 0, wrongRate };
 }
 
+export function isQuestionInRematch(
+  q: Question,
+  userChoices: Readonly<Record<number, string>>,
+  rematchIds?: ReadonlySet<number>,
+): boolean {
+  const choice = userChoices[q.id];
+  const isIncorrect = Boolean(choice && choice !== q.dogru_cevap);
+  const isQueued = Boolean(rematchIds && rematchIds.has(q.id));
+  return isIncorrect || isQueued;
+}
+
 export function filterQuestionsByMode(
   questions: Question[],
   mode: BookletFilterMode,
@@ -51,12 +62,7 @@ export function filterQuestionsByMode(
   roomQuestionStats?: Record<number, { readonly correct: number; readonly wrong: number }>
 ): Question[] {
   if (mode === 'rematch' || mode === 'incorrect') {
-    return questions.filter(q => {
-      const choice = userChoices[q.id];
-      const isIncorrect = Boolean(choice && choice !== q.dogru_cevap);
-      const isQueued = Boolean(rematchIds && rematchIds.has(q.id));
-      return isIncorrect || isQueued;
-    });
+    return questions.filter(q => isQuestionInRematch(q, userChoices, rematchIds));
   }
   if (mode === 'review') {
     return questions.filter(q => {

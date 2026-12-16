@@ -1,5 +1,5 @@
 import { SUBJECTS } from './subjects.js';
-import { fetchQuestionsWithFallback } from './supabase-client.ts';
+import { fetchQuestionByIdFromSupabase, fetchQuestionsWithFallback } from './supabase-client.ts';
 
 import subjectManifest from './generated/subjectManifest.json';
 export { subjectManifest };
@@ -29,6 +29,16 @@ export function loadSubjectData(subj) {
 
   subjectLoadPromises.set(subj, request);
   return request;
+}
+
+/** A class can focus a student on a course they have not loaded locally yet. */
+export async function loadQuestionById(questionId) {
+  if (!Number.isSafeInteger(questionId) || questionId <= 0) return null;
+  for (const questions of subjectQuestionCache.values()) {
+    const question = questions.find(item => item.id === questionId);
+    if (question) return question;
+  }
+  return fetchQuestionByIdFromSupabase(questionId);
 }
 
 /** @returns {Promise<Question[]>} */

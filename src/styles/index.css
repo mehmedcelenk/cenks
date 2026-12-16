@@ -19,7 +19,6 @@
 @import './english.css';
 @import './interlinear.css';
 @import './translations.css';
-@import './formulas.css';
 @import './answers.css';
 @import './answer-explanation.css';
 @import './console.css';
@@ -35,27 +34,17 @@
 @import './print-dialog.css';
 @import './board.css';
 @import './screen-pen.css';
-@import './tde.css';
 @import './combo.css';
 @import './sky-rank.css';
 @import './sky-rank-tiers.css';
-@import './highlights.css';
 @import './classroom.css';
 @import './classroom-extras.css';
 @import './room-pulse.css';
-@import './lessons.css';
-@import './lessons-cards.css';
-@import './lessons-widgets.css';
-@import './mascot.css';
-@import './mascot-bird.css';
-@import './mascot-bird-robo.css';
-@import './mascot-picker.css';
 @import './responsive.css';
 @import './bottom-nav.css';
 @import './bottom-nav-positions.css';
 @import './bottom-nav-overlays.css';
 
-@import './library-catalog.css';
 @import './question-aids.css';
 
 @import './variant-mode.css';

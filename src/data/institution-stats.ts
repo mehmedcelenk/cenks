@@ -1,6 +1,6 @@
 import type { Choice } from './question.ts';
 import type { AuthSession } from './supabase-auth.ts';
-import { getSupabaseConfig } from './supabase-client.ts';
+import { callSupabaseRpc } from './supabase-rpc.ts';
 
 export interface InstitutionQuestionStat {
   readonly totalCount: number;
@@ -17,25 +17,12 @@ export async function fetchInstitutionQuestionStats(
   session?: AuthSession | null,
   timeoutMs = 5000,
 ): Promise<Record<number, InstitutionQuestionStat> | null> {
-  const config = getSupabaseConfig();
-  if (!config || !session?.accessToken) return null;
-
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const res = await fetch(`${config.url}/rest/v1/rpc/get_institution_question_stats`, {
-      method: 'POST',
-      headers: {
-        apikey: config.anonKey,
-        Authorization: `Bearer ${session.accessToken}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({}),
-      signal: controller.signal,
-    });
-
-    if (!res.ok) return null;
+    const res = await callSupabaseRpc(session, 'get_institution_question_stats', {}, { signal: controller.signal });
+    if (!res?.ok) return null;
     const json = (await res.json()) as unknown;
     if (!Array.isArray(json)) return null;
 

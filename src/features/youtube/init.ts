@@ -15,6 +15,7 @@ import {
   ytState,
 } from './youtube-controller.ts';
 import { openFloatingYoutubePlayer } from './youtube-floating.ts';
+import { CHECK_SVG } from '../../shared/icons.ts';
 import { getSavedYoutubeVideos } from './youtube-store.ts';
 import { renderYoutubeFeedHtml } from './youtube-view.ts';
 
@@ -142,9 +143,7 @@ function stepBackYoutube(): boolean {
   return false;
 }
 
-export function initYoutubeFeed(): void {
-  if (initialized) return;
-  initialized = true;
+function bindYoutubeLifecycle(): void {
   onStateChange('welcome:home', closeYoutubeFeed);
   onStateChange('study:changed', closeYoutubeFeed);
   onStateChange('booklet:refresh', closeYoutubeFeed);
@@ -162,6 +161,9 @@ export function initYoutubeFeed(): void {
       }
     });
   }
+}
+
+function registerYoutubeActions(): void {
   registerActions({
     'open-youtube-feed': () => openYoutubeFeed(),
     'close-youtube-feed': () => closeYoutubeFeed(),
@@ -233,7 +235,7 @@ export function initYoutubeFeed(): void {
       if (url && typeof navigator !== 'undefined' && navigator.clipboard) {
         void navigator.clipboard.writeText(url).catch(() => {});
         const prev = el.innerHTML;
-        el.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+        el.innerHTML = CHECK_SVG;
         setTimeout(() => { el.innerHTML = prev; }, 1500);
       }
     },
@@ -252,4 +254,11 @@ export function initYoutubeFeed(): void {
     },
     'yt-close-player': () => { ytState.playingId = null; render(); },
   });
+}
+
+export function initYoutubeFeed(): void {
+  if (initialized) return;
+  initialized = true;
+  bindYoutubeLifecycle();
+  registerYoutubeActions();
 }

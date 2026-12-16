@@ -57,6 +57,16 @@ export interface PenCanvasDeps {
   onItemsChanged?: () => void;
 }
 
+function eraseScribbleInBox(deps: PenCanvasDeps, scribbleBox: { minX: number; minY: number; maxX: number; maxY: number }): void {
+  const items = deps.getItems();
+  const remaining = filterItemsInBox(items, scribbleBox, 16);
+  if (remaining.length < items.length) {
+    deps.onPushHistory();
+    deps.setItems(remaining);
+    deps.onItemsChanged?.();
+  }
+}
+
 export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
   let down = false, moved = false, startX = 0, startY = 0, lastX = 0, lastY = 0, lastT = 0, strokeStartT = 0;
   let lastW = PEN_WIDTHS[deps.getWidthIdx()] ?? 4.8;
@@ -162,13 +172,7 @@ export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
         const paperPts: [number, number, number][] = activeLaser.points.map(([cx, cy, t]) => [cx + window.scrollX, cy + window.scrollY, t]);
         const scribbleBox = detectLiveScribble(paperPts, now - strokeStartT);
         if (scribbleBox) {
-          const items = deps.getItems();
-          const remaining = filterItemsInBox(items, scribbleBox, 16);
-          if (remaining.length < items.length) {
-            deps.onPushHistory();
-            deps.setItems(remaining);
-            deps.onItemsChanged?.();
-          }
+          eraseScribbleInBox(deps, scribbleBox);
           activeLaser.active = false;
           activeLaser = null;
           down = false;
@@ -201,13 +205,7 @@ export function bindPenCanvasEvents(deps: PenCanvasDeps): () => void {
           setDraft(null);
           spotlightCandidate = null;
           down = false;
-          const items = deps.getItems();
-          const remaining = filterItemsInBox(items, scribbleBox, 16);
-          if (remaining.length < items.length) {
-            deps.onPushHistory();
-            deps.setItems(remaining);
-            deps.onItemsChanged?.();
-          }
+          eraseScribbleInBox(deps, scribbleBox);
           pulseHaptic(14);
           deps.onRedraw();
           return;

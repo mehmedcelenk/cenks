@@ -28,8 +28,6 @@ test('StorageKeys tarayıcıda kullanılan tam anahtar değerlerini korur', () =
     ELIMINATED_WRONG_CHOICES: 'aol_eliminated_wrong_choices',
     AUTH_SESSION: 'aol_auth_session',
     RESPONSIBLE_COURSES: 'aol_responsible_courses_v1',
-    MASCOT_ID: 'aol_mascot_id_v1',
-    MASCOT_POS: 'aol_mascot_pos_v1',
     PENDING_ORG_INVITE: 'aol_pending_org_invite',
     ORGANIZATION_CACHE: 'aol_organization_cache_v1',
     PENDING_ROOM_JOIN: 'aol_pending_room_join',

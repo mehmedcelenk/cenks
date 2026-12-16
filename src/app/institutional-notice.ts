@@ -1,6 +1,7 @@
 import { submitInstitutionalLead, type InstitutionalLeadSource } from '../data/organization-lead.ts';
 import { clampStudentCount, DEFAULT_STUDENT_COUNT, studentCountToTier, type BillingPeriod } from '../shared/institutional-pricing.ts';
 import { escapeHtml } from '../shared/escape.ts';
+import { attachModalShell } from './modal-shell.ts';
 import { renderPricing, selectionSummary, updatePricingCard } from './institutional-pricing-view.ts';
 
 const HEADINGS: Readonly<Record<InstitutionalLeadSource, string>> = {
@@ -11,13 +12,8 @@ const HEADINGS: Readonly<Record<InstitutionalLeadSource, string>> = {
   profile: 'Sınıfta çıkmış soruları birlikte çözün.',
 };
 
-export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource = 'profile'): void {
-  if (typeof document === 'undefined' || !document.body || document.getElementById('institutionalUpgradeModal')) return;
-  const previousFocus = document.activeElement as HTMLElement | null;
-  const overlay = document.createElement('div');
-  overlay.id = 'institutionalUpgradeModal';
-  overlay.className = 'institutional-screen';
-  overlay.innerHTML = `
+function buildUpgradeNoticeHtml(feature: InstitutionalLeadSource): string {
+  return `
     <section class="institutional-modal" role="dialog" aria-modal="true" aria-labelledby="institutionalModalHeading">
       <header class="is-screen-header">
         <button type="button" class="is-back-btn" aria-label="Geri" title="Geri" data-modal-action="close">
@@ -53,6 +49,41 @@ export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource 
       </form>
       <div class="is-success-box" data-modal-view="success" hidden tabindex="-1" role="status">Talebinizi aldık, kurumunuza özel plan ve 14 günlük deneme erişiminiz için en kısa sürede iletişime geçeceğiz.</div>
     </section>`;
+}
+
+function bindUpgradeLeadForm(
+  form: HTMLFormElement | null,
+  error: HTMLElement | null,
+  success: HTMLElement | null,
+  feature: InstitutionalLeadSource,
+  getSelection: () => { studentCount: number; period: BillingPeriod },
+): void {
+  form?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const name = form.querySelector<HTMLInputElement>('[name="organization"]');
+    const phone = form.querySelector<HTMLInputElement>('[name="phone"]');
+    const submit = form.querySelector<HTMLButtonElement>('[type="submit"]');
+    if (!name || !phone || !submit || !error) return;
+    submit.disabled = true;
+    error.textContent = '';
+    const { studentCount, period } = getSelection();
+    const result = await submitInstitutionalLead(name.value, phone.value, feature, null, {
+      billingPeriod: period,
+      studentTier: studentCountToTier(studentCount),
+    });
+    submit.disabled = false;
+    if (!result.ok) { error.textContent = result.error; return; }
+    form.hidden = true;
+    if (success) { success.hidden = false; success.focus(); }
+  });
+}
+
+export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource = 'profile'): void {
+  if (typeof document === 'undefined' || !document.body || document.getElementById('institutionalUpgradeModal')) return;
+  const overlay = document.createElement('div');
+  overlay.id = 'institutionalUpgradeModal';
+  overlay.className = 'institutional-screen';
+  overlay.innerHTML = buildUpgradeNoticeHtml(feature);
 
   let studentCount = DEFAULT_STUDENT_COUNT;
   let period: BillingPeriod = 'education_term';
@@ -64,23 +95,12 @@ export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource 
   const error = overlay.querySelector<HTMLElement>('[data-modal-error]');
   const summary = overlay.querySelector<HTMLElement>('[data-selection]');
 
+  let detachShell = (): void => {};
   const close = (): void => {
     overlay.remove();
-    document.removeEventListener('keydown', onKeydown, true);
-    previousFocus?.focus();
+    detachShell();
   };
-
-  const onKeydown = (event: KeyboardEvent): void => {
-    if (event.key === 'Escape') { event.preventDefault(); event.stopImmediatePropagation(); close(); return; }
-    if (event.key !== 'Tab' || !dialog) return;
-    const focusable = Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), [tabindex="0"]'))
-      .filter(element => !element.closest('[hidden]'));
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-  };
+  detachShell = attachModalShell({ overlay, dialog, onClose: close, closeOnBackdrop: false });
 
   overlay.addEventListener('input', event => {
     const target = event.target as HTMLInputElement | null;
@@ -90,8 +110,9 @@ export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource 
   });
 
   overlay.addEventListener('click', event => {
-    if (event.target === overlay) { close(); return; }
-    const target = event.target as HTMLElement;
+    const target = event.target as HTMLElement | null;
+    if (target === overlay) { close(); return; }
+    if (!target || typeof target.closest !== 'function') return;
     const periodButton = target.closest<HTMLElement>('[data-period-toggle]');
     if (periodButton && pricingSlot) {
       period = periodButton.dataset.periodToggle === 'monthly' ? 'monthly' : 'education_term';
@@ -111,21 +132,7 @@ export function showInstitutionalUpgradeNotice(feature: InstitutionalLeadSource 
     }
   });
 
-  form?.addEventListener('submit', async event => {
-    event.preventDefault();
-    const name = form.querySelector<HTMLInputElement>('[name="organization"]');
-    const phone = form.querySelector<HTMLInputElement>('[name="phone"]');
-    const submit = form.querySelector<HTMLButtonElement>('[type="submit"]');
-    if (!name || !phone || !submit || !error) return;
-    submit.disabled = true; error.textContent = '';
-    const result = await submitInstitutionalLead(name.value, phone.value, feature, null, { billingPeriod: period, studentTier: studentCountToTier(studentCount) });
-    submit.disabled = false;
-    if (!result.ok) { error.textContent = result.error; return; }
-    form.hidden = true;
-    if (success) { success.hidden = false; success.focus(); }
-  });
-
+  bindUpgradeLeadForm(form, error, success, feature, () => ({ studentCount, period }));
   document.body.appendChild(overlay);
-  document.addEventListener('keydown', onKeydown, true);
   overlay.querySelector<HTMLElement>('[data-modal-action="close"]')?.focus();
 }

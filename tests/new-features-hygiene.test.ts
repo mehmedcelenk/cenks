@@ -116,7 +116,7 @@ test('getBaseSubject önekli ve çoklu dönemli ders kodlarını kök branşa in
   assert.equal(getBaseSubject('FIZ'), 'FIZ');
 });
 
-test('showSiteQr oda/kurum karekod dialoglarıyla sınıf çakışması yaşamaz', () => {
+test('showSiteQr oda/kurum karekod dialoglarıyla sınıf çakışması yaşamaz', async () => {
   const prevDoc = globalThis.document;
   const prevWin = globalThis.window;
   const created: Array<{ className: string; dataset: Record<string, string>; style: Record<string, string>; attrs: Record<string, string>; innerHTML: string }> = [];
@@ -146,7 +146,7 @@ test('showSiteQr oda/kurum karekod dialoglarıyla sınıf çakışması yaşamaz
     configurable: true,
   });
   try {
-    showSiteQr();
+    await showSiteQr();
     const win = created.find(d => d.className.includes('floating-qr-win'));
     assert.ok(win);
     assert.equal(win.dataset.floatingQrId, 'site-qr');

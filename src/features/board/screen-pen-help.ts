@@ -1,3 +1,5 @@
+import { attachModalShell } from '../../app/modal-shell.ts';
+
 /** Akıllı Tahta Kalemi kullanım kılavuzu (iOS buzlu cam modal). */
 const GUIDE_ITEMS: readonly { readonly title: string; readonly desc: string }[] = [
   { title: 'Çift Tık', desc: 'Kalem → Lazer (Kırmızı) → Fosfor (Sarı) arasında anında geçiş yapar.' },
@@ -28,10 +30,20 @@ export function showPenHelpModal(host: HTMLElement): void {
     </div>
   `;
 
-  const close = () => backdrop.remove();
+  let detach = (): void => {};
+  const close = () => {
+    backdrop.remove();
+    detach();
+  };
+  detach = attachModalShell({
+    overlay: backdrop,
+    dialog: backdrop.querySelector<HTMLElement>('.screen-pen-help-card'),
+    onClose: close,
+  });
   backdrop.addEventListener('pointerdown', e => e.stopPropagation());
   backdrop.addEventListener('click', e => {
-    if (e.target === backdrop || (e.target as HTMLElement)?.closest('.screen-pen-help-close')) close();
+    if ((e.target as HTMLElement)?.closest('.screen-pen-help-close')) close();
   });
   host.appendChild(backdrop);
+  backdrop.querySelector<HTMLElement>('.screen-pen-help-close')?.focus();
 }

@@ -2,13 +2,9 @@ import { resolveSelectedCourseEntries } from '../../data/course-catalog.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { isInstitutionalPlanActive, isInstitutionalStaff, type OrganizationRole } from '../../shared/entitlements.ts';
 import { extractEditableFullName } from '../../shared/user-identity.ts';
-import { MASCOT_OPTIONS, type MascotId } from '../../shared/mascot-types.ts';
-import { MASCOT_ENABLED } from '../../shared/mascot-config.ts';
-import { renderMascotOptionSvg } from '../../shared/mascot-svgs.ts';
 import { state } from '../../app/state.ts';
 import type { AppState } from '../../app/state-types.ts';
-import { renderAvatarSvg } from '../../shared/avatars.ts';
-import { getActiveAvatarId, getActiveProfileAccountField, renderAccountInlineEditorHtml, renderAvatarPickerHtml } from './profile-account-edit.ts';
+import { getActiveProfileAccountField, getProfileAccountFeedbackHtml, isProfileAccountBusy, renderAccountInlineEditorHtml } from './profile-account-edit.ts';
 import { renderResetMarksPanelHtml } from './profile-reset-marks.ts';
 import { getActiveSession, isGuest } from './study-session.ts';
 import { renderProfileProgressSummary } from './profile-progress.ts';
@@ -22,9 +18,7 @@ export const PROGRAM_OPTIONS: readonly { readonly id: ProgramMode; readonly labe
   { id: 'TYT', label: 'TYT' },
   { id: 'AYT', label: 'AYT' },
   { id: 'YDT', label: 'YDT' },
-  { id: 'ILMIHAL', label: 'İlmihal' },
-  { id: 'GIRISIMCILIK', label: 'Girişimcilik' },
-  { id: 'MEDRESE', label: 'Medrese Usülü' },
+  { id: 'MEDRESE', label: 'MDRS' },
 ];
 
 export interface ProfileSubjectItem {
@@ -37,7 +31,6 @@ export type ProfileEditSection = 'none' | 'courses';
 export interface ProfileViewRenderInput {
   readonly editSection: ProfileEditSection;
   readonly mode: ProgramMode;
-  readonly mascotId: MascotId;
   readonly subjects: readonly ProfileSubjectItem[];
   readonly selectedSet: ReadonlySet<string>;
   readonly countByProgram: Readonly<Record<string, number>>;
@@ -74,74 +67,59 @@ function getActiveAccentKey(): string {
 function renderHero(): string {
   const session = getActiveSession();
   const guest = isGuest() || !session;
-  const fullName = guest ? '' : extractEditableFullName(session.user.displayName, session.user.username);
-  const username = guest ? '' : (session.user.username || '');
-  const initialsSource = guest ? 'M' : (fullName || username || 'K');
-  const initials = initialsSource.trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toLocaleUpperCase('tr-TR') ?? '').join('');
-
-  const parts = fullName ? fullName.trim().split(/\s+/) : [];
-  const lastName = parts.length > 1 ? parts[parts.length - 1] : '';
-  const firstName = parts.length > 1 ? parts.slice(0, -1).join(' ') : (parts[0] || '');
-
-  const identityCard = guest
-    ? `<h2 class="ps-hero-name" id="profileUserNameDisplay">Misafir</h2><div class="ps-hero-meta"><span class="ps-hero-sub">Cihazında yerel kayıtlı</span></div>`
-    : `<div class="ps-ident-fields" id="profileUserNameDisplay">
-        <button type="button" class="ps-ident-row" data-action="profile-edit-account" data-field="name" title="Ad düzenle"><span class="ps-ident-k">Ad:</span><strong class="ps-ident-v">${escapeHtml(firstName || '—')}</strong>${CHEVRON_SVG}</button>
-        <button type="button" class="ps-ident-row" data-action="profile-edit-account" data-field="name" title="Soyad düzenle"><span class="ps-ident-k">Soyad:</span><strong class="ps-ident-v">${escapeHtml(lastName || '—')}</strong>${CHEVRON_SVG}</button>
-        <button type="button" class="ps-ident-row" data-action="profile-edit-account" data-field="username" title="ID düzenle"><span class="ps-ident-k">ID:</span><strong class="ps-ident-v">${username ? `@${escapeHtml(username)}` : '—'}</strong>${CHEVRON_SVG}</button>
-      </div>`;
-
-  const avatarId = guest ? null : getActiveAvatarId();
-  const avatarInner = avatarId
-    ? renderAvatarSvg(avatarId, 84)
-    : `<span class="ps-avatar">${escapeHtml(initials)}</span>`;
-  const avatarRing = guest
-    ? `<div class="ps-avatar-ring" aria-hidden="true">${avatarInner}</div>`
-    : `<button type="button" class="ps-avatar-ring ps-avatar-btn" data-action="profile-open-avatar-picker" aria-label="Simge avatarını değiştir" title="Simge değiştir">${avatarInner}<span class="ps-avatar-edit-dot" aria-hidden="true">✎</span></button>`;
-
-  const activeField = getActiveProfileAccountField();
-  const heroInlineEditor = (activeField === 'name' || activeField === 'username') ? renderAccountInlineEditorHtml() : '';
-
+  if (!guest) return '';
   return `<section class="ps-hero">
-    ${avatarRing}
-    ${identityCard}
-    ${heroInlineEditor}
-    ${renderAvatarPickerHtml()}
+    <h2 class="ps-hero-name" id="profileUserNameDisplay">Misafir</h2>
+    <div class="ps-hero-meta"><span class="ps-hero-sub">Cihazında yerel kayıtlı</span></div>
   </section>`;
 }
 
-function renderStatsStrip(mode: ProgramMode): string {
+function renderStatsStrip(_mode: ProgramMode): string {
   const org = state.organization && isInstitutionalPlanActive(state.organization) ? state.organization : null;
-  const programTile = `<button type="button" class="ps-stat-tile ps-stat-tile-btn" data-action="edit-profile-courses" title="Program ve dersleri düzenle"><span class="ps-stat-val ps-stat-val-sm" id="profileActiveProgramLabel">${escapeHtml(getProgramLabel(mode))}</span><span class="ps-stat-lbl">Program ${CHEVRON_SVG}</span></button>`;
-  const orgTile = org
-    ? `<button type="button" class="ps-stat-tile ps-stat-tile-btn" data-action="welcome-open-online" title="Kurum ve sınıf yönetimi"><span class="ps-stat-val ps-stat-val-sm is-accent">${ROLE_LABELS[org.role]}</span><span class="ps-stat-lbl">${escapeHtml(org.name)} ${CHEVRON_SVG}</span></button>`
-    : '';
-
-  if (org && isInstitutionalStaff(org)) {
-    return `<section class="ps-stats-strip ps-stats-strip-2" aria-label="Kurumsal özet">
-      ${programTile}
-      ${orgTile}
-    </section>`;
-  }
+  if (org && isInstitutionalStaff(org)) return '';
   const solved = Object.keys(state.userMarkedChoices).length;
   const starred = state.starredQuestionIds.size;
   const streak = state.waterStreak;
-  const secondaryStrip = `<section class="ps-stats-strip ${orgTile ? 'ps-stats-strip-2' : 'ps-stats-strip-1'}" aria-label="Program ve kurum">${programTile}${orgTile}</section>`;
   return `<div class="ps-stats-stack">
     <section class="ps-stats-strip" aria-label="Çalışma özeti">
       <div class="ps-stat-tile"><span class="ps-stat-val">${solved}</span><span class="ps-stat-lbl">Çözülen</span></div>
       <div class="ps-stat-tile"><span class="ps-stat-val">${starred}</span><span class="ps-stat-lbl">Kaydedilen</span></div>
       <div class="ps-stat-tile"><span class="ps-stat-val">${streak}</span><span class="ps-stat-lbl">Seri</span></div>
     </section>
-    ${secondaryStrip}
   </div>`;
 }
 
-function renderAccountGroup(subjects: readonly ProfileSubjectItem[]): string {
+function renderAccountGroup(subjects: readonly ProfileSubjectItem[], mode: ProgramMode): string {
   const session = getActiveSession();
   const guest = isGuest() || !session;
   const activeField = getActiveProfileAccountField();
+  const busyAttr = isProfileAccountBusy() ? 'disabled' : '';
   const passEditor = activeField === 'password' ? renderAccountInlineEditorHtml() : '';
+  const org = state.organization && isInstitutionalPlanActive(state.organization) ? state.organization : null;
+
+  const fullName = guest ? '' : extractEditableFullName(session.user.displayName, session.user.username);
+  const username = guest ? '' : (session.user.username || '');
+  const parts = fullName ? fullName.trim().split(/\s+/) : [];
+  const lastName = parts.length > 1 ? parts[parts.length - 1] : '';
+  const firstName = parts.length > 1 ? parts.slice(0, -1).join(' ') : (parts[0] || '');
+
+  const inlineRow = (field: 'firstName' | 'lastName' | 'username', label: string, inputId: string, val: string, placeholder: string, maxLen: number) => {
+    if (activeField === field || (field === 'firstName' && activeField === 'name')) {
+      return `<div class="ps-row is-editing"><span class="ps-row-label">${label}</span><input id="${inputId}" class="ps-ident-inline-input" type="text" maxlength="${maxLen}" value="${escapeHtml(val)}" placeholder="${placeholder}" aria-label="${placeholder}" style="flex:1;min-width:0;text-align:right;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;outline:none;" ${busyAttr}><button type="button" class="ps-inline-save" data-action="profile-save-account-edit" aria-label="Kaydet" style="padding:2px 8px;font-size:12px;margin-left:6px;" ${busyAttr}>✓</button></div>`;
+    }
+    const display = field === 'username' ? (val ? `@${escapeHtml(val)}` : '—') : escapeHtml(val || '—');
+    return `<button type="button" class="ps-row ps-row-btn" data-action="profile-edit-account" data-field="${field}"><span class="ps-row-label">${label}</span><span class="ps-row-val">${display}</span>${CHEVRON_SVG}</button>`;
+  };
+  const identFeedback = (activeField === 'firstName' || activeField === 'lastName' || activeField === 'name' || activeField === 'username') ? getProfileAccountFeedbackHtml() : '';
+
+  const identityRows = !guest
+    ? `<div id="profileUserNameDisplay">${inlineRow('firstName', 'Ad', 'psEditFirstName', firstName, 'Ad', 30)}${inlineRow('lastName', 'Soyad', 'psEditLastName', lastName, 'Soyad', 30)}${inlineRow('username', 'ID', 'psEditUsername', username, 'Kullanıcı adı', 24)}${identFeedback}</div>`
+    : '';
+
+  const programRow = `<button type="button" class="ps-row ps-row-btn" data-action="edit-profile-courses"><span class="ps-row-label">Program</span><span class="ps-row-val" id="profileActiveProgramLabel">${escapeHtml(getProgramLabel(mode))}</span>${CHEVRON_SVG}</button>`;
+  const orgRow = org
+    ? `<button type="button" class="ps-row ps-row-btn" data-action="welcome-open-online"><span class="ps-row-label">${escapeHtml(org.name)}</span><span class="ps-row-val is-accent">${ROLE_LABELS[org.role]}</span>${CHEVRON_SVG}</button>`
+    : '';
 
   const passRow = !guest
     ? `<button type="button" class="ps-row ps-row-btn" data-action="profile-edit-account" data-field="password">
@@ -166,7 +144,7 @@ function renderAccountGroup(subjects: readonly ProfileSubjectItem[]): string {
 
   return `<section class="ps-group" aria-label="Hesap bilgileri">
     <h3 class="ps-group-title">Hesap</h3>
-    <div class="ps-inset-card">${passRow}${passEditor}${pushRow}${resetRow}${renderResetMarksPanelHtml(subjects)}</div>
+    <div class="ps-inset-card">${identityRows}${programRow}${orgRow}${passRow}${passEditor}${pushRow}${resetRow}${renderResetMarksPanelHtml(subjects)}</div>
   </section>`;
 }
 
@@ -234,23 +212,6 @@ function renderCoursesGroup(input: ProfileViewRenderInput, editor: string): stri
   </section>`;
 }
 
-function renderMascotGroup(activeMascot: MascotId): string {
-  if (!MASCOT_ENABLED) return '';
-  const session = getActiveSession();
-  if (isGuest() || !session) return '';
-  const itemsHtml = MASCOT_OPTIONS.map(option => {
-    const selected = option.id === activeMascot;
-    return `<button type="button" class="ps-mascot-card ${selected ? 'is-selected' : ''}" data-action="select-mascot" data-mascot="${option.id}" aria-pressed="${selected}">
-      <span class="ps-mascot-preview" aria-hidden="true">${renderMascotOptionSvg(option.id)}</span>
-      <span class="ps-mascot-label">${escapeHtml(option.label)}</span>
-    </button>`;
-  }).join('');
-  return `<section class="ps-group" data-role="profile-mascot-section">
-    <h3 class="ps-group-title">Maskot</h3>
-    <div class="ps-inset-card ps-card-padded"><div class="ps-mascot-grid" role="group" aria-label="Maskot seçimi">${itemsHtml}</div></div>
-  </section>`;
-}
-
 export function renderProfileReadOnlyHtml(input: ProfileViewRenderInput, editor = ''): string {
   const isAccount = !isGuest() && Boolean(getActiveSession());
   const staff = isInstitutionalStaff(state.organization);
@@ -267,9 +228,8 @@ export function renderProfileReadOnlyHtml(input: ProfileViewRenderInput, editor 
       ${renderStatsStrip(input.mode)}
       ${input.editSection === 'courses' ? renderCoursesGroup(input, editor) : ''}
       <div id="profileArenaSubjects"></div>
-      ${renderAccountGroup(input.subjects)}
+      ${renderAccountGroup(input.subjects, input.mode)}
       ${renderAppearanceGroup()}
-      ${staff ? '' : renderMascotGroup(input.mascotId)}
       <section class="ps-group">
         <div class="ps-inset-card">
           ${isAccount

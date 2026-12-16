@@ -53,18 +53,6 @@ export function updateBookletQuestions() {
   });
 
   const prepared = applyMultiFiltersAndSort(filtered, state);
-  const sortMode = typeof document !== 'undefined'
-    ? (document.getElementById('drawerSortRow')?.dataset.sort || (document.getElementById('chkShuffleSelected')?.checked ? 'shuffle' : 'default'))
-    : 'default';
-  if (sortMode === 'shuffle') {
-    for (let i = prepared.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [prepared[i], prepared[j]] = [prepared[j], prepared[i]];
-    }
-  } else if (sortMode === 'short' || sortMode === 'long') {
-    const dir = sortMode === 'short' ? 1 : -1;
-    prepared.sort((a, b) => ((a.soru || '').length - (b.soru || '').length) * dir);
-  }
 
   const modeFiltered = filterQuestionsByMode(
     prepared,

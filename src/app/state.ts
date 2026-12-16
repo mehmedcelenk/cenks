@@ -1,4 +1,3 @@
-import { DEFAULT_MASCOT_ID } from '../shared/mascot-types.ts';
 import * as storage from './storage.ts';
 import { createSessionActions } from './store/session.ts';
 import { createBookletActions } from './store/booklet.ts';
@@ -18,7 +17,6 @@ const _state: MutableAppState = {
   questionSourceMode: 'original',
   currentSubject: 'TDE',
   programMode: 'AOIHL',
-  mascotId: DEFAULT_MASCOT_ID,
   organization: null,
   responsibleCourses: {},
   selectedCourses: new Set(),

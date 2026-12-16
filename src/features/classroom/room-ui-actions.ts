@@ -33,8 +33,6 @@ export function closeRoomOverlays(): void {
 
 export interface RoomUiActionDeps {
   toggleRoomDrawer: () => void;
-  closeTeacherDrawer: () => void;
-  closeStudentDrawer: () => void;
   switchTab: (tab: string) => void;
   runRoomAction: (el: HTMLElement | null, action: () => Promise<void>) => Promise<void>;
   sendAnnouncement: (el: HTMLElement | null) => Promise<void>;
@@ -44,12 +42,9 @@ export interface RoomUiActionDeps {
 export function setupRoomEvents(deps: RoomUiActionDeps): void {
   registerActions({
     'open-online-from-drawer': el => {
-      deps.closeTeacherDrawer();
       runAction('welcome-open-online', el, new Event('click'));
     },
     'toggle-teacher-drawer': () => deps.toggleRoomDrawer(),
-    'close-teacher-drawer': () => deps.closeTeacherDrawer(),
-    'close-student-drawer': () => deps.closeStudentDrawer(),
     'switch-room-tab': el => deps.switchTab(el.dataset.tab || 'feed'),
     'open-room-qr': () => { const s = roomService.getState(); if (s.roomId) void showRoomQrDialog(s.roomId, s.roomName); },
     'toggle-mini-room-qr': () => { const s = roomService.getState(); if (s.roomId) void toggleMiniRoomQr(s.roomId, s.roomName); },
@@ -59,7 +54,7 @@ export function setupRoomEvents(deps: RoomUiActionDeps): void {
     'room-toggle-choice-dist': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) toggleQuestionChoiceDist(qid, el, roomService.getState()); },
     'question-draw-toggle': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) toggleQuestionDrawEditor(qid, el); },
     'question-draw-replay': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) cycleQuestionDrawingReplay(qid, el); },
-    'next-unsolved-question': () => { deps.closeTeacherDrawer(); deps.closeStudentDrawer(); jumpToNextUnsolvedQuestion(); },
+    'next-unsolved-question': () => { jumpToNextUnsolvedQuestion(); },
     'room-dismiss-feed': el => { const id = el.dataset.dismissId; if (id) roomService.dismissFeedItem(id); },
     'room-clear-feed': () => roomService.clearAllFeedItems(),
     'room-toggle-push': el => deps.runRoomAction(el, async () => {
@@ -95,10 +90,5 @@ export function setupRoomEvents(deps: RoomUiActionDeps): void {
     if (event.key !== 'Enter') return;
     event.preventDefault();
     void deps.sendAnnouncement(document.querySelector('[data-action="send-broadcast-message"]'));
-  });
-  document.addEventListener('click', event => {
-    if (!(event.target instanceof HTMLElement)) return;
-    if (event.target.id === 'teacherDrawerOverlay') deps.closeTeacherDrawer();
-    if (event.target.id === 'studentDrawerOverlay') deps.closeStudentDrawer();
   });
 }

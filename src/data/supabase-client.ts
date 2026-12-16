@@ -2,8 +2,6 @@ import type { Question, SubjectId } from './question.ts';
 import { parseQuestions } from './question.ts';
 import type { ScopedConceptEntry } from './textbook.ts';
 import { parseScopedConcepts } from './textbook.ts';
-import type { QuestionLesson } from './lesson.ts';
-import { parseQuestionLesson } from './lesson.ts';
 
 interface ImportMetaEnv {
   VITE_SUPABASE_URL?: string;
@@ -100,6 +98,36 @@ export async function fetchQuestionsFromSupabase(
   }
 }
 
+export async function fetchQuestionByIdFromSupabase(
+  questionId: number,
+  timeoutMs = 5000
+): Promise<Question | null> {
+  if (!Number.isSafeInteger(questionId) || questionId <= 0) return null;
+  const config = getSupabaseConfig();
+  if (!config) throw new Error('Supabase URL ve Anon Key yapılandırılmamış.');
+
+  const endpoint = `${config.url}/rest/v1/questions?id=eq.${questionId}&limit=1`;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const response = await fetch(endpoint, {
+      method: 'GET',
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${config.anonKey}`,
+        Accept: 'application/json',
+      },
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(`Supabase HTTP ${response.status}: ${response.statusText}`);
+    const data: unknown = await response.json();
+    return parseQuestions(normalizePostgrestQuestions(data))[0] ?? null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 export async function fetchConceptsFromSupabase(
   subject: SubjectId | string,
   timeoutMs = 5000
@@ -135,53 +163,20 @@ export async function fetchConceptsFromSupabase(
   }
 }
 
-export async function fetchQuestionLessonFromSupabase(
-  questionId: number,
-  timeoutMs = 5000
-): Promise<QuestionLesson | null> {
-  const config = getSupabaseConfig();
-  if (!config) return null;
-
-  const endpoint = `${config.url}/rest/v1/question_lessons?question_id=eq.${questionId}&select=payload&limit=1`;
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-
-  try {
-    const response = await fetch(endpoint, {
-      method: 'GET',
-      headers: {
-        apikey: config.anonKey,
-        Authorization: `Bearer ${config.anonKey}`,
-        Accept: 'application/json',
-      },
-      signal: controller.signal,
-    });
-
-    if (!response.ok) return null;
-    const data: unknown = await response.json();
-    if (Array.isArray(data) && data.length > 0 && typeof data[0] === 'object' && data[0] !== null) {
-      const row = data[0] as { payload?: unknown };
-      if (row.payload !== undefined) return parseQuestionLesson(row.payload);
-    }
-    return null;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timeoutId);
-  }
-}
-
 export async function fetchLocalSubjectJson(
   subject: SubjectId | string,
-  baseUrl?: string
+  baseUrl?: string,
+  timeoutMs = 8000
 ): Promise<Question[]> {
   const base = baseUrl ?? (getEnv().BASE_URL || './');
   const cleanBase = base.endsWith('/') ? base : `${base}/`;
   const dataUrl = `${cleanBase}data/subjects/${subject}.json`;
   const cacheName = 'cenks-subjects-v1';
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const response = await fetch(dataUrl);
+    const response = await fetch(dataUrl, { signal: controller.signal });
     if (!response.ok) {
       throw new Error(`${subject} verisi yüklenemedi (${response.status})`);
     }
@@ -195,13 +190,19 @@ export async function fetchLocalSubjectJson(
     return parseQuestions(JSON.parse(text));
   } catch (err) {
     if (typeof caches !== 'undefined') {
-      const cached = await caches.open(cacheName).then(c => c.match(dataUrl)).catch(() => undefined);
-      if (cached) {
-        const text = await cached.text();
-        return parseQuestions(JSON.parse(text));
+      try {
+        const cached = await caches.open(cacheName).then(c => c.match(dataUrl));
+        if (cached) {
+          const text = await cached.text();
+          return parseQuestions(JSON.parse(text));
+        }
+      } catch {
+        // Corrupted cache entry; fall through to original error.
       }
     }
     throw err;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 

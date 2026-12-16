@@ -2,7 +2,6 @@ import { state, store, notifyStateChange, onStateChange } from '../../app/state.
 import { readJson, readString, writeJson, writeString, readSessionJson, writeSessionJson,
   removeSession, migrateLegacyProgress } from '../../app/storage.ts';
 import { StorageKeys, type ProgressOwner } from '../../shared/storage-keys.ts';
-import { normalizeMascotId } from '../../shared/mascot-types.ts';
 import type { AuthSession } from '../../data/supabase-auth.ts';
 import { isResponsibleCoursesMap } from '../../data/progress-validation.ts';
 import { loadSavedChoices } from '../answers/storage.ts';
@@ -34,7 +33,6 @@ function hydrateProgress(): void {
   store.setRematchQuestionIds(isStaff ? [] : readJson(StorageKeys.REMATCH_QUESTIONS, ids, []), false);
   store.setWaterStreak(isStaff ? 0 : Number(readString(StorageKeys.WATER_STREAK)) || 0, false);
   store.setResponsibleCourses(isStaff ? {} : readJson(StorageKeys.RESPONSIBLE_COURSES, isResponsibleCoursesMap, {}), false);
-  store.setMascotId(normalizeMascotId(readString(StorageKeys.MASCOT_ID)), false);
   store.setProgramMode(loadSessionSnapshot()?.programMode ?? 'AOIHL');
 }
 
@@ -102,6 +100,18 @@ export function saveActiveSession(session: AuthSession | null, remember?: boolea
     saveMode('locked');
     activate('locked');
   }
+}
+
+/** Profil adı/ID güncellendiğinde oturumu kalıcı saklar ve tüm arayüze anında yansıtır. */
+export function applyUpdatedUserProfile(session: AuthSession, patch: { username?: string; displayName?: string }): void {
+  const nextUser = {
+    ...session.user,
+    username: patch.username ?? session.user.username,
+    displayName: patch.displayName ?? session.user.displayName,
+  };
+  saveActiveSession({ ...session, user: nextUser });
+  writeString(StorageKeys.USER_NAME, nextUser.displayName || nextUser.username || '');
+  if (typeof document !== 'undefined') document.dispatchEvent?.(new CustomEvent('auth:profile-updated'));
 }
 
 export function enterGuestMode(): void {

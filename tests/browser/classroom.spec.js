@@ -16,10 +16,12 @@ async function openRoomDrawer(page) {
 async function createRoom(page, name = '12-A') {
   await page.goto('/');
   await openOnlineModal(page);
-  await page.locator('#onlineRoomNameInput').fill(name);
-  await page.locator('[data-action="online-create-room"]').click();
+  await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
+  await page.locator('#orgRoomNameInput').fill(name);
+  await page.locator('[data-action="start-org-room-custom"]').click();
+  await expect(page.locator('#onlineActiveRoomSlot')).toBeVisible();
+  await page.locator('#btnOnlineClose').click();
   await expect(page.locator('#onlineRoomModal')).toBeHidden();
-  await expect(page.locator('#welcomePortal')).toBeHidden();
   await expect(page.locator('#topRoomPill')).toBeVisible();
   await expect(page.locator('#topRoomPill')).toContainText(name);
 }
@@ -183,6 +185,45 @@ test('öğrencinin onaylı cevabı değişmez ve öğretmen özeti bir kez sayar
     expect(room.members.get(student.id).answers[qid]).toBe(true);
     await expect(page.locator(`[data-student-id="${student.id}"] .stat-correct`)).toHaveText('1 doğru');
     await expect(page.locator(`[data-student-id="${student.id}"] .stat-incorrect`)).toHaveText('0 yanlış');
+  } finally {
+    await studentContext.close();
+  }
+});
+
+test('öğretmen odağı, öğrencinin ders havuzunda olmayan soruyu Tuvalde açar', async ({ browser, context, page }) => {
+  const server = createClassroomServer();
+  const studentContext = await browser.newContext();
+  await server.install(context, teacher);
+  await server.install(studentContext, student);
+  const studentPage = await studentContext.newPage();
+  const questionId = 987654321;
+  const question = {
+    id: questionId, subject: 'MAT', ders: 'MATEMATİK – 1', soru: 'Sınıfta yansıtılan matematik sorusu?',
+    secenekler: { A: 'Bir', B: 'İki', C: 'Üç', D: 'Dört' }, dogru_cevap: 'C',
+  };
+  try {
+    await studentContext.route('**/rest/v1/questions**', route => {
+      const url = new URL(route.request().url());
+      if (url.searchParams.get('id') === `eq.${questionId}`) return route.fulfill({ json: [question] });
+      return route.fallback();
+    });
+    await createRoom(page, '12-A');
+    await joinRoomFromList(studentPage, '12-A');
+    const room = [...server.rooms.values()][0];
+    expect(room).toBeDefined();
+    const cards = studentPage.locator('#bookletPagesContainer .booklet-question');
+    await expect(cards.first()).toBeAttached();
+    const bookletIds = () => cards.evaluateAll(items => items.map(item => item.dataset.qid));
+    const originalIds = await bookletIds();
+    expect(originalIds).not.toContain(String(questionId));
+
+    server.focusQuestion(room.id, questionId);
+
+    const boardQuestion = studentPage.locator(`#boardQuestionStage .booklet-question[data-qid="${questionId}"]`);
+    await expect(studentPage.locator('#boardSpaceOverlay')).toBeVisible({ timeout: 22000 });
+    await expect(boardQuestion).toContainText(question.soru);
+    await expect(studentPage.locator(`.booklet-question[data-qid="${questionId}"]`)).toHaveCount(1);
+    expect(await bookletIds()).toEqual(originalIds);
   } finally {
     await studentContext.close();
   }

@@ -1,5 +1,5 @@
 import type { Question } from '../../data/question.ts';
-import { getQuestionInstitutionMetrics, getQuestionRoomMetrics } from '../../shared/question-filter.ts';
+import { getQuestionInstitutionMetrics, getQuestionRoomMetrics, isQuestionInRematch } from '../../shared/question-filter.ts';
 import type { AppState } from '../../app/state-types.ts';
 
 export type MultiFilterKey = 'rematch' | 'starred' | 'unanswered' | 'institution';
@@ -46,9 +46,7 @@ export function applyMultiFiltersAndSort(questions: Question[], appState: AppSta
   if (activeFilters.size > 0) {
     list = questions.filter(q => {
       const mark = appState.userMarkedChoices[q.id];
-      const isWrong = Boolean(mark && mark !== q.dogru_cevap);
-      const inRematch = appState.rematchQuestionIds.has(q.id);
-      if (activeFilters.has('rematch') && !(isWrong || inRematch)) return false;
+      if (activeFilters.has('rematch') && !isQuestionInRematch(q, appState.userMarkedChoices, appState.rematchQuestionIds)) return false;
       if (activeFilters.has('starred') && !appState.starredQuestionIds.has(q.id)) return false;
       if (activeFilters.has('unanswered') && Boolean(mark)) return false;
       if (activeFilters.has('institution') && getQuestionInstitutionMetrics(q, appState.institutionStats[q.id]).wrong <= 0) return false;

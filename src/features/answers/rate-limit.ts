@@ -3,7 +3,7 @@ import { remove } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 
 const DEBOUNCE_MS = 300; // Kazara ardışık çift tıklamaları önleme eşiği
-const CROSS_QUESTION_MS = 1200; // Farklı sorular arası seri spam tarama eşiği
+const CROSS_QUESTION_MS = 2000; // Farklı sorular arası seri spam tarama eşiği
 let lastInteractionAt = 0;
 let lastInteractedQid: number | null = null;
 

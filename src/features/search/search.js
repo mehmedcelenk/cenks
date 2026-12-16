@@ -103,17 +103,12 @@ export function clearDrawerSearch() {
   notifyStateChange('drawer:topics-refresh');
 }
 
-export function renderSearchResults() {
-  const listEl = document.getElementById('drawerSearchResultsList');
-  const headerEl = document.getElementById('lblSearchResultsHeader');
-  const btnAll = document.getElementById('btnLoadAllSearchResults');
-  if (!listEl) return;
-
-  const nTerm = trNormalize(drawerSearchTerm);
+function findMatchingQuestions(term) {
+  const nTerm = trNormalize(term);
+  const tokens = nTerm.split(/\s+/).filter(t => t.length >= 3 && t !== 'ile' && t !== 'icin');
   const matched = [];
 
   state.allData.forEach(q => {
-    // Kişi bir ders seçmişse sadece o derste ve seçili kademelerde ara, seçmemişse külli ara
     if (state.currentSubject) {
       if (!matchesSubject(q, state.currentSubject)) return;
       if (state.selectedCourses.size > 0 && !state.selectedCourses.has(q.ders)) return;
@@ -121,13 +116,12 @@ export function renderSearchResults() {
 
     const stemNorm = trNormalize(q.soru || '');
     const topicNorm = trNormalize(`${q.ana_konu || ''} ${q.alt_konu || ''}`);
-    const tokens = nTerm.split(/\s+/).filter(t => t.length >= 3 && t !== 'ile' && t !== 'icin');
     const matchedTokens = tokens.length > 1 && tokens.every(tok => stemNorm.includes(tok) || topicNorm.includes(tok));
-    let matchedInStem = stemNorm.includes(nTerm) || topicNorm.includes(nTerm) || String(q.id) === nTerm || matchedTokens;
+    const matchedInStem = stemNorm.includes(nTerm) || topicNorm.includes(nTerm) || String(q.id) === nTerm || matchedTokens;
     let matchedOption = null;
 
     if (q.secenekler) {
-      for (let optKey in q.secenekler) {
+      for (const optKey in q.secenekler) {
         const optVal = q.secenekler[optKey] || '';
         const optNorm = trNormalize(optVal);
         if (optNorm.includes(nTerm) || (tokens.length > 1 && tokens.every(tok => optNorm.includes(tok)))) {
@@ -137,18 +131,49 @@ export function renderSearchResults() {
       }
     }
 
-    if (matchedInStem || matchedOption) {
-      matched.push({ q: q, matchedOption: matchedOption });
-    }
+    if (matchedInStem || matchedOption) matched.push({ q, matchedOption });
   });
+  return matched;
+}
 
+function renderSearchResultCardHtml({ q, matchedOption }, term) {
+  const snippet = (q.soru || '').replace(/\s+/g, ' ').trim();
+  const shortSnippet = snippet.length > 130 ? snippet.substring(0, 128) + '...' : snippet;
+  const optHtml = matchedOption
+    ? `<div class="result-matched-choice">💡 Şıkta Geçiyor: <strong>${matchedOption.key})</strong> ${highlightKeyword(matchedOption.text, term)}</div>`
+    : '';
+  const ak = q.ana_konu || '';
+  const sub = q.alt_konu || '';
+  const topicLabel = (ak && sub && ak !== sub)
+    ? `<span class="topic-ak">${escapeHtml(ak)}</span> <span class="topic-slash">/</span> <span class="topic-sub">${escapeHtml(sub)}</span>`
+    : `<span class="topic-sub">${escapeHtml(sub || ak || 'Genel')}</span>`;
+  const soonPill = q.sekilli ? '<span class="q-soon-badge" style="font-size:9.5px; padding:1px 6px; margin-left:2px;">🔒 Yakında</span>' : '';
+
+  return `
+    <div class="drawer-search-result-card" onclick="loadSingleSearchQuestion(${q.id})">
+      <div class="result-card-header">
+        <span class="result-badge-course">${escapeHtml(getShortCourseName(q.ders))}</span>
+        ${soonPill}
+        <span class="result-badge-topic">${topicLabel}</span>
+        <span class="result-badge-point">+${q.puan || 0} Puan</span>
+      </div>
+      <div class="result-card-stem">${highlightKeyword(shortSnippet, term)}</div>
+      ${optHtml}
+    </div>
+  `;
+}
+
+export function renderSearchResults() {
+  const listEl = document.getElementById('drawerSearchResultsList');
+  const headerEl = document.getElementById('lblSearchResultsHeader');
+  const btnAll = document.getElementById('btnLoadAllSearchResults');
+  if (!listEl) return;
+
+  const matched = findMatchingQuestions(drawerSearchTerm);
   currentSearchResults = matched;
 
-  let scopeDesc = 'Tüm Branşlar';
-  if (state.currentSubject) {
-    const sObj = SUBJECTS.find(s => s.id === state.currentSubject);
-    scopeDesc = sObj ? sObj.name : state.currentSubject;
-  }
+  const sObj = state.currentSubject ? SUBJECTS.find(s => s.id === state.currentSubject) : null;
+  const scopeDesc = state.currentSubject ? (sObj ? sObj.name : state.currentSubject) : 'Tüm Branşlar';
 
   if (headerEl) {
     headerEl.innerHTML = `Arama: <strong>"${escapeHtml(drawerSearchTerm)}"</strong> <span style="font-size:11px; opacity:0.8; font-weight:normal;">[${scopeDesc}]</span> (${matched.length} Soru)`;
@@ -168,49 +193,10 @@ export function renderSearchResults() {
     return;
   }
 
-  let html = '';
-  const displaySlice = matched.slice(0, 50);
-  displaySlice.forEach(({ q, matchedOption }) => {
-    const snippet = (q.soru || '').replace(/\s+/g, ' ').trim();
-    const shortSnippet = snippet.length > 130 ? snippet.substring(0, 128) + '...' : snippet;
-    
-    let optHtml = '';
-    if (matchedOption) {
-      optHtml = `
-        <div class="result-matched-choice">
-          💡 Şıkta Geçiyor: <strong>${matchedOption.key})</strong> ${highlightKeyword(matchedOption.text, drawerSearchTerm)}
-        </div>
-      `;
-    }
-
-    const ak = q.ana_konu || '';
-    const sub = q.alt_konu || '';
-    const topicLabel = (ak && sub && ak !== sub)
-      ? `<span class="topic-ak">${escapeHtml(ak)}</span> <span class="topic-slash">/</span> <span class="topic-sub">${escapeHtml(sub)}</span>`
-      : `<span class="topic-sub">${escapeHtml(sub || ak || 'Genel')}</span>`;
-
-    const soonPill = q.sekilli ? '<span class="q-soon-badge" style="font-size:9.5px; padding:1px 6px; margin-left:2px;">🔒 Yakında</span>' : '';
-
-    html += `
-      <div class="drawer-search-result-card" onclick="loadSingleSearchQuestion(${q.id})">
-        <div class="result-card-header">
-          <span class="result-badge-course">${escapeHtml(getShortCourseName(q.ders))}</span>
-          ${soonPill}
-          <span class="result-badge-topic">${topicLabel}</span>
-          <span class="result-badge-point">+${q.puan || 0} Puan</span>
-        </div>
-        <div class="result-card-stem">
-          ${highlightKeyword(shortSnippet, drawerSearchTerm)}
-        </div>
-        ${optHtml}
-      </div>
-    `;
-  });
-
+  let html = matched.slice(0, 50).map(item => renderSearchResultCardHtml(item, drawerSearchTerm)).join('');
   if (matched.length > 50) {
     html += `<div style="text-align:center; padding:10px; font-size:11.5px; color:var(--paper-text-muted); font-weight:600;">... ve ${matched.length - 50} soru daha. Tümünü kitapçığa aktarmak için "Arama Testini Başlat" butonuna tıklayınız.</div>`;
   }
-
   listEl.innerHTML = html;
 }
 

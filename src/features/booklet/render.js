@@ -82,6 +82,35 @@ function getBookletHeaderMeta(programMode, selectedCoursesSize, selectedTopicKey
   return { institution, examTitle, footerName };
 }
 
+function renderEmptyBookletCard(icon, title, body, buttonText) {
+  return `
+    <div style="background:var(--paper-bg); border:1px dashed var(--paper-border); padding:50px 20px; text-align:center; border-radius:16px; color:var(--paper-text-muted); max-width:540px; margin:40px auto; box-shadow:0 8px 30px rgba(0,0,0,0.04);">
+      <div style="font-size:36px; margin-bottom:12px;">${icon}</div>
+      <div style="font-size:16px; font-weight:800; color:var(--paper-text); margin-bottom:6px;">${title}</div>
+      <div style="font-size:13px; line-height:1.5; margin-bottom:18px;">${body}</div>
+      <button class="btn-primary" data-action="set-booklet-filter" data-filter="all" style="padding:9px 20px; font-size:12.5px; border-radius:10px; cursor:pointer; background:var(--brand-accent); color:#fff; border:none; font-weight:700;">${buttonText}</button>
+    </div>`;
+}
+
+function renderEmptyBookletState() {
+  if (state.questionSourceMode === 'variants' && state.variantData.length === 0) {
+    return '<div class="variant-empty">Bu ders için oyunlaştırılmış soru bulunamadı. Çıkmış Sorular moduna dönün veya MAT/FIZ gibi desteklenen bir ders seçin.</div>';
+  }
+  if (state.bookletFilterMode === 'rematch' || state.bookletFilterMode === 'incorrect') {
+    return renderEmptyBookletCard('🏆', 'Tebrikler! Bu derste rövanş bekleyen soru yok.', 'Yanlış yaptığınız veya tahminle bildiğiniz tüm soruları fethettiniz. Klasik modda yeni sorular çözebilirsiniz.', '📝 Klasik Moda Dön');
+  }
+  if (state.bookletFilterMode === 'review') {
+    return renderEmptyBookletCard('🔄', 'Henüz tekrar edilecek soru yok.', 'Doğru çözdüğünüz sorular burada birikir; şıkları gizli şekilde yeniden çözüp bilginizi sınayabilirsiniz.', '📝 Sorulara Dön');
+  }
+  if (state.bookletFilterMode === 'starred') {
+    return renderEmptyBookletCard('🔖', 'Henüz soru kaydetmediniz.', 'Soruların sağ üstündeki kaydet ikonuna tıklayarak sınav öncesi tekrar etmek istediğiniz soruları buraya toplayabilirsiniz.', '📝 Soruları Keşfet');
+  }
+  return `
+    <div style="background:var(--paper-bg); border:1px dashed var(--paper-border); padding:60px 20px; text-align:center; border-radius:12px; color:var(--paper-text-muted);">
+      Seçilen kriterlere uygun soru bulunamadı. Lütfen üstteki başlığa tıklayarak başka kademe veya konu seçin.
+    </div>`;
+}
+
 export function renderBookletPages(targetQuestionId = null) {
   if (typeof document === 'undefined') return;
   const container = document.getElementById('bookletPagesContainer');
@@ -99,42 +128,7 @@ export function renderBookletPages(targetQuestionId = null) {
   }
 
   if (state.bookletQuestions.length === 0) {
-    if (state.questionSourceMode === 'variants' && state.variantData.length === 0) {
-      container.innerHTML = '<div class="variant-empty">Bu ders için oyunlaştırılmış soru bulunamadı. Çıkmış Sorular moduna dönün veya MAT/FIZ gibi desteklenen bir ders seçin.</div>';
-    } else if (state.bookletFilterMode === 'rematch' || state.bookletFilterMode === 'incorrect') {
-      container.innerHTML = `
-        <div style="background:var(--paper-bg); border:1px dashed var(--paper-border); padding:50px 20px; text-align:center; border-radius:16px; color:var(--paper-text-muted); max-width:540px; margin:40px auto; box-shadow:0 8px 30px rgba(0,0,0,0.04);">
-          <div style="font-size:36px; margin-bottom:12px;">🏆</div>
-          <div style="font-size:16px; font-weight:800; color:var(--paper-text); margin-bottom:6px;">Tebrikler! Bu derste rövanş bekleyen soru yok.</div>
-          <div style="font-size:13px; line-height:1.5; margin-bottom:18px;">Yanlış yaptığınız veya tahminle bildiğiniz tüm soruları fethettiniz. Klasik modda yeni sorular çözebilirsiniz.</div>
-          <button class="btn-primary" data-action="set-booklet-filter" data-filter="all" style="padding:9px 20px; font-size:12.5px; border-radius:10px; cursor:pointer; background:var(--brand-accent); color:#fff; border:none; font-weight:700;">📝 Klasik Moda Dön</button>
-        </div>
-      `;
-    } else if (state.bookletFilterMode === 'review') {
-      container.innerHTML = `
-        <div style="background:var(--paper-bg); border:1px dashed var(--paper-border); padding:50px 20px; text-align:center; border-radius:16px; color:var(--paper-text-muted); max-width:540px; margin:40px auto; box-shadow:0 8px 30px rgba(0,0,0,0.04);">
-          <div style="font-size:36px; margin-bottom:12px;">🔄</div>
-          <div style="font-size:16px; font-weight:800; color:var(--paper-text); margin-bottom:6px;">Henüz tekrar edilecek soru yok.</div>
-          <div style="font-size:13px; line-height:1.5; margin-bottom:18px;">Doğru çözdüğünüz sorular burada birikir; şıkları gizli şekilde yeniden çözüp bilginizi sınayabilirsiniz.</div>
-          <button class="btn-primary" data-action="set-booklet-filter" data-filter="all" style="padding:9px 20px; font-size:12.5px; border-radius:10px; cursor:pointer; background:var(--brand-accent); color:#fff; border:none; font-weight:700;">📝 Sorulara Dön</button>
-        </div>
-      `;
-    } else if (state.bookletFilterMode === 'starred') {
-      container.innerHTML = `
-        <div style="background:var(--paper-bg); border:1px dashed var(--paper-border); padding:50px 20px; text-align:center; border-radius:16px; color:var(--paper-text-muted); max-width:540px; margin:40px auto; box-shadow:0 8px 30px rgba(0,0,0,0.04);">
-          <div style="font-size:36px; margin-bottom:12px;">🔖</div>
-          <div style="font-size:16px; font-weight:800; color:var(--paper-text); margin-bottom:6px;">Henüz soru kaydetmediniz.</div>
-          <div style="font-size:13px; line-height:1.5; margin-bottom:18px;">Soruların sağ üstündeki kaydet ikonuna tıklayarak sınav öncesi tekrar etmek istediğiniz soruları buraya toplayabilirsiniz.</div>
-          <button class="btn-primary" data-action="set-booklet-filter" data-filter="all" style="padding:9px 20px; font-size:12.5px; border-radius:10px; cursor:pointer; background:var(--brand-accent); color:#fff; border:none; font-weight:700;">📝 Soruları Keşfet</button>
-        </div>
-      `;
-    } else {
-      container.innerHTML = `
-        <div style="background:var(--paper-bg); border:1px dashed var(--paper-border); padding:60px 20px; text-align:center; border-radius:12px; color:var(--paper-text-muted);">
-          Seçilen kriterlere uygun soru bulunamadı. Lütfen üstteki başlığa tıklayarak başka kademe veya konu seçin.
-        </div>
-      `;
-    }
+    container.innerHTML = renderEmptyBookletState();
     return;
   }
 

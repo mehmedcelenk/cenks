@@ -61,8 +61,8 @@ export async function toggleMiniRoomQr(roomId: string, roomName: string): Promis
   const url = buildRoomJoinUrl(roomId, window.location.origin);
   let svgHtml = '';
   try {
-    const { default: QRCode } = await import('qrcode');
-    svgHtml = await QRCode.toString(url, { type: 'svg', margin: 1, width: 132 });
+    const { buildModernQrSvg } = await import('../../shared/modern-qr.ts');
+    svgHtml = await buildModernQrSvg(url);
   } catch {
     return;
   }

@@ -5,8 +5,8 @@ import {
   getSupabaseConfig,
   setSupabaseConfigOverride,
   fetchQuestionsWithFallback,
+  fetchQuestionByIdFromSupabase,
   fetchLocalSubjectJson,
-  fetchQuestionLessonFromSupabase,
   normalizePostgrestQuestions,
 } from '../src/data/supabase-client.ts';
 import type { Question } from '../src/data/question.ts';
@@ -117,51 +117,18 @@ test('fetchQuestionsWithFallback: yerel JSON başarısız olursa otomatik Supaba
   }
 });
 
-test('fetchQuestionLessonFromSupabase: soru kimliği için ön-üretilmiş ders anlatımını döner veya null döner', async () => {
-  setSupabaseConfigOverride({
-    url: 'https://mock.supabase.co',
-    anonKey: 'mock-key',
-  });
-
-  const samplePayload = {
-    questionId: 474,
-    subject: 'MAT',
-    title: 'Üslü Sayılar Hızlı Özet',
-    explanation: 'Aynı tabanda çarpma yaparken üslü ifade kuralı gereği üsler toplanır; sonuç B şıkkıdır.',
-    ezber: {
-      rhyme: 'Taban birse durur saf,\nÜsler toplanır, netleşir taraf.',
-    },
-    concepts: [
-      { term: 'Üslü İfade', definition: 'Aynı sayının kendisiyle tekrarlı çarpımının kısa yazılışı.' },
-    ],
-    model: 'deepseek-v4.1-flash',
-    version: 3,
-  };
-
+test('fetchQuestionByIdFromSupabase: yüklenmemiş sınıf sorusunu tekil ID ile getirir', async () => {
+  setSupabaseConfigOverride({ url: 'https://mock.supabase.co', anonKey: 'mock-key' });
   const originalFetch = globalThis.fetch;
   try {
-    globalThis.fetch = async (url: string | URL | Request) => {
-      const urlStr = String(url);
-      if (urlStr.includes('/rest/v1/question_lessons') && urlStr.includes('question_id=eq.474')) {
-        return new Response(JSON.stringify([{ payload: samplePayload }]), { status: 200 });
-      }
-      if (urlStr.includes('question_id=eq.475')) {
-        return new Response(JSON.stringify([{ payload: { broken: true } }]), { status: 200 });
-      }
-      return new Response('[]', { status: 200 });
+    globalThis.fetch = async (url: string | URL | Request, init?: RequestInit) => {
+      assert.equal(String(url), 'https://mock.supabase.co/rest/v1/questions?id=eq.99999&limit=1');
+      assert.equal((init?.headers as Record<string, string>)?.apikey, 'mock-key');
+      return Response.json([dummyQuestion]);
     };
-
-    const lesson = await fetchQuestionLessonFromSupabase(474);
-    assert.ok(lesson);
-    assert.equal(lesson.questionId, 474);
-    assert.equal(lesson.title, 'Üslü Sayılar Hızlı Özet');
-    assert.equal(lesson.concepts.length, 1);
-
-    const invalid = await fetchQuestionLessonFromSupabase(475);
-    assert.equal(invalid, null);
-
-    const notFound = await fetchQuestionLessonFromSupabase(999);
-    assert.equal(notFound, null);
+    const question = await fetchQuestionByIdFromSupabase(99999);
+    assert.equal(question?.id, 99999);
+    assert.equal(question?.ders, 'KELAM – 1');
   } finally {
     setSupabaseConfigOverride(null);
     globalThis.fetch = originalFetch;

@@ -1,4 +1,3 @@
-import { normalizeMascotId, type MascotId } from '../../shared/mascot-types.ts';
 import { StorageKeys, type ProgressOwner } from '../../shared/storage-keys.ts';
 import * as storage from '../storage.ts';
 import type {
@@ -32,11 +31,6 @@ export function createSessionActions(_state: MutableAppState) {
     setProgramMode(mode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK' | 'MEDRESE'): void { _state.programMode = mode; },
     setOrganization(organization: OrganizationMembership | null): void {
       _state.organization = organization;
-    },
-    setMascotId(id: MascotId, persist = true): void {
-      const clean = normalizeMascotId(id);
-      _state.mascotId = clean;
-      if (persist) storage.writeString(StorageKeys.MASCOT_ID, clean);
     },
     setResponsibleCourses(map: Readonly<Record<string, readonly string[]>>, persist = true): void {
       const clean: Record<string, string[]> = {};

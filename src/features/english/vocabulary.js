@@ -1,6 +1,6 @@
 import { escapeHtml } from '../../shared/escape.ts';
 import { formatConceptBubbleHtml } from '../../shared/math-render.ts';
-import { getGrammarColor, extractGrammarLabels, renderJunctionFraction } from './grammar-bubble.ts';
+import { getGrammarColor, extractGrammarLabels } from './grammar-bubble.ts';
 
 export const MEB_TRAPS_DICT = {};
 
@@ -74,6 +74,85 @@ export let activeVocabTimeout = null;
 
 export let activeVocabWordEl = null;
 
+function canShowVocabBubble(el, trText, arText) {
+  if (!trText && !arText) return false;
+  if (el.classList.contains('xray-junction')) return false;
+  const isSoundOff = Boolean(el.closest('.hide-sound'));
+  if (el.classList.contains('sound-word') && isSoundOff) return false;
+  if (el.classList.contains('pos-word') && !el.classList.contains('concept-word')) {
+    if (!el.classList.contains('has-sound') || isSoundOff) return false;
+  }
+  return true;
+}
+
+function resolveBubbleAccentColor(el) {
+  let color = getGrammarColor(el);
+  if (el.closest('.xray-sub')) color = '#2563eb';
+  else if (el.closest('.xray-verb')) color = '#e11d48';
+  else if (el.closest('.xray-obj')) color = '#059669';
+  else if (el.closest('.xray-adv')) color = '#d97706';
+  return color;
+}
+
+function buildVocabBubbleHtml(trText, arText, noteText, grammarLabels) {
+  if (grammarLabels) {
+    return `<div class="vocab-grammar-row"><span class="vocab-grammar-sound" style="color:var(--pos-edat);">${escapeHtml(grammarLabels.soundLabel)}</span></div>`;
+  }
+  let mainContent = '';
+  if (trText && arText) {
+    mainContent = `<span class="vocab-bubble-main"><span>${escapeHtml(trText)}</span> <span style="opacity:0.4; font-weight:400;">|</span> <span dir="rtl" style="font-family:'Amiri','Segoe UI',serif;">${escapeHtml(arText)}</span></span>`;
+  } else {
+    const rawVal = trText || arText;
+    const parts = rawVal.split(/\s*---+\s*/);
+    if (parts.length > 1) {
+      const renderedParts = parts
+        .map((p, idx) => {
+          const style = idx === parts.length - 1 ? 'font-weight:600;' : 'opacity:0.85; font-size:0.92em; font-weight:500;';
+          return `<div style="${style}">${formatConceptBubbleHtml(p.trim())}</div>`;
+        })
+        .join('<div class="vocab-bubble-divider" style="margin:5px 0; border-top:1px dashed color-mix(in srgb, currentColor 25%, transparent);"></div>');
+      mainContent = `<span class="vocab-bubble-main">${renderedParts}</span>`;
+    } else {
+      mainContent = `<span class="vocab-bubble-main">${formatConceptBubbleHtml(rawVal)}</span>`;
+    }
+  }
+  const subContent = noteText ? `<span class="vocab-bubble-sub">${escapeHtml(noteText)}</span>` : '';
+  return mainContent + subContent;
+}
+
+function positionVocabBubble(bubble, el) {
+  const rect = el.getBoundingClientRect();
+  const pad = 12;
+  const maxW = Math.max(180, Math.min(380, window.innerWidth - pad * 2));
+  bubble.style.maxWidth = `${maxW}px`;
+  bubble.style.fontSize = '';
+
+  const spaceAbove = Math.max(80, rect.top - pad);
+  const spaceBelow = Math.max(80, window.innerHeight - rect.bottom - pad);
+  const maxAvailH = Math.max(spaceAbove, spaceBelow);
+
+  let fontPx = parseFloat(window.getComputedStyle(bubble).fontSize) || 13;
+  while (bubble.scrollHeight > maxAvailH && fontPx > 12) {
+    fontPx = Math.max(12, fontPx - 2);
+    bubble.style.fontSize = `${fontPx}px`;
+  }
+
+  bubble.style.maxHeight = `${Math.floor(maxAvailH)}px`;
+  bubble.style.overflowY = 'auto';
+
+  const bubbleRect = bubble.getBoundingClientRect();
+  const below = rect.top < bubbleRect.height + pad && spaceBelow >= spaceAbove;
+  bubble.classList.toggle('bubble-below', below);
+  bubble.style.top = `${(below ? rect.bottom : rect.top) + window.scrollY}px`;
+
+  const center = rect.left + rect.width / 2;
+  const minCenter = pad + bubbleRect.width / 2;
+  const maxCenter = Math.max(minCenter, window.innerWidth - pad - bubbleRect.width / 2);
+  const left = Math.max(minCenter, Math.min(center, maxCenter));
+  bubble.style.left = `${left + window.scrollX}px`;
+  bubble.style.setProperty('--arrow-left', `${Math.max(14, Math.min(bubbleRect.width - 14, center - left + bubbleRect.width / 2))}px`);
+}
+
 export function showVocabBubble(el, event) {
   if (event) {
     event.stopPropagation();
@@ -83,14 +162,10 @@ export function showVocabBubble(el, event) {
   const trText = el.getAttribute('data-tr') || '';
   const arText = el.getAttribute('data-ar') || '';
   const noteText = el.getAttribute('data-note') || '';
-  if (!trText && !arText) return;
+  if (!canShowVocabBubble(el, trText, arText)) return;
 
-  if (el.classList.contains('xray-junction')) return;
-  const isSoundOff = Boolean(el.closest('.hide-sound'));
-  if (el.classList.contains('sound-word') && isSoundOff) return;
-  if (el.classList.contains('pos-word') && !el.classList.contains('concept-word')) {
-    if (!el.classList.contains('has-sound') || isSoundOff) return;
-  }
+  const grammarLabels = extractGrammarLabels(el, trText, noteText);
+  if (grammarLabels && !grammarLabels.soundLabel) return;
 
   const existingBubble = document.getElementById('activeVocabBubble');
   if (existingBubble) existingBubble.remove();
@@ -104,18 +179,7 @@ export function showVocabBubble(el, event) {
   bubble.id = 'activeVocabBubble';
   bubble.className = 'vocab-bubble';
 
-  const isJunction = el.classList.contains('xray-junction');
-  let junctionData = null;
-  let grammarColor = getGrammarColor(el);
-
-  if (isJunction) {
-    junctionData = renderJunctionFraction(el, trText);
-    grammarColor = junctionData.roleColor;
-  } else if (el.closest('.xray-sub')) grammarColor = '#2563eb';
-  else if (el.closest('.xray-verb')) grammarColor = '#e11d48';
-  else if (el.closest('.xray-obj')) grammarColor = '#059669';
-  else if (el.closest('.xray-adv')) grammarColor = '#d97706';
-
+  const grammarColor = resolveBubbleAccentColor(el);
   if (grammarColor) {
     bubble.style.borderColor = grammarColor;
     bubble.style.setProperty('--vocab-bubble-accent', grammarColor);
@@ -123,97 +187,15 @@ export function showVocabBubble(el, event) {
       ? '0 6px 20px -2px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.12)'
       : `0 10px 28px -4px ${grammarColor}40, 0 3px 8px rgba(0,0,0,0.12)`;
   }
-
-  let mainContent = '';
-  let subContent = '';
-  const grammarLabels = extractGrammarLabels(el, trText, noteText);
-
   if (grammarLabels) {
-    if (!grammarLabels.soundLabel) return;
     bubble.classList.add('vocab-bubble-compact');
     bubble.style.borderColor = 'var(--pos-edat)';
     bubble.style.setProperty('--vocab-bubble-accent', 'var(--pos-edat)');
-    mainContent = `<div class="vocab-grammar-row"><span class="vocab-grammar-sound" style="color:var(--pos-edat);">${escapeHtml(grammarLabels.soundLabel)}</span></div>`;
-    subContent = '';
-  } else if (isJunction && junctionData) {
-    mainContent = junctionData.html;
-    subContent = ''; // Ayracın balonunda ampule veya alt notlara gerek yok
-  } else if (trText && arText) {
-    mainContent = `<span class="vocab-bubble-main"><span>${escapeHtml(trText)}</span> <span style="opacity:0.4; font-weight:400;">|</span> <span dir="rtl" style="font-family:'Amiri','Segoe UI',serif;">${escapeHtml(arText)}</span></span>`;
-  } else {
-    const rawVal = trText || arText;
-    const parts = rawVal.split(/\s*---+\s*/);
-    if (parts.length > 1) {
-      const renderedParts = parts
-        .map((p, idx) => {
-          const isLatest = idx === parts.length - 1;
-          const style = isLatest ? 'font-weight:600;' : 'opacity:0.85; font-size:0.92em; font-weight:500;';
-          return `<div style="${style}">${formatConceptBubbleHtml(p.trim())}</div>`;
-        })
-        .join('<div class="vocab-bubble-divider" style="margin:5px 0; border-top:1px dashed color-mix(in srgb, currentColor 25%, transparent);"></div>');
-      mainContent = `<span class="vocab-bubble-main">${renderedParts}</span>`;
-    } else {
-      mainContent = `<span class="vocab-bubble-main">${formatConceptBubbleHtml(rawVal)}</span>`;
-    }
   }
 
-  if (!grammarLabels && !isJunction && noteText) {
-    subContent = `<span class="vocab-bubble-sub">${escapeHtml(noteText)}</span>`;
-  }
-
-  bubble.innerHTML = mainContent + subContent;
+  bubble.innerHTML = buildVocabBubbleHtml(trText, arText, noteText, grammarLabels);
   document.body.appendChild(bubble);
-
-  const positionBubble = () => {
-    const rect = el.getBoundingClientRect();
-    const pad = 12;
-    const maxW = Math.max(180, Math.min(380, window.innerWidth - pad * 2));
-    bubble.style.maxWidth = `${maxW}px`;
-    bubble.style.fontSize = '';
-
-    const spaceAbove = Math.max(80, rect.top - pad);
-    const spaceBelow = Math.max(80, window.innerHeight - rect.bottom - pad);
-    const maxAvailH = Math.max(spaceAbove, spaceBelow);
-
-    let fontPx = parseFloat(window.getComputedStyle(bubble).fontSize) || 13;
-    while (bubble.scrollHeight > maxAvailH && fontPx > 12) {
-      fontPx = Math.max(12, fontPx - 2);
-      bubble.style.fontSize = `${fontPx}px`;
-    }
-
-    bubble.style.maxHeight = `${Math.floor(maxAvailH)}px`;
-    bubble.style.overflowY = 'auto';
-
-    const bubbleRect = bubble.getBoundingClientRect();
-    const below = rect.top < bubbleRect.height + pad && spaceBelow >= spaceAbove;
-    bubble.classList.toggle('bubble-below', below);
-    bubble.style.top = `${(below ? rect.bottom : rect.top) + window.scrollY}px`;
-
-    const center = rect.left + rect.width / 2;
-    const minCenter = pad + bubbleRect.width / 2;
-    const maxCenter = Math.max(minCenter, window.innerWidth - pad - bubbleRect.width / 2);
-    const left = Math.max(minCenter, Math.min(center, maxCenter));
-    bubble.style.left = `${left + window.scrollX}px`;
-    bubble.style.setProperty('--arrow-left', `${Math.max(14, Math.min(bubbleRect.width - 14, center - left + bubbleRect.width / 2))}px`);
-  };
-  positionBubble();
-
-  bubble.querySelectorAll('.vocab-bubble-more').forEach((button) => {
-    button.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const tip = button.parentElement.querySelector('.vocab-bubble-tip');
-      tip.hidden = false;
-      button.setAttribute('aria-expanded', 'true');
-      button.hidden = true;
-      positionBubble();
-      clearTimeout(activeVocabTimeout);
-      activeVocabTimeout = setTimeout(closeBubble, 9000);
-    });
-  });
-
-  // Kompakt dil bilgisi rozetleri için 3.5 saniye, uzun kavramlar için 9 saniye
-  const isLongText = (trText.length + noteText.length) > 30;
-  const timeoutMs = grammarLabels ? 3500 : (isLongText ? 9000 : 2800);
+  positionVocabBubble(bubble, el);
 
   const closeBubble = () => {
     bubble.style.animation = 'vocabPopOut 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards';
@@ -225,6 +207,22 @@ export function showVocabBubble(el, event) {
       }
     }, 180);
   };
+
+  bubble.querySelectorAll('.vocab-bubble-more').forEach((button) => {
+    button.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const tip = button.parentElement.querySelector('.vocab-bubble-tip');
+      tip.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      button.hidden = true;
+      positionVocabBubble(bubble, el);
+      clearTimeout(activeVocabTimeout);
+      activeVocabTimeout = setTimeout(closeBubble, 9000);
+    });
+  });
+
+  const isLongText = (trText.length + noteText.length) > 30;
+  const timeoutMs = grammarLabels ? 3500 : (isLongText ? 9000 : 2800);
   activeVocabTimeout = setTimeout(closeBubble, timeoutMs);
 }
 

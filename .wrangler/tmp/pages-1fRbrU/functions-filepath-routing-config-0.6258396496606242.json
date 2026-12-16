@@ -1,0 +1,61 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/ai-chat",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/ai-chat.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/org-teacher-login",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/org-teacher-login.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/org-videos",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/org-videos.ts:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/push-broadcast",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/push-broadcast.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/push-notify",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/push-notify.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/qr-login",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/qr-login.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/ui-events",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/ui-events.ts:onRequestPost"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

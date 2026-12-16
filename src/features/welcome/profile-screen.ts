@@ -114,7 +114,7 @@ function renderProfileScreen(): void {
       ? (draftByProgram[opt.id]?.size ?? 0)
       : (state.responsibleCourses[opt.id]?.length ?? 0);
   }
-  const input = { editSection, mode, mascotId: state.mascotId, subjects, selectedSet, countByProgram, selectedCount: count, selectedCredits: credits };
+  const input = { editSection, mode, subjects, selectedSet, countByProgram, selectedCount: count, selectedCredits: credits };
   if (required && getOnboardingStep() !== 'none') { screen.innerHTML = renderOnboardingStepHtml(); return; }
   screen.innerHTML = required ? renderProfileSetup(context(), setupStep, true) : renderProfileReadOnlyHtml(input, editingCourses ? renderInlineProfileEditor(context()) : '');
 }
@@ -169,14 +169,32 @@ export function reconcileRequiredSetup(): void {
   if (isAuthenticated()) action?.();
 }
 
-export function initProfileScreen(onSaved: () => void): void {
-  onSavedCallback = onSaved;
-  if (screenInitialized) return;
-  screenInitialized = true;
-  const refreshIfOpen = () => { if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) renderProfileScreen(); };
-  initProfileAccountEdit(refreshIfOpen);
-  initProfileResetMarks(refreshIfOpen);
+function saveResponsibleCoursesAction(): void {
+  const ctx = context();
+  const steps = SETUP_STEPS.filter(step => step.isApplicable(ctx));
+  if ((required && steps[steps.length - 1]?.id !== setupStep) || !termsValid(ctx)) return;
+  const nextMap: Record<string, string[]> = {};
+  for (const [prog, set] of Object.entries(draftByProgram)) nextMap[prog] = Array.from(set);
+  store.setProgramMode(draftProgram);
+  store.setResponsibleCourses(nextMap, true);
+  const selectedCourse = nextMap[draftProgram]?.find(course => {
+    const entry = getCourseEntry(course);
+    return entry && ctx.subjects.some(subject => subject.id === entry.subjectId);
+  });
+  const selectedEntry = selectedCourse ? getCourseEntry(selectedCourse) : undefined;
+  if (selectedEntry) saveSessionSnapshot(selectedEntry.subjectId);
+  notifyStateChange('progress:changed', { delayMs: 250 });
+  const action = pendingAction;
+  const wasRequired = required;
+  if (wasRequired && startOnboardingIfPending()) { renderProfileScreen(); onSavedCallback?.(); return; }
+  required = false;
+  if (wasRequired) closeProfileScreen();
+  else { editSection = 'none'; renderProfileScreen(); }
+  onSavedCallback?.();
+  action?.();
+}
 
+function bindProfileLifecycle(refreshIfOpen: () => void): void {
   if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || event.defaultPrevented || !document.body.classList.contains('profile-active')) return;
@@ -186,36 +204,28 @@ export function initProfileScreen(onSaved: () => void): void {
       else closeProfileScreen();
     });
   }
-
   onStateChange('study:changed', () => {
     pendingAction = null;
     skippedCourseSetup = false;
     reconcileRequiredSetup();
     resetDraftFromState();
     resetSubjects();
-    if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) renderProfileScreen();
+    refreshIfOpen();
   });
-
-  onStateChange('mascot:changed', refreshIfOpen);
   onStateChange('organization:changed', () => { reconcileRequiredSetup(); refreshIfOpen(); });
+}
 
+function registerProfileActions(): void {
   registerActions({
     'open-profile-screen': (el) => openProfileScreen(el?.dataset.edit === 'true'),
     'close-profile-screen': () => closeProfileScreen(),
     'edit-profile-courses': () => openCourseEditor(),
     'enter-profile-edit-mode': () => openCourseEditor(),
-    'cancel-profile-edit-mode': () => {
-      if (required) return;
-      editSection = 'none';
-      resetDraftFromState();
-      renderProfileScreen();
-    },
+    'cancel-profile-edit-mode': () => { if (!required) { editSection = 'none'; resetDraftFromState(); renderProfileScreen(); } },
     'select-profile-program': (el) => {
       const prog = el?.dataset.program;
       if (!prog || !isProgramMode(prog)) return;
-      draftProgram = prog;
-      resetSubjects();
-      renderProfileScreen();
+      draftProgram = prog; resetSubjects(); renderProfileScreen();
     },
     'setup-next-step': () => {
       const ctx = context();
@@ -231,65 +241,47 @@ export function initProfileScreen(onSaved: () => void): void {
       renderProfileScreen();
     },
     'toggle-setup-subject': (el) => {
-      const id = el?.dataset.subject;
-      const subject = getSubjectsForProgram(draftProgram).find(item => item.id === id);
+      const subject = getSubjectsForProgram(draftProgram).find(item => item.id === el?.dataset.subject);
       if (!subject) return;
       const entries = getCourseCatalogBySubject(subject.id);
       const courses = getDraftSet(draftProgram);
-      if (selectedSubjects.has(subject.id)) {
-        selectedSubjects.delete(subject.id);
-        entries.forEach(entry => courses.delete(entry.ders));
-      } else {
-        selectedSubjects.add(subject.id);
-        if (entries.length === 1 && entries[0]) courses.add(entries[0].ders);
-      }
+      if (selectedSubjects.has(subject.id)) { selectedSubjects.delete(subject.id); entries.forEach(entry => courses.delete(entry.ders)); }
+      else { selectedSubjects.add(subject.id); if (entries.length === 1 && entries[0]) courses.add(entries[0].ders); }
       renderProfileScreen();
     },
     'toggle-responsible-course': (el) => {
       const ders = el?.dataset.ders;
-      if (!ders || !context().subjects.some(subject => selectedSubjects.has(subject.id) && getCourseCatalogBySubject(subject.id).some(entry => entry.ders === ders))) return;
+      const subject = ders ? context().subjects.find(s => getCourseCatalogBySubject(s.id).some(e => e.ders === ders)) : undefined;
+      if (!ders || !subject) return;
       const set = getDraftSet(draftProgram);
-      if (set.has(ders)) set.delete(ders);
-      else set.add(ders);
+      if (set.has(ders)) {
+        set.delete(ders);
+        if (!getCourseCatalogBySubject(subject.id).some(e => set.has(e.ders))) selectedSubjects.delete(subject.id);
+      } else {
+        set.add(ders);
+        selectedSubjects.add(subject.id);
+      }
       renderProfileScreen();
     },
-    'clear-responsible-courses': () => {
-      getDraftSet(draftProgram).clear();
-      renderProfileScreen();
-    },
+    'clear-responsible-courses': () => { getDraftSet(draftProgram).clear(); renderProfileScreen(); },
     'setup-skip-courses': () => {
       skippedCourseSetup = true;
       if (startOnboardingIfPending()) { renderProfileScreen(); return; }
-      const action = pendingAction;
-      required = false;
-      closeProfileScreen();
-      action?.();
+      const action = pendingAction; required = false; closeProfileScreen(); action?.();
     },
     'setup-onboard-next': () => { void advanceOnboarding(false, renderProfileScreen, () => { const a = pendingAction; required = false; closeProfileScreen(); a?.(); }); },
     'setup-onboard-skip': () => { void advanceOnboarding(true, renderProfileScreen, () => { const a = pendingAction; required = false; closeProfileScreen(); a?.(); }); },
-    'save-responsible-courses': () => {
-      const ctx = context();
-      const steps = SETUP_STEPS.filter(step => step.isApplicable(ctx));
-      if ((required && steps[steps.length - 1]?.id !== setupStep) || !termsValid(ctx)) return;
-      const nextMap: Record<string, string[]> = {};
-      for (const [prog, set] of Object.entries(draftByProgram)) nextMap[prog] = Array.from(set);
-      store.setProgramMode(draftProgram);
-      store.setResponsibleCourses(nextMap, true);
-      const selectedCourse = nextMap[draftProgram]?.find(course => {
-        const entry = getCourseEntry(course);
-        return entry && ctx.subjects.some(subject => subject.id === entry.subjectId);
-      });
-      const selectedEntry = selectedCourse ? getCourseEntry(selectedCourse) : undefined;
-      if (selectedEntry) saveSessionSnapshot(selectedEntry.subjectId);
-      notifyStateChange('progress:changed', { delayMs: 250 });
-      const action = pendingAction;
-      const wasRequired = required;
-      if (wasRequired && startOnboardingIfPending()) { renderProfileScreen(); onSavedCallback?.(); return; }
-      required = false;
-      if (wasRequired) closeProfileScreen();
-      else { editSection = 'none'; renderProfileScreen(); }
-      onSavedCallback?.();
-      action?.();
-    },
+    'save-responsible-courses': saveResponsibleCoursesAction,
   });
+}
+
+export function initProfileScreen(onSaved: () => void): void {
+  onSavedCallback = onSaved;
+  if (screenInitialized) return;
+  screenInitialized = true;
+  const refreshIfOpen = () => { if (typeof document !== 'undefined' && document.body.classList.contains('profile-active')) renderProfileScreen(); };
+  initProfileAccountEdit(refreshIfOpen);
+  initProfileResetMarks(refreshIfOpen);
+  bindProfileLifecycle(refreshIfOpen);
+  registerProfileActions();
 }

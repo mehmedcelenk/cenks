@@ -209,7 +209,7 @@ export class RoomService {
     if (!session || getActiveSession()?.user.id !== session.userId || this.session !== session || this.state.isHost || !Number.isSafeInteger(questionId) || questionId < 1) return;
     this.pending[String(questionId)] = { value, revision: ++this.revision };
     this.persistPending();
-    this.schedule(150);
+    this.schedule(600 + Math.floor(Math.random() * 900));
   }
 
   async broadcastAnnouncement(text: string): Promise<void> {
@@ -282,8 +282,8 @@ export class RoomService {
   private schedule(delay?: number): void {
     this.stopTimer();
     if (!this.autoPoll || !this.session) return;
-    const base = this.state.isHost ? 2000 : 5000;
-    this.timer = setTimeout(() => { void this.refresh(); }, delay ?? Math.min(30000, base * 2 ** this.failures) + Math.floor(Math.random() * 1500));
+    const base = this.state.isHost ? 4000 : 12000;
+    this.timer = setTimeout(() => { void this.refresh(); }, delay ?? Math.min(60000, base * 2 ** this.failures) + Math.floor(Math.random() * 4000));
   }
   private notify(): void { for (const listener of this.listeners) listener(this.state); }
 }
@@ -292,6 +292,8 @@ const disconnectIfOwnerChanged = () => { if (roomService.getPeerId() && roomServ
 onStateChange('auth:signout', payload => { roomService.disconnect(payload && typeof payload === 'object' && 'accessToken' in payload ? payload as AuthSession : undefined); });
 onStateChange('study:changed', disconnectIfOwnerChanged);
 if (typeof window !== 'undefined') {
-  window.addEventListener('online', () => { void roomService.refresh(); });
+  window.addEventListener('online', () => {
+    setTimeout(() => { void roomService.refresh(); }, 500 + Math.floor(Math.random() * 2500));
+  });
   window.addEventListener('storage', disconnectIfOwnerChanged);
 }

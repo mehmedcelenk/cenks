@@ -1,4 +1,5 @@
 import type { AuthSession } from '../../data/supabase-auth-types.ts';
+import { approveQrLoginToken, createQrLoginToken, pollQrLoginToken } from '../../data/qr-login-api.ts';
 import { closeFloatingQr, showFloatingQr } from '../../app/floating-qr.ts';
 import { onStateChange } from '../../app/state.ts';
 import { writeString } from '../../app/storage.ts';
@@ -35,11 +36,7 @@ export async function toggleQrLoginFlow(): Promise<void> {
   if (typeof document === 'undefined') return;
   if (document.querySelector('[data-floating-qr-id="qr-login"]')) { stopQrLoginFlow(); return; }
 
-  const res = await fetch('/api/qr-login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ action: 'create' }),
-  }).then(r => r.json()).catch(() => null) as { ok?: boolean; token?: string; error?: string } | null;
+  const res = await createQrLoginToken();
 
   if (!res?.ok || !res.token) {
     showQrToast(res?.error || 'Karekod oluşturulamadı.');
@@ -53,11 +50,7 @@ export async function toggleQrLoginFlow(): Promise<void> {
   if (pollTimer) clearInterval(pollTimer);
   pollTimer = setInterval(async () => {
     if (!document.querySelector('[data-floating-qr-id="qr-login"]')) { stopQrLoginFlow(); return; }
-    const poll = await fetch('/api/qr-login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'poll', token }),
-    }).then(r => r.json()).catch(() => null) as { status?: string; session?: AuthSession } | null;
+    const poll = await pollQrLoginToken(token);
 
     if (!poll || poll.status === 'pending') return;
     stopQrLoginFlow();
@@ -90,18 +83,7 @@ async function tryApprovePendingQr(): Promise<void> {
   if (!session) return;
   const token = pendingApprovalToken;
   pendingApprovalToken = '';
-  const res = await fetch('/api/qr-login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.accessToken}` },
-    body: JSON.stringify({
-      action: 'approve',
-      token,
-      refreshToken: session.refreshToken,
-      expiresAt: session.expiresAt,
-      username: session.user.username,
-      displayName: session.user.displayName,
-    }),
-  }).then(r => r.json()).catch(() => null) as { ok?: boolean; error?: string } | null;
+  const res = await approveQrLoginToken(session, token);
   showQrToast(res?.ok ? 'Akıllı tahta girişi onaylandı ✓' : (res?.error || 'Karekod onaylanamadı.'));
 }
 

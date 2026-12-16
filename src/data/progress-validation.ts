@@ -1,3 +1,5 @@
+import { isRecord } from '../shared/guards.ts';
+
 export interface UserProgressData {
   choices?: Record<string, string>;
   starred?: number[];
@@ -7,10 +9,6 @@ export interface UserProgressData {
   stars?: number;
   points?: number;
   lastSession?: Record<string, unknown>;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 export function isResponsibleCoursesMap(value: unknown): value is Record<string, string[]> {

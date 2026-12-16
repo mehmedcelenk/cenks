@@ -124,12 +124,19 @@ function renderOwnerMembersSection(ui: OrganizationCardUiState): string {
   } else if (visibleMembers.length === 0) {
     bodyHtml = `<p class="ps-lead">Üye yok.</p>`;
   } else {
-    const rows = visibleMembers.map(member => `
+    const rows = visibleMembers.map(member => {
+      const uid = escapeHtml(member.userId);
+      const locked = Boolean(member.nameLocked);
+      const lockBtn = member.role === 'student'
+        ? `<button type="button" class="ps-link-btn" data-action="org-toggle-name-lock" data-user-id="${uid}" data-locked="${locked ? '1' : '0'}" title="${locked ? 'Ad Soyad kilidini aç' : 'Ad Soyadı kilitle'}" aria-label="${locked ? 'Ad Soyad kilidini aç' : 'Ad Soyadı kilitle'}" style="padding:2px 6px;font-size:12px;" ${ui.busy ? 'disabled' : ''}>${locked ? '🔒' : '🔓'}</button>`
+        : '';
+      return `
       <li class="ps-org-member-row">
         <span class="ps-org-member-name">${escapeHtml(member.name)}</span>
-        ${renderMemberRoleControl(member, ownerCount, ui)}
+        <span style="display:inline-flex;align-items:center;gap:6px;">${lockBtn}${renderMemberRoleControl(member, ownerCount, ui)}</span>
       </li>
-    `).join('');
+    `;
+    }).join('');
     bodyHtml = `<ul class="ps-org-members-list">${rows}</ul>`;
   }
 

@@ -1,5 +1,4 @@
 import type { ProgressOwner } from '../shared/storage-keys.ts';
-import type { MascotId } from '../shared/mascot-types.ts';
 import type { Choice, Question, SubjectId } from '../data/question.ts';
 import type { BookletFilterMode } from '../shared/question-filter.ts';
 import type { InstitutionQuestionStat } from '../data/institution-stats.ts';
@@ -35,7 +34,6 @@ export interface AppState {
   readonly questionSourceMode: QuestionSourceMode;
   readonly currentSubject: SubjectId | null;
   readonly programMode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK' | 'MEDRESE';
-  readonly mascotId: MascotId;
   readonly organization: OrganizationMembership | null;
   readonly responsibleCourses: Readonly<Record<string, readonly string[]>>;
   readonly selectedCourses: ReadonlySet<string>;
@@ -80,7 +78,6 @@ export interface MutableAppState {
   questionSourceMode: QuestionSourceMode;
   currentSubject: SubjectId | null;
   programMode: 'AOIHL' | 'AOO' | 'AOF' | 'TYT' | 'AYT' | 'YDT' | 'ILMIHAL' | 'GIRISIMCILIK' | 'MEDRESE';
-  mascotId: MascotId;
   organization: OrganizationMembership | null;
   responsibleCourses: Record<string, string[]>;
   selectedCourses: Set<string>;

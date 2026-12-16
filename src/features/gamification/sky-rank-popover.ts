@@ -1,4 +1,5 @@
 import { registerActions } from '../../app/actions.ts';
+import { attachModalShell } from '../../app/modal-shell.ts';
 import { state } from '../../app/state.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
 import { escapeHtml } from '../../shared/escape.ts';
@@ -6,6 +7,7 @@ import { getPoints, POINT_ICON_SVG } from '../../app/points.ts';
 import { formatStars, getSkyRank, renderSkyIconSvg, renderWhiteStarSvg, SKY_TIERS } from '../../shared/sky-rank.ts';
 
 let initialized = false;
+let detachShell: (() => void) | null = null;
 
 function getOverlay(): HTMLElement | null {
   if (typeof document === 'undefined' || !document.body) return null;
@@ -76,6 +78,13 @@ export function openSkyRankPopover(): void {
   if (!overlay) return;
   renderSkyRankCard();
   overlay.hidden = false;
+  detachShell?.();
+  detachShell = attachModalShell({
+    overlay,
+    dialog: overlay.querySelector<HTMLElement>('.sky-rank-card'),
+    onClose: closeSkyRankPopover,
+    closeOnBackdrop: false,
+  });
   document.getElementById('topStreakPill')?.setAttribute('aria-expanded', 'true');
   overlay.querySelector<HTMLElement>('.sky-card-close')?.focus();
 }
@@ -83,23 +92,14 @@ export function openSkyRankPopover(): void {
 export function closeSkyRankPopover(): void {
   const overlay = document.getElementById('skyRankPopover');
   if (overlay) overlay.hidden = true;
+  detachShell?.();
+  detachShell = null;
   document.getElementById('topStreakPill')?.setAttribute('aria-expanded', 'false');
 }
 
 export function initSkyRankPopover(): void {
   if (initialized) return;
   initialized = true;
-
-  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
-    document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return;
-      const overlay = document.getElementById('skyRankPopover');
-      if (overlay && !overlay.hidden) {
-        event.preventDefault();
-        closeSkyRankPopover();
-      }
-    });
-  }
 
   registerActions({
     'toggle-sky-rank-popover': () => {

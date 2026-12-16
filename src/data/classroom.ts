@@ -69,9 +69,7 @@ const messages: Record<string, string> = {
   CLIENT_OUTDATED: 'Uygulama sürümünüz eski. Sayfayı yenileyin; düzelmezse tarayıcıyı kapatıp yeniden açın.',
 };
 
-function record(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
+import { isRecord as record } from '../shared/guards.ts';
 
 function validTime(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0;

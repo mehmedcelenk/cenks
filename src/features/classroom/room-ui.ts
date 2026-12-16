@@ -4,10 +4,12 @@ import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import { consumePendingRoomJoinFromUrl, peekPendingRoomJoin, takePendingRoomJoin } from './room-qr.ts';
 import { isAuthenticated, showAuthModal } from '../../app/auth-bridge.ts';
 import { isPushSubscribed, maybeShowPushOptInBar, sendRoomPushBroadcast } from './push-notifications.ts';
-import { state as appState, store, notifyStateChange, onStateChange } from '../../app/state.ts';
+import { findQuestionById, state as appState, store, notifyStateChange, onStateChange } from '../../app/state.ts';
+import { loadQuestionById } from '../../data/questions.js';
 import { canUseInstitutionalFeature, getOrganizationKey } from '../../shared/entitlements.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
 import { roomService, type RoomState } from './room-service.ts';
+import { showRoomToast } from './toast.ts';
 import { initFocusTracker } from './focus-tracker.ts';
 import { initRoomAnswerEvents } from './room-answer-events.ts';
 import { initClassroomCardHook } from './card-hook.ts';
@@ -20,6 +22,7 @@ let initialized = false;
 let lastMetrics = '';
 let actionError = '';
 let lastFocusedQuestionId: number | null = null;
+let focusLoadGeneration = 0;
 
 function canManageRoom(room: RoomState): boolean {
   return Boolean(room.roomId) && canUseInstitutionalFeature(appState.organization, 'classroom_manage');
@@ -37,8 +40,6 @@ export function initRoomFeature(): void {
   initFocusTracker();
   setupRoomEvents({
     toggleRoomDrawer,
-    closeTeacherDrawer,
-    closeStudentDrawer,
     switchTab,
     runRoomAction,
     sendAnnouncement,
@@ -109,13 +110,13 @@ function renderRoom(state: RoomState): void {
     store.setRoomQuestionStats(roomStats);
     notifyStateChange('filter:updated');
   }
-  if (!state.roomId || !managed) closeTeacherDrawer();
-  if (!state.roomId || managed) closeStudentDrawer();
-  if (!state.isHost && state.focusQuestionId && state.focusQuestionId !== lastFocusedQuestionId) {
+  if (!state.isHost && state.focusQuestionId !== lastFocusedQuestionId) {
     lastFocusedQuestionId = state.focusQuestionId;
-    document.querySelector<HTMLElement>(`.booklet-question[data-qid="${state.focusQuestionId}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    focusLoadGeneration++;
+    if (state.focusQuestionId) void presentClassroomQuestion(state.focusQuestionId, focusLoadGeneration);
   }
   if (!state.roomId) {
+    focusLoadGeneration++;
     lastFocusedQuestionId = null;
     actionError = '';
     closeRoomOverlays();
@@ -128,6 +129,27 @@ function renderRoom(state: RoomState): void {
     updateTeacherFeed(state);
     updateTeacherStats(state, roomService.getPeerId(), managed);
   }
+}
+
+async function presentClassroomQuestion(questionId: number, generation: number): Promise<void> {
+  let question = findQuestionById(questionId);
+  if (!question) {
+    try {
+      question = await loadQuestionById(questionId) ?? undefined;
+    } catch {
+      if (generation === focusLoadGeneration) showRoomToast('Soru yüklenemedi', 'Sınıf sorusuna ulaşılamadı. Bağlantıyı kontrol edin.');
+      return;
+    }
+    if (question) store.appendQuestions([question]);
+  }
+
+  const room = roomService.getState();
+  if (generation !== focusLoadGeneration || !room.roomId || room.isHost || room.focusQuestionId !== questionId) return;
+  if (!findQuestionById(questionId)) {
+    showRoomToast('Soru bulunamadı', 'Öğretmenin yansıttığı soru bu veri kaynağında bulunamadı.');
+    return;
+  }
+  notifyStateChange('classroom:present-question', { questionId });
 }
 
 function updateActiveRoomView(state: RoomState, managed: boolean): void {
@@ -218,16 +240,6 @@ export function toggleRoomDrawer(): void {
     pill.dataset.action = 'welcome-open-online';
     pill.click();
   }
-}
-
-export function closeTeacherDrawer(): void {
-  const drawer = document.getElementById('teacherDrawerOverlay');
-  if (drawer) drawer.style.display = 'none';
-}
-
-export function closeStudentDrawer(): void {
-  const drawer = document.getElementById('studentDrawerOverlay');
-  if (drawer) drawer.style.display = 'none';
 }
 
 function switchTab(tab: string): void {

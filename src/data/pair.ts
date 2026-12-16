@@ -35,9 +35,7 @@ function legacyPattern(term: string): string {
   return `\\b${term.replace(/-/g, '\\-')}\\b`;
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
+import { isRecord } from '../shared/guards.ts';
 
 export function parsePairs(value: unknown): ConceptPair[] {
   if (!Array.isArray(value)) throw new Error('İkili verisi dizi olmalı.');

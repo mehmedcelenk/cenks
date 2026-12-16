@@ -42,7 +42,7 @@ export function createClassroomServer() {
     return {
       roomId: room.id, roomName: room.name, hostId: room.hostId,
       closed: room.closed, participantCount: [...room.members.values()].filter(m => !m.left).length,
-      sequence: own.sequence, announcement: room.announcement,
+      sequence: own.sequence, announcement: room.announcement, focusQuestionId: room.focusQuestionId,
       members: [...room.members.values()].filter(m => isHost || m.userId === userId)
         .map(member => ({
           userId: member.userId, name: member.name, visible: member.visible,
@@ -115,7 +115,7 @@ export function createClassroomServer() {
             return reply(400, { message: 'ROOM_EXISTS' });
           }
           const id = `10000000-0000-4000-8000-${String(++nextRoom).padStart(12, '0')}`;
-          room = { id, name, hostId: user.id, closed: false, createdAt: Date.now(), members: new Map(), events: [], announcement: null };
+          room = { id, name, hostId: user.id, closed: false, createdAt: Date.now(), members: new Map(), events: [], announcement: null, focusQuestionId: null };
           rooms.set(id, room);
         } else if (rpc === 'join_room') {
           const name = typeof body.p_name === 'string' ? body.p_name.trim().toLocaleUpperCase('tr-TR') : '';
@@ -167,6 +167,10 @@ export function createClassroomServer() {
 
   return {
     install, rooms, requests, offline,
+    focusQuestion(roomId, questionId) {
+      const room = rooms.get(roomId);
+      if (room) room.focusQuestionId = questionId;
+    },
     setActiveOrganizationRoom(roomId, memberIds) { activeOrganizationRoom = { roomId, memberIds }; },
     failJoin(value) { joinError = value; },
     holdJoin() {

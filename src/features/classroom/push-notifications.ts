@@ -1,4 +1,4 @@
-import { getSupabaseConfig } from '../../data/supabase-client.ts';
+import { deletePushSubscription, postPushBroadcast, savePushSubscription } from '../../data/push-api.ts';
 import { ensureFreshSession } from '../../app/auth-bridge.ts';
 
 function getVapidPublicKey(): string {
@@ -55,20 +55,10 @@ export async function enableRoomPushNotifications(): Promise<{ ok: boolean; mess
   if (!endpoint || !p256dh || !auth) return { ok: false, message: 'Cihaz bildirim anahtarı alınamadı.' };
 
   const session = await ensureFreshSession();
-  const config = getSupabaseConfig();
-  if (!session || !config) return { ok: false, message: 'Oturum veya sunucu yapılandırması eksik.' };
+  if (!session) return { ok: false, message: 'Oturum veya sunucu yapılandırması eksik.' };
 
-  const res = await fetch(`${config.url}/rest/v1/push_subscriptions`, {
-    method: 'POST',
-    headers: {
-      apikey: config.anonKey,
-      Authorization: `Bearer ${session.accessToken}`,
-      'Content-Type': 'application/json',
-      Prefer: 'resolution=merge-duplicates',
-    },
-    body: JSON.stringify({ user_id: session.user.id, endpoint, p256dh, auth }),
-  });
-  if (!res.ok) return { ok: false, message: 'Bildirim aboneliği kaydedilemedi.' };
+  const saved = await savePushSubscription(session, { endpoint, p256dh, auth });
+  if (!saved) return { ok: false, message: 'Bildirim aboneliği kaydedilemedi.' };
   return { ok: true, message: 'Arka plan bildirimleri açıldı.' };
 }
 
@@ -83,12 +73,8 @@ export async function disableRoomPushNotifications(): Promise<{ ok: boolean; mes
   await sub.unsubscribe().catch(() => {});
 
   const session = await ensureFreshSession();
-  const config = getSupabaseConfig();
-  if (session && config) {
-    await fetch(`${config.url}/rest/v1/push_subscriptions?endpoint=eq.${encodeURIComponent(endpoint)}`, {
-      method: 'DELETE',
-      headers: { apikey: config.anonKey, Authorization: `Bearer ${session.accessToken}` },
-    }).catch(() => {});
+  if (session) {
+    await deletePushSubscription(session, endpoint);
   }
   return { ok: true, message: 'Arka plan bildirimleri kapatıldı.' };
 }
@@ -98,11 +84,7 @@ export async function sendRoomPushBroadcast(roomId: string, title: string, body:
   if (!roomId || !body) return;
   const session = await ensureFreshSession();
   if (!session) return;
-  await fetch('/api/push-broadcast', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.accessToken}` },
-    body: JSON.stringify({ roomId, title, body }),
-  }).catch(() => {});
+  await postPushBroadcast(session, { roomId, title, body });
 }
 
 /** Kurumdaki PWA abonelerine minimal bildirim gönderir (örn. yeni sınıf başladı). */
@@ -110,11 +92,7 @@ export async function sendOrgPushBroadcast(orgId: string, title: string, body: s
   if (!orgId || !body) return;
   const session = await ensureFreshSession();
   if (!session) return;
-  await fetch('/api/push-broadcast', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.accessToken}` },
-    body: JSON.stringify({ orgId, title, body }),
-  }).catch(() => {});
+  await postPushBroadcast(session, { orgId, title, body });
 }
 
 let pushPromptDismissed = false;

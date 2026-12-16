@@ -1,4 +1,5 @@
 import { getSupabaseConfig } from './supabase-client.ts';
+import { callSupabaseRpc } from './supabase-rpc.ts';
 import type { AuthSession } from './supabase-auth.ts';
 
 /** Update only the signed-in user's display metadata; login username is unchanged. */
@@ -20,12 +21,7 @@ export async function updateDisplayName(session: AuthSession, name: string): Pro
       || !('user_metadata' in user) || !user.user_metadata || typeof user.user_metadata !== 'object'
       || !('display_name' in user.user_metadata)) return false;
     if (user.user_metadata.display_name !== name) return false;
-    await fetch(`${config.url}/rest/v1/rpc/update_my_display_name`, {
-      method: 'POST',
-      headers: { apikey: config.anonKey, Authorization: `Bearer ${session.accessToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_display_name: name }),
-      signal: controller.signal,
-    }).catch(() => {});
+    await callSupabaseRpc(session, 'update_my_display_name', { p_display_name: name }, { signal: controller.signal }).catch(() => {});
     return true;
   } catch { return false; }
   finally { clearTimeout(timer); }

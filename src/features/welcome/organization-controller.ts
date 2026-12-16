@@ -3,7 +3,7 @@ import { setBusyOverlay } from '../../app/busy-overlay.ts';
 import { showInstitutionalUpgradeNotice } from '../../app/institutional-notice.ts';
 import { notifyStateChange, onStateChange, state } from '../../app/state.ts';
 import { readSessionJson, removeSession, writeSessionJson } from '../../app/storage.ts';
-import { fetchMyOrganization, fetchOrganizationMembers, joinOrganizationByCode, leaveOrganization, setOrganizationMemberRole } from '../../data/organization.ts';
+import { fetchMyOrganization, fetchOrganizationMembers, joinOrganizationByCode, leaveOrganization, setOrganizationMemberNameLock, setOrganizationMemberRole } from '../../data/organization.ts';
 import { normalizeInviteCode, validateInviteCode, type OrganizationRole } from '../../shared/entitlements.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { ensureFreshSession } from './cloud-sync.ts';
@@ -160,18 +160,11 @@ async function applyMemberRoleChange(userId: string, nextRole: OrganizationRole)
   try {
     const session = await ensureFreshSession();
     if (!isStudyGeneration(generation)) return;
-    if (!session) {
-      setUiState({ busy: false, error: 'Oturumunuz sona erdi. Lütfen yeniden giriş yapın.' });
-      return;
-    }
+    if (!session) { setUiState({ busy: false, error: 'Oturumunuz sona erdi. Lütfen yeniden giriş yapın.' }); return; }
     const res = await setOrganizationMemberRole(session, userId, nextRole);
     if (!isStudyGeneration(generation)) return;
-    if (res.error) {
-      setUiState({ busy: false, error: res.error });
-      return;
-    }
-    const nextMembers = uiState.members.map(m => (m.userId === userId ? { ...m, role: nextRole } : m));
-    setUiState({ busy: false, members: nextMembers, error: '' });
+    if (res.error) { setUiState({ busy: false, error: res.error }); return; }
+    setUiState({ busy: false, members: uiState.members.map(m => (m.userId === userId ? { ...m, role: nextRole } : m)), error: '' });
     flashStatus('Üye rolü güncellendi.');
     if (session.user.id === userId) void hydrateOrganization();
   } catch {
@@ -286,6 +279,13 @@ export function initOrganizationController(): void {
     'org-approve-request': (el) => { void reqHandlers.resolveJoinRequest(el.dataset.requestId || '', true); },
     'org-reject-request': (el) => { void reqHandlers.resolveJoinRequest(el.dataset.requestId || '', false); },
     'org-toggle-member-role': (el) => { const uid = el.dataset.userId || ''; const role = parseRole(el.dataset.nextRole); if (uid && role) { void applyMemberRoleChange(uid, role); reqHandlers.scheduleRoleToggleClose(); } },
+    'org-toggle-name-lock': async (el) => {
+      const uid = el.dataset.userId || ''; const nextLocked = el.dataset.locked !== '1'; const session = uid ? await ensureFreshSession() : null; if (!session) return;
+      const res = await setOrganizationMemberNameLock(session, uid, nextLocked);
+      if (res.error) { setUiState({ error: res.error }); return; }
+      setUiState({ members: uiState.members.map(m => (m.userId === uid ? { ...m, nameLocked: nextLocked } : m)), error: '' });
+      flashStatus(nextLocked ? 'Ad Soyad kilitlendi.' : 'Ad Soyad kilidi açıldı.');
+    },
     'org-request-role-change': (el) => { handleRequestRoleChange(el); },
     'org-confirm-role-change': () => { const p = uiState.confirmRoleChange; if (p) void applyMemberRoleChange(p.userId, p.nextRole); },
     'org-cancel-role-change': () => { setUiState({ confirmRoleChange: null }); },

@@ -18,6 +18,7 @@ export interface OrganizationMemberItem {
   readonly name: string;
   readonly role: OrganizationRole;
   readonly joinedAt: string;
+  readonly nameLocked?: boolean;
 }
 
 type OrganizationRpcName =
@@ -26,6 +27,7 @@ type OrganizationRpcName =
   | 'leave_organization'
   | 'list_organization_members'
   | 'set_organization_member_role'
+  | 'set_organization_member_name_lock'
   | 'add_organization_member_by_username';
 
 const RPC_ERROR_MESSAGES: Readonly<Record<string, string>> = {
@@ -45,9 +47,7 @@ const RPC_ERROR_MESSAGES: Readonly<Record<string, string>> = {
   ALREADY_IN_OTHER_ORG: 'Bu kullanıcı zaten başka bir kuruma bağlı.',
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
+import { isRecord } from '../shared/guards.ts';
 
 function isPlan(value: unknown): value is OrganizationPlan {
   return value === 'free' || value === 'institutional';
@@ -88,6 +88,7 @@ function parseOrganizationMembers(raw: unknown): OrganizationMemberItem[] | null
       name: typeof item.name === 'string' && item.name.trim() ? item.name : 'Üye',
       role: item.role,
       joinedAt: typeof item.joined_at === 'string' ? item.joined_at : '',
+      nameLocked: Boolean(item.name_locked),
     });
   }
   return members;
@@ -197,6 +198,21 @@ export async function setOrganizationMemberRole(
   });
   if (res.error) return { data: null, error: res.error };
   return { data: true, error: null };
+}
+
+/** Kurucu/hocanın öğrencinin Ad Soyad kilidini açıp kapatmasını sağlar. */
+export async function setOrganizationMemberNameLock(
+  session: AuthSession,
+  userId: string,
+  locked: boolean,
+): Promise<OrganizationResult<boolean>> {
+  if (!userId) return { data: null, error: RPC_ERROR_MESSAGES.INVALID_INPUT };
+  const res = await callOrganizationRpc(session, 'set_organization_member_name_lock', {
+    p_user_id: userId,
+    p_locked: locked,
+  });
+  if (res.error) return { data: null, error: res.error };
+  return { data: Boolean(res.data), error: null };
 }
 
 /** Kurucu için kullanıcı adıyla doğrudan üye (öğrenci, öğretmen veya kurucu) ekler. */

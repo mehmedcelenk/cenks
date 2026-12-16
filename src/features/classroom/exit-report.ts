@@ -44,8 +44,9 @@ function effectiveAwayDuration(from: number, to: number, breaks: readonly BreakI
 const HOUR_MS = 60 * 60 * 1000;
 const MIN_AWAY_MS = 3_000;
 const IDLE_REPORT_MS = 5 * 60 * 1000;
-const DEFAULT_ALLOWANCE_MS = 5 * 60 * 1000;
-const SEVERITY_RANK: Readonly<Record<ReportSeverity, number>> = { critical: 2, warn: 1, good: 0 };
+export const DEFAULT_ALLOWANCE_MIN = 5;
+export const DEFAULT_ALLOWANCE_MS = DEFAULT_ALLOWANCE_MIN * 60 * 1000;
+export const SEVERITY_RANK: Readonly<Record<ReportSeverity, number>> = { critical: 2, warn: 1, good: 0 };
 
 function isExitEvent(type: RoomFeedItem['type']): boolean {
   return type === 'AWAY' || type === 'OFFLINE' || type === 'LEAVE';
@@ -215,13 +216,13 @@ export function renderExitReportHtml(state: RoomState, now = Date.now(), opts: R
     const items = r.flags.map(f => `<li>${escapeHtml(f)}</li>`).join('');
     const openAttr = openIds.has(r.userId) ? ' open' : '';
     const durText = r.totalAwayMs > 0 ? formatDurationTr(r.totalAwayMs) : (r.idleMs >= IDLE_REPORT_MS ? 'Hareketsiz' : '—');
-    return `<details class="report-student-row is-${r.severity}" data-report-user="${escapeHtml(r.userId)}"${openAttr}>
-      <summary class="report-student-summary">
+    return `<details class="report-student-row is-${r.severity}" data-report-user="${escapeHtml(r.userId)}" style="display:block;width:100%;"${openAttr}>
+      <summary class="report-student-summary" style="display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;">
         <span class="report-dot is-${r.severity}" title="${label}" aria-label="${label}"></span>
-        <span class="stat-name">${escapeHtml(r.name)}</span>
-        <span style="margin-left:auto;font-size:11.5px;color:var(--paper-text-muted);">${r.solvedCount} soru · ${escapeHtml(durText)}</span>
+        <span class="stat-name" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.name)}</span>
+        <span style="flex-shrink:0;font-size:11.5px;color:var(--paper-text-muted);">${r.solvedCount} soru · ${escapeHtml(durText)}</span>
       </summary>
-      <ul class="report-student-details">${items}</ul>
+      <ul class="report-student-details" style="display:block;width:100%;margin:6px 0 0;padding:8px 12px 8px 24px;box-sizing:border-box;border-top:1px solid rgba(148,163,184,0.16);">${items}</ul>
     </details>`;
   };
 

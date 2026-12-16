@@ -1,6 +1,6 @@
 # Mimari ve özellik haritası
 
-Nihai mimari sözleşmenin tek başvuru belgesi [MASTER_MIMARI_BLUEPRINT.md](MASTER_MIMARI_BLUEPRINT.md) dosyasıdır. Bu harita, sözleşmenin kod tabanındaki uygulama noktalarını gösterir. Eski analiz raporları `docs/archive/` altında yalnızca tarihsel kayıt olarak saklanır.
+Bu harita, kod tabanındaki özelliklerin tek başvuru noktasıdır.
 
 Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mevcut DOM tabanlı arayüz korunmuştur. TypeScript bugün soru sözleşmesini, paylaşılan durumu ve arama yardımcılarını denetler; bütün JavaScript arayüzünü henüz tip denetiminden geçirmez. JS kaynakları ESLint ile denetlenir.
 
@@ -41,25 +41,27 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 | Soru kartı, şıklar, sayfalama ve eklenti kancaları | `src/features/booklet/render.js`, `pagination.ts`, `question-card.ts`, `card-query.ts` & `card-hooks.ts` |
 | Metin vurgulama (fosfor) ve şık eleme | `src/features/annotations/highlighter.ts`, `highlight-store.ts` & `eliminate-choice.ts` |
 | Soru Özellik Çubuğu & Şık Eleme | `src/features/booklet/features-bar.ts` |
-| Hocadan Öğren (EVREN Ön-Üretilmiş Anlatım) | `src/features/lessons/init.ts`, `lesson-panel.ts`, `lesson-view.ts`, `lesson-bubble.ts`, `rich-text.ts`, `src/data/lesson.ts`, `src/styles/lessons*.css` & `scripts/core/generate_lessons_evren.py` |
 | Cevap işaretleme/geri alma | `src/features/answers/marking.ts` |
 | Cevap ve ipucu gösterme | `src/features/answers/marking.ts` |
 | Cevapların kalıcı kaydı | `src/features/answers/storage.ts` |
 | Seri ve kombo bildirimleri | `src/features/gamification/combo-toast.ts` & `src/shared/combo.ts` |
-| Maskot & Robokuş (HUD rozeti, 2D animasyon, tüneme & uçuş) | `src/features/mascot/init.ts`, `mascot-companion.ts`, `mascot-bird.ts`, `mascot-bird-scroll.ts`, `mascot-bird-flight.ts`, `mascot-bird-perch.ts`, `mascot-bird-dom.ts`, `src/shared/mascot-*.ts` & `src/styles/mascot*.css` |
 | Kelime balonu | `src/features/english/vocabulary.js` |
 | Kelime meali (satır arası çeviri) | `src/features/english/interlinear.ts` |
 | Çeviri/röntgen/tuzak açıklaması | `src/features/english/translations.js` |
 | Tema, vurgu rengi, sütun/zoom | `src/features/appearance/` |
 | Yazdırma/PDF | `src/features/print/print.js` |
-| Ezan sayacı | `src/features/prayer/prayer.js` |
-| Sınıf oturumu & görünürlük takibi | `src/features/classroom/room-service.ts`, `room-ui.ts`, `room-ui-actions.ts`, `focus-tracker.ts`, `teacher-view.ts`; RPC istemcisi `src/data/classroom.ts`, şema `supabase/migrations/` |
-| Tahta görünümü & etkileşimleri | `src/features/board/board-mode.ts` & `board-view.ts` |
+| Sınıf oturumu, öğretmen odağı & görünürlük takibi | `src/features/classroom/room-service.ts`, `room-ui.ts`, `room-ui-actions.ts`, `focus-tracker.ts`, `teacher-view.ts`; soru verisi `src/data/questions.js`, RPC istemcisi `src/data/classroom.ts`, şema `supabase/migrations/` |
+| Tuval/tahta görünümü, sınıf sorusu sunumu & etkileşimleri | `src/features/board/board-mode.ts`, `board-view.ts` & ekran kalemi `screen-pen*.ts`; sınıf eklentisi `classroom:present-question` olayıyla bağlanır |
+| UI etkileşim analitiği, hata takibi, modal kabuğu & puan | `src/app/ui-analytics.ts`, `src/app/error-tracking.ts`, `src/app/modal-shell.ts`, `src/app/points.ts`, `src/app/screen-guard.ts`, `src/app/institutional-notice.ts` |
+| QR giriş, kurum/medrese, profil ve online oda akışları | `src/features/welcome/qr-login.ts`, `qr-auto-signup.ts`, `org-teacher-login.ts`, `organization-*.ts`, `online-room-*.ts`, `profile-screen*.ts`, `arena-report.ts` |
+| Yapay Zeka asistanı | `src/features/ai/init.ts`, `ai-store.ts`, `ai-view.ts` |
+| YouTube eğitim akışı | `src/features/youtube/init.ts`, `youtube-controller.ts`, `youtube-store.ts`, `youtube-view.ts`, `youtube-floating.ts` |
+| Kitapçık filtreleri, devam etme ve görünüm modu | `src/features/booklet/filter.ts`, `multi-filter.ts`, `resume.ts`, `view-mode.ts` |
+| Çoklu oda, realtime varlık, push bildirimi & sekme kilidi | `src/features/classroom/multi-room-*.ts`, `org-auto-join.ts`, `room-presence-realtime.ts`, `room-pulse.ts`, `push-notifications.ts`, `tab-lock.ts` |
+| Ortak ikonlar, rütbe & kurumsal haklar | `src/shared/icons.ts`, `src/shared/entitlements.ts`, `src/features/gamification/sky-rank-popover.ts` |
 | CSS | `src/styles/` altında ilgili özellik dosyası; büyük stil girişleri sıralı `@import` ile bileşen parçalarını yükler |
 
 ## Çalışma akışı
-
-Maskot MVP'de `src/shared/mascot-config.ts` içindeki `MASCOT_ENABLED` ile devre dışıdır. Bu anahtar hem başlatmayı hem profil seçicisini yönetir; kayıtlı kullanıcı tercihleri korunur.
 
 `index.html → src/main.js → olay bağlantıları → startApp()`.
 Başlangıçta kayıtlı tercihler okunur, ilk dersin JSON'u yüklenip doğrulanır ve kitapçık çizilir. `src/data/questions.js` yalnızca doğrulanmış soruları döndürür; çağıran uygulama/özellik modülü bunları `store.appendQuestions` ile state'e ekler. Diğer ders verileri ihtiyaç oldukça yüklenir. Tekrarlanan eşzamanlı yüklemeler aynı promise'i kullanır.

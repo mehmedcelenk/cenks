@@ -107,6 +107,107 @@ let batchOverview: BatchOverviewData = { members: [], events: [] };
 let batchLoading = false;
 let autoSelectedOnce = false;
 
+async function handleBatchAction(
+  action: string | undefined,
+  btn: HTMLButtonElement,
+  lastRooms: OpenRoom[],
+  onRefreshActive: () => void,
+  paint: () => void,
+  refreshOverview: () => Promise<void>,
+  setStatus: (msg: string) => void,
+): Promise<void> {
+  if (action === 'toggle-all') {
+    const allSel = lastRooms.every(r => batchSelectedRoomIds.has(r.roomId));
+    batchSelectedRoomIds.clear();
+    if (!allSel) lastRooms.forEach(r => batchSelectedRoomIds.add(r.roomId));
+    paint();
+    void refreshOverview();
+    return;
+  }
+  const ids = Array.from(batchSelectedRoomIds);
+  if (ids.length === 0) return;
+
+  if (action === 'reset-timer') {
+    applyBatchRoomSettings(ids, { reportResetAt: Date.now(), breakUntil: null });
+    onRefreshActive();
+    setStatus(`${ids.length} sınıfın süresi sıfırlandı ✓`);
+  } else if (action === 'start-break-10') {
+    applyBatchRoomSettings(ids, { breakUntil: Date.now() + 10 * 60_000 });
+    onRefreshActive();
+    setStatus(`${ids.length} sınıfta 10 dk teneffüs başlatıldı ✓`);
+  } else if (action === 'end-break') {
+    applyBatchRoomSettings(ids, { breakUntil: null });
+    onRefreshActive();
+    setStatus(`${ids.length} sınıfta ders başlatıldı ✓`);
+  } else if (action === 'allowance-5' || action === 'allowance-15') {
+    const min = action === 'allowance-5' ? 5 : 15;
+    applyBatchRoomSettings(ids, { allowanceMin: min });
+    onRefreshActive();
+    setStatus(`${ids.length} sınıfın çıkma hakkı ${min} dk yapıldı ✓`);
+  } else if (action === 'send-announcement') {
+    const input = document.getElementById('batchAnnouncementInput') as HTMLInputElement | null;
+    const text = input?.value.trim() || '';
+    if (!text) return;
+    btn.disabled = true;
+    await Promise.all(ids.map(id => sendRoomPushBroadcast(id, 'Kurum Duyurusu', text)));
+    if (input) input.value = '';
+    btn.disabled = false;
+    setStatus(`${ids.length} sınıfa duyuru gönderildi ✓`);
+  }
+}
+
+function bindBatchSlotListeners(
+  slot: HTMLElement,
+  lastRooms: OpenRoom[],
+  onRefreshActive: () => void,
+  paint: () => void,
+  refreshOverview: () => Promise<void>,
+): void {
+  const statusEl = document.getElementById('batchCtrlStatus');
+  const setStatus = (msg: string) => { if (statusEl) statusEl.textContent = msg; };
+
+  slot.querySelectorAll<HTMLButtonElement>('[data-batch-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.batchTab as BatchTab | undefined;
+      if (!t) return;
+      batchTab = t;
+      paint();
+      if (t !== 'manage') void refreshOverview();
+    });
+  });
+
+  slot.querySelectorAll<HTMLButtonElement>('[data-batch-room]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.batchRoom;
+      if (!id) return;
+      if (batchSelectedRoomIds.has(id)) batchSelectedRoomIds.delete(id);
+      else batchSelectedRoomIds.add(id);
+      paint();
+      void refreshOverview();
+    });
+  });
+
+  slot.querySelectorAll<HTMLButtonElement>('[data-batch-kick-user]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const roomId = btn.dataset.batchKickRoom;
+      const userId = btn.dataset.batchKickUser;
+      if (!roomId || !userId) return;
+      btn.disabled = true;
+      const auth = await ensureFreshSession();
+      if (!auth) { btn.disabled = false; return; }
+      await classroomRpc(auth, 'kick_room_member', { p_room_id: roomId, p_target_user_id: userId }).catch(() => {});
+      batchOverview = { ...batchOverview, members: batchOverview.members.filter(m => !(m.roomId === roomId && m.userId === userId)) };
+      paint();
+      onRefreshActive();
+      setStatus('Katılımcı sınıftan çıkarıldı ✓');
+    });
+  });
+
+  slot.querySelectorAll<HTMLButtonElement>('[data-batch-action]').forEach(btn => {
+    btn.addEventListener('click', () => void handleBatchAction(btn.dataset.batchAction, btn, lastRooms, onRefreshActive, paint, refreshOverview, setStatus));
+  });
+}
+
 export function initBatchRoomControls(onRefreshActive: () => void): void {
   if (batchBound || typeof document === 'undefined') return;
   batchBound = true;
@@ -132,88 +233,7 @@ export function initBatchRoomControls(onRefreshActive: () => void): void {
     }
     slot.hidden = false;
     slot.innerHTML = renderBatchControlBarHtml(lastRooms, batchSelectedRoomIds, batchTab, batchOverview, batchLoading);
-    const statusEl = document.getElementById('batchCtrlStatus');
-    const setStatus = (msg: string) => { if (statusEl) statusEl.textContent = msg; };
-
-    slot.querySelectorAll<HTMLButtonElement>('[data-batch-tab]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const t = btn.dataset.batchTab as BatchTab | undefined;
-        if (!t) return;
-        batchTab = t;
-        paint();
-        if (t !== 'manage') void refreshOverview();
-      });
-    });
-
-    slot.querySelectorAll<HTMLButtonElement>('[data-batch-room]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.batchRoom;
-        if (!id) return;
-        if (batchSelectedRoomIds.has(id)) batchSelectedRoomIds.delete(id);
-        else batchSelectedRoomIds.add(id);
-        paint();
-        void refreshOverview();
-      });
-    });
-
-    slot.querySelectorAll<HTMLButtonElement>('[data-batch-kick-user]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const roomId = btn.dataset.batchKickRoom;
-        const userId = btn.dataset.batchKickUser;
-        if (!roomId || !userId) return;
-        btn.disabled = true;
-        const auth = await ensureFreshSession();
-        if (!auth) { btn.disabled = false; return; }
-        await classroomRpc(auth, 'kick_room_member', { p_room_id: roomId, p_target_user_id: userId }).catch(() => {});
-        batchOverview = { ...batchOverview, members: batchOverview.members.filter(m => !(m.roomId === roomId && m.userId === userId)) };
-        paint();
-        onRefreshActive();
-        setStatus('Katılımcı sınıftan çıkarıldı ✓');
-      });
-    });
-
-    slot.querySelectorAll<HTMLButtonElement>('[data-batch-action]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const action = btn.dataset.batchAction;
-        const ids = Array.from(batchSelectedRoomIds);
-        if (action === 'toggle-all') {
-          const allSel = lastRooms.every(r => batchSelectedRoomIds.has(r.roomId));
-          batchSelectedRoomIds.clear();
-          if (!allSel) lastRooms.forEach(r => batchSelectedRoomIds.add(r.roomId));
-          paint();
-          void refreshOverview();
-          return;
-        }
-        if (ids.length === 0) return;
-        if (action === 'reset-timer') {
-          applyBatchRoomSettings(ids, { reportResetAt: Date.now(), breakUntil: null });
-          onRefreshActive();
-          setStatus(`${ids.length} sınıfın süresi sıfırlandı ✓`);
-        } else if (action === 'start-break-10') {
-          applyBatchRoomSettings(ids, { breakUntil: Date.now() + 10 * 60_000 });
-          onRefreshActive();
-          setStatus(`${ids.length} sınıfta 10 dk teneffüs başlatıldı ✓`);
-        } else if (action === 'end-break') {
-          applyBatchRoomSettings(ids, { breakUntil: null });
-          onRefreshActive();
-          setStatus(`${ids.length} sınıfta ders başlatıldı ✓`);
-        } else if (action === 'allowance-5' || action === 'allowance-15') {
-          const min = action === 'allowance-5' ? 5 : 15;
-          applyBatchRoomSettings(ids, { allowanceMin: min });
-          onRefreshActive();
-          setStatus(`${ids.length} sınıfın çıkma hakkı ${min} dk yapıldı ✓`);
-        } else if (action === 'send-announcement') {
-          const input = document.getElementById('batchAnnouncementInput') as HTMLInputElement | null;
-          const text = input?.value.trim() || '';
-          if (!text) return;
-          btn.disabled = true;
-          await Promise.all(ids.map(id => sendRoomPushBroadcast(id, 'Kurum Duyurusu', text)));
-          if (input) input.value = '';
-          btn.disabled = false;
-          setStatus(`${ids.length} sınıfa duyuru gönderildi ✓`);
-        }
-      });
-    });
+    bindBatchSlotListeners(slot, lastRooms, onRefreshActive, paint, refreshOverview);
   };
 
   document.addEventListener('online-room:rooms-updated', (ev) => {
