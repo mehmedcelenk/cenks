@@ -2,7 +2,7 @@ import { escapeHtml } from '../../shared/escape.ts';
 import { readJson, writeJson } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { formatVisibleRoomName } from '../../shared/user-identity.ts';
-import { buildExitReportInBounds, getSessionStartMs, type BreakInterval } from './exit-report.ts';
+import { allowanceMsFor, buildExitReportInBounds, getSessionStartMs } from './exit-report.ts';
 import { computeAutoBreakIntervals, isInsideLessonSlots, parseHhMm, type LessonSlot } from './lesson-schedule.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
 import { applyBatchRoomSettings, getRoomControlSettings } from './multi-room-control.ts';
@@ -12,25 +12,22 @@ const isLessonSlots = (v: unknown): v is LessonSlot[] =>
   Array.isArray(v) && v.every(x => !!x && typeof x === 'object' && typeof (x as LessonSlot).from === 'string' && typeof (x as LessonSlot).to === 'string');
 
 let reportAllowanceMin = 5;
-let reportResetAt = 0;
+let current: RoomState;
+let selfId = '';
+let renderAllowance: ((v: number) => void) | undefined;
 let breakMin = 10;
-let breakIntervals: BreakInterval[] = [];
 let lessonSlots: LessonSlot[] = readJson(StorageKeys.CLASSROOM_LESSON_SLOTS, isLessonSlots, []);
-let breakEndTimer: ReturnType<typeof setTimeout> | null = null;
-let breakTickTimer: ReturnType<typeof setInterval> | null = null;
-let breakActive = false;
 let settingsBound = false;
+let lastStatsHtml = '';
 
 const eventLabels: Record<FeedEventType, { text: string; icon: string; className: string }> = {
   JOIN: { text: 'sınıfa katıldı', icon: '🟢', className: 'row-success' },
   LEAVE: { text: 'sınıftan ayrıldı', icon: '🔴', className: 'row-danger' },
-  AWAY: { text: 'sınıftan ayrıldı', icon: '🔴', className: 'row-danger' },
+  AWAY: { text: 'sekmeyi arka plana aldı', icon: '🔴', className: 'row-danger' },
   RETURN: { text: 'sınıfa döndü', icon: '🟢', className: 'row-success' },
-  OFFLINE: { text: 'sınıftan ayrıldı', icon: '🔴', className: 'row-danger' },
-  ONLINE: { text: 'sınıfa döndü', icon: '🟢', className: 'row-success' },
+  OFFLINE: { text: 'bağlantısı kesildi', icon: '🔴', className: 'row-danger' },
+  ONLINE: { text: 'bağlantısı geri geldi', icon: '🟢', className: 'row-success' },
   STREAK: { text: 'seri yaptı', icon: '🔥', className: 'row-success' },
-  IDLE: { text: 'hareketsiz kaldı', icon: '🟡', className: 'row-warning' },
-  ACTIVE: { text: 'etkileşime döndü', icon: '🟢', className: 'row-success' },
 };
 
 export function updateTeacherFeed(state: RoomState): void {
@@ -64,15 +61,17 @@ function renderFeedRow(item: RoomFeedItem): string {
   </div>`;
 }
 
-function bindMinuteWheel(el: HTMLElement, getVal: () => number, onChange: (next: number) => void): void {
+function bindMinuteWheel(el: HTMLElement, getVal: () => number, onChange: (next: number) => void) {
   const render = (v: number) => {
     const prev = el.querySelector<HTMLElement>('[data-rw-prev]');
     const cur = el.querySelector<HTMLElement>('[data-rw-cur]');
     const next = el.querySelector<HTMLElement>('[data-rw-next]');
-    if (prev) prev.textContent = v > 0 ? String(v - 1) : '';
+    if (prev) prev.textContent = v === 1 ? '∞' : v > 1 ? String(v - 1) : '';
     if (cur) cur.textContent = v === 0 ? '∞' : `${v} dk`;
     if (next) next.textContent = v < 120 ? String(v + 1) : '';
+    el.dataset.val = String(v);
     el.setAttribute('aria-valuenow', String(v));
+    el.setAttribute('aria-valuetext', v ? v + ' dakika' : 'Sınırsız');
   };
   const step = (delta: number) => {
     const next = Math.max(0, Math.min(120, getVal() + delta));
@@ -81,47 +80,75 @@ function bindMinuteWheel(el: HTMLElement, getVal: () => number, onChange: (next:
   let startX = 0;
   let startVal = 0;
   let dragging = false;
+  let moved = false;
   el.addEventListener('pointerdown', e => {
     dragging = true;
+    moved = false;
     startX = e.clientX;
     startVal = getVal();
-    el.setPointerCapture?.(e.pointerId);
+    if (e.target instanceof Element) e.target.setPointerCapture(e.pointerId);
   });
   el.addEventListener('pointermove', e => {
     if (!dragging) return;
     const delta = Math.round((e.clientX - startX) / 14);
+    if (delta) moved = true;
     const next = Math.max(0, Math.min(120, startVal + delta));
     if (next !== getVal()) { onChange(next); render(next); }
   });
-  const stop = (e: PointerEvent) => { if (dragging) { dragging = false; el.releasePointerCapture?.(e.pointerId); } };
+  const stop = () => { dragging = false; };
   el.addEventListener('pointerup', stop);
   el.addEventListener('pointercancel', stop);
   el.addEventListener('wheel', e => { e.preventDefault(); step(e.deltaY > 0 ? -1 : 1); }, { passive: false });
+  el.addEventListener('keydown', e => {
+    if (!['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'].includes(e.key)) return;
+    e.preventDefault();
+    step(e.key === 'ArrowUp' || e.key === 'ArrowRight' ? 1 : -1);
+  });
   el.addEventListener('click', e => {
+    if (moved) return;
     const t = e.target as HTMLElement | null;
     if (t?.hasAttribute('data-rw-prev')) step(-1);
     else if (t?.hasAttribute('data-rw-next')) step(1);
   });
   render(getVal());
+  return render;
 }
 
 export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = false): void {
+  current = state;
+  selfId = selfUserId;
   const list = document.getElementById('teacherStatsList');
   const now = Date.now();
   const saved = getRoomControlSettings(state.roomId);
-  const effectiveResetAt = Math.max(reportResetAt, saved.reportResetAt ?? 0);
-  const effectiveAllowance = saved.allowanceMin ?? reportAllowanceMin;
+  const effectiveResetAt = saved.reportResetAt ?? 0;
+  reportAllowanceMin = saved.allowanceMin ?? 5;
+  renderAllowance?.(reportAllowanceMin);
   const autoBreaks = computeAutoBreakIntervals(getSessionStartMs(state, now), now, lessonSlots);
-  const batchBreak: BreakInterval[] = saved.breakUntil && saved.breakUntil > effectiveResetAt
+  const batchBreak = saved.breakUntil && saved.breakUntil > effectiveResetAt
     ? [{ from: Math.max(effectiveResetAt, saved.breakUntil - 10 * 60_000), to: saved.breakUntil }]
     : [];
-  const allBreaks = [...breakIntervals, ...batchBreak, ...autoBreaks];
-  const rows = buildExitReportInBounds(state, effectiveResetAt, now, Math.max(1, effectiveAllowance) * 60_000, true, allBreaks);
-  const reportMap = new Map(rows.map(r => [r.userId, r]));
-  if (list) list.innerHTML = renderLeaderboardHtml(Object.values(state.studentStats), selfUserId, canKick, reportMap);
-  if (!breakActive && lessonSlots.length > 0) {
-    const statusEl = document.getElementById('roomBreakStatus');
-    if (statusEl) statusEl.textContent = isInsideLessonSlots(now, lessonSlots) ? 'Ders saatinde' : 'Otomatik teneffüs';
+  const breaks = saved.breaks ?? [];
+  const last = breaks.at(-1);
+  const active = last && (last.to === null || last.to > now);
+  const toggle = document.getElementById('btnWheelBreakToggle');
+  if (toggle) toggle.textContent = active ? 'Dersi Başlat' : 'Başlat';
+  const status = document.getElementById('roomBreakStatus');
+  if (status) status.textContent = active
+    ? (last.to ? `Teneffüs · ${Math.ceil((last.to - now) / 1000)} sn` : 'Teneffüs')
+    : isInsideLessonSlots(now, lessonSlots) ? 'Ders devam ediyor' : 'Otomatik teneffüs';
+  if (list && state.reportLoading) {
+    lastStatsHtml = '';
+    list.textContent = 'Çıkış süreleri hesaplanıyor…';
+  } else if (list) {
+    const rows = buildExitReportInBounds(state, effectiveResetAt, now, allowanceMsFor(reportAllowanceMin),
+      true, [...breaks, ...batchBreak, ...autoBreaks]);
+    const html = renderLeaderboardHtml(Object.values(state.studentStats), selfUserId, canKick, new Map(rows.map(r => [r.userId, r])));
+    if (html !== lastStatsHtml || !list.firstChild) {
+      lastStatsHtml = html;
+      const open = new Set(Array.from(list.querySelectorAll<HTMLElement>('[data-student-id][open]'), el => el.dataset.studentId));
+      list.innerHTML = html;
+      list.querySelectorAll<HTMLDetailsElement>('[data-student-id]').forEach(el => { el.open = open.has(el.dataset.studentId); });
+    }
   }
   if (!settingsBound && canKick) {
     const settingsBox = document.getElementById('roomTabContentSettings');
@@ -129,17 +156,15 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
       settingsBound = true;
       const allowWheel = document.getElementById('roomAllowanceWheel');
       const breakWheel = document.getElementById('roomBreakWheel');
-      if (allowWheel) bindMinuteWheel(allowWheel, () => reportAllowanceMin, v => {
+      if (allowWheel) renderAllowance = bindMinuteWheel(allowWheel, () => reportAllowanceMin, v => {
         reportAllowanceMin = v;
-        if (state.roomId) applyBatchRoomSettings([state.roomId], { allowanceMin: v });
-        updateTeacherStats(state, selfUserId, canKick);
+        if (current.roomId) applyBatchRoomSettings([current.roomId], { allowanceMin: v });
+        updateTeacherStats(current, selfId, true);
       });
       if (breakWheel) bindMinuteWheel(breakWheel, () => breakMin, v => { breakMin = v; });
       document.getElementById('btnResetReportWindow')?.addEventListener('click', () => {
-        reportResetAt = Date.now();
-        breakIntervals = [];
-        if (state.roomId) applyBatchRoomSettings([state.roomId], { reportResetAt, breakUntil: null });
-        updateTeacherStats(state, selfUserId, canKick);
+        if (current.roomId) applyBatchRoomSettings([current.roomId], { reportResetAt: Date.now(), breakUntil: null });
+        updateTeacherStats(current, selfId, true);
         const btn = document.getElementById('btnResetReportWindow');
         if (btn) {
           btn.textContent = 'Sıfırlandı ✓';
@@ -147,37 +172,15 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
         }
       });
 
-      const toggleBtn = document.getElementById('btnWheelBreakToggle');
-      const statusEl = document.getElementById('roomBreakStatus');
-      const fmtClock = (ms: number): string => {
-        const s = Math.max(0, Math.ceil(ms / 1000));
-        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-      };
-      const stopBreak = () => {
-        breakActive = false;
-        if (breakEndTimer) { clearTimeout(breakEndTimer); breakEndTimer = null; }
-        if (breakTickTimer) { clearInterval(breakTickTimer); breakTickTimer = null; }
-        const last = breakIntervals[breakIntervals.length - 1];
-        if (last && last.to === null) breakIntervals = [...breakIntervals.slice(0, -1), { from: last.from, to: Date.now() }];
-        if (toggleBtn) toggleBtn.textContent = 'Başlat';
-        if (statusEl) statusEl.textContent = 'Ders devam ediyor';
-        updateTeacherStats(state, selfUserId, canKick);
-      };
-      toggleBtn?.addEventListener('click', () => {
-        if (breakActive) { stopBreak(); return; }
-        breakActive = true;
+      toggle?.addEventListener('click', () => {
+        if (!current.roomId) return;
         const now = Date.now();
-        const endAt = breakMin > 0 ? now + breakMin * 60_000 : null;
-        breakIntervals = [...breakIntervals, { from: now, to: endAt }];
-        if (toggleBtn) toggleBtn.textContent = 'Dersi Başlat';
-        const tick = () => {
-          if (!statusEl) return;
-          statusEl.textContent = endAt ? `Teneffüs · ${fmtClock(endAt - Date.now())}` : `Teneffüs · ${fmtClock(Date.now() - now)}`;
-        };
-        tick();
-        breakTickTimer = setInterval(tick, 1000);
-        if (endAt) breakEndTimer = setTimeout(stopBreak, breakMin * 60_000);
-        updateTeacherStats(state, selfUserId, canKick);
+        const breaks = [...(getRoomControlSettings(current.roomId).breaks ?? [])];
+        const last = breaks.at(-1);
+        if (last && (last.to === null || last.to > now)) breaks[breaks.length - 1] = { from: last.from, to: now };
+        else breaks.push({ from: now, to: breakMin ? now + breakMin * 60_000 : null });
+        applyBatchRoomSettings([current.roomId], { breaks });
+        updateTeacherStats(current, selfId, true);
       });
 
       const slotsList = document.getElementById('lessonSlotsList');
@@ -192,7 +195,7 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
         lessonSlots = lessonSlots.filter((_, idx) => idx !== Number(del.dataset.delSlot));
         writeJson(StorageKeys.CLASSROOM_LESSON_SLOTS, lessonSlots);
         renderSlots();
-        updateTeacherStats(state, selfUserId, canKick);
+        updateTeacherStats(current, selfId, true);
       });
       document.getElementById('btnAddLessonSlot')?.addEventListener('click', () => {
         const from = (document.getElementById('lessonSlotFrom') as HTMLInputElement | null)?.value || '';
@@ -202,7 +205,7 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
         lessonSlots = [...lessonSlots, { from, to }].sort((x, y) => (parseHhMm(x.from) ?? 0) - (parseHhMm(y.from) ?? 0));
         writeJson(StorageKeys.CLASSROOM_LESSON_SLOTS, lessonSlots);
         renderSlots();
-        updateTeacherStats(state, selfUserId, canKick);
+        updateTeacherStats(current, selfId, true);
       });
     }
   }

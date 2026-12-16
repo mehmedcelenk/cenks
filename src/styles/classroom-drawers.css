@@ -217,9 +217,9 @@ body:not(.dark-mode) .student-drawer-card {
 }
 
 .student-stat-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 8px 12px;
   background: rgba(125, 125, 125, 0.06);
   border: 1px solid var(--paper-border);

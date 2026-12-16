@@ -60,10 +60,10 @@ export function ensureOnlineRoomModal(): HTMLElement | null {
             <div class="room-ctrl-card">
               <div class="room-ctrl-row">
                 <span class="room-ctrl-label">Hak</span>
-                <div class="room-wheel" id="roomAllowanceWheel" data-wheel="allowance" data-val="15" tabindex="0" role="spinbutton" aria-label="Çıkma hakkı (dakika)" aria-valuenow="15" aria-valuemin="0" aria-valuemax="120">
-                  <span class="rw-side" data-rw-prev>14</span>
-                  <strong class="rw-main" data-rw-cur>15 dk</strong>
-                  <span class="rw-side" data-rw-next>16</span>
+                <div class="room-wheel" id="roomAllowanceWheel" data-wheel="allowance" data-val="5" tabindex="0" role="spinbutton" aria-label="Çıkma hakkı (dakika)" aria-valuenow="5" aria-valuemin="0" aria-valuemax="120">
+                  <span class="rw-side" data-rw-prev>4</span>
+                  <strong class="rw-main" data-rw-cur>5 dk</strong>
+                  <span class="rw-side" data-rw-next>6</span>
                 </div>
                 <button type="button" class="room-ctrl-pill" id="btnResetReportWindow" title="Rapor ve çıkış sürelerini şu andan başlat">Süreyi Sıfırla</button>
               </div>

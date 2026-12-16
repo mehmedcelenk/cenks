@@ -6,7 +6,7 @@ import { renderLeaderboardHtml } from '../src/features/classroom/leaderboard-vie
 import { emptyRoomState } from '../src/features/classroom/room-model.ts';
 import { formatVisibleRoomName } from '../src/shared/user-identity.ts';
 
-test('buildExitReportInBounds paket sınırını aşan çıkışları ve hareketsizliği doğru hesaplar', () => {
+test('buildExitReportInBounds paket sınırını aşan çıkışları hesaplar, hareketsizlik rengi değiştirmez', () => {
   const t0 = 1_700_000_000_000;
   const hour = 60 * 60 * 1000;
   const state = emptyRoomState();
@@ -31,7 +31,8 @@ test('buildExitReportInBounds paket sınırını aşan çıkışları ve hareket
   assert.equal(iosAll.totalAwayMs, 20 * 60_000);
 
   const pasif = all.find(r => r.userId === 's2')!;
-  assert.equal(pasif.flags.some(f => f.includes('Hiçbir şey yapmadı')), true);
+  assert.equal(pasif.severity, 'good');
+  assert.ok(pasif.flags.includes('Hiç soru çözmedi.'));
   assert.equal(formatDurationTr(75000), '1 dk 15 sn');
 
   const html = renderExitReportHtml(state, t0 + 80 * 60_000, { allowanceMs: 15 * 60_000 });
@@ -123,4 +124,41 @@ test('ders saatleri dışındaki çıkışlar otomatik teneffüs sayılır', () 
   const rows = buildExitReportInBounds(state, base, base + 60 * min, 5 * min, true, autoBreaks);
   assert.equal(rows[0].totalAwayMs, 0);
   assert.equal(rows[0].severity, 'good');
+});
+
+test('3, 5 ve 10 dk hakta birikmiş süre yalnızca sınırı geçince kırmızı olur', () => {
+  const t = Date.now() - 3600_000;
+  const state = emptyRoomState();
+  state.studentStats.s = { id: 's', name: 'Talebe', joinedAt: t, lastSeenAt: t, isOnline: true,
+    visible: true, answers: {}, stars: 0, correctCount: 0, incorrectCount: 0 };
+  for (const min of [3, 5, 10]) {
+    const limit = min * 60000;
+    const check = (duration: number, allowance = limit) => {
+      state.reportEvents = [0, 60000, 120000, duration + 60000].map((at, i) => ({
+        id: String(i), type: i % 2 ? 'RETURN' : 'AWAY', studentId: 's', studentName: 'Talebe', timestamp: t + at,
+      }));
+      return buildExitReportInBounds(state, t, Date.now(), allowance)[0];
+    };
+    assert.equal(check(limit * .75).severity, 'good');
+    assert.equal(check(limit).severity, 'warn');
+    const over = check(limit + 1000);
+    assert.equal(over.totalAwayMs, limit + 1000);
+    assert.equal(over.severity, 'critical');
+    assert.ok(over.flags.includes('Hiç soru çözmedi.'));
+    assert.equal(check(limit + 1000, Infinity).severity, 'good');
+  }
+});
+
+test('arka planda internetin dönmesi süreyi durdurmaz, çakışan teneffüsler bir kez düşer', () => {
+  const state = emptyRoomState();
+  const t = 1700000000000;
+  state.reportEvents = (['AWAY', 'OFFLINE', 'ONLINE', 'RETURN'] as const).map((type, i) => ({
+    type, id: String(i), studentId: 's', studentName: 'Talebe', timestamp: t + [0,15000,30000,90000][i],
+  }));
+  const row = buildExitReportInBounds(state, t, t+120000)[0];
+  assert.equal(row.exitCount, 1);
+  assert.equal(row.totalAwayMs, 90000);
+  const breaks = [{ from: t, to: t+30000 }, { from: t+10000, to: t+40000 }];
+  assert.equal(buildExitReportInBounds(state, t, t+120000, 60000, true, breaks)[0].totalAwayMs, 50000);
+  assert.equal(buildExitReportInBounds(state, t+70000, t+120000)[0].totalAwayMs, 20000);
 });

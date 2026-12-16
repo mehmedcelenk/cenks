@@ -26,7 +26,8 @@ export function sortLeaderboard(
 }
 
 function presenceDot(student: StudentStats): { cls: string; label: string } {
-  if (!student.isOnline || !student.visible) return { cls: 'is-offline', label: 'Sınıftan ayrıldı' };
+  if (!student.isOnline) return { cls: 'is-offline', label: 'Çevrim dışı' };
+  if (!student.visible) return { cls: 'is-offline', label: 'Sekme arka planda' };
   return { cls: 'is-online', label: 'Sınıfta' };
 }
 

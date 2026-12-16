@@ -12,7 +12,6 @@ export interface StudentExitSummary {
   readonly leaveCount: number;
   readonly totalAwayMs: number;
   readonly maxAwayMs: number;
-  readonly idleMs: number;
   readonly currentlyAway: boolean;
   readonly severity: ReportSeverity;
   readonly flags: readonly string[];
@@ -30,30 +29,27 @@ export interface ReportRenderOptions {
   readonly breaks?: readonly BreakInterval[];
 }
 
-function effectiveAwayDuration(from: number, to: number, breaks: readonly BreakInterval[], now: number): number {
-  let dur = Math.max(0, to - from);
-  if (dur <= 0 || breaks.length === 0) return dur;
-  for (const br of breaks) {
-    const bStart = Math.max(from, br.from);
-    const bEnd = Math.min(to, br.to ?? now);
-    if (bEnd > bStart) dur -= (bEnd - bStart);
+// Teneffüsleri önce birleştir. Çakışan ders dışı süreleri yalnız bir kez düş.
+function mergeBreaks(breaks: readonly BreakInterval[], now: number) {
+  const merged: { from: number; to: number }[] = [];
+  for (const { from, to } of [...breaks].sort((a, b) => a.from - b.from)) {
+    const end = to ?? now;
+    if (end <= from) continue;
+    const last = merged.at(-1);
+    if (last && last.to >= from) last.to = Math.max(last.to, end);
+    else merged.push({ from, to: end });
   }
-  return Math.max(0, dur);
+  return merged;
+}
+
+export function allowanceMsFor(minutes = 5): number {
+  return minutes === 0 ? Infinity : minutes * 60_000;
 }
 
 const HOUR_MS = 60 * 60 * 1000;
 const MIN_AWAY_MS = 3_000;
-const IDLE_REPORT_MS = 5 * 60 * 1000;
-const DEFAULT_ALLOWANCE_MS = 5 * 60 * 1000;
+const DEFAULT_ALLOWANCE_MS = allowanceMsFor();
 const SEVERITY_RANK: Readonly<Record<ReportSeverity, number>> = { critical: 2, warn: 1, good: 0 };
-
-function isExitEvent(type: RoomFeedItem['type']): boolean {
-  return type === 'AWAY' || type === 'OFFLINE' || type === 'LEAVE';
-}
-
-function isReturnEvent(type: RoomFeedItem['type']): boolean {
-  return type === 'RETURN' || type === 'ONLINE' || type === 'JOIN';
-}
 
 export function formatManagerStudentName(rawName: string): string {
   const full = extractEditableFullName(rawName);
@@ -61,6 +57,7 @@ export function formatManagerStudentName(rawName: string): string {
 }
 
 export function formatDurationTr(ms: number): string {
+  if (ms === Infinity) return '∞';
   const sec = Math.max(0, Math.round(ms / 1000));
   if (sec < 60) return `${sec} sn`;
   const min = Math.floor(sec / 60);
@@ -68,27 +65,13 @@ export function formatDurationTr(ms: number): string {
   return rem > 0 ? `${min} dk ${rem} sn` : `${min} dk`;
 }
 
-function evaluateSeverity(
-  totalAwayMs: number,
-  idleMs: number,
-  allowanceMs: number,
-  isPacketFinished: boolean,
-): ReportSeverity {
-  if (isPacketFinished && (totalAwayMs > allowanceMs || idleMs >= IDLE_REPORT_MS * 3)) return 'critical';
-  if (totalAwayMs > allowanceMs * 0.75 || idleMs >= IDLE_REPORT_MS) return 'warn';
-  return 'good';
-}
-
-function buildFlags(exitCount: number, leaveCount: number, totalAwayMs: number, maxAwayMs: number, idleMs: number, currentlyAway: boolean): string[] {
-  const flags: string[] = [];
-  if (idleMs >= IDLE_REPORT_MS) flags.push(`Hiçbir şey yapmadı (${formatDurationTr(idleMs)} hareketsiz)`);
-  if (exitCount >= 4) flags.push(`Sürekli çık-gir yaptı (${exitCount} kez)`);
-  else if (exitCount > 0) flags.push(`${exitCount} kez dışarı çıktı`);
-  if (totalAwayMs > 0) flags.push(`Toplam ${formatDurationTr(totalAwayMs)} boyunca yoktu`);
+function buildFlags(exitCount: number, leaveCount: number, totalAwayMs: number, maxAwayMs: number, solved: number, currentlyAway: boolean, allowance: number): string[] {
+  const flags = [`Toplam dışarıda: ${formatDurationTr(Math.ceil(totalAwayMs / 1000) * 1000)} · Hak: ${formatDurationTr(allowance)}`];
+  if (!solved) flags.push('Hiç soru çözmedi.');
+  if (exitCount) flags.push(`${exitCount} kez dışarı çıktı`);
   if (maxAwayMs >= 15_000 && exitCount > 1) flags.push(`Tek seferde en uzun ${formatDurationTr(maxAwayMs)} yoktu`);
   if (leaveCount > 0) flags.push(`Sınıftan ayrıldı (${leaveCount} kez)`);
   if (currentlyAway) flags.push('Şu an dışarıda');
-  if (flags.length === 0) flags.push('Tam odak, sorun yok');
   return flags;
 }
 
@@ -117,33 +100,38 @@ export function buildExitReportInBounds(
 ): StudentExitSummary[] {
   interface IntervalRec {
     name: string;
-    idleMs: number;
+    hidden: boolean;
     intervals: Array<{ from: number; to: number | null; isLeave: boolean }>;
   }
   const map = new Map<string, IntervalRec>();
   for (const s of Object.values(state.studentStats)) {
-    map.set(s.id, { name: formatManagerStudentName(s.name), idleMs: s.idleMs ?? 0, intervals: [] });
+    map.set(s.id, { name: formatManagerStudentName(s.name), hidden: false, intervals: [] });
   }
 
   const ordered = [...getReportEvents(state)].sort((a, b) => a.timestamp - b.timestamp);
   for (const item of ordered) {
     let rec = map.get(item.studentId);
     if (!rec) {
-      rec = { name: formatManagerStudentName(item.studentName), idleMs: 0, intervals: [] };
+      rec = { name: formatManagerStudentName(item.studentName), hidden: false, intervals: [] };
       map.set(item.studentId, rec);
     }
     const last = rec.intervals[rec.intervals.length - 1];
-    if (isExitEvent(item.type)) {
+    // Bağlantı geri gelse bile sekme hâlâ arka planda olabilir.
+    if (item.type === 'AWAY') rec.hidden = true;
+    if (item.type === 'RETURN') rec.hidden = false;
+    if (item.type === 'AWAY' || item.type === 'OFFLINE' || item.type === 'LEAVE') {
       if (!last || last.to !== null) {
         rec.intervals.push({ from: item.timestamp, to: null, isLeave: item.type === 'LEAVE' });
       } else if (item.type === 'LEAVE') {
         last.isLeave = true;
       }
-    } else if (isReturnEvent(item.type) && last && last.to === null) {
+    } else if (!rec.hidden && last?.to === null &&
+      (item.type === 'JOIN' || item.type === 'RETURN' || item.type === 'ONLINE')) {
       last.to = item.timestamp;
     }
   }
 
+  const pauses = mergeBreaks(breaks, endMs);
   const results: StudentExitSummary[] = [];
   for (const [userId, rec] of map.entries()) {
     let exitCount = 0;
@@ -159,8 +147,12 @@ export function buildExitReportInBounds(
       const clipStart = Math.max(iv.from, startMs);
       const clipEnd = Math.min(rawEnd, endMs);
       if (clipEnd <= clipStart) continue;
-      const dur = effectiveAwayDuration(clipStart, clipEnd, breaks, endMs);
-      if (dur === 0 && breaks.length > 0) continue;
+      let dur = clipEnd - clipStart;
+      for (const pause of pauses) {
+        if (pause.from >= clipEnd) break;
+        dur -= Math.max(0, Math.min(clipEnd, pause.to) - Math.max(clipStart, pause.from));
+      }
+      if (dur <= 0) continue;
       exitCount++;
       if (iv.isLeave && iv.from >= startMs && iv.from <= endMs) leaveCount++;
       total += dur;
@@ -170,19 +162,15 @@ export function buildExitReportInBounds(
 
     const studentNow = state.studentStats[userId];
     const solvedCount = studentNow ? Math.max(Object.keys(studentNow.answers).length, studentNow.correctCount + studentNow.incorrectCount) : 0;
-    const idleMs = endMs >= Date.now() - 5_000
-      ? Math.max(rec.idleMs, (!studentNow || solvedCount > 0 || studentNow.joinedAt <= 0) ? 0 : (endMs - Math.max(startMs, studentNow.joinedAt) >= IDLE_REPORT_MS * 2 ? endMs - Math.max(startMs, studentNow.joinedAt) : 0))
-      : 0;
-
-    const severity = evaluateSeverity(total, idleMs, allowanceMs, isPacketFinished);
-    const flags = buildFlags(exitCount, leaveCount, total, max, idleMs, currentlyAway);
-    results.push({ userId, name: rec.name, solvedCount, exitCount, leaveCount, totalAwayMs: total, maxAwayMs: max, idleMs, currentlyAway, severity, flags });
+    const severity = isPacketFinished && total > allowanceMs ? 'critical'
+      : total > allowanceMs * 0.75 ? 'warn' : 'good';
+    const flags = buildFlags(exitCount, leaveCount, total, max, solvedCount, currentlyAway, allowanceMs);
+    results.push({ userId, name: rec.name, solvedCount, exitCount, leaveCount, totalAwayMs: total, maxAwayMs: max, currentlyAway, severity, flags });
   }
 
   return results.sort((a, b) => {
     if (SEVERITY_RANK[b.severity] !== SEVERITY_RANK[a.severity]) return SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity];
     if (b.totalAwayMs !== a.totalAwayMs) return b.totalAwayMs - a.totalAwayMs;
-    if (b.idleMs !== a.idleMs) return b.idleMs - a.idleMs;
     if (b.exitCount !== a.exitCount) return b.exitCount - a.exitCount;
     return a.name.localeCompare(b.name, 'tr');
   });
@@ -211,10 +199,10 @@ export function renderExitReportHtml(state: RoomState, now = Date.now(), opts: R
   if (rows.length === 0) return `${toolbar}<div class="exit-log-empty">Bu oturumda kayıtlı katılımcı yok.</div>`;
 
   const renderRow = (r: StudentExitSummary): string => {
-    const label = r.severity === 'critical' ? 'Çok sıkıntılı' : r.severity === 'warn' ? 'Problemli' : 'İyi';
+    const label = r.severity === 'critical' ? 'Hak aşıldı' : r.severity === 'warn' ? 'Hakka yaklaştı' : 'İyi';
     const items = r.flags.map(f => `<li>${escapeHtml(f)}</li>`).join('');
     const openAttr = openIds.has(r.userId) ? ' open' : '';
-    const durText = r.totalAwayMs > 0 ? formatDurationTr(r.totalAwayMs) : (r.idleMs >= IDLE_REPORT_MS ? 'Hareketsiz' : '—');
+    const durText = r.totalAwayMs > 0 ? formatDurationTr(r.totalAwayMs) : '—';
     return `<details class="report-student-row is-${r.severity}" data-report-user="${escapeHtml(r.userId)}"${openAttr}>
       <summary class="report-student-summary">
         <span class="report-dot is-${r.severity}" title="${label}" aria-label="${label}"></span>

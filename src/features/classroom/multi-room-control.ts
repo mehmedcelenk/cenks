@@ -43,7 +43,15 @@ export function applyBatchRoomSettings(
   const map = loadAllSettings();
   for (const id of roomIds) {
     if (!id) continue;
-    map[id] = { ...(map[id] ?? {}), ...patch };
+    const current = map[id] ?? {};
+    let breaks = current.breaks ?? [];
+    if (patch.reportResetAt !== undefined) breaks = [];
+    else if (current.breakUntil && patch.breakUntil !== undefined) {
+      const from = current.breakUntil - 600_000;
+      const to = Math.min(current.breakUntil, Date.now());
+      if (to > from) breaks = [...breaks, { from, to }];
+    }
+    map[id] = { ...current, breaks, ...patch };
   }
   saveAllSettings(map);
   return map;

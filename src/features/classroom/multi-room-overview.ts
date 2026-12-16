@@ -2,12 +2,13 @@ import { ensureFreshSession } from '../../app/auth-bridge.ts';
 import { getSupabaseConfig } from '../../data/supabase-client.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { formatVisibleRoomName } from '../../shared/user-identity.ts';
-import { buildExitReportInBounds, type BreakInterval, type StudentExitSummary } from './exit-report.ts';
+import { allowanceMsFor, buildExitReportInBounds, type BreakInterval, type StudentExitSummary } from './exit-report.ts';
 import type { FeedEventType, RoomState } from './types.ts';
 
 export interface RoomControlSettings {
   readonly allowanceMin?: number;
   readonly reportResetAt?: number;
+  readonly breaks?: readonly BreakInterval[];
   readonly breakUntil?: number | null;
 }
 
@@ -112,7 +113,7 @@ function buildBatchReports(
   for (const [roomId, bucket] of byRoom) {
     const cfg = getSettings?.(roomId) ?? {};
     const resetAt = cfg.reportResetAt ?? 0;
-    const allowanceMs = Math.max(1, cfg.allowanceMin ?? 5) * 60_000;
+    const allowanceMs = allowanceMsFor(cfg.allowanceMin);
     const breaks: BreakInterval[] = cfg.breakUntil && cfg.breakUntil > resetAt
       ? [{ from: Math.max(resetAt, cfg.breakUntil - 10 * 60_000), to: cfg.breakUntil }]
       : [];
@@ -138,7 +139,7 @@ function buildBatchReports(
       connection: 'connected', error: null, participantCount: bucket.members.length,
       focusQuestionId: null, studentStats, feedItems: reportEvents, reportEvents, announcement: null,
     };
-    for (const row of buildExitReportInBounds(fakeState, resetAt, now, allowanceMs, true, breaks)) {
+    for (const row of buildExitReportInBounds(fakeState, resetAt, now, allowanceMs, true, [...(cfg.breaks ?? []), ...breaks])) {
       result.set(`${roomId}:${row.userId}`, row);
     }
   }
@@ -162,7 +163,7 @@ export function renderBatchMembersHtml(
   });
   return `<div class="room-stats-list">${ranked.map((m, idx) => {
     const dotCls = !m.online || !m.visible ? 'is-offline' : 'is-online';
-    const dotLabel = dotCls === 'is-online' ? 'Sınıfta' : 'Sınıftan ayrıldı';
+    const dotLabel = !m.online ? 'Çevrim dışı' : m.visible ? 'Sınıfta' : 'Sekme arka planda';
     const name = formatVisibleRoomName(m.name, true);
     const rep = reports.get(`${m.roomId}:${m.userId}`);
     const sevClass = rep ? `is-sev-${rep.severity}` : '';

@@ -1,4 +1,4 @@
-export type FeedEventType = 'JOIN' | 'LEAVE' | 'AWAY' | 'RETURN' | 'OFFLINE' | 'ONLINE' | 'STREAK' | 'IDLE' | 'ACTIVE';
+export type FeedEventType = 'JOIN' | 'LEAVE' | 'AWAY' | 'RETURN' | 'OFFLINE' | 'ONLINE' | 'STREAK';
 
 export interface RoomFeedItem {
   id: string;
@@ -21,7 +21,7 @@ export interface StudentStats {
   isOnline: boolean;
   isHost?: boolean;
   visible: boolean;
-  idleMs?: number;
+
   answers: Record<number, boolean>;
   choices?: Record<string, string>;
 }
@@ -39,6 +39,7 @@ export interface RoomState {
   focusQuestionId: number | null;
   studentStats: Record<string, StudentStats>;
   feedItems: RoomFeedItem[];
+  reportLoading?: boolean;
   reportEvents?: RoomFeedItem[];
   announcement: { id: string; text: string } | null;
 }

@@ -3,7 +3,7 @@ import { sendOrgPushBroadcast } from './push-notifications.ts';
 import { classroomRpc, fetchOpenRooms, fetchRoomSnapshot, ClassroomError, type OpenRoom, type RoomSnapshot, type ClassroomRpc, type SnapshotRpc } from '../../data/classroom.ts';
 import type { AuthSession } from '../../data/supabase-auth.ts';
 import { ensureFreshSession, getActiveSession } from '../../app/auth-bridge.ts';
-import { clearRoomSession, loadPendingAnswers, loadRoomReportEvents, loadRoomSession, savePendingAnswers, saveRoomReportEvents, saveRoomSession, type PendingAnswers, type RoomSession } from './session-store.ts';
+import { clearRoomSession, loadPendingAnswers, loadRoomSession, savePendingAnswers, saveRoomSession, type PendingAnswers, type RoomSession } from './session-store.ts';
 import { acknowledgeAnswers, emptyRoomState, mergeSnapshotIntoState } from './room-model.ts';
 import { showRoomToast } from './toast.ts';
 import type { RoomState } from './types.ts';
@@ -79,7 +79,7 @@ export class RoomService {
       this.revision = Math.max(0, ...Object.values(this.pending).map(p => p.revision));
       saveRoomSession(this.session);
       this.applySnapshot(snapshot, true);
-      this.schedule(Object.keys(this.pending).length ? 0 : undefined);
+      this.schedule(this.eventBacklog || Object.keys(this.pending).length ? 0 : undefined);
     } catch (error) {
       releaseTab?.();
       if (generation !== this.generation) throw error;
@@ -117,7 +117,10 @@ export class RoomService {
     const generation = this.generation;
     this.flight = this.poll(keepalive).finally(() => {
       this.flight = null;
-      if (generation === this.generation) this.schedule(this.dirtyVisibility || this.eventBacklog ? 0 : undefined);
+      if (generation !== this.generation) return;
+      // Do not wait for a timer: hidden tabs can be suspended immediately.
+      if (this.dirtyVisibility) void this.refresh(!this.visible);
+      else this.schedule(this.eventBacklog ? 0 : undefined);
     });
     return this.flight;
   }
@@ -143,7 +146,7 @@ export class RoomService {
         p_after_event: this.state.isHost || this.eventCursor > 0n ? this.eventCursor.toString() : null,
         p_answers: Object.fromEntries(Object.entries(sent).map(([id, p]) => [id, p.value])),
         ...(sentStreak !== null ? { p_streak: sentStreak } : {}),
-      }, { signal: this.controller.signal, keepalive });
+      }, { signal: this.controller.signal, keepalive: keepalive || !visible });
       if (generation !== this.generation || getActiveSession()?.user.id !== session.userId) return;
       if (snapshot.closed) {
         this.disconnect();
@@ -153,13 +156,13 @@ export class RoomService {
       this.pending = acknowledgeAnswers(this.pending, sent);
       this.persistPending();
       this.failures = 0;
-      this.eventBacklog = this.state.isHost && snapshot.events.length === 100;
       this.applySnapshot(snapshot);
     } catch (error) {
       if (generation !== this.generation) return;
-      this.failures++;
       this.eventBacklog = false;
+      if (this.dirtyVisibility && this.controller?.signal.aborted) return;
       this.dirtyVisibility = false;
+      this.failures++;
       const fatal = error instanceof ClassroomError &&
         ['ROOM_CLOSED', 'ROOM_NOT_FOUND', 'CONNECTION_REPLACED', 'FORBIDDEN', 'AUTH_REQUIRED', 'CLIENT_OUTDATED'].includes(error.code);
       if (fatal) {
@@ -175,14 +178,6 @@ export class RoomService {
     const existing = this.state.studentStats[userId];
     if (!existing || (existing.visible === visible && existing.isOnline === online)) return;
     this.state = { ...this.state, studentStats: { ...this.state.studentStats, [userId]: { ...existing, visible, isOnline: online } } };
-    this.notify();
-  }
-  applyStudentIdle(userId: string, idle: boolean, idleMs: number): void {
-    const existing = this.state.studentStats[userId];
-    if (!existing) return;
-    const nextIdle = idle ? Math.max(existing.idleMs ?? 0, idleMs) : 0;
-    if ((existing.idleMs ?? 0) === nextIdle) return;
-    this.state = { ...this.state, studentStats: { ...this.state.studentStats, [userId]: { ...existing, idleMs: nextIdle } } };
     this.notify();
   }
   setVisibility(visible: boolean): void {
@@ -265,10 +260,10 @@ export class RoomService {
   }
   private applySnapshot(snapshot: RoomSnapshot, initial = false): void {
     if (!this.session) return;
-    const prev = initial ? { ...this.state, reportEvents: loadRoomReportEvents(snapshot.roomId) } : this.state;
+    const prev = this.state;
     const merged = mergeSnapshotIntoState(prev, snapshot, this.session.userId, this.eventCursor, this.announcementId, this.storageFailed, initial, this.dismissedEventIds, this.clearedBeforeId);
     this.state = merged.state; this.eventCursor = merged.eventCursor; this.announcementId = merged.announcementId;
-    if (this.state.isHost && this.state.reportEvents?.length) saveRoomReportEvents(snapshot.roomId, this.state.reportEvents);
+    this.eventBacklog = Boolean(this.state.reportLoading);
     this.notify();
   }
   private args(session: RoomSession): Record<string, unknown> { return { p_room_id: session.roomId, p_connection_id: session.connectionId }; }

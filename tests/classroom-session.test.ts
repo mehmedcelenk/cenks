@@ -175,3 +175,40 @@ test('cihaz depolaması başarısız ve bağlantı yoksa gönderilmemiş cevapla
     Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: original });
   } finally { service.disconnect(); }
 }));
+
+test('hoca yenileme sonrasında en eski çıkışları da sunucudan alır', () => withClassroom(async f => {
+  const service = new RoomService(false);
+  f.snapshot.hostId = f.auth.user.id;
+  f.snapshot.events = Array.from({ length: 202 }, (_, i) => ({ id: String(i+1), type: i % 2 ? 'RETURN' : 'AWAY',
+    userId: 'talebe', name: 'Talebe', at: 1700000000000 + i * 60000 }));
+  try {
+    await service.joinRoom({name:'12-A'});
+    assert.equal(service.getState().reportLoading, true);
+    for (let i = 0; i < 3; i++) await service.refresh();
+    assert.equal(service.getState().reportLoading, false);
+    assert.deepEqual(service.getState().reportEvents?.map(e => e.id), f.snapshot.events.map(e => e.id));
+    assert.equal(service.getState().feedItems.length, 100);
+  } finally { service.disconnect(); }
+}));
+
+test('arka plana geçiş devam eden isteği iptal edince hemen görünürlük gönderilir', () => withClassroom(async f => {
+  const service = new RoomService(false);
+  try {
+    await service.joinRoom({name:'12-A'});
+    const mock = globalThis.fetch;
+    let first = true;
+    globalThis.fetch = (input, init) => {
+      if (!first) return mock(input, init);
+      first = false;
+      return new Promise((_, reject) => init?.signal?.addEventListener('abort', () => reject(new Error('abort'))));
+    };
+    const updating = service.refresh();
+    await new Promise(resolve => setImmediate(resolve));
+    service.setVisibility(false);
+    await updating;
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(f.requests.at(-1)?.args.p_visible, false);
+    assert.equal(service.getState().connection, 'connected');
+    assert.equal(f.snapshot.members[0].visible, false);
+  } finally { service.disconnect(); }
+}));
