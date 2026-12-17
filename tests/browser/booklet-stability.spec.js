@@ -206,3 +206,22 @@ test('yazdırma öncesi kalan tüm sorular DOM içine tamamlanır', async ({ pag
     () => page.locator('#bookletPagesContainer .booklet-question').count(),
   ).toBeGreaterThan(20);
 });
+
+test('Kurumda En Çok Yanlış seçilince kurumun yanlış ve doğru sayıları çubukta görünür', async ({ page }) => {
+  await page.route('**/rest/v1/rpc/get_institution_question_stats', route => route.fulfill({
+    json: [
+      { question_id: 969, total_count: 10, choice_counts: { A: 5, B: 5 } },
+      { question_id: 970, total_count: 35, choice_counts: { A: 12, D: 23 } },
+    ],
+  }));
+  await page.route('https://fonts.**/**', route => route.abort());
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByText('Test Kurumu', { exact: false }).first()).toBeVisible();
+  await page.locator('#topCenterBadge').click();
+  await page.locator('[data-multi-sort="most-wrong"]').click();
+  await page.locator('#btnDrawerStart').click();
+  const first = page.locator('#bookletPagesContainer .booklet-question').first();
+  await expect(first).toHaveAttribute('data-qid', '970');
+  await expect(first.locator('.q-stat-track')).toBeVisible();
+  await expect(first.locator('.q-stat-num')).toHaveText(['12', '23']);
+});
