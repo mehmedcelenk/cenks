@@ -1,3 +1,4 @@
+import { checkIcon, closeIcon } from '../../shared/control-icons.ts';
 import { Bookmark, ChevronLeft, ChevronRight, ExternalLink, Link, PictureInPicture2, Plus, Sparkles, X } from 'lucide';
 import { icon as lucideIcon } from '../../shared/icon.ts';
 import { escapeHtml } from '../../shared/escape.ts';
@@ -56,7 +57,7 @@ function renderVideoCard(v: YoutubeVideoItem, playingId: string | null, compact 
   const rel = formatRelDate(v);
   const subParts = [v.channelTitle, v.viewsText, rel].filter(Boolean);
   const durBadge = v.durationText ? `<span class="yt-badge">${escapeHtml(v.durationText)}</span>` : '';
-  const watchedBadge = watched ? `<span class="yt-badge" style="left:6px;right:auto;background:var(--brand-accent);">✓</span>` : '';
+  const watchedBadge = watched ? `<span class="yt-badge" style="left:6px;right:auto;background:var(--brand-accent);">${checkIcon}</span>` : '';
   return `<button type="button" class="yt-card ${compact ? 'yt-card-rail' : ''} ${playingId === v.videoId ? 'is-playing' : ''}" data-action="yt-play-video" data-video-id="${escapeHtml(v.videoId)}">
     <div class="yt-thumb"><img src="${escapeHtml(v.thumbnailUrl)}" alt="" loading="lazy">${watchedBadge}${durBadge}</div>
     <div class="yt-card-body">
@@ -155,7 +156,7 @@ export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
   const labelMap = new Map(st.channelsMeta.map((m) => [m.input, m.title]));
   const channelChips = st.channels.map((ch) => {
     const label = labelMap.get(ch) || ch;
-    return `<span class="yt-channel-chip" title="${escapeHtml(ch)}"><span>${escapeHtml(label)}</span><button type="button" data-action="yt-remove-channel" data-channel="${escapeHtml(ch)}" aria-label="Kanalı kaldır">×</button></span>`;
+    return `<span class="yt-channel-chip" title="${escapeHtml(ch)}"><span>${escapeHtml(label)}</span><button type="button" data-action="yt-remove-channel" data-channel="${escapeHtml(ch)}" aria-label="Kanalı kaldır">${closeIcon}</button></span>`;
   }).join('');
 
   const addPanelHtml = st.isOwner && st.addOpen && isHome

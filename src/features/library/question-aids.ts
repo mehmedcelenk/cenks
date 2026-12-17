@@ -1,3 +1,4 @@
+import { closeIcon } from '../../shared/control-icons.ts';
 import { registerActions } from '../../app/actions.ts';
 import { findQuestionById, onStateChange, state } from '../../app/state.ts';
 import { loadCatalog } from '../../data/library-catalog.ts';
@@ -36,7 +37,7 @@ function renderTip(tip?: string): string {
 function renderPanel(q: Question, aids: SubjectAids): string {
   const openKind = openKindByQuestion.get(q.id);
   if (!openKind) return '';
-  const closeBtn = `<button type="button" class="q-aid-close" data-action="toggle-question-aid" data-aid-kind="${openKind}" data-qid="${q.id}" aria-label="Yardımcıyı kapat">×</button>`;
+  const closeBtn = `<button type="button" class="q-aid-close" data-action="toggle-question-aid" data-aid-kind="${openKind}" data-qid="${q.id}" aria-label="Yardımcıyı kapat">${closeIcon}</button>`;
   if (openKind === 'pairs') {
     const pairs = matchPairs(q, aids.pairs);
     if (!pairs.length) return '';

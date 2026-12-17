@@ -1,3 +1,4 @@
+import { closeIcon } from '../shared/control-icons.ts';
 import { buildModernQrSvg } from '../shared/modern-qr.ts';
 
 export interface FloatingQrOptions {
@@ -129,7 +130,7 @@ export async function showFloatingQr(options: FloatingQrOptions): Promise<void> 
 
   win.innerHTML = `
     <div class="floating-qr-body">${mediaHtml}</div>
-    <button type="button" class="floating-qr-close" aria-label="Karekodu kapat">×</button>
+    <button type="button" class="floating-qr-close" aria-label="Karekodu kapat">${closeIcon}</button>
     <span class="floating-qr-resize is-nw" data-corner="nw" aria-hidden="true"></span>
     <span class="floating-qr-resize is-ne" data-corner="ne" aria-hidden="true"></span>
     <span class="floating-qr-resize is-sw" data-corner="sw" aria-hidden="true"></span>

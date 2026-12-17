@@ -1,3 +1,4 @@
+import { closeIcon } from '../../shared/control-icons.ts';
 import { registerActions } from '../../app/actions.ts';
 import { attachModalShell } from '../../app/modal-shell.ts';
 import { state } from '../../app/state.ts';
@@ -56,7 +57,7 @@ function renderSkyRankCard(): void {
             <span class="sky-card-points">${POINT_ICON_SVG}<span>${getPoints()} puan</span></span>
           </div>
         </div>
-        <button type="button" class="sky-card-close" data-action="close-sky-rank-popover" aria-label="Kapat">✕</button>
+        <button type="button" class="sky-card-close" data-action="close-sky-rank-popover" aria-label="Kapat">${closeIcon}</button>
       </header>
       <div class="sky-card-progress">
         <div class="sky-card-track" role="progressbar" aria-valuenow="${rank.progressPercent}" aria-valuemin="0" aria-valuemax="100">

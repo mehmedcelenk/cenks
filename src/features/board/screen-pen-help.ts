@@ -1,3 +1,4 @@
+import { closeIcon } from '../../shared/control-icons.ts';
 import { attachModalShell } from '../../app/modal-shell.ts';
 
 /** Akıllı Tahta Kalemi kullanım kılavuzu (iOS buzlu cam modal). */
@@ -22,7 +23,7 @@ export function showPenHelpModal(host: HTMLElement): void {
     <div class="screen-pen-help-card" role="dialog" aria-modal="true" aria-label="Akıllı Tahta Kalemi Kullanım Kılavuzu">
       <div class="screen-pen-help-head">
         <strong>Akıllı Tahta Kalemi</strong>
-        <button type="button" class="screen-pen-help-close" aria-label="Kapat">✕</button>
+        <button type="button" class="screen-pen-help-close" aria-label="Kapat">${closeIcon}</button>
       </div>
       <ul class="screen-pen-help-list">
         ${GUIDE_ITEMS.map(item => `<li><strong>${item.title}</strong><span>${item.desc}</span></li>`).join('')}

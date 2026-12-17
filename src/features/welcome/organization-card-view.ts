@@ -1,3 +1,4 @@
+import { checkIcon, closeIcon } from '../../shared/control-icons.ts';
 import { ArrowRight, ChartColumn, Check, Copy, LogOut, Pencil, Play, QrCode, Share2, Users } from 'lucide';
 import { icon as lucideIcon } from '../../shared/icon.ts';
 import type { OrganizationMemberItem } from '../../data/organization.ts';
@@ -216,8 +217,8 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
             <li class="ps-org-member-row">
               <span class="ps-org-member-name">${escapeHtml(req.name)}</span>
               <div class="ps-org-member-actions">
-                <button type="button" class="ps-org-confirm-ok" data-action="org-approve-request" data-request-id="${escapeHtml(req.id)}" aria-label="Onayla" ${disabledAttr}>✓</button>
-                <button type="button" class="ps-org-confirm-cancel" data-action="org-reject-request" data-request-id="${escapeHtml(req.id)}" aria-label="Reddet" ${disabledAttr}>✕</button>
+                <button type="button" class="ps-org-confirm-ok" data-action="org-approve-request" data-request-id="${escapeHtml(req.id)}" aria-label="Onayla" ${disabledAttr}>${checkIcon}</button>
+                <button type="button" class="ps-org-confirm-cancel" data-action="org-reject-request" data-request-id="${escapeHtml(req.id)}" aria-label="Reddet" ${disabledAttr}>${closeIcon}</button>
               </div>
             </li>
           `).join('')}

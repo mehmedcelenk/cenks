@@ -1,3 +1,4 @@
+import { closeIcon } from '../../shared/control-icons.ts';
 import { state } from '../../app/state.ts';
 import { getShortCourseName, matchesSubject } from '../../data/subjects.js';
 import { escapeHtml, escapeJs } from '../../shared/escape.ts';
@@ -69,7 +70,7 @@ export function renderSubjectRowsHtml(activeSubjs: SubjectItem[]): string {
 
         ${activeSubjs.length > 1 ? `
           <button type="button" class="btn-remove-subject-row" 
-                  onclick="removeSubjectRow('${s.id}')" title="Kaldır">✕</button>
+                  onclick="removeSubjectRow('${s.id}')" title="Kaldır">${closeIcon}</button>
         ` : ''}
       </div>
     `;

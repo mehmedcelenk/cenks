@@ -1,3 +1,4 @@
+import { checkIcon } from '../../shared/control-icons.ts';
 import { state } from '../../app/state.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { getProgramSubjectList } from './selection-model.ts';
@@ -35,7 +36,7 @@ export function toggleSubjectDropdown(menuIdOrSubjId?: string): void {
       <div class="dropdown-menu-item ${isAct ? 'active' : ''}" 
            onclick="handleDropdownItemSelect('${s.id}', '${activeSubjId || ''}')">
         <span>${s.icon} ${escapeHtml(s.name)}</span>
-        ${isAct ? '<span>✓</span>' : ''}
+        ${isAct ? `<span>${checkIcon}</span>` : ''}
       </div>
     `;
   });

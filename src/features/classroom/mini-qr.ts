@@ -1,3 +1,4 @@
+import { closeIcon } from '../../shared/control-icons.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { buildRoomJoinUrl, showRoomQrDialog } from './room-qr.ts';
 
@@ -76,7 +77,7 @@ export async function toggleMiniRoomQr(roomId: string, roomName: string): Promis
       <span class="mini-room-qr-title">${escapeHtml(roomName)}</span>
       <div class="mini-room-qr-btns">
         <button type="button" class="mini-qr-btn" data-mini-action="expand" aria-label="Büyüt" title="Büyüt">⤢</button>
-        <button type="button" class="mini-qr-btn" data-mini-action="close" aria-label="Kapat" title="Kapat">×</button>
+        <button type="button" class="mini-qr-btn" data-mini-action="close" aria-label="Kapat" title="Kapat">${closeIcon}</button>
       </div>
     </div>
     <div class="mini-room-qr-code">${svgHtml}</div>

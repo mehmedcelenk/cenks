@@ -1,3 +1,4 @@
+import { closeIcon } from '../../shared/control-icons.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { formatVisibleRoomName } from '../../shared/user-identity.ts';
 import type { FeedEventType } from './types.ts';
@@ -40,7 +41,7 @@ export function renderFeedRowHtml(item: FeedRowInput): string {
   const idAttr = item.id ? ` data-event-id="${escapeHtml(item.id)}"` : '';
   const roomTag = item.roomName ? `<span class="batch-room-tag">${escapeHtml(item.roomName)}</span>` : '';
   const dismissBtn = item.dismissible && item.id
-    ? `<button type="button" class="exit-log-dismiss-btn" data-action="room-dismiss-feed" data-dismiss-id="${escapeHtml(item.id)}" aria-label="Bildirimi sil" title="Bildirimi sil">×</button>`
+    ? `<button type="button" class="exit-log-dismiss-btn" data-action="room-dismiss-feed" data-dismiss-id="${escapeHtml(item.id)}" aria-label="Bildirimi sil" title="Bildirimi sil">${closeIcon}</button>`
     : '';
   return `<div class="exit-log-row ${meta.className}"${idAttr}>
     <span aria-hidden="true">${meta.icon}</span>

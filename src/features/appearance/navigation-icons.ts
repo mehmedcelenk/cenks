@@ -1,8 +1,8 @@
-import { ChevronRight, FileText, LogIn, PanelsTopLeft, Columns2, Type, Flame, BookOpen, House, Pencil, Printer, QrCode, SlidersHorizontal, Users } from 'lucide';
+import { X, ChevronRight, FileText, LogIn, PanelsTopLeft, Columns2, Type, Flame, BookOpen, House, Pencil, Printer, QrCode, SlidersHorizontal, Users } from 'lucide';
 import { icon } from '../../shared/icon.ts';
 
 const navigationIcons = {
-  ChevronRight, FileText, LogIn, PanelsTopLeft, Columns2, Type, Flame,
+  X, ChevronRight, FileText, LogIn, PanelsTopLeft, Columns2, Type, Flame,
   home: House,
   room: Users,
   settings: SlidersHorizontal,
