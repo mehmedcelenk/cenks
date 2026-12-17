@@ -192,3 +192,32 @@ test('rövanş önceki yanlışları korur, tekrar gönderim sayıyı artırmaz'
     assert.equal(student.correctCount, 1);
   } finally { service.disconnect(); }
 }));
+
+test('normal oda yoklamaları 15 saniyelik kopma eşiğine yaklaşmaz', async () => {
+  const { roomPollDelay } = await import('../src/features/classroom/room-model.ts');
+  for (const host of [true, false]) {
+    assert.ok(roomPollDelay(host, 0, 0.999999) <= 10_000);
+    assert.ok(roomPollDelay(host, 1, 0) > roomPollDelay(host, 0, 0));
+  }
+});
+
+test('yalnızca LEAVE sınıftan ayrılma olarak gösterilir', async () => {
+  const { ROOM_EVENT_META } = await import('../src/features/classroom/feed-meta.ts');
+  assert.deepEqual(Object.keys(ROOM_EVENT_META).filter(key =>
+    ROOM_EVENT_META[key as keyof typeof ROOM_EVENT_META].text === 'sınıftan ayrıldı'), ['LEAVE']);
+  assert.notEqual(ROOM_EVENT_META.ONLINE.text, ROOM_EVENT_META.RETURN.text);
+});
+
+test('kısa bağlantı kesintisi gerçek sınıf çıkışını gizlemez', () => withClassroom(async f => {
+  const service = new RoomService(false);
+  f.snapshot.hostId = f.auth.user.id;
+  try {
+    await service.createRoom('12-A');
+    const events = ['OFFLINE', 'ONLINE', 'LEAVE'] as const;
+    f.snapshot.events = events.map((type, i) => ({
+      id: String(i + 1), type, userId: 'student', name: 'Öğrenci', at: 60000 + 1000 * i,
+    }));
+    await service.refresh();
+    assert.deepEqual(service.getState().feedItems.map(item => item.type), events);
+  } finally { service.disconnect(); }
+}));

@@ -34,8 +34,11 @@ test('Kurum hesabında Tüm Sorular Rövanş’ın solunda ve AYAR dışında', 
     accessToken: 'test', refreshToken: 'test', expiresAt: Math.floor(Date.now()/1000) + 3600,
     user: { id: 'e2e-user-1', username: 'test', displayName: 'Test' },
   })), StorageKeys.AUTH_SESSION);
+  const stats = page.waitForResponse('**/rest/v1/rpc/get_institution_question_stats');
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByText('Test Kurumu', { exact: false }).first()).toBeVisible();
+  await stats;
+  await expect(page.locator('#welcomeArenaReport')).toBeEmpty();
+  await expect(page.locator('#welcomeArenaReport')).toBeHidden();
   const shortcuts = page.locator('.home-shortcuts button');
   await expect(shortcuts).toHaveText(['Tüm Sorular', 'Rövanş', 'Odalar', 'YouTube']);
   await page.locator('#btnMasterConsole').click();

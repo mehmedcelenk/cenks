@@ -5,7 +5,7 @@ import { classroomRpc, fetchOpenRooms, fetchRoomSnapshot, ClassroomError, type O
 import type { AuthSession } from '../../data/supabase-auth.ts';
 import { ensureFreshSession, getActiveSession } from '../../app/auth-bridge.ts';
 import { clearRoomSession, loadPendingAnswers, loadRoomReportEvents, loadRoomSession, savePendingAnswers, saveRoomReportEvents, saveRoomSession, type PendingAnswers, type RoomSession } from './session-store.ts';
-import { acknowledgeAnswers, emptyRoomState, mergeSnapshotIntoState } from './room-model.ts';
+import { roomPollDelay, acknowledgeAnswers, emptyRoomState, mergeSnapshotIntoState } from './room-model.ts';
 import { showRoomToast } from './toast.ts';
 import type { RoomState } from './types.ts';
 import { claimClassroomTab } from './tab-lock.ts';
@@ -283,8 +283,8 @@ export class RoomService {
   private schedule(delay?: number): void {
     this.stopTimer();
     if (!this.autoPoll || !this.session) return;
-    const base = this.state.isHost ? 4000 : 12000;
-    this.timer = setTimeout(() => { void this.refresh(); }, delay ?? Math.min(60000, base * 2 ** this.failures) + Math.floor(Math.random() * 4000));
+    const wait = delay ?? roomPollDelay(this.state.isHost, this.failures);
+    this.timer = setTimeout(() => { void this.refresh(); }, wait);
   }
   private notify(): void { for (const listener of this.listeners) listener(this.state); }
 }

@@ -12,7 +12,6 @@ import {
   type TermMetric,
 } from '../../shared/study-metrics.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
-import { renderInstitutionalCourseSummaryHtml } from './course-analytics-summary.ts';
 import { isAuthenticated } from './study-session.ts';
 import { renderGuestArena } from './guest-arena.ts';
 import { getSubjectsForProgram, initProfileScreen } from './profile-screen.ts';
@@ -168,12 +167,15 @@ function triggerBackgroundResolution(generation: number, targetSubjectIds: reado
 
 export function renderArenaReport(allowBackgroundLoad = true): void {
   const container = document.getElementById('welcomeArenaReport');
-  if (!container || renderGuestArena(container)) return;
+  if (!container) return;
+  container.hidden = false;
+  if (renderGuestArena(container)) return;
 
   const subjectsContainer = document.getElementById('welcomeArenaSubjects');
   const profileSubjects = document.getElementById('profileArenaSubjects');
   if (isInstitutionalStaff(state.organization) && state.organization) {
-    container.innerHTML = renderInstitutionalCourseSummaryHtml(state.organization, state.institutionStats);
+    container.replaceChildren();
+    container.hidden = true;
     if (subjectsContainer) subjectsContainer.innerHTML = '';
     if (profileSubjects) profileSubjects.innerHTML = '';
     return;

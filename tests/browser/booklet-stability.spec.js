@@ -29,8 +29,7 @@ test.beforeEach(async ({ page }) => {
 
 async function openSinglePlayer(page) {
   await page.goto('/');
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
 }
 
@@ -192,7 +191,7 @@ test('akıllı tahta çakışan ID üretmez, fosforu ve işaretlemeyi kitapçık
 test('yazdırma öncesi kalan tüm sorular DOM içine tamamlanır', async ({ page }) => {
   await openSinglePlayer(page);
   await page.locator('#topCenterBadge').click();
-  await page.locator('#btnLoadAllTopics').click();
+  await page.locator('#btnDrawerStart').click();
   await expect(page.locator('#drawerOverlay')).not.toHaveClass(/open/);
 
   await expect(page.locator('#bookletPagesContainer .booklet-question')).toHaveCount(20);
@@ -215,8 +214,11 @@ test('Kurumda En Çok Yanlış seçilince kurumun yanlış ve doğru sayıları 
     ],
   }));
   await page.route('https://fonts.**/**', route => route.abort());
+  const stats = page.waitForResponse('**/rest/v1/rpc/get_institution_question_stats');
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByText('Test Kurumu', { exact: false }).first()).toBeVisible();
+  await stats;
+  await expect(page.locator('#welcomeArenaReport')).toBeEmpty();
+  await expect(page.locator('#welcomeArenaReport')).toBeHidden();
   await page.locator('#topCenterBadge').click();
   await page.locator('[data-multi-sort="most-wrong"]').click();
   await page.locator('#btnDrawerStart').click();
