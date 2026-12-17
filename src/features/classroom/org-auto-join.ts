@@ -1,3 +1,4 @@
+import { ClassroomError } from '../../data/classroom.ts';
 import { registerActions } from '../../app/actions.ts';
 import { ensureFreshSession } from '../../app/auth-bridge.ts';
 import { notifyStateChange, state as appState } from '../../app/state.ts';
@@ -62,8 +63,10 @@ export function initOrgAutoJoin(): void {
         if (input) input.value = '';
         notifyStateChange('classroom:rooms-changed');
         showRoomToast('Özel sınıf başladı', roomName);
-      } catch {
-        showRoomToast('Sınıf başlatılamadı', 'Bağlantıyı kontrol edip tekrar deneyin.');
+      } catch (error) {
+        const message = error instanceof ClassroomError && error.code === 'ROOM_EXISTS'
+          ? error.message : 'Bağlantıyı kontrol edip tekrar deneyin.';
+        showRoomToast('Sınıf başlatılamadı', message);
       }
     },
   });

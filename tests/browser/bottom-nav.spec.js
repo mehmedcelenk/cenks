@@ -7,8 +7,7 @@ async function openGuestBooklet(page) {
   await isolateRemoteData(page);
   await page.goto('/');
   await page.locator('[data-action="welcome-enter-guest"]').click();
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
   await page.locator('#topCenterBadge').click();
   await expect(page.locator('#drawerOverlay')).toHaveClass(/open/);
@@ -39,8 +38,7 @@ async function openInstitutionalBooklet(page) {
     }
   }, { authKey: StorageKeys.AUTH_SESSION });
   await page.goto('/');
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
 }
 
@@ -112,8 +110,8 @@ test('tahtadan ana sayfaya geçiş tahtayı kapatır', async ({ page }) => {
   await trigger.click();
   await page.locator('#btnUnifiedInstitution').click();
   await expect(trigger).toHaveAttribute('data-mode', 'institution');
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('[data-action="welcome-home"]').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   const card = page.locator('#bookletPagesContainer .booklet-question').first();
   await card.locator('[data-action="toggle-question-features"]').click();
   await card.locator('[data-action="open-board-focus"]').click();
@@ -146,8 +144,7 @@ test('ana sayfa açık odayı korur ve oturum butonu alt çubukta görünür', a
   await page.locator('.bottom-navigation [data-action="welcome-home"]').click();
   await expect(page.locator('#welcomePortal')).toBeVisible();
   await expect(roomButton).toBeVisible();
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('#welcomePortal')).toBeHidden();
   await expect(roomButton).toHaveAttribute('data-role', 'host');
   expect(server.requests.filter(request => request.rpc === 'create_room')).toHaveLength(1);
@@ -212,8 +209,7 @@ test('başarısız oda girişinden sonra oturum düğmesi görünmez', async ({ 
   await expect(page.locator('#onlineRoomError')).not.toBeEmpty();
   await page.locator('#onlineRoomNameInput').press('Escape');
   await expect(page.locator('#onlineRoomModal')).toBeHidden();
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
   await expect(page.locator('#topRoomPill')).toContainText('Çevrim İçi');
 });

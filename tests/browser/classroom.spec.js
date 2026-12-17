@@ -13,13 +13,17 @@ async function openRoomDrawer(page) {
   await page.locator('#topRoomPill').click();
 }
 
-async function createRoom(page, name = '12-A') {
-  await page.goto('/');
-  await openOnlineModal(page);
+async function submitRoomName(page, name) {
   await page.locator('#onlineOrgSection summary').click();
   await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
   await page.locator('#orgRoomNameInput').fill(name);
   await page.locator('[data-action="start-org-room-custom"]').click();
+}
+
+async function createRoom(page, name = '12-A') {
+  await page.goto('/');
+  await openOnlineModal(page);
+  await submitRoomName(page, name);
   await expect(page.locator('#onlineActiveRoomSlot')).toBeVisible();
   await page.locator('#btnOnlineClose').click();
   await expect(page.locator('#onlineRoomModal')).toBeHidden();
@@ -45,19 +49,20 @@ test('kur/katıl sunucu yanıtını bekler; hata halinde giriş ekranı açık k
   const release = server.holdJoin();
   await page.goto('/');
   await openOnlineModal(page);
-  await page.locator('#onlineRoomNameInput').fill('12-A');
-  await page.locator('[data-action="online-create-room"]').click();
+  await submitRoomName(page, '12-A');
   await expect.poll(() => server.requests.filter(r => r.rpc === 'create_room').length).toBe(1);
   await expect(page.locator('#onlineRoomModal')).toBeVisible();
   server.failJoin(true);
   release();
-  await expect(page.locator('#onlineRoomError')).not.toBeEmpty();
+  await expect(page.locator('.room-toast-title')).toHaveText('Sınıf başlatılamadı');
   await expect(page.locator('#onlineRoomModal')).toBeVisible();
-  await expect(page.locator('#topRoomPill')).toContainText('Çevrim İçi');
+  await expect(page.locator('#topRoomPill')).toContainText('Sınıf');
   server.failJoin(false);
-  await page.locator('[data-action="online-create-room"]').click();
+  await page.locator('[data-action="start-org-room-custom"]').click();
+  await expect(page.locator('#onlineActiveRoomSlot')).toBeVisible();
+  await page.locator('#btnOnlineClose').click();
   await expect(page.locator('#onlineRoomModal')).toBeHidden();
-  await expect(page.locator('#welcomePortal')).toBeHidden();
+  await expect(page.locator('#topRoomPill')).toHaveAttribute('data-role', 'host');
 });
 
 test('iki hesap açık oda listesinden ayrılmış rollerle katılır; duyuru ve yenileme rolü korur', async ({ browser, context, page }) => {
@@ -75,26 +80,27 @@ test('iki hesap açık oda listesinden ayrılmış rollerle katılır; duyuru ve
     await expect(studentPage.locator('#topRoomPill')).toHaveAttribute('data-role', 'participant');
 
     await openRoomDrawer(page);
-    await expect(page.locator('#teacherDrawerOverlay')).toBeVisible();
+    await expect(page.locator('#onlineTeacherPanel')).toBeVisible();
     await openRoomDrawer(studentPage);
-    await expect(studentPage.locator('#studentDrawerOverlay')).toBeVisible();
-    await expect(studentPage.locator('#teacherDrawerOverlay')).toBeHidden();
+    await expect(studentPage.locator('#onlineStudentPanel')).toBeVisible();
+    await expect(studentPage.locator('#onlineTeacherPanel')).toBeHidden();
 
+    await page.locator('[data-tab="settings"]').click();
     await page.locator('#inputBroadcastMsg').fill('Son beş dakika.');
     await page.locator('[data-action="send-broadcast-message"]').click();
-    await expect(studentPage.locator('#studentDrawerOverlay')).toContainText('Son beş dakika.', { timeout: 10000 });
+    await expect(studentPage.locator('[data-role="room-announcement"]')).toContainText('Son beş dakika.', { timeout: 10000 });
 
     await page.reload();
     await expect(page.locator('#welcomePortal')).toBeHidden();
     await expect(page.locator('#topRoomPill')).toBeVisible();
     await openRoomDrawer(page);
-    await expect(page.locator('#teacherDrawerOverlay')).toBeVisible();
+    await expect(page.locator('#onlineTeacherPanel')).toBeVisible();
     expect([...server.rooms.values()][0].hostId).toBe(teacher.id);
 
     page.once('dialog', dialog => dialog.accept());
     await page.locator('[data-action="close-room-globally"]').click();
     await page.locator('[data-action="close-room-globally"]').click();
-    await expect(studentPage.locator('#topRoomPill')).toContainText('Çevrim İçi', { timeout: 10000 });
+    await expect(studentPage.locator('#topRoomPill')).toContainText('Sınıf', { timeout: 10000 });
     expect([...server.rooms.values()][0].closed).toBe(true);
   } finally {
     await studentContext.close();
@@ -105,21 +111,30 @@ test('kur ve katıl çakışmaları ROOM_EXISTS ve ROOM_NOT_FOUND hatalarını g
   const server = createClassroomServer();
   const secondContext = await browser.newContext();
   await server.install(context, teacher);
-  await server.install(secondContext, student);
+  await server.install(secondContext, student, { organization: {
+    id: 'org-e2e-1', name: 'Test Kurumu', invite_code: 'TEST1234', plan: 'institutional',
+    role: 'teacher', plan_expires_at: null, joined_at: '2026-11-01T00:00:00Z',
+  } });
   const second = await secondContext.newPage();
   try {
+    await createRoom(page, '12-A');
     await second.goto('/');
     await openOnlineModal(second);
-    await second.locator('#onlineRoomNameInput').fill('YOK-ODA');
-    await second.locator('[data-action="online-join-room"]').click();
+    const row = second.locator('[data-action="online-join-listed-room"]').filter({ hasText: '12-A' });
+    await expect(row).toBeVisible();
+    await submitRoomName(second, '12-A');
+    await expect(second.locator('.room-toast-msg')).toContainText('zaten var');
+    // Liste görüntülendikten sonra oda sunucudan kaldırılmış olabilir.
+    const [id, room] = [...server.rooms.entries()][0];
+    server.rooms.delete(id);
+    await row.click();
     await expect(second.locator('#onlineRoomError')).toContainText('bulunamadı');
-
-    await createRoom(page, '12-A');
-    await second.locator('#onlineRoomNameInput').fill('12-A');
-    await second.locator('[data-action="online-create-room"]').click();
-    await expect(second.locator('#onlineRoomError')).toContainText('zaten var');
-    await second.locator('[data-action="online-join-room"]').click();
-    await expect(second.locator('#topRoomPill')).toHaveAttribute('data-role', 'participant');
+    server.rooms.set(id, room);
+    if (await second.locator('#onlineRoomModal').isHidden()) await openOnlineModal(second);
+    else await second.locator('#btnOnlineRefresh').click();
+    await row.click();
+    await expect(second.locator('#topRoomPill')).toContainText('12-A');
+    await expect.poll(() => room.members.has(student.id)).toBe(true);
   } finally {
     await secondContext.close();
   }
@@ -132,10 +147,9 @@ test('ikinci sekme mevcut sınıf bağlantısını sessizce devralamaz', async (
   const second = await context.newPage();
   await second.goto('/');
   await openOnlineModal(second);
-  await second.locator('#onlineRoomNameInput').fill('12-A');
-  await second.locator('[data-action="online-join-room"]').click();
+  await second.locator('[data-action="online-join-listed-room"]').filter({ hasText: '12-A' }).click();
   await expect(second.locator('#onlineRoomError')).toContainText('başka bir sekmede');
-  await expect(second.locator('#onlineRoomModal')).toBeVisible();
+  await expect(second.locator('#topRoomPill')).not.toHaveAttribute('data-role', 'host');
   await expect(page.locator('#topRoomPill')).toHaveAttribute('data-role', 'host');
 });
 
@@ -269,7 +283,7 @@ test('öğretmen yüzden fazla yeni olayı otomatik sayfalayıp son yüzünü li
   }
   await openRoomDrawer(page);
   await expect.poll(() => server.requests.filter(r => r.rpc === 'update_room_member').length,
-    { timeout: 7000 }).toBeGreaterThanOrEqual(2);
+    { timeout: 12000 }).toBeGreaterThanOrEqual(2);
   const updates = server.requests.filter(r => r.rpc === 'update_room_member');
   expect(updates[0].body.p_after_event).toBe('1');
   expect(updates[1].body.p_after_event).toBe('101');

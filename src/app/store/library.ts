@@ -1,25 +1,33 @@
 import type { Choice } from '../../data/question.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
+import { notifyStateChange } from '../state-events.ts';
 import * as storage from '../storage.ts';
 import type { MutableAppState, LibraryTab } from '../state-types.ts';
 
 export function createLibraryActions(_state: MutableAppState) {
+  function saveAnswers(): void {
+    if (!_state.progressReady || _state.progressOwner === 'locked') return;
+    const saved = storage.writeJson(StorageKeys.USER_CHOICES, _state.userMarkedChoices);
+    notifyStateChange('answers:local-save', saved);
+  }
+
   return {
+    saveAnswers,
     setUserMarkedChoice(qid: number, choice: Choice, persist = true): void {
       _state.userMarkedChoices[qid] = choice;
-      if (persist) storage.writeJson(StorageKeys.USER_CHOICES, _state.userMarkedChoices);
+      if (persist) saveAnswers();
     },
     removeUserMarkedChoice(qid: number, persist = true): void {
       delete _state.userMarkedChoices[qid];
-      if (persist) storage.writeJson(StorageKeys.USER_CHOICES, _state.userMarkedChoices);
+      if (persist) saveAnswers();
     },
     clearAllUserMarkedChoices(persist = true): void {
       _state.userMarkedChoices = {};
-      if (persist) storage.writeJson(StorageKeys.USER_CHOICES, _state.userMarkedChoices);
+      if (persist) saveAnswers();
     },
     setUserMarkedChoices(choices: Record<number, Choice>, persist = true): void {
       _state.userMarkedChoices = { ...choices };
-      if (persist) storage.writeJson(StorageKeys.USER_CHOICES, _state.userMarkedChoices);
+      if (persist) saveAnswers();
     },
     setPendingChoice(qid: number, choice: Choice): void { _state.pendingMarkedChoices[qid] = choice; },
     clearPendingChoice(qid: number): void { delete _state.pendingMarkedChoices[qid]; },

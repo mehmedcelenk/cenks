@@ -29,15 +29,14 @@ test.beforeEach(async ({ page }) => {
 
 async function openSinglePlayer(page) {
   await page.goto('/');
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
 }
 
 test('sanal sayfalama ilk açılışta 20 soru basar, kaydırınca devamını ekler', async ({ page }) => {
   await openSinglePlayer(page);
   await page.locator('#topCenterBadge').click();
-  await page.locator('#btnLoadAllTopics').click();
+  await page.locator('#btnDrawerStart').click();
   await expect(page.locator('#drawerOverlay')).not.toHaveClass(/open/);
 
   await expect(page.locator('#bookletPagesContainer .booklet-question')).toHaveCount(20);
@@ -90,7 +89,7 @@ test('düzen değişimi fosforlamayı silmez ve meal + çeviri dönüşünde mea
   await page.locator('.dropdown-menu-item').filter({ hasText: 'İngilizce' }).click();
   // Subject selection loads asynchronously; do not act on the previous booklet.
   await expect(page.locator('#badgeMainText')).toContainText('İngilizce');
-  await page.locator('#btnLoadAllTopics').click();
+  await page.locator('#btnDrawerStart').click();
 
   const engCard = page.locator('#bookletPagesContainer .booklet-question').first();
   await engCard.locator('[data-action="toggle-question-features"]').click();
@@ -192,7 +191,7 @@ test('akıllı tahta çakışan ID üretmez, fosforu ve işaretlemeyi kitapçık
 test('yazdırma öncesi kalan tüm sorular DOM içine tamamlanır', async ({ page }) => {
   await openSinglePlayer(page);
   await page.locator('#topCenterBadge').click();
-  await page.locator('#btnLoadAllTopics').click();
+  await page.locator('#btnDrawerStart').click();
   await expect(page.locator('#drawerOverlay')).not.toHaveClass(/open/);
 
   await expect(page.locator('#bookletPagesContainer .booklet-question')).toHaveCount(20);
@@ -205,4 +204,25 @@ test('yazdırma öncesi kalan tüm sorular DOM içine tamamlanır', async ({ pag
   await expect.poll(
     () => page.locator('#bookletPagesContainer .booklet-question').count(),
   ).toBeGreaterThan(20);
+});
+
+test('Kurumda En Çok Yanlış seçilince kurumun yanlış ve doğru sayıları çubukta görünür', async ({ page }) => {
+  await page.route('**/rest/v1/rpc/get_institution_question_stats', route => route.fulfill({
+    json: [
+      { question_id: 969, total_count: 10, choice_counts: { A: 5, B: 5 } },
+      { question_id: 970, total_count: 35, choice_counts: { A: 12, D: 23 } },
+    ],
+  }));
+  const stats = page.waitForResponse('**/rest/v1/rpc/get_institution_question_stats');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await stats;
+  await expect(page.locator('#welcomeArenaReport')).toBeEmpty();
+  await expect(page.locator('#welcomeArenaReport')).toBeHidden();
+  await page.locator('#topCenterBadge').click();
+  await page.locator('[data-multi-sort="most-wrong"]').click();
+  await page.locator('#btnDrawerStart').click();
+  const first = page.locator('#bookletPagesContainer .booklet-question').first();
+  await expect(first).toHaveAttribute('data-qid', '970');
+  await expect(first.locator('.q-stat-track')).toBeVisible();
+  await expect(first.locator('.q-stat-num')).toHaveText(['12', '23']);
 });

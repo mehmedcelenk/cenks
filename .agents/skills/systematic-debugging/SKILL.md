@@ -4,7 +4,7 @@ description: "Investigate reproducible bugs, failed tests and unexpected runtime
 license: MIT
 ---
 
-Read [project integration](../../../docs/AGENT_SKILLS.md) and the relevant architecture map before applying this workflow. Local project rules govern all examples and references.
+Read [project rules](../../../AGENTS.md) and the relevant section of the [architecture map](../../../docs/ARCHITECTURE.md) before applying this workflow. Local project rules govern all examples and references.
 
 # Systematic Debugging
 

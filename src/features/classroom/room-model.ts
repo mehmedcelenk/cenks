@@ -1,3 +1,4 @@
+import { ROOM_EVENT_META } from './feed-meta.ts';
 import type { RoomSnapshot } from '../../data/classroom.ts';
 import type { RoomState } from './types.ts';
 import type { PendingAnswers } from './session-store.ts';
@@ -69,18 +70,12 @@ export function mergeSnapshotIntoState(
   if (!initial && state.isHost) {
     const combinedFeed = new Map([...previous.feedItems, ...state.feedItems].map(item => [item.id, item]));
     const deduped: typeof state.feedItems = [];
-    const lastExitByStudent = new Map<string, number>();
-    const lastReturnByStudent = new Map<string, number>();
+    const lastByStudent = new Map<string, typeof state.feedItems[number]>();
     for (const item of Array.from(combinedFeed.values()).filter(i => keepItem(i.id))) {
-      if (item.type === 'AWAY' || item.type === 'OFFLINE' || item.type === 'LEAVE') {
-        const prevTs = lastExitByStudent.get(item.studentId) ?? 0;
-        if (Math.abs(item.timestamp - prevTs) < 30_000) continue;
-        lastExitByStudent.set(item.studentId, item.timestamp);
-      } else if (item.type === 'RETURN' || item.type === 'ONLINE' || item.type === 'JOIN') {
-        const prevTs = lastReturnByStudent.get(item.studentId) ?? 0;
-        if (Math.abs(item.timestamp - prevTs) < 30_000) continue;
-        lastReturnByStudent.set(item.studentId, item.timestamp);
-      }
+      const previousItem = lastByStudent.get(item.studentId);
+      if (previousItem?.type === item.type && item.type !== 'STREAK'
+        && Math.abs(item.timestamp - previousItem.timestamp) < 30_000) continue;
+      lastByStudent.set(item.studentId, item);
       deduped.push(item);
     }
     state.feedItems = deduped.slice(-100);
@@ -97,7 +92,8 @@ export function mergeSnapshotIntoState(
       } else if (state.isHost && event.userId !== snapshot.hostId
         && event.type !== 'ONLINE' && event.type !== 'RETURN'
         && canUseInstitutionalFeature(appState.organization, 'classroom_manage')) {
-        showRoomToast(roomEventLabels[event.type], event.name);
+        const label = ROOM_EVENT_META[event.type].text;
+        showRoomToast(label[0].toLocaleUpperCase('tr-TR') + label.slice(1), event.name);
       }
     }
     if (id > nextCursor) nextCursor = id;
@@ -115,8 +111,8 @@ export function acknowledgeAnswers(current: PendingAnswers, sent: PendingAnswers
     change.revision !== sent[id]?.revision));
 }
 
-export const roomEventLabels = {
-  JOIN: 'Katıldı', LEAVE: 'Sınıftan ayrıldı', AWAY: 'Sınıftan ayrıldı',
-  RETURN: 'Sınıfa döndü', OFFLINE: 'Sınıftan ayrıldı', ONLINE: 'Sınıfa döndü',
-  STREAK: 'Seri yaptı',
-} as const;
+// Sunucu 15 saniyede üyeyi çevrimdışı sayar. İstek süresine en az 5 saniye bırak.
+export function roomPollDelay(host: boolean, failures: number, random = Math.random()): number {
+  const base = host ? 4000 : 8000;
+  return Math.min(60000, base * 2 ** failures) + Math.floor(random * (host ? 4000 : 2000));
+}

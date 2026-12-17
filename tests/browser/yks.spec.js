@@ -26,7 +26,7 @@ test('Welcome portal 5 program butonunu içerir ve TYT/AYT/YDT akışını doğr
   // Profil menüsünü aç ve 8 program seçeneğinin varlığını doğrula
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await page.locator('#btnProfileEditMode').click();
+  await page.locator('[data-action="edit-profile-courses"]').click();
   const programs = page.locator('#profileProgramSelector [data-action="select-profile-program"]');
   await expect(programs).toHaveCount(8);
   await expect(page.locator('#profileProgramSelector [data-program="AOIHL"]')).toHaveText('AOİHL');
@@ -42,8 +42,7 @@ test('Welcome portal 5 program butonunu içerir ve TYT/AYT/YDT akışını doğr
   await page.locator('#profileProgramSelector [data-program="TYT"]').click();
   await expect(page.locator('#profileProgramSelector [data-program="TYT"]')).toHaveClass(/active/);
   await saveSelectedProgram(page);
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await page.locator('#topCenterBadge').click();
   await expect(page.locator('#drawerOverlay')).toHaveClass(/open/);
 
@@ -64,12 +63,11 @@ test('Welcome portal 5 program butonunu içerir ve TYT/AYT/YDT akışını doğr
 
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await page.locator('#btnProfileEditMode').click();
+  await page.locator('[data-action="edit-profile-courses"]').click();
   await page.locator('#profileProgramSelector [data-program="AYT"]').click();
   await expect(page.locator('#profileProgramSelector [data-program="AYT"]')).toHaveClass(/active/);
   await saveSelectedProgram(page);
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await page.locator('#topCenterBadge').click();
   await expect(page.locator('#drawerOverlay')).toHaveClass(/open/);
 

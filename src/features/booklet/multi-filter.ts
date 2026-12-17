@@ -1,5 +1,5 @@
 import type { Question } from '../../data/question.ts';
-import { getQuestionInstitutionMetrics, getQuestionRoomMetrics, isQuestionInRematch } from '../../shared/question-filter.ts';
+import { getQuestionInstitutionMetrics, isQuestionInRematch } from '../../shared/question-filter.ts';
 import type { AppState } from '../../app/state-types.ts';
 
 export type MultiFilterKey = 'rematch' | 'starred' | 'unanswered' | 'institution';
@@ -33,12 +33,8 @@ export function setActiveSortMode(mode: QuestionSortMode): void {
   activeSort = mode;
 }
 
-function wrongWeight(q: Question, appState: AppState): number {
-  const inst = getQuestionInstitutionMetrics(q, appState.institutionStats[q.id]).wrong;
-  const rm = getQuestionRoomMetrics(appState.roomQuestionStats[q.id]).wrong;
-  const mark = appState.userMarkedChoices[q.id];
-  const selfWrong = mark && mark !== q.dogru_cevap ? 1 : 0;
-  return inst * 100 + rm * 10 + selfWrong;
+function institutionWrongCount(q: Question, appState: AppState): number {
+  return getQuestionInstitutionMetrics(q, appState.institutionStats[q.id]).wrong;
 }
 
 export function applyMultiFiltersAndSort(questions: Question[], appState: AppState): Question[] {
@@ -57,7 +53,7 @@ export function applyMultiFiltersAndSort(questions: Question[], appState: AppSta
   }
 
   if (activeSort === 'most-wrong') {
-    list.sort((a, b) => wrongWeight(b, appState) - wrongWeight(a, appState));
+    list.sort((a, b) => institutionWrongCount(b, appState) - institutionWrongCount(a, appState));
   } else if (activeSort === 'shuffle') {
     for (let i = list.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));

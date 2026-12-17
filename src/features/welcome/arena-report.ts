@@ -12,10 +12,10 @@ import {
   type TermMetric,
 } from '../../shared/study-metrics.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
-import { renderInstitutionalCourseSummaryHtml } from './course-analytics-summary.ts';
 import { isAuthenticated } from './study-session.ts';
 import { renderGuestArena } from './guest-arena.ts';
-import { getSubjectsForProgram, initProfileScreen } from './profile-screen.ts';
+import { getProgramSubjectList } from '../subjects/selection-model.ts';
+import { initProfileScreen } from './profile-screen.ts';
 
 let backgroundLoadPromise: Promise<void> | null = null;
 let backgroundGeneration = -1;
@@ -168,18 +168,21 @@ function triggerBackgroundResolution(generation: number, targetSubjectIds: reado
 
 export function renderArenaReport(allowBackgroundLoad = true): void {
   const container = document.getElementById('welcomeArenaReport');
-  if (!container || renderGuestArena(container)) return;
+  if (!container) return;
+  container.hidden = false;
+  if (renderGuestArena(container)) return;
 
   const subjectsContainer = document.getElementById('welcomeArenaSubjects');
   const profileSubjects = document.getElementById('profileArenaSubjects');
   if (isInstitutionalStaff(state.organization) && state.organization) {
-    container.innerHTML = renderInstitutionalCourseSummaryHtml(state.organization, state.institutionStats);
+    container.replaceChildren();
+    container.hidden = true;
     if (subjectsContainer) subjectsContainer.innerHTML = '';
     if (profileSubjects) profileSubjects.innerHTML = '';
     return;
   }
 
-  const programSubjects = getSubjectsForProgram(state.programMode);
+  const programSubjects = getProgramSubjectList(state.programMode);
   const allowedIds = new Set(programSubjects.map(s => s.id));
   const selectedDersList = state.responsibleCourses[state.programMode] ?? [];
   const responsibleEntries = resolveSelectedCourseEntries(selectedDersList, allowedIds);

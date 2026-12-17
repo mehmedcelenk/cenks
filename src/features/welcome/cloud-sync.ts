@@ -48,6 +48,8 @@ export async function ensureFreshSession(): Promise<AuthSession | null> {
   return promise;
 }
 
+let loadedGeneration: number | null = null;
+let retrySave = false;
 let syncTimer: ReturnType<typeof setTimeout> | null = null;
 let saveFlight: { generation: number; pending: boolean; controller: AbortController } | null = null;
 
@@ -58,6 +60,7 @@ export function cancelCloudSync(): void {
 
 onStateChange('study:changed', () => {
   cancelCloudSync();
+  retrySave = false;
   saveFlight?.controller.abort();
   saveFlight = null;
 });
@@ -67,6 +70,8 @@ onStateChange('organization:changed', () => {
 });
 
 export async function refreshInstitutionStats(): Promise<void> {
+  const generation = state.studyGeneration;
+  const organization = state.organization;
   try {
     if (!canUseInstitutionalFeature(state.organization, 'course_analytics')) {
       store.setInstitutionStats({});
@@ -75,14 +80,17 @@ export async function refreshInstitutionStats(): Promise<void> {
       return;
     }
     const session = await ensureFreshSession();
-    if (!session) return;
+    if (!session || !isStudyGeneration(generation) || organization !== state.organization) return;
     const stats = await fetchInstitutionQuestionStats(session);
+    if (!isStudyGeneration(generation) || organization !== state.organization) return;
     if (stats) {
       store.setInstitutionStats(stats);
       notifyStateChange('filter:updated');
       notifyStateChange('drawer:topics-refresh');
     }
-  } catch {}
+  } catch (error) {
+    console.error('[Kurum istatistikleri]', error);
+  }
 }
 
 export async function saveCloudProgress(): Promise<boolean> {
@@ -95,6 +103,7 @@ export async function saveCloudProgress(): Promise<boolean> {
   const flight = { generation, pending: false, controller: new AbortController() };
   saveFlight = flight;
   try {
+    retrySave = true;
     const session = await ensureFreshSession();
     if (!session || !isStudyGeneration(generation)) return false;
     const localData: UserProgressData = {
@@ -110,6 +119,7 @@ export async function saveCloudProgress(): Promise<boolean> {
     };
     const ok = await saveUserProgressToSupabase(session, localData, 5000, flight.controller.signal);
     if (!isStudyGeneration(generation)) return false;
+    retrySave = !ok;
     if (ok) void refreshInstitutionStats();
     return ok;
   } finally {
@@ -136,6 +146,9 @@ onStateChange('progress:changed', payload => {
 });
 
 if (typeof window !== 'undefined') {
+  window.addEventListener('online', () => {
+    if (retrySave && !saveFlight && !syncTimer) void saveCloudProgress();
+  });
   window.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden' && syncTimer) {
       cancelCloudSync();
@@ -147,8 +160,10 @@ if (typeof window !== 'undefined') {
 export async function handleSignOut(): Promise<void> {
   const session = getActiveSession();
   const generation = state.studyGeneration;
+  // Başarısız veya gecikmiş ilk okumada boş yerel kayıt bulutun üzerine yazılmamalı.
+  const hasPendingChanges = syncTimer !== null || retrySave;
   cancelCloudSync();
-  if (session && state.progressReady) {
+  if (session && state.progressReady && (hasPendingChanges || loadedGeneration === generation)) {
     await saveCloudProgress();
   }
   if (!isStudyGeneration(generation)) return;
@@ -163,19 +178,28 @@ export async function syncCloudProgress(): Promise<void> {
   const session = await ensureFreshSession();
   if (!session || !isStudyGeneration(generation)) return;
 
-  if (syncTimer) {
+  // Bekleyen değişiklikler yazılmadan eski bulut kaydını geri yükleme.
+  if (saveFlight?.generation === generation) return;
+  if (syncTimer || retrySave) {
     cancelCloudSync();
-    await saveCloudProgress();
-    if (!isStudyGeneration(generation)) return;
+    const saved = await saveCloudProgress();
+    if (!saved || !isStudyGeneration(generation) || syncTimer || saveFlight) return;
   }
 
+  const previousAnswers = Object.keys(state.userMarkedChoices);
   const controller = new AbortController();
   const unsubscribe = onStateChange('study:changed', () => controller.abort());
   const cloud = await fetchUserProgressFromSupabase(session, 5000, controller.signal).finally(unsubscribe);
   if (!cloud || !isStudyGeneration(generation)) return;
+  loadedGeneration = generation;
 
   if (cloud.choices) {
     const parsedCloud = parseSavedChoicesValue(cloud.choices);
+    // Okuma sürerken silinen cevapları geri getirme. Diğer cihazdaki yeni cevapları koru.
+    for (const key of previousAnswers) {
+      const id = Number(key);
+      if (!state.userMarkedChoices[id]) delete parsedCloud[id];
+    }
     store.setUserMarkedChoices({ ...parsedCloud, ...state.userMarkedChoices });
   }
   if (cloud.starred && cloud.starred.length > 0) {

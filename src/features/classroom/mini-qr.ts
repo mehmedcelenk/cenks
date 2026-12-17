@@ -1,3 +1,4 @@
+import { buildModernQrSvg } from '../../shared/modern-qr.ts';
 import { closeIcon } from '../../shared/control-icons.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { buildRoomJoinUrl, showRoomQrDialog } from './room-qr.ts';
@@ -62,7 +63,6 @@ export async function toggleMiniRoomQr(roomId: string, roomName: string): Promis
   const url = buildRoomJoinUrl(roomId, window.location.origin);
   let svgHtml = '';
   try {
-    const { buildModernQrSvg } = await import('../../shared/modern-qr.ts');
     svgHtml = await buildModernQrSvg(url);
   } catch {
     return;

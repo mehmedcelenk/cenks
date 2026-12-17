@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
-import { moduleSpecifiers, usesBrowserStorage } from './architecture-ast.js';
+import { moduleSpecifiers, reviewSource, unexpectedEvents, usesBrowserStorage } from './architecture-ast.js';
 
 const errors = [];
 const warnings = [];
@@ -103,6 +103,12 @@ function scan(dir) {
     }
 
     const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
+    if (file.startsWith(root + path.sep)) {
+      const review = reviewSource(ast);
+      const events = unexpectedEvents(relFile.split(path.sep).join('/'), review.markup);
+      if (events.length) errors.push(`[Inline olay] ${relFile} ${events.join(', ')}`);
+      if (review.warnings.length) warnings.push(`${relFile} → ${review.warnings.join(', ')}`);
+    }
     const dependencies = [];
     if (file !== storageGatewayPath && usesBrowserStorage(ast)) {
       errors.push(`💾 [Kalıcılık Kapısı] ${relFile}: tarayıcı depolaması yalnızca src/app/storage.ts içinde kullanılabilir.`);
@@ -231,6 +237,7 @@ for (const file of graph.keys()) visit(file);
 
 // HTML kabuk temizliği denetimi (ERROR)
 const shell = readFileSync('index.html', 'utf8');
+if (unexpectedEvents('index.html', shell).length) errors.push('[Inline olay] index.html');
 if (/<style\b/.test(shell) || /<script(?![^>]*\bsrc=)/.test(shell)) {
   errors.push('🏛️ [Kabuk Hijyeni] index.html içine uygulama JS/CSS kodu gömülemez.');
 }

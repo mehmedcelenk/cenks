@@ -1,81 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { StorageKeys, progressStorageKey } from '../../src/shared/storage-keys.ts';
-import { isolateRemoteData } from './fixtures/network.js';
-
-async function server(context, options) {
-  await isolateRemoteData(context, options);
-  const rows = new Map();
-  const writes = [];
-  const authRequests = [];
-  let readGate = null;
-  let authGate = null;
-  await context.route('**/auth/v1/**', async route => {
-    authRequests.push(route.request().url());
-    if (route.request().url().includes('/logout')) return route.fulfill({ status: 204 });
-    const { email } = route.request().postDataJSON();
-    const id = email.split('@')[0];
-    if (authGate) {
-      const gate = authGate;
-      authGate = null;
-      gate.started();
-      await gate.wait;
-    }
-    return route.fulfill({ json: {
-      access_token: `token-${id}`, refresh_token: `refresh-${id}`, expires_in: 86400,
-      user: { id, email, user_metadata: { username: id, display_name: `${id} Demo` } },
-    } });
-  });
-  await context.route('**/rest/v1/user_profiles**', async route => {
-    const idParam = new URL(route.request().url()).searchParams.get('id') || '';
-    const id = idParam.replace(/^eq\./, '') || 'student';
-    return route.fulfill({ json: [{ id, username: id, display_name: `${id} Demo`, account_role: 'student' }] });
-  });
-  await context.route('**/rest/v1/user_progress**', async route => {
-    if (route.request().method() === 'POST') {
-      const row = route.request().postDataJSON();
-      writes.push(row);
-      rows.set(row.user_id, row);
-      return route.fulfill({ status: 201, body: '' });
-    }
-    const id = new URL(route.request().url()).searchParams.get('user_id').slice(3);
-    const snapshot = rows.get(id);
-    if (readGate) {
-      const gate = readGate;
-      readGate = null;
-      gate.started();
-      await gate.wait;
-    }
-    await route.fulfill({ json: snapshot ? [snapshot] : [] }).catch(() => {});
-  });
-  context.on('request', request => {
-    if (request.method() !== 'GET' && request.url().includes('/rest/v1/rpc/')
-      && !request.url().endsWith('/get_institution_question_stats')
-      && !request.url().endsWith('/find_email_by_identifier')) {
-      writes.push({ rpc: request.url(), body: request.postDataJSON() });
-    }
-  });
-  return {
-    rows, writes, authRequests,
-    holdAuth() {
-      let release;
-      let started;
-      const requested = new Promise(resolve => { started = resolve; });
-      authGate = { started, wait: new Promise(resolve => { release = resolve; }) };
-      return { requested, release: () => release() };
-    },
-    holdRead() {
-      let release;
-      let started;
-      const requested = new Promise(resolve => { started = resolve; });
-      readGate = { started, wait: new Promise(resolve => { release = resolve; }) };
-      return { requested, release: () => release() };
-    },
-  };
-}
+import { server } from './fixtures/guest-server.js';
 
 async function startStudy(page) {
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.optical-choice-row').first()).toBeVisible();
 }
 async function home(page) {
@@ -83,8 +11,7 @@ async function home(page) {
   await expect(page.locator('#welcomePortal')).toBeVisible();
 }
 async function resume(page) {
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
 }
 async function signIn(page, id) {
   await page.locator('#authEmailInput').fill(`${id}@example.test`);
@@ -112,18 +39,20 @@ test('ders seçmeyen misafir analiz yerine kayıt çağrısı görür ve soru ç
   await server(context, { responsibleCourses: false });
   await page.goto('/');
   await page.locator('[data-action="welcome-enter-guest"]').click();
+  await expect(page.locator('#welcomeMainSection .home-shortcuts [data-action="bottom-nav-questions"]')).toBeVisible();
   const report = page.locator('#welcomeArenaReport');
-  await expect(report).toContainText('Başarı analizi ve ilerleme takibi için kayıt ol');
+  await expect(report).toContainText('İlerlemeni kaydetmek için hesabınla giriş yap');
   await expect(report.locator('.arena-total, .sky-rank-strip')).toHaveCount(0);
   await expect(page.locator('#welcomeArenaSubjects')).toBeEmpty();
   await report.locator('[data-action="welcome-open-auth"]').click();
   await expect(page.locator('#welcomeAuthSection')).toBeVisible();
   await page.locator('[data-action="welcome-enter-guest"]').click();
-  await startStudy(page);
+  await page.locator('#welcomeMainSection .home-shortcuts [data-action="bottom-nav-questions"]').click();
+  await expect(page.locator('.optical-choice-row').first()).toBeVisible();
   await expect(page.locator('#profileScreen')).toBeHidden();
   await answerFirst(page);
   await home(page);
-  await expect(report).toContainText('Başarı analizi ve ilerleme takibi için kayıt ol');
+  await expect(report).toContainText('İlerlemeni kaydetmek için hesabınla giriş yap');
   await expect(page.locator('#welcomeArenaSubjects')).toBeEmpty();
   await resume(page);
   await expect(page.locator('.booklet-question').first()).toBeVisible();
@@ -256,7 +185,13 @@ test('misafire geri dönülünce geciken giriş yanıtı hesap oturumu açamaz',
   await page.locator('#authPasswordInput').fill('password123');
   await page.locator('#btnAuthSubmit').click();
   await gate.requested;
-  await page.locator('[data-action="welcome-enter-guest"]').click();
+  // Şifre adımında Misafir düğmesi gizlidir. İstek sürerken klavyeyle ilk adıma dön.
+  const back = page.locator('#btnAuthBackToSignin');
+  await expect(back).toBeVisible();
+  await back.press('Enter');
+  const guest = page.locator('#btnGuestContinue');
+  await expect(guest).toBeVisible();
+  await guest.press('Enter');
   gate.release();
   await resume(page);
   await expect(row(page, qid, choice)).toHaveClass(/marked-(correct|incorrect)/);

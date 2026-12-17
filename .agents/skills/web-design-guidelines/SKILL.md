@@ -4,7 +4,7 @@ description: "Audit UI/UX code against web interface standards, accessibility (W
 license: MIT
 ---
 
-Read [project integration](../../../docs/AGENT_SKILLS.md) and the relevant architecture map before applying this workflow. Local project rules govern all examples and references.
+Read [project rules](../../../AGENTS.md) and the relevant section of the [architecture map](../../../docs/ARCHITECTURE.md) before applying this workflow. Local project rules govern all examples and references.
 
 # Web Design Guidelines
 

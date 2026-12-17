@@ -288,4 +288,5 @@ body.in-room-session .console-nav-room-panel {
   touch-action: manipulation;
 }
 .welcome-quick-btn:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+.welcome-quick-btn:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
 .welcome-quick-btn svg { flex: none; opacity: 0.85; }

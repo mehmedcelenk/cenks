@@ -9,6 +9,7 @@ export type StateEventType =
   | 'drawer:topics-refresh'
   | 'filter:updated'
   | 'subject:select'
+  | 'answers:local-save'
   | 'answer:marked'
   | 'answer:revoked'
   | 'answer:reveal'

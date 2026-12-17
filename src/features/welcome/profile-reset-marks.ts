@@ -2,7 +2,6 @@ import { registerActions } from '../../app/actions.ts';
 import { notifyStateChange, state, store } from '../../app/state.ts';
 import { matchesSubject } from '../../data/subjects.js';
 import { escapeHtml } from '../../shared/escape.ts';
-import { saveChoicesToStorage } from '../answers/storage.ts';
 
 let panelOpen = false;
 let selectedSubjectIds = new Set<string>();
@@ -47,8 +46,7 @@ function preserveRematchAndClearMarks(qidsToClear: ReadonlySet<number>): number 
   }
 
   if (cleared === 0) return 0;
-  store.setUserMarkedChoices(nextChoices, false);
-  saveChoicesToStorage();
+  store.setUserMarkedChoices(nextChoices);
   notifyStateChange('progress:changed', { delayMs: 200 });
   notifyStateChange('booklet:refresh');
   return cleared;

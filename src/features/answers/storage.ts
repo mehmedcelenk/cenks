@@ -1,8 +1,8 @@
 import { choices, type Choice } from '../../data/question.ts';
 import { isSavedChoicesContainer, parseSavedChoicesValue } from '../../shared/saved-choices.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
-import { state, store } from '../../app/state.ts';
-import { readJson, writeJson } from '../../app/storage.ts';
+import { store } from '../../app/state.ts';
+import { readJson } from '../../app/storage.ts';
 
 function isChoice(value: unknown): value is Choice {
   return choices.some(choice => choice === value);
@@ -18,10 +18,6 @@ function isEliminatedWrongChoices(value: unknown): value is Record<number, Choic
   return isSavedChoicesContainer(value) && Object.entries(value).every(([id, choice]) =>
     /^-?\d+$/.test(id) && Number.isSafeInteger(Number(id)) && isChoice(choice)
   );
-}
-
-export function saveChoicesToStorage(): void {
-  writeJson(StorageKeys.USER_CHOICES, state.userMarkedChoices);
 }
 
 export function loadSavedChoices(): void {

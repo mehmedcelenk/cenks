@@ -88,11 +88,11 @@ export async function signUpWithEmail(
   return res;
 }
 
-export async function checkUsernameAvailable(username: string, timeoutMs = 5000): Promise<boolean> {
+export async function checkUsernameAvailable(username: string, timeoutMs = 5000): Promise<boolean | null> {
   const clean = username.trim().toLowerCase();
   if (clean.length < 3) return false;
   const config = getSupabaseConfig();
-  if (!config) return true;
+  if (!config) return null;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -103,9 +103,11 @@ export async function checkUsernameAvailable(username: string, timeoutMs = 5000)
       body: JSON.stringify({ check_username: clean }),
       signal: controller.signal,
     });
-    return res.ok ? Boolean(await res.json()) : true;
+    if (!res.ok) return null;
+    const available: unknown = await res.json();
+    return typeof available === 'boolean' ? available : null;
   } catch {
-    return true;
+    return null;
   } finally {
     clearTimeout(timer);
   }

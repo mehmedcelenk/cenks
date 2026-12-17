@@ -9,11 +9,14 @@ for (const width of [320, 1280]) {
       localStorage.setItem('aol_dock_position_v1', 'left');
       localStorage.setItem('aol_dock_collapsed_v1', 'true');
     });
-    await page.goto('/');
+    await page.goto("/", { waitUntil: "domcontentloaded" });
     const nav = page.locator('.bottom-navigation');
     await expect(nav).toBeHidden();
     await expect(page.locator('.welcome-org-pro-btn')).toHaveCount(0);
     await page.locator('#btnGuestContinue').click();
+    const shortcuts = page.locator('#welcomeMainSection .home-shortcuts');
+    await expect(shortcuts.locator('[data-action="bottom-nav-questions"]')).toBeVisible();
+    expect(await shortcuts.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     await expect(nav.locator('.bottom-nav-label')).toHaveText(['EV', 'ODA', 'AYAR', 'DERS']);
     const box = await nav.boundingBox();
     expect(box.y).toBeGreaterThan(640);
@@ -50,7 +53,7 @@ test('Mobil kalem, yazdırma ve rövanşta cevap kilidi', async ({ page }) => {
   await page.goto('/');
   await page.locator('#btnGuestContinue').click();
   await page.locator('#btnMasterConsole').click();
-  await page.locator('.console-nav-action[data-action="bottom-nav-questions"]').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   const card = page.locator('.booklet-question').first();
   await expect(card).toBeVisible();
   await expect(card.locator('.q-difficulty-badge')).toHaveCount(0);

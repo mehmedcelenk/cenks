@@ -268,3 +268,7 @@ body:not([data-dock-collapsed="true"]) .booklet-stream-container { padding-botto
   .bottom-navigation .bottom-nav-label,
   .bottom-navigation .btn-top-unified-trigger .top-unified-label { font-size: 9px; }
 }
+
+/* İkon yüklenmese bile dört sekmenin etiketleri aynı hizada kalsın. */
+.bottom-navigation :is(.bottom-nav-home, .bottom-nav-subject, .room-nav-icon, .console-btn-icon-wrap) > [data-nav-icon] { width: 20px; height: 20px; flex: none; }
+.bottom-navigation .bottom-nav-label { display: block; text-align: center; line-height: 1.15; }

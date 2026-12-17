@@ -4,18 +4,8 @@ import {
   onStateChange,
   type AnswerMarkedPayload,
 } from '../../app/state.ts';
-import { readJson } from '../../app/storage.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
-import { StorageKeys } from '../../shared/storage-keys.ts';
 import { isCurrentStudy, scheduleCloudSync } from '../../app/study-context.ts';
-
-function isArray(value: unknown): value is unknown[] {
-  return Array.isArray(value);
-}
-
-function isSafeInteger(value: unknown): value is number {
-  return typeof value === 'number' && Number.isSafeInteger(value);
-}
 
 let initialized = false;
 
@@ -29,6 +19,7 @@ function isAnswerMarkedPayload(value: unknown): value is AnswerMarkedPayload {
 export function initLibrary(): void {
   if (initialized) return;
   initialized = true;
+  updateLibraryBadgeUI();
 
   onStateChange('answer:marked', (payload) => {
     if (!isAnswerMarkedPayload(payload) || isInstitutionalStaff(state.organization)) return;
@@ -44,17 +35,6 @@ export function initLibrary(): void {
   onStateChange('booklet:refresh', () => {
     updateLibraryBadgeUI();
   }, 40);
-}
-
-export function loadLibraryData(): void {
-  const starred = readJson(StorageKeys.STARRED_QUESTIONS, isArray, []).filter(isSafeInteger);
-  store.setStarredQuestionIds(starred, false);
-  const rematch = isInstitutionalStaff(state.organization)
-    ? []
-    : readJson(StorageKeys.REMATCH_QUESTIONS, isArray, []).filter(isSafeInteger);
-  store.setRematchQuestionIds(rematch, false);
-
-  updateLibraryBadgeUI();
 }
 
 export function saveStarred(): void {

@@ -18,8 +18,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function enterSinglePlayer(page) {
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
   await page.locator('#topCenterBadge').click();
   await expect(page.locator('#drawerOverlay')).toHaveClass(/open/);
@@ -52,8 +51,7 @@ test('karşılama portalı ilk açılışı sade tutar ve program seçimini ders
   await page.locator('#profileProgramSelector [data-program="AOF"]').click();
   await expect(page.locator('#profileProgramSelector [data-program="AOF"]')).toHaveClass(/active/);
   await saveSelectedProgram(page);
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await page.locator('#topCenterBadge').click();
   await expect(page.locator('#drawerOverlay')).toHaveClass(/open/);
   await expect(page.locator('#btnProgramAof')).toHaveCount(0);
@@ -106,7 +104,7 @@ test('ders, arama, cevaplar, görünüm ve İngilizce araçları çalışır', a
   await page.locator('#btnSubjectDropdownTrigger').click();
   await page.locator('.dropdown-menu-item').filter({ hasText: 'İngilizce' }).click();
   await expect(page.locator('[data-action="toggle-question-meal"]').first()).toBeAttached();
-  await page.locator('#btnLoadAllTopics').click();
+  await page.locator('#btnDrawerStart').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
   await page.locator('[data-action="toggle-question-features"]').first().click();
   await expect(page.locator('[data-action="toggle-question-meal"]').first()).toBeVisible();
@@ -126,7 +124,7 @@ test('ders, arama, cevaplar, görünüm ve İngilizce araçları çalışır', a
   await page.locator('#btnSubjectDropdownTrigger').click();
   await page.locator('.dropdown-menu-item').filter({ hasText: 'Türk Dili' }).click();
   await expect(page.locator('[data-action="toggle-question-meal"]')).toHaveCount(0);
-  await page.locator('#btnLoadAllTopics').click();
+  await page.locator('#btnDrawerStart').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
   await page.locator('[data-action="toggle-question-features"]').first().click();
   await page.locator('[data-action="eliminate-wrong-choice"]').first().click();
@@ -273,7 +271,7 @@ test('çoklu branş, çoklu kademe ve çoklu konu seçimi kitapçığı güncell
   await expect(page.locator('#btnLoadAllTopics')).toContainText('Tümünü Aç');
 
   // Kitapçığa yükle
-  await page.locator('#btnLoadAllTopics').click();
+  await page.locator('#btnDrawerStart').click();
   await expect(page.locator('#drawerOverlay')).not.toHaveClass(/open/);
 
   // Üst rozetin seçimi özetlediğini doğrula

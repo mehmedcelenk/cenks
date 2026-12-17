@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronLeft, Flame, Play, QrCode, Users } from 'lucide';
+import { ArrowRight, ChevronLeft, FileText, Flame, Play, QrCode, Users } from 'lucide';
 import { icon as lucideIcon } from '../../shared/icon.ts';
 import { dismissTransientOverlays } from '../../app/screen-guard.ts';
 import { canStudyLocally } from './study-session.ts';
@@ -96,6 +96,7 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
       <section class="welcome-main-section" id="welcomeMainSection" aria-label="Hızlı Başlat" hidden>
         <div class="welcome-arena-report" id="welcomeArenaReport"></div>
         <nav class="welcome-quick-grid home-shortcuts" aria-label="Hızlı erişim">
+          <button type="button" class="welcome-quick-btn" data-action="bottom-nav-questions">${lucideIcon(FileText, 16)}<span>Tüm Sorular</span></button>
           <button type="button" class="welcome-quick-btn is-revenge" data-action="set-unified-mode" data-mode="rematch">${lucideIcon(Flame, 17, "flame-idle-icon")}<span>Rövanş</span></button>
           <button type="button" class="welcome-quick-btn" data-action="welcome-open-online">${lucideIcon(Users, 16)}<span>Odalar</span></button>
           <button type="button" class="welcome-quick-btn" data-action="open-youtube-feed">${lucideIcon(Play, 16)}<span>YouTube</span></button>

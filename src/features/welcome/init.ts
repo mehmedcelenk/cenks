@@ -25,7 +25,7 @@ import { initQrLoginAutoApprove, toggleQrLoginFlow } from './qr-login.ts';
 import { initArenaReport, renderArenaReport } from './arena-report.ts';
 import { consumePendingOrgInviteFromUrl, initOrganizationController } from './organization-controller.ts';
 import { autoRegisterFromQrIfNeeded, getPendingOnboardingCreds } from './qr-auto-signup.ts';
-import { closeProfileScreen, reconcileRequiredSetup, requireResponsibleCourses } from './profile-screen.ts';
+import { closeProfileScreen, finishCourseSetup, reconcileRequiredSetup, requireResponsibleCourses } from './profile-screen.ts';
 
 let initialized = false;
 interface WelcomeSession { readonly subject: string; readonly questionId?: number; readonly programMode?: ProgramMode; }
@@ -267,7 +267,6 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
         dependencies.setUnifiedMode('all');
         return;
       }
-      document.getElementById('btnUnifiedTrigger')?.click();
       if (!requireResponsibleCourses(() => void resumeSavedSession())) {
         if (dependencies.getRoomState?.().roomId && state.allData.length > 0) returnToRoom();
         else void resumeSavedSession();
@@ -286,14 +285,14 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
         else if (pendingOrgInvite && !isAuthenticated()) showAuthModal('signin', 'Kuruma katılmak için hesabınla giriş yap veya kayıt ol.');
       });
     } else {
-      requireResponsibleCourses();
-      void syncCloudProgress().then(reconcileRequiredSetup).then(() => { if (isStudyGeneration(generation)) reconcileRequiredSetup(); });
+      void syncCloudProgress().then(() => {
+        if (isStudyGeneration(generation)) finishCourseSetup();
+      });
     }
   } else {
-    requireResponsibleCourses(() => void resumeSavedSession());
     hideWelcomePortal();
-    void syncCloudProgress().then(reconcileRequiredSetup).finally(() => {
-      if (isStudyGeneration(generation) && !document.body.classList.contains('setup-required-active')) void resumeSavedSession();
+    void syncCloudProgress().then(() => {
+      if (isStudyGeneration(generation)) void resumeSavedSession();
     });
   }
   void refreshInstitutionStats();

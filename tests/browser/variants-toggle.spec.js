@@ -5,8 +5,7 @@ test('soru türü değişir, tema gösterilir ve paket yoksa açıklama sunulur'
   await isolateRemoteData(page);
   await page.goto('/');
   await page.locator('[data-action="welcome-enter-guest"]').click();
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   const card = page.locator('.booklet-question').first();
   await expect(card).toBeVisible();
   const parentId = Number(await card.getAttribute('data-qid'));

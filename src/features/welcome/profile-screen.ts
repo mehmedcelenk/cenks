@@ -5,10 +5,7 @@ import { saveSessionSnapshot } from '../booklet/resume.ts';
 import { registerActions } from '../../app/actions.ts';
 import { notifyStateChange, onStateChange, state, store } from '../../app/state.ts';
 import { getCourseCatalogBySubject, getCourseEntry } from '../../data/course-catalog.ts';
-import {
-  AOIHL_SUBJECTS, AOO_SUBJECTS, AOF_SUBJECTS, TYT_SUBJECTS,
-  AYT_ALL_SUBJECTS, YDT_SUBJECTS, ILMIHAL_SUBJECTS, GIRISIMCILIK_SUBJECTS, MEDRESE_SUBJECTS,
-} from '../../data/subjects.js';
+import { getProgramSubjectList } from '../subjects/selection-model.ts';
 import { PROGRAM_OPTIONS, renderProfileReadOnlyHtml, type ProfileEditSection, type ProgramMode } from './profile-screen-view.ts';
 import { initProfileAccountEdit, resetProfileAccountEdit } from './profile-account-edit.ts';
 import { initProfileResetMarks, resetMarksPanelState } from './profile-reset-marks.ts';
@@ -17,18 +14,6 @@ import { hasValidCourses, renderProfileSetup, renderInlineProfileEditor, termsVa
 
 function isProgramMode(value: string): value is ProgramMode {
   return PROGRAM_OPTIONS.some(opt => opt.id === value);
-}
-
-export function getSubjectsForProgram(mode: ProgramMode) {
-  if (mode === 'AOO') return AOO_SUBJECTS;
-  if (mode === 'AOF') return AOF_SUBJECTS;
-  if (mode === 'ILMIHAL') return ILMIHAL_SUBJECTS;
-  if (mode === 'GIRISIMCILIK') return GIRISIMCILIK_SUBJECTS;
-  if (mode === 'MEDRESE') return MEDRESE_SUBJECTS;
-  if (mode === 'TYT') return TYT_SUBJECTS;
-  if (mode === 'AYT') return AYT_ALL_SUBJECTS;
-  if (mode === 'YDT') return YDT_SUBJECTS;
-  return AOIHL_SUBJECTS;
 }
 
 let screenInitialized = false;
@@ -57,21 +42,27 @@ function resetDraftFromState(): void {
 }
 
 function context(): SetupContext {
-  return { mode: draftProgram, subjects: getSubjectsForProgram(draftProgram), selectedSubjects, selectedCourses: getDraftSet(draftProgram) };
+  return { mode: draftProgram, subjects: getProgramSubjectList(draftProgram), selectedSubjects, selectedCourses: getDraftSet(draftProgram) };
 }
 
 function resetSubjects(): void {
-  selectedSubjects = new Set(getSubjectsForProgram(draftProgram).filter(subject =>
+  selectedSubjects = new Set(getProgramSubjectList(draftProgram).filter(subject =>
     getCourseCatalogBySubject(subject.id).some(entry => getDraftSet(draftProgram).has(entry.ders))).map(subject => subject.id));
 }
 
 export function hasActiveResponsibleCourses(): boolean {
-  return hasValidCourses(getSubjectsForProgram(state.programMode), state.responsibleCourses[state.programMode] ?? []);
+  return hasValidCourses(getProgramSubjectList(state.programMode), state.responsibleCourses[state.programMode] ?? []);
+}
+
+export function finishCourseSetup(): void {
+  reconcileRequiredSetup();
+  requireResponsibleCourses();
 }
 
 export function requireResponsibleCourses(action?: () => void): boolean {
   if (!isAuthenticated() || isInstitutionalStaff(state.organization) || hasActiveResponsibleCourses() || skippedCourseSetup) return false;
-  pendingAction = action ?? null;
+  if (action) pendingAction = action;
+  if (required) return true;
   required = true;
   openProfileScreen(true);
   return true;
@@ -93,7 +84,7 @@ function getScreenEl(): HTMLElement | null {
 function getSelectedSummary(mode: ProgramMode, selected: ReadonlySet<string>): { count: number; credits: number } {
   let count = 0;
   let credits = 0;
-  for (const subj of getSubjectsForProgram(mode)) {
+  for (const subj of getProgramSubjectList(mode)) {
     for (const entry of getCourseCatalogBySubject(subj.id)) {
       if (selected.has(entry.ders)) { count++; credits += entry.kredi; }
     }
@@ -107,7 +98,7 @@ function renderProfileScreen(): void {
   const editingCourses = editSection === 'courses';
   const mode = editingCourses ? draftProgram : state.programMode;
   const selectedSet = editingCourses ? getDraftSet(mode) : new Set(state.responsibleCourses[mode] ?? []);
-  const subjects = getSubjectsForProgram(mode);
+  const subjects = getProgramSubjectList(mode);
   const { count, credits } = getSelectedSummary(mode, selectedSet);
   const countByProgram: Record<string, number> = {};
   for (const opt of PROGRAM_OPTIONS) {
@@ -253,7 +244,7 @@ function registerProfileActions(): void {
       renderProfileScreen();
     },
     'toggle-setup-subject': (el) => {
-      const subject = getSubjectsForProgram(draftProgram).find(item => item.id === el?.dataset.subject);
+      const subject = getProgramSubjectList(draftProgram).find(item => item.id === el?.dataset.subject);
       if (!subject) return;
       const entries = getCourseCatalogBySubject(subject.id);
       const courses = getDraftSet(draftProgram);

@@ -3,6 +3,8 @@ import { StorageKeys, progressStorageKey } from '../../../src/shared/storage-key
 // Browser regressions use checked-in lesson JSON, never a developer's live database.
 // Classroom contract tests install their narrower RPC handler after this route.
 export async function isolateRemoteData(target, { responsibleCourses = true } = {}) {
+  // Harici font sunucularının yanıtı yerel akış testlerini geciktirmesin.
+  await target.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
   if (responsibleCourses) {
     const owners = ['guest', ...['e2e-user-1', 'e2e-lesson-user', 'user-1', 'qr-test', 'student', 'other', 'ali',
       '00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002']

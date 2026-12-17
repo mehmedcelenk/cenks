@@ -43,7 +43,7 @@ export interface StudentStatRowOptions {
 export function renderStudentStatRowHtml(opts: StudentStatRowOptions): string {
   const total = opts.correctCount + opts.incorrectCount;
   const dot = !opts.isOnline || !opts.visible
-    ? { cls: 'is-offline', label: 'Sınıftan ayrıldı' }
+    ? { cls: 'is-offline', label: opts.isOnline ? 'Uygulama arka planda' : 'Bağlantı sinyali alınamadı' }
     : { cls: 'is-online', label: 'Sınıfta' };
   const visibleName = formatVisibleRoomName(opts.name, opts.canSeeFullName);
   const sevClass = opts.report ? `is-sev-${opts.report.severity}` : '';

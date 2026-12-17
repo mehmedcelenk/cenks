@@ -9,7 +9,7 @@ import { submitAccountUpdate } from './auth-modal-ui.ts';
 import { submitRecovery } from './auth-recovery.ts';
 import { getActiveSession, saveActiveSession, syncCloudProgress } from './cloud-sync.ts';
 import { checkOrgTeacherCode, completeOrgTeacherSignin, getPendingOrgTeacher, setPendingOrgTeacher } from './org-teacher-login.ts';
-import { reconcileRequiredSetup, requireResponsibleCourses } from './profile-screen.ts';
+import { reconcileRequiredSetup, finishCourseSetup } from './profile-screen.ts';
 import { isStudyGeneration } from './study-session.ts';
 
 export interface AuthSubmitContext {
@@ -129,14 +129,17 @@ async function validateSignupFields(fields: AuthFormFields, generation: number):
     return false;
   }
   if (fields.submitBtn) { fields.submitBtn.disabled = true; fields.submitBtn.textContent = 'Kontrol ediliyor...'; }
-  const isAvail = await checkUsernameAvailable(cleanUser);
+  const isAvailable = await checkUsernameAvailable(cleanUser);
   if (!isStudyGeneration(generation)) {
     if (fields.submitBtn) fields.submitBtn.disabled = false;
     return false;
   }
-  if (!isAvail) {
+  if (!isAvailable) {
     if (fields.submitBtn) { fields.submitBtn.disabled = false; fields.submitBtn.textContent = 'Kayıt Ol →'; }
-    showFormError(fields.errorEl, 'Bu kullanıcı adı zaten alınmış. Lütfen başka bir kullanıcı adı seçin.', fields.userInput);
+    const message = isAvailable === null
+      ? 'Kullanıcı adı kontrol edilemedi. Lütfen tekrar dene.'
+      : 'Bu kullanıcı adı zaten alınmış. Lütfen başka bir kullanıcı adı seçin.';
+    showFormError(fields.errorEl, message, fields.userInput);
     return false;
   }
   return true;
@@ -154,11 +157,10 @@ async function finalizeAuthenticatedSession(
   if (fields.passConfirmInput) fields.passConfirmInput.value = '';
   ctx.hideAuthModal();
   ctx.updateAuthUiState();
-  requireResponsibleCourses();
   const activeGeneration = state.studyGeneration;
-  await syncCloudProgress().then(reconcileRequiredSetup);
+  await syncCloudProgress();
   if (!isStudyGeneration(activeGeneration)) return;
-  reconcileRequiredSetup();
+  finishCourseSetup();
 }
 
 async function submitOrgTeacherPassword(fields: AuthFormFields, ctx: AuthSubmitContext): Promise<void> {

@@ -22,16 +22,21 @@ function storedSession(): AuthSession | null {
     ?? readSessionJson<AuthSession>(StorageKeys.AUTH_SESSION, isAuthSession);
 }
 
+function readQuestionIds(key: typeof StorageKeys.STARRED_QUESTIONS | typeof StorageKeys.REMATCH_QUESTIONS): number[] {
+  const ids = readJson<unknown[]>(key, Array.isArray, []);
+  return ids.filter((id): id is number => Number.isSafeInteger(id));
+}
+
 function hydrateProgress(): void {
   const cachedOrg = readCachedOrganization();
   store.setOrganization(cachedOrg);
   syncInstitutionalStaffBodyClass(cachedOrg);
   const isStaff = isInstitutionalStaff(cachedOrg);
   loadSavedChoices();
-  const ids = (value: unknown): value is number[] => Array.isArray(value) && value.every(Number.isSafeInteger);
-  store.setStarredQuestionIds(readJson(StorageKeys.STARRED_QUESTIONS, ids, []), false);
-  store.setRematchQuestionIds(isStaff ? [] : readJson(StorageKeys.REMATCH_QUESTIONS, ids, []), false);
-  store.setWaterStreak(isStaff ? 0 : Number(readString(StorageKeys.WATER_STREAK)) || 0, false);
+  store.setStarredQuestionIds(readQuestionIds(StorageKeys.STARRED_QUESTIONS), false);
+  store.setRematchQuestionIds(isStaff ? [] : readQuestionIds(StorageKeys.REMATCH_QUESTIONS), false);
+  const streak = isStaff ? 0 : Number(readString(StorageKeys.WATER_STREAK));
+  store.setWaterStreak(Number.isFinite(streak) ? streak : 0, false);
   store.setResponsibleCourses(isStaff ? {} : readJson(StorageKeys.RESPONSIBLE_COURSES, isResponsibleCoursesMap, {}), false);
   store.setProgramMode(loadSessionSnapshot()?.programMode ?? 'AOIHL');
 }

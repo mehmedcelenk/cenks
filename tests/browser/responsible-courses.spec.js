@@ -45,7 +45,10 @@ test('zorunlu kurulum seçimi kaydedip bekleyen soru geçişini sürdürür', as
 
 test('yeni kayıt doğrudan yalıtılmış kurulum ekranına açılır', async ({ page }) => {
   await isolateRemoteData(page, { responsibleCourses: false });
-  await page.route('**/rest/v1/rpc/is_username_available', route => route.fulfill({ json: true }));
+  await page.route('**/rest/v1/rpc/find_email_by_identifier', route => route.fulfill({ json: null }));
+  let offline = true;
+  await page.route('**/rest/v1/rpc/is_username_available', route =>
+    route.fulfill(offline ? { status: 503 } : { json: true }));
   await page.route('**/auth/v1/**', route => route.fulfill({ json: {
     access_token: 'token', refresh_token: 'refresh', expires_in: 86400,
     user: { id: 'new-user', email: 'new@example.test', user_metadata: { username: 'newuser', display_name: 'New User' } },
@@ -53,7 +56,7 @@ test('yeni kayıt doğrudan yalıtılmış kurulum ekranına açılır', async (
   await page.route('**/rest/v1/user_profiles**', route => route.fulfill({
     json: [{ id: 'new-user', username: 'newuser', display_name: 'Yeni Kullanıcı', account_role: 'student' }],
   }));
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.locator('#authEmailInput').fill('newuser');
   await page.locator('#btnAuthContinueInline').click();
   await page.locator('.welcome-auth-notfound-btn[data-action="welcome-start-signup-with-id"]').click();
@@ -61,6 +64,10 @@ test('yeni kayıt doğrudan yalıtılmış kurulum ekranına açılır', async (
   await page.locator('#authLastNameInput').fill('Kullanıcı');
   await page.locator('#authPasswordInput').fill('password123');
   await page.locator('#authPasswordConfirmInput').fill('password123');
+  await page.locator('#btnAuthSubmit').click();
+  await expect(page.locator('#authDialogError')).toContainText('Kullanıcı adı kontrol edilemedi');
+  await expect(page.locator('#btnAuthSubmit')).toBeEnabled();
+  offline = false;
   await page.locator('#btnAuthSubmit').click();
   await expect(page.locator('#profileProgramSelector')).toBeVisible();
   await expect(page.locator('#btnSetupSignout')).toBeVisible();
@@ -70,7 +77,8 @@ test('yeni kayıt doğrudan yalıtılmış kurulum ekranına açılır', async (
   await expect(page.locator('#welcomePortal')).toBeHidden();
   await page.locator('#btnSetupSignout').click();
   await expect(page.locator('#profileScreen')).toBeHidden();
-  await expect(page.locator('#welcomeAuthSection')).toBeVisible();
+  await expect(page.locator('#welcomeMainSection')).toBeVisible();
+  await expect(page.locator('#welcomeAuthSection')).toBeHidden();
 });
 
 test('tek dönemli programda dönem adımı atlanır ve profil düzenlemesi iptal edilir', async ({ page }) => {
@@ -88,8 +96,7 @@ test('tek dönemli programda dönem adımı atlanır ve profil düzenlemesi ipta
   await page.locator('#btnSaveResponsibleCourses').click();
   await expect(page.locator('#profileActiveProgramLabel')).toHaveText('TYT');
   await page.locator('#btnCloseProfileScreen').click();
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();

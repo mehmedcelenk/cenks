@@ -4,7 +4,7 @@ description: "Verify implementation and test claims against fresh command result
 license: MIT
 ---
 
-Read [project integration](../../../docs/AGENT_SKILLS.md) and the relevant architecture map before applying this workflow. Local project rules govern all examples and references.
+Read [project rules](../../../AGENTS.md) and the relevant section of the [architecture map](../../../docs/ARCHITECTURE.md) before applying this workflow. Local project rules govern all examples and references.
 
 # Verification Before Completion
 

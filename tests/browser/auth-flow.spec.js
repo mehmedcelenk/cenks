@@ -1,6 +1,10 @@
 import { test, expect } from '@playwright/test';
 
+import { StorageKeys } from '../../src/shared/storage-keys.ts';
+import { isolateRemoteData } from './fixtures/network.js';
+
 async function openLogin(page) {
+  await isolateRemoteData(page);
   await page.route('**/rest/v1/rpc/find_email_by_identifier', async route => {
     const body = route.request().postDataJSON?.() || {};
     const id = String(body.identifier || '').toLowerCase();
@@ -20,7 +24,7 @@ test('giriş ekranı ilk açılışta sade ve 2 adımlı iCloud akışıyla çal
   await expect(page.locator('#authPasswordInput')).toBeHidden();
   await expect(page.locator('#btnAuthSubmit')).toBeHidden();
   await expect(page.locator('#authNoAccountHint')).toBeVisible();
-  await expect(page.locator('.welcome-org-pro-btn')).toBeVisible();
+  await expect(page.locator('.welcome-org-pro-btn')).toHaveCount(0);
 
   await page.fill('#authEmailInput', 'yokboylebiri');
   await expect(page.locator('#btnAuthContinueInline')).toBeVisible();
@@ -56,7 +60,7 @@ test('giriş ekranı ilk açılışta sade ve 2 adımlı iCloud akışıyla çal
   await expect(page.locator('#authPasswordConfirmInput')).toBeHidden();
 });
 
-test('hesap güncelleme, misafir ve kurumsal modal akışları çalışır', async ({ page }) => {
+test('hesap güncelleme ve misafir akışları çalışır', async ({ page }) => {
   await openLogin(page);
 
   await page.click('[data-action="welcome-set-auth-update"]');
@@ -66,13 +70,21 @@ test('hesap güncelleme, misafir ve kurumsal modal akışları çalışır', asy
   await page.click('#btnAuthBackToSignin');
   await expect(page.locator('#authUpdateFields')).toBeHidden();
 
-  await page.click('.welcome-org-pro-btn');
+  await page.click('#btnGuestContinue');
+  await expect(page.locator('#welcomeAuthSection')).toBeHidden();
+  await expect(page.locator('#welcomeMainSection')).toBeVisible();
+});
+
+test('hesap sahibi oda ekranından kurumsal planı açabilir', async ({ page }) => {
+  await isolateRemoteData(page);
+  await page.addInitScript(key => localStorage.setItem(key, JSON.stringify({
+    accessToken: 'test', refreshToken: 'test', user: { id: 'student' },
+  })), StorageKeys.AUTH_SESSION);
+  await page.goto('/');
+  await page.click('#topRoomPill');
+  await page.click('[data-action="org-open-upgrade"]');
   await expect(page.locator('#institutionalUpgradeModal')).toBeVisible();
   await expect(page.locator('[data-student-slider]')).toBeVisible();
   await page.click('[data-modal-action="close"]');
   await expect(page.locator('#institutionalUpgradeModal')).toHaveCount(0);
-
-  await page.click('#btnGuestContinue');
-  await expect(page.locator('#welcomeAuthSection')).toBeHidden();
-  await expect(page.locator('#welcomeMainSection')).toBeVisible();
 });

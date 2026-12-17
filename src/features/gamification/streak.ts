@@ -1,21 +1,7 @@
 import { state, store } from '../../app/state.ts';
-import { readString } from '../../app/storage.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
-import { StorageKeys } from '../../shared/storage-keys.ts';
 import { getPoints } from '../../app/points.ts';
 import { formatStars, getSkyRank, renderWhiteStarSvg } from '../../shared/sky-rank.ts';
-
-export function loadStreak(): number {
-  if (isInstitutionalStaff(state.organization)) {
-    store.setWaterStreak(0, false);
-    return 0;
-  }
-  const raw = readString(StorageKeys.WATER_STREAK);
-  const count = raw ? parseInt(raw, 10) || 0 : 0;
-  store.setWaterStreak(count, false);
-  updateStreakUI();
-  return count;
-}
 
 export function saveStreak(): void {
   if (isInstitutionalStaff(state.organization)) return;

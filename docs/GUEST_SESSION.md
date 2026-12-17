@@ -23,7 +23,10 @@ Yeni sahiplik:
 - `welcome/cloud-sync.ts`: yalnızca etkin gerçek hesabın ilerlemesini eşitler.
   GET/POST işlemleri ve kuyruklar çalışma nesline bağlıdır; sahip değişince bekleyen
   zamanlayıcı iptal edilir, devam eden ilerleme istekleri abort edilir, geç dönen
-  yanıtlar uygulanmaz. POST gövdesi gönderildiği hesabın bağımsız kopyasıdır.
+  yanıtlar uygulanmaz. Başarısız yazma aynı oturumda bağlantı geri geldiğinde
+  yeniden denenir. Bekleyen yazma başarısız olursa eski veriler yüklenmez.
+  Okuma sırasında silinen cevaplar gecikmiş yanıttan geri eklenmez.
+  POST gövdesi gönderildiği hesabın bağımsız kopyasıdır.
 - `classroom/room-service.ts`: katılma/geri yükleme/poll/komut sınırları gerçek hesap
   ister. Cevap kaydı ayrıca etkin kullanıcıyı oda bağlantısıyla karşılaştırır.
   Çalışma değişimi eski bağlantıyı koparır. Misafir cevapları bekleyen oda

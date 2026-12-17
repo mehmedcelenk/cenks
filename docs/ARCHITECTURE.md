@@ -11,7 +11,7 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 | Başlangıç akışı | `src/app/bootstrap.js` |
 | Karşılama portalı ve giriş akışları | `src/features/welcome/init.ts`, `welcome-view.ts` & `src/styles/welcome.css`, `src/styles/welcome-auth.css` |
 | Oturum & kimlik köprüsü (Jenga sınırı) | `src/app/auth-bridge.ts` |
-| `data-action` kaydı ve olay delegasyonu | `src/app/actions.ts`, `src/app/events.js` & özelliklerin `init.ts` modülleri |
+| `data-action` kaydı ve olay delegasyonu | `src/app/actions.ts`, `src/app/events.js` & ilgili özelliğin giriş modülü |
 | Çalışma ekranı alt gezinme çubuğu | `index.html` & `src/styles/bottom-nav.css`; eylemler ilgili `welcome`, `subjects`, `booklet`, `classroom` ve `appearance` modüllerinde |
 | Paylaşılan durum, tipler ve olay omurgası | `src/app/state.ts`, `src/app/store/`, `state-types.ts` & `state-events.ts` |
 | Kalıcı depolamanın merkezi kapısı | `src/app/storage.ts`; anahtar sözlüğü: `src/shared/storage-keys.ts` |
@@ -22,10 +22,10 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 | EVREN İstemcisi | `scripts/core/evren_client.py` |
 | LGS kaynak toplama, özel referans OCR'ı ve özgün soru havuzu üretimi | `scripts/lgs/collect_sources.py`, `ocr_sources.py`, `prepare_references.py`, `generate_pool.py`, `generate_all.py` & `data/lgs/` |
 | MEB Kitap İndirme & Dönem Markdown Dilimleme | `scripts/core/download_all_courses.py` & `scripts/core/organize_course_folders.py` |
-| Hassas Kavram & Formül Katalogları | `scripts/core/*_precise_catalog.py` & `data/concepts/` |
+| Hassas Kavram & Formül Katalogları | `scripts/core/build_all_subjects_concept_catalogs.py` & `data/concepts/` |
 | JSON yükleme & Supabase Hibrit Fallback | `src/data/questions.js` & `src/data/supabase-client.ts` |
 | Misafir/hesap çalışma sahipliği ve yerel veri ayrımı | `src/features/welcome/study-session.ts`, `src/app/state.ts`, `src/app/storage.ts`; sözleşme: [GUEST_SESSION.md](GUEST_SESSION.md) |
-| Supabase Auth, Oturum & Bulut İlerleme Eşitleme | `src/data/supabase-auth.ts` & `src/features/welcome/auth-modal.ts` |
+| Supabase Auth, Oturum & Bulut İlerleme Eşitleme | `src/data/supabase-auth.ts`, `src/features/welcome/auth-modal.ts`, `auth-submit.ts`, `cloud-sync.ts` |
 | Supabase DDL Şeması & Toplu Aktarım | `supabase/schema.sql` & `scripts/core/sync_to_supabase.py` |
 | Ders adları/kodları | `src/data/subjects.js` |
 | Arama ekranı | `src/features/search/search.js` |
@@ -33,17 +33,18 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 | Ders/kademe seçimi | `src/features/subjects/selection.js`, `selection-model.ts` & `source-toggle.ts` |
 | Ortak konu anahtarı | `src/shared/topic.ts` |
 | Kök branş normalleştirme | `src/shared/subject-base.ts` |
-| Kütüphane katalogları & soru yardımcıları | `src/features/library/catalog-init.ts`, `catalog-view.ts`, `catalog-model.ts`, `catalog-filter.ts`, `catalog-cards.ts`, `catalog-list.ts`, `question-aids.ts`, `question-aids-match.ts` & `src/data/library-catalog.ts`, `library-manifest.ts` |
+| Kütüphane katalogları & soru yardımcıları | `src/features/library/init.ts`, `library-model.ts`, `library-actions.ts`, `library-drawer.ts`, `question-aids.ts`, `question-aids-match.ts` & `src/data/library-catalog.ts`, `library-manifest.ts` |
 | Kayıtlı cevap doğrulama | `src/shared/saved-choices.ts` |
 | Konu gruplama/kesişim | `src/features/subjects/topic-model.js` |
 | Konu listesi | `src/features/subjects/topics.js` |
 | Kitapçığa hangi sorular girecek? | `src/features/booklet/selection.js` |
+| Kurum yanlış sıralaması ve doğru/yanlış çubuğu | `src/features/booklet/multi-filter.ts`, `card-stat-badge.ts`, `src/shared/question-filter.ts`, `src/features/welcome/cloud-sync.ts`, `src/data/institution-stats.ts` |
 | Soru kartı, şıklar, sayfalama ve eklenti kancaları | `src/features/booklet/render.js`, `pagination.ts`, `question-card.ts`, `card-query.ts` & `card-hooks.ts` |
-| Metin vurgulama (fosfor) ve şık eleme | `src/features/annotations/highlighter.ts`, `highlight-store.ts` & `eliminate-choice.ts` |
+| Şık eleme | `src/features/annotations/eliminate-choice.ts` |
 | Soru Özellik Çubuğu & Şık Eleme | `src/features/booklet/features-bar.ts` |
-| Cevap işaretleme/geri alma | `src/features/answers/marking.ts` |
+| Taslak seçim ve cevap onayı | `src/features/answers/marking.ts` |
 | Cevap ve ipucu gösterme | `src/features/answers/marking.ts` |
-| Cevapların kalıcı kaydı | `src/features/answers/storage.ts` |
+| Cevapların yerel kaydı, yükleme ve hata uyarısı | `src/app/store/library.ts`, `src/features/answers/storage.ts`, `init.ts` |
 | Seri ve kombo bildirimleri | `src/features/gamification/combo-toast.ts` & `src/shared/combo.ts` |
 | Kelime balonu | `src/features/english/vocabulary.js` |
 | Kelime meali (satır arası çeviri) | `src/features/english/interlinear.ts` |
@@ -63,7 +64,7 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 ## Çalışma akışı
 
 `index.html → src/main.js → olay bağlantıları → startApp()`.
-Başlangıçta kayıtlı tercihler okunur, ilk dersin JSON'u yüklenip doğrulanır ve kitapçık çizilir. `src/data/questions.js` yalnızca doğrulanmış soruları döndürür; çağıran uygulama/özellik modülü bunları `store.appendQuestions` ile state'e ekler. Diğer ders verileri ihtiyaç oldukça yüklenir. Tekrarlanan eşzamanlı yüklemeler aynı promise'i kullanır.
+Başlangıçta `welcome/study-session.ts` çalışma sahibini belirleyip cevapları, kayıtlı soruları, rövanşı ve seriyi yükler. `app/bootstrap.js` isteğe bağlı özelliklerin başlatma hatalarını ayrı ayrı kaydeder. Sınıf başlatılamazsa bireysel çalışma açılabilir. Ana ekrandaki Tüm Sorular kısayolu `bottom-nav-questions` eylemiyle kayıtlı çalışmayı açar. `src/data/questions.js` yalnızca doğrulanmış soruları döndürür; çağıran uygulama/özellik modülü bunları `store.appendQuestions` ile state'e ekler. Diğer ders verileri ihtiyaç oldukça yüklenir. Tekrarlanan eşzamanlı yüklemeler aynı promise'i kullanır.
 
 Çekirdek özellikler (`answers`, `booklet`, `subjects`, `appearance`) silinebilir eklentileri doğrudan import etmez. Cevap yan etkileri `app/state-events.ts` olaylarıyla, soru kartı uzantıları `booklet/card-hooks.ts` kancalarıyla bağlanır; eklentiler kayıtlarını `app/bootstrap.js` içindeki kendi `init*` fonksiyonlarında yapar. Ortak değişkenlerin tek kaynağı `app/state.ts` dosyasıdır. Kalıcılık işlemleri yalnızca `app/storage.ts` üzerinden yürür; `shared` saf yardımcıları uygulamayı başlatmaz ve DOM'a bağlı değildir.
 
@@ -71,7 +72,7 @@ Başlangıçta kayıtlı tercihler okunur, ilk dersin JSON'u yüklenip doğrulan
 
 Python akışı:
 
-`data/raw_pipeline/ + scripts/*_data.py → build_webapp.py → data/subjects + src/data/generated`.
+`data/raw_pipeline/ + Python veri modülleri → scripts/core/build_webapp.py → data/subjects + src/data/generated`.
 
 Arayüz kodu Python içinde tutulmaz. Veri güncellemesi HTML/CSS/JS dosyalarını yeniden yazmaz. `data/` yolu korunmuştur; Vite build çalışma anında gereken verileri ve varlıkları `dist/` içine kopyalar.
 
@@ -88,14 +89,16 @@ Arayüz kodu Python içinde tutulmaz. Veri güncellemesi HTML/CSS/JS dosyaların
 - ESLint: JavaScript'teki tanımsız/değersiz değişkenler ve temel hatalar.
 - TypeScript strict: `.ts` dosyalarındaki veri sözleşmeleri; mevcut `.js` dosyalarının tamamı için garanti değildir.
 - Mimari kontrol: import, yeniden dışa aktarma ve sabit yollu dinamik importlarda eksik veya döngüsel bağımlılık, katman/Jenga izolasyonu ihlali, `localStorage` ve `sessionStorage` için merkezi kapı, 300 satır sınırı ve HTML'ye gömülü JS/CSS. Satır sınırı `src/`, `functions/`, `edge/`, testler, bakım betikleri ve kök yapılandırma kaynakları için geçerlidir.
+- Şablonlarda yeni inline olaylar denetimi durdurur. İç içe ternary, dört katmanlı koşul ve açıklamasız boş catch inceleme uyarısı üretir.
+- `tests/document-links.test.ts` özellik haritasındaki dosya yollarını ve proje kurallarıyla skill girişlerindeki yerel Markdown bağlantılarını denetler. Tabloda kısaltılmış adlar aynı satırdaki son açık yolun klasörüne göre çözülür.
 - Veri testleri: tüm ders JSON'larının yapısı, benzersiz soru kimlikleri, manifest sayıları, hatalı verinin reddi ve Türkçe arama.
-- Tarayıcı testleri: gerçek üretim çıktısında ders/arama, cevap kaydı ve geri alma, İngilizce araçları, görünüm ve mobil açılış.
+- Tarayıcı testleri: gerçek üretim çıktısında ders/arama, cevap kaydı ve kilidi, İngilizce araçları, görünüm ve mobil açılış.
 
 ## Mevcut sınırlar
 
-Özellikler `data-action` işleyicilerini kendi `init` fonksiyonlarında `app/actions.ts` ile kaydeder. `app/events.js` click/change olaylarını tek noktadan bu kayıtlara yönlendirir; eklenti import etmez. `change` kontrolleri `data-action-event="change"`, yalnızca arka plana tıklamayla kapanan katmanlar `data-action-self="true"` kullanır. Eski dinamik şablonlarda inline `onclick` gibi olaylar bulunur. Bunların çekirdek isimleri `registerLegacyHandlers()` içinde, eklenti isimleri ilgili eklentinin `init` modülünde `window` üzerine bağlanır. Yeni özelliklerde registry veya `addEventListener` kullanılır.
+Özellikler `data-action` işleyicilerini kendi `init` fonksiyonlarında `app/actions.ts` ile kaydeder. `app/events.js` click/change olaylarını tek noktadan bu kayıtlara yönlendirir; eklenti import etmez. `change` kontrolleri `data-action-event="change"`, yalnızca arka plana tıklamayla kapanan katmanlar `data-action-self="true"` kullanır. Eski dinamik şablonlarda inline `onclick` gibi olaylar bulunur. Bunların çekirdek isimleri `registerLegacyHandlers()` içinde, eklenti isimleri ilgili eklentinin `init` modülünde `window` üzerine bağlanır. Yeni olayların seçim kuralı [AGENTS.md](../AGENTS.md) içinde.
 
-Kitapçık render fonksiyonu halen HTML şablonu üretir. Yeni bir kart türü veya daha karmaşık bölüm eklenirse ayrı renderer'a çıkar. React ihtiyacı ileride değerlendirilirken veri sözleşmeleri ve saf yardımcılar yeniden kullanılabilir.
+Kitapçık render fonksiyonu halen HTML şablonu üretir. Yeni bir kart türü veya daha karmaşık bölüm eklenirse ayrı renderer'a çıkar.
 
 Bu düzen AI değişikliklerini kontrol edilebilir hale getirir; otomatik kontroller her olası davranış hatasını tespit etmez. Özellikle fiziksel yazdırma ayrıca kullanıcı cihazında kontrol gerektirir.
 

@@ -9,4 +9,5 @@ export async function saveSelectedProgram(page) {
     await page.locator('[data-action="toggle-responsible-course"]').first().click();
   }
   await page.locator('#btnSaveResponsibleCourses').click();
+  await page.locator('#btnCloseProfileScreen').click();
 }

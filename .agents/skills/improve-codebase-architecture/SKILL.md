@@ -4,7 +4,7 @@ description: "Review existing architecture for coupling, fragmented ownership an
 license: MIT
 ---
 
-Read [project integration](../../../docs/AGENT_SKILLS.md) and the relevant architecture map before applying this workflow. Local project rules govern all examples and references.
+Read [project rules](../../../AGENTS.md) and the relevant section of the [architecture map](../../../docs/ARCHITECTURE.md) before applying this workflow. Local project rules govern all examples and references.
 
 # Improve Codebase Architecture
 
@@ -13,7 +13,7 @@ Use [codebase design](../codebase-design/SKILL.md) when comparing module interfa
 
 1. Bound the review to the requested feature or architectural concern. For a broad
    review, use recent diffs and repeated maintenance pain to choose starting points.
-2. Read the current contract in `docs/MASTER_MIMARI_BLUEPRINT.md`, then inspect its
+2. Check the current contract in the architecture map against its
    actual implementation. Historical phases and archived reports are not new tasks.
 3. Trace the affected feature's entrypoint, state changes, data loading, persistence,
    actions, hooks and consumers. Identify where each concept has authority.

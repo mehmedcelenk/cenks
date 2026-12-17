@@ -14,7 +14,7 @@ export function updateBookletQuestions() {
       ? state.allData.filter(q => questionMatchesSearch(q, state.activeSearchFilter))
       : state.allData;
     store.setBookletQuestions(filterQuestionsByMode(
-      base,
+      applyMultiFiltersAndSort(base, state),
       state.bookletFilterMode,
       state.userMarkedChoices,
       state.rematchQuestionIds,

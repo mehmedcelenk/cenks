@@ -4,7 +4,7 @@ description: "Review a diff, PR or working changes for correctness, architectura
 license: MIT
 ---
 
-Read [project integration](../../../docs/AGENT_SKILLS.md) and the relevant architecture map before applying this workflow. Local project rules govern all examples and references.
+Read [project rules](../../../AGENTS.md) and the relevant section of the [architecture map](../../../docs/ARCHITECTURE.md) before applying this workflow. Local project rules govern all examples and references.
 
 # Code Review and Quality
 

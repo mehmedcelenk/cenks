@@ -49,12 +49,14 @@ function generateNumericUsername(): string {
   return `t${num}`;
 }
 
-async function pickAvailableUsername(): Promise<string> {
+async function pickAvailableUsername(): Promise<string | null> {
   for (let i = 0; i < 6; i++) {
     const candidate = generateNumericUsername();
-    if (await checkUsernameAvailable(candidate)) return candidate;
+    const available = await checkUsernameAvailable(candidate);
+    if (available === null) return null;
+    if (available) return candidate;
   }
-  return `t${Date.now().toString().slice(-6)}`;
+  return null;
 }
 
 /**
@@ -69,6 +71,7 @@ export async function autoRegisterFromQrIfNeeded(): Promise<boolean> {
   setBusyOverlay(true, 'Hesabın hazırlanıyor…');
   try {
     const username = await pickAvailableUsername();
+    if (!username) return false;
     const password = generateMeaningfulPassword();
     const email = `${username}@users.cenks.hiyel.studio`;
     const res = await signUpWithEmail(email, password, username, '');

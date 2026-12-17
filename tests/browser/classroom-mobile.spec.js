@@ -67,7 +67,7 @@ test('öğretmen çıktısı isteğe bağlı cevap anahtarı içerir', async ({ 
   await server.install(context, teacher);
   await page.goto('/');
   await page.locator('#btnMasterConsole').click();
-  await page.locator('.console-nav-action[data-action="bottom-nav-questions"]').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
   await page.evaluate(() => {
     window.print = () => {

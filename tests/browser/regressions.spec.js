@@ -18,8 +18,7 @@ test.beforeEach(async ({ page }) => {
 
 async function openSinglePlayer(page) {
   await page.goto('/');
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.optical-choice-row').first()).toBeVisible();
 }
 
@@ -70,8 +69,7 @@ test('hamburger menüsü sade, etiketli ve welcome durumuna duyarlıdır', async
   for (const action of ['cycle-tts-gender', 'cycle-tts-engine', 'clear-all-marks', 'undo-clear-marks', 'toggle-fullscreen', 'open-room-modal']) {
     await expect(page.locator(`[data-action="${action}"]`)).toHaveCount(0);
   }
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
   await page.locator('#btnMasterConsole').click();
   await expect(page.locator('[data-action="welcome-home"]')).toBeVisible();
@@ -101,12 +99,10 @@ test('mevcut rövanş, kaldığı yer ve seri kayıtları açılışta korunur',
 
   await page.goto('/');
 
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.booklet-question[data-qid="969"]')).toBeVisible();
   await page.locator('[data-action="welcome-home"]').click();
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnBottomQuestions').click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').click();
   await page.locator('#btnUnifiedTrigger').click();
   await page.locator('#btnUnifiedRematch').click();
   await expect(page.locator('.booklet-question[data-qid="969"]')).toBeVisible();
@@ -143,7 +139,7 @@ test('yavaş ders isteği son seçilen dersi değiştirmez', async ({ page }) =>
   release();
   await response;
   // İstek tamamlandıktan sonraki kullanıcı eylemiyle kalan seçimi kontrol et.
-  await page.locator('#btnLoadAllTopics').click();
+  await page.locator('#btnDrawerStart').click();
   await expect(page.locator('#badgeMainText')).toContainText('Coğrafya');
 });
 

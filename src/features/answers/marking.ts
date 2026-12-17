@@ -8,38 +8,26 @@ import {
   getQuestionCards,
 } from '../booklet/card-query.ts';
 import { showAnswerExplanationBubble, hideAnswerExplanationBubble } from './explanation.ts';
-import { saveChoicesToStorage, loadSavedChoices } from './storage.ts';
 import { canMarkAnswer } from './rate-limit.ts';
 import type { Choice } from '../../data/question.ts';
 import { recordReviewAnswer, visibleChoice } from './review-session.ts';
-
-export { saveChoicesToStorage, loadSavedChoices, scheduleCloudSync };
 
 export { resetReviewSessionAnswers } from './review-session.ts';
 
 /** Optik şık baloncuğuna tıklama eylemini yönetir. */
 export function handleSelectOpticalBubble(qid: number, letter: Choice, sourceEl?: HTMLElement | null): void {
   if (!isCurrentStudy()) return;
-  const targetQ = findQuestionById(qid);
-  if (targetQ && targetQ.sekilli) return; // Görselli/şekilli soru pasif, tıklanamaz
-  if (state.revealedAnswers.has(qid)) {
-    if (targetQ && letter === targetQ.dogru_cevap) {
-      showAnswerExplanationBubble(qid, sourceEl?.closest<HTMLElement>('.opt-row') ?? sourceEl);
-    }
-    return;
-  }
+  const question = findQuestionById(qid);
+  if (question?.sekilli) return;
+
   const isReviewMode = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'rematch';
-  // Tekrar modunda önceden doğru çözülen sorular bu oturumda bir kez yeniden sınanabilir.
-  if (isReviewMode) {
-    if (visibleChoice(qid)) {
-      if (visibleChoice(qid) === letter && targetQ && letter === targetQ.dogru_cevap) {
-        showAnswerExplanationBubble(qid, sourceEl?.closest<HTMLElement>('.opt-row') ?? sourceEl);
-      }
-      return;
-    }
-  } else if (state.userMarkedChoices[qid]) {
-    // Onaylanan cevap kalıcıdır; doğru şıkka tekrar tıklanınca açıklama balonu yeniden açılır.
-    if (targetQ && letter === targetQ.dogru_cevap) {
+  const answer = isReviewMode ? visibleChoice(qid) : state.userMarkedChoices[qid];
+  const isRevealed = state.revealedAnswers.has(qid);
+
+  // Tekrarda açıklama yalnızca bu oturumda seçilen doğru şık için açılır.
+  if (isRevealed || answer) {
+    const canExplain = isRevealed || !isReviewMode || answer === letter;
+    if (canExplain && letter === question?.dogru_cevap) {
       showAnswerExplanationBubble(qid, sourceEl?.closest<HTMLElement>('.opt-row') ?? sourceEl);
     }
     return;
@@ -84,8 +72,7 @@ function applyFinalChoice(qid: number, choice: Choice, sourceEl?: HTMLElement | 
   store.clearPendingChoice(qid);
   const isReviewOnly = state.bookletFilterMode === 'review';
   const isRematchMode = state.bookletFilterMode === 'rematch';
-  const q = state.bookletQuestions.find(item => item.id === qid)
-    || state.allData.find(item => item.id === qid);
+  const q = findQuestionById(qid);
   const isCorrect = Boolean(q && choice === q.dogru_cevap);
 
   if (isReviewOnly) {
@@ -118,8 +105,7 @@ function applyFinalChoice(qid: number, choice: Choice, sourceEl?: HTMLElement | 
 export function updateQuestionMarkUI(questionId: number, choice: Choice, sourceEl?: HTMLElement | null): void {
   if (typeof document === 'undefined') return;
 
-  const q = state.bookletQuestions.find(item => item.id === questionId)
-    || state.allData.find(item => item.id === questionId);
+  const q = findQuestionById(questionId);
   const correctChoice = q ? q.dogru_cevap : null;
   const isCorrect = (correctChoice && choice === correctChoice);
 
