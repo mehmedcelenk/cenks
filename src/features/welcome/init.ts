@@ -267,7 +267,6 @@ export function initWelcome(welcomeDependencies: WelcomeDependencies, options: W
         dependencies.setUnifiedMode('all');
         return;
       }
-      document.getElementById('btnUnifiedTrigger')?.click();
       if (!requireResponsibleCourses(() => void resumeSavedSession())) {
         if (dependencies.getRoomState?.().roomId && state.allData.length > 0) returnToRoom();
         else void resumeSavedSession();

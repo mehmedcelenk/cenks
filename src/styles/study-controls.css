@@ -88,9 +88,9 @@ html { scroll-padding-bottom: calc(90px + var(--safe-bottom)); }
   border-radius: 10px;
   font-weight: 800;
 }
-.welcome-quick-grid.home-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.welcome-quick-grid.home-shortcuts { grid-template-columns: repeat(4, minmax(max-content, 1fr)); }
 .home-shortcuts .welcome-quick-btn { justify-content: center; padding: 8px 3px; gap: 5px; }
-@media (max-width: 400px) {
+@media (max-width: 480px) {
   .home-shortcuts .welcome-quick-btn { flex-direction: column; font-size: 13px; }
 }
 .yt-results-heading { margin: 18px 0 10px; font-size: 16px; }
