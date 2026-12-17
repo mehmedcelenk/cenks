@@ -72,7 +72,7 @@ body:not(.auth-gate-active) .bottom-navigation .btn-square-console:hover,
   transform: none !important;
 }
 
-body.welcome-active:not(.yt-feed-active):not(.ai-screen-active):not(.profile-active):not(.online-screen-active) .bottom-navigation .bottom-nav-home,
+body.welcome-active:not(.yt-feed-active):not(.profile-active):not(.online-screen-active) .bottom-navigation .bottom-nav-home,
 body:not(.welcome-active) .bottom-navigation .is-active-tab {
   color: var(--brand-accent) !important;
 }
@@ -98,10 +98,8 @@ body:not(.welcome-active) .bottom-navigation .is-active-tab {
 }
 
 .bottom-navigation .badge-icon { font-size: 19px; line-height: 20px; }
-body:is(.welcome-active, .profile-active, .online-screen-active, .auth-gate-active, .library-active, .yt-feed-active, .ai-screen-active) .bottom-navigation .bottom-nav-subject { display: none !important; }
 .bottom-navigation .bottom-nav-subject .badge-text { display: none !important; }
 .bottom-navigation .top-unified-pill { display: none !important; }
-.bottom-navigation .bottom-nav-label,
 .bottom-navigation .btn-top-unified-trigger .top-unified-label,
 .bottom-navigation .top-room-pill .room-pill-text { display: none !important; }
 .bottom-navigation .top-unified-pill { flex: 0 0 auto; width: auto; }
@@ -259,10 +257,10 @@ body:not([data-dock-collapsed="true"]) .booklet-stream-container { padding-botto
   body:not(.auth-gate-active) .bottom-navigation .btn-square-console,
   .bottom-navigation .btn-top-unified-trigger,
   .bottom-navigation .bottom-nav-collapse {
-    width: 40px;
-    min-width: 40px;
-    height: 40px;
-    min-height: 40px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
   }
 }
 

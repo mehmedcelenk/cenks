@@ -1,3 +1,5 @@
+import { Bookmark, ChevronLeft, ChevronRight, ExternalLink, Link, PictureInPicture2, Plus, Sparkles, X } from 'lucide';
+import { icon as lucideIcon } from '../../shared/icon.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import type { YoutubeChannelMeta, YoutubePlaylistItem, YoutubeVideoItem } from './youtube-store.ts';
 
@@ -27,16 +29,16 @@ export interface YoutubeViewState {
 }
 
 const YT_ICONS = {
-  plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-  prev: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
-  next: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>',
-  bookmark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
-  bookmarkFilled: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
-  pip: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4"/><rect width="10" height="7" x="12" y="13" rx="2"/></svg>',
-  sparkles: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>',
-  link: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>',
-  ext: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
-  close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+  plus: lucideIcon(Plus, 16),
+  prev: lucideIcon(ChevronLeft, 15),
+  next: lucideIcon(ChevronRight, 15),
+  bookmark: lucideIcon(Bookmark, 15),
+  bookmarkFilled: lucideIcon(Bookmark, 15, "filled"),
+  pip: lucideIcon(PictureInPicture2, 15),
+  sparkles: lucideIcon(Sparkles, 15),
+  link: lucideIcon(Link, 15),
+  ext: lucideIcon(ExternalLink, 15),
+  close: lucideIcon(X, 16),
 } as const;
 
 function formatRelDate(v: YoutubeVideoItem): string {
@@ -97,7 +99,7 @@ function renderChannelRails(videos: readonly YoutubeVideoItem[], playingId: stri
       <button type="button" class="yt-channel-head" data-action="yt-open-channel" data-channel-id="${escapeHtml(cid)}" data-channel-title="${escapeHtml(group.title)}">
         <span>${escapeHtml(group.title)}</span>
         <span class="yt-channel-more">Tümü</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        ${lucideIcon(ChevronRight, 16)}
       </button>
       <div class="yt-rail">${group.items.map((v) => renderVideoCard(v, playingId, true, Boolean(watchedIds?.has(v.videoId)))).join('')}</div>
     </section>
@@ -136,7 +138,6 @@ function renderPlayer(st: YoutubeViewState): string {
         ${hasNext ? `<button type="button" class="yt-pill-btn" data-action="yt-play-video" data-video-id="${escapeHtml(nextId)}" title="Sonraki video" aria-label="Sonraki video">${YT_ICONS.next}</button>` : ''}
         <button type="button" class="yt-pill-btn ${isSaved ? 'is-saved' : ''}" data-action="yt-toggle-save" data-video-id="${escapeHtml(playing.videoId)}" title="${isSaved ? 'Kayıttan çıkar' : 'Videoyu kaydet'}" aria-label="${isSaved ? 'Kayıttan çıkar' : 'Videoyu kaydet'}">${isSaved ? YT_ICONS.bookmarkFilled : YT_ICONS.bookmark}</button>
         <button type="button" class="yt-pill-btn" data-action="yt-float-player" data-video-id="${escapeHtml(playing.videoId)}" title="Yüzen pencerede izle" aria-label="Yüzen pencerede izle">${YT_ICONS.pip}</button>
-        <button type="button" class="yt-pill-btn" data-action="open-ai-assistant" data-prompt="${escapeHtml(`"${playing.title}" ders videosunun konusunu 5 maddede özetle`)}" title="Yapay Zeka ile özetle" aria-label="Yapay Zeka ile özetle">${YT_ICONS.sparkles}</button>
         <button type="button" class="yt-pill-btn" data-action="yt-copy-link" data-url="${escapeHtml(ytHref)}" title="Linki kopyala" aria-label="Linki kopyala">${YT_ICONS.link}</button>
         <a class="yt-pill-btn" href="${ytHref}" target="_blank" rel="noopener noreferrer" title="YouTube'da aç" aria-label="YouTube'da aç">${YT_ICONS.ext}</a>
         <button type="button" class="yt-icon-btn" data-action="yt-close-player" aria-label="Oynatıcıyı kapat" title="Oynatıcıyı kapat">${YT_ICONS.close}</button>
@@ -223,7 +224,7 @@ export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
 
   return `<div class="yt-container">
     <header class="yt-topbar">
-      <button type="button" class="yt-back-btn" data-action="${backAction}" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button type="button" class="yt-back-btn" data-action="${backAction}" aria-label="Geri">${lucideIcon(ChevronLeft, 16)}</button>
       <h1 class="yt-title">${escapeHtml(titleText)}</h1>
       ${ownerAddBtn}
     </header>

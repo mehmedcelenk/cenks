@@ -46,7 +46,7 @@ export interface OpenRoom {
 }
 
 export type SnapshotRpc = 'create_room' | 'join_room' | 'resume_room' | 'update_room_member' | 'get_room_snapshot';
-export type ClassroomRpc = SnapshotRpc | 'list_open_rooms' | 'leave_room' | 'publish_room_announcement' | 'close_classroom_room' | 'kick_room_member' | 'set_room_focus_question' | 'set_room_member_host';
+export type ClassroomRpc = SnapshotRpc | 'list_open_rooms' | 'leave_room' | 'publish_room_announcement' | 'close_classroom_room' | 'reset_room_member_answers' | 'kick_room_member' | 'set_room_focus_question' | 'set_room_member_host';
 export interface ClassroomRequestOptions { signal?: AbortSignal; keepalive?: boolean }
 
 export class ClassroomError extends Error {

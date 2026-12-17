@@ -59,4 +59,5 @@ test('leaderboard kick menu does not block event bubbling on details wrapper', (
   assert.match(html, /<details class="stat-more-menu">/);
   assert.doesNotMatch(html, /<details class="stat-more-menu" onclick=/);
   assert.match(html, /data-action="room-kick-member"/);
+  assert.match(html, /data-action="room-reset-member"/);
 });

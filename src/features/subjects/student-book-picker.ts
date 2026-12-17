@@ -8,7 +8,7 @@ import { renderDrawerTopics } from './topics.js';
 
 function formatBookCoverTitle(ders: string): { name: string; num: string } {
   const m = ders.trim().match(/^(.+?)\s+(\d+)$/);
-  const rawName = m ? m[1] : ders;
+  const rawName = m ? m[1].replace(/[–—-]$/, '').trim() : ders;
   const num = m ? m[2] : '';
   const clean = rawName
     .replace(/^TÜRK DİLİ VE EDEBİYATI$/i, 'Edebiyat')

@@ -146,7 +146,7 @@ test('bağlantı hatası görünür ve bağlantı dönünce otomatik toparlanır
   await page.evaluate(() => window.dispatchEvent(new Event('online')));
   await expect(page.locator('#topRoomPill')).toHaveAttribute('data-connection', 'reconnecting');
   await openRoomDrawer(page);
-  await expect(page.locator('#teacherDrawerOverlay [data-role="room-error"]')).not.toBeEmpty();
+  await expect(page.locator('#onlineActiveRoomSlot [data-role="room-error"]')).not.toBeEmpty();
   server.offline.delete(teacher.id);
   await page.evaluate(() => window.dispatchEvent(new Event('online')));
   await expect(page.locator('#topRoomPill')).toHaveAttribute('data-connection', 'connected');
@@ -172,7 +172,8 @@ test('öğrencinin onaylı cevabı değişmez ve öğretmen özeti bir kez sayar
     await choice.click();
     await expect.poll(() => room.members.get(student.id).answers[qid]).toBe(true);
     await openRoomDrawer(page);
-    await expect(page.locator(`[data-student-id="${student.id}"] .stat-correct`)).toHaveText('1 doğru');
+    await page.locator('[data-tab="stats"]').click();
+    await expect(page.locator(`[data-student-id="${student.id}"] .stat-correct`)).toHaveText('1');
     await studentPage.waitForTimeout(400);
     await choice.click();
     await studentPage.waitForTimeout(400);
@@ -183,8 +184,8 @@ test('öğrencinin onaylı cevabı değişmez ve öğretmen özeti bir kez sayar
     await expect(card).toHaveAttribute('data-user-mark', correct);
     await expect(card).toHaveAttribute('data-user-status', 'correct');
     expect(room.members.get(student.id).answers[qid]).toBe(true);
-    await expect(page.locator(`[data-student-id="${student.id}"] .stat-correct`)).toHaveText('1 doğru');
-    await expect(page.locator(`[data-student-id="${student.id}"] .stat-incorrect`)).toHaveText('0 yanlış');
+    await expect(page.locator(`[data-student-id="${student.id}"] .stat-correct`)).toHaveText('1');
+    await expect(page.locator(`[data-student-id="${student.id}"] .stat-incorrect`)).toHaveText('0');
   } finally {
     await studentContext.close();
   }
@@ -243,7 +244,7 @@ test('arka plandaki heartbeat dönüş sayılmaz; görünürlük yalnız bir ge�
     await expect.poll(() => room.members.get(student.id).visible).toBe(false);
     const before = server.requests.filter(r => r.userId === student.id && r.rpc === 'update_room_member').length;
     await expect.poll(() => server.requests.filter(r => r.userId === student.id && r.rpc === 'update_room_member').length,
-      { timeout: 10000 }).toBeGreaterThan(before);
+      { timeout: 20000 }).toBeGreaterThan(before);
     expect(room.events.filter(e => e.userId === student.id && e.type === 'RETURN')).toHaveLength(0);
     expect(room.events.filter(e => e.userId === student.id && e.type === 'AWAY')).toHaveLength(1);
 

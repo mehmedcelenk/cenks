@@ -18,6 +18,7 @@ export interface AnswerMarkedPayload {
   readonly qid: number;
   readonly choice: Choice;
   readonly isCorrect: boolean;
+  readonly isRematch?: boolean;
   readonly isReview?: boolean;
 }
 

@@ -33,6 +33,7 @@ export function getSubjectsForProgram(mode: ProgramMode) {
 
 let screenInitialized = false;
 let editSection: ProfileEditSection = 'none';
+let dataTab = false;
 let draftProgram: ProgramMode = 'AOIHL';
 let draftByProgram: Record<string, Set<string>> = {};
 let setupStep = 'program';
@@ -116,7 +117,11 @@ function renderProfileScreen(): void {
   }
   const input = { editSection, mode, subjects, selectedSet, countByProgram, selectedCount: count, selectedCredits: credits };
   if (required && getOnboardingStep() !== 'none') { screen.innerHTML = renderOnboardingStepHtml(); return; }
-  screen.innerHTML = required ? renderProfileSetup(context(), setupStep, true) : renderProfileReadOnlyHtml(input, editingCourses ? renderInlineProfileEditor(context()) : '');
+  const changed = draftProgram !== state.programMode || Object.entries(draftByProgram).some(([key, draft]) => {
+    const saved = state.responsibleCourses[key] ?? [];
+    return saved.length !== draft.size || saved.some(course => !draft.has(course));
+  });
+  screen.innerHTML = required ? renderProfileSetup(context(), setupStep, true) : renderProfileReadOnlyHtml(input, editingCourses ? renderInlineProfileEditor(context(), changed) : '', dataTab);
 }
 
 export function openProfileScreen(edit = false): void {
@@ -127,6 +132,7 @@ export function openProfileScreen(edit = false): void {
   if (onlineModal) onlineModal.hidden = true;
   document.body.classList.remove('online-screen-active');
   document.dispatchEvent?.(new Event('profile-screen:opening'));
+  dataTab = false;
   editSection = edit ? 'courses' : 'none';
   if (!edit) required = false;
   setupStep = 'program';
@@ -204,6 +210,7 @@ function bindProfileLifecycle(refreshIfOpen: () => void): void {
       else closeProfileScreen();
     });
   }
+  onStateChange('subjects:drawer-opened', () => { if (document.body.classList.contains('profile-active')) closeProfileScreen(); });
   onStateChange('study:changed', () => {
     pendingAction = null;
     skippedCourseSetup = false;
@@ -217,6 +224,11 @@ function bindProfileLifecycle(refreshIfOpen: () => void): void {
 
 function registerProfileActions(): void {
   registerActions({
+    'profile-tab': el => {
+      dataTab = el.dataset.tab === 'data';
+      renderProfileScreen();
+      if (dataTab) onSavedCallback?.();
+    },
     'open-profile-screen': (el) => openProfileScreen(el?.dataset.edit === 'true'),
     'close-profile-screen': () => closeProfileScreen(),
     'edit-profile-courses': () => openCourseEditor(),

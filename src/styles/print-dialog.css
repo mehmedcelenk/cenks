@@ -128,3 +128,16 @@
   cursor: pointer;
 }
 
+.pdf-dialog-card { box-sizing: border-box; max-height: 90dvh; overflow: auto; }
+.print-setting:not([hidden]) { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.print-setting select {
+  min-height: 44px;
+  min-width: 84px;
+  border: 1px solid var(--paper-border);
+  border-radius: 8px;
+  padding: 8px;
+  background: var(--paper-bg);
+  color: var(--paper-text);
+}
+.print-setting input { width: 22px; height: 22px; }
+.pdf-dialog-footer { flex-wrap: wrap; }

@@ -49,12 +49,11 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 | Kelime meali (satır arası çeviri) | `src/features/english/interlinear.ts` |
 | Çeviri/röntgen/tuzak açıklaması | `src/features/english/translations.js` |
 | Tema, vurgu rengi, sütun/zoom | `src/features/appearance/` |
-| Yazdırma/PDF | `src/features/print/print.js` |
+| Yazdırma/PDF | `src/features/print/print.ts` |
 | Sınıf oturumu, öğretmen odağı & görünürlük takibi | `src/features/classroom/room-service.ts`, `room-ui.ts`, `room-ui-actions.ts`, `focus-tracker.ts`, `teacher-view.ts`; soru verisi `src/data/questions.js`, RPC istemcisi `src/data/classroom.ts`, şema `supabase/migrations/` |
 | Tuval/tahta görünümü, sınıf sorusu sunumu & etkileşimleri | `src/features/board/board-mode.ts`, `board-view.ts` & ekran kalemi `screen-pen*.ts`; sınıf eklentisi `classroom:present-question` olayıyla bağlanır |
 | UI etkileşim analitiği, hata takibi, modal kabuğu & puan | `src/app/ui-analytics.ts`, `src/app/error-tracking.ts`, `src/app/modal-shell.ts`, `src/app/points.ts`, `src/app/screen-guard.ts`, `src/app/institutional-notice.ts` |
 | QR giriş, kurum/medrese, profil ve online oda akışları | `src/features/welcome/qr-login.ts`, `qr-auto-signup.ts`, `org-teacher-login.ts`, `organization-*.ts`, `online-room-*.ts`, `profile-screen*.ts`, `arena-report.ts` |
-| Yapay Zeka asistanı | `src/features/ai/init.ts`, `ai-store.ts`, `ai-view.ts` |
 | YouTube eğitim akışı | `src/features/youtube/init.ts`, `youtube-controller.ts`, `youtube-store.ts`, `youtube-view.ts`, `youtube-floating.ts` |
 | Kitapçık filtreleri, devam etme ve görünüm modu | `src/features/booklet/filter.ts`, `multi-filter.ts`, `resume.ts`, `view-mode.ts` |
 | Çoklu oda, realtime varlık, push bildirimi & sekme kilidi | `src/features/classroom/multi-room-*.ts`, `org-auto-join.ts`, `room-presence-realtime.ts`, `room-pulse.ts`, `push-notifications.ts`, `tab-lock.ts` |

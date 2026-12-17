@@ -1,9 +1,9 @@
-import { renderAvatarSvg } from '../../shared/avatars.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { getSkyRank, renderSkyIconSvg } from '../../shared/sky-rank.ts';
 import { formatVisibleRoomName } from '../../shared/user-identity.ts';
-import { KICK_SVG, MORE_SVG } from '../../shared/icons.ts';
-import { SEVERITY_RANK, type StudentExitSummary } from './exit-report.ts';
+import { ArrowDown, ArrowUp, Ellipsis, Check, RotateCcw, UserMinus } from 'lucide';
+import { icon } from '../../shared/icon.ts';
+import { formatDurationTr, SEVERITY_RANK, type StudentExitSummary } from './exit-report.ts';
 import type { StudentStats } from './types.ts';
 
 /** Katılımcıları önce rapor önemine (kırmızı → sarı → yeşil), sonra doğru sayısına göre sıralar. */
@@ -49,10 +49,13 @@ export function renderStudentStatRowHtml(opts: StudentStatRowOptions): string {
     : { cls: 'is-online', label: 'Sınıfta' };
   const visibleName = formatVisibleRoomName(opts.name, opts.canSeeFullName);
   const sevClass = opts.report ? `is-sev-${opts.report.severity}` : '';
-  const avatarHtml = opts.avatarId ? renderAvatarSvg(opts.avatarId, 24) : '';
   const roomTagHtml = opts.roomTag ? `<span class="batch-room-tag">${escapeHtml(opts.roomTag)}</span>` : '';
-  const flagsHtml = opts.report
-    ? `<ul class="report-student-details">${opts.report.flags.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`
+  const report = opts.report;
+  const limit = report?.allowanceMs;
+  const totalLine = report && limit && (report.totalAwayMs || report.allowed)
+    ? `<li>Toplam ${formatDurationTr(report.totalAwayMs)} / ${limit === Infinity ? '∞' : formatDurationTr(limit)}</li>` : '';
+  const flagsHtml = opts.report?.flags.length
+    ? `<ul class="report-student-details">${totalLine}${opts.report.flags.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`
     : '';
   const identityMeta = opts.skyRankHtml
     ? `<div class="student-stat-meta" style="display:flex;align-items:center;gap:6px;flex-direction:row;flex-wrap:nowrap;min-width:0;"><span class="stat-name">${escapeHtml(visibleName)}</span>${opts.skyRankHtml}</div>`
@@ -64,7 +67,6 @@ export function renderStudentStatRowHtml(opts: StudentStatRowOptions): string {
           <div class="student-stat-identity">
             <span class="stat-rank">#${opts.index + 1}</span>
             <span class="presence-dot ${dot.cls}" title="${dot.label}" aria-label="${dot.label}"></span>
-            ${avatarHtml}
             ${identityMeta}
           </div>
           <div class="stat-badges" title="Toplam / Doğru / Yanlış">
@@ -90,15 +92,22 @@ export function renderLeaderboardHtml(
   return ranked.map((student, idx) => {
     const rank = getSkyRank(student.stars);
     const isSelf = Boolean(selfUserId && student.id === selfUserId);
-    const hostIcon = student.isHost
-      ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>'
-      : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+    const hostIcon = icon(student.isHost ? ArrowDown : ArrowUp, 16);
+    const report = reportMap?.get(student.id);
+    const target = `data-target-user-id="${escapeHtml(student.id)}"`;
+    const permit = report?.lastExit === undefined ? '' : `
+      <button type="button" class="btn-room-tool" data-action="room-allow-exit" ${target} data-exit="${report.lastExit}">
+        ${icon(Check, 16)}<span>${report.allowed ? 'İzni geri al' : 'Son çıkışa izin ver'}</span>
+      </button>`;
     const moreMenu = canKick && !isSelf
       ? `<details class="stat-more-menu">
-          <summary class="btn-room-tool stat-more-btn" onclick="event.stopPropagation()" aria-label="İşlemler" title="İşlemler">${MORE_SVG}</summary>
+          <summary class="btn-room-tool stat-more-btn" aria-label="İşlemler" title="İşlemler">${icon(Ellipsis)}</summary>
           <div class="stat-more-pop">
             <button type="button" class="btn-room-tool btn-host-toggle ${student.isHost ? 'is-active' : ''}" data-action="room-toggle-host" data-target-user-id="${escapeHtml(student.id)}" data-next-host="${student.isHost ? 'false' : 'true'}">${hostIcon}<span>${student.isHost ? 'Hostluğu Al' : 'Host Yap'}</span></button>
-            <button type="button" class="btn-kick-member" data-action="room-kick-member" data-target-user-id="${escapeHtml(student.id)}">${KICK_SVG}<span>Çıkar</span></button>
+            ${permit}
+            <button type="button" class="btn-room-tool" data-action="room-reset-exits" ${target}>${icon(RotateCcw, 16)}<span>Çıkışları sıfırla</span></button>
+            <button type="button" class="btn-room-tool" data-action="room-reset-member" data-target-user-id="${escapeHtml(student.id)}">${icon(RotateCcw, 16)}<span>Cevapları sıfırla</span></button>
+            <button type="button" class="btn-kick-member" data-action="room-kick-member" data-target-user-id="${escapeHtml(student.id)}">${icon(UserMinus, 16)}<span>Çıkar</span></button>
           </div>
         </details>`
       : '';

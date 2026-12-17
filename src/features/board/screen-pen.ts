@@ -291,7 +291,6 @@ function mountPenOverlay(): void {
 export function toggleScreenPen(): void {
   if (typeof document === 'undefined') return;
   if (overlay) { closeScreenPen(); return; }
-  if (!canUseInstitutionalFeature(state.organization, 'canvas')) return;
   mountPenOverlay();
   redraw();
 }

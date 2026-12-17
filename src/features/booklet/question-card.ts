@@ -1,12 +1,14 @@
+import { Ban, Bookmark, CircleAlert, LayoutDashboard } from 'lucide';
+import { icon as lucideIcon } from '../../shared/icon.ts';
 import { state, onStateChange, notifyStateChange } from '../../app/state.ts';
 import { getShortCourseName } from '../../data/subjects.js';
-import { getQuestionDifficulty } from '../../shared/difficulty.ts';
+import { visibleChoice } from '../answers/review-session.ts';
 import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
 import { renderMathWithXray } from '../../shared/math-render.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import type { Question, Choice } from '../../data/question.ts';
 import { renderQuestionStatBadge } from './card-stat-badge.ts';
-import { isQuestionSoundOpen, svgXraySoundOn } from './features-bar.ts';
+import { featureArrow, isQuestionSoundOpen, svgXraySoundOn } from './features-bar.ts';
 import {
   applyStemHooks,
   renderBelowExtraHooks,
@@ -14,9 +16,9 @@ import {
   renderToolbarExtraHooks,
 } from './card-hooks.ts';
 
-const svgBoard = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>`;
-const svgBookmark = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
-const svgEliminate = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>`;
+const svgBoard = lucideIcon(LayoutDashboard, 14);
+const svgBookmark = lucideIcon(Bookmark, 14);
+const svgEliminate = lucideIcon(Ban, 13);
 function hasSoundEvents(q: Question): boolean {
   return Boolean(
     (q.soru_xray && (q.soru_xray.includes('sound-word') || q.soru_xray.includes('has-sound')))
@@ -29,13 +31,6 @@ export function renderCardHeader(q: Question, globalIdx: number, isPassive: bool
   const soonBadge = isPassive ? '<span class="q-soon-badge">🔒 Yakında</span>' : '';
   const headerExtraHtml = renderHeaderExtraHooks(q);
   const toolbarExtraHtml = renderToolbarExtraHooks(q);
-
-  const diff = getQuestionDifficulty(q);
-  const diffBadgeHtml = `
-    <span class="q-difficulty-badge difficulty-${diff.level}" title="Zorluk: ${diff.label}">
-      ${diff.badge}
-    </span>
-  `;
 
   const isEliminatedWrong = Boolean(state.eliminatedWrongChoices && state.eliminatedWrongChoices[q.id]);
   const eliminateWrongBtnHtml = isPassive ? '' : `
@@ -79,12 +74,11 @@ export function renderCardHeader(q: Question, globalIdx: number, isPassive: bool
         </span>
         ${soonBadge}
         ${headerExtraHtml}
-        ${diffBadgeHtml}
         ${renderQuestionStatBadge(q)}
         <span class="q-point-pill" title="Kredi: ${krediStr}">${pointsStr} Puan</span>
       </div>
-      <button class="btn-features-toggle" data-action="toggle-question-features" data-qid="${q.id}" title="Özellik Çubuğu">
-        <span class="features-toggle-icon">${isExpanded ? '‹' : '›'}</span>
+      <button type="button" aria-label="Soru araçları" class="btn-features-toggle" data-action="toggle-question-features" data-qid="${q.id}" title="Özellik Çubuğu">
+        <span class="features-toggle-icon">${featureArrow(isExpanded)}</span>
       </button>
       <div class="${isExpanded ? 'q-features-drawer is-expanded' : 'q-features-drawer'}">
         <span class="q-toolbar-extras" data-role="toolbar-extras">${toolbarExtraHtml}</span>
@@ -140,7 +134,7 @@ export function renderSoonBanner(isPassive: boolean): string {
   if (!isPassive) return '';
   return `
     <div class="q-soon-banner">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      ${lucideIcon(CircleAlert, 13)}
       <span>Bu soru şekil / görsel içerdiğinden geçici olarak çözüme kapatılmıştır (Yakında).</span>
     </div>
   `;
@@ -148,8 +142,7 @@ export function renderSoonBanner(isPassive: boolean): string {
 
 /** Soru için optik şık kartlarını ve durum sınıflarını üretir. */
 export function renderCardOptions(q: Question, isPassive: boolean): string {
-  const hidePriorAnswer = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'rematch' || state.bookletFilterMode === 'room';
-  const userMark = hidePriorAnswer ? undefined : state.userMarkedChoices[q.id];
+  const userMark = visibleChoice(q.id);
   const pendingMark = !userMark ? state.pendingMarkedChoices[q.id] : undefined;
   const isRevealed = state.revealedAnswers.has(q.id);
   const isMath = (state.currentSubject === 'MAT') || Boolean(q.ders && q.ders.includes('MATEMATİK'));
@@ -209,11 +202,10 @@ export function renderCardOptions(q: Question, isPassive: boolean): string {
 
 /** Soru kartının cevap anahtarı afişini üretir. */
 export function renderCardBanners(q: Question, _isPassive: boolean): string {
-  const hidePriorAnswer = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'rematch' || state.bookletFilterMode === 'room';
-  const userMark = hidePriorAnswer ? undefined : state.userMarkedChoices[q.id];
+  const userMark = visibleChoice(q.id);
   const isRevealed = state.revealedAnswers.has(q.id);
   const isRematchOrMistakes = (state.bookletFilterMode === 'incorrect' || (state.isLibraryMode && state.libraryTab === 'rematch'));
-  const isWrongAnswered = Boolean(userMark && userMark !== q.dogru_cevap && !isRematchOrMistakes);
+  const isWrongAnswered = Boolean(state.bookletFilterMode !== 'rematch' && userMark && userMark !== q.dogru_cevap && !isRematchOrMistakes);
   const bannerDisplay = (isRevealed || isWrongAnswered) ? 'flex' : 'none';
 
   const topicLabel = (q.ana_konu && q.alt_konu && q.ana_konu !== q.alt_konu)
@@ -239,8 +231,7 @@ export function renderQuestionCardHtml(q: Question, globalIdx: number): string {
   if (hasSoundEvents(q) && !isQuestionSoundOpen(q.id)) {
     questionClass += ' hide-sound';
   }
-  const hidePriorAnswer = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'rematch' || state.bookletFilterMode === 'room';
-  const effectiveMark = hidePriorAnswer ? undefined : state.userMarkedChoices[q.id];
+  const effectiveMark = visibleChoice(q.id);
   const userMark = effectiveMark || state.pendingMarkedChoices[q.id] || '';
   const isRevealed = state.revealedAnswers.has(q.id);
   const statusAttr = effectiveMark
@@ -279,8 +270,6 @@ onStateChange('board:render-question', (payload) => {
 onStateChange('organization:changed', () => {
   if (typeof document === 'undefined') return;
   const allowCanvas = canUseInstitutionalFeature(state.organization, 'canvas');
-  const penBtn = document.getElementById('btnScreenPen');
-  if (penBtn) penBtn.hidden = !allowCanvas;
   document.querySelectorAll<HTMLElement>('.btn-board-mode').forEach(btn => { btn.hidden = !allowCanvas; });
 });
 

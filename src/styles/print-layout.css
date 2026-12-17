@@ -190,3 +190,32 @@
     opacity: 1 !important;
   }
 }
+#printAnswers { display: none; }
+@media print {
+  @page { margin: 12mm; }
+  #bookletPagesContainer, #bookletPagesContainer .booklet-page, #bookletQuestionBody_1 {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    break-after: auto !important;
+  }
+  #bookletPagesContainer #bookletQuestionBody_1 {
+    column-count: var(--print-columns, 2) !important;
+    column-gap: 8mm !important;
+    column-width: auto !important;
+  }
+  #bookletQuestionBody_1 :is(.q-stem-text, .choice-text-content, .q-number) {
+    font-size: var(--print-size, 12pt) !important;
+    line-height: 1.4 !important;
+  }
+  #bookletQuestionBody_1 .optical-choice-row .optical-bubble {
+    color: black !important;
+    background: white !important;
+  }
+  #printAnswers { display: block; break-before: page; line-height: 2; font-size: 12pt; }
+  #printAnswers span { display: inline-block; min-width: 16mm; }
+  #consoleMenuPopup, #unifiedDropdownMenu { display: none !important; }
+}

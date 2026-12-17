@@ -1,3 +1,5 @@
+import { Check, Hand } from 'lucide';
+import { icon as lucideIcon } from '../../shared/icon.ts';
 import { createRoomBroadcastChannel, type RoomBroadcastHandle } from '../../data/room-realtime.ts';
 import { roomService, type RoomState } from './room-service.ts';
 import { showRoomToast } from './toast.ts';
@@ -5,8 +7,8 @@ import { showRoomToast } from './toast.ts';
 const PULSE_TTL_MS = 45000;
 const STUDENT_COOLDOWN_MS = 12000;
 
-const LUCIDE_HAND_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>`;
-const LUCIDE_CHECK_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+const LUCIDE_HAND_SVG = lucideIcon(Hand, 20);
+const LUCIDE_CHECK_SVG = lucideIcon(Check, 20);
 
 let initialized = false;
 let activeRoomId = '';

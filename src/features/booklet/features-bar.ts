@@ -1,3 +1,5 @@
+import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide';
+import { icon as lucideIcon } from '../../shared/icon.ts';
 import { state, store } from '../../app/state.ts';
 import { isCurrentStudy } from '../../app/study-context.ts';
 import type { Choice } from '../../data/question.ts';
@@ -17,7 +19,7 @@ export function toggleQuestionFeatures(qId: number | string): void {
     const drawer = card.querySelector('.q-features-drawer');
     const icon = card.querySelector('.btn-features-toggle .features-toggle-icon');
     if (drawer) drawer.classList.toggle('is-expanded', isNowExpanded);
-    if (icon) icon.textContent = isNowExpanded ? '‹' : '›';
+    if (icon) icon.innerHTML = featureArrow(isNowExpanded);
   });
 }
 
@@ -39,7 +41,7 @@ export function updateFeaturesBarUI(): void {
     el.classList.toggle('is-expanded', isExpanded);
   });
   document.querySelectorAll('.btn-features-toggle .features-toggle-icon').forEach(icon => {
-    icon.textContent = isExpanded ? '‹' : '›';
+    icon.innerHTML = featureArrow(isExpanded);
   });
 }
 
@@ -164,8 +166,8 @@ export async function copyQuestionText(qId: number | string, event?: Event): Pro
   return success;
 }
 
-export const svgXraySoundOn = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"/></svg>`;
-export const svgXraySoundOff = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2" opacity="0.45"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`;
+export const svgXraySoundOn = lucideIcon(Volume2, 14);
+export const svgXraySoundOff = lucideIcon(VolumeX, 14);
 
 const soundOpenQuestionIds = new Set<number>();
 
@@ -210,3 +212,7 @@ export function toggleGrammarLayer(qId?: number | string, layer: 'syntax' | 'pos
 }
 
 
+
+export function featureArrow(expanded: boolean): string {
+  return lucideIcon(expanded ? ChevronLeft : ChevronRight, 14);
+}

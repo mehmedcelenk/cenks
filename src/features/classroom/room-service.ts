@@ -1,3 +1,4 @@
+import { keepPreviousAnswer } from './room-attempts.ts';
 import { onStateChange, state as appState } from '../../app/state.ts';
 import { sendOrgPushBroadcast } from './push-notifications.ts';
 import { classroomRpc, fetchOpenRooms, fetchRoomSnapshot, ClassroomError, type OpenRoom, type RoomSnapshot, type ClassroomRpc, type SnapshotRpc } from '../../data/classroom.ts';
@@ -23,7 +24,6 @@ export class RoomService {
   private eventCursor = 0n; private eventBacklog = false; private announcementId = '';
   private releaseTab: (() => void) | null = null; private storageFailed = false;
   private dismissedEventIds = new Set<string>(); private clearedBeforeId = 0n; private pendingStreak: number | null = null;
-
   constructor(private readonly autoPoll = true) {}
   getState(): RoomState { return this.state; }
   getPeerId(): string { return this.session?.userId ?? ''; }
@@ -193,7 +193,7 @@ export class RoomService {
     void this.refresh(!visible);
   }
 
-  logStudentAnswer(questionId: number, isCorrect: boolean): void { this.recordAnswer(questionId, isCorrect); }
+  logStudentAnswer(questionId: number, isCorrect: boolean, rematch = false): void { this.recordAnswer(questionId, isCorrect, rematch); }
   revokeStudentAnswer(questionId: number): void { this.recordAnswer(questionId, null); }
   recordStreak(streak: number): void { if (this.session && !this.state.isHost) this.pendingStreak = streak; }
   dismissFeedItem(eventId: string): void {
@@ -204,9 +204,10 @@ export class RoomService {
     this.clearedBeforeId = this.eventCursor; this.dismissedEventIds.clear();
     this.state = { ...this.state, feedItems: [] }; this.notify();
   }
-  private recordAnswer(questionId: number, value: boolean | null): void {
+  private recordAnswer(questionId: number, value: boolean | null, rematch = false): void {
     const session = this.session;
     if (!session || getActiveSession()?.user.id !== session.userId || this.session !== session || this.state.isHost || !Number.isSafeInteger(questionId) || questionId < 1) return;
+    if (rematch) keepPreviousAnswer(questionId, this.state.studentStats[session.userId]?.answers ?? {}, this.pending, this.revision + 1);
     this.pending[String(questionId)] = { value, revision: ++this.revision };
     this.persistPending();
     this.schedule(600 + Math.floor(Math.random() * 900));

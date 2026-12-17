@@ -1,3 +1,5 @@
+import { Send } from 'lucide';
+import { icon as lucideIcon } from '../../shared/icon.ts';
 import { readJson, writeJson } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
@@ -73,7 +75,7 @@ export function renderBatchControlBarHtml(
         </div>
         <div class="room-announcement-box">
           <input type="text" id="batchAnnouncementInput" class="room-form-input" maxlength="280" placeholder="Seçili sınıflara toplu duyuru…" aria-label="Toplu duyuru" autocomplete="off">
-          <button type="button" class="btn-send-announcement" data-batch-action="send-announcement" aria-label="Toplu duyuru gönder" title="Gönder" ${dis}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/></svg></button>
+          <button type="button" class="btn-send-announcement" data-batch-action="send-announcement" aria-label="Toplu duyuru gönder" title="Gönder" ${dis}>${lucideIcon(Send, 18)}</button>
         </div>
       `;
 

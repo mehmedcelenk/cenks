@@ -1,14 +1,16 @@
+import { ChartColumn, Eye, Pencil, Play, Target } from 'lucide';
+import { icon as lucideIcon } from '../../shared/icon.ts';
 import { notifyStateChange, onStateChange, state as appState } from '../../app/state.ts';
 import { canUseInstitutionalFeature } from '../../shared/entitlements.ts';
 import { registerCardHook, type CardHook } from '../booklet/card-hooks.ts';
 import { hasQuestionDrawing, initQuestionDrawingFeature } from './question-drawing.ts';
 import { roomService } from './room-service.ts';
 
-const svgEye = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>`;
-const svgTarget = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>`;
-const svgChart = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="10" width="3" height="7"/><rect x="10.5" y="6" width="3" height="11"/><rect x="16" y="13" width="3" height="4"/></svg>`;
-const svgPen = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
-const svgPlay = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+const svgEye = lucideIcon(Eye, 15);
+const svgTarget = lucideIcon(Target, 15);
+const svgChart = lucideIcon(ChartColumn, 15);
+const svgPen = lucideIcon(Pencil, 15);
+const svgPlay = lucideIcon(Play, 15);
 
 const hostRevealHook: CardHook = {
   toolbar(q) {

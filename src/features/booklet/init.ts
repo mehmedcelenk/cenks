@@ -39,6 +39,7 @@ export function initBooklet(): void {
       if (view === 'questions' || view === 'notes') setContentViewMode(view);
     },
     'set-unified-mode': el => {
+      if (el.closest('#profileScreen')) document.getElementById('btnCloseProfileScreen')?.click();
       const mode = el.dataset.mode;
       if (mode === 'all' || mode === 'rematch' || mode === 'review' || mode === 'starred' || mode === 'notes'
         || mode === 'institution' || mode === 'room') {

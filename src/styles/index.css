@@ -43,15 +43,15 @@
 @import './responsive.css';
 @import './bottom-nav.css';
 @import './bottom-nav-positions.css';
-@import './bottom-nav-overlays.css';
 
 @import './question-aids.css';
 
 @import './variant-mode.css';
 @import './youtube-feed.css';
-@import './ai-assistant.css';
 @import './app-update.css';
 @import './compat-fallbacks.css';
+@import './study-controls.css';
+@import './classroom-mobile.css';
 
 input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select:focus, select:focus-visible {
   outline: none !important;

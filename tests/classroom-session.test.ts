@@ -175,3 +175,20 @@ test('cihaz depolaması başarısız ve bağlantı yoksa gönderilmemiş cevapla
     Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: original });
   } finally { service.disconnect(); }
 }));
+
+test('rövanş önceki yanlışları korur, tekrar gönderim sayıyı artırmaz', () => withClassroom(async f => {
+  const service = new RoomService(false);
+  try {
+    await service.joinRoom({ name: '12-A' });
+    service.logStudentAnswer(101, false);
+    service.logStudentAnswer(101, false, true);
+    await service.refresh();
+    service.logStudentAnswer(101, true, true);
+    await service.refresh();
+    await service.refresh();
+    const student = service.getState().studentStats[f.auth.user.id];
+    assert.equal(student.answers[101], true);
+    assert.equal(student.incorrectCount, 2);
+    assert.equal(student.correctCount, 1);
+  } finally { service.disconnect(); }
+}));

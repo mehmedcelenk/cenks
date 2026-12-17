@@ -67,7 +67,7 @@ function renderSkyRankCard(): void {
       <ul class="sky-ladder" aria-label="7 Sema Katmanı">
         ${ladderHtml}
       </ul>
-      <p class="sky-card-hint">Yıldızlar sema dereceni yükseltir. Doğru cevap yıldız kazandırır; Rövanşta yarısı verilir. Puanlar yapay zekâ yardımında kullanılır.</p>
+      <p class="sky-card-hint">Yıldızlar sema dereceni yükseltir. Doğru cevap yıldız kazandırır. Rövanşta yarısı verilir.</p>
     </section>
   `;
 }

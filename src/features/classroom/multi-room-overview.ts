@@ -2,12 +2,13 @@ import { ensureFreshSession } from '../../app/auth-bridge.ts';
 import { callSupabaseRpc } from '../../data/supabase-rpc.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { KICK_SVG } from '../../shared/icons.ts';
-import { buildExitReportInBounds, DEFAULT_ALLOWANCE_MIN, SEVERITY_RANK, type BreakInterval, type StudentExitSummary } from './exit-report.ts';
+import { buildExitReportInBounds, getAllowanceMs, type ExitRule, SEVERITY_RANK, type BreakInterval, type StudentExitSummary } from './exit-report.ts';
 import { renderFeedRowHtml } from './feed-meta.ts';
 import { renderStudentStatRowHtml } from './leaderboard-view.ts';
 import type { FeedEventType, RoomState } from './types.ts';
 
 export interface RoomControlSettings {
+  readonly exitRules?: Record<string, ExitRule>;
   readonly allowanceMin?: number;
   readonly reportResetAt?: number;
   readonly breakUntil?: number | null;
@@ -83,7 +84,7 @@ function buildBatchReports(
   for (const [roomId, bucket] of byRoom) {
     const cfg = getSettings?.(roomId) ?? {};
     const resetAt = cfg.reportResetAt ?? 0;
-    const allowanceMs = Math.max(1, cfg.allowanceMin ?? DEFAULT_ALLOWANCE_MIN) * 60_000;
+    const allowanceMs = getAllowanceMs(cfg.allowanceMin);
     const breaks: BreakInterval[] = cfg.breakUntil && cfg.breakUntil > resetAt
       ? [{ from: Math.max(resetAt, cfg.breakUntil - 10 * 60_000), to: cfg.breakUntil }]
       : [];
@@ -109,7 +110,7 @@ function buildBatchReports(
       connection: 'connected', error: null, participantCount: bucket.members.length,
       focusQuestionId: null, studentStats, feedItems: reportEvents, reportEvents, announcement: null,
     };
-    for (const row of buildExitReportInBounds(fakeState, resetAt, now, allowanceMs, true, breaks)) {
+    for (const row of buildExitReportInBounds(fakeState, resetAt, now, allowanceMs, true, breaks, cfg.exitRules)) {
       result.set(`${roomId}:${row.userId}`, row);
     }
   }

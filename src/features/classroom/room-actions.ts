@@ -68,3 +68,18 @@ export function scrollToQuestionCard(questionId: number): void {
   card.classList.add('is-focus-highlight');
   setTimeout(() => card.classList.remove('is-focus-highlight'), 2200);
 }
+
+export async function resetRoomMemberAnswers(targetUserId: string): Promise<void> {
+  const room = roomService.getState();
+  const member = room.studentStats[targetUserId];
+  if (!room.roomId || !room.isHost || !member || member.isHost) return;
+  if (!window.confirm(`${member.name} için bu sınıftaki doğru ve yanlış sayıları sıfırlansın mı?`)) return;
+  const auth = await ensureFreshSession();
+  if (!auth) throw new Error('Oturumunuz sona erdi.');
+  await classroomRpc(auth, 'reset_room_member_answers', {
+    p_room_id: room.roomId,
+    p_target_user_id: targetUserId,
+  });
+  await roomService.refresh(false, true);
+  showRoomToast('Sayaç sıfırlandı', 'Kişisel çalışma geçmişi korundu.');
+}

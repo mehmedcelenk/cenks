@@ -1,5 +1,5 @@
 import { registerActions } from '../../app/actions.ts';
-import { closePdfDialog, executePdfPrint, openPdfDialog } from './print.js';
+import { closePdfDialog, executePdfPrint, openPdfDialog } from './print.ts';
 
 let initialized = false;
 

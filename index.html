@@ -60,27 +60,23 @@
   <!-- 3. ÇALIŞMA EKRANI ALT GEZİNME ÇUBUĞU                     -->
   <!-- ========================================================= -->
   <nav class="bottom-navigation" aria-label="Çalışma menüsü">
-    <button type="button" class="bottom-nav-setup-signout" id="btnSetupSignout" data-action="setup-skip-courses" title="Sonra Seç"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg><span>Sonra Seç</span></button>
+    <button type="button" class="bottom-nav-setup-signout" id="btnSetupSignout" data-action="setup-skip-courses" title="Sonra Seç"><i data-nav-icon="ChevronRight" aria-hidden="true"></i><span>Sonra Seç</span></button>
     <button type="button" class="bottom-nav-home" data-action="welcome-home" title="Ana Sayfa">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
-      <span class="bottom-nav-label">Ana Sayfa</span>
-    </button>
-    <button type="button" class="bottom-nav-subject" id="topCenterBadge" data-action="open-subject-drawer" title="Ders Seç" aria-label="Ders Seç">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span class="badge-text" id="badgeMainText" hidden></span>
+      <span data-nav-icon="home" aria-hidden="true"></span>
+      <span class="bottom-nav-label">EV</span>
     </button>
     <div class="top-unified-pill" id="topUnifiedPill">
       <button type="button" class="btn-top-unified btn-top-unified-trigger" id="btnUnifiedTrigger" data-action="toggle-unified-dropdown" data-mode="all" title="Kayıtlar: Rövanş, Kayıtlı ve Kurs">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/><line x1="8" y1="9" x2="10" y2="9"/></svg>
+        <i data-nav-icon="FileText" aria-hidden="true"></i>
         <span class="top-unified-label">Kayıtlar</span>
       </button>
     </div>
     <button type="button" class="top-room-pill" id="topRoomPill" data-action="welcome-open-online" title="Sınıf">
       <span class="room-nav-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span data-nav-icon="room" aria-hidden="true"></span>
         <span class="room-dot"></span>
       </span>
-      <span class="bottom-nav-label">Çevrim İçi</span>
+      <span class="bottom-nav-label">ODA</span>
       <span class="room-pill-text">Çevrim İçi</span>
     </button>
   <div class="floating-console-container">
@@ -89,27 +85,20 @@
       <button type="button" class="profile-menu-header" id="btnOpenProfileScreen" data-action="open-profile-screen" title="Profili aç">
         <span class="auth-status-dot is-online" aria-hidden="true"></span>
         <span class="auth-status-name" id="authUserNameDisplay">Kullanıcı</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:0.75;flex:none;" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <i data-nav-icon="ChevronRight" aria-hidden="true"></i>
       </button>
       <nav class="console-welcome-actions" aria-label="Seçenekler menüsü">
-        <button type="button" class="console-nav-action" data-guest-only data-action="welcome-open-auth" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span>Hesabımla Giriş Yap</span></button>
+        <button type="button" class="console-nav-action" data-guest-only data-action="welcome-open-auth" hidden><i data-nav-icon="LogIn" aria-hidden="true"></i><span>Hesabımla Giriş Yap</span></button>
         <details class="console-nav-group" id="consoleGroupAppearance"><summary class="console-nav-action console-nav-group-toggle">Ayarlar</summary><div class="console-nav-group-items">
-        <div class="console-dock-pos-bar" role="group" aria-label="Menü konumu ve gizleme">
-          <button type="button" class="console-dock-pos-btn" data-action="set-dock-position" data-pos="left" title="Sola sabitle" aria-label="Sola sabitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
-          <button type="button" class="console-dock-pos-btn" data-action="set-dock-position" data-pos="top" title="Üste sabitle" aria-label="Üste sabitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-          <button type="button" class="console-dock-pos-btn is-active" data-action="set-dock-position" data-pos="bottom" title="Alta sabitle" aria-label="Alta sabitle" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M18 13l-6 6-6-6"/></svg></button>
-          <button type="button" class="console-dock-pos-btn" data-action="set-dock-position" data-pos="right" title="Sağa sabitle" aria-label="Sağa sabitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <button type="button" class="console-dock-pos-btn" data-action="toggle-dock-collapse" title="Menüyü gizle" aria-label="Menüyü gizle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
-        </div>
-        <button type="button" class="console-nav-action" data-action="toggle-booklet-view" id="btnToggleBookletView" title="Test Görünümü (Açık / Tam Ekran)" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16"/></svg><span>Test Görünümü: Açık</span></button>
-        <button type="button" class="console-nav-action" data-action="cycle-column-count" id="btnConsoleColumnCycle" title="Sütun Düzeni (1-4)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg><span>Sütun Düzeni</span></button>
-        <button type="button" class="console-nav-action" data-action="cycle-zoom-level" id="btnConsoleZoomCycle" title="Yazı Boyutu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg><span>Yazı Boyutu</span></button>
+        <button type="button" class="console-nav-action" data-action="toggle-booklet-view" id="btnToggleBookletView" title="Test Görünümü (Açık / Tam Ekran)" aria-pressed="true"><i data-nav-icon="PanelsTopLeft" aria-hidden="true"></i><span>Test Görünümü: Açık</span></button>
+        <button type="button" class="console-nav-action" data-action="cycle-column-count" id="btnConsoleColumnCycle" title="Sütun Düzeni (1-4)"><i data-nav-icon="Columns2" aria-hidden="true"></i><span>Sütun Düzeni</span></button>
+        <button type="button" class="console-nav-action" data-action="cycle-zoom-level" id="btnConsoleZoomCycle" title="Yazı Boyutu"><i data-nav-icon="Type" aria-hidden="true"></i><span>Yazı Boyutu</span></button>
         </div></details>
         <details class="console-nav-group" id="consoleGroupTools"><summary class="console-nav-action console-nav-group-toggle">Araçlar</summary><div class="console-nav-group-items">
         <div class="console-icon-tools-row" role="group" aria-label="Hızlı araçlar">
-          <button type="button" class="console-icon-only-btn" id="btnScreenPen" data-action="toggle-screen-pen" title="Akıllı Tahta Kalemi" aria-label="Akıllı Tahta Kalemi" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
-          <button type="button" class="console-icon-only-btn" data-action="open-pdf-dialog" title="PDF / Yazdır" aria-label="PDF / Yazdır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg></button>
-          <button type="button" class="console-icon-only-btn" data-action="open-site-qr" title="Karekod Göster" aria-label="Karekod Göster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg></button>
+          <button type="button" class="console-icon-only-btn" id="btnScreenPen" data-action="toggle-screen-pen" title="Akıllı Tahta Kalemi" aria-label="Akıllı Tahta Kalemi"><span data-nav-icon="pen" aria-hidden="true"></span>Kalem</button>
+          <button type="button" class="console-icon-only-btn" data-action="open-pdf-dialog" title="PDF / Yazdır" aria-label="PDF / Yazdır"><span data-nav-icon="print" aria-hidden="true"></span>Yazdır</button>
+          <button type="button" class="console-icon-only-btn" data-action="open-site-qr" title="Karekod Göster" aria-label="Karekod Göster"><span data-nav-icon="qr" aria-hidden="true"></span>Karekod</button>
         </div>
         </div></details>
       </nav>
@@ -118,13 +107,17 @@
     <!-- Seçenekler Butonu -->
     <button type="button" class="btn-square-console" id="btnMasterConsole" data-action="toggle-console-menu" title="Seçenekler" aria-label="Seçenekler" aria-expanded="false" aria-controls="consoleMenuPopup">
       <span class="console-btn-icon-wrap" aria-hidden="true">
-        <svg class="bottom-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg>
+        <span data-nav-icon="settings" aria-hidden="true"></span>
         <span class="console-room-dot"></span>
       </span>
-      <span class="bottom-nav-label">Seçenekler</span>
+      <span class="bottom-nav-label">AYAR</span>
     </button>
   </div>
-    <button type="button" class="bottom-nav-collapse" id="btnDockCollapse" data-action="toggle-dock-collapse" title="Menüyü Göster" aria-label="Menüyü Göster" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9" opacity=".35"/></svg></button>
+    <button type="button" class="bottom-nav-subject" id="topCenterBadge" data-action="open-subject-drawer" title="Ders Seç" aria-label="Ders Seç">
+      <span data-nav-icon="courses" aria-hidden="true"></span>
+      <span class="badge-text" id="badgeMainText" hidden></span>
+      <span class="bottom-nav-label">DERS</span>
+    </button>
   </nav>
 
   <!-- ========================================================= -->
@@ -139,7 +132,7 @@
 
       <!-- RÖVANŞ / KİTAPLIK MODU AKTİFKEN GÖRÜNEN PASİF BİLGİ KARTI -->
       <div id="drawerLibraryActiveBanner" style="display:none;" class="drawer-library-banner">
-        <div class="library-banner-icon"><svg class="revans-flame" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+        <div class="library-banner-icon"><i data-nav-icon="Flame" aria-hidden="true"></i></div>
         <div class="library-banner-title">Rövanş Modu Aktif</div>
         <div class="library-banner-desc">
           Rövanş ve kaydedilen sorular tüm branşlardan karışık olarak sunulur. Bu moddayken branş ve konu seçimi kilitlidir.
@@ -178,7 +171,16 @@
   <!-- ========================================================= -->
   <div class="pdf-dialog-overlay" id="pdfDialogOverlay" data-action="close-pdf-dialog" data-action-self="true">
     <div class="pdf-dialog-card">
-      <div class="pdf-dialog-title">🖨️ PDF & Yazdırma Seçenekleri</div>
+      <div class="pdf-dialog-title">Yazdırma ayarları</div>
+      <label class="print-setting">Sütun sayısı
+        <select id="printColumns"><option>1</option><option selected>2</option><option>3</option></select>
+      </label>
+      <label class="print-setting">Yazı boyutu (pt)
+        <select id="printSize"><option>10</option><option selected>12</option><option>14</option><option>16</option></select>
+      </label>
+      <label class="print-setting" id="printKeyGroup" hidden>Cevap anahtarı
+        <input type="checkbox" id="printKey" checked>
+      </label>
 
       <div class="pdf-opt-group" id="pdfEnglishOptGroup" style="display:none;">
         <div class="pdf-opt-group-title">İngilizce Seçenekleri:</div>

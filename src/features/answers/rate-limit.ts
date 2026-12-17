@@ -2,15 +2,14 @@ import { onStateChange } from '../../app/state.ts';
 import { remove } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 
-const DEBOUNCE_MS = 300; // Kazara ardışık çift tıklamaları önleme eşiği
-const CROSS_QUESTION_MS = 2000; // Farklı sorular arası seri spam tarama eşiği
+import { SAME_QUESTION_MS, CROSS_QUESTION_MS } from "../../shared/answer-timing.ts";
 let lastInteractionAt = 0;
 let lastInteractedQid: number | null = null;
 
 export function canMarkAnswer(qid: number, _sourceEl?: Element | null): boolean {
   if (typeof document === 'undefined') return true;
   const now = Date.now();
-  const minGap = (lastInteractedQid !== null && lastInteractedQid !== qid) ? CROSS_QUESTION_MS : DEBOUNCE_MS;
+  const minGap = (lastInteractedQid !== null && lastInteractedQid !== qid) ? CROSS_QUESTION_MS : SAME_QUESTION_MS;
 
   if (now - lastInteractionAt < minGap) {
     return false;

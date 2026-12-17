@@ -74,17 +74,20 @@ function renderInlineCourseRows(ctx: SetupContext): string {
     const hasAny = entries.some(e => ctx.selectedCourses.has(e.ders));
     const chips = entries.map(entry => {
       const active = ctx.selectedCourses.has(entry.ders);
-      return `<button type="button" class="rp-chip ${active ? 'is-selected' : ''}" data-action="toggle-responsible-course" data-ders="${escapeHtml(entry.ders)}" aria-pressed="${active}" style="min-width:30px;height:30px;padding:0 8px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">${escapeHtml(entry.termOrder === null ? entry.shortName : String(entry.termOrder))}</button>`;
+      return `<button type="button" class="rp-chip ${active ? 'is-selected' : ''}" data-action="toggle-responsible-course" data-ders="${escapeHtml(entry.ders)}" aria-pressed="${active}">${escapeHtml(entry.termOrder === null ? entry.shortName : String(entry.termOrder))}</button>`;
     }).join('');
-    return `<div class="rp-program-btn ${hasAny ? 'active is-active' : ''}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 12px;cursor:default;box-sizing:border-box;"><span style="font-weight:600;font-size:13.5px;flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(subject.name)}</span><div style="display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap;flex-shrink:0;">${chips}</div></div>`;
+    return `<div class="course-terms ${hasAny ? 'has-selection' : ''}" role="group" aria-label="${escapeHtml(subject.name)}">
+      <strong>${escapeHtml(subject.name)}</strong>
+      <div>${chips}</div>
+    </div>`;
   }).join('');
   return `<div class="rp-list" style="display:flex;flex-direction:column;gap:8px;width:100%;">${rows}</div>`;
 }
 
-export function renderInlineProfileEditor(ctx: SetupContext): string {
-  return `<div class="ps-inline-editor"><h3>Program</h3>${SETUP_STEPS[0]?.render(ctx) ?? ''}
+export function renderInlineProfileEditor(ctx: SetupContext, changed = false): string {
+  return `<div class="ps-inline-editor"><h3>Sınav</h3>${SETUP_STEPS[0]?.render(ctx) ?? ''}
     <h3>Dersler</h3><p class="ps-lead">Sorumlu olduğun dersleri ve dönemleri seç.</p>
     ${renderInlineCourseRows(ctx)}
     <footer class="ps-footer"><button type="button" class="rp-clear-btn" data-action="cancel-profile-edit-mode">İptal</button>
-    <button type="button" class="rp-save-btn" id="btnSaveResponsibleCourses" data-action="save-responsible-courses" ${termsValid(ctx) ? '' : 'disabled'}>Kaydet</button></footer></div>`;
+    <button type="button" class="rp-save-btn floating-save" ${changed ? '' : 'hidden'} id="btnSaveResponsibleCourses" data-action="save-responsible-courses" ${termsValid(ctx) ? '' : 'disabled'}>Kaydet</button></footer></div>`;
 }

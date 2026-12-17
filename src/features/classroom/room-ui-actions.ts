@@ -1,9 +1,10 @@
+import { editStudentExits } from './student-exits.ts';
 import { registerActions, runAction } from '../../app/actions.ts';
 import { toggleQuestionChoiceDist } from './choice-dist.ts';
 import { closeMiniRoomQr, toggleMiniRoomQr } from './mini-qr.ts';
 import { disableRoomPushNotifications, enableRoomPushNotifications, isPushSubscribed } from './push-notifications.ts';
 import { cycleQuestionDrawingReplay, toggleQuestionDrawEditor } from './question-drawing.ts';
-import { focusRoomOnQuestion, jumpToNextUnsolvedQuestion, kickRoomMember, setRoomMemberHost } from './room-actions.ts';
+import { focusRoomOnQuestion, jumpToNextUnsolvedQuestion, kickRoomMember, resetRoomMemberAnswers, setRoomMemberHost } from './room-actions.ts';
 import { closeRoomQrDialog, showRoomQrDialog } from './room-qr.ts';
 import { roomService } from './room-service.ts';
 import { markOrgRoomLeft } from './org-auto-join.ts';
@@ -48,6 +49,12 @@ export function setupRoomEvents(deps: RoomUiActionDeps): void {
     'switch-room-tab': el => deps.switchTab(el.dataset.tab || 'feed'),
     'open-room-qr': () => { const s = roomService.getState(); if (s.roomId) void showRoomQrDialog(s.roomId, s.roomName); },
     'toggle-mini-room-qr': () => { const s = roomService.getState(); if (s.roomId) void toggleMiniRoomQr(s.roomId, s.roomName); },
+    'room-allow-exit': el => editStudentExits(el, false),
+    'room-reset-exits': el => editStudentExits(el, true),
+    'room-reset-member': el => {
+      const uid = el.dataset.targetUserId;
+      if (uid) return deps.runRoomAction(el, () => resetRoomMemberAnswers(uid));
+    },
     'room-kick-member': el => { const uid = el.dataset.targetUserId; if (uid) return deps.runRoomAction(el, () => kickRoomMember(uid)); },
     'room-toggle-host': el => { const uid = el.dataset.targetUserId; if (uid) return deps.runRoomAction(el, () => setRoomMemberHost(uid, el.dataset.nextHost === 'true')); },
     'room-focus-question': el => { const qid = Number(el.dataset.qid); if (Number.isSafeInteger(qid)) return deps.runRoomAction(el, () => focusRoomOnQuestion(qid)); },

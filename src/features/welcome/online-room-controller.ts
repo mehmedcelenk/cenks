@@ -63,6 +63,7 @@ export function initOnlineRoomController(actions: OnlineRoomActions): void {
   onStateChange('organization:changed', () => { if (!modal.hidden) renderOrganization(); });
   onStateChange('classroom:rooms-changed', () => { if (!modal.hidden) void refreshOpenRooms(); });
   onStateChange('welcome:home', closeOnlineRoomModal);
+  onStateChange('subjects:drawer-opened', closeOnlineRoomModal);
   onStateChange('study:changed', closeOnlineRoomModal);
   onStateChange('booklet:refresh', closeOnlineRoomModal);
   document.addEventListener?.('profile-screen:opening', closeOnlineRoomModal);

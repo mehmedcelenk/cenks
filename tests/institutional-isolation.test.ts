@@ -169,3 +169,21 @@ test('canAcceptRoomAnswerEvent canlı sınıfta hızlı spam ve aynı soru tekra
   assert.equal(canAcceptRoomAnswerEvent(2, t0 + ROOM_ANSWER_COOLDOWN_MS), true);
   resetRoomAnswerGuard();
 });
+
+test('rövanş sınıf kaydını hız sınırını koruyarak günceller', () => {
+  resetRoomAnswerGuard();
+  assert.equal(canAcceptRoomAnswerEvent(21, 1000), true);
+  assert.equal(canAcceptRoomAnswerEvent(21, 1100, true), false);
+  assert.equal(canAcceptRoomAnswerEvent(21, 1350, true), true);
+  assert.equal(canAcceptRoomAnswerEvent(22, 1800, true), false);
+  assert.equal(canAcceptRoomAnswerEvent(21, 3100, true), true);
+  assert.equal(canAcceptRoomAnswerEvent(21, 5500), false);
+  resetRoomAnswerGuard();
+});
+
+test('ekranda kabul edilen dokuzuncu cevap da oturuma gider', () => {
+  resetRoomAnswerGuard();
+  for (let id = 1; id <= 9; id++)
+    assert.equal(canAcceptRoomAnswerEvent(id, id * 2200, true), true);
+  resetRoomAnswerGuard();
+});

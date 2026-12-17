@@ -77,14 +77,15 @@ export function initFocusTracker(): void {
   if (initialized || typeof document === 'undefined') return;
   initialized = true;
 
+  let currentRoom: string | null = null;
   roomService.subscribe(room => {
-    const inRoom = Boolean(room.roomId);
-    if (!inRoom) {
-      isIdle = false;
-    } else {
-      lastInteractionAt = Date.now();
-    }
-    void syncWakeLock(inRoom);
+    // Sunucudan gelen rutin güncelleme öğrenci etkileşimi değildir.
+    if (room.roomId === currentRoom) return;
+    currentRoom = room.roomId;
+    isIdle = false;
+    isAway = Boolean(currentRoom && document.hidden);
+    lastInteractionAt = Date.now();
+    void syncWakeLock(Boolean(currentRoom));
   });
 
   document.addEventListener('visibilitychange', () => {

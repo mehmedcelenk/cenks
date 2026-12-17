@@ -3,18 +3,17 @@ import {
   type AnswerMarkedPayload,
   type AnswerRevokedPayload,
 } from '../../app/state.ts';
+import { SAME_QUESTION_MS, CROSS_QUESTION_MS } from '../../shared/answer-timing.ts';
 import { roomService } from './room-service.ts';
 
 const STREAK_MILESTONES = new Set([3, 5, 10, 15, 20]);
-export const ROOM_ANSWER_COOLDOWN_MS = 2000;
-export const ROOM_BURST_WINDOW_MS = 30_000;
-export const ROOM_BURST_MAX = 8;
+export const ROOM_ANSWER_COOLDOWN_MS = CROSS_QUESTION_MS;
 
 let initialized = false;
 let currentStreak = 0;
 let lastAnswerEventAt = 0;
+let lastQuestionId: number | null = null;
 const loggedQuestionIds = new Set<number>();
-const recentEventTimestamps: number[] = [];
 const revealedQuestionIds = new Set<number>();
 
 function isAnswerMarkedPayload(value: unknown): value is AnswerMarkedPayload {
@@ -28,17 +27,14 @@ function isAnswerRevokedPayload(value: unknown): value is AnswerRevokedPayload {
   return Number.isSafeInteger((value as Partial<AnswerRevokedPayload>).qid);
 }
 
-/** Canlı sınıfta hızlı/tekrarlı cevap spam'ini ve burst hilesini engeller. */
-export function canAcceptRoomAnswerEvent(qid: number, now = Date.now()): boolean {
-  if (loggedQuestionIds.has(qid)) return false;
+/** Canlı sınıfta hızlı/tekrarlı cevap spam'ini ve çift kaydı engeller. */
+export function canAcceptRoomAnswerEvent(qid: number, now = Date.now(), rematch = false): boolean {
+  if (!rematch && loggedQuestionIds.has(qid)) return false;
   if (revealedQuestionIds.has(qid)) return false;
-  if (lastAnswerEventAt > 0 && now - lastAnswerEventAt < ROOM_ANSWER_COOLDOWN_MS) return false;
-  while (recentEventTimestamps.length > 0 && now - recentEventTimestamps[0] > ROOM_BURST_WINDOW_MS) {
-    recentEventTimestamps.shift();
-  }
-  if (recentEventTimestamps.length >= ROOM_BURST_MAX) return false;
+  const gap = rematch && lastQuestionId === qid ? SAME_QUESTION_MS : ROOM_ANSWER_COOLDOWN_MS;
+  if (lastQuestionId !== null && now - lastAnswerEventAt < gap) return false;
+  lastQuestionId = qid;
   loggedQuestionIds.add(qid);
-  recentEventTimestamps.push(now);
   lastAnswerEventAt = now;
   return true;
 }
@@ -50,8 +46,8 @@ export function markRoomQuestionRevealed(qid: number): void {
 export function resetRoomAnswerGuard(): void {
   currentStreak = 0;
   lastAnswerEventAt = 0;
+  lastQuestionId = null;
   loggedQuestionIds.clear();
-  recentEventTimestamps.length = 0;
   revealedQuestionIds.clear();
 }
 
@@ -60,12 +56,16 @@ export function initRoomAnswerEvents(): void {
   initialized = true;
   onStateChange('study:changed', resetRoomAnswerGuard);
   onStateChange('auth:signout', resetRoomAnswerGuard);
-  roomService.subscribe(room => { if (!room.roomId) resetRoomAnswerGuard(); });
+  let activeRoom: string | null = null;
+  roomService.subscribe(room => {
+    if (room.roomId !== activeRoom) resetRoomAnswerGuard();
+    activeRoom = room.roomId;
+  });
 
   onStateChange('answer:marked', (payload) => {
     if (!isAnswerMarkedPayload(payload)) return;
     if (!roomService.getState().roomId) return;
-    if (!canAcceptRoomAnswerEvent(payload.qid)) return;
+    if (!canAcceptRoomAnswerEvent(payload.qid, Date.now(), payload.isRematch)) return;
     if (!payload.isReview) {
       if (payload.isCorrect) {
         currentStreak += 1;
@@ -74,7 +74,7 @@ export function initRoomAnswerEvents(): void {
         currentStreak = 0;
       }
     }
-    roomService.logStudentAnswer(payload.qid, payload.isCorrect);
+    roomService.logStudentAnswer(payload.qid, payload.isCorrect, payload.isRematch);
   }, 20);
   onStateChange('answer:revoked', (payload) => {
     if (isAnswerRevokedPayload(payload)) {

@@ -1,90 +1,95 @@
 import { test, expect } from '@playwright/test';
 import { isolateRemoteData } from './fixtures/network.js';
 
-for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 700 }]) {
-  test(`dock positions fit and persist at ${viewport.width}px`, async ({ page }) => {
-    await page.setViewportSize(viewport);
+for (const width of [320, 1280]) {
+  test(`Sabit alt menü ve profil • ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
     await isolateRemoteData(page);
+    await page.addInitScript(() => {
+      localStorage.setItem('aol_dock_position_v1', 'left');
+      localStorage.setItem('aol_dock_collapsed_v1', 'true');
+    });
     await page.goto('/');
-    await page.locator('[data-action="welcome-enter-guest"]').click();
-    await page.locator('#btnUnifiedTrigger').click();
-    await page.locator('#btnBottomQuestions').click();
-    await expect(page.locator('.booklet-question').first()).toBeVisible();
     const nav = page.locator('.bottom-navigation');
-    await expect(page.locator('#unifiedDropdownMenu #btnBottomQuestions')).toHaveCount(1);
-    for (const dark of [false, true]) {
-      await page.evaluate(value => document.body.classList.toggle('dark-mode', value), dark);
-      const colors = await page.locator('#btnUnifiedTrigger svg').evaluate(el => ({
-        stroke: getComputedStyle(el).stroke, fill: getComputedStyle(el).fill,
-        color: getComputedStyle(el).color,
-      }));
-      expect(colors.stroke).toBe(colors.color);
-      expect(colors.fill).toBe('none');
-      await expect(page.locator('#btnUnifiedTrigger svg polyline')).toHaveAttribute('points', '14 2 14 8 20 8');
-      await expect(page.locator('#btnUnifiedTrigger svg')).not.toHaveAttribute('width');
-      await expect(page.locator('#btnUnifiedTrigger svg')).not.toHaveAttribute('height');
-    }
-    const menu = page.locator('#consoleMenuPopup');
-    const button = page.locator('#btnConsoleDockPosition');
-    const checkBox = async locator => {
-      const box = await locator.boundingBox();
-      expect(box.x).toBeGreaterThanOrEqual(0);
-      expect(box.y).toBeGreaterThanOrEqual(0);
-      expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
-      expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
-      const rail = await nav.boundingBox();
-      expect(box.x >= rail.x + rail.width || box.x + box.width <= rail.x || box.y >= rail.y + rail.height || box.y + box.height <= rail.y).toBe(true);
-    };
-    await page.locator('#btnMasterConsole').click();
-    await page.locator('#consoleGroupAppearance > summary').click();
-    for (const [position, label] of [['left', 'Sol'], ['top', 'Üst'], ['right', 'Sağ'], ['bottom', 'Alt']]) {
-      await button.click();
-      await expect(menu).toHaveClass(/open/);
-      await expect(page.locator('body')).toHaveAttribute('data-dock-position', position);
-      await expect(button).toContainText(`Menü Konumu: ${label}`);
-      const box = await nav.boundingBox();
-      expect(['left', 'right'].includes(position) ? box.height > box.width : box.width > box.height).toBe(true);
-      await checkBox(menu);
-      const targets = await nav.locator(':scope > button:visible, #btnUnifiedTrigger:visible, #btnMasterConsole:visible').evaluateAll(els => els.map(el => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height })));
-      expect(targets.every(target => target.width >= 44 && target.height >= 44)).toBe(true);
-      if (position === 'top') {
-        const badge = await page.locator('.top-center-badge-container').boundingBox();
-        expect(badge.y).toBeGreaterThanOrEqual(box.y + box.height);
-      }
-      await page.locator('#btnMasterConsole').click();
-      await page.locator('#btnUnifiedTrigger').click();
-      await expect(page.locator('#unifiedDropdownMenu')).toHaveClass(/is-open/);
-      await checkBox(page.locator('#unifiedDropdownMenu'));
-      await page.locator('#btnUnifiedTrigger').click();
-      const collapse = page.locator('#btnDockCollapse');
-      await collapse.click();
-      await expect(collapse).toHaveAttribute('aria-expanded', 'false');
-      await expect(nav.locator(':scope > :visible')).toHaveCount(1);
-      const collapsedBox = await nav.boundingBox();
-      expect(collapsedBox.width).toBe(44);
-      expect(collapsedBox.height).toBe(44);
-      await collapse.click();
-      await expect(collapse).toHaveAttribute('aria-expanded', 'true');
-      await page.locator('#btnMasterConsole').click();
-    }
-    await button.click();
-    await page.reload();
-    await expect(page.locator('body')).toHaveAttribute('data-dock-position', 'left');
-    await page.emulateMedia({ media: 'print' });
     await expect(nav).toBeHidden();
-    await expect(menu).toBeHidden();
-    await expect(page.locator('#unifiedDropdownMenu')).toBeHidden();
+    await expect(page.locator('.welcome-org-pro-btn')).toHaveCount(0);
+    await page.locator('#btnGuestContinue').click();
+    await expect(nav.locator('.bottom-nav-label')).toHaveText(['EV', 'ODA', 'AYAR', 'DERS']);
+    const box = await nav.boundingBox();
+    expect(box.y).toBeGreaterThan(640);
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    await expect(nav.locator('[data-action*="dock"]')).toHaveCount(0);
+    await page.locator('#btnMasterConsole').click();
+    await page.locator('#btnOpenProfileScreen').click();
+    await page.getByRole('button', { name: 'Veriler', exact: true }).click();
+    await expect(page.locator('.ps-progress-points')).toBeVisible();
+    await page.getByRole('button', { name: 'Ayarlar', exact: true }).click();
+    await page.locator('[data-action="edit-profile-courses"]').click();
+    await expect(page.locator('#btnSaveResponsibleCourses')).toBeHidden();
+    await page.locator('.course-terms button').first().click();
+    await expect(page.locator('#btnSaveResponsibleCourses')).toBeVisible();
+    expect(await page.locator('.course-terms').evaluateAll(rows =>
+      rows.every(row => row.scrollWidth <= row.clientWidth))).toBe(true);
+    await page.locator('#btnSaveResponsibleCourses').click();
+    await page.locator('#topCenterBadge').click();
+    await expect(page.locator('#drawerOverlay')).toHaveClass(/open/);
+    const covers = page.locator('.book-cover-card');
+    await expect(covers.first()).toBeVisible();
+    expect(await covers.evaluateAll(rows => rows.every(row => {
+      const title = row.querySelector('.book-cover-name').getBoundingClientRect();
+      const num = row.querySelector('.book-cover-num').getBoundingClientRect();
+      return title.right < num.left && Math.abs(title.y - num.y) < 6;
+    }))).toBe(true);
   });
 }
 
-test('auth gate hides the navigation with saved positions', async ({ page }) => {
+test('Mobil kalem, yazdırma ve rövanşta cevap kilidi', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
   await isolateRemoteData(page);
   await page.goto('/');
-  for (const position of ['left', 'top']) {
-    await page.evaluate(value => localStorage.setItem('aol_dock_position_v1', value), position);
-    await page.reload();
-    await expect(page.locator('body')).toHaveAttribute('data-dock-position', position);
-    await page.evaluate(() => document.body.classList.add('auth-gate-active'));
-    await expect(page.locator('.bottom-navigation')).toBeHidden();
-  }
+  await page.locator('#btnGuestContinue').click();
+  await page.locator('.welcome-quick-btn[data-action="bottom-nav-questions"]').click();
+  const card = page.locator('.booklet-question').first();
+  await expect(card).toBeVisible();
+  await expect(card.locator('.q-difficulty-badge')).toHaveCount(0);
+  await page.locator('#btnMasterConsole').click();
+  await page.locator('#consoleGroupTools summary').click();
+  await page.locator('#btnScreenPen').click();
+  await expect(page.locator('.screen-pen-overlay')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.locator('#btnMasterConsole').click();
+  await page.locator('[data-action="open-pdf-dialog"]').click();
+  await expect(page.locator('#printKeyGroup')).toBeHidden();
+  await page.locator('#printColumns').selectOption('3');
+  await page.locator('#printSize').selectOption('14');
+  await page.evaluate(() => { window.print = () => { document.body.dataset.printed = 'yes'; }; });
+  await page.locator('[data-action="execute-pdf-print"]').click();
+  await expect(page.locator('body')).toHaveAttribute('data-printed', 'yes');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('#bookletQuestionBody_1')).toHaveCSS('column-count', '3');
+  await page.emulateMedia({ media: 'screen' });
+  const correct = await card.getAttribute('data-correct');
+  const wrong = card.locator(`.optical-choice-row:not([data-letter="${correct}"])`).first();
+  const confirm = async () => {
+    await wrong.click();
+    await page.waitForTimeout(350);
+    await wrong.click();
+    await expect(card).toHaveAttribute('data-user-status', 'incorrect');
+  };
+  await confirm();
+  await page.locator('.bottom-nav-home').click();
+  await page.locator('.welcome-quick-btn[data-mode="rematch"]').click();
+  await expect(card).toHaveAttribute('data-user-mark', '');
+  await page.waitForTimeout(350);
+  await wrong.click();
+  await expect(card).toHaveAttribute('data-user-status', 'incorrect');
+  const correctRow = card.locator(`.optical-choice-row[data-letter="${correct}"]`);
+  await page.waitForTimeout(350);
+  await correctRow.click();
+  await page.waitForTimeout(350);
+  await correctRow.click();
+  await expect(card).toHaveAttribute('data-user-status', 'incorrect');
+  await expect(card.locator('.revealed-correct')).toHaveCount(0);
+  await expect(card.locator('.single-answer-banner')).toBeHidden();
 });

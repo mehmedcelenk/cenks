@@ -1,4 +1,4 @@
-import { buildExitReportInBounds, getSessionStartMs, type BreakInterval } from './exit-report.ts';
+import { buildExitReportInBounds, getAllowanceMs, DEFAULT_ALLOWANCE_MIN, getSessionStartMs, type BreakInterval } from './exit-report.ts';
 import { renderFeedRowHtml } from './feed-meta.ts';
 import { computeAutoBreakIntervals, isInsideLessonSlots } from './lesson-schedule.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
@@ -38,22 +38,36 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
   const now = Date.now();
   const ctrl = getTeacherControlState();
   const saved = getRoomControlSettings(state.roomId);
-  const effectiveResetAt = Math.max(ctrl.reportResetAt, saved.reportResetAt ?? 0);
-  const effectiveAllowance = saved.allowanceMin ?? ctrl.allowanceMin;
+  const effectiveResetAt = saved.reportResetAt ?? 0;
+  const effectiveAllowance = saved.allowanceMin ?? DEFAULT_ALLOWANCE_MIN;
   const autoBreaks = computeAutoBreakIntervals(getSessionStartMs(state, now), now, ctrl.lessonSlots);
   const batchBreak: BreakInterval[] = saved.breakUntil && saved.breakUntil > effectiveResetAt
     ? [{ from: Math.max(effectiveResetAt, saved.breakUntil - 10 * 60_000), to: saved.breakUntil }]
     : [];
   const allBreaks = [...ctrl.breakIntervals, ...batchBreak, ...autoBreaks];
-  const rows = buildExitReportInBounds(state, effectiveResetAt, now, Math.max(1, effectiveAllowance) * 60_000, true, allBreaks);
+  const rows = buildExitReportInBounds(state, effectiveResetAt, now, getAllowanceMs(effectiveAllowance), true, allBreaks, saved.exitRules);
   const reportMap = new Map(rows.map(r => [r.userId, r]));
 
-  if (list) list.innerHTML = renderLeaderboardHtml(Object.values(state.studentStats), selfUserId, canKick, reportMap);
+  if (list) {
+    const expanded = new Set<string>();
+    const menus = new Set<string>();
+    list.querySelectorAll<HTMLElement>('[data-student-id]').forEach(row => {
+      const id = row.dataset.studentId ?? '';
+      if (row.hasAttribute('open')) expanded.add(id);
+      if (row.querySelector('.stat-more-menu[open]')) menus.add(id);
+    });
+    list.innerHTML = renderLeaderboardHtml(Object.values(state.studentStats), selfUserId, canKick, reportMap);
+    list.querySelectorAll<HTMLElement>('[data-student-id]').forEach(row => {
+      const id = row.dataset.studentId ?? '';
+      if (expanded.has(id)) row.setAttribute('open', '');
+      if (menus.has(id)) row.querySelector('.stat-more-menu')?.setAttribute('open', '');
+    });
+  }
   if (!ctrl.breakActive && ctrl.lessonSlots.length > 0) {
     const statusEl = document.getElementById('roomBreakStatus');
     if (statusEl) statusEl.textContent = isInsideLessonSlots(now, ctrl.lessonSlots) ? 'Ders saatinde' : 'Otomatik teneffüs';
   }
   if (canKick) {
-    bindTeacherSettingsOnce(state.roomId ?? undefined, () => updateTeacherStats(state, selfUserId, canKick));
+    bindTeacherSettingsOnce(state.roomId ?? undefined, effectiveAllowance, () => updateTeacherStats(state, selfUserId, canKick));
   }
 }

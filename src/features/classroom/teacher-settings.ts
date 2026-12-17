@@ -1,3 +1,5 @@
+import { X } from 'lucide';
+import { icon as lucideIcon } from '../../shared/icon.ts';
 import { readJson, writeJson } from '../../app/storage.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
@@ -28,7 +30,10 @@ const controlState: TeacherControlState = {
 
 let breakEndTimer: ReturnType<typeof setTimeout> | null = null;
 let breakTickTimer: ReturnType<typeof setInterval> | null = null;
-let settingsBound = false;
+let boundPanel: HTMLElement | null = null;
+let activeRoomId: string | undefined;
+let refreshStats = () => {};
+let paintAllowance: ((value: number) => void) | undefined;
 
 export function getTeacherControlState(): Readonly<TeacherControlState> {
   return controlState;
@@ -77,6 +82,7 @@ function bindMinuteWheel(el: HTMLElement, getVal: () => number, onChange: (next:
     if (t?.hasAttribute('data-rw-prev')) step(-1);
     else if (t?.hasAttribute('data-rw-next')) step(1);
   });
+  if (el.id === 'roomAllowanceWheel') paintAllowance = render;
   render(getVal());
 }
 
@@ -118,7 +124,7 @@ function bindLessonSlotControls(onRefresh: () => void): void {
   const renderSlots = () => {
     if (!slotsList) return;
     slotsList.innerHTML = controlState.lessonSlots.map((s, i) =>
-      `<span class="room-slot-chip">${escapeHtml(s.from)}–${escapeHtml(s.to)}<button type="button" class="room-slot-chip-del" data-del-slot="${i}" aria-label="Sil"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>`,
+      `<span class="room-slot-chip">${escapeHtml(s.from)}–${escapeHtml(s.to)}<button type="button" class="room-slot-chip-del" data-del-slot="${i}" aria-label="Sil">${lucideIcon(X, 12)}</button></span>`,
     ).join('');
   };
   renderSlots();
@@ -145,17 +151,25 @@ function bindLessonSlotControls(onRefresh: () => void): void {
   });
 }
 
-export function bindTeacherSettingsOnce(roomId: string | undefined, onRefresh: () => void): void {
-  if (settingsBound) return;
-  if (!document.getElementById('roomTabContentSettings')) return;
-  settingsBound = true;
+export function bindTeacherSettingsOnce(roomId: string | undefined, allowance: number, refresh: () => void): void {
+  const panel = document.getElementById('roomTabContentSettings');
+  if (!panel) return;
+  activeRoomId = roomId;
+  refreshStats = refresh;
+  controlState.allowanceMin = allowance;
+  if (boundPanel === panel) {
+    paintAllowance?.(allowance);
+    return;
+  }
+  boundPanel = panel;
+  const onRefresh = () => refreshStats();
 
   const allowWheel = document.getElementById('roomAllowanceWheel');
   const breakWheel = document.getElementById('roomBreakWheel');
   if (allowWheel) {
     bindMinuteWheel(allowWheel, () => controlState.allowanceMin, v => {
       controlState.allowanceMin = v;
-      if (roomId) applyBatchRoomSettings([roomId], { allowanceMin: v });
+      if (activeRoomId) applyBatchRoomSettings([activeRoomId], { allowanceMin: v });
       onRefresh();
     });
   }
@@ -165,7 +179,7 @@ export function bindTeacherSettingsOnce(roomId: string | undefined, onRefresh: (
   document.getElementById('btnResetReportWindow')?.addEventListener('click', () => {
     controlState.reportResetAt = Date.now();
     controlState.breakIntervals = [];
-    if (roomId) applyBatchRoomSettings([roomId], { reportResetAt: controlState.reportResetAt, breakUntil: null });
+    if (activeRoomId) applyBatchRoomSettings([activeRoomId], { reportResetAt: controlState.reportResetAt, breakUntil: null });
     onRefresh();
     const btn = document.getElementById('btnResetReportWindow');
     if (btn) {

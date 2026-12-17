@@ -4,7 +4,15 @@ import type { RoomFeedItem, RoomState } from './types.ts';
 
 export type ReportSeverity = 'good' | 'warn' | 'critical';
 
+export interface ExitRule {
+  resetAt?: number;
+  allowed?: number[];
+}
+
 export interface StudentExitSummary {
+  readonly lastExit?: number;
+  readonly allowed?: boolean;
+  readonly allowanceMs?: number;
   readonly userId: string;
   readonly name: string;
   readonly solvedCount: number;
@@ -31,20 +39,25 @@ export interface ReportRenderOptions {
 }
 
 function effectiveAwayDuration(from: number, to: number, breaks: readonly BreakInterval[], now: number): number {
-  let dur = Math.max(0, to - from);
-  if (dur <= 0 || breaks.length === 0) return dur;
+  let cursor = from;
+  let duration = 0;
   for (const br of breaks) {
-    const bStart = Math.max(from, br.from);
-    const bEnd = Math.min(to, br.to ?? now);
-    if (bEnd > bStart) dur -= (bEnd - bStart);
+    if (br.from >= to) break;
+    duration += Math.max(0, br.from - cursor);
+    cursor = Math.max(cursor, br.to ?? now);
+    if (cursor >= to) return duration;
   }
-  return Math.max(0, dur);
+  return duration + to - cursor;
 }
 
 const HOUR_MS = 60 * 60 * 1000;
 const MIN_AWAY_MS = 3_000;
 const IDLE_REPORT_MS = 5 * 60 * 1000;
 export const DEFAULT_ALLOWANCE_MIN = 5;
+export function getAllowanceMs(minutes = DEFAULT_ALLOWANCE_MIN): number {
+  return minutes === 0 ? Infinity : minutes * 60_000;
+}
+
 export const DEFAULT_ALLOWANCE_MS = DEFAULT_ALLOWANCE_MIN * 60 * 1000;
 export const SEVERITY_RANK: Readonly<Record<ReportSeverity, number>> = { critical: 2, warn: 1, good: 0 };
 
@@ -80,19 +93,6 @@ function evaluateSeverity(
   return 'good';
 }
 
-function buildFlags(exitCount: number, leaveCount: number, totalAwayMs: number, maxAwayMs: number, idleMs: number, currentlyAway: boolean): string[] {
-  const flags: string[] = [];
-  if (idleMs >= IDLE_REPORT_MS) flags.push(`Hiçbir şey yapmadı (${formatDurationTr(idleMs)} hareketsiz)`);
-  if (exitCount >= 4) flags.push(`Sürekli çık-gir yaptı (${exitCount} kez)`);
-  else if (exitCount > 0) flags.push(`${exitCount} kez dışarı çıktı`);
-  if (totalAwayMs > 0) flags.push(`Toplam ${formatDurationTr(totalAwayMs)} boyunca yoktu`);
-  if (maxAwayMs >= 15_000 && exitCount > 1) flags.push(`Tek seferde en uzun ${formatDurationTr(maxAwayMs)} yoktu`);
-  if (leaveCount > 0) flags.push(`Sınıftan ayrıldı (${leaveCount} kez)`);
-  if (currentlyAway) flags.push('Şu an dışarıda');
-  if (flags.length === 0) flags.push('Tam odak, sorun yok');
-  return flags;
-}
-
 function getReportEvents(state: RoomState): readonly RoomFeedItem[] {
   return state.reportEvents && state.reportEvents.length > 0 ? state.reportEvents : state.feedItems;
 }
@@ -115,11 +115,13 @@ export function buildExitReportInBounds(
   allowanceMs = DEFAULT_ALLOWANCE_MS,
   isPacketFinished = true,
   breaks: readonly BreakInterval[] = [],
+  rules: Record<string, ExitRule> = {},
 ): StudentExitSummary[] {
+  const sortedBreaks = [...breaks].sort((a, b) => a.from - b.from);
   interface IntervalRec {
     name: string;
     idleMs: number;
-    intervals: Array<{ from: number; to: number | null; isLeave: boolean }>;
+    intervals: Array<{ from: number; to: number | null; offline: boolean; isLeave: boolean }>;
   }
   const map = new Map<string, IntervalRec>();
   for (const s of Object.values(state.studentStats)) {
@@ -136,7 +138,9 @@ export function buildExitReportInBounds(
     const last = rec.intervals[rec.intervals.length - 1];
     if (isExitEvent(item.type)) {
       if (!last || last.to !== null) {
-        rec.intervals.push({ from: item.timestamp, to: null, isLeave: item.type === 'LEAVE' });
+        rec.intervals.push({ from: item.timestamp, to: null, offline: item.type === 'OFFLINE', isLeave: item.type === 'LEAVE' });
+      } else if (item.type === 'OFFLINE') {
+        last.offline = true;
       } else if (item.type === 'LEAVE') {
         last.isLeave = true;
       }
@@ -147,6 +151,11 @@ export function buildExitReportInBounds(
 
   const results: StudentExitSummary[] = [];
   for (const [userId, rec] of map.entries()) {
+    const flags: string[] = [];
+    const rule = rules[userId];
+    const resetAt = Math.max(startMs, rule?.resetAt ?? 0);
+    let lastExit: number | undefined;
+    let allowed = false;
     let exitCount = 0;
     let leaveCount = 0;
     let total = 0;
@@ -157,11 +166,19 @@ export function buildExitReportInBounds(
       const rawEnd = iv.to ?? endMs;
       const rawDur = Math.max(0, rawEnd - iv.from);
       if (iv.to !== null && rawDur < MIN_AWAY_MS && !iv.isLeave) continue;
-      const clipStart = Math.max(iv.from, startMs);
+      const clipStart = Math.max(iv.from, resetAt);
       const clipEnd = Math.min(rawEnd, endMs);
       if (clipEnd <= clipStart) continue;
-      const dur = effectiveAwayDuration(clipStart, clipEnd, breaks, endMs);
+      const dur = effectiveAwayDuration(clipStart, clipEnd, sortedBreaks, endMs);
       if (dur === 0 && breaks.length > 0) continue;
+      lastExit = iv.from;
+      allowed = rule?.allowed?.includes(iv.from) ?? false;
+      if (allowed) {
+        flags.push(`${formatDurationTr(dur)} izinli`);
+        continue;
+      }
+      const label = iv.offline ? 'bağlantı yok' : iv.isLeave ? 'sınıftan ayrı' : iv.to === null ? 'dışarıda' : 'çıktı';
+      flags.push(`${formatDurationTr(dur)} ${label}`);
       exitCount++;
       if (iv.isLeave && iv.from >= startMs && iv.from <= endMs) leaveCount++;
       total += dur;
@@ -171,13 +188,17 @@ export function buildExitReportInBounds(
 
     const studentNow = state.studentStats[userId];
     const solvedCount = studentNow ? Math.max(Object.keys(studentNow.answers).length, studentNow.correctCount + studentNow.incorrectCount) : 0;
-    const idleMs = endMs >= Date.now() - 5_000
-      ? Math.max(rec.idleMs, (!studentNow || solvedCount > 0 || studentNow.joinedAt <= 0) ? 0 : (endMs - Math.max(startMs, studentNow.joinedAt) >= IDLE_REPORT_MS * 2 ? endMs - Math.max(startMs, studentNow.joinedAt) : 0))
-      : 0;
-
+    const live = endMs >= Date.now() - 5_000;
+    const joined = studentNow?.joinedAt ?? 0;
+    const sinceJoin = Math.max(startMs, joined);
+    const noAnswerMs = live && joined > 0 && !solvedCount
+      ? effectiveAwayDuration(sinceJoin, endMs, sortedBreaks, endMs) : 0;
+    const idleMs = live ? Math.max(rec.idleMs, noAnswerMs >= IDLE_REPORT_MS * 2 ? noAnswerMs : 0) : 0;
     const severity = evaluateSeverity(total, idleMs, allowanceMs, isPacketFinished);
-    const flags = buildFlags(exitCount, leaveCount, total, max, idleMs, currentlyAway);
-    results.push({ userId, name: rec.name, solvedCount, exitCount, leaveCount, totalAwayMs: total, maxAwayMs: max, idleMs, currentlyAway, severity, flags });
+    if (live && rec.idleMs >= IDLE_REPORT_MS) flags.push(`${formatDurationTr(rec.idleMs)} etkileşim yok`);
+    if (noAnswerMs >= IDLE_REPORT_MS * 2) flags.push(`${formatDurationTr(noAnswerMs)} cevap kaydı yok`);
+    if (!flags.length) flags.push('Uyarı yok');
+    results.push({ lastExit, allowed, allowanceMs, userId, name: rec.name, solvedCount, exitCount, leaveCount, totalAwayMs: total, maxAwayMs: max, idleMs, currentlyAway, severity, flags });
   }
 
   return results.sort((a, b) => {

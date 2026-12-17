@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildExitReportInBounds, formatDurationTr, renderExitReportHtml } from '../src/features/classroom/exit-report.ts';
+import { getAllowanceMs, buildExitReportInBounds, formatDurationTr, renderExitReportHtml } from '../src/features/classroom/exit-report.ts';
 import { computeAutoBreakIntervals } from '../src/features/classroom/lesson-schedule.ts';
 import { renderLeaderboardHtml } from '../src/features/classroom/leaderboard-view.ts';
 import { emptyRoomState } from '../src/features/classroom/room-model.ts';
@@ -31,7 +31,7 @@ test('buildExitReportInBounds paket sınırını aşan çıkışları ve hareket
   assert.equal(iosAll.totalAwayMs, 20 * 60_000);
 
   const pasif = all.find(r => r.userId === 's2')!;
-  assert.equal(pasif.flags.some(f => f.includes('Hiçbir şey yapmadı')), true);
+  assert.equal(pasif.flags.some(f => f.includes('etkileşim yok')), true);
   assert.equal(formatDurationTr(75000), '1 dk 15 sn');
 
   const html = renderExitReportHtml(state, t0 + 80 * 60_000, { allowanceMs: 15 * 60_000 });
@@ -123,4 +123,74 @@ test('ders saatleri dışındaki çıkışlar otomatik teneffüs sayılır', () 
   const rows = buildExitReportInBounds(state, base, base + 60 * min, 5 * min, true, autoBreaks);
   assert.equal(rows[0].totalAwayMs, 0);
   assert.equal(rows[0].severity, 'good');
+});
+
+test('çakışan molalar bir kez düşülür, çıkış ve bağlantı ayrı gösterilir', () => {
+  const state = emptyRoomState();
+  const min = 60_000;
+  const types = ['AWAY', 'AWAY', 'RETURN', 'OFFLINE', 'ONLINE'] as const;
+  state.feedItems = types.map((type, i) => ({
+    type, id: String(i), studentId: 'a', studentName: 'A', timestamp: [1, 2, 8, 9, 11][i] * min,
+  }));
+  const [row] = buildExitReportInBounds(state, 0, 12 * min, 5 * min, true, [
+    { from: 3 * min, to: 5 * min }, { from: 2 * min, to: 4 * min },
+  ]);
+  assert.equal(row.totalAwayMs, 6 * min);
+  assert.equal(row.severity, 'critical');
+  assert.deepEqual(row.flags, ['4 dk çıktı', '2 dk bağlantı yok']);
+});
+
+test('geç katılım ve mola cevapsız süreye girmez, 15 dk uyarısı korunur', () => {
+  const state = emptyRoomState();
+  const now = Date.now();
+  const min = 60_000;
+  state.studentStats.a = { id: 'a', name: 'A', stars: 0, correctCount: 0, incorrectCount: 0,
+    joinedAt: now - 16 * min, lastSeenAt: now, isOnline: true, visible: true, answers: {} };
+  const report = (pause: number) => buildExitReportInBounds(state, now - 21 * min, now, 3 * min, true,
+    [{ from: now - 5 * min, to: now - (5 - pause) * min }])[0];
+  assert.equal(report(3).severity, 'warn');
+  assert.equal(report(1).severity, 'critical');
+  assert.deepEqual(report(1).flags, ['15 dk cevap kaydı yok']);
+  state.studentStats.a.correctCount = 1;
+  assert.equal(report(1).severity, 'good');
+});
+
+test('40 dakika çalışma, kısa çıkış, limit aşımı ve yeni ders', () => {
+  const state = emptyRoomState();
+  const now = Date.now();
+  const min = 60_000;
+  const start = now - 40 * min;
+  state.studentStats.a = { id: 'a', name: 'A', stars: 0, correctCount: 1, incorrectCount: 0,
+    joinedAt: start, lastSeenAt: now, isOnline: true, visible: true, answers: { 1: true } };
+  const report = (from = start) => buildExitReportInBounds(state, from, now, 3 * min)[0];
+  assert.equal(report().severity, 'good');
+  const events = ['AWAY', 'RETURN', 'AWAY', 'RETURN'] as const;
+  state.feedItems = events.map((type, i) => ({
+    type, id: String(i), studentId: 'a', studentName: 'A', timestamp: start + [1000, 2500, min, 5 * min][i],
+  }));
+  assert.equal(report().severity, 'critical');
+  assert.deepEqual(report().flags, ['4 dk çıktı']);
+  assert.equal(report(start + 6 * min).severity, 'good');
+});
+
+test('hak aşılınca kırmızı olur, izin sadece seçilen çıkışı kapsar', () => {
+  const state = emptyRoomState();
+  const min = 60000;
+  state.feedItems = ['a', 'b'].map(id => ({
+    id, type: 'AWAY', studentId: id, studentName: id, timestamp: min,
+  }));
+  const report = (end: number, rules = {}, limit = 5) =>
+    buildExitReportInBounds(state, 0, end, getAllowanceMs(limit), true, [], rules);
+  assert.notEqual(report(6 * min)[0].severity, 'critical');
+  assert.equal(report(6 * min + 1)[0].severity, 'critical');
+  assert.equal(report(10 * min, {}, 0)[0].severity, 'good');
+  const rules = { a: { allowed: [min] } };
+  const rows = report(10 * min, rules);
+  assert.equal(rows.find(r => r.userId === 'a')?.totalAwayMs, 0);
+  assert.equal(rows.find(r => r.userId === 'b')?.severity, 'critical');
+  const reset = report(10 * min, { a: { resetAt: 9 * min } });
+  assert.equal(reset.find(r => r.userId === 'a')?.totalAwayMs, min);
+  state.feedItems.push({ ...state.feedItems[0], id: '3', type: 'RETURN', timestamp: 11 * min },
+    { ...state.feedItems[0], id: '4', timestamp: 12 * min });
+  assert.equal(report(14 * min, rules).find(r => r.userId === 'a')?.totalAwayMs, 2 * min);
 });

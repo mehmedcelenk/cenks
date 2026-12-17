@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { state, store } from '../src/app/state.ts';
+import { notifyStateChange, state, store } from '../src/app/state.ts';
 import type { Question } from '../src/data/question.ts';
 import { filterQuestionsByMode } from '../src/shared/question-filter.ts';
 import { handleSelectOpticalBubble, resetReviewSessionAnswers } from '../src/features/answers/marking.ts';
@@ -56,4 +56,25 @@ test('review mode awards 0 stars on correct answer and drops to rematch on wrong
   // Temizlik
   store.setBookletFilterMode('all');
   resetReviewSessionAnswers();
+});
+
+test('rövanşta filtre yenilense de ilk onay korunur ve doğru cevap açıklanmaz', async () => {
+  const { renderCardOptions, renderCardBanners } = await import('../src/features/booklet/question-card.ts');
+  const q = makeQ(9103);
+  resetReviewSessionAnswers();
+  store.setBookletQuestions([q]);
+  store.setAllData([q]);
+  store.setBookletFilterMode('rematch');
+  store.setUserMarkedChoices({ 9103: 'B' }, false);
+  assert.doesNotMatch(renderCardOptions(q, false), /marked-incorrect/);
+  handleSelectOpticalBubble(q.id, 'C');
+  handleSelectOpticalBubble(q.id, 'C');
+  notifyStateChange('filter:updated');
+  for (let i = 0; i < 5; i++) handleSelectOpticalBubble(q.id, 'A');
+  assert.equal(state.userMarkedChoices[q.id], 'C');
+  assert.match(renderCardOptions(q, false), /marked-incorrect/);
+  assert.doesNotMatch(renderCardOptions(q, false), /revealed-correct/);
+  assert.match(renderCardBanners(q, false), /display:none/);
+  resetReviewSessionAnswers();
+  store.setBookletFilterMode('all');
 });

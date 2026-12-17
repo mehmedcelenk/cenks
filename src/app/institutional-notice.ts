@@ -1,3 +1,5 @@
+import { ChevronLeft } from 'lucide';
+import { icon as lucideIcon } from '../shared/icon.ts';
 import { submitInstitutionalLead, type InstitutionalLeadSource } from '../data/organization-lead.ts';
 import { clampStudentCount, DEFAULT_STUDENT_COUNT, studentCountToTier, type BillingPeriod } from '../shared/institutional-pricing.ts';
 import { escapeHtml } from '../shared/escape.ts';
@@ -17,7 +19,7 @@ function buildUpgradeNoticeHtml(feature: InstitutionalLeadSource): string {
     <section class="institutional-modal" role="dialog" aria-modal="true" aria-labelledby="institutionalModalHeading">
       <header class="is-screen-header">
         <button type="button" class="is-back-btn" aria-label="Geri" title="Geri" data-modal-action="close">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          ${lucideIcon(ChevronLeft, 16)}
         </button>
       </header>
       <div data-modal-view="overview" class="is-sb7">
