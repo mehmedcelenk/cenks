@@ -143,7 +143,14 @@ export async function showFloatingQr(options: FloatingQrOptions): Promise<void> 
     attachCornerResize(win, handle, handle.dataset.corner || 'se');
   });
 
+  win.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    event.stopPropagation();
+    win.remove();
+  });
   document.body.appendChild(win);
+  win.querySelector<HTMLButtonElement>('.floating-qr-close')?.focus({ preventScroll: true });
 }
 
 export function closeFloatingQr(id?: string): void {

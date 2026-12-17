@@ -45,12 +45,10 @@ export async function fetchOrgRoomsOverview(roomIds: readonly string[]): Promise
   if (roomIds.length === 0) return { members: [], events: [] };
   const session = await ensureFreshSession();
   const res = await callSupabaseRpc(session, 'get_org_rooms_overview', { p_room_ids: roomIds });
-  if (!res?.ok) return { members: [], events: [] };
+  if (!res?.ok) throw new Error('Sınıf listesi alınamadı.');
   const data = await res.json().catch(() => null) as BatchOverviewData | null;
-  return {
-    members: Array.isArray(data?.members) ? data.members : [],
-    events: Array.isArray(data?.events) ? data.events : [],
-  };
+  if (!Array.isArray(data?.members) || !Array.isArray(data.events)) throw new Error('Geçersiz sınıf listesi.');
+  return data;
 }
 
 export function renderBatchFeedHtml(events: readonly BatchEventItem[]): string {

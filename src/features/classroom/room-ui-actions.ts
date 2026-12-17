@@ -1,3 +1,5 @@
+import { chooseAttendance } from './attendance.ts';
+import { updateTeacherStats } from './teacher-view.ts';
 import { editStudentExits } from './student-exits.ts';
 import { registerActions, runAction } from '../../app/actions.ts';
 import { toggleQuestionChoiceDist } from './choice-dist.ts';
@@ -49,6 +51,12 @@ export function setupRoomEvents(deps: RoomUiActionDeps): void {
     'switch-room-tab': el => deps.switchTab(el.dataset.tab || 'feed'),
     'open-room-qr': () => { const s = roomService.getState(); if (s.roomId) void showRoomQrDialog(s.roomId, s.roomName); },
     'toggle-mini-room-qr': () => { const s = roomService.getState(); if (s.roomId) void toggleMiniRoomQr(s.roomId, s.roomName); },
+    'room-filter-attendance': el => {
+      const room = roomService.getState();
+      if (!room.isHost) return;
+      chooseAttendance(el.dataset.group);
+      updateTeacherStats(room, roomService.getPeerId(), true);
+    },
     'room-allow-exit': el => editStudentExits(el, false),
     'room-reset-exits': el => editStudentExits(el, true),
     'room-reset-member': el => {

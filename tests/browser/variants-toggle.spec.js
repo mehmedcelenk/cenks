@@ -18,6 +18,7 @@ test('soru türü değişir, tema gösterilir ve paket yoksa açıklama sunulur'
       dogru_cevap: 'A', varyant_tohumu: 1, source: 'test' }] });
   });
   await page.locator('#topCenterBadge').click();
+  await page.locator('.drawer-extra summary').click();
   const original = page.locator('[data-question-source="original"]');
   const variants = page.locator('[data-question-source="variants"]');
   await expect(original).toHaveAttribute('aria-pressed', 'true');

@@ -101,8 +101,9 @@ test('RoomService.removeMemberOptimistically katılımcıyı listeden anında si
   assert.equal(svc.getState().participantCount, 1);
 });
 
-test('kick_room_member migration her hocaya (is_org_staff) kovma yetkisi verir', () => {
-  const sql = readFileSync('supabase/migrations/20261214130000_classroom_staff_kick_and_ai_points.sql', 'utf8');
+test('kick_room_member yalnız oda yetkilisine izin verir ve diğer yöneticileri korur', () => {
+  const sql = readFileSync('supabase/migrations/20261217223000_scope_room_kick.sql', 'utf8');
   assert.match(sql, /classroom_private\.is_room_host\(p_room_id, v_uid\)/);
-  assert.match(sql, /classroom_private\.is_org_staff\(v_uid, NULL\)/);
+  assert.match(sql, /classroom_private\.is_room_host\(p_room_id, p_target_user_id\)/);
+  assert.doesNotMatch(sql, /classroom_private\.is_org_staff\(v_uid, NULL\)/);
 });

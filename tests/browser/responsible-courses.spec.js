@@ -5,17 +5,17 @@ test('zorunlu kurulum seçimi kaydedip bekleyen soru geçişini sürdürür', as
   await isolateRemoteData(page, { responsibleCourses: false });
   await page.route('**/auth/v1/**', route => route.fulfill({ json: {
     access_token: 'token', refresh_token: 'refresh', expires_in: 86400,
-    user: { id: 'setup-user', email: 'setup@example.test', user_metadata: { username: 'setup', display_name: 'setup' } },
+    user: { id: 'setup-user', email: 'setup@example.test', user_metadata: { username: 'setup', display_name: 'Ali Veli', full_name: 'Ali Veli' } },
   } }));
   await page.route('**/rest/v1/user_profiles**', route => route.fulfill({
-    json: [{ id: 'setup-user', username: 'setup', display_name: 'setup', account_role: 'student' }],
+    json: [{ id: 'setup-user', username: 'setup', display_name: 'Ali Veli', full_name: 'Ali Veli', account_role: 'student' }],
   }));
   await page.goto('/');
   await page.locator('#authEmailInput').fill('setup@example.test');
   await page.locator('#btnAuthContinueInline').click();
   await page.locator('#authPasswordInput').fill('password123');
   await page.locator('#btnAuthSubmit').click();
-  await expect(page.locator('#authUserNameDisplay')).toHaveText('setup');
+  await expect(page.locator('#authUserNameDisplay')).toContainText('Ali');
   await expect(page.locator('#profileProgramSelector')).toBeVisible();
   await expect(page.locator('.bottom-navigation')).toBeVisible();
   await expect(page.locator('#btnSetupSignout')).toBeVisible();
@@ -30,17 +30,15 @@ test('zorunlu kurulum seçimi kaydedip bekleyen soru geçişini sürdürür', as
   await page.locator('[data-action="setup-next-step"]').click();
   await expect(page.locator('#profileProgramSelector')).toHaveCount(0);
   await expect(page.locator('#btnSaveResponsibleCourses')).toBeDisabled();
-  await page.locator('[data-action="toggle-setup-subject"][data-subject="TDE"]').click();
+  await page.locator('[data-action="toggle-responsible-course"][data-ders^="TÜRK DİLİ"]').first().click();
   await page.locator('[data-action="setup-next-step"]').click();
-  await expect(page.locator('#btnSaveResponsibleCourses')).toBeDisabled();
-  await page.locator('.rp-chip').first().click();
   await page.locator('#btnSaveResponsibleCourses').click();
   await expect(page.locator('#profileScreen')).toBeHidden();
   await expect(page.locator('.bottom-navigation')).toBeVisible();
   await expect(page.locator('#btnSetupSignout')).toBeHidden();
-  await expect(page.locator('#btnUnifiedTrigger')).toBeVisible();
-  await page.locator('#btnUnifiedTrigger').click();
-  await expect(page.locator('#unifiedDropdownMenu #btnBottomQuestions')).toBeVisible();
+  await expect(page.locator('#topCenterBadge')).toBeVisible();
+  await page.locator('[data-action="welcome-home"]').click();
+  await expect(page.locator('.home-shortcuts [data-action="bottom-nav-questions"]')).toBeVisible();
 });
 
 test('yeni kayıt doğrudan yalıtılmış kurulum ekranına açılır', async ({ page }) => {

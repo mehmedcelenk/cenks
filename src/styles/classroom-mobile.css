@@ -131,3 +131,17 @@
 #onlineOrgSection .ps-org-bar { margin-top: 8px; }
 .student-stat-summary .stat-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .student-stat-identity :is(.presence-dot, .stat-rank) { flex-shrink: 0; }
+
+.attendance-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 10px; }
+.attendance-filters button {
+  min-height: 42px;
+  font: inherit;
+  font-size: .84rem;
+  color: var(--paper-text);
+  background: var(--paper-bg);
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 12px;
+  padding-inline: 10px;
+  cursor: pointer;
+}
+.attendance-filters [aria-pressed="true"] { border-color: currentColor; color: var(--user-accent); }

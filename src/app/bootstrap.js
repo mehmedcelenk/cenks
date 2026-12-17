@@ -10,6 +10,7 @@ import { initQuestionAids } from '../features/library/question-aids.ts';
 import { initLibrary } from '../features/library/init.ts';
 import { initAnswers } from '../features/answers/init.ts';
 import { initAppearance } from '../features/appearance/init.ts';
+import { initNarrator } from '../features/narrator/player.ts';
 import { initBooklet } from '../features/booklet/init.ts';
 import { initSubjects } from '../features/subjects/init.ts';
 import { initBoard } from '../features/board/init.ts';
@@ -50,6 +51,7 @@ export async function startApp() {
   initAnswers();
   initAppearance();
   initBooklet();
+  startOptional('Anlatıcı', initNarrator);
   initSubjects();
   startOptional('Tahta', initBoard);
   startOptional('Yazdırma', initPrint);

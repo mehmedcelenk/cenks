@@ -10,6 +10,7 @@ test('iki sürümde HTML doğru özetli dosyaları gösterir ve eski dosyalar ko
   const dir = mkdtempSync(join(tmpdir(), 'cenks-build-'));
   try {
     cpSync('src', join(dir, 'src'), { recursive: true });
+    cpSync('functions', join(dir, 'functions'), { recursive: true });
     for (const source of libraryManifest) {
       mkdirSync(join(dir, source.path, '..'), { recursive: true });
       cpSync(source.path, join(dir, source.path));

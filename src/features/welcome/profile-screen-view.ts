@@ -21,6 +21,8 @@ export const PROGRAM_OPTIONS: readonly { readonly id: ProgramMode; readonly labe
   { id: 'AYT', label: 'AYT' },
   { id: 'YDT', label: 'YDT' },
   { id: 'MEDRESE', label: 'MDRS' },
+  { id: 'ILMIHAL', label: 'İlmihal' },
+  { id: 'GIRISIMCILIK', label: 'Girişimcilik' },
 ];
 
 export interface ProfileSubjectItem {

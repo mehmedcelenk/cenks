@@ -51,6 +51,8 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 | Çeviri/röntgen/tuzak açıklaması | `src/features/english/translations.js` |
 | Tema, vurgu rengi, sütun/zoom | `src/features/appearance/` |
 | Yazdırma/PDF | `src/features/print/print.ts` |
+| Katılımcı durumu ve yönetim yetkileri | `src/features/classroom/attendance.ts`, `teacher-view.ts`, `exit-report.ts`, `functions/lib/classroom-access.ts` ve [oturum denetimi](SESSION_REVIEW.md) |
+| Sesli soru anlatımı | `src/features/narrator/player.ts`, `lesson.ts`, `diagram.ts`, `src/styles/narrator.css`, `functions/api/narrate.ts` |
 | Sınıf oturumu, öğretmen odağı & görünürlük takibi | `src/features/classroom/room-service.ts`, `room-ui.ts`, `room-ui-actions.ts`, `focus-tracker.ts`, `teacher-view.ts`; soru verisi `src/data/questions.js`, RPC istemcisi `src/data/classroom.ts`, şema `supabase/migrations/` |
 | Tuval/tahta görünümü, sınıf sorusu sunumu & etkileşimleri | `src/features/board/board-mode.ts`, `board-view.ts` & ekran kalemi `screen-pen*.ts`; sınıf eklentisi `classroom:present-question` olayıyla bağlanır |
 | UI etkileşim analitiği, hata takibi, modal kabuğu & puan | `src/app/ui-analytics.ts`, `src/app/error-tracking.ts`, `src/app/modal-shell.ts`, `src/app/points.ts`, `src/app/screen-guard.ts`, `src/app/institutional-notice.ts` |

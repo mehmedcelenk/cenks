@@ -159,6 +159,18 @@
         </div>
 
         <div class="drawer-topics-section">
+          <details class="drawer-extra">
+            <summary>Kaynak ve konu seçimi</summary>
+            <div class="question-source-toggle" role="group" aria-label="Soru kaynağı">
+              <button type="button" data-question-source="original" aria-pressed="true">Çıkmış sorular</button>
+              <button type="button" data-question-source="variants" aria-pressed="false">Oyunlaştırılmış</button>
+            </div>
+            <div id="drawerViewModeTabs" class="question-source-toggle">
+              <button type="button" data-action="set-drawer-tab" data-tab="periods">Sıralama</button>
+              <button type="button" data-action="set-drawer-tab" data-tab="topics">Konular</button>
+            </div>
+            <div id="lblDrawerTopicHeader"></div>
+          </details>
           <div class="drawer-topic-list" id="drawerTopicList"></div>
           <button type="button" class="drawer-go-btn" id="btnDrawerStart" data-action="load-all-topics">Başla</button>
         </div>

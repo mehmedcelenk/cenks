@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { createClassroomServer, setPageVisibility } from './fixtures/classroom.js';
+import { createClassroomServer, setPageVisibility, submitRoomName } from './fixtures/classroom.js';
 
 const teacher = { id: '00000000-0000-4000-8000-000000000001', name: 'Öğretmen' };
 const student = { id: '00000000-0000-4000-8000-000000000002', name: 'Öğrenci' };
@@ -11,13 +11,6 @@ async function openOnlineModal(page) {
 
 async function openRoomDrawer(page) {
   await page.locator('#topRoomPill').click();
-}
-
-async function submitRoomName(page, name) {
-  await page.locator('#onlineOrgSection summary').click();
-  await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
-  await page.locator('#orgRoomNameInput').fill(name);
-  await page.locator('[data-action="start-org-room-custom"]').click();
 }
 
 async function createRoom(page, name = '12-A') {
@@ -189,6 +182,11 @@ test('öğrencinin onaylı cevabı değişmez ve öğretmen özeti bir kez sayar
     await openRoomDrawer(page);
     await page.locator('[data-tab="stats"]').click();
     await expect(page.locator(`[data-student-id="${student.id}"] .stat-correct`)).toHaveText('1');
+    const filters = page.locator('#attendanceFilters');
+    await expect(filters.locator('[data-group="active"]')).toContainText('Aktif · 1');
+    await filters.locator('[data-group="offline"]').click();
+    await expect(page.locator('#teacherStatsList [data-student-id]')).toHaveCount(0);
+    await filters.locator('[data-group="all"]').click();
     await studentPage.waitForTimeout(400);
     await choice.click();
     await studentPage.waitForTimeout(400);

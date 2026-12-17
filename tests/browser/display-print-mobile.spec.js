@@ -42,15 +42,15 @@ test('dar ekranda oda rozeti alt çubuğu taşırmaz', async ({ page }) => {
     return { left: box.left, right: box.right };
   }));
   expect(boxes.every(box => box.left >= 0 && box.right <= 320)).toBe(true);
-  await page.locator('#btnUnifiedTrigger').click();
-  await expect(page.locator('#btnUnifiedRematch')).toBeVisible();
+  await page.locator('[data-action="welcome-home"]').click();
+  await expect(page.locator('.home-shortcuts [data-mode="rematch"]')).toBeVisible();
 });
 
 test('hesabın görünen adı profil özetinde gösterilir', async ({ page }) => {
   await page.goto('/');
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await expect(page.locator('#profileUserNameDisplay')).toHaveText('ali');
+  await expect(page.locator('#profileUserNameDisplay')).toContainText('@ali');
   await page.locator('[data-action="edit-profile-courses"]').click();
   await expect(page.locator('#profileProgramSelector')).toBeVisible();
 });
@@ -63,8 +63,7 @@ test('dar pencerede sütunlar okunabilir kalırken tercih ve yazdırma korunur',
   await page.locator('#btnMasterConsole').click();
   await page.locator('#consoleGroupAppearance > summary').click();
   const cycle = page.locator('#btnConsoleColumnCycle');
-  await cycle.click();
-  await cycle.click();
+  for (let i = 0; i < 4 && await cycle.getAttribute('data-columns') !== '4'; i++) await cycle.click();
   await expect(cycle).toHaveAttribute('data-columns', '4');
   const grid = page.locator('.page-columns-body').first();
   await expect(grid).toHaveClass(/cols-4/);
@@ -83,9 +82,9 @@ test('dar pencerede sütunlar okunabilir kalırken tercih ve yazdırma korunur',
 
   await page.setViewportSize({ width: 842, height: 943 });
   await page.emulateMedia({ media: 'print' });
-  await expect.poll(() => grid.evaluate(element =>
-    getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
-  )).toBe(4);
+  await expect(grid).toHaveCSS('column-count', '2');
+  await page.emulateMedia({ media: 'screen' });
+  await expect(grid).toHaveClass(/cols-4/);
 });
 
 test('profilde görünen ad kaydedilir ve iki görünüm güncellenir', async ({ page }) => {
@@ -101,14 +100,14 @@ test('profilde görünen ad kaydedilir ve iki görünüm güncellenir', async ({
   await page.goto('/');
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await page.locator('#profileUserNameDisplay').click();
-  await page.locator('#psEditFullName').fill('  Ayşe Yılmaz  ');
+  await page.locator('[data-field="firstName"]').click();
+  await page.locator('#psEditFirstName').fill('  Ayşe  ');
   await page.locator('[data-action="profile-save-account-edit"]').click();
-  await expect(page.locator('#profileUserNameDisplay')).toHaveText('Ayşe Yılmaz');
-  await expect(page.locator('#psEditFullName')).toHaveCount(0);
+  await expect(page.locator('#profileUserNameDisplay')).toContainText('Ayşe');
+  await expect(page.locator('#psEditFirstName')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.reload();
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
-  await expect(page.locator('#profileUserNameDisplay')).toHaveText('Ayşe Yılmaz');
+  await expect(page.locator('#profileUserNameDisplay')).toContainText('Ayşe');
 });

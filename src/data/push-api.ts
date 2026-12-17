@@ -40,11 +40,14 @@ export async function postPushBroadcast(
   session: AuthSession,
   payload: Record<string, string>,
   timeoutMs = 8000,
-): Promise<void> {
-  await fetch('/api/push-broadcast', {
+): Promise<boolean> {
+  const response = await fetch('/api/push-broadcast', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.accessToken}` },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(timeoutMs),
-  }).catch(() => {});
+  }).catch(() => null);
+  if (!response?.ok) return false;
+  const result = await response.json().catch(() => null);
+  return result?.ok === true && result.sent > 0;
 }

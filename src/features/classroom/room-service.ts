@@ -1,5 +1,6 @@
 import { keepPreviousAnswer } from './room-attempts.ts';
-import { onStateChange, state as appState } from '../../app/state.ts';
+import { bindRoomLifecycle } from './room-lifecycle.ts';
+import { state as appState } from '../../app/state.ts';
 import { sendOrgPushBroadcast } from './push-notifications.ts';
 import { classroomRpc, fetchOpenRooms, fetchRoomSnapshot, ClassroomError, type OpenRoom, type RoomSnapshot, type ClassroomRpc, type SnapshotRpc } from '../../data/classroom.ts';
 import type { AuthSession } from '../../data/supabase-auth.ts';
@@ -19,11 +20,19 @@ export class RoomService {
   private timer: ReturnType<typeof setTimeout> | null = null;
   private flight: Promise<void> | null = null;
   private controller: AbortController | null = null;
-  private generation = 0; private failures = 0; private revision = 0;
-  private visible = true; private dirtyVisibility = false;
-  private eventCursor = 0n; private eventBacklog = false; private announcementId = '';
-  private releaseTab: (() => void) | null = null; private storageFailed = false;
-  private dismissedEventIds = new Set<string>(); private clearedBeforeId = 0n; private pendingStreak: number | null = null;
+  private generation = 0;
+  private failures = 0;
+  private revision = 0;
+  private visible = true;
+  private dirtyVisibility = false;
+  private eventCursor = 0n;
+  private eventBacklog = false;
+  private announcementId = '';
+  private releaseTab: (() => void) | null = null;
+  private storageFailed = false;
+  private dismissedEventIds = new Set<string>();
+  private clearedBeforeId = 0n;
+  private pendingStreak: number | null = null;
   constructor(private readonly autoPoll = true) {}
   getState(): RoomState { return this.state; }
   getPeerId(): string { return this.session?.userId ?? ''; }
@@ -283,18 +292,9 @@ export class RoomService {
   private schedule(delay?: number): void {
     this.stopTimer();
     if (!this.autoPoll || !this.session) return;
-    const wait = delay ?? roomPollDelay(this.state.isHost, this.failures);
-    this.timer = setTimeout(() => { void this.refresh(); }, wait);
+    this.timer = setTimeout(() => { void this.refresh(); }, delay ?? roomPollDelay(this.state.isHost, this.failures));
   }
   private notify(): void { for (const listener of this.listeners) listener(this.state); }
 }
 export const roomService = new RoomService();
-const disconnectIfOwnerChanged = () => { if (roomService.getPeerId() && roomService.getPeerId() !== getActiveSession()?.user.id) roomService.disconnect(); };
-onStateChange('auth:signout', payload => { roomService.disconnect(payload && typeof payload === 'object' && 'accessToken' in payload ? payload as AuthSession : undefined); });
-onStateChange('study:changed', disconnectIfOwnerChanged);
-if (typeof window !== 'undefined') {
-  window.addEventListener('online', () => {
-    setTimeout(() => { void roomService.refresh(); }, 500 + Math.floor(Math.random() * 2500));
-  });
-  window.addEventListener('storage', disconnectIfOwnerChanged);
-}
+bindRoomLifecycle(roomService);

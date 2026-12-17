@@ -74,7 +74,7 @@ test('12 saatlik oturumda paketler, ölçeklenen tolerans, soru sayısı ve soru
     // Ayşe 12 saatte toplam 10 dk ara verdi (12*3=36 dk tolerans altında -> İyi)
     { id: '1', type: 'AWAY', studentId: 'u1', studentName: 'Ayşe Yılmaz (@ayse)', timestamp: t0 + 2 * hour },
     { id: '2', type: 'RETURN', studentId: 'u1', studentName: 'Ayşe Yılmaz (@ayse)', timestamp: t0 + 2 * hour + 10 * min },
-    // Mehmet 12 saatte toplam 90 dk yoktu (36*2=72 dk üstü -> Çok sıkıntılı)
+    // Bağlantı kesintisi tek başına çıkış hakkını tüketmez.
     { id: '3', type: 'OFFLINE', studentId: 'u2', studentName: 'Mehmet Kaya (@mehmet)', timestamp: t0 + 3 * hour },
     { id: '4', type: 'ONLINE', studentId: 'u2', studentName: 'Mehmet Kaya (@mehmet)', timestamp: t0 + 4 * hour + 30 * min },
   ];
@@ -84,8 +84,8 @@ test('12 saatlik oturumda paketler, ölçeklenen tolerans, soru sayısı ve soru
   assert.doesNotMatch(html, /12\. Paket|data-report-range/);
   assert.match(html, /120 soru/);
   assert.match(html, /20 soru/);
-  assert.match(html, /Sorunsuz talebeler \(1\)/);
-  assert.match(html, /🟢 1.*🟡 0.*🔴 1/);
+  assert.match(html, /bağlantı yok/);
+  assert.match(html, /🟢 2.*🟡 0.*🔴 0/);
 });
 
 test('teneffüs süresince talebenin dışarıda kalması süreden düşülmez', () => {
@@ -135,8 +135,9 @@ test('çakışan molalar bir kez düşülür, çıkış ve bağlantı ayrı gös
   const [row] = buildExitReportInBounds(state, 0, 12 * min, 5 * min, true, [
     { from: 3 * min, to: 5 * min }, { from: 2 * min, to: 4 * min },
   ]);
-  assert.equal(row.totalAwayMs, 6 * min);
-  assert.equal(row.severity, 'critical');
+  assert.equal(row.totalAwayMs, 4 * min);
+  assert.equal(row.exitCount, 1);
+  assert.equal(row.severity, 'warn');
   assert.deepEqual(row.flags, ['4 dk çıktı', '2 dk bağlantı yok']);
 });
 

@@ -1,4 +1,5 @@
 import { defineConfig, loadEnv } from 'vite';
+import { onRequestPost as narrate } from './functions/api/narrate.ts';
 import { cpSync, existsSync, createReadStream, statSync, readFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -10,14 +11,19 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode || 'development', root, '');
-  const apiKey = env.GEMINI_API_KEY || process.env.GEMINI_API_KEY || '';
-  if (apiKey) process.env.GEMINI_API_KEY = apiKey;
-  if (env.EVREN_API_KEY) process.env.EVREN_API_KEY = env.EVREN_API_KEY;
-  if (env.EVREN_BASE_URL) process.env.EVREN_BASE_URL = env.EVREN_BASE_URL;
-  if (env.OPENAI_API_KEY) process.env.OPENAI_API_KEY = env.OPENAI_API_KEY;
-  if (env.ELEVENLABS_API_KEY) process.env.ELEVENLABS_API_KEY = env.ELEVENLABS_API_KEY;
-  if (env.ELEVENLABS_VOICE_ID) process.env.ELEVENLABS_VOICE_ID = env.ELEVENLABS_VOICE_ID;
-  if (env.ELEVENLABS_VOICE_ID_MALE) process.env.ELEVENLABS_VOICE_ID_MALE = env.ELEVENLABS_VOICE_ID_MALE;
+  const serveNarration = async (req, res) => {
+    if (req.method !== 'POST') {
+      res.statusCode = 405;
+      res.end();
+      return;
+    }
+    const request = new Request('http://localhost' + req.url, {
+      method: 'POST', headers: { Authorization: req.headers.authorization || '' },
+    });
+    const response = await narrate({ request, env });
+    res.writeHead(response.status, Object.fromEntries(response.headers));
+    res.end(Buffer.from(await response.arrayBuffer()));
+  };
   const releaseId = randomUUID();
 
   return {
@@ -62,34 +68,7 @@ export default defineConfig(({ mode }) => {
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const rawUrl = (req.url || '').split('?')[0];
-        if (rawUrl === '/api/tts') {
-          try {
-            const { handleTtsRequest } = await server.ssrLoadModule('/functions/api/tts.ts');
-            const fullUrl = `http://${req.headers.host || '127.0.0.1:5173'}${req.url}`;
-            const fetchReq = new Request(fullUrl, {
-              method: req.method,
-              headers: req.headers,
-            });
-            const response = await handleTtsRequest(fetchReq, {
-              ELEVENLABS_API_KEY: process.env.ELEVENLABS_API_KEY,
-              ELEVENLABS_VOICE_ID: process.env.ELEVENLABS_VOICE_ID,
-              ELEVENLABS_VOICE_ID_MALE: process.env.ELEVENLABS_VOICE_ID_MALE,
-              OPENAI_API_KEY: process.env.OPENAI_API_KEY,
-              GEMINI_API_KEY: process.env.GEMINI_API_KEY,
-            });
-            res.statusCode = response.status;
-            for (const [k, v] of response.headers.entries()) {
-              res.setHeader(k, v);
-            }
-            const buf = await response.arrayBuffer();
-            res.end(Buffer.from(buf));
-            return;
-          } catch (err) {
-            res.statusCode = 500;
-            res.end(JSON.stringify({ error: String(err) }));
-            return;
-          }
-        }
+        if (rawUrl === '/api/narrate') return serveNarration(req, res);
         const cleanUrl = rawUrl.replace(/^\//, '');
         if (cleanUrl.startsWith('data/') || cleanUrl.startsWith('audio/')) {
           let filePath = path.join(root, cleanUrl);
@@ -110,38 +89,7 @@ export default defineConfig(({ mode }) => {
       });
     },
     configurePreviewServer(server) {
-      server.middlewares.use(async (req, res, next) => {
-        const rawUrl = (req.url || '').split('?')[0];
-        if (rawUrl === '/api/tts') {
-          try {
-            const { handleTtsRequest } = await import('./functions/api/tts.ts');
-            const fullUrl = `http://${req.headers.host || '127.0.0.1:4173'}${req.url}`;
-            const fetchReq = new Request(fullUrl, {
-              method: req.method,
-              headers: req.headers,
-            });
-            const response = await handleTtsRequest(fetchReq, {
-              ELEVENLABS_API_KEY: process.env.ELEVENLABS_API_KEY,
-              ELEVENLABS_VOICE_ID: process.env.ELEVENLABS_VOICE_ID,
-              ELEVENLABS_VOICE_ID_MALE: process.env.ELEVENLABS_VOICE_ID_MALE,
-              OPENAI_API_KEY: process.env.OPENAI_API_KEY,
-              GEMINI_API_KEY: process.env.GEMINI_API_KEY,
-            });
-            res.statusCode = response.status;
-            for (const [k, v] of response.headers.entries()) {
-              res.setHeader(k, v);
-            }
-            const buf = await response.arrayBuffer();
-            res.end(Buffer.from(buf));
-            return;
-          } catch (err) {
-            res.statusCode = 500;
-            res.end(JSON.stringify({ error: String(err) }));
-            return;
-          }
-        }
-        next();
-      });
+      server.middlewares.use('/api/narrate', serveNarration);
     },
     generateBundle(_options, bundle) {
       const app = Object.values(bundle).find(item => item.type === 'chunk' && item.isEntry && item.name === 'app');

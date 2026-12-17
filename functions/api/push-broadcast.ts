@@ -1,3 +1,4 @@
+import { mayBroadcast } from '../lib/classroom-access.ts';
 import { sendWebPush, type PushSubscriptionRecord } from './webpush-crypto.ts';
 
 interface Env {
@@ -54,10 +55,13 @@ export const onRequestPost = async (context: { request: Request; env: Env }): Pr
   try { vapidPriv = JSON.parse(vapidPrivRaw) as JsonWebKey; } catch { return json({ ok: false, error: 'BAD_VAPID' }, 500); }
 
   const headers = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` };
+  const allowed = await mayBroadcast({ url, headers }, sender.id, roomId, orgId).catch(() => false);
+  if (!allowed) return json({ ok: false, error: 'FORBIDDEN' }, 403);
   const memberEndpoint = orgId
     ? `${url}/rest/v1/organization_members?select=user_id&organization_id=eq.${encodeURIComponent(orgId)}`
-    : `${url}/rest/v1/classroom_members?select=user_id&room_id=eq.${encodeURIComponent(roomId)}`;
+    : `${url}/rest/v1/classroom_members?select=user_id&left_at=is.null&room_id=eq.${encodeURIComponent(roomId)}`;
   const memRes = await fetch(memberEndpoint, { headers });
+  if (!memRes.ok) return json({ ok: false, error: 'LOOKUP_FAILED' }, 502);
   const members = (await memRes.json().catch(() => [])) as MemberRow[];
   const userIds = [...new Set(members.map(m => m.user_id).filter(id => id && id !== sender.id))];
   if (userIds.length === 0) return json({ ok: true, sent: 0 });
@@ -68,6 +72,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }): Pr
     `${url}/rest/v1/push_subscriptions?select=user_id,endpoint,p256dh,auth&user_id=in.${inFilter}`,
     { headers },
   );
+  if (!subRes.ok) return json({ ok: false, error: 'LOOKUP_FAILED' }, 502);
   const subs = (await subRes.json().catch(() => [])) as SubRow[];
   if (subs.length === 0) return json({ ok: true, sent: 0 });
 

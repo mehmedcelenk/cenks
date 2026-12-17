@@ -57,6 +57,7 @@ export function ensureOnlineRoomModal(): HTMLElement | null {
             <div class="exit-log-list" id="teacherExitLogsList"></div>
           </div>
           <div class="room-tab-content" id="roomTabContentStats" style="display:none;">
+            <div class="attendance-filters" id="attendanceFilters" role="group" aria-label="Katılımcı durumları"></div>
             <div class="room-stats-list" id="teacherStatsList"></div>
           </div>
           <div class="room-tab-content" id="roomTabContentSettings" style="display:none;">

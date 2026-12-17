@@ -137,14 +137,16 @@ export function buildExitReportInBounds(
     }
     const last = rec.intervals[rec.intervals.length - 1];
     if (isExitEvent(item.type)) {
+      if (last?.to === null && item.type === 'OFFLINE' && !last.offline) continue;
+      if (last?.to === null && (last.offline && item.type !== 'OFFLINE' || item.type === 'LEAVE' && !last.isLeave)) {
+        last.to = item.timestamp;
+      }
       if (!last || last.to !== null) {
         rec.intervals.push({ from: item.timestamp, to: null, offline: item.type === 'OFFLINE', isLeave: item.type === 'LEAVE' });
-      } else if (item.type === 'OFFLINE') {
-        last.offline = true;
-      } else if (item.type === 'LEAVE') {
-        last.isLeave = true;
       }
     } else if (isReturnEvent(item.type) && last && last.to === null) {
+      if (last.isLeave && item.type !== 'JOIN') continue;
+      if (item.type === 'ONLINE' && !last.offline) continue;
       last.to = item.timestamp;
     }
   }
@@ -171,13 +173,17 @@ export function buildExitReportInBounds(
       if (clipEnd <= clipStart) continue;
       const dur = effectiveAwayDuration(clipStart, clipEnd, sortedBreaks, endMs);
       if (dur === 0 && breaks.length > 0) continue;
+      if (iv.offline) {
+        flags.push(`${formatDurationTr(dur)} bağlantı yok`);
+        continue;
+      }
       lastExit = iv.from;
       allowed = rule?.allowed?.includes(iv.from) ?? false;
       if (allowed) {
         flags.push(`${formatDurationTr(dur)} izinli`);
         continue;
       }
-      const label = iv.offline ? 'bağlantı yok' : iv.isLeave ? 'sınıftan ayrı' : iv.to === null ? 'dışarıda' : 'çıktı';
+      const label = iv.isLeave ? 'sınıftan ayrı' : iv.to === null ? 'dışarıda' : 'çıktı';
       flags.push(`${formatDurationTr(dur)} ${label}`);
       exitCount++;
       if (iv.isLeave && iv.from >= startMs && iv.from <= endMs) leaveCount++;
@@ -191,7 +197,7 @@ export function buildExitReportInBounds(
     const live = endMs >= Date.now() - 5_000;
     const joined = studentNow?.joinedAt ?? 0;
     const sinceJoin = Math.max(startMs, joined);
-    const noAnswerMs = live && joined > 0 && !solvedCount
+    const noAnswerMs = live && studentNow?.isOnline && joined > 0 && !solvedCount
       ? effectiveAwayDuration(sinceJoin, endMs, sortedBreaks, endMs) : 0;
     const idleMs = live ? Math.max(rec.idleMs, noAnswerMs >= IDLE_REPORT_MS * 2 ? noAnswerMs : 0) : 0;
     const severity = evaluateSeverity(total, idleMs, allowanceMs, isPacketFinished);

@@ -39,7 +39,7 @@ function mockStudentAuth(page, userId = 'e2e-student-1', username = 'talebe1') {
   };
 }
 
-test('rövanşta doğru çözülen soru rövanş listesinden düşer ve ders seçimi rövanş modunu korur', async ({ page }) => {
+test('rövanşta doğru çözülen soru yeniden açılan rövanş listesinden düşer', async ({ page }) => {
   const mock = mockStudentAuth(page, 'e2e-rematch-user', 'rematch1');
   await mock.install();
   await page.goto('/');
@@ -53,57 +53,36 @@ test('rövanşta doğru çözülen soru rövanş listesinden düşer ve ders se�
   // Kurulum ekranında TDE dersini seçip kaydet
   await expect(page.locator('#profileScreen')).toBeVisible();
   await page.locator('[data-action="setup-next-step"]').click();
-  await page.locator('[data-action="toggle-setup-subject"][data-subject="TDE"]').click();
+  await page.locator('[data-action="toggle-responsible-course"][data-ders^="TÜRK DİLİ"]').first().click();
   await page.locator('[data-action="setup-next-step"]').click();
-  await page.locator('.rp-chip').first().click();
   await page.locator('#btnSaveResponsibleCourses').click();
   await expect(page.locator('#profileScreen')).toBeHidden();
 
   // Ana sayfadan seçilen derse gir
-  await page.locator('[data-action="welcome-open-subject"]').first().click();
+  await page.locator('.home-shortcuts [data-action="bottom-nav-questions"]').first().click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
 
-  // İlk soruyu yanlış işaretle (iki tık)
   const firstCard = page.locator('.booklet-question').first();
-  const qid = await firstCard.getAttribute('data-qid');
-  const firstOpt = firstCard.locator('.optical-choice-row[data-letter]').first();
-  await firstOpt.click();
-  await firstOpt.click();
-  // Eğer ilk şık doğruysa ikinci şıkla başka bir soruyu yanlış yap, yoksa devam et
-  const status = await firstCard.getAttribute('data-user-status');
-  let targetQid = qid;
-  if (status === 'correct') {
-    const secondCard = page.locator('.booklet-question').nth(1);
-    targetQid = await secondCard.getAttribute('data-qid');
-    const opts = secondCard.locator('.optical-choice-row[data-letter]');
-    await opts.first().click();
-    await opts.first().click();
-    if ((await secondCard.getAttribute('data-user-status')) === 'correct') {
-      const thirdCard = page.locator('.booklet-question').nth(2);
-      targetQid = await thirdCard.getAttribute('data-qid');
-      await thirdCard.locator('.optical-choice-row[data-letter]').last().click();
-      await thirdCard.locator('.optical-choice-row[data-letter]').last().click();
-    }
-  }
+  const targetQid = await firstCard.getAttribute('data-qid');
+  const correct = await firstCard.getAttribute('data-correct');
+  const wrong = firstCard.locator(`.optical-choice-row:not([data-letter="${correct}"])`).first();
+  await wrong.click();
+  await page.waitForTimeout(350);
+  await wrong.click();
+  await expect(firstCard).toHaveAttribute('data-user-status', 'incorrect');
 
   // Rövanş moduna geç
-  await page.locator('#btnUnifiedTrigger').click();
-  await page.locator('#btnUnifiedRematch').click();
+  await page.locator('[data-action="welcome-home"]').click();
+  await page.locator('.home-shortcuts [data-mode="rematch"]').click();
   const rematchCard = page.locator(`.booklet-question[data-qid="${targetQid}"]`);
   await expect(rematchCard).toBeVisible();
 
-  // Rövanşta farklı bir şıkka iki kez tıkla
-  const wrongVal = await rematchCard.evaluate(el => el.getAttribute('data-user-mark'));
-  const candidate = rematchCard.locator(`.optical-choice-row[data-letter]:not([data-letter="${wrongVal}"])`).first();
-  await candidate.click();
-  await candidate.click();
-  const afterStatus = await rematchCard.getAttribute('data-user-status');
-  expect(['correct', 'incorrect']).toContain(afterStatus);
-  if (afterStatus === 'correct') {
-    await page.locator('#btnUnifiedTrigger').click();
-    await page.locator('#btnUnifiedRematch').click();
-    await expect(page.locator(`.booklet-question[data-qid="${targetQid}"]`)).toHaveCount(0);
-  }
+  await page.waitForTimeout(350);
+  await rematchCard.locator(`.optical-choice-row[data-letter="${correct}"]`).click();
+  await expect(rematchCard).toHaveAttribute('data-user-status', 'correct');
+  await page.locator('[data-action="welcome-home"]').click();
+  await page.locator('.home-shortcuts [data-mode="rematch"]').click();
+  await expect(rematchCard).toHaveCount(0);
 });
 
 test('mevcut oturum varken ?oda= karekodu okutulduğunda yeni rastgele hesap açılmaz', async ({ page }) => {

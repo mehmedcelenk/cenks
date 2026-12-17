@@ -17,18 +17,18 @@ test.beforeEach(async ({ page }) => {
   }, { authKey: StorageKeys.AUTH_SESSION, sessionJson: TEST_AUTH_SESSION });
 });
 
-test('Welcome portal 5 program butonunu içerir ve TYT/AYT/YDT akışını doğru başlatır', async ({ page }) => {
+test('Welcome portal 9 program butonunu içerir ve TYT/AYT/YDT akışını doğru başlatır', async ({ page }) => {
   await page.setViewportSize({ width: 420, height: 860 });
   await page.goto('/');
 
   await expect(page.locator('#welcomePortal')).toBeVisible();
 
-  // Profil menüsünü aç ve 8 program seçeneğinin varlığını doğrula
+  // Profil menüsünü aç ve 9 program seçeneğinin varlığını doğrula
   await page.locator('#btnMasterConsole').click();
   await page.locator('#btnOpenProfileScreen').click();
   await page.locator('[data-action="edit-profile-courses"]').click();
   const programs = page.locator('#profileProgramSelector [data-action="select-profile-program"]');
-  await expect(programs).toHaveCount(8);
+  await expect(programs).toHaveCount(9);
   await expect(page.locator('#profileProgramSelector [data-program="AOIHL"]')).toHaveText('AOİHL');
   await expect(page.locator('#profileProgramSelector [data-program="AOO"]')).toHaveText('AÖO');
   await expect(page.locator('#profileProgramSelector [data-program="AOF"]')).toHaveText('AÖF');

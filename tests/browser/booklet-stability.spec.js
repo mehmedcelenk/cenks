@@ -49,25 +49,14 @@ test('sanal sayfalama ilk açılışta 20 soru basar, kaydırınca devamını ek
   ).toBeGreaterThan(20);
 });
 
-test('düzen değişimi fosforlamayı silmez ve meal + çeviri dönüşünde meal korunur', async ({ page }) => {
+test('düzen değişimi şık elemesini silmez ve meal + çeviri dönüşünde meal korunur', async ({ page }) => {
   await openSinglePlayer(page);
 
-  await page.evaluate(() => {
-    const stem = document.querySelector('#bookletPagesContainer .booklet-question .q-stem-text');
-    const walker = document.createTreeWalker(stem, NodeFilter.SHOW_TEXT);
-    const firstText = walker.nextNode();
-    const range = document.createRange();
-    range.setStart(firstText, 0);
-    range.setEnd(firstText, Math.min(8, firstText.data.length));
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-  });
-
-  await expect(page.locator('.selection-action-bubble .btn-hl-yellow')).toBeVisible();
-  await page.locator('.selection-action-bubble .btn-hl-yellow').click();
-
-  const initialMark = page.locator('#bookletPagesContainer .booklet-question .user-highlight').first();
+  const firstCard = page.locator('#bookletPagesContainer .booklet-question').first();
+  await firstCard.locator('[data-action="toggle-question-features"]').click();
+  await firstCard.locator('[data-action="eliminate-wrong-choice"]').click();
+  await firstCard.locator('[data-action="toggle-question-features"]').click();
+  const initialMark = page.locator('#bookletPagesContainer .booklet-question .optical-choice-row.marked-incorrect').first();
   await expect(initialMark).toBeVisible();
   await initialMark.evaluate(el => { el.dataset.sameNodeProbe = 'kept'; });
 
@@ -78,7 +67,7 @@ test('düzen değişimi fosforlamayı silmez ve meal + çeviri dönüşünde mea
   await page.locator('#btnMasterConsole').click();
 
   const survivedAttr = await page
-    .locator('#bookletPagesContainer .booklet-question .user-highlight')
+    .locator('#bookletPagesContainer .booklet-question .optical-choice-row.marked-incorrect')
     .first()
     .getAttribute('data-same-node-probe');
   expect(survivedAttr).toBe('kept');
@@ -104,36 +93,22 @@ test('düzen değişimi fosforlamayı silmez ve meal + çeviri dönüşünde mea
   await expect(engCard.locator('ruby.interlinear-word').first()).toBeVisible();
 });
 
-test('akıllı tahta çakışan ID üretmez, fosforu ve işaretlemeyi kitapçıkla eşitler', async ({ page }) => {
+test('akıllı tahta çakışan ID üretmez, elenen şıkkı ve işaretlemeyi kitapçıkla eşitler', async ({ page }) => {
   await openSinglePlayer(page);
   await page.evaluate(key => localStorage.removeItem(key), StorageKeys.ANSWER_LOCK_UNTIL);
 
   const firstCard = page.locator('#bookletPagesContainer .booklet-question').first();
   const firstQid = await firstCard.getAttribute('data-qid');
 
-  // Kitapçıktaki ilk kartta fosforla
-  await page.evaluate(() => {
-    const stem = document.querySelector('#bookletPagesContainer .booklet-question .q-stem-text');
-    const walker = document.createTreeWalker(stem, NodeFilter.SHOW_TEXT);
-    const textNode = walker.nextNode();
-    const range = document.createRange();
-    range.setStart(textNode, 0);
-    range.setEnd(textNode, Math.min(7, textNode.data.length));
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-  });
-  await page.locator('.selection-action-bubble .btn-hl-yellow').click();
-  await expect(firstCard.locator('.user-highlight')).toHaveCount(1);
-
-  // Akıllı Tahtayı aç
   await firstCard.locator('[data-action="toggle-question-features"]').click();
+  await firstCard.locator('[data-action="eliminate-wrong-choice"]').click();
+  const eliminated = await firstCard.locator('.optical-choice-row.marked-incorrect').getAttribute('data-letter');
   await firstCard.locator('[data-action="open-board-focus"]').click();
   await expect(page.locator('#boardSpaceOverlay')).toBeVisible();
 
   const boardCard = page.locator(`#boardQuestionStage .booklet-question[data-qid="${firstQid}"]`);
   await expect(boardCard).toBeVisible();
-  await expect(boardCard.locator('.user-highlight')).toHaveCount(1);
+  await expect(boardCard.locator('.optical-choice-row.marked-incorrect')).toHaveAttribute('data-letter', eliminated);
 
   // Sayfada hiçbir ID yinelenmemeli
   const duplicateIds = await page.evaluate(() => {
@@ -148,7 +123,7 @@ test('akıllı tahta çakışan ID üretmez, fosforu ve işaretlemeyi kitapçık
 
   // Minimum okuma süresini bekleyip Akıllı Tahtada şık işaretle
   await page.waitForTimeout(1150);
-  const boardOption = boardCard.locator('.optical-choice-row').first();
+  const boardOption = boardCard.locator(`.optical-choice-row:not([data-letter="${eliminated}"])`).first();
   const optLetter = await boardOption.getAttribute('data-letter');
   await boardOption.click();
   await expect(boardOption).toHaveClass(/marked/);

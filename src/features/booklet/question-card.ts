@@ -1,4 +1,4 @@
-import { Ban, Bookmark, CircleAlert, LayoutDashboard } from 'lucide';
+import { Ban, AudioLines, Bookmark, CircleAlert, LayoutDashboard } from 'lucide';
 import { icon as lucideIcon } from '../../shared/icon.ts';
 import { state, onStateChange, notifyStateChange } from '../../app/state.ts';
 import { getShortCourseName } from '../../data/subjects.js';
@@ -83,6 +83,7 @@ export function renderCardHeader(q: Question, globalIdx: number, isPassive: bool
       <div class="${isExpanded ? 'q-features-drawer is-expanded' : 'q-features-drawer'}">
         <span class="q-toolbar-extras" data-role="toolbar-extras">${toolbarExtraHtml}</span>
         ${soundBtnHtml}
+        ${isPassive ? '' : `<button type="button" class="btn-companion-icon" data-action="narrate-question" data-qid="${q.id}" aria-label="Anlatıcı" title="Anlatıcı">${lucideIcon(AudioLines, 16)}</button>`}
         ${eliminateWrongBtnHtml}
         ${starBtnHtml}
         ${boardBtnHtml}

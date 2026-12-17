@@ -1,3 +1,5 @@
+import { resetAttendance } from './attendance.ts';
+import { switchTeacherRoom } from './teacher-settings.ts';
 import { updateTeacherFeed, updateTeacherStats } from './teacher-view.ts';
 import { initBatchRoomControls } from './multi-room-control.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
@@ -25,7 +27,7 @@ let lastFocusedQuestionId: number | null = null;
 let focusLoadGeneration = 0;
 
 function canManageRoom(room: RoomState): boolean {
-  return Boolean(room.roomId) && canUseInstitutionalFeature(appState.organization, 'classroom_manage');
+  return Boolean(room.roomId) && room.isHost && canUseInstitutionalFeature(appState.organization, 'classroom_manage');
 }
 
 export function initRoomFeature(): void {
@@ -91,6 +93,8 @@ async function syncPushButtonState(): Promise<void> {
 function renderRoom(state: RoomState): void {
   document.body.classList.toggle('in-room', Boolean(state.roomId));
   const managed = canManageRoom(state);
+  resetAttendance(managed ? state.roomId : null);
+  switchTeacherRoom(managed ? state.roomId ?? undefined : undefined);
   const roomStats: Record<number, { correct: number; wrong: number }> = {};
   if (state.roomId && managed) {
     for (const student of Object.values(state.studentStats)) {

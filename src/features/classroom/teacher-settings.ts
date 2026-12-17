@@ -35,6 +35,22 @@ let activeRoomId: string | undefined;
 let refreshStats = () => {};
 let paintAllowance: ((value: number) => void) | undefined;
 
+export function switchTeacherRoom(id: string | undefined): void {
+  if (id === activeRoomId) return;
+  activeRoomId = id;
+  if (breakEndTimer) clearTimeout(breakEndTimer);
+  if (breakTickTimer) clearInterval(breakTickTimer);
+  breakEndTimer = breakTickTimer = null;
+  controlState.breakActive = false;
+  controlState.breakIntervals = [];
+  controlState.reportResetAt = 0;
+  refreshStats = () => {};
+  const button = document.getElementById('btnWheelBreakToggle');
+  const status = document.getElementById('roomBreakStatus');
+  if (button) button.textContent = 'Başlat';
+  if (status) status.textContent = 'Ders devam ediyor';
+}
+
 export function getTeacherControlState(): Readonly<TeacherControlState> {
   return controlState;
 }
@@ -94,7 +110,7 @@ function bindBreakControls(onRefresh: () => void): void {
     if (breakEndTimer) { clearTimeout(breakEndTimer); breakEndTimer = null; }
     if (breakTickTimer) { clearInterval(breakTickTimer); breakTickTimer = null; }
     const last = controlState.breakIntervals[controlState.breakIntervals.length - 1];
-    if (last && last.to === null) {
+    if (last && (last.to === null || last.to > Date.now())) {
       controlState.breakIntervals = [...controlState.breakIntervals.slice(0, -1), { from: last.from, to: Date.now() }];
     }
     if (toggleBtn) toggleBtn.textContent = 'Başlat';

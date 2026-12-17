@@ -128,7 +128,7 @@ test('showSiteQr oda/kurum karekod dialoglarıyla sınıf çakışması yaşamaz
       attrs: {} as Record<string, string>,
       innerHTML: '',
       setAttribute(k: string, v: string) { el.attrs[k] = v; },
-      querySelector() { return { addEventListener() {} }; },
+      querySelector() { return { addEventListener() {}, focus() {} }; },
       querySelectorAll() { return []; },
       addEventListener() {},
       remove() {},

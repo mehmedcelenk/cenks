@@ -1,4 +1,5 @@
 import { buildExitReportInBounds, getAllowanceMs, DEFAULT_ALLOWANCE_MIN, getSessionStartMs, type BreakInterval } from './exit-report.ts';
+import { filterAttendance } from './attendance.ts';
 import { renderFeedRowHtml } from './feed-meta.ts';
 import { computeAutoBreakIntervals, isInsideLessonSlots } from './lesson-schedule.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
@@ -56,7 +57,9 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
       if (row.hasAttribute('open')) expanded.add(id);
       if (row.querySelector('.stat-more-menu[open]')) menus.add(id);
     });
-    list.innerHTML = renderLeaderboardHtml(Object.values(state.studentStats), selfUserId, canKick, reportMap);
+    const students = filterAttendance(state, reportMap);
+    list.innerHTML = students.length ? renderLeaderboardHtml(students, selfUserId, canKick, reportMap)
+      : '<div class="exit-log-empty">Bu durumda katılımcı yok.</div>';
     list.querySelectorAll<HTMLElement>('[data-student-id]').forEach(row => {
       const id = row.dataset.studentId ?? '';
       if (expanded.has(id)) row.setAttribute('open', '');

@@ -81,11 +81,11 @@ export async function disableRoomPushNotifications(): Promise<{ ok: boolean; mes
 }
 
 /** Odadaki PWA abonelerine arka plan Web Push duyurusu gönderir (hata durumunda sessiz geçer). */
-export async function sendRoomPushBroadcast(roomId: string, title: string, body: string): Promise<void> {
-  if (!roomId || !body) return;
+export async function sendRoomPushBroadcast(roomId: string, title: string, body: string): Promise<boolean> {
+  if (!roomId || !body) return false;
   const session = await ensureFreshSession();
-  if (!session) return;
-  await postPushBroadcast(session, { roomId, title, body });
+  if (!session) return false;
+  return postPushBroadcast(session, { roomId, title, body });
 }
 
 /** Kurumdaki PWA abonelerine minimal bildirim gönderir (örn. yeni sınıf başladı). */

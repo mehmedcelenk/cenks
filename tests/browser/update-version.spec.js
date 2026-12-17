@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { StorageKeys } from '../../src/shared/storage-keys.ts';
-import { createClassroomServer, setPageVisibility } from './fixtures/classroom.js';
+import { createClassroomServer, setPageVisibility, submitRoomName } from './fixtures/classroom.js';
 
 test.use({ serviceWorkers: 'allow' });
 
@@ -17,6 +17,7 @@ test('yeni sürüm odada bekler, oda dışında uygulamaya dönüşte yüklenir'
   let server;
   try {
     cpSync('src', join(dir, 'src'), { recursive: true });
+    cpSync('functions', join(dir, 'functions'), { recursive: true });
     for (const file of ['index.html', 'vite.config.js', 'package.json', 'sw.js']) cpSync(file, join(dir, file));
     mkdirSync(join(dir, 'scripts'));
     cpSync('scripts/release-assets.ts', join(dir, 'scripts/release-assets.ts'));
@@ -73,8 +74,9 @@ test('yeni sürüm odada bekler, oda dışında uygulamaya dönüşte yüklenir'
     await otherPage.evaluate(() => { window.__documentToken = 'old-document'; });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.locator('#topRoomPill').click();
-    await page.locator('#onlineRoomNameInput').fill('12-A');
-    await page.locator('[data-action="online-create-room"]').click();
+    await submitRoomName(page, '12-A');
+    await expect(page.locator('#onlineActiveRoomSlot')).toBeVisible();
+    await page.locator('#btnOnlineClose').click();
     await expect(page.locator('#topRoomPill')).toHaveAttribute('data-role', 'host');
     await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL)).toContain('/sw.js');
     await page.evaluate(key => { localStorage.setItem(key, JSON.stringify({ 969: 'A' })); window.__documentToken = 'same-document'; }, StorageKeys.USER_CHOICES);
@@ -83,14 +85,16 @@ test('yeni sürüm odada bekler, oda dışında uygulamaya dönüşte yüklenir'
     await setPageVisibility(page, false);
     await setPageVisibility(page, true);
     await expect.poll(() => classroom.requests.filter(r => r.rpc === 'update_room_member').length).toBeGreaterThan(previousUpdates);
-    await expect(page.locator('.app-update')).toContainText('Sınıf oturumu bittikten sonra');
+    await expect(page.locator('.app-update')).toContainText('Sınıf bittikten sonra');
     await expect(page.getByRole('button', { name: 'Güncelle', exact: true })).toBeDisabled();
     expect(await page.evaluate(() => window.__documentToken)).toBe('same-document');
     await expect(page.locator('#topRoomPill')).toHaveAttribute('data-role', 'host');
     await setPageVisibility(otherPage, false);
-    const updated = otherPage.waitForURL(/_app_release=/, { waitUntil: 'load' });
     await setPageVisibility(otherPage, true);
-    await updated;
+    const update = otherPage.getByRole("button", { name: "Güncelle", exact: true });
+    await expect(update).toBeEnabled();
+    await update.click();
+    await otherPage.waitForFunction(() => !window.__documentToken);
     expect(await otherPage.evaluate(() => window.__documentToken)).toBeUndefined();
     await otherContext.close();
     await page.reload();

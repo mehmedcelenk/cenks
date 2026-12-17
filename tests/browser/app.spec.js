@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { isolateRemoteData } from './fixtures/network.js';
-import { saveSelectedProgram } from './fixtures/setup.js';
+import { asTeacher, saveSelectedProgram } from './fixtures/setup.js';
 import { StorageKeys, progressStorageKey } from '../../src/shared/storage-keys.ts';
 
 const TEST_AUTH_SESSION = JSON.stringify({
@@ -68,6 +68,7 @@ test('karşılama portalı ilk açılışı sade tutar ve program seçimini ders
 // Classroom roles and cross-context behaviour are covered in classroom.spec.js.
 
 test('ders, arama, cevaplar, görünüm ve İngilizce araçları çalışır', async ({ page }) => {
+  await asTeacher(page);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await openSinglePlayer(page);
@@ -89,12 +90,10 @@ test('ders, arama, cevaplar, görünüm ve İngilizce araçları çalışır', a
   await page.waitForTimeout(400);
   await otherOption.click();
   await expect(savedCard).toHaveAttribute('data-user-mark', optionLetter);
-  await page.locator('#btnUnifiedTrigger').click();
   await expect(page.locator('#btnUnifiedInstitution')).toContainText('Medrese');
-  await page.locator('#btnUnifiedTrigger').click();
   await page.locator('#btnMasterConsole').click();
   await page.locator('#consoleMenuPopup details').filter({ hasText: 'Araçlar' }).locator('summary').click();
-  await expect(page.locator('[data-action="open-pdf-dialog"]')).toContainText('PDF / Yazdır');
+  await expect(page.locator('[data-action="open-pdf-dialog"]')).toHaveAttribute('title', 'PDF / Yazdır');
   await page.locator('#consoleMenuPopup details').filter({ hasText: 'Araçlar' }).locator('summary').click();
   await page.locator('#btnMasterConsole').click();
 
@@ -217,18 +216,20 @@ test('sınav kaynağı etiketi soru kartı araç satırını daraltmaz', async (
 });
 
 test('çoklu branş, çoklu kademe ve çoklu konu seçimi kitapçığı günceller', async ({ page }) => {
+  await asTeacher(page);
   await openSinglePlayer(page);
 
   // Çekmeceyi aç
   await page.locator('#topCenterBadge').click();
   await expect(page.locator('#drawerOverlay')).toHaveClass(/open/);
 
-  await expect(page.locator('.drawer-header-brand')).toHaveText('Ders & Konu Seçimi');
+  await expect(page.locator('.drawer-header-brand')).toHaveText('Hangi dersle ilgilenmek istiyorsun?');
   await expect(page.locator('.drawer-header #programToggleGroup')).toHaveCount(0);
 
-  // TDE'de varsayılan olarak Dönemler sekmesinin ve çıkmış sınavların açıldığını doğrula
+  await page.locator('.drawer-extra summary').click();
+  // Sıralama araçları ilk sekmede açılır.
   await expect(page.locator('[data-tab="periods"]')).toHaveClass(/active/);
-  await expect(page.locator('.drawer-exam-period-item').first()).toBeVisible();
+  await expect(page.locator('[data-multi-sort]').first()).toBeVisible();
 
   // "+" butonu ile yeni ders satırı ekle
   await page.locator('#btnAddSubjectRow').click();
@@ -267,8 +268,8 @@ test('çoklu branş, çoklu kademe ve çoklu konu seçimi kitapçığı güncell
     await expect(secondTopic).toHaveClass(/selected/);
   }
 
-  // Aksiyon butonu metninin "Tümünü Aç" ve seçilen konu sayısını yansıttığını doğrula
-  await expect(page.locator('#btnLoadAllTopics')).toContainText('Tümünü Aç');
+  // Seçimle kitapçık açılabilir.
+  await expect(page.locator('#btnDrawerStart')).toBeEnabled();
 
   // Kitapçığa yükle
   await page.locator('#btnDrawerStart').click();

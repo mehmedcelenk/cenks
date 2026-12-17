@@ -3,7 +3,7 @@ import { icon as lucideIcon } from '../../shared/icon.ts';
 import { readJson, writeJson } from '../../app/storage.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { isInstitutionalStaff } from '../../shared/entitlements.ts';
-import { state as appState } from '../../app/state.ts';
+import { onStateChange, state as appState } from '../../app/state.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { sendRoomPushBroadcast } from './push-notifications.ts';
 import {
@@ -151,10 +151,11 @@ async function handleBatchAction(
     const text = input?.value.trim() || '';
     if (!text) return;
     btn.disabled = true;
-    await Promise.all(ids.map(id => sendRoomPushBroadcast(id, 'Kurum Duyurusu', text)));
-    if (input) input.value = '';
+    const results = await Promise.allSettled(ids.map(id => sendRoomPushBroadcast(id, 'Kurum Duyurusu', text)));
+    const sent = results.filter(r => r.status === 'fulfilled' && r.value).length;
+    if (input && sent === ids.length) input.value = '';
     btn.disabled = false;
-    setStatus(`${ids.length} sınıfa duyuru gönderildi ✓`);
+    setStatus(`${sent}/${ids.length} sınıfta en az bir cihaza bildirim gönderildi.`);
   }
 }
 
@@ -165,8 +166,10 @@ function bindBatchSlotListeners(
   paint: () => void,
   refreshOverview: () => Promise<void>,
 ): void {
-  const statusEl = document.getElementById('batchCtrlStatus');
-  const setStatus = (msg: string) => { if (statusEl) statusEl.textContent = msg; };
+  const setStatus = (msg: string) => {
+    const status = slot.querySelector('#batchCtrlStatus');
+    if (status) status.textContent = msg;
+  };
 
   slot.querySelectorAll<HTMLButtonElement>('[data-batch-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -195,9 +198,16 @@ function bindBatchSlotListeners(
       const userId = btn.dataset.batchKickUser;
       if (!roomId || !userId) return;
       btn.disabled = true;
-      const auth = await ensureFreshSession();
-      if (!auth) { btn.disabled = false; return; }
-      await classroomRpc(auth, 'kick_room_member', { p_room_id: roomId, p_target_user_id: userId }).catch(() => {});
+      try {
+        const auth = await ensureFreshSession();
+        if (!auth) throw new Error('Oturum sona erdi');
+        const result = await classroomRpc(auth, 'kick_room_member', { p_room_id: roomId, p_target_user_id: userId });
+        if (result !== true) throw new Error('İşlem doğrulanamadı');
+      } catch {
+        btn.disabled = false;
+        setStatus('Katılımcı çıkarılamadı. Yetkinizi ve bağlantınızı kontrol edin.');
+        return;
+      }
       batchOverview = { ...batchOverview, members: batchOverview.members.filter(m => !(m.roomId === roomId && m.userId === userId)) };
       paint();
       onRefreshActive();
@@ -215,12 +225,24 @@ export function initBatchRoomControls(onRefreshActive: () => void): void {
   batchBound = true;
   let lastRooms: OpenRoom[] = [];
 
+  let revision = 0;
   const refreshOverview = async () => {
+    const current = ++revision;
     const ids = Array.from(batchSelectedRoomIds);
     if (ids.length === 0) { batchOverview = { members: [], events: [] }; paint(); return; }
     batchLoading = true;
     paint();
-    batchOverview = await fetchOrgRoomsOverview(ids).catch(() => ({ members: [], events: [] }));
+    const overview = await fetchOrgRoomsOverview(ids).catch(() => null);
+    if (current !== revision) return;
+    if (!overview) {
+      batchLoading = false;
+      batchOverview = { members: [], events: [] };
+      paint();
+      const status = document.getElementById('batchCtrlStatus');
+      if (status) status.textContent = 'Sınıf bilgileri alınamadı. Listeyi yenileyin.';
+      return;
+    }
+    batchOverview = overview;
     batchLoading = false;
     paint();
   };
@@ -238,9 +260,23 @@ export function initBatchRoomControls(onRefreshActive: () => void): void {
     bindBatchSlotListeners(slot, lastRooms, onRefreshActive, paint, refreshOverview);
   };
 
+  onStateChange('auth:signout', () => {
+    revision++;
+    autoSelectedOnce = false;
+    batchSelectedRoomIds.clear();
+    batchOverview = { members: [], events: [] };
+    lastRooms = [];
+    paint();
+  });
+
   document.addEventListener('online-room:rooms-updated', (ev) => {
     const detail = (ev as CustomEvent<OpenRoom[]>).detail;
     lastRooms = Array.isArray(detail) ? detail : [];
+    revision++;
+    batchLoading = false;
+    for (const id of batchSelectedRoomIds) {
+      if (!lastRooms.some(room => room.roomId === id)) batchSelectedRoomIds.delete(id);
+    }
     if (!autoSelectedOnce && lastRooms.length >= 2) {
       autoSelectedOnce = true;
       lastRooms.forEach(r => batchSelectedRoomIds.add(r.roomId));

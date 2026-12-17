@@ -190,3 +190,10 @@ export async function setPageVisibility(page, visible) {
     document.dispatchEvent(new Event('visibilitychange'));
   }, visible);
 }
+
+export async function submitRoomName(page, name) {
+  await page.locator('#onlineOrgSection summary').click();
+  await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
+  await page.locator('#orgRoomNameInput').fill(name);
+  await page.locator('[data-action="start-org-room-custom"]').click();
+}

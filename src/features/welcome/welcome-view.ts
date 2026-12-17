@@ -72,6 +72,7 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
           </p>
           <input id="authPasswordInput" type="password" autocomplete="current-password" placeholder="Şifreniz" aria-label="Şifre" hidden>
           <input id="authPasswordConfirmInput" type="password" autocomplete="new-password" placeholder="Şifrenizi Tekrar Girin" aria-label="Şifre Tekrarı" hidden>
+          <button type="button" id="btnForgotPassword" class="welcome-auth-notfound-btn" data-action="welcome-set-auth-forgot" hidden>Şifremi unuttum</button>
           <div class="welcome-auth-update-fields" id="authUpdateFields" hidden>
             <input id="authUpdateFullNameInput" type="text" maxlength="60" autocomplete="name" placeholder="Yeni Ad Soyad (opsiyonel)" aria-label="Yeni Ad Soyad">
             <input id="authUpdateUsernameInput" type="text" maxlength="24" autocomplete="username" placeholder="Yeni Kullanıcı Adı (opsiyonel)" aria-label="Yeni Kullanıcı Adı">

@@ -16,8 +16,7 @@ export function snapshotToState(snapshot: RoomSnapshot, userId: string, previous
   state.roomId = snapshot.roomId;
   state.roomName = snapshot.roomName;
   const selfMember = snapshot.members.find(member => member.userId === userId);
-  state.isHost = snapshot.hostId === userId || Boolean(selfMember?.isHost)
-    || canUseInstitutionalFeature(appState.organization, 'classroom_manage');
+  state.isHost = snapshot.hostId === userId || Boolean(selfMember?.isHost);
   state.connection = 'connected';
   state.participantCount = snapshot.participantCount;
   state.focusQuestionId = typeof snapshot.focusQuestionId === 'number' ? snapshot.focusQuestionId : null;

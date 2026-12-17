@@ -46,3 +46,7 @@
   font-size: 12.5px;
   line-height: 1.55;
 }
+
+.drawer-extra { flex: none; color: var(--paper-text); font-size: .85rem; }
+.drawer-extra summary { cursor: pointer; padding: 10px; }
+.drawer-extra .active { color: var(--user-accent); font-weight: 700; }
