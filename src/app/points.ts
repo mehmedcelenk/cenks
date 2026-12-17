@@ -1,4 +1,4 @@
-import { Star } from 'lucide';
+import { Coins } from 'lucide';
 import { icon } from '../shared/icon.ts';
 import { state, notifyStateChange } from './state.ts';
 import { readString, writeString } from './storage.ts';
@@ -8,7 +8,7 @@ import { StorageKeys } from '../shared/storage-keys.ts';
 export const INITIAL_POINTS = 100;
 export const RANK_UP_POINT_BONUS = 500;
 
-export const POINT_ICON_SVG = icon(Star, 15);
+export const POINT_ICON_SVG = icon(Coins, 15);
 export const COIN_ICON_SVG = POINT_ICON_SVG;
 
 export function hasUnlimitedPoints(): boolean {

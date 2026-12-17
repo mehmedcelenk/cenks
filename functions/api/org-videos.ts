@@ -18,8 +18,9 @@ const YT_HEADERS = {
   Cookie: 'CONSENT=YES+cb.20210328-17-p0.en+FX+667',
 };
 
-function jsonResponse(payload: unknown, maxAge = 300): Response {
+function jsonResponse(payload: unknown, maxAge = 300, status = 200): Response {
   return new Response(JSON.stringify(payload), {
+    status,
     headers: {
       'Content-Type': 'application/json',
       'Cache-Control': maxAge > 0 ? `public, max-age=${maxAge}` : 'no-store',
@@ -133,7 +134,7 @@ async function fetchChannelVideosPage(channelId: string, fallbackTitle = ''): Pr
 
 async function fetchContinuation(
   token: string,
-  kind: 'videos' | 'playlists',
+  kind: 'videos' | 'playlists' | 'search',
   channelId: string,
   channelTitle: string,
 ): Promise<Response> {
@@ -164,6 +165,10 @@ async function fetchContinuation(
       return jsonResponse({ playlists: parsed.items, continuation: parsed.continuation }, 120);
     }
     const parsed = parseVideosFromData(data, channelId, channelTitle);
+    if (kind === 'search') {
+      const lists = parsePlaylistsFromData(data, channelId, channelTitle);
+      return jsonResponse({ videos: parsed.items, playlists: lists.items, continuation: parsed.continuation }, 120);
+    }
     return jsonResponse({ videos: parsed.items, continuation: parsed.continuation }, 120);
   } catch {
     return jsonResponse({ videos: [], playlists: [], continuation: null }, 0);
@@ -180,7 +185,7 @@ export async function onRequestGet(context: { request: Request }): Promise<Respo
   const query = url.searchParams.get('q')?.trim() || '';
 
   if (continuation) {
-    const kind = url.searchParams.get('kind') === 'playlists' ? 'playlists' : 'videos';
+    const kind = url.searchParams.get('kind') === 'search' ? 'search' : url.searchParams.get('kind') === 'playlists' ? 'playlists' : 'videos';
     return fetchContinuation(continuation, kind, channelIdParam, channelTitleParam);
   }
 
@@ -210,10 +215,10 @@ export async function onRequestGet(context: { request: Request }): Promise<Respo
     const searchUrl = `https://www.youtube.com/channel/${encodeURIComponent(channelIdParam)}/search?query=${encodeURIComponent(query)}`;
     const html = await fetchYtHtml(searchUrl);
     const data = html ? extractYtInitialData(html) : null;
-    const parsed = data
-      ? parseVideosFromData(data, channelIdParam, channelTitleParam)
-      : { items: [], continuation: null, channelTitle: channelTitleParam };
-    return jsonResponse({ videos: parsed.items, continuation: parsed.continuation }, 120);
+    if (!data) return jsonResponse({ error: 'Arama yapılamadı' }, 0, 502);
+    const parsed = parseVideosFromData(data, channelIdParam, channelTitleParam);
+    const lists = parsePlaylistsFromData(data, channelIdParam, channelTitleParam);
+    return jsonResponse({ videos: parsed.items, playlists: lists.items, continuation: parsed.continuation }, 120);
   }
 
   if (channelIdParam) {

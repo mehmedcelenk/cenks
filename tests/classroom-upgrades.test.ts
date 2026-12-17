@@ -29,7 +29,7 @@ test('buildRoomJoinUrl oturum ID ile ?oda= linki üretir', () => {
   );
 });
 
-test('renderLeaderboardHtml doğru sayısına göre sıralar ve Arz/Kat seviyesini gösterir', () => {
+test('renderLeaderboardHtml doğru sayısına göre sıralar ve kat bilgisini gizler', () => {
   const ranked = sortLeaderboard([
     makeStudent({ id: 's1', name: 'Zeynep', stars: 0, correctCount: 2, incorrectCount: 1 }),
     makeStudent({ id: 's2', name: 'Kerem', stars: 300, correctCount: 5, incorrectCount: 0 }),
@@ -38,9 +38,9 @@ test('renderLeaderboardHtml doğru sayısına göre sıralar ve Arz/Kat seviyesi
   const html = renderLeaderboardHtml(ranked, 's1');
   assert.match(html, /#1/);
   assert.match(html, /@kerem/);
-  assert.match(html, /2\. Kat/);
+  assert.doesNotMatch(html, /2\. Kat/);
   assert.match(html, /@zeynep/);
-  assert.match(html, /Arz/);
+  assert.doesNotMatch(html, /Arz/);
   assert.match(html, />5<.*>5<.*>0</);
 
   const hostHtml = renderLeaderboardHtml(ranked, 'host-1', true);

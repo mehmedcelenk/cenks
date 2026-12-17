@@ -13,6 +13,7 @@ import {
   loadOrgYoutubeChannels,
   removeSavedYoutubeChannel,
   searchChannelVideos,
+  type SearchCursor,
   toggleSavedYoutubeVideo,
   type YoutubeChannelMeta,
   type YoutubePlaylistItem,
@@ -26,6 +27,9 @@ export const ytState = {
   channelVideos: [] as YoutubeVideoItem[],
   channelPlaylists: [] as YoutubePlaylistItem[],
   playlistVideos: [] as YoutubeVideoItem[],
+  searchLists: [] as YoutubePlaylistItem[],
+  cursors: [] as SearchCursor[],
+  searching: false,
   searchResults: null as YoutubeVideoItem[] | null,
   continuation: null as string | null,
   query: '',
@@ -50,30 +54,31 @@ export function canManageChannels(): boolean {
 
 export function getVisibleVideos(): YoutubeVideoItem[] {
   if (ytState.activePlaylistId) return filterYoutubeVideos(ytState.playlistVideos, ytState.query, null);
+  if (ytState.query.trim() && ytState.searchResults !== null) return ytState.searchResults;
   if (ytState.activeChannelId) {
-    if (ytState.query.trim() && ytState.searchResults !== null) return ytState.searchResults;
     return filterYoutubeVideos(ytState.channelVideos, ytState.query, null);
   }
   return filterYoutubeVideos(ytState.feedVideos, ytState.query, null);
 }
 
 export function buildYoutubeViewState(): YoutubeViewState {
+  const search = Boolean(ytState.query.trim() && !ytState.activePlaylistId);
   return {
     isOwner: canManageChannels(),
     channels: getSavedYoutubeChannels(),
     savedVideos: getSavedYoutubeVideos(),
     channelsMeta: ytState.channelsMeta,
     videos: getVisibleVideos(),
-    playlists: ytState.channelPlaylists,
+    playlists: search ? ytState.searchLists : ytState.channelPlaylists,
     activeChannelId: ytState.activeChannelId,
     activeChannelTitle: ytState.activeChannelTitle,
     activeTab: ytState.activeTab,
     activePlaylistId: ytState.activePlaylistId,
     activePlaylistTitle: ytState.activePlaylistTitle,
     query: ytState.query,
-    loading: ytState.loading,
+    loading: ytState.loading || ytState.searching,
     loadingMore: ytState.loadingMore,
-    hasMore: Boolean(ytState.continuation),
+    hasMore: search ? ytState.cursors.length > 0 : Boolean(ytState.continuation),
     error: ytState.error,
     statusMessage: ytState.statusMessage,
     playingId: ytState.playingId,
@@ -82,25 +87,57 @@ export function buildYoutubeViewState(): YoutubeViewState {
   };
 }
 
-export async function runChannelSearch(render: () => void): Promise<void> {
-  if (!ytState.activeChannelId || !ytState.query.trim()) return;
-  const seq = ++ytState.fetchSeq;
-  ytState.loading = true;
+let searchVersion = 0;
+
+export function clearSearch(): void {
+  searchVersion++;
+  ytState.searching = false;
+  ytState.searchLists = [];
+  ytState.searchResults = null;
+  ytState.cursors = [];
   ytState.error = '';
+}
+
+export async function runChannelSearch(render: () => void, more = false): Promise<void> {
+  const query = ytState.query.trim();
+  if (!query || ytState.activePlaylistId || ytState.loading || ytState.searching) return;
+  const version = ++searchVersion;
+  const channels: SearchCursor[] = ytState.activeChannelId
+    ? [{ channelId: ytState.activeChannelId, channelTitle: ytState.activeChannelTitle }]
+    : ytState.channelsMeta.map(({ channelId, title }) => ({ channelId, channelTitle: title }));
+  let cursors = more ? ytState.cursors : channels;
+  if (!cursors.length) return;
+  const videos = new Map((more ? ytState.searchResults ?? [] : getVisibleVideos()).map(v => [v.videoId, v]));
+  const lists = new Map(ytState.searchLists.map(p => [p.playlistId, p]));
+  ytState.searching = true;
   render();
-  try {
-    const res = await searchChannelVideos(ytState.activeChannelId, ytState.activeChannelTitle, ytState.query.trim());
-    if (seq !== ytState.fetchSeq) return;
-    ytState.searchResults = res;
-  } catch {
-    if (seq !== ytState.fetchSeq) return;
-    ytState.error = 'Kanal içi arama şu an yapılamadı.';
-  } finally {
-    if (seq === ytState.fetchSeq) {
-      ytState.loading = false;
-      render();
-    }
+  // İlk sonuçları hemen göster, sonraki sayfayı kullanıcı beklemeden getir.
+  for (let page = 0; page < 2 && cursors.length; page++) {
+    const results = await Promise.allSettled(cursors.map(c => searchChannelVideos(c, query)));
+    if (version !== searchVersion) return;
+    const next: SearchCursor[] = [];
+    let failed = false;
+    results.forEach((result, i) => {
+      const cursor = cursors[i];
+      if (result.status === 'rejected') {
+        failed = true;
+        next.push(cursor);
+        return;
+      }
+      const { videos: items, playlists, continuation } = result.value;
+      for (const v of items ?? []) videos.set(v.videoId, v);
+      for (const p of playlists ?? []) lists.set(p.playlistId, p);
+      if (continuation && continuation !== cursor.token) next.push({ ...cursor, token: continuation });
+    });
+    ytState.searchLists = [...lists.values()];
+    ytState.searchResults = [...videos.values()];
+    ytState.cursors = cursors = next;
+    ytState.error = failed && !videos.size && !lists.size ? 'Arama tamamlanamadı. Tekrar deneyin.' : '';
+    render();
+    if (failed) break;
   }
+  ytState.searching = false;
+  render();
 }
 
 export async function reloadFeed(render: () => void, syncRemote = false): Promise<void> {
@@ -129,6 +166,7 @@ export async function reloadFeed(render: () => void, syncRemote = false): Promis
     if (seq === ytState.fetchSeq) {
       ytState.loading = false;
       render();
+      if (ytState.query.trim()) void runChannelSearch(render);
     }
   }
 }
@@ -159,6 +197,7 @@ export async function loadActiveChannel(render: () => void): Promise<void> {
     if (seq === ytState.fetchSeq) {
       ytState.loading = false;
       render();
+      if (ytState.query.trim()) void runChannelSearch(render);
     }
   }
 }
@@ -182,17 +221,21 @@ export async function loadActivePlaylist(render: () => void): Promise<void> {
     if (seq === ytState.fetchSeq) {
       ytState.loading = false;
       render();
+      if (ytState.query.trim()) void runChannelSearch(render);
     }
   }
 }
 
 export async function handleLoadMore(render: () => void): Promise<void> {
+  if (ytState.query.trim() && !ytState.activePlaylistId) return runChannelSearch(render, true);
   if (!ytState.continuation || ytState.loadingMore) return;
+  const seq = ytState.fetchSeq;
   ytState.loadingMore = true;
   render();
   const kind = ytState.activeTab === 'playlists' && !ytState.activePlaylistId ? 'playlists' : 'videos';
   const res = await fetchYoutubeContinuation(ytState.continuation, kind, ytState.activeChannelId || '', ytState.activeChannelTitle);
   ytState.loadingMore = false;
+  if (seq !== ytState.fetchSeq) return;
   ytState.continuation = res.continuation;
   if (kind === 'playlists') {
     const seen = new Set(ytState.channelPlaylists.map((p) => p.playlistId));

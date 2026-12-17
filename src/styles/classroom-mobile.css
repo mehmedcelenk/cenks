@@ -77,14 +77,11 @@
 .room-ctrl-time-row .room-ctrl-add { width: 44px; height: 44px; }
 .room-announcement-box #inputBroadcastMsg { min-width: 0; min-height: 44px; }
 @media (max-width: 480px) {
-  #teacherStatsList .student-stat-summary { position: relative; min-height: 60px; }
-  #teacherStatsList .student-stat-identity { padding-bottom: 23px; flex: 1; }
-  #teacherStatsList .stat-badges { position: absolute; bottom: 7px; left: 0; gap: 6px; }
-  #teacherStatsList .stat-more-menu { position: absolute; right: 0; bottom: 0; }
-  #teacherStatsList .stat-badges { width: 100%; }
-  #teacherStatsList .stat-more-btn { width: 44px; height: 44px; }
-  #teacherStatsList .student-stat-meta { flex: 1; justify-content: space-between; padding-right: 40px; }
-  #teacherStatsList .student-stat-identity { box-sizing: border-box; width: 100%; }
+  #teacherStatsList .student-stat-summary { position: relative; gap: 4px; flex-wrap: nowrap; }
+  #teacherStatsList .student-stat-identity { flex: 1; gap: 5px; }
+  #teacherStatsList .stat-badges { gap: 2px; font-size: 11px; padding-right: 36px; }
+  #teacherStatsList .stat-more-menu { position: absolute; right: 0; top: 0; }
+  #teacherStatsList .stat-more-btn { width: 36px; height: 44px; }
   #teacherStatsList .stat-more-menu[open] .stat-more-pop {
     width: 100%;
     min-width: 0;
@@ -118,3 +115,19 @@
   .active-room-head { flex-wrap: wrap; }
   .room-ctrl-head { flex-wrap: wrap; }
 }
+#onlineOrgSection .ps-org-ident {
+  cursor: pointer;
+  min-height: 46px;
+  padding-inline: 12px;
+  background: var(--paper-bg);
+  border: 1px solid var(--paper-border);
+  border-radius: 12px;
+  list-style: none;
+}
+#onlineOrgSection summary::-webkit-details-marker { display: none; }
+#onlineOrgSection .ps-org-ident svg { margin-left: auto; }
+#onlineOrgSection details[open] > summary svg { transform: rotate(180deg); }
+#onlineOrgSection .ps-org-badge { text-transform: uppercase; }
+#onlineOrgSection .ps-org-bar { margin-top: 8px; }
+.student-stat-summary .stat-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.student-stat-identity :is(.presence-dot, .stat-rank) { flex-shrink: 0; }

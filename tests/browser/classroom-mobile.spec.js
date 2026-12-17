@@ -12,6 +12,8 @@ async function openOnlineModal(page) {
 async function createRoom(page, name = '12-A') {
   await page.goto('/');
   await openOnlineModal(page);
+  await expect(page.locator('#onlineOrgSection details')).not.toHaveAttribute('open', '');
+  await page.locator('#onlineOrgSection summary').click();
   await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
   await page.locator('#orgRoomNameInput').fill(name);
   await page.locator('[data-action="start-org-room-custom"]').click();
@@ -43,6 +45,10 @@ test('mobil kurum işlemleri, katılımcı sayacı ve yönetim', async ({ contex
   await page.locator('[data-tab="stats"]').click();
   const row = page.locator('#teacherStatsList .student-stat-row').first();
   await expect(row.locator('.stat-total')).toHaveText('2', { timeout: 9000 });
+  await expect(row.locator('.stat-sky-badge')).toHaveCount(0);
+  const name = await row.locator('.stat-name').boundingBox();
+  const total = await row.locator('.stat-total').boundingBox();
+  expect(Math.abs(name.y - total.y)).toBeLessThan(6);
   await row.locator('.stat-name').click();
   await expect(row).toHaveAttribute('open', '');
   await row.locator('.stat-more-btn').click();
@@ -60,7 +66,8 @@ test('öğretmen çıktısı isteğe bağlı cevap anahtarı içerir', async ({ 
   const server = createClassroomServer();
   await server.install(context, teacher);
   await page.goto('/');
-  await page.locator('.welcome-quick-btn[data-action="bottom-nav-questions"]').click();
+  await page.locator('#btnMasterConsole').click();
+  await page.locator('.console-nav-action[data-action="bottom-nav-questions"]').click();
   await expect(page.locator('.booklet-question').first()).toBeVisible();
   await page.evaluate(() => {
     window.print = () => {
@@ -101,6 +108,10 @@ test('geri dönen talebenin noktası yeşil, aşılmış limit kırmızı ve sü
   const row = page.locator('#teacherStatsList .student-stat-row').filter({ hasText: student.name });
   await expect(row).toHaveClass(/is-sev-critical/, { timeout: 12000 });
   await expect(row.locator('.presence-dot')).toHaveClass(/is-online/);
+  await expect(row.locator('.stat-sky-badge')).toHaveCount(0);
+  const name = await row.locator('.stat-name').boundingBox();
+  const total = await row.locator('.stat-total').boundingBox();
+  expect(Math.abs(name.y - total.y)).toBeLessThan(6);
   await row.locator('.stat-name').click();
   await expect(row.locator('li')).toHaveText(['Toplam 7 dk / 5 dk', '4 dk çıktı', '3 dk çıktı']);
   await row.locator('.stat-more-btn').click();
@@ -133,6 +144,9 @@ test('hızlı rövanşta öğretmen hem ilk yanlışı hem yeni doğruyu görür
     await expect(learner.locator('#btnOnlineClose')).toBeHidden();
     const card = learner.locator('#bookletPagesContainer .booklet-question:not(.is-passive-question)').first();
     await expect(card).toBeVisible();
+    await learner.locator('#btnMasterConsole').click();
+    await expect(learner.locator('#consoleMenuPopup #btnStudentPulse')).toBeVisible();
+    await learner.locator('#btnMasterConsole').click();
     const qid = await card.getAttribute('data-qid');
     const correct = await card.getAttribute('data-correct');
     const wrong = card.locator(`.optical-choice-row:not([data-letter="${correct}"])`).first();

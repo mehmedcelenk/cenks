@@ -180,7 +180,15 @@ export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
   let bodyHtml = '';
   const showPlaylists = Boolean(st.activeChannelId && !st.activePlaylistId && st.activeTab === 'playlists' && !st.query.trim());
 
-  if (st.loading && (showPlaylists ? st.playlists.length === 0 : st.videos.length === 0)) {
+  if (st.query.trim() && !st.activePlaylistId && (st.playlists.length || st.videos.length)) {
+    const lists = st.playlists.length
+      ? `<h2 class="yt-results-heading">Oynatma listeleri (${st.playlists.length})</h2><div class="yt-grid">${st.playlists.map(renderPlaylistCard).join('')}</div>`
+      : '';
+    const videos = st.videos.length
+      ? `<h2 class="yt-results-heading">Videolar (${st.videos.length})</h2><div class="yt-grid">${st.videos.map(v => renderVideoCard(v, st.playingId, false, Boolean(st.watchedIds?.has(v.videoId)))).join('')}</div>`
+      : '';
+    bodyHtml = lists + videos + (st.loading ? '<p class="yt-empty" role="status">Aranıyor…</p>' : '');
+  } else if (st.loading && (showPlaylists ? st.playlists.length === 0 : st.videos.length === 0)) {
     bodyHtml = `<p class="yt-empty">${showPlaylists ? 'Oynatma listeleri yükleniyor...' : 'Videolar yükleniyor...'}</p>`;
   } else if (st.error) {
     bodyHtml = `<p class="yt-empty is-error">${escapeHtml(st.error)}</p>`;
@@ -199,7 +207,7 @@ export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
       + renderChannelRails(st.videos, st.playingId, st.watchedIds);
   }
 
-  const loadMoreHtml = st.hasMore && !st.loading && !st.query.trim() && (st.activeChannelId || st.activePlaylistId)
+  const loadMoreHtml = st.hasMore && !st.loading
     ? `<div class="yt-more-wrap"><button type="button" class="yt-more-btn" data-action="yt-load-more" ${st.loadingMore ? 'disabled' : ''}>${st.loadingMore ? 'Yükleniyor...' : 'Daha fazla yükle'}</button></div>`
     : '';
 
@@ -221,7 +229,7 @@ export function renderYoutubeFeedHtml(st: YoutubeViewState): string {
     ? `${st.activePlaylistTitle} içinde ara...`
     : st.activeChannelId
       ? `${st.activeChannelTitle} tüm videolarında ara (Enter)...`
-      : 'Video veya kanal ara...';
+      : 'Tüm kanallarda video veya liste ara...';
 
   return `<div class="yt-container">
     <header class="yt-topbar">

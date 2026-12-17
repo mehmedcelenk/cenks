@@ -3,6 +3,7 @@ import { dismissTransientOverlays } from '../../app/screen-guard.ts';
 import { onStateChange } from '../../app/state.ts';
 import {
   buildYoutubeViewState,
+  clearSearch,
   canManageChannels,
   handleAddChannel,
   handleLoadMore,
@@ -45,19 +46,22 @@ function render(): void {
   const searchInput = el.querySelector<HTMLInputElement>('#ytSearchInput');
   searchInput?.addEventListener('input', () => {
     ytState.query = searchInput.value;
-    if (ytState.activeChannelId && !ytState.activePlaylistId) {
+    el.scrollTop = 0;
+    if (!ytState.activePlaylistId) {
+      clearSearch();
       if (searchTimer) clearTimeout(searchTimer);
       if (!ytState.query.trim()) {
-        ytState.searchResults = null;
         render();
         return;
       }
-      searchTimer = setTimeout(() => { void runChannelSearch(render); }, 420);
+      searchTimer = setTimeout(() => {
+        if (!ytState.searchResults) void runChannelSearch(render);
+      }, 420);
     }
     render();
   });
   searchInput?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && ytState.activeChannelId && !ytState.activePlaylistId && ytState.query.trim()) {
+    if (e.key === 'Enter' && !ytState.activePlaylistId && ytState.query.trim()) {
       e.preventDefault();
       if (searchTimer) clearTimeout(searchTimer);
       void runChannelSearch(render);
@@ -98,15 +102,33 @@ export function closeYoutubeFeed(): void {
     el.innerHTML = '';
   }
   pushedHistory = false;
+  ytState.query = '';
+  ytState.fetchSeq++;
+  ytState.loading = false;
   ytState.playingId = null;
   ytState.activeChannelId = null;
   ytState.activeChannelTitle = '';
   ytState.activePlaylistId = null;
   ytState.activePlaylistTitle = '';
-  ytState.searchResults = null;
+  clearSearch();
   ytState.continuation = null;
   ytState.statusMessage = '';
   if (typeof document !== 'undefined') document.body.classList.remove('yt-feed-active');
+}
+
+let playlistParent = { query: '', continuation: null as string | null };
+
+function closePlaylist(): void {
+  ytState.fetchSeq++;
+  ytState.loading = false;
+  ytState.error = '';
+  ytState.activePlaylistId = null;
+  ytState.activePlaylistTitle = '';
+  ytState.playlistVideos = [];
+  ytState.query = playlistParent.query;
+  ytState.continuation = playlistParent.continuation;
+  render();
+  if (ytState.query.trim() && !ytState.searchResults) void runChannelSearch(render);
 }
 
 function stepBackYoutube(): boolean {
@@ -116,26 +138,23 @@ function stepBackYoutube(): boolean {
     return true;
   }
   if (ytState.activePlaylistId) {
-    ytState.activePlaylistId = null;
-    ytState.activePlaylistTitle = '';
-    ytState.playlistVideos = [];
-    ytState.query = '';
-    ytState.continuation = null;
-    render();
+    closePlaylist();
     return true;
   }
   if (ytState.activeChannelId) {
+    ytState.fetchSeq++;
+    ytState.loading = false;
     ytState.activeChannelId = null;
     ytState.activeChannelTitle = '';
     ytState.query = '';
-    ytState.searchResults = null;
+    clearSearch();
     ytState.continuation = null;
     render();
     return true;
   }
   if (ytState.query.trim()) {
     ytState.query = '';
-    ytState.searchResults = null;
+    clearSearch();
     render();
     return true;
   }
@@ -167,7 +186,7 @@ function registerYoutubeActions(): void {
   registerActions({
     'open-youtube-feed': () => openYoutubeFeed(),
     'close-youtube-feed': () => closeYoutubeFeed(),
-    'yt-clear-query': () => { ytState.query = ''; ytState.searchResults = null; render(); },
+    'yt-clear-query': () => { ytState.query = ''; clearSearch(); render(); },
     'yt-open-channel': (el) => {
       ytState.activeChannelId = el.dataset.channelId || null;
       ytState.activeChannelTitle = el.dataset.channelTitle || 'Kanal';
@@ -175,19 +194,21 @@ function registerYoutubeActions(): void {
       ytState.activePlaylistTitle = '';
       ytState.activeTab = 'videos';
       ytState.query = '';
-      ytState.searchResults = null;
+      clearSearch();
       ytState.channelVideos = [];
       ytState.channelPlaylists = [];
       getOverlay()?.scrollTo({ top: 0, behavior: 'auto' });
       void loadActiveChannel(render);
     },
     'yt-close-channel': () => {
+      ytState.fetchSeq++;
+      ytState.loading = false;
       ytState.activeChannelId = null;
       ytState.activeChannelTitle = '';
       ytState.activePlaylistId = null;
       ytState.activePlaylistTitle = '';
       ytState.query = '';
-      ytState.searchResults = null;
+      clearSearch();
       ytState.continuation = null;
       render();
     },
@@ -198,6 +219,8 @@ function registerYoutubeActions(): void {
       void loadActiveChannel(render);
     },
     'yt-open-playlist': (el) => {
+      playlistParent = { query: ytState.query, continuation: ytState.continuation };
+      if (ytState.searching) clearSearch();
       ytState.activePlaylistId = el.dataset.playlistId || null;
       ytState.activePlaylistTitle = el.dataset.playlistTitle || 'Oynatma Listesi';
       ytState.playlistVideos = [];
@@ -205,14 +228,7 @@ function registerYoutubeActions(): void {
       getOverlay()?.scrollTo({ top: 0, behavior: 'auto' });
       void loadActivePlaylist(render);
     },
-    'yt-close-playlist': () => {
-      ytState.activePlaylistId = null;
-      ytState.activePlaylistTitle = '';
-      ytState.playlistVideos = [];
-      ytState.query = '';
-      ytState.continuation = null;
-      render();
-    },
+    'yt-close-playlist': closePlaylist,
     'yt-load-more': () => { void handleLoadMore(render); },
     'yt-toggle-add': () => {
       if (!canManageChannels()) return;

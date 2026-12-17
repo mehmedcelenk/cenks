@@ -65,9 +65,9 @@ function sendStudentPulse(btn: HTMLButtonElement): void {
 
   btn.classList.add('is-sent');
   btn.disabled = true;
-  btn.innerHTML = LUCIDE_CHECK_SVG;
+  btn.innerHTML = LUCIDE_CHECK_SVG + '<span>İletildi</span>';
   setTimeout(() => {
-    btn.innerHTML = LUCIDE_HAND_SVG;
+    btn.innerHTML = LUCIDE_HAND_SVG + '<span>El kaldır</span>';
     btn.classList.remove('is-sent');
   }, 2200);
   setTimeout(() => { btn.disabled = false; }, STUDENT_COOLDOWN_MS);
@@ -80,21 +80,19 @@ function ensureStudentNavButton(show: boolean): void {
     return;
   }
   if (studentBtnEl?.isConnected) return;
-  const nav = document.querySelector<HTMLElement>('.bottom-navigation');
+  const nav = document.querySelector<HTMLElement>('.console-welcome-actions');
   if (!nav) return;
 
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.id = 'btnStudentPulse';
-  btn.className = 'bottom-nav-pulse';
+  btn.className = 'console-nav-action';
   btn.title = 'Anlamadım / Kaçırdım (Hocaya sessiz bildir)';
-  btn.setAttribute('aria-label', 'Anlamadım / Kaçırdım');
-  btn.innerHTML = LUCIDE_HAND_SVG;
+  btn.setAttribute('aria-label', 'El kaldır');
+  btn.innerHTML = LUCIDE_HAND_SVG + '<span>El kaldır</span>';
   btn.addEventListener('click', () => sendStudentPulse(btn));
 
-  const consoleWrap = nav.querySelector('.floating-console-container');
-  if (consoleWrap) nav.insertBefore(btn, consoleWrap);
-  else nav.appendChild(btn);
+  nav.prepend(btn);
   studentBtnEl = btn;
 }
 

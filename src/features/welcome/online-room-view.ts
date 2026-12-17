@@ -25,9 +25,10 @@ export function ensureOnlineRoomModal(): HTMLElement | null {
     <div class="online-room-dialog">
       <header class="online-room-header">
         <button type="button" class="online-room-close-btn" id="btnOnlineClose" data-action="online-close-modal" aria-label="Geri" title="Geri">${lucideIcon(ChevronLeft, 16)}</button>
-        <h1 id="onlineRoomTitle">Sınıf</h1>
+        <h1 id="onlineRoomTitle">Odalar</h1>
         <button type="button" class="online-room-icon-btn" id="btnOnlineRefresh" data-action="online-refresh-rooms" aria-label="Yenile" title="Yenile">${lucideIcon(RotateCw, 16)}</button>
       </header>
+      <div id="onlineOrgSection"></div>
       <section id="onlineActiveRoomSlot" class="active-room-card" hidden aria-label="Aktif sınıf">
         <div class="active-room-head">
           <div class="active-room-ident">
@@ -100,7 +101,6 @@ export function ensureOnlineRoomModal(): HTMLElement | null {
           </div>
         </div>
       </section>
-      <div id="onlineOrgSection"></div>
       <section class="online-room-list-section" aria-labelledby="onlineRoomsLabel">
         <h2 class="online-room-section-label" id="onlineRoomsLabel">CANLI SINIFLAR</h2>
         <div class="online-room-list" id="onlineOpenRoomsList" aria-live="polite"></div>

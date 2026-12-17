@@ -22,7 +22,7 @@ for (const width of [320, 1280]) {
     await expect(nav.locator('[data-action*="dock"]')).toHaveCount(0);
     await page.locator('#btnMasterConsole').click();
     await page.locator('#btnOpenProfileScreen').click();
-    await page.getByRole('button', { name: 'Veriler', exact: true }).click();
+    await page.getByRole('button', { name: 'Bilgiler', exact: true }).click();
     await expect(page.locator('.ps-progress-points')).toBeVisible();
     await page.getByRole('button', { name: 'Ayarlar', exact: true }).click();
     await page.locator('[data-action="edit-profile-courses"]').click();
@@ -49,7 +49,8 @@ test('Mobil kalem, yazdırma ve rövanşta cevap kilidi', async ({ page }) => {
   await isolateRemoteData(page);
   await page.goto('/');
   await page.locator('#btnGuestContinue').click();
-  await page.locator('.welcome-quick-btn[data-action="bottom-nav-questions"]').click();
+  await page.locator('#btnMasterConsole').click();
+  await page.locator('.console-nav-action[data-action="bottom-nav-questions"]').click();
   const card = page.locator('.booklet-question').first();
   await expect(card).toBeVisible();
   await expect(card.locator('.q-difficulty-badge')).toHaveCount(0);

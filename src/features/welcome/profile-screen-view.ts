@@ -228,7 +228,7 @@ export function renderProfileReadOnlyHtml(input: ProfileViewRenderInput, editor 
       ${renderHero()}
       <div class="ps-segmented profile-tabs" role="group" aria-label="Profil bölümü">
         <button type="button" class="ps-theme-btn ${dataTab ? '' : 'is-active'}" aria-pressed="${!dataTab}" data-action="profile-tab" data-tab="settings">Ayarlar</button>
-        <button type="button" class="ps-theme-btn ${dataTab ? 'is-active' : ''}" aria-pressed="${dataTab}" data-action="profile-tab" data-tab="data">Veriler</button>
+        <button type="button" class="ps-theme-btn ${dataTab ? 'is-active' : ''}" aria-pressed="${dataTab}" data-action="profile-tab" data-tab="data">Bilgiler</button>
       </div>
       <div class="profile-pane" ${dataTab ? '' : 'hidden'}>
       ${renderProfileProgressSummary()}

@@ -105,16 +105,18 @@ export async function fetchYoutubeFeed(channels: readonly string[]): Promise<{
   videos: YoutubeVideoItem[];
   channelsMeta: YoutubeChannelMeta[];
 }> {
-  if (channels.length === 0) return { videos: [], channelsMeta: [] };
-  const params = new URLSearchParams({ channels: channels.join(',') });
-  const data = await fetchOrgVideosApi<{ videos?: YoutubeVideoItem[]; channelsMeta?: YoutubeChannelMeta[] }>(
-    params,
-    'Videolar yüklenemedi.',
-  );
-  return {
-    videos: Array.isArray(data.videos) ? data.videos : [],
-    channelsMeta: Array.isArray(data.channelsMeta) ? data.channelsMeta : [],
-  };
+  const videos = new Map<string, YoutubeVideoItem>();
+  const metadata = new Map<string, YoutubeChannelMeta>();
+  // Sunucu bir istekte en fazla 12 kanal çözümler.
+  for (let i = 0; i < channels.length; i += 12) {
+    const params = new URLSearchParams({ channels: channels.slice(i, i + 12).join(',') });
+    const data = await fetchOrgVideosApi<{ videos?: YoutubeVideoItem[]; channelsMeta?: YoutubeChannelMeta[] }>(
+      params, 'Videolar yüklenemedi.',
+    );
+    for (const item of data.videos ?? []) videos.set(item.videoId, item);
+    for (const channel of data.channelsMeta ?? []) metadata.set(channel.channelId, channel);
+  }
+  return { videos: [...videos.values()], channelsMeta: [...metadata.values()] };
 }
 
 export async function fetchChannelVideos(channelId: string, channelTitle: string): Promise<{
@@ -162,10 +164,23 @@ export async function fetchPlaylistVideos(playlistId: string, channelId: string,
   };
 }
 
-export async function searchChannelVideos(channelId: string, channelTitle: string, q: string): Promise<YoutubeVideoItem[]> {
-  const params = new URLSearchParams({ channelId, channelTitle, tab: 'search', q });
-  const data = await fetchOrgVideosApi<{ videos?: YoutubeVideoItem[] }>(params, 'Arama yapılamadı.');
-  return Array.isArray(data.videos) ? data.videos : [];
+export interface SearchCursor { channelId: string; channelTitle: string; token?: string }
+
+export async function searchChannelVideos(cursor: SearchCursor, q: string) {
+  const { channelId, channelTitle, token } = cursor;
+  const params = new URLSearchParams({ channelId, channelTitle });
+  if (token) {
+    params.set('kind', 'search');
+    params.set('continuation', token);
+  } else {
+    params.set('tab', 'search');
+    params.set('q', q);
+  }
+  return fetchOrgVideosApi<{
+    videos: YoutubeVideoItem[];
+    playlists?: YoutubePlaylistItem[];
+    continuation?: string | null;
+  }>(params, 'Arama yapılamadı.');
 }
 
 export async function fetchYoutubeContinuation(

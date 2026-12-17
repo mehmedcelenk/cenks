@@ -16,6 +16,7 @@ async function openRoomDrawer(page) {
 async function createRoom(page, name = '12-A') {
   await page.goto('/');
   await openOnlineModal(page);
+  await page.locator('#onlineOrgSection summary').click();
   await page.locator('[data-action="org-toggle-inline"][data-panel="start-room"]').click();
   await page.locator('#orgRoomNameInput').fill(name);
   await page.locator('[data-action="start-org-room-custom"]').click();

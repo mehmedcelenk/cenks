@@ -1,5 +1,4 @@
 import { escapeHtml } from '../../shared/escape.ts';
-import { getSkyRank, renderSkyIconSvg } from '../../shared/sky-rank.ts';
 import { formatVisibleRoomName } from '../../shared/user-identity.ts';
 import { ArrowDown, ArrowUp, Ellipsis, Check, RotateCcw, UserMinus } from 'lucide';
 import { icon } from '../../shared/icon.ts';
@@ -35,7 +34,6 @@ export interface StudentStatRowOptions {
   readonly canSeeFullName: boolean;
   readonly isSelf?: boolean;
   readonly avatarId?: string | null;
-  readonly skyRankHtml?: string;
   readonly roomTag?: string;
   readonly actionsHtml?: string;
   readonly report?: StudentExitSummary;
@@ -57,9 +55,7 @@ export function renderStudentStatRowHtml(opts: StudentStatRowOptions): string {
   const flagsHtml = opts.report?.flags.length
     ? `<ul class="report-student-details">${totalLine}${opts.report.flags.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`
     : '';
-  const identityMeta = opts.skyRankHtml
-    ? `<div class="student-stat-meta" style="display:flex;align-items:center;gap:6px;flex-direction:row;flex-wrap:nowrap;min-width:0;"><span class="stat-name">${escapeHtml(visibleName)}</span>${opts.skyRankHtml}</div>`
-    : `${roomTagHtml}<span class="stat-name">${escapeHtml(visibleName)}</span>`;
+  const identityMeta = `${roomTagHtml}<span class="stat-name">${escapeHtml(visibleName)}</span>`;
 
   return `
       <details class="student-stat-row ${sevClass} ${opts.isSelf ? 'is-self' : ''}" data-student-id="${escapeHtml(opts.id)}">
@@ -90,7 +86,6 @@ export function renderLeaderboardHtml(
   if (ranked.length === 0) return '<div class="exit-log-empty">Henüz katılımcı yok.</div>';
 
   return ranked.map((student, idx) => {
-    const rank = getSkyRank(student.stars);
     const isSelf = Boolean(selfUserId && student.id === selfUserId);
     const hostIcon = icon(student.isHost ? ArrowDown : ArrowUp, 16);
     const report = reportMap?.get(student.id);
@@ -122,7 +117,6 @@ export function renderLeaderboardHtml(
       canSeeFullName: canKick,
       isSelf,
       avatarId: student.avatarId,
-      skyRankHtml: `<span class="stat-sky-badge" title="${escapeHtml(rank.label)}">${renderSkyIconSvg(rank.layer, 14)}<span>${escapeHtml(rank.label)}</span></span>`,
       actionsHtml: moreMenu,
       report: reportMap?.get(student.id),
     });

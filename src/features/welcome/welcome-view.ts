@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronLeft, FileText, Flame, Play, QrCode, Users } from 'lucide';
+import { ArrowRight, ChevronLeft, Flame, Play, QrCode, Users } from 'lucide';
 import { icon as lucideIcon } from '../../shared/icon.ts';
 import { dismissTransientOverlays } from '../../app/screen-guard.ts';
 import { canStudyLocally } from './study-session.ts';
@@ -95,22 +95,11 @@ export function renderWelcomePortal(options: WelcomeViewOptions): void {
       <!-- Bireysel erişim: gerçek hesap veya yerel misafir -->
       <section class="welcome-main-section" id="welcomeMainSection" aria-label="Hızlı Başlat" hidden>
         <div class="welcome-arena-report" id="welcomeArenaReport"></div>
-        <div role="navigation" aria-label="Hızlı erişim" style="display:flex;flex-direction:column;gap:14px;">
-          <div>
-            <p style="margin:0 0 6px 2px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted, #94a3b8);">Soru Çöz</p>
-            <div class="welcome-quick-grid">
-              <button type="button" class="welcome-quick-btn" data-action="bottom-nav-questions">${lucideIcon(FileText, 16)}<span>Tüm Sorular</span></button>
-              <button type="button" class="welcome-quick-btn is-revenge" data-action="set-unified-mode" data-mode="rematch">${lucideIcon(Flame, 17, "flame-idle-icon")}<span>Rövanş</span></button>
-            </div>
-          </div>
-          <div>
-            <p style="margin:0 0 6px 2px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted, #94a3b8);">Canlı &amp; Araçlar</p>
-            <div class="welcome-quick-grid">
-              <button type="button" class="welcome-quick-btn" data-action="welcome-open-online">${lucideIcon(Users, 16)}<span>Sınıf</span></button>
-              <button type="button" class="welcome-quick-btn" data-action="open-youtube-feed">${lucideIcon(Play, 16)}<span>YouTube</span></button>
-            </div>
-          </div>
-        </div>
+        <nav class="welcome-quick-grid home-shortcuts" aria-label="Hızlı erişim">
+          <button type="button" class="welcome-quick-btn is-revenge" data-action="set-unified-mode" data-mode="rematch">${lucideIcon(Flame, 17, "flame-idle-icon")}<span>Rövanş</span></button>
+          <button type="button" class="welcome-quick-btn" data-action="welcome-open-online">${lucideIcon(Users, 16)}<span>Odalar</span></button>
+          <button type="button" class="welcome-quick-btn" data-action="open-youtube-feed">${lucideIcon(Play, 16)}<span>YouTube</span></button>
+        </nav>
         <div class="welcome-arena-subjects" id="welcomeArenaSubjects"></div>
       </section>
 

@@ -1,5 +1,5 @@
 import { checkIcon, closeIcon } from '../../shared/control-icons.ts';
-import { ArrowRight, ChartColumn, Check, Copy, LogOut, Pencil, Play, QrCode, Share2, Users } from 'lucide';
+import { ArrowRight, ChevronDown, ChartColumn, Check, Copy, LogOut, Pencil, Play, QrCode, Share2, Users } from 'lucide';
 import { icon as lucideIcon } from '../../shared/icon.ts';
 import type { OrganizationMemberItem } from '../../data/organization.ts';
 import type { OrganizationJoinRequestItem, OrganizationSearchItem } from '../../data/organization-requests.ts';
@@ -244,12 +244,13 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
 
   return `
     <div class="ps-section" data-role="profile-org-section">
-      <div class="ps-org-card">
-        <div class="ps-org-bar">
-          <div class="ps-org-ident">
+      <details class="ps-org-card">
+          <summary class="ps-org-ident">
             <strong class="ps-org-name">${escapeHtml(organization.name)}</strong>
             <span class="ps-org-badge is-institutional">${ROLE_LABELS[organization.role]}</span>
-          </div>
+            ${lucideIcon(ChevronDown)}
+          </summary>
+        <div class="ps-org-bar">
           ${canInvite ? toolbarBtns.replace('</div>', `${leaveAction}</div>`) : studentBtns}
         </div>
         ${renderInlineSlot(organization, ui)}
@@ -257,7 +258,7 @@ function renderActiveCard(organization: OrganizationMembership, ui: Organization
         ${requestsSection}
         ${renderOwnerMembersSection(ui)}
         ${errorHtml}
-      </div>
+      </details>
     </div>
   `;
 }

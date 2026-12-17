@@ -51,7 +51,10 @@ function render(): void {
 function renderOrganization(): void {
   if (typeof document === 'undefined') return;
   const section = document.getElementById('onlineOrgSection');
-  if (section) section.innerHTML = renderOrganizationCardSection(state.organization, getOrganizationCardState(), !isGuest() && Boolean(getActiveSession()));
+  if (!section) return;
+  const open = section.querySelector('details[open]');
+  section.innerHTML = renderOrganizationCardSection(state.organization, getOrganizationCardState(), !isGuest() && Boolean(getActiveSession()));
+  if (open) section.querySelector('details')?.setAttribute('open', '');
 }
 
 export function initOnlineRoomController(actions: OnlineRoomActions): void {

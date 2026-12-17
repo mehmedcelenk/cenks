@@ -76,3 +76,21 @@ html { scroll-padding-bottom: calc(90px + var(--safe-bottom)); }
 .pdf-dialog-card :focus-visible { outline: 2px solid var(--brand-accent) !important; outline-offset: 2px; }
 .lucide.filled { fill: currentColor; }
 .lucide.flame-idle-icon { stroke: #f97316; fill: #f9731626; }
+.ps-container .profile-tabs {
+  padding: 4px;
+  border: 1px solid var(--brand-accent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--brand-accent) 9%, transparent);
+}
+.profile-tabs .ps-theme-btn.is-active {
+  background: var(--brand-accent);
+  color: #071927;
+  border-radius: 10px;
+  font-weight: 800;
+}
+.welcome-quick-grid.home-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-shortcuts .welcome-quick-btn { justify-content: center; padding: 8px 3px; gap: 5px; }
+@media (max-width: 400px) {
+  .home-shortcuts .welcome-quick-btn { flex-direction: column; font-size: 13px; }
+}
+.yt-results-heading { margin: 18px 0 10px; font-size: 16px; }
