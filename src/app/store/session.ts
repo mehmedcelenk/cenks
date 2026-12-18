@@ -14,7 +14,6 @@ export function createSessionActions(_state: MutableAppState) {
       _state.progressReady = ready;
       _state.studyGeneration++;
       _state.organization = null;
-      _state.pendingMarkedChoices = {};
       _state.revealedAnswers.clear();
       _state.revealedHints.clear();
       _state.activeMealQuestionIds.clear();

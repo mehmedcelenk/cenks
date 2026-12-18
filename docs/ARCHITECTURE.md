@@ -42,7 +42,7 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 | Soru kartı, şıklar, sayfalama ve eklenti kancaları | `src/features/booklet/render.js`, `pagination.ts`, `question-card.ts`, `card-query.ts` & `card-hooks.ts` |
 | Şık eleme | `src/features/annotations/eliminate-choice.ts` |
 | Soru Özellik Çubuğu & Şık Eleme | `src/features/booklet/features-bar.ts` |
-| Taslak seçim ve cevap onayı | `src/features/answers/marking.ts` |
+| Tek tıkla cevaplama ve tıklama hızı sınırı | `src/features/answers/marking.ts`, `rate-limit.ts` |
 | Cevap ve ipucu gösterme | `src/features/answers/marking.ts` |
 | Cevapların yerel kaydı, yükleme ve hata uyarısı | `src/app/store/library.ts`, `src/features/answers/storage.ts`, `init.ts` |
 | Seri ve kombo bildirimleri | `src/features/gamification/combo-toast.ts` & `src/shared/combo.ts` |
@@ -51,6 +51,8 @@ Bu proje Vite, ES modülleri ve kademeli TypeScript kullanır. React yoktur. Mev
 | Çeviri/röntgen/tuzak açıklaması | `src/features/english/translations.js` |
 | Tema, vurgu rengi, sütun/zoom | `src/features/appearance/` |
 | Yazdırma/PDF | `src/features/print/print.ts` |
+| Açılış kurtarma | `startup-recovery.js` modül yükleme hatasında bir kez yeni URL dener, sonra elle deneme sunar. |
+| Ortak oda raporu | `src/features/classroom/room-monitor.ts`, `monitor-sync.ts`, `src/features/youtube/playback.ts`, `supabase/migrations/20261218170000_room_monitor.sql` ile ders ayarları, hızlı seçim ve video durumu paylaşılır. |
 | Katılımcı durumu ve yönetim yetkileri | `src/features/classroom/attendance.ts`, `teacher-view.ts`, `exit-report.ts`, `functions/lib/classroom-access.ts` ve [oturum denetimi](SESSION_REVIEW.md) |
 | Sesli soru anlatımı | `src/features/narrator/player.ts`, `lesson.ts`, `diagram.ts`, `src/styles/narrator.css`, `functions/api/narrate.ts` |
 | Sınıf oturumu, öğretmen odağı & görünürlük takibi | `src/features/classroom/room-service.ts`, `room-ui.ts`, `room-ui-actions.ts`, `focus-tracker.ts`, `teacher-view.ts`; soru verisi `src/data/questions.js`, RPC istemcisi `src/data/classroom.ts`, şema `supabase/migrations/` |

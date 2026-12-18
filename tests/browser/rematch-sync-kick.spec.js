@@ -67,8 +67,6 @@ test('rövanşta doğru çözülen soru yeniden açılan rövanş listesinden d�
   const correct = await firstCard.getAttribute('data-correct');
   const wrong = firstCard.locator(`.optical-choice-row:not([data-letter="${correct}"])`).first();
   await wrong.click();
-  await page.waitForTimeout(350);
-  await wrong.click();
   await expect(firstCard).toHaveAttribute('data-user-status', 'incorrect');
 
   // Rövanş moduna geç

@@ -34,7 +34,6 @@ test('rövanş modunda doğru cevap verilince soru rövanş listesinden düşer'
   );
 
   handleSelectOpticalBubble(SAMPLE_Q.id, 'B');
-  handleSelectOpticalBubble(SAMPLE_Q.id, 'B');
 
   assert.equal(state.userMarkedChoices[SAMPLE_Q.id], 'B');
   assert.equal(state.rematchQuestionIds.has(SAMPLE_Q.id), false);

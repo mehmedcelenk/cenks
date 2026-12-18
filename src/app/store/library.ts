@@ -29,9 +29,6 @@ export function createLibraryActions(_state: MutableAppState) {
       _state.userMarkedChoices = { ...choices };
       if (persist) saveAnswers();
     },
-    setPendingChoice(qid: number, choice: Choice): void { _state.pendingMarkedChoices[qid] = choice; },
-    clearPendingChoice(qid: number): void { delete _state.pendingMarkedChoices[qid]; },
-    clearAllPendingChoices(): void { _state.pendingMarkedChoices = {}; },
     toggleEliminatedChoice(qid: number, choice: Choice, persist = true): boolean {
       const list = _state.eliminatedChoices[qid] || [];
       const idx = list.indexOf(choice);

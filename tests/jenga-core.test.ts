@@ -25,7 +25,6 @@ test('eklenti başlangıçları olmadan çekirdek kart üretir ve cevap kaydeder
   assert.doesNotMatch(html, /toggle-answer-reveal/);
 
   handleSelectOpticalBubble(question.id, 'B');
-  handleSelectOpticalBubble(question.id, 'B');
   assert.equal(state.userMarkedChoices[question.id], 'B');
   assert.equal(state.waterStreak, 0);
   assert.equal(state.rematchQuestionIds.has(question.id), false);

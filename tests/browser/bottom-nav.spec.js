@@ -67,7 +67,7 @@ test('alt çubuk dar ekranda mevcut ders, filtre ve menü akışlarını sunar',
   }
   await expectNavFits(page);
   await nav.locator('[data-action="welcome-home"]').click();
-  await expect(page.locator('.home-shortcuts button')).toHaveText(['Tüm Sorular', 'Rövanş', 'Odalar', 'YouTube']);
+  await expect(page.locator('.home-shortcuts button')).toHaveText(['Sorular', 'Rövanş', 'Odalar', 'YouTube']);
   await page.locator('.home-shortcuts [data-mode="rematch"]').click();
   await expect(page.locator('#btnUnifiedTrigger')).toHaveAttribute('data-mode', 'rematch');
   const menu = page.locator('#btnMasterConsole');

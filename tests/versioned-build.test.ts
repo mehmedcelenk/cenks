@@ -16,6 +16,7 @@ test('iki sürümde HTML doğru özetli dosyaları gösterir ve eski dosyalar ko
       cpSync(source.path, join(dir, source.path));
     }
     cpSync('index.html', join(dir, 'index.html'));
+    cpSync('startup-recovery.js', join(dir, 'startup-recovery.js'));
     cpSync('vite.config.js', join(dir, 'vite.config.js'));
     cpSync('package.json', join(dir, 'package.json'));
     mkdirSync(join(dir, 'scripts'));

@@ -7,12 +7,12 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const width of [320, 1280]) {
-  test(`Tüm Sorular ana ekrandan tek dokunuşla açılır • ${width}px`, async ({ page }) => {
+  test(`Sorular ana ekrandan tek dokunuşla açılır • ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 820 });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.locator('#btnGuestContinue').click();
     const shortcuts = page.getByRole('navigation', { name: 'Hızlı erişim' });
-    const questions = shortcuts.getByRole('button', { name: 'Tüm Sorular', exact: true });
+    const questions = shortcuts.getByRole('button', { name: 'Sorular', exact: true });
     await expect(questions).toBeVisible();
     await expect(page.locator('#consoleMenuPopup [data-action="bottom-nav-questions"]')).toHaveCount(0);
     expect(await shortcuts.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
@@ -58,7 +58,7 @@ test('Kurum hesabında Tüm Sorular Rövanş’ın solunda ve AYAR dışında', 
   await expect(page.locator('#welcomeArenaReport')).toBeEmpty();
   await expect(page.locator('#welcomeArenaReport')).toBeHidden();
   const shortcuts = page.locator('.home-shortcuts button');
-  await expect(shortcuts).toHaveText(['Tüm Sorular', 'Rövanş', 'Odalar', 'YouTube']);
+  await expect(shortcuts).toHaveText(['Sorular', 'Rövanş', 'Odalar', 'YouTube']);
   await page.locator('#btnMasterConsole').click();
   await expect(page.locator('#consoleMenuPopup')).toBeVisible();
   await expect(page.locator('#consoleMenuPopup')).not.toContainText('Tüm Sorular');

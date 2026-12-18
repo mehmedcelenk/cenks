@@ -131,7 +131,6 @@ export function applyAuthModeUi(mode: AuthMode, signinStep: SigninStep): void {
   setHidden('authIdWrap', mode === 'reset' || isSignup);
   setHidden('authUpdateFields', !isUpdate);
   setHidden('authNotFoundPrompt', true);
-  setHidden('btnForgotPassword', !isPassStep);
   setHidden('btnAuthBackToSignin', isIdStep);
   setHidden('authNoAccountHint', !isIdStep);
   setHidden('authRecoveryTitle', mode !== 'reset');

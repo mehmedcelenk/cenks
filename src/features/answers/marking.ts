@@ -18,7 +18,7 @@ export { resetReviewSessionAnswers } from './review-session.ts';
 export function handleSelectOpticalBubble(qid: number, letter: Choice, sourceEl?: HTMLElement | null): void {
   if (!isCurrentStudy()) return;
   const question = findQuestionById(qid);
-  if (question?.sekilli) return;
+  if (!question || question.sekilli || !canMarkAnswer(qid)) return;
 
   const isReviewMode = state.bookletFilterMode === 'review' || state.bookletFilterMode === 'rematch';
   const answer = isReviewMode ? visibleChoice(qid) : state.userMarkedChoices[qid];
@@ -27,49 +27,16 @@ export function handleSelectOpticalBubble(qid: number, letter: Choice, sourceEl?
   // Tekrarda açıklama yalnızca bu oturumda seçilen doğru şık için açılır.
   if (isRevealed || answer) {
     const canExplain = isRevealed || !isReviewMode || answer === letter;
-    if (canExplain && letter === question?.dogru_cevap) {
+    if (canExplain && letter === question.dogru_cevap) {
       showAnswerExplanationBubble(qid, sourceEl?.closest<HTMLElement>('.opt-row') ?? sourceEl);
     }
     return;
   }
-  if (!canMarkAnswer(qid, sourceEl)) return;
-  if (state.bookletFilterMode === 'rematch') {
-    applyFinalChoice(qid, letter, sourceEl);
-    return;
-  }
-
-  // Onay öncesindeki taslak seçim değiştirilebilir.
-  const pending = state.pendingMarkedChoices[qid];
-
-  if (pending === letter) {
-    // İkinci kez aynı şıkka tıklandı -> Nihai olarak cevapla (confirm)
-    store.clearPendingChoice(qid);
-    applyFinalChoice(qid, letter, sourceEl);
-  } else {
-    // İlk tıklama (veya farklı bir şıkka geçiş) -> Sadece moda göre seçili göster (marked)
-    store.setPendingChoice(qid, letter);
-    getQuestionCards(qid).forEach(card => {
-      card.dataset.userMark = letter;
-      delete card.dataset.userStatus;
-      (['A', 'B', 'C', 'D', 'E'] as Choice[]).forEach(l => {
-        const row = getCardChoiceRow(card, l);
-        if (!row) return;
-        row.classList.remove('marked', 'marked-correct', 'marked-incorrect', 'revealed-correct');
-        if (l === letter) {
-          row.classList.add('marked');
-        }
-      });
-      const bannerEl = getCardAnswerBanner(card);
-      if (bannerEl && !state.revealedAnswers.has(qid)) {
-        bannerEl.style.display = 'none';
-      }
-    });
-  }
+  applyFinalChoice(qid, letter, sourceEl);
 }
 
 /** Nihai cevabı işler ve UI'yi günceller */
 function applyFinalChoice(qid: number, choice: Choice, sourceEl?: HTMLElement | null): void {
-  store.clearPendingChoice(qid);
   const isReviewOnly = state.bookletFilterMode === 'review';
   const isRematchMode = state.bookletFilterMode === 'rematch';
   const q = findQuestionById(qid);
@@ -142,7 +109,6 @@ export function updateQuestionMarkUI(questionId: number, choice: Choice, sourceE
 /** Tüm işaretlemeleri temizler. */
 export function clearAllMarks(): void {
   if (!isCurrentStudy()) return;
-  store.clearAllPendingChoices();
   store.clearAllEliminatedWrongChoices();
   const hasDom = typeof document !== 'undefined';
   if (hasDom) {

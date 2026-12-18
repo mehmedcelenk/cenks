@@ -6,7 +6,6 @@ const answers = new Map<number, Choice>();
 export function resetReviewSessionAnswers(): void {
   answers.clear();
   for (const id of state.revealedAnswers) store.toggleAnswerReveal(id);
-  store.clearAllPendingChoices();
 }
 
 export function recordReviewAnswer(id: number, choice: Choice): void {

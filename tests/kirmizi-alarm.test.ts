@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { state, store } from '../src/app/state.ts';
+import { onStateChange, state, store } from '../src/app/state.ts';
 import { toggleStarQuestion, addToRematch, saveStarred, saveRematch } from '../src/features/library/library-model.ts';
 import { toggleEliminateChoice } from '../src/features/annotations/eliminate-choice.ts';
 import {
@@ -172,28 +172,35 @@ test('Kırmızı Alarm 1: handleSignOut bekleyen senkronizasyonu Supabase e kayd
   });
 });
 
-test('Kırmızı Alarm 2: 1 dakikalık false-positive ban kalktı, sadece 300ms debounce korundu', async () => {
+test('hızlı tıklamalar eşikte tek uyarı verir ve sonraki cevabı kilitlemez', t => {
   const previousDoc = globalThis.document;
   (globalThis as unknown as { document: unknown }).document = {};
+  let now = 10000;
+  t.mock.method(Date, 'now', () => now);
+  const notices: unknown[] = [];
+  const unsubscribe = onStateChange('answer:spam', payload => notices.push(payload));
   try {
-    // 1. İlk tıklama serbest
-    const first = canMarkAnswer(101);
-    assert.equal(first, true);
+    assert.equal(canMarkAnswer(101), true);
+    now += 100;
+    assert.equal(canMarkAnswer(101), false);
+    assert.equal(canMarkAnswer(102), false);
+    assert.deepEqual(notices, []);
 
-    // 2. 100ms sonra (hızlı çift tık) engellenir
-    const rapid = canMarkAnswer(101);
-    assert.equal(rapid, false, '300ms içi hızlı çift tık debounce edilmeli');
+    assert.equal(canMarkAnswer(102), false);
+    assert.deepEqual(notices, [{ qid: 102 }]);
+    assert.equal(canMarkAnswer(102), false);
+    assert.deepEqual(notices, [{ qid: 102 }]);
 
-    // 3. Ban uygulanmadığını doğrula (eskiden 60 sn kilitliyordu)
-    // 350ms bekleyince hemen serbest olmalı
-    await new Promise(r => setTimeout(r, 350));
-    const allowed = canMarkAnswer(101);
-    assert.equal(allowed, true, '300ms sonra tıklama serbest olmalı, 1 dk ban uygulanmamalı');
+    now += 200;
+    assert.equal(canMarkAnswer(101), true);
+    assert.equal(canMarkAnswer(102), false);
+    now += 2000;
+    assert.equal(canMarkAnswer(102), true);
   } finally {
+    unsubscribe();
     (globalThis as unknown as { document: unknown }).document = previousDoc;
   }
 });
-
 
 test('Kırmızı Alarm 5: KaTeX XSS koruması, satır sonları (\n -> <br>) ve Fizik/Kimya formülleri', () => {
   // 1. XSS ve satır sonu testi

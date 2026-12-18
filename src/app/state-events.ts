@@ -11,6 +11,7 @@ export type StateEventType =
   | 'subject:select'
   | 'answers:local-save'
   | 'answer:marked'
+  | 'answer:spam'
   | 'answer:revoked'
   | 'answer:reveal'
   | 'print:before'

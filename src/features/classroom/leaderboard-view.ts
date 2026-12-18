@@ -1,3 +1,4 @@
+import { youtubeIcon } from '../../shared/youtube-icon.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { formatVisibleRoomName } from '../../shared/user-identity.ts';
 import { ArrowDown, ArrowUp, Ellipsis, Check, RotateCcw, UserMinus } from 'lucide';
@@ -55,7 +56,7 @@ export function renderStudentStatRowHtml(opts: StudentStatRowOptions): string {
   const flagsHtml = opts.report?.flags.length
     ? `<ul class="report-student-details">${totalLine}${opts.report.flags.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`
     : '';
-  const identityMeta = `${roomTagHtml}<span class="stat-name">${escapeHtml(visibleName)}</span>`;
+  const identityMeta = `${report?.video ? youtubeIcon(16) : ''}${roomTagHtml}<span class="stat-name">${escapeHtml(visibleName)}</span>`;
 
   return `
       <details class="student-stat-row ${sevClass} ${opts.isSelf ? 'is-self' : ''}" data-student-id="${escapeHtml(opts.id)}">

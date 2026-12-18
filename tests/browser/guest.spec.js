@@ -26,8 +26,6 @@ async function answerFirst(page) {
   const qid = await option.getAttribute('data-qid');
   const choice = await option.getAttribute('data-letter');
   await option.click();
-  await page.waitForTimeout(350);
-  await option.click();
   await expect(option).toHaveClass(/marked-(correct|incorrect)/);
   return { qid, choice };
 }
@@ -215,8 +213,6 @@ test('başka sekmede hesap değişimi bekleyen cevap zamanlayıcısını iptal e
   const option = page.locator('.optical-choice-row').first();
   const qid = await option.getAttribute('data-qid');
   const choice = await option.getAttribute('data-letter');
-  await option.click();
-  await page.clock.runFor(350);
   await option.click();
   await expect.poll(() => saved(page, 'account:student')).toEqual({ [qid]: choice });
   await other.locator('#btnMasterConsole').click();

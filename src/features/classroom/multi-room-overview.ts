@@ -1,18 +1,13 @@
+import { type RoomControlSettings, refreshMonitor, sharedReport } from './room-monitor.ts';
+export type { RoomControlSettings } from './room-monitor.ts';
 import { ensureFreshSession } from '../../app/auth-bridge.ts';
 import { callSupabaseRpc } from '../../data/supabase-rpc.ts';
 import { escapeHtml } from '../../shared/escape.ts';
 import { KICK_SVG } from '../../shared/icons.ts';
-import { buildExitReportInBounds, getAllowanceMs, type ExitRule, SEVERITY_RANK, type BreakInterval, type StudentExitSummary } from './exit-report.ts';
+import { buildExitReportInBounds, getAllowanceMs, SEVERITY_RANK, type BreakInterval, type StudentExitSummary } from './exit-report.ts';
 import { renderFeedRowHtml } from './feed-meta.ts';
 import { renderStudentStatRowHtml } from './leaderboard-view.ts';
 import type { FeedEventType, RoomState } from './types.ts';
-
-export interface RoomControlSettings {
-  readonly exitRules?: Record<string, ExitRule>;
-  readonly allowanceMin?: number;
-  readonly reportResetAt?: number;
-  readonly breakUntil?: number | null;
-}
 
 export interface BatchMemberItem {
   readonly roomId: string;
@@ -48,6 +43,7 @@ export async function fetchOrgRoomsOverview(roomIds: readonly string[]): Promise
   if (!res?.ok) throw new Error('Sınıf listesi alınamadı.');
   const data = await res.json().catch(() => null) as BatchOverviewData | null;
   if (!Array.isArray(data?.members) || !Array.isArray(data.events)) throw new Error('Geçersiz sınıf listesi.');
+  await refreshMonitor(roomIds);
   return data;
 }
 
@@ -108,7 +104,7 @@ function buildBatchReports(
       connection: 'connected', error: null, participantCount: bucket.members.length,
       focusQuestionId: null, studentStats, feedItems: reportEvents, reportEvents, announcement: null,
     };
-    for (const row of buildExitReportInBounds(fakeState, resetAt, now, allowanceMs, true, breaks, cfg.exitRules)) {
+    for (const row of sharedReport(fakeState) ?? buildExitReportInBounds(fakeState, resetAt, now, allowanceMs, true, breaks, cfg.exitRules)) {
       result.set(`${roomId}:${row.userId}`, row);
     }
   }

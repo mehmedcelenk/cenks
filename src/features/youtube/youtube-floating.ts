@@ -1,3 +1,4 @@
+import { buildYoutubeEmbedUrl } from './playback.ts';
 import { Maximize2, Move, X } from 'lucide';
 import { icon as lucideIcon } from '../../shared/icon.ts';
 import { escapeHtml } from '../../shared/escape.ts';
@@ -54,7 +55,7 @@ export function openFloatingYoutubePlayer(video: YoutubeVideoItem): void {
       <button type="button" class="yt-float-btn" data-role="yt-float-close" title="Kapat" aria-label="Kapat">${ICONS.close}</button>
     </div>
     <div class="yt-player-frame">
-      <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}?autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3" title="${escapeHtml(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <iframe data-youtube-player src="${escapeHtml(buildYoutubeEmbedUrl(video.videoId))}" title="${escapeHtml(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   `;
   document.body.appendChild(card);

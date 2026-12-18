@@ -126,8 +126,7 @@ test('akıllı tahta çakışan ID üretmez, elenen şıkkı ve işaretlemeyi ki
   const boardOption = boardCard.locator(`.optical-choice-row:not([data-letter="${eliminated}"])`).first();
   const optLetter = await boardOption.getAttribute('data-letter');
   await boardOption.click();
-  await expect(boardOption).toHaveClass(/marked/);
-  await page.waitForTimeout(400);
+  await expect(boardOption).toHaveClass(/marked-(correct|incorrect)/);
 
   if (await page.locator('#activeExplanationBubble').isVisible()) {
     const zCheck = await page.evaluate(() => {

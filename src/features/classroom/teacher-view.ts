@@ -1,4 +1,5 @@
 import { buildExitReportInBounds, getAllowanceMs, DEFAULT_ALLOWANCE_MIN, getSessionStartMs, type BreakInterval } from './exit-report.ts';
+import { sharedReport } from './room-monitor.ts';
 import { filterAttendance } from './attendance.ts';
 import { renderFeedRowHtml } from './feed-meta.ts';
 import { computeAutoBreakIntervals, isInsideLessonSlots } from './lesson-schedule.ts';
@@ -46,7 +47,7 @@ export function updateTeacherStats(state: RoomState, selfUserId = '', canKick = 
     ? [{ from: Math.max(effectiveResetAt, saved.breakUntil - 10 * 60_000), to: saved.breakUntil }]
     : [];
   const allBreaks = [...ctrl.breakIntervals, ...batchBreak, ...autoBreaks];
-  const rows = buildExitReportInBounds(state, effectiveResetAt, now, getAllowanceMs(effectiveAllowance), true, allBreaks, saved.exitRules);
+  const rows = sharedReport(state) ?? buildExitReportInBounds(state, effectiveResetAt, now, getAllowanceMs(effectiveAllowance), true, allBreaks, saved.exitRules);
   const reportMap = new Map(rows.map(r => [r.userId, r]));
 
   if (list) {

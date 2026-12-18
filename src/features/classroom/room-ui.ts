@@ -1,5 +1,6 @@
 import { resetAttendance } from './attendance.ts';
 import { switchTeacherRoom } from './teacher-settings.ts';
+import { initMonitorSync } from './monitor-sync.ts';
 import { updateTeacherFeed, updateTeacherStats } from './teacher-view.ts';
 import { initBatchRoomControls } from './multi-room-control.ts';
 import { renderLeaderboardHtml } from './leaderboard-view.ts';
@@ -62,6 +63,7 @@ export function initRoomFeature(): void {
   document.addEventListener?.('online-room:opened', () => renderRoom(roomService.getState()));
   initBatchRoomControls(() => renderRoom(roomService.getState()));
   roomService.subscribe(renderRoom);
+  initMonitorSync(() => renderRoom(roomService.getState()));
   void tryAutoJoinPendingRoom();
   void syncPushButtonState();
 }

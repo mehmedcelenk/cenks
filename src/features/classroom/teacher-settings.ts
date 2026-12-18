@@ -5,6 +5,7 @@ import { escapeHtml } from '../../shared/escape.ts';
 import { StorageKeys } from '../../shared/storage-keys.ts';
 import { DEFAULT_ALLOWANCE_MIN, type BreakInterval } from './exit-report.ts';
 import { parseHhMm, type LessonSlot } from './lesson-schedule.ts';
+import { getMonitor } from './room-monitor.ts';
 import { applyBatchRoomSettings } from './multi-room-control.ts';
 
 const isLessonSlots = (v: unknown): v is LessonSlot[] =>
@@ -113,6 +114,7 @@ function bindBreakControls(onRefresh: () => void): void {
     if (last && (last.to === null || last.to > Date.now())) {
       controlState.breakIntervals = [...controlState.breakIntervals.slice(0, -1), { from: last.from, to: Date.now() }];
     }
+    if (activeRoomId) applyBatchRoomSettings([activeRoomId], { breakIntervals: controlState.breakIntervals });
     if (toggleBtn) toggleBtn.textContent = 'Başlat';
     if (statusEl) statusEl.textContent = 'Ders devam ediyor';
     onRefresh();
@@ -123,6 +125,7 @@ function bindBreakControls(onRefresh: () => void): void {
     const now = Date.now();
     const endAt = controlState.breakMin > 0 ? now + controlState.breakMin * 60_000 : null;
     controlState.breakIntervals = [...controlState.breakIntervals, { from: now, to: endAt }];
+    if (activeRoomId) applyBatchRoomSettings([activeRoomId], { breakIntervals: controlState.breakIntervals });
     if (toggleBtn) toggleBtn.textContent = 'Dersi Başlat';
     const tick = () => {
       if (!statusEl) return;
@@ -135,6 +138,8 @@ function bindBreakControls(onRefresh: () => void): void {
   });
 }
 
+let repaintSlots = () => {};
+
 function bindLessonSlotControls(onRefresh: () => void): void {
   const slotsList = document.getElementById('lessonSlotsList');
   const renderSlots = () => {
@@ -143,11 +148,13 @@ function bindLessonSlotControls(onRefresh: () => void): void {
       `<span class="room-slot-chip">${escapeHtml(s.from)}–${escapeHtml(s.to)}<button type="button" class="room-slot-chip-del" data-del-slot="${i}" aria-label="Sil">${lucideIcon(X, 12)}</button></span>`,
     ).join('');
   };
+  repaintSlots = renderSlots;
   renderSlots();
   slotsList?.addEventListener('click', e => {
     const del = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-del-slot]');
     if (!del) return;
     controlState.lessonSlots = controlState.lessonSlots.filter((_, idx) => idx !== Number(del.dataset.delSlot));
+    if (activeRoomId) applyBatchRoomSettings([activeRoomId], { lessonSlots: controlState.lessonSlots });
     writeJson(StorageKeys.CLASSROOM_LESSON_SLOTS, controlState.lessonSlots);
     renderSlots();
     onRefresh();
@@ -161,6 +168,7 @@ function bindLessonSlotControls(onRefresh: () => void): void {
     controlState.lessonSlots = [...controlState.lessonSlots, { from, to }].sort(
       (x, y) => (parseHhMm(x.from) ?? 0) - (parseHhMm(y.from) ?? 0),
     );
+    if (activeRoomId) applyBatchRoomSettings([activeRoomId], { lessonSlots: controlState.lessonSlots });
     writeJson(StorageKeys.CLASSROOM_LESSON_SLOTS, controlState.lessonSlots);
     renderSlots();
     onRefresh();
@@ -173,6 +181,26 @@ export function bindTeacherSettingsOnce(roomId: string | undefined, allowance: n
   activeRoomId = roomId;
   refreshStats = refresh;
   controlState.allowanceMin = allowance;
+  const settings = roomId && getMonitor(roomId)?.settings;
+  if (settings) {
+    const slots = settings.lessonSlots ?? [];
+    if (JSON.stringify(slots) !== JSON.stringify(controlState.lessonSlots)) {
+      controlState.lessonSlots = slots;
+      repaintSlots();
+    }
+    controlState.breakIntervals = settings.breakIntervals ?? [];
+    const last = controlState.breakIntervals.at(-1);
+    const active = Boolean(last && (last.to === null || last.to > Date.now()));
+    if (active !== controlState.breakActive) {
+      controlState.breakActive = active;
+      if (breakEndTimer) clearTimeout(breakEndTimer);
+      if (breakTickTimer) clearInterval(breakTickTimer);
+      const button = document.getElementById('btnWheelBreakToggle');
+      const status = document.getElementById('roomBreakStatus');
+      if (button) button.textContent = active ? 'Dersi Başlat' : 'Başlat';
+      if (status) status.textContent = active ? 'Teneffüs' : 'Ders devam ediyor';
+    }
+  }
   if (boundPanel === panel) {
     paintAllowance?.(allowance);
     return;
@@ -195,7 +223,7 @@ export function bindTeacherSettingsOnce(roomId: string | undefined, allowance: n
   document.getElementById('btnResetReportWindow')?.addEventListener('click', () => {
     controlState.reportResetAt = Date.now();
     controlState.breakIntervals = [];
-    if (activeRoomId) applyBatchRoomSettings([activeRoomId], { reportResetAt: controlState.reportResetAt, breakUntil: null });
+    if (activeRoomId) applyBatchRoomSettings([activeRoomId], { reportResetAt: controlState.reportResetAt, breakUntil: null, breakIntervals: [] });
     onRefresh();
     const btn = document.getElementById('btnResetReportWindow');
     if (btn) {

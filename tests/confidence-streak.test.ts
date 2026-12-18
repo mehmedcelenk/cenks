@@ -24,7 +24,7 @@ test('addStreakPoints ve resetOrDeductStreak puanları doğru günceller', () =>
   assert.equal(state.waterStreak, 0, 'Sayı 0 altına inmemeli');
 });
 
-test('handleSelectOpticalBubble: İlk tıklama taslak bırakır, ikinci tıklama onaylar ve kredi kadar yıldız ekler', () => {
+test('handleSelectOpticalBubble: İlk tıklama cevabı kaydeder ve kredi kadar yıldız ekler', () => {
   const dummyQ: Question = {
     id: 88881,
     ders: 'MATEMATİK – 1',
@@ -39,12 +39,6 @@ test('handleSelectOpticalBubble: İlk tıklama taslak bırakır, ikinci tıklama
   store.setRematchQuestionIds([], false);
   store.setWaterStreak(0, false);
 
-  // 1. Tıklama: henüz nihai işaretleme kaydedilmez
-  handleSelectOpticalBubble(88881, 'B');
-  assert.equal(state.userMarkedChoices[88881], undefined, 'İlk tıklamada nihai cevap verilmemeli');
-  assert.equal(state.waterStreak, 0, 'İlk tıklamada yıldız değişmemeli');
-
-  // 2. Tıklama: aynı şıkka tekrar tıklandığında cevap onaylanır (MAT = 6 kredi -> +6 yıldız)
   handleSelectOpticalBubble(88881, 'B');
   assert.equal(state.userMarkedChoices[88881], 'B', 'Şık B olarak nihai işaretlenmeli');
   assert.equal(state.waterStreak, 6, 'MAT (6 kredi) doğru cevabı 6 yıldız eklemeli');
@@ -65,7 +59,6 @@ test('handleSelectOpticalBubble: Yanlış cevapta yıldız düşmez ve soru Röv
   store.setRematchQuestionIds([], false);
   store.setWaterStreak(5, false);
 
-  handleSelectOpticalBubble(88882, 'A');
   handleSelectOpticalBubble(88882, 'A');
 
   assert.equal(state.userMarkedChoices[88882], 'A', 'A şıkkı işaretlenmeli');
@@ -88,7 +81,6 @@ test('Rövanş sepetindeki soru doğru bilindiğinde kredinin %50 yıldızını 
   store.setRematchQuestionIds([88883], false);
   store.setWaterStreak(10, false);
 
-  handleSelectOpticalBubble(88883, 'D');
   handleSelectOpticalBubble(88883, 'D');
 
   assert.equal(state.waterStreak, 13, 'Rövanşta 6 kredilik MAT sorusu %50 (+3) yıldız vermeli');

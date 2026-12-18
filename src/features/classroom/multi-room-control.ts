@@ -1,3 +1,4 @@
+import { getMonitor, saveMonitor } from './room-monitor.ts';
 import { Send } from 'lucide';
 import { icon as lucideIcon } from '../../shared/icon.ts';
 import { readJson, writeJson } from '../../app/storage.ts';
@@ -35,7 +36,7 @@ function saveAllSettings(map: SettingsMap): void {
 
 export function getRoomControlSettings(roomId: string | null | undefined): RoomControlSettings {
   if (!roomId) return {};
-  return loadAllSettings()[roomId] ?? {};
+  return getMonitor(roomId)?.settings ?? loadAllSettings()[roomId] ?? {};
 }
 
 export function applyBatchRoomSettings(
@@ -45,6 +46,7 @@ export function applyBatchRoomSettings(
   const map = loadAllSettings();
   for (const id of roomIds) {
     if (!id) continue;
+    saveMonitor(id, patch);
     map[id] = { ...(map[id] ?? {}), ...patch };
   }
   saveAllSettings(map);
@@ -151,11 +153,17 @@ async function handleBatchAction(
     const text = input?.value.trim() || '';
     if (!text) return;
     btn.disabled = true;
-    const results = await Promise.allSettled(ids.map(id => sendRoomPushBroadcast(id, 'Kurum Duyurusu', text)));
+    const results = await Promise.allSettled(ids.map(async id => {
+      const auth = await ensureFreshSession();
+      if (!auth) throw new Error('Oturum gerekli.');
+      await classroomRpc(auth, 'publish_room_announcement', { p_room_id: id, p_connection_id: null, p_text: text });
+      void sendRoomPushBroadcast(id, 'Kurum Duyurusu', text);
+      return true;
+    }));
     const sent = results.filter(r => r.status === 'fulfilled' && r.value).length;
     if (input && sent === ids.length) input.value = '';
     btn.disabled = false;
-    setStatus(`${sent}/${ids.length} sınıfta en az bir cihaza bildirim gönderildi.`);
+    setStatus(`${sent}/${ids.length} sınıfa duyuru gönderildi.`);
   }
 }
 

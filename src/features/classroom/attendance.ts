@@ -2,7 +2,7 @@ import type { StudentExitSummary } from './exit-report.ts';
 import type { RoomState, StudentStats } from './types.ts';
 
 const labels = {
-  all: 'Tümü', left: 'Ayrıldı', offline: 'Sinyal yok', away: 'Arka planda', alert: 'Uyarı', active: 'Aktif',
+  all: 'Tümü', video: 'YouTube', spam: 'Hızlı seçim', unanswered: 'Cevapsız', left: 'Ayrıldı', offline: 'Sinyal yok', away: 'Arka planda', alert: 'Uyarı', active: 'Aktif',
 };
 type Group = keyof typeof labels;
 
@@ -13,12 +13,15 @@ export function attendanceGroups(state: RoomState, reports: ReadonlyMap<string, 
     if (item.type === 'JOIN') left.delete(item.studentId);
   }
   const all = Object.values(state.studentStats).filter(s => !s.isHost);
-  const groups: Record<Group, StudentStats[]> = { all, active: [], left: [], offline: [], away: [], alert: [] };
+  const groups: Record<Group, StudentStats[]> = { all, video: [], spam: [], unanswered: [], active: [], left: [], offline: [], away: [], alert: [] };
   for (const s of all) {
     if (!s.isOnline && left.has(s.id)) groups.left.push(s);
     else if (!s.isOnline) groups.offline.push(s);
     else if (!s.visible) groups.away.push(s);
     else groups.active.push(s);
+    if (reports.get(s.id)?.video) groups.video.push(s);
+    if (reports.get(s.id)?.spam) groups.spam.push(s);
+    if (!s.correctCount && !s.incorrectCount) groups.unanswered.push(s);
     const severity = reports.get(s.id)?.severity;
     if (severity && severity !== 'good') groups.alert.push(s);
   }

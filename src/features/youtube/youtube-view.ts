@@ -1,3 +1,4 @@
+import { buildYoutubeEmbedUrl } from './playback.ts';
 import { checkIcon, closeIcon } from '../../shared/control-icons.ts';
 import { Bookmark, ChevronLeft, ChevronRight, ExternalLink, Link, PictureInPicture2, Plus, Sparkles, X } from 'lucide';
 import { icon as lucideIcon } from '../../shared/icon.ts';
@@ -124,7 +125,7 @@ function renderPlayer(st: YoutubeViewState): string {
 
   return `<section class="yt-player-card">
     <div class="yt-player-frame">
-      <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(playing.videoId)}?autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3" title="${escapeHtml(playing.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <iframe data-youtube-player src="${escapeHtml(buildYoutubeEmbedUrl(playing.videoId))}" title="${escapeHtml(playing.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
     <div class="yt-player-meta">
       <div class="yt-player-info">

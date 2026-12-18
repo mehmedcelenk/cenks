@@ -42,12 +42,10 @@ test('review mode awards 0 stars on correct answer and drops to rematch on wrong
 
   // 1) q1 doğru tekrar çözüldü -> yıldız (waterStreak) artmamalı, rövanşa düşmemeli
   handleSelectOpticalBubble(9101, 'A');
-  handleSelectOpticalBubble(9101, 'A');
   assert.equal(state.waterStreak, 50, 'Tekrar modunda doğru cevap yıldız kazandırmamalı');
   assert.equal(state.rematchQuestionIds.has(9101), false);
 
   // 2) q2 yanlış tekrar çözüldü -> yıldız artmamalı VE rövanşa düşmeli
-  handleSelectOpticalBubble(9102, 'C');
   handleSelectOpticalBubble(9102, 'C');
   assert.equal(state.waterStreak, 50, 'Tekrar modunda yanlış cevap yıldız kazandırmamalı');
   assert.equal(state.userMarkedChoices[9102], 'C');
@@ -67,7 +65,6 @@ test('rövanşta filtre yenilense de ilk onay korunur ve doğru cevap açıklanm
   store.setBookletFilterMode('rematch');
   store.setUserMarkedChoices({ 9103: 'B' }, false);
   assert.doesNotMatch(renderCardOptions(q, false), /marked-incorrect/);
-  handleSelectOpticalBubble(q.id, 'C');
   handleSelectOpticalBubble(q.id, 'C');
   notifyStateChange('filter:updated');
   for (let i = 0; i < 5; i++) handleSelectOpticalBubble(q.id, 'A');

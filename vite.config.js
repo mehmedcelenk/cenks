@@ -101,6 +101,7 @@ export default defineConfig(({ mode }) => {
       }
       const html = source.replace('./dist/assets/styles.css', `./${styles.fileName}`)
         .replace('./dist/assets/app.js', `./${app.fileName}`);
+      this.emitFile({ type: 'asset', fileName: 'startup-recovery.js', source: readFileSync(`${root}startup-recovery.js`, 'utf8') });
       this.emitFile({ type: 'asset', fileName: 'index.html', source: html });
       this.emitFile({ type: 'asset', fileName: '200.html', source: html });
       this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ release: releaseId }) });

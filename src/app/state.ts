@@ -28,7 +28,6 @@ const _state: MutableAppState = {
   contentViewMode: 'questions',
   activeSearchFilter: '',
   userMarkedChoices: {},
-  pendingMarkedChoices: {},
   activeBoardQuestionId: null,
   activeMealQuestionIds: new Set(),
   revealedAnswers: new Set(),

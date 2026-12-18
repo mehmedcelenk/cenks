@@ -28,7 +28,7 @@ test('YouTube tüm kanallarda ve tek kanalda listeleri önce gösterir, tekrarla
   });
   await page.goto('/');
   await page.locator('#btnGuestContinue').click();
-  await expect(page.locator('.home-shortcuts button')).toHaveText(['Tüm Sorular', 'Rövanş', 'Odalar', 'YouTube']);
+  await expect(page.locator('.home-shortcuts button')).toHaveText(['Sorular', 'Rövanş', 'Odalar', 'YouTube']);
   await page.locator('.home-shortcuts [data-action="open-youtube-feed"]').click();
   const input = page.locator('#ytSearchInput');
   await expect(page.locator('.yt-channel-head[data-channel-id]')).toHaveCount(2);

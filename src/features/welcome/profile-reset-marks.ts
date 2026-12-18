@@ -32,7 +32,6 @@ function preserveRematchAndClearMarks(qidsToClear: ReadonlySet<number>): number 
       store.addRematchQuestion(q.id, true);
     }
     delete nextChoices[q.id];
-    store.clearPendingChoice(q.id);
     cleared += 1;
   }
 
@@ -40,7 +39,6 @@ function preserveRematchAndClearMarks(qidsToClear: ReadonlySet<number>): number 
   for (const qid of qidsToClear) {
     if (nextChoices[qid]) {
       delete nextChoices[qid];
-      store.clearPendingChoice(qid);
       cleared += 1;
     }
   }

@@ -23,23 +23,17 @@ function makeQuestion(id: number): Question {
   };
 }
 
-test('pendingMarkedChoices state üzerinden yönetilir ve kart HTML şablonuna yansır', () => {
+test('ilk tıklamada kaydedilen cevap kart yeniden çizildiğinde korunur', () => {
   const q = makeQuestion(95101);
   store.setAllData([q]);
   store.setBookletQuestions([q]);
   clearAllMarks();
 
   handleSelectOpticalBubble(q.id, 'C');
-  assert.equal(state.pendingMarkedChoices[q.id], 'C');
-  assert.equal(state.userMarkedChoices[q.id], undefined);
-
-  const pendingHtml = renderQuestionCardHtml(q, 1);
-  assert.match(pendingHtml, /data-user-mark="C"/);
-  assert.match(pendingHtml, /optical-choice-row marked" data-letter="C"/);
-
-  handleSelectOpticalBubble(q.id, 'C');
-  assert.equal(state.pendingMarkedChoices[q.id], undefined);
   assert.equal(state.userMarkedChoices[q.id], 'C');
+  const html = renderQuestionCardHtml(q, 1);
+  assert.match(html, /data-user-mark="C"/);
+  assert.match(html, /optical-choice-row marked marked-incorrect" data-letter="C"/);
   clearAllMarks();
 });
 

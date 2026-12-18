@@ -2,7 +2,7 @@ import { escapeHtml } from '../../shared/escape.ts';
 
 const activeByTitle = new Map<string, { el: HTMLElement; count: number; timer: ReturnType<typeof setTimeout> }>();
 
-export function showRoomToast(title: string, message: string): void {
+export function showRoomToast(title: string, message: string, streak = 0): void {
   if (typeof document === 'undefined') return;
   let container = document.getElementById('roomToastContainer');
   if (!container) {
@@ -23,9 +23,10 @@ export function showRoomToast(title: string, message: string): void {
   }
 
   const card = document.createElement('div');
-  card.className = 'room-toast-card';
+  card.className = `room-toast-card${title === 'Hoca duyurusu' ? ' is-teacher-announcement' : ''}`;
+  card.classList.toggle('is-streak', streak > 0);
+  card.classList.toggle('is-glowing', streak >= 8);
   card.innerHTML = `
-    <span class="room-toast-icon" aria-hidden="true">🔔</span>
     <div>
       <div class="room-toast-title">${escapeHtml(title)}</div>
       <div class="room-toast-msg">${escapeHtml(message)}</div>

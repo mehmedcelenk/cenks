@@ -18,7 +18,7 @@ test('yeni sürüm odada bekler, oda dışında uygulamaya dönüşte yüklenir'
   try {
     cpSync('src', join(dir, 'src'), { recursive: true });
     cpSync('functions', join(dir, 'functions'), { recursive: true });
-    for (const file of ['index.html', 'vite.config.js', 'package.json', 'sw.js']) cpSync(file, join(dir, file));
+    for (const file of ['startup-recovery.js', 'index.html', 'vite.config.js', 'package.json', 'sw.js']) cpSync(file, join(dir, file));
     mkdirSync(join(dir, 'scripts'));
     cpSync('scripts/release-assets.ts', join(dir, 'scripts/release-assets.ts'));
     symlinkSync(resolve('node_modules'), join(dir, 'node_modules'), 'dir');

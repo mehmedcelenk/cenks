@@ -204,7 +204,7 @@ test('normal oda yoklamaları 15 saniyelik kopma eşiğine yaklaşmaz', async ()
 test('yalnızca LEAVE sınıftan ayrılma olarak gösterilir', async () => {
   const { ROOM_EVENT_META } = await import('../src/features/classroom/feed-meta.ts');
   assert.deepEqual(Object.keys(ROOM_EVENT_META).filter(key =>
-    ROOM_EVENT_META[key as keyof typeof ROOM_EVENT_META].text === 'sınıftan ayrıldı'), ['LEAVE']);
+    ROOM_EVENT_META[key as keyof typeof ROOM_EVENT_META].text === 'ayrıldı'), ['LEAVE']);
   assert.notEqual(ROOM_EVENT_META.ONLINE.text, ROOM_EVENT_META.RETURN.text);
 });
 
@@ -221,3 +221,26 @@ test('kısa bağlantı kesintisi gerçek sınıf çıkışını gizlemez', () =>
     assert.deepEqual(service.getState().feedItems.map(item => item.type), events);
   } finally { service.disconnect(); }
 }));
+
+test('sınıf akışında olay ikonları HTML içine eklenmez', async () => {
+  const { renderFeedRowHtml } = await import('../src/features/classroom/feed-meta.ts');
+  const html = renderFeedRowHtml({ type: 'STREAK', name: 'Ayşe', timestamp: 0, streak: 8 });
+  assert.doesNotMatch(html, /aria-hidden=\\"true\\">/);
+  assert.match(html, /8&#039;li seri/);
+});
+
+test('ortak rapor cihazın yerel hareketsizliğini geçersiz kılar ve hızlı seçimi açıklar', async () => {
+  const { sharedReport } = await import('../src/features/classroom/room-monitor.ts');
+  const { emptyRoomState } = await import('../src/features/classroom/room-model.ts');
+  const state = emptyRoomState();
+  state.studentStats.a = { id: 'a', name: 'Ada', stars: 0, correctCount: 1, incorrectCount: 0,
+    joinedAt: 1, lastSeenAt: 1, isOnline: true, visible: true, idleMs: 3600000, answers: {} };
+  const member = { idle: 0, joined: 1, spam: false, video: true };
+  const snapshot = { now: 4000000, members: { a: member }, settings: {}, events: [] };
+  assert.equal(sharedReport(state, snapshot)?.[0].severity, 'good');
+  member.spam = true;
+  const row = sharedReport(state, snapshot)?.[0];
+  assert.equal(row?.severity, 'critical');
+  assert.equal(row?.video, true);
+  assert.match(row?.flags[0] ?? '', /Hızlı seçim/);
+});

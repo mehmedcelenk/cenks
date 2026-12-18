@@ -1,13 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { isolateRemoteData } from './fixtures/network.js';
 
-test('şifremi unuttum isteği genel onay gösterir ve kayıt alanları korunur', async ({ context, page }) => {
+test('şifremi unuttum kısayolu kaldırıldı, şifre girişi ve kayıt alanları korunur', async ({ context, page }) => {
   await isolateRemoteData(context);
-  let body;
-  await context.route('**/auth/v1/recover', async route => {
-    body = route.request().postDataJSON();
-    await route.fulfill({ status: 200, json: {} });
-  });
   await page.goto('/');
   await page.locator('#authNoAccountHint [data-action="welcome-start-signup-with-id"]').click();
   await expect(page.locator('#authUsernameInput')).toBeVisible();
@@ -19,12 +14,9 @@ test('şifremi unuttum isteği genel onay gösterir ve kayıt alanları korunur'
   await page.locator('#btnAuthBackToSignin').click();
   await page.locator('#authEmailInput').fill('student@example.test');
   await page.locator('#btnAuthContinueInline').click();
-  await page.locator('#btnForgotPassword').click();
-  await expect(page.locator('#authPasswordInput')).toBeHidden();
-  await page.locator('#authEmailInput').fill('student@example.test');
-  await page.locator('#btnAuthSubmit').click();
-  await expect(page.locator('#authNoticeText')).toContainText('Eğer bu e-posta adresiyle kayıtlı bir hesabınız varsa');
-  expect(body.email).toBe('student@example.test');
+  await expect(page.locator('#btnForgotPassword')).toHaveCount(0);
+  await expect(page.locator('[data-action="welcome-set-auth-forgot"]')).toHaveCount(0);
+  await expect(page.locator('#authPasswordInput')).toBeVisible();
 });
 
 test('kurtarma bağlantısı yeni şifre ekranını açar ve şifreyi günceller', async ({ context, page }) => {

@@ -1,3 +1,4 @@
+import { setMonitorIdle } from './monitor-sync.ts';
 import { createRoomBroadcastChannel, type RoomBroadcastHandle } from '../../data/room-realtime.ts';
 import { roomService, type RoomState } from './room-service.ts';
 
@@ -20,6 +21,7 @@ export function broadcastInstantPresence(visible: boolean): void {
 
 /** Öğrenci ekranda hiçbir şeye dokunmadan uzun süre beklediğinde hocaya bildirir. */
 export function broadcastStudentIdle(idle: boolean, idleMs: number): void {
+  setMonitorIdle(idle ? idleMs : 0);
   const peerId = roomService.getPeerId();
   if (!channel || !peerId || roomService.isHost()) return;
   channel.send('member_idle', { userId: peerId, idle, idleMs });

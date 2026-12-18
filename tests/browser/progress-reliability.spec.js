@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { isolateRemoteData } from './fixtures/network.js';
 import { StorageKeys, progressStorageKey } from '../../src/shared/storage-keys.ts';
-import { SAME_QUESTION_MS } from '../../src/shared/answer-timing.ts';
 
 for (const width of [390, 1280]) {
   test(`Cevap kaydı başarısız olunca uyarı görünür ve kayıt düzelince kalkar • ${width}px`, async ({ page }) => {
@@ -22,8 +21,6 @@ for (const width of [390, 1280]) {
         throw new DOMException('Full', 'QuotaExceededError');
       };
     }, key);
-    await choice.click();
-    await page.waitForTimeout(SAME_QUESTION_MS + 50);
     await choice.click();
     const warning = page.getByRole('alert').filter({ hasText: 'bu cihaza kaydedilemedi' });
     await expect(warning).toBeVisible();

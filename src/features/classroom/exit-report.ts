@@ -10,6 +10,8 @@ export interface ExitRule {
 }
 
 export interface StudentExitSummary {
+  readonly video?: boolean;
+  readonly spam?: boolean;
   readonly lastExit?: number;
   readonly allowed?: boolean;
   readonly allowanceMs?: number;
@@ -116,6 +118,7 @@ export function buildExitReportInBounds(
   isPacketFinished = true,
   breaks: readonly BreakInterval[] = [],
   rules: Record<string, ExitRule> = {},
+  serverLive = false,
 ): StudentExitSummary[] {
   const sortedBreaks = [...breaks].sort((a, b) => a.from - b.from);
   interface IntervalRec {
@@ -194,7 +197,7 @@ export function buildExitReportInBounds(
 
     const studentNow = state.studentStats[userId];
     const solvedCount = studentNow ? Math.max(Object.keys(studentNow.answers).length, studentNow.correctCount + studentNow.incorrectCount) : 0;
-    const live = endMs >= Date.now() - 5_000;
+    const live = serverLive || endMs >= Date.now() - 5_000;
     const joined = studentNow?.joinedAt ?? 0;
     const sinceJoin = Math.max(startMs, joined);
     const noAnswerMs = live && studentNow?.isOnline && joined > 0 && !solvedCount

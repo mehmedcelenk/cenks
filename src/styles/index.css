@@ -53,6 +53,7 @@
 @import './study-controls.css';
 @import './classroom-mobile.css';
 @import './narrator.css';
+@import './compact-controls.css';
 
 input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select:focus, select:focus-visible {
   outline: none !important;

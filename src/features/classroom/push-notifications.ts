@@ -107,7 +107,7 @@ export function maybeShowPushOptInBar(): void {
   bar.id = 'pushOptInBar';
   bar.className = 'welcome-qr-toast';
   bar.style.cssText = 'display:inline-flex;align-items:center;gap:10px;padding:8px 12px 8px 16px;';
-  bar.innerHTML = `<span>Sınıf duyuruları için bildirimleri aç?</span><button type="button" data-push-ok style="border:0;border-radius:999px;padding:6px 12px;background:#38bdf8;color:#0f172a;font:inherit;font-weight:800;cursor:pointer;">Aç</button><button type="button" data-push-no aria-label="Kapat" style="border:0;background:transparent;color:#94a3b8;font:inherit;font-size:16px;cursor:pointer;padding:2px 6px;">${closeIcon}</button>`;
+  bar.innerHTML = `<span>Duyuruları gör?</span><button type="button" data-push-ok style="border:0;border-radius:999px;padding:6px 12px;background:#38bdf8;color:#0f172a;font:inherit;font-weight:800;cursor:pointer;">Aç</button><button type="button" data-push-no aria-label="Kapat" style="border:0;background:transparent;color:#94a3b8;font:inherit;font-size:16px;cursor:pointer;padding:2px 6px;">${closeIcon}</button>`;
   bar.querySelector('[data-push-ok]')?.addEventListener('click', () => {
     bar.remove();
     pushPromptDismissed = true;

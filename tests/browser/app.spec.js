@@ -76,18 +76,16 @@ test('ders, arama, cevaplar, görünüm ve İngilizce araçları çalışır', a
   const optionQid = await option.getAttribute('data-qid');
   const optionLetter = await option.getAttribute('data-letter');
   await option.click();
-  await expect(option).toHaveClass(/marked/);
-  await page.waitForTimeout(400);
-  await option.click();
+  await expect(option).toHaveClass(/marked-(correct|incorrect)/);
+  await option.evaluate(row => {
+    for (let attempt = 0; attempt < 4; attempt++) row.click();
+  });
+  await expect(page.getByRole('alert').filter({ hasText: 'Şıklara çok hızlı tıklıyorsun' })).toHaveCount(1);
   await page.reload();
   await enterSinglePlayer(page);
   await expect(page.locator(`.booklet-question[data-qid="${optionQid}"] .optical-choice-row[data-letter="${optionLetter}"]`)).toHaveClass(/marked/);
   const savedCard = page.locator(`.booklet-question[data-qid="${optionQid}"]`);
-  await savedCard.locator(`.optical-choice-row[data-letter="${optionLetter}"]`).click();
-  await page.waitForTimeout(400);
   const otherOption = savedCard.locator(`.optical-choice-row:not([data-letter="${optionLetter}"])`).first();
-  await otherOption.click();
-  await page.waitForTimeout(400);
   await otherOption.click();
   await expect(savedCard).toHaveAttribute('data-user-mark', optionLetter);
   await expect(page.locator('#btnUnifiedInstitution')).toContainText('Medrese');

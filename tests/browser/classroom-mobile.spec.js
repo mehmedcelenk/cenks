@@ -151,8 +151,6 @@ test('hızlı rövanşta öğretmen hem ilk yanlışı hem yeni doğruyu görür
     const correct = await card.getAttribute('data-correct');
     const wrong = card.locator(`.optical-choice-row:not([data-letter="${correct}"])`).first();
     await wrong.click();
-    await learner.waitForTimeout(350);
-    await wrong.click();
     await expect(card).toHaveAttribute('data-user-status', 'incorrect');
     await learner.locator('.bottom-nav-home').click();
     await learner.locator('.welcome-quick-btn[data-mode="rematch"]').click();
@@ -167,4 +165,26 @@ test('hızlı rövanşta öğretmen hem ilk yanlışı hem yeni doğruyu görür
   } finally {
     await other.close();
   }
+});
+
+test('ortak raporda video ve hızlı seçim işaretleri aynı katılımcıda gösterilir', async ({ context, page }) => {
+  const server = createClassroomServer();
+  await server.install(context, teacher);
+  await page.route('**/rpc/read_room_monitor', route => {
+    const [id] = route.request().postDataJSON().p_room_ids;
+    return route.fulfill({ json: { [id]: { now: Date.now(), events: [], settings: {},
+      members: { [student.id]: { joined: Date.now(), video: true, idle: 0, spam: true } } } } });
+  });
+  await createRoom(page);
+  const room = [...server.rooms.values()][0];
+  room.members.set(student.id, { userId: student.id, name: student.name, joinedAt: Date.now(),
+    lastSeenAt: Date.now(), answers: {}, visible: true, online: true });
+  await openOnlineModal(page);
+  await page.locator('[data-tab="stats"]').click();
+  const row = page.locator('#teacherStatsList .student-stat-row').filter({ hasText: student.name });
+  await expect(row).toHaveClass(/is-sev-critical/, { timeout: 15000 });
+  await expect(row.locator('[aria-label="YouTube"]')).toBeVisible();
+  await page.locator('[data-group="spam"]').click();
+  await row.locator('.stat-name').click();
+  await expect(row).toContainText('Hızlı seçim engellendi');
 });

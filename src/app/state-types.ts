@@ -46,7 +46,6 @@ export interface AppState {
   readonly contentViewMode: ContentViewMode;
   readonly activeSearchFilter: string;
   readonly userMarkedChoices: Readonly<Record<number, Choice>>;
-  readonly pendingMarkedChoices: Readonly<Record<number, Choice>>;
   readonly activeBoardQuestionId: number | null;
   readonly activeMealQuestionIds: ReadonlySet<number>;
   readonly revealedAnswers: ReadonlySet<number>;
@@ -90,7 +89,6 @@ export interface MutableAppState {
   contentViewMode: ContentViewMode;
   activeSearchFilter: string;
   userMarkedChoices: Record<number, Choice>;
-  pendingMarkedChoices: Record<number, Choice>;
   activeBoardQuestionId: number | null;
   activeMealQuestionIds: Set<number>;
   revealedAnswers: Set<number>;

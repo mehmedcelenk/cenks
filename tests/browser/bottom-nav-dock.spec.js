@@ -77,8 +77,6 @@ test('Mobil kalem, yazdırma ve rövanşta cevap kilidi', async ({ page }) => {
   const wrong = card.locator(`.optical-choice-row:not([data-letter="${correct}"])`).first();
   const confirm = async () => {
     await wrong.click();
-    await page.waitForTimeout(350);
-    await wrong.click();
     await expect(card).toHaveAttribute('data-user-status', 'incorrect');
   };
   await confirm();
@@ -89,8 +87,6 @@ test('Mobil kalem, yazdırma ve rövanşta cevap kilidi', async ({ page }) => {
   await wrong.click();
   await expect(card).toHaveAttribute('data-user-status', 'incorrect');
   const correctRow = card.locator(`.optical-choice-row[data-letter="${correct}"]`);
-  await page.waitForTimeout(350);
-  await correctRow.click();
   await page.waitForTimeout(350);
   await correctRow.click();
   await expect(card).toHaveAttribute('data-user-status', 'incorrect');

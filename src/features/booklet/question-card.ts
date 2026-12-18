@@ -144,7 +144,6 @@ export function renderSoonBanner(isPassive: boolean): string {
 /** Soru için optik şık kartlarını ve durum sınıflarını üretir. */
 export function renderCardOptions(q: Question, isPassive: boolean): string {
   const userMark = visibleChoice(q.id);
-  const pendingMark = !userMark ? state.pendingMarkedChoices[q.id] : undefined;
   const isRevealed = state.revealedAnswers.has(q.id);
   const isMath = (state.currentSubject === 'MAT') || Boolean(q.ders && q.ders.includes('MATEMATİK'));
   const hasFormula = isMath || Boolean(q.soru && q.soru.includes('$'));
@@ -158,7 +157,6 @@ export function renderCardOptions(q: Question, isPassive: boolean): string {
   availableChoices.forEach(letter => {
     const optText = (q.secenekler && q.secenekler[letter]) || '';
     const isMarked = (userMark === letter);
-    const isPending = (pendingMark === letter);
     const isCorrect = (q.dogru_cevap === letter);
     const isUserCorrect = (userMark === q.dogru_cevap);
 
@@ -177,8 +175,6 @@ export function renderCardOptions(q: Question, isPassive: boolean): string {
       if (!isRematchOrMistakes) {
         rowClass += isUserCorrect ? ' marked-correct' : ' marked-incorrect';
       }
-    } else if (isPending) {
-      rowClass += ' marked';
     } else if (isRevealed && isCorrect) {
       rowClass += ' revealed-correct';
     }
@@ -233,7 +229,7 @@ export function renderQuestionCardHtml(q: Question, globalIdx: number): string {
     questionClass += ' hide-sound';
   }
   const effectiveMark = visibleChoice(q.id);
-  const userMark = effectiveMark || state.pendingMarkedChoices[q.id] || '';
+  const userMark = effectiveMark || '';
   const isRevealed = state.revealedAnswers.has(q.id);
   const statusAttr = effectiveMark
     ? `data-user-status="${effectiveMark === q.dogru_cevap ? 'correct' : 'incorrect'}"`

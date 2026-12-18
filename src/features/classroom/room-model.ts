@@ -87,7 +87,7 @@ export function mergeSnapshotIntoState(
     const id = BigInt(event.id);
     if (!initial && id > nextCursor) {
       if (event.type === 'STREAK' && typeof event.streak === 'number') {
-        showRoomToast('🔥 Seri!', `${event.name} ${event.streak}'li seri yaptı!`);
+        showRoomToast('Seri', `${event.name} ${event.streak}'li seri`, event.streak);
       } else if (state.isHost && event.userId !== snapshot.hostId
         && event.type !== 'ONLINE' && event.type !== 'RETURN'
         && canUseInstitutionalFeature(appState.organization, 'classroom_manage')) {
